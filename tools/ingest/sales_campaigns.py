@@ -2360,12 +2360,12 @@ def _provider(env: str, *, apply: bool) -> SmartleadProvider:
 # -------------------------------------------------------------------- canary
 
 def canary_guard(*, has_approved_magnet_dispatch: bool, donor_found: bool, address_is_e2e: bool,
-                 push_count: int) -> tuple[bool, str]:
+                 push_count: int, other_pushes: int = 0) -> tuple[bool, str]:
     """PURE: every refusal CONTEXT.md §3.14 "canary" names, in order
     (F22.7). `(ok, message)`. `push_count` is the dry dispatch's own
     reported push count; "a routing that would push 2 is refused"
     generalises to "refused whenever it is not exactly 1", the same way
-    an unparseable dry-run output (`-1`, `_canary_dry_dispatch`'s own
+    an unparseable dry-run output (`-1`, `canary_dispatch_check`'s own
     failure sentinel) is refused rather than silently passed."""
     if not has_approved_magnet_dispatch:
         return False, ("REFUSED: no applied dispatch report (non-e2e batch) has sent into a "
@@ -2373,10 +2373,13 @@ def canary_guard(*, has_approved_magnet_dispatch: bool, donor_found: bool, addre
     if not donor_found:
         return False, ("REFUSED: no donor row found (checked the stage batch's own verified "
                        "file first, then the newest exerciser verified file)")
-    if not address_is_e2e:
-        return False, "REFUSED: the canary address is not an e2e seed"
     if push_count != 1:
         return False, f"REFUSED: the dry dispatch would push {push_count}, not exactly 1"
+    if other_pushes != 0:
+        return False, (f"REFUSED: the dry dispatch would push {other_pushes} other lead(s); "
+                       f"a canary routing pushes only the canary")
+    if not address_is_e2e:
+        return False, "REFUSED: the canary address is not an e2e seed"
     return True, "ok"
 
 
@@ -2503,70 +2506,85 @@ def _exerciser_verified_rows(stage: str) -> list[dict]:
     return _load_verified_rows(paths[-1]) if paths else []
 
 
-def _canary_dry_dispatch(routing: dict, *, batch: str, label: str) -> tuple[int, bool]:
-    """Best-effort: writes `routing` to a temp file and runs `dispatch
-    execute <routing> --batch B --label L` WITHOUT `--apply` (the exact
-    CLI contract CONTEXT.md §3.14 "Batch identity and reports" freezes),
-    parsing `PER-LEAD <n> would push` from its output. `(-1, False)` on
-    anything this can't parse (dispatch.py not importable yet on this
-    worktree, a crash, a timeout, a missing Attio/Smartlead credential,
-    …), which `canary_guard` always reads as "not exactly 1", never a
-    silent pass. This is the one seam `--selftest` always monkeypatches
-    (`globals()['_canary_dry_dispatch']`); running it for real needs a
-    live Attio/Smartlead read this module never makes on its own."""
-    import subprocess
-    import tempfile
-    fd, path = tempfile.mkstemp(suffix=".json")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(routing, f)
-        proc = subprocess.run(
-            [sys.executable, "-m", "tools.ingest.dispatch", "execute", path,
-            "--batch", batch, "--label", label],
-            capture_output=True, text=True, timeout=60)
-    except Exception:
-        return -1, False
-    finally:
+def parse_dispatch_report(out: str) -> dict | None:
+    """PURE: the run report `dispatch execute` prints (`json.dumps(report,
+    indent=1)`: a line that is exactly `{`, after the `  [..]` progress
+    lines), or None when the output holds no such JSON object."""
+    for m in re.finditer(r"(?m)^\{$", out or ""):
         try:
-            os.unlink(path)
-        except OSError:
-            pass
-    out = (proc.stdout or "") + (proc.stderr or "")
-    m = re.search(r"PER-LEAD (\d+) would push", out)
-    if not m:
-        return -1, False
-    count = int(m.group(1))
-    addrs = re.findall(r"[\w.+-]+@[\w.-]+\.\w+", out)
-    all_e2e = all(canary.is_e2e(a) for a in addrs) if addrs else True
-    return count, all_e2e
+            doc, _ = json.JSONDecoder().raw_decode(out, m.start())
+        except ValueError:
+            continue
+        if isinstance(doc, dict):
+            return doc
+    return None
 
 
-def _canary_apply_dispatch(routing: dict, *, batch: str, label: str) -> str:
-    """Best-effort real push, mirrored from `_canary_dry_dispatch` with
-    `--apply` added. Returns the new enrollment's record id parsed from
-    dispatch's own output when found, else a note that it could not be
-    parsed (never a crash: the push itself, if it happened, is still
-    real and readable through `inspect --lead` whatever this prints)."""
+def canary_dispatch_check(out: str, *, returncode: int, apply: bool, seed: str) -> dict:
+    """PURE: what dispatch ACTUALLY printed, for the canary gates (F22.7).
+    Parses the run report dispatch printed and its `PER-LEAD <n> would
+    push|pushed` line; never assumes a value the output does not show.
+    Returns `{ok, msg, per_lead, other, addr_ok, campaign_id, campaign}`:
+    `per_lead` = the report's `per_lead.sends` count (-1 when nothing
+    parses), `other` = every other push the run routed (`routed` counts
+    every `_enroll_and_push`, per-lead ones included), `addr_ok` = at least
+    one send and every send is the canary's own e2e seed. `ok` is False on
+    a non-zero exit, any `!!!` line, an unparseable report, a summary line
+    that disagrees with the report, or a read-back pause of the canary."""
+    res = {"ok": False, "msg": "", "per_lead": -1, "other": -1, "addr_ok": False,
+           "campaign_id": "", "campaign": ""}
+    rep = parse_dispatch_report(out)
+    verb = "pushed" if apply else "would push"
+    m = re.search(rf"^PER-LEAD (\d+) {verb} ·", out or "", re.M)
+    if rep is None or m is None:
+        res["msg"] = f"could not parse dispatch's report and 'PER-LEAD <n> {verb}' line"
+        return res
+    pl = rep.get("per_lead") or {}
+    sends = pl.get("sends") or []
+    res["per_lead"] = len(sends)
+    res["other"] = max(int(rep.get("routed") or 0) - len(sends), 0)
+    emails = [str(s.get("email") or "").strip().lower() for s in sends]
+    res["addr_ok"] = bool(emails) and all(canary.is_e2e(e) and e == seed.lower() for e in emails)
+    if sends:
+        res["campaign_id"] = str(sends[0].get("campaign_id") or "")
+        res["campaign"] = str(sends[0].get("campaign") or "")
+    bangs = [ln for ln in (out or "").splitlines() if ln.startswith("!!!")]
+    if returncode != 0:
+        res["msg"] = f"dispatch exited {returncode}"
+    elif bangs:
+        res["msg"] = f"dispatch printed {bangs[0]}"
+    elif int(m.group(1)) != len(sends):
+        res["msg"] = (f"dispatch's 'PER-LEAD {m.group(1)} {verb}' disagrees with its report "
+                      f"({len(sends)} send(s))")
+    elif pl.get("paused") or pl.get("pause_failed"):
+        res["msg"] = f"the per-push read-back paused the canary: {pl.get('paused') or pl.get('pause_failed')}"
+    else:
+        res["ok"] = True
+    return res
+
+
+def _run_dispatch(routing: dict, *, batch: str, label: str, apply: bool) -> tuple[int, str]:
+    """`dispatch execute <routing> --batch B --label L [--apply]` (the CLI
+    CONTEXT.md §3.14 freezes) as a subprocess; `(returncode, stdout +
+    stderr)`. `(-1, <why>)` when it cannot run. The one dispatch seam
+    `--selftest` always replaces: the selftest never spawns a process."""
     import subprocess
     import tempfile
     fd, path = tempfile.mkstemp(suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(routing, f)
-        proc = subprocess.run(
-            [sys.executable, "-m", "tools.ingest.dispatch", "execute", path,
-            "--batch", batch, "--label", label, "--apply"],
-            capture_output=True, text=True, timeout=120)
+        cmd = [sys.executable, "-m", "tools.ingest.dispatch", "execute", path,
+               "--batch", batch, "--label", label] + (["--apply"] if apply else [])
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120 if apply else 60)
     except Exception as e:
-        return f"(push failed: {type(e).__name__}: {e})"
+        return -1, f"(dispatch could not run: {type(e).__name__}: {e})"
     finally:
         try:
             os.unlink(path)
         except OSError:
             pass
-    out = (proc.stdout or "") + (proc.stderr or "")
-    m = re.search(r"enrolled[^0-9a-fA-F]*([0-9a-fA-F-]{6,})", out)
-    return m.group(1) if m else "(enrollment id not found in dispatch output)"
+    return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
 
 #: Single-word first name per level, distinct so several canaries in one
@@ -2575,34 +2593,50 @@ def _canary_apply_dispatch(routing: dict, *, batch: str, label: str) -> str:
 _CANARY_FIRST_NAME = {"L4": "Casey", "L3": "Drew", "L2": "Jordan", "L1": "Riley"}
 _CANARY_TITLE = {"L4": "CEO", "L3": "Head of Leasing", "L2": "Leasing Manager", "L1": "Leasing Agent"}
 _CANARY_PERSONA = {"L4": "C-suite", "L3": "Head of leasing", "L2": "Leasing manager", "L1": "Leasing agent"}
+_CANARY_DOMAIN = "e2e-canary.naironai.com"
+
+
+def _find_canary_company(attio) -> str | None:
+    from .attio import Attio
+    existing = attio.resolve_by("companies", "name", canary.CANARY_COMPANY_NAME)
+    return Attio.record_id(existing) if existing is not None else None
 
 
 def _ensure_canary_company(attio) -> str | None:
     """Find-or-create the `Nairon E2E Canary` company (CONTEXT.md §3.14
     "Canaries": domain `e2e-canary.naironai.com`, niche `Property
     Management`, employee_range `11-50`, icp_status `In ICP`). `None` on
-    any failure, never a crash: the caller refuses with a plain message
-    rather than creating a canary person with no company to attach."""
+    any failure. Writes only through a live (`--apply`) client."""
     from .attio import Attio
-    existing = attio.resolve_by("companies", "name", canary.CANARY_COMPANY_NAME)
-    if existing is not None:
-        return Attio.record_id(existing)
+    found = _find_canary_company(attio)
+    if found:
+        return found
     created = attio.create("companies", {
-        "name": canary.CANARY_COMPANY_NAME, "domains": ["e2e-canary.naironai.com"],
+        "name": canary.CANARY_COMPANY_NAME, "domains": [_CANARY_DOMAIN],
         "niche": "Property Management", "employee_range": "11-50", "icp_status": "In ICP"})
     record = (created or {}).get("data") if isinstance(created, dict) else None
     return Attio.record_id(record) if record else None
 
 
-def _create_canary_person(attio, *, seed: str, level: str, company_id: str) -> str | None:
-    """Creates one canary person (CONTEXT.md §3.14 "Canaries": single-word
-    first name, title/persona/target_level per level, a distinct `slice`,
-    `email_verification: Verified`, the e2e seed email). Value shapes
-    mirror `write.Writer.write_person`/`referrals.attio_writes` (name as
-    `[{first_name, last_name, full_name}]`, `company` as a target-record
-    reference) -- the two other person-create sites in this package.
-    `None` on any failure."""
+def _find_person_by_email(attio, email: str) -> str | None:
     from .attio import Attio
+    found = attio.query("people", filter={"email_addresses": email}) or []
+    return Attio.record_id(found[0]) if found else None
+
+
+def _create_canary_person(attio, *, seed: str, level: str, company_id: str) -> str | None:
+    """Find-or-create one canary person (CONTEXT.md §3.14 "Canaries":
+    single-word first name, title/persona/target_level per level, a
+    distinct `slice`, `email_verification: Verified`, the e2e canary
+    email). An existing person at `seed` is returned, never a second
+    create (Attio people emails are unique). Value shapes mirror
+    `write.Writer.write_person`. `None` on any failure."""
+    from .attio import Attio
+    if not canary.is_e2e(seed):
+        raise ValueError(f"refusing to create a canary person at a non-e2e address {seed!r}")
+    existing = _find_person_by_email(attio, seed)
+    if existing:
+        return existing
     first = _CANARY_FIRST_NAME.get(level, "Casey")
     last = f"Canary{level}"
     values = {
@@ -2620,24 +2654,27 @@ def _create_canary_person(attio, *, seed: str, level: str, company_id: str) -> s
     return Attio.record_id(record) if record else None
 
 
-def _canary_prepare_person(*, seed: str, level: str, label: str, donor: dict) -> tuple[str | None, list[str]]:
-    """Steps 1-4 of CONTEXT.md §3.14 "canary", real Attio/review/queue
-    work (never gated by `--apply`: a synthetic, cleanable-by-canary-
-    clean person is what the dry-dispatch check right after this needs
-    to validate against for real -- the irreversible step this module
-    actually guards is the Smartlead push, gated by `--apply` same as
-    always): find-or-create the canary company, create the canary
-    person, render the donor's verified row onto them with `_batch =
-    label` and write the `-review` report, approve, enqueue. Returns
-    `(record_id or None, [status line, ...])`; every step is best-effort
-    and the first failure stops the chain with a line explaining why,
-    never a crash (CONTEXT.md: "never a crash of the write that already
-    landed"). This is the one seam `--selftest` always monkeypatches
-    (`globals()['_canary_prepare_person']`); exercising the real
-    integration needs a live Attio/Smartlead workspace this module never
-    reaches on its own."""
+def _canary_prepare_person(*, attio, apply: bool, seed: str, level: str, label: str,
+                           donor: dict) -> tuple[str | None, list[str]]:
+    """Steps 1-4 of CONTEXT.md §3.14 "canary": find-or-create the canary
+    company and person, render the donor's verified row onto the person
+    with `_batch = label` and write the `-review` report, approve,
+    enqueue. Without `--apply` (`apply=False`, a dry Attio client) it
+    only READS (does the company / person exist yet?) and prints what it
+    would create: nothing is written anywhere. `(record_id or None,
+    [status line, ...])`; the first failure stops the chain."""
     lines: list[str] = []
-    attio = _attio_client(apply=True)
+    if not apply:
+        company_id = _find_canary_company(attio)
+        lines.append(f"canary company: found {company_id}" if company_id else
+                     f"would create the company {canary.CANARY_COMPANY_NAME} ({_CANARY_DOMAIN})")
+        person_id = _find_person_by_email(attio, seed)
+        lines.append(f"canary person: found {seed} ({person_id})" if person_id else
+                     f"would create the canary person {seed} ({level}, "
+                     f"{_CANARY_TITLE.get(level, '')})")
+        lines.append(f"would render donor {(donor or {}).get('record_id')} onto it with "
+                     f"_batch={label}, write the {label}-review report, approve and enqueue it")
+        return person_id, lines
     try:
         company_id = _ensure_canary_company(attio)
     except Exception as e:
@@ -2650,7 +2687,7 @@ def _canary_prepare_person(*, seed: str, level: str, label: str, donor: dict) ->
         return None, [f"(canary person create failed: {type(e).__name__}: {e})"]
     if not person_id:
         return None, ["(could not create the canary person)"]
-    lines.append(f"created the canary person {seed} ({person_id})")
+    lines.append(f"canary person {seed} ({person_id})")
     cid = (donor or {}).get("campaign_id") or ""
     routing = {"person_campaign": {person_id: cid}}
     try:
@@ -2694,30 +2731,56 @@ def cmd_canary(args) -> int:
     has_proof = _has_approved_magnet_dispatch(magnet_ids, created_at=created_at)
     donor = select_canary_donor(_stage_verified_rows(stage), _exerciser_verified_rows(stage),
                                 hook_id=args.hook or "", magnet_id=args.magnet, level=args.level)
-    # Cheap refusals first (F22.7's first two reasons), before creating
-    # anything: a canary person is only worth making once these two hold.
+    # Cheap refusals first (F22.7's first two reasons), before anything.
     if not has_proof or donor is None:
         ok, msg = canary_guard(has_approved_magnet_dispatch=has_proof, donor_found=donor is not None,
                                address_is_e2e=True, push_count=1)
         print(msg, file=sys.stderr)
         return 2
     seed = canary_seed_address(stage, level=args.level, magnet_id=args.magnet)
-    canary_rid, prep_lines = _canary_prepare_person(seed=seed, level=args.level, label=label, donor=donor)
+    attio = _attio_client(apply=args.apply)
+    canary_rid, prep_lines = _canary_prepare_person(attio=attio, apply=args.apply, seed=seed,
+                                                    level=args.level, label=label, donor=donor)
     for line in prep_lines:
         print(f"  {line}")
-    routing = {"people": [canary_rid]} if canary_rid else {"people": []}
-    push_count, addr_ok = _canary_dry_dispatch(routing, batch=label, label=dispatch_label)
-    ok, msg = canary_guard(has_approved_magnet_dispatch=has_proof, donor_found=donor is not None,
-                           address_is_e2e=addr_ok, push_count=push_count)
-    if not ok:
-        print(msg, file=sys.stderr)
-        return 2
-    print(f"dry: PER-LEAD {push_count} would push · 0 other")
     if not args.apply:
-        print(f"DRY RUN: would run dispatch execute --batch {label} --label {dispatch_label} --apply")
+        # Dry: a dry Attio client, nothing created, nothing dispatched.
+        print(f"DRY RUN: nothing written. With --apply: the steps above, then dispatch execute "
+              f"<routing people=[canary]> --batch {label} --label {dispatch_label} dry (must "
+              f"show 'PER-LEAD 1 would push', 0 other pushes and {seed}), then the same with "
+              f"--apply")
         return 0
-    campaign_name = _campaign_name_for_level(args.level) or (donor or {}).get("campaign_name", "")
-    enrollment_id = _canary_apply_dispatch(routing, batch=label, label=dispatch_label)
+    if not canary_rid:
+        print("REFUSED: the canary person could not be prepared; nothing dispatched",
+              file=sys.stderr)
+        return 2
+    routing = {"people": [canary_rid]}
+    rc, out = _run_dispatch(routing, batch=label, label=dispatch_label, apply=False)
+    dry = canary_dispatch_check(out, returncode=rc, apply=False, seed=seed)
+    ok, msg = canary_guard(has_approved_magnet_dispatch=has_proof, donor_found=True,
+                           address_is_e2e=dry["addr_ok"], push_count=dry["per_lead"],
+                           other_pushes=dry["other"])
+    if not dry["ok"] or not ok:
+        print(f"REFUSED: dry dispatch: {dry['msg']}" if not dry["ok"] else msg, file=sys.stderr)
+        return 2
+    print(f"dry: PER-LEAD {dry['per_lead']} would push · {dry['other']} other")
+    rc, out = _run_dispatch(routing, batch=label, label=dispatch_label, apply=True)
+    live = canary_dispatch_check(out, returncode=rc, apply=True, seed=seed)
+    for ln in (out or "").splitlines():
+        if ln.startswith("!!!") or ln.startswith("PER-LEAD"):
+            print(f"  {ln}")
+    if not live["ok"] or live["per_lead"] != 1 or not live["addr_ok"] or live["other"] != 0:
+        print(f"FAILED: canary push: {live['msg'] or 'not exactly the canary pushed'}",
+              file=sys.stderr)
+        return 1
+    enrollment = _find_enrollment(attio, canary_rid, live["campaign_id"])
+    from .attio import Attio
+    enrollment_id = Attio.record_id(enrollment) if enrollment is not None else None
+    if not enrollment_id:
+        print(f"FAILED: {seed} pushed but no enrollment on campaign {live['campaign_id']} "
+              f"read back", file=sys.stderr)
+        return 1
+    campaign_name = live["campaign"] or _campaign_name_for_level(args.level)
     print(f"canary {seed} → {campaign_name} enrolled {enrollment_id}")
     return 0
 
@@ -3307,7 +3370,22 @@ class _FakeAttio:
         self.enrollments = [dict(e) for e in enrollments]
         self.companies = [dict(c) for c in companies]
         self.merges = []
+        self.creates = []
         self.dry_run = False
+
+    def resolve_by(self, object_name, attribute, value):
+        from .attio import Attio
+        source = {"people": self.people, "companies": self.companies}.get(object_name, [])
+        return next((r for r in source if Attio.value(r, attribute) == value), None)
+
+    def create(self, object_name, values):
+        self.creates.append((object_name, dict(values)))
+        rid = f"new-{object_name}-{len(self.creates)}"
+        record = {"id": {"record_id": rid}, "values": {
+            k: ([{"email_address": v[0]}] if k == "email_addresses" and isinstance(v, list)
+                else [{"value": v}]) for k, v in values.items()}}
+        {"people": self.people, "companies": self.companies}.get(object_name, self.enrollments).append(record)
+        return {"data": record}
 
     def query(self, object_name, filter=None, limit=None):
         from .attio import Attio
@@ -4660,13 +4738,36 @@ def selftest() -> list[str]:
          "F26.4 mutation-check target)",
           select_canary_donor([], [], hook_id="H90", magnet_id="90", level="L2"), None)
 
+    cn_seed = canary_seed_address("s2", level="L2", magnet_id="90")
+    cn_l2 = _campaign_name_for_level("L2")
+
+    def _cn_out(*, emails=(cn_seed,), routed=None, apply=False, paused=(), bang=False,
+                junk=False):
+        """A dispatch output in the shape `dispatch execute` really prints:
+        progress lines, the indented JSON report, then `per_lead_lines`."""
+        if junk:
+            return "Traceback (most recent call last):\n  boom"
+        from . import dispatch as _d
+        sends = [{"record_id": f"r{i}", "email": e, "campaign_id": "cid-2", "campaign": cn_l2}
+                 for i, e in enumerate(emails)]
+        rep = {"routed": len(sends) if routed is None else routed,
+               "per_lead": {"campaigns": ["cid-2"], "sends": sends, "held": {},
+                            "paused": list(paused), "pause_failed": []}}
+        lines = ["  [routed segment: x (1)]", json.dumps(rep, indent=1)]
+        lines += _d.per_lead_lines(rep, apply=apply)
+        if bang:
+            lines.append(f"!!! PER-LEAD read-back mismatch on email_2 for {cn_seed}")
+        return "\n".join(lines)
+
     def _cn_run(*, stage="s2", magnet="90", level="L2", hook="H90", apply=False,
-               has_proof=True, stage_rows=None, exerciser_rows=None, dry_result=(1, True),
-               apply_result="enroll-123", prep_result=("canary-rid-xyz", ["prepared"])):
-        calls: dict = {}
+                has_proof=True, stage_rows=None, exerciser_rows=None, dry_out=None,
+                dry_rc=0, apply_out=None, apply_rc=0, prep_result=("canary-rid-xyz", ["prepared"]),
+                real_prep=False, attio=None):
+        calls: dict = {"dispatch": [], "attio_apply": []}
+        fake_attio = attio if attio is not None else _FakeAttio(enrollments=[
+            _fixture_enrollment("enr-999", "canary-rid-xyz", smartlead_campaign_id="cid-2")])
         real = (_campaign_ids, _provider, _has_approved_magnet_dispatch, _stage_verified_rows,
-               _exerciser_verified_rows, _canary_dry_dispatch, _canary_apply_dispatch,
-               _canary_prepare_person)
+                _exerciser_verified_rows, _run_dispatch, _canary_prepare_person, _attio_client)
         globals()["_campaign_ids"] = lambda env: {n: f"cid-{i}" for i, n
                                                   in enumerate(PROD_CAMPAIGN_NAMES)}
         globals()["_provider"] = lambda env, **k: _FakeProvider()
@@ -4674,84 +4775,147 @@ def selftest() -> list[str]:
         globals()["_stage_verified_rows"] = lambda s: stage_rows or []
         globals()["_exerciser_verified_rows"] = lambda s: exerciser_rows or []
 
-        def _fake_dry(routing, **kw):
-            calls["dry_routing"], calls["dry_kw"] = routing, kw
-            return dry_result
+        def _fake_attio_client(*, apply):
+            calls["attio_apply"].append(apply)
+            return fake_attio
 
-        def _fake_apply(routing, **kw):
-            calls["apply_routing"], calls["apply_kw"] = routing, kw
-            return apply_result
+        def _fake_dispatch(routing, **kw):
+            calls["dispatch"].append((routing, dict(kw)))
+            if kw.get("apply"):
+                return apply_rc, (apply_out if apply_out is not None else _cn_out(apply=True))
+            return dry_rc, (dry_out if dry_out is not None else _cn_out())
 
         def _fake_prep(**kw):
             calls["prep_kw"] = kw
             return prep_result
-        globals()["_canary_dry_dispatch"] = _fake_dry
-        globals()["_canary_apply_dispatch"] = _fake_apply
-        globals()["_canary_prepare_person"] = _fake_prep
+        globals()["_attio_client"] = _fake_attio_client
+        globals()["_run_dispatch"] = _fake_dispatch
+        if not real_prep:
+            globals()["_canary_prepare_person"] = _fake_prep
         try:
             buf = io.StringIO()
             with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
                 rc = cmd_canary(argparse.Namespace(stage=stage, magnet=magnet, level=level,
                                                    hook=hook, apply=apply))
-            return rc, buf.getvalue(), calls
+            return rc, buf.getvalue(), calls, fake_attio
         finally:
             (globals()["_campaign_ids"], globals()["_provider"],
              globals()["_has_approved_magnet_dispatch"], globals()["_stage_verified_rows"],
-             globals()["_exerciser_verified_rows"], globals()["_canary_dry_dispatch"],
-             globals()["_canary_apply_dispatch"], globals()["_canary_prepare_person"]) = real
+             globals()["_exerciser_verified_rows"], globals()["_run_dispatch"],
+             globals()["_canary_prepare_person"], globals()["_attio_client"]) = real
 
-    rc_cn_ok, out_cn_ok, calls_cn_ok = _cn_run(stage_rows=stage_rows_exact)
-    check("cmd_canary dry: prints the frozen 'dry: PER-LEAD 1 would push · 0 other' line",
-          (rc_cn_ok, "dry: PER-LEAD 1 would push · 0 other" in out_cn_ok), (0, True))
-    check("cmd_canary: the routing names the CREATED CANARY PERSON, never the donor "
-         "(F22.7, F26.4 mutation-check target: the one-way-door guard this bug broke)",
-          calls_cn_ok["dry_routing"], {"people": ["canary-rid-xyz"]})
-    check("cmd_canary: creates the canary person from the donor row BEFORE the dry "
-         "dispatch, passing the donor through for render rather than routing to it",
-          calls_cn_ok["prep_kw"]["donor"]["record_id"], "rid-s-exact")
-    check("cmd_canary: the dispatch call carries --batch e2e-s<k>-canary and the label "
-         "e2e-s<k>-canary-dispatch (F26.4 mutation-check target)",
-          calls_cn_ok["dry_kw"], {"batch": "e2e-s2-canary", "label": "e2e-s2-canary-dispatch"})
+    # ---- canary_dispatch_check: the gates parse what dispatch printed.
+    ck_ok = canary_dispatch_check(_cn_out(), returncode=0, apply=False, seed=cn_seed)
+    check("canary_dispatch_check: a real-shaped dry output with only the canary reads "
+          "per_lead 1 · other 0 · addr ok",
+          (ck_ok["ok"], ck_ok["per_lead"], ck_ok["other"], ck_ok["addr_ok"]), (True, 1, 0, True))
+    ck_none = canary_dispatch_check(_cn_out(emails=()), returncode=0, apply=False, seed=cn_seed)
+    check("canary_dispatch_check: no address shown at all is NOT an e2e address (never a "
+          "vacuous pass)", ck_none["addr_ok"], False)
+    ck_other = canary_dispatch_check(_cn_out(routed=3), returncode=0, apply=False, seed=cn_seed)
+    check("canary_dispatch_check: other pushes are parsed from the report's routed count",
+          ck_other["other"], 2)
+    check("canary_dispatch_check: a non-zero exit, a '!!!' line, a read-back pause or an "
+          "unparseable output is never ok",
+          [canary_dispatch_check(_cn_out(apply=True), returncode=1, apply=True, seed=cn_seed)["ok"],
+           canary_dispatch_check(_cn_out(apply=True, bang=True), returncode=0, apply=True,
+                                 seed=cn_seed)["ok"],
+           canary_dispatch_check(_cn_out(apply=True, paused=[{"email": cn_seed, "field": "email_2"}]),
+                                 returncode=0, apply=True, seed=cn_seed)["ok"],
+           canary_dispatch_check(_cn_out(junk=True), returncode=0, apply=False, seed=cn_seed)["ok"]],
+          [False, False, False, False])
+    check("canary_dispatch_check: a send to anyone but the canary's own seed is not addr ok",
+          canary_dispatch_check(_cn_out(emails=("lukaeric+e2e-s2-other@naironapp.com",)),
+                                returncode=0, apply=False, seed=cn_seed)["addr_ok"], False)
+    check("canary_guard: other pushes in the dry dispatch are refused",
+          canary_guard(has_approved_magnet_dispatch=True, donor_found=True, address_is_e2e=True,
+                       push_count=1, other_pushes=1)[0], False)
 
-    rc_cn_noproof, out_cn_noproof, calls_cn_noproof = _cn_run(stage_rows=stage_rows_exact,
-                                                              has_proof=False)
-    check("cmd_canary: refused end to end with no approved magnet dispatch",
-          (rc_cn_noproof, "REFUSED" in out_cn_noproof), (2, True))
-    check("cmd_canary: refuses BEFORE creating a canary person when there is no approved "
-         "magnet dispatch yet (the cheap guards run first, never waste a canary)",
-          "prep_kw" in calls_cn_noproof, False)
-    rc_cn_nodonor, out_cn_nodonor, calls_cn_nodonor = _cn_run(stage_rows=[], exerciser_rows=[])
-    check("cmd_canary: refused end to end with no donor row found",
-          (rc_cn_nodonor, "no donor row found" in out_cn_nodonor), (2, True))
-    check("cmd_canary: refuses BEFORE creating a canary person when no donor is found",
-          "prep_kw" in calls_cn_nodonor, False)
-    rc_cn_push2, out_cn_push2, _ = _cn_run(stage_rows=stage_rows_exact, dry_result=(2, True))
-    check("cmd_canary: refused end to end when the dry dispatch would push 2",
-          (rc_cn_push2, "not exactly 1" in out_cn_push2), (2, True))
-    rc_cn_notaddr, out_cn_notaddr, _ = _cn_run(stage_rows=stage_rows_exact, dry_result=(1, False))
-    check("cmd_canary: refused when the dry dispatch's OWN parsed addresses are not all "
-         "e2e (threaded through, never a hard-coded always-true check)",
-          (rc_cn_notaddr, "not an e2e seed" in out_cn_notaddr), (2, True))
-    rc_cn_noprep, out_cn_noprep, calls_cn_noprep = _cn_run(stage_rows=stage_rows_exact,
-                                                           prep_result=(None, ["(create failed)"]))
-    check("cmd_canary: an empty routing (prep failed, no canary rid) when the canary "
-         "person could not be created, never a crash and never the donor as a fallback",
-          calls_cn_noprep["dry_routing"], {"people": []})
+    # ---- cmd_canary dry: a dry Attio client, nothing written, no dispatch.
+    rc_cn_dry, out_cn_dry, calls_cn_dry, attio_cn_dry = _cn_run(stage_rows=stage_rows_exact,
+                                                                real_prep=True)
+    check("cmd_canary dry: builds a DRY Attio client only (F22.13 guard)",
+          calls_cn_dry["attio_apply"], [False])
+    check("cmd_canary dry: creates and merges nothing in Attio and prints what it would create",
+          (rc_cn_dry, attio_cn_dry.creates, attio_cn_dry.merges,
+           f"would create the canary person {cn_seed}" in out_cn_dry,
+           "DRY RUN: nothing written" in out_cn_dry),
+          (0, [], [], True, True))
+    check("cmd_canary dry: never calls the apply dispatch (nor any dispatch)",
+          calls_cn_dry["dispatch"], [])
+    rc_cn_dry2, _, calls_cn_dry2, _ = _cn_run(stage_rows=stage_rows_exact)
+    check("cmd_canary dry: even with a canary person already found, no dispatch runs",
+          (rc_cn_dry2, [kw.get("apply") for _, kw in calls_cn_dry2["dispatch"]]), (0, []))
 
-    rc_cn_ap, out_cn_ap, calls_cn_ap = _cn_run(stage_rows=stage_rows_exact, apply=True,
-                                               apply_result="enrollment-999")
-    check("cmd_canary --apply: prints the frozen 'canary <email> → <campaign> enrolled "
-         "<id>' line, the seed folding in level and magnet (never reused across canaries)",
-          (rc_cn_ap,
-           f"canary {canary_seed_address('s2', level='L2', magnet_id='90')} → "
-           f"{_campaign_name_for_level('L2')} enrolled enrollment-999" in out_cn_ap),
-          (0, True))
-    check("cmd_canary --apply: the apply dispatch call ALSO carries the same batch/label",
-          calls_cn_ap["apply_kw"], {"batch": "e2e-s2-canary", "label": "e2e-s2-canary-dispatch"})
+    # ---- cmd_canary --apply: dry gate first, then the push, then read-back.
+    rc_cn_ap, out_cn_ap, calls_cn_ap, _ = _cn_run(stage_rows=stage_rows_exact, apply=True)
+    check("cmd_canary --apply: builds a LIVE Attio client", calls_cn_ap["attio_apply"], [True])
+    check("cmd_canary --apply: prints the frozen dry line, then 'canary <email> → <campaign> "
+          "enrolled <id>' with the enrollment read back from Attio",
+          (rc_cn_ap, "dry: PER-LEAD 1 would push · 0 other" in out_cn_ap,
+           f"canary {cn_seed} → {cn_l2} enrolled enr-999" in out_cn_ap),
+          (0, True, True))
+    check("cmd_canary --apply: routes ONLY the created canary person (never the donor), dry "
+          "first then --apply, both with --batch e2e-s2-canary --label e2e-s2-canary-dispatch",
+          calls_cn_ap["dispatch"],
+          [({"people": ["canary-rid-xyz"]}, {"batch": "e2e-s2-canary",
+                                             "label": "e2e-s2-canary-dispatch", "apply": False}),
+           ({"people": ["canary-rid-xyz"]}, {"batch": "e2e-s2-canary",
+                                             "label": "e2e-s2-canary-dispatch", "apply": True})])
+    check("cmd_canary: passes the donor through for render rather than routing to it",
+          calls_cn_ap["prep_kw"]["donor"]["record_id"], "rid-s-exact")
+
+    def _cn_refused(**kw):
+        rc, out, calls, _ = _cn_run(stage_rows=stage_rows_exact, apply=True, **kw)
+        return rc, out, [k.get("apply") for _, k in calls["dispatch"]]
+    for why, kw, needle in (
+            ("would push 2", {"dry_out": _cn_out(emails=(cn_seed, "lukaeric+e2e-s2-x@naironapp.com"))},
+             "not exactly 1"),
+            ("other pushes", {"dry_out": _cn_out(routed=2)}, "other lead(s)"),
+            ("a non-canary address", {"dry_out": _cn_out(emails=("pat@acmepm.com",))},
+             "not an e2e seed"),
+            ("an unparseable dry output", {"dry_out": _cn_out(junk=True)}, "could not parse"),
+            ("a failed dry run", {"dry_rc": 1}, "dispatch exited 1")):
+        rc_r, out_r, applies_r = _cn_refused(**kw)
+        check(f"cmd_canary --apply: refused on {why} in the dry dispatch, and the apply "
+              f"dispatch never runs (the canary apply gate)",
+              (rc_r, needle in out_r, applies_r), (2, True, [False]))
+    rc_cn_bang, out_cn_bang, _, _ = _cn_run(stage_rows=stage_rows_exact, apply=True,
+                                            apply_out=_cn_out(apply=True, bang=True), apply_rc=1)
+    check("cmd_canary --apply: a failed push ('!!!', non-zero exit) is FAILED, exit 1, never "
+          "'enrolled'",
+          (rc_cn_bang, "FAILED: canary push" in out_cn_bang, "enrolled" in out_cn_bang),
+          (1, True, False))
+    rc_cn_pz, out_cn_pz, _, _ = _cn_run(
+        stage_rows=stage_rows_exact, apply=True,
+        apply_out=_cn_out(apply=True, emails=(), paused=[{"email": cn_seed, "field": "email_2"}]))
+    check("cmd_canary --apply: a canary the read-back paused is FAILED, exit 1",
+          (rc_cn_pz, "FAILED" in out_cn_pz), (1, True))
+    rc_cn_noenr, out_cn_noenr, _, _ = _cn_run(stage_rows=stage_rows_exact, apply=True,
+                                              attio=_FakeAttio())
+    check("cmd_canary --apply: pushed but no enrollment read back is FAILED, exit 1",
+          (rc_cn_noenr, "no enrollment" in out_cn_noenr), (1, True))
+    rc_cn_noprep, out_cn_noprep, calls_cn_noprep, _ = _cn_run(
+        stage_rows=stage_rows_exact, apply=True, prep_result=(None, ["(create failed)"]))
+    check("cmd_canary --apply: a canary person that could not be prepared is refused and "
+          "nothing is dispatched (never the donor as a fallback)",
+          (rc_cn_noprep, calls_cn_noprep["dispatch"]), (2, []))
+
+    rc_cn_noproof, out_cn_noproof, calls_cn_noproof, _ = _cn_run(stage_rows=stage_rows_exact,
+                                                                 has_proof=False, apply=True)
+    check("cmd_canary: refused end to end with no approved magnet dispatch, before any "
+          "canary person is prepared",
+          (rc_cn_noproof, "REFUSED" in out_cn_noproof, "prep_kw" in calls_cn_noproof),
+          (2, True, False))
+    rc_cn_nodonor, out_cn_nodonor, calls_cn_nodonor, _ = _cn_run(stage_rows=[], exerciser_rows=[],
+                                                                 apply=True)
+    check("cmd_canary: refused end to end with no donor row found, before any canary person",
+          (rc_cn_nodonor, "no donor row found" in out_cn_nodonor, "prep_kw" in calls_cn_nodonor),
+          (2, True, False))
     check("canary_seed_address: level/magnet fold into the slug so two canaries in the "
-         "same stage never collide on address (F22.7, 'never reused')",
+          "same stage never collide on address (F22.7, 'never reused')",
           len({canary_seed_address("s2", level="L2", magnet_id="90"),
-              canary_seed_address("s2", level="L1", magnet_id="91")}),
+               canary_seed_address("s2", level="L1", magnet_id="91")}),
           2)
 
     stage_rows_magnet_only = [{"record_id": "rid-magnet-only", "pair": "H77x90", "level": "L2"}]
