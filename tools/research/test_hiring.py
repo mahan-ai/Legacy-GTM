@@ -441,7 +441,8 @@ def test_cli_verify_shape() -> None:
                 again = cli.main(['hiring', '--cohort', COHORT, '--label', 'fx-verify', '--fixtures', FIX,
                                   '--today', TODAY, '--apply'])
                 bad_day = cli.main(['hiring', '--cohort', COHORT, '--label', 'x', '--today', '26-10-2026'])
-                no_file = cli.main(['hiring', '--cohort', os.path.join(tmp, 'none.txt'), '--label', 'x'])
+                no_file = cli.main(['hiring', '--cohort', os.path.join(tmp, 'none.txt'), '--label', 'x',
+                                    '--config', YAML])
         finally:
             report_mod.RUNS_DIR = saved
         lines = out.getvalue().splitlines()
@@ -626,6 +627,53 @@ def test_canary_checks() -> None:
         check('HIR-25 the recorded bodies pass', (canary['indeed'], canary['linkedin']), ('ok', 'ok'))
 
 
+def test_signal_off_empty_cohort() -> None:
+    """HIR-26 (F10.5, the digest re-check): `--cohort /dev/null` with the
+    stage 1-2 config (H90/H91 Live, H92 Idea) prints `hiring: off`, reads
+    nothing, writes nothing, spends nothing, exit 0. The window is checked
+    before the cohort, so an empty or unreadable cohort with the signal off
+    is 0 accounts, never an error; with the signal on it still exits 2."""
+    from . import __main__ as cli
+    with tempfile.TemporaryDirectory() as tmp:
+        s12 = config(tmp, builder.test_set_stage_1_2(), 's12.yaml')
+        cfg = oc.load(s12)
+        check('HIR-26 stage 1-2 config', ({h.id: h.status for h in cfg.hooks.values() if h.id in ('H90', 'H91', 'H92')},
+                                          [h.id for h in cfg.hooks.values() if h.live and h.signal == 'hiring']),
+              ({'H90': 'live', 'H91': 'live', 'H92': 'idea'}, []))
+        saved, report_mod.RUNS_DIR = report_mod.RUNS_DIR, os.path.join(tmp, 'runs')
+        class Never:  # building a treg client or an Attio reader fails the test
+            def __init__(self, *a, **k):
+                raise AssertionError('a reader was built')
+            from_env = classmethod(lambda cls, *a, **k: cls())
+        saved_treg, saved_attio = hiring.TregClient, hiring.Attio
+        hiring.TregClient = hiring.Attio = Never
+        try:
+            runs = []
+            for cohort in (os.devnull, os.path.join(tmp, 'none.txt')):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                    code = cli.main(['hiring', '--cohort', cohort, '--label', 'noop-hiring', '--cap-usd', '0.05',
+                                     '--config', s12])
+                runs.append((code, out.getvalue().splitlines()))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                on = cli.main(['hiring', '--cohort', os.devnull, '--label', 'noop-hiring', '--config', YAML])
+        finally:
+            report_mod.RUNS_DIR = saved
+            hiring.TregClient, hiring.Attio = saved_treg, saved_attio
+        for name, (code, lines) in zip(('/dev/null', 'missing file'), runs):
+            check(f'HIR-26 {name} exit 0', code, 0)
+            check(f'HIR-26 {name} off line', lines[0].startswith('hiring: off (no Live sales hook has signal hiring')
+                  and '; 0 accounts, nothing read, nothing written, $0' in lines[0], True)
+            check(f'HIR-26 {name} no estimate, no spend', [x for x in lines if 'estimate' in x or x.startswith('spend')], [])
+        check('HIR-26 nothing written', os.path.exists(os.path.join(tmp, 'runs')), False)
+        check('HIR-26 signal on: an empty cohort is still bad input', on, 2)
+        with contextlib.redirect_stdout(io.StringIO()):
+            code, rep = hiring.run_hiring(cohorts=[os.devnull], label='noop-hiring', config_path=s12,
+                                          runs_directory=os.path.join(tmp, 'runs'))
+        check('HIR-26 ledger balanced with 0 accounts', (code, rep['ledger'].balanced()), (0, True))
+
+
 TESTS = [test_exact_name_match, test_generic_variants_dropped, test_other_company_rows_dropped,
          test_title_rules, test_stale_only, test_indeed_empty_is_unknown, test_canary_failed,
          test_cap_stops_later_accounts, test_signal_off, test_facts_load_and_stay_consistent,
@@ -633,7 +681,7 @@ TESTS = [test_exact_name_match, test_generic_variants_dropped, test_other_compan
          test_treg_refused, test_threads_keep_input_order, test_dry_run, test_cli_verify_shape,
          test_fixtures_are_what_they_say, test_pairs_follow_the_facts, test_window_union,
          test_linkedin_flags, test_vocabulary, test_no_usable_account, test_posted_date_stays_on_its_row,
-         test_canary_checks]
+         test_canary_checks, test_signal_off_empty_cohort]
 
 
 def main() -> int:

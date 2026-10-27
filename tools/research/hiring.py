@@ -244,24 +244,27 @@ def window(config_path: str | None = None) -> tuple[dict | None, str]:
 # ------------------------------------------------------------------ input
 
 
-def read_cohorts(paths: list[str]) -> list[tuple[str, str, str]]:
+def read_cohorts(paths: list[str], *, lenient: bool = False) -> list[tuple[str, str, str]]:
     """[(where, record id, domain)] from pick's cohort files
     (`<record_id>\\t<domain>\\t<domain>` per line; a bare id is fine). Blank
     lines and '#' comments are skipped. InputError when a file is missing or
-    every file is empty."""
+    every file is empty; `lenient` (the signal is off) skips an unreadable
+    file and returns [] for an empty cohort instead."""
     rows = []
     for path in paths:
         try:
             with open(path) as f:
                 lines = f.read().splitlines()
         except OSError as e:
+            if lenient:
+                continue
             raise InputError(f'{path}: cannot read ({e.strerror})') from None
         for n, line in enumerate(lines, start=1):
             if not line.strip() or line.lstrip().startswith('#'):
                 continue
             parts = [p.strip() for p in line.split('\t')]
             rows.append((f'{os.path.basename(path)}:{n}', parts[0], parts[1] if len(parts) > 1 else ''))
-    if not rows:
+    if not rows and not lenient:
         raise InputError(f'no accounts in {", ".join(paths)}')
     return rows
 
@@ -699,17 +702,22 @@ def run_hiring(*, cohorts: list[str], label: str, cap_usd: float = DEFAULT_CAP_U
     directory = runs_directory if runs_directory is not None else report_mod.runs_dir('research')
     label = run_label(label)
     facts_path = facts_path_for(directory, today_d.isoformat(), label)
-    if os.path.exists(facts_path):
-        print(f'[hiring] {_rel(facts_path)} exists: one label, one run (pick a new --label)', file=sys.stderr)
-        return 2, {'error': 'facts file exists'}
-    try:
-        rows = read_cohorts(cohorts)
-    except InputError as e:
-        print(f'[hiring] {e}', file=sys.stderr)
-        return 2, {'error': str(e)}
+    # the window first (F10.5): with the signal off nothing below can fail, so an
+    # empty or unreadable cohort is 0 accounts and an earlier facts file does not matter
     if config_path is None and fixtures_dir and os.path.isfile(os.path.join(fixtures_dir, 'outreach-copy.yaml')):
         config_path = os.path.join(fixtures_dir, 'outreach-copy.yaml')
     win, why = window(config_path)
+    if win is None:
+        rows = read_cohorts(cohorts, lenient=True)
+    else:
+        if os.path.exists(facts_path):
+            print(f'[hiring] {_rel(facts_path)} exists: one label, one run (pick a new --label)', file=sys.stderr)
+            return 2, {'error': 'facts file exists'}
+        try:
+            rows = read_cohorts(cohorts)
+        except InputError as e:
+            print(f'[hiring] {e}', file=sys.stderr)
+            return 2, {'error': str(e)}
 
     ledger = research_ledger()
     stage = ledger.stage(STAGE)
