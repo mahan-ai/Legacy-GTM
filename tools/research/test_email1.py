@@ -187,9 +187,19 @@ def test_prepare_inputs() -> None:
         p = state['people']['p-atrium-l4']
         check('F11.9 company_full and company_short', (p['company_full'], p['company_short']),
               ('Atrium Management Company', 'Atrium'))
-        check('F11.9 campaign_id = campaign_ids[0]', p['campaign_id'], 'cmp-l4')
-        check('F11.9 campaign_name from the allocation row on campaign_row', p['campaign_name'],
-              'sales/Leasing/L4/C-suite/11-250/magnet')
+        # p-atrium-l4 carries 2 campaign ids and p-blue-l2 carries 3: the first one wins
+        check('F11.9 campaign_id = campaign_ids[0], never a later id',
+              {r: x['campaign_id'] for r, x in state['people'].items()},
+              {'p-atrium-l4': 'cmp-l4', 'p-atrium-l3': 'cmp-l3', 'p-blue-l2': 'cmp-l2',
+               'p-oak-l1': 'cmp-l1', 'p-hire-l3': 'cmp-l3'})
+        # the five people sit on allocation rows 30, 31, 32, 33 and 31: each gets its own row's name
+        check('F11.9 campaign_name from each person\'s own allocation row (campaign_row)',
+              {r: x['campaign_name'] for r, x in state['people'].items()},
+              {'p-atrium-l4': 'sales/Leasing/L4/C-suite/11-250/magnet',
+               'p-atrium-l3': 'sales/Leasing/L3/Head/11-250/magnet',
+               'p-blue-l2': 'sales/Leasing/L2/Manager/11-250/magnet',
+               'p-oak-l1': 'sales/Leasing/L1/Agent/11-250/magnet',
+               'p-hire-l3': 'sales/Leasing/L3/Head/11-250/magnet'})
         check('F11.9 empty campaign_ids stops bad_input', stops(res['report'])['p-nocamp'], 'email1:bad_input')
         check('F11.10 top-level batch is the flag, a string', state['batch'], BATCH)
         check('F11.10 people carry prompt_n, never batch',
