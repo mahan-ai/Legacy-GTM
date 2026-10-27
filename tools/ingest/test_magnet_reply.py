@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import types
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace as NS
@@ -1264,11 +1265,43 @@ def test_dev_overlay() -> None:
           and (lead.get("send_vars") or {}).get("_magnet_id") == "91")
 
 
+PROBE0_BODY = b"Email added to the queue, will be sent out soon!"
+
+
+def test_probe0_send_body() -> None:
+    print("PROBE-0 · Smartlead's reply-email-thread 200 body is plain text: the send is a success")
+    real = ra._Fakes.opener
+
+    def plain(self, request, timeout):
+        status, data = real(self, request, timeout)
+        if status == 200 and urllib.parse.urlparse(request.full_url).path.endswith("/reply-email-thread"):
+            return 200, PROBE0_BODY
+        return status, data
+    ra._Fakes.opener = plain
+    try:
+        for label, delay in (("scheduled (+180 s)", 180), ("sent now (delay 0)", 0)):
+            t = make(send_delay_seconds=delay)
+            r = run(t, L4, MAGNET_CID, mout())
+            st = state(t, L4)
+            check(f"{label}: auto-sent on the plain-text 200, counted, magnet registered, no send failure",
+                  r.get("decision") == "auto_sent" and len(send_bodies(t)) == 1
+                  and st.get("auto_sends") == 1 and (st.get("magnet") or {}).get("status") == "needed"
+                  and not logged(t, "send_failed") and not r.get("error"))
+        t = make()
+        with contextlib.redirect_stdout(io.StringIO()):
+            got = t.agent.smartlead.reply(MAGNET_CID, {"email_stats_id": "st-1", "email_body": "<p>x</p>"})
+        check("Smartlead.reply returns the unparsed text instead of raising",
+              isinstance(got, dict) and "Email added to the queue" in str(got.get("_unparsed")))
+    finally:
+        ra._Fakes.opener = real
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
          test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag, test_f16_16_card,
-         test_f16_17_stores, test_f16_19_replay, test_f19_5_no_new_posts, test_dev_overlay]
+         test_f16_17_stores, test_f16_19_replay, test_f19_5_no_new_posts, test_dev_overlay,
+         test_probe0_send_body]
 
 
 def main() -> int:
