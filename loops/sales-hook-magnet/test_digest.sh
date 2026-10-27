@@ -13,9 +13,13 @@
 #   C. the deploy-drift line: a normal PASS, a FAIL-path drift (one
 #      function behind), and a rollback PASS (the prod-0/pre-loop-prod
 #      case) -- all against a local git fixture, never the real repo;
-#   D. 4 mutation tests: each disables one guard in a scratch copy of
+#   D. 5 mutation tests: each disables one guard in a scratch copy of
 #      digest.py and proves the existing fixtures above would have caught
-#      it (the mutated run must disagree with the correct answer);
+#      it (the mutated run must disagree with the correct answer) --
+#      drift sha-equality, drift ancestor check, the WAITING clock
+#      (is_future forced True), the withdrawn skip, and the --quick F21.5
+#      "new failed" digit-run parsing (a substring-'0' regex misreading
+#      '10 new failed' as zero);
 #   E. the DIGEST_DEPTH recursion guard in digest.sh itself.
 set -euo pipefail
 
@@ -145,7 +149,7 @@ T1.7	DS1	repeat	-	echo "nothing bad here"	!bad_pattern_xyz
 T1.8	DS1	repeat	-	echo "bad_pattern_xyz is here"	!bad_pattern_xyz
 T1.9	DS1	repeat	-	echo "unexpected content"	\A\s*\Z
 T1.10	DS1	repeat	-	true	\A\s*\Z
-T1.11	DS1	repeat	-	echo "FAIL: hook_id missing"; exit 1	hook_status: draft
+T1.11	DS1	repeat	-	echo "FAIL: hook_id missing"; exit 1	\b(pass|ok|passed)\b
 T1.12	DS1	repeat	-	echo "1 ok but exiting nonzero"; exit 1	\b(pass|ok|passed)\b
 T1.13	DS1	repeat	-	echo "1 ok"; exit 0	\b(pass|ok|passed)\b
 T1.14	DS1	withdrawn	-	-	-
@@ -243,7 +247,7 @@ echo "$OUT" | grep -qE '^PASS T1\.10' \
   || fail "T1.10 (EMPTY expect, truly empty -> PASS) did not read PASS"
 
 echo "$OUT" | grep -qE '^FAIL T1\.11 FAIL: hook_id missing$' \
-  || fail "T1.11 (exit-1 output that does not match the expected line) did not read FAIL"
+  || fail "T1.11 ('FAIL: hook_id missing' exit-1, TEST_RUNNER_EXPECT word-boundary: 'hook_id' must not spuriously match 'ok') did not read FAIL"
 
 echo "$OUT" | grep -qE '^FAIL T1\.12 exit 1: 1 ok but exiting nonzero$' \
   || fail "T1.12 (TEST_RUNNER_EXPECT content matches but exit 1, exit-code-aware fix) did not read FAIL"
@@ -428,6 +432,50 @@ MUT_OUT_D="$(run_digest "$WD_DIR" "$MUT_D")"
 echo "$MUT_OUT_D" | grep -q 'M4\.1' \
   || fail "mutant 'withdrawn-skip' survived: M4.1 still never appeared with the skip disabled"
 echo "mutant 'withdrawn-skip': caught (disabling it makes the withdrawn row print)"
+
+# ---------------------------------------------------------------------------
+# Part D.5: --quick F21.5 numeric parsing. '_new_failed_from_summary' must
+# anchor on the full digit run, never a '0' substring match (a '10 new
+# failed' report has a trailing '0' that a naive r"(0)\s+new failed"
+# regex would happily match). A fake *-test-all.json report lives under
+# the git fixture's own tools/ingest/runs/ (run_digest's cwd), never the
+# real repo's.
+# ---------------------------------------------------------------------------
+echo "== --quick F21.5: '10 new failed' must read FAIL, not a substring-matched PASS =="
+QUICK_F215="$TMP/quick-f215"
+mkdir -p "$QUICK_F215/evidence"
+printf 'criterion\tds\ttag\tdoor\trecheck\texpect\n' > "$QUICK_F215/digest_checks.tsv"
+printf 'F21.5\tDS2\trepeat\t-\ttrue\tALL GREEN\n' >> "$QUICK_F215/digest_checks.tsv"
+cat > "$QUICK_F215/evidence/F21.5.txt" <<'EOF'
+VERIFY F21.5 · verifier test-agent (not worker W0) · at 2026-01-01T00:00:00Z
+EOF
+echo "$MAIN_SHA  deploy to prod" > "$QUICK_F215/evidence/deploys.txt"
+
+mkdir -p "$GITROOT/tools/ingest/runs"
+REPORT="$GITROOT/tools/ingest/runs/2026-01-01-000000-test-all.json"
+cat > "$REPORT" <<'EOF'
+{"summary": "ALL GREEN: 412 passed, 10 new failed, 3 known (BASE-0 pin) across 9 suites"}
+EOF
+
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+
+QUICK_OUT="$( ( cd "$GITROOT" && DIGEST_LOOP_DIR="$QUICK_F215" PATH="$FAKE_BIN:$PATH" python3 "$DIGEST_PY" --quick ) )"
+echo "$QUICK_OUT" | grep -qE '^FAIL F21\.5 .*10 new failed' \
+  || fail "F21.5 --quick with '10 new failed' in the report must read FAIL (current code, substring-'0' bug fixed)"
+
+MUT_E="$TMP/mut-newfailed.py"
+make_mutant "new-failed-regex" \
+  '    m = re.search(r"(\d+)\s+new failed", summary)' \
+  '    m = re.search(r"(0)\s+new failed", summary)' \
+  "$MUT_E"
+MUT_OUT_E="$( ( cd "$GITROOT" && DIGEST_LOOP_DIR="$QUICK_F215" PATH="$FAKE_BIN:$PATH" python3 "$MUT_E" --quick ) )"
+if echo "$MUT_OUT_E" | grep -qE '^FAIL F21\.5'; then
+  fail "mutant 'new-failed-regex' survived: --quick still read FAIL for '10 new failed' with the substring-'0' regex restored"
+fi
+echo "$MUT_OUT_E" | grep -qE '^PASS F21\.5' \
+  || fail "mutant 'new-failed-regex' produced neither PASS nor FAIL"
+echo "mutant 'new-failed-regex': caught (the substring-'0' regex misreads '10 new failed' as zero new failures)"
 
 # ---------------------------------------------------------------------------
 # Part E: the DIGEST_DEPTH recursion guard in digest.sh itself (F26.2).

@@ -1,6 +1,6 @@
 criterion	ds	tag	door	recheck	expect
 F1.1	DS1	repeat	-	git fetch -q origin && git log origin/main --format='%h %cI %s' -- tools/ingest/call_prep.py | tail -1 && git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/base-sha.txt	^[0-9a-f]{7,40} 20\d\d-\d\d-\d\dT
-F1.2a	DS1	repeat	-	aws lambda get-function --function-name gtm-ingest --query Code.Location --output text | xargs curl -s -o /tmp/ingest.zip && rm -rf /tmp/z && unzip -q /tmp/ingest.zip -d /tmp/z && diff -rq /tmp/z/ingest tools/ingest -x '*.pyc' -x __pycache__ -x runs -x fixtures -x 'test_*'	\A(?:(?!\bdiffer\b)[\s\S])*\Z
+F1.2a	DS1	repeat	-	aws lambda get-function --function-name gtm-ingest --query Code.Location --output text | xargs curl -s -o /tmp/ingest.zip && rm -rf /tmp/z && unzip -q /tmp/ingest.zip -d /tmp/z && diff -rq /tmp/z/ingest tools/ingest -x '*.pyc' -x __pycache__ -x runs -x fixtures -x 'test_*'	\A\s*\Z
 F1.2b	DS1	recorded	-	-	-
 F1.2c	DS1	repeat	-	git diff --name-only main origin/main -- tools/ingest tools/observe.py tools/finder context/reply-agent | grep -v -e /runs/ -e /fixtures/	^(?=[\s\S]*tools/ingest/dispatch\.py)(?=[\s\S]*tools/ingest/icp\.json)(?=[\s\S]*tools/ingest/qualify\.py)(?=[\s\S]*tools/ingest/report\.py)(?=[\s\S]*tools/ingest/size_rule\.py)(?=[\s\S]*tools/observe\.py)(?=[\s\S]*tools/finder/config\.json)
 F1.3	DS1	repeat	-	ls -l $HOME/gtm-hub-rollback/BASE-0/*.zip 2>/dev/null | wc -l; aws s3 ls s3://${INGEST_BUCKET:-gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text)}/rollback/BASE-0/ | wc -l; git ls-tree -r --name-only origin/main loops/sales-hook-magnet | grep -c '\.zip$'	^\s*2\s*$
@@ -37,7 +37,7 @@ F4.4	DS6	repeat	-	grep -rl 1wXhVf7y .cursor/agents context/process/workflows too
 F5.1	DS3	repeat	-	python3 -m tools.ingest.outreach_copy check --s3; echo exit=$?	outreach copy: FRESH oc-[\s\S]*s3 dev: match[\s\S]*s3 prod: match[\s\S]*exit=0
 F5.2	DS3	repeat	-	python3 -m tools.ingest.outreach_copy check; echo exit=$?	\bSTALE\b
 F5.3	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
-F5.4	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_batch.py | tail -1; python3 context/process/workflows/batch-cursor/test_round.py | tail -1	\b(pass|ok|passed)\b
+F5.4	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_batch.py | tail -1 && python3 context/process/workflows/batch-cursor/test_round.py | tail -1	\b(pass|ok|passed)\b
 F5.5	DS2	repeat	-	python3 -m tools.ingest.test_outreach_copy	all outreach_copy tests passed
 F5.6	DS2	repeat	-	python3 -m tools.ingest.test_outreach_copy_cli	all outreach_copy_cli tests passed
 F6.1	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
@@ -116,7 +116,7 @@ F15.4	DS8	repeat	D10	python3 - $CID_L4 $CANARY_E <<'PY'\nimport sys; from tools.
 F15.5	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch	all sales dispatch tests passed
 F15.6	DS7	repeat	D10	python3 -m tools.ingest.report all --kind dispatch --batch $B2	started
 F15.7	DS7	repeat	D10	python3 context/process/workflows/batch/writeback.py $T; PYTHONPATH=. python3 context/process/workflows/batch/batch_log.py verify --day $T	0 mismatch\(es\)
-F15.8	DS2	repeat	-	for m in test_person_vars test_dispatch_cap test_dispatch_scope test_enroll_unconfirmed test_preflight test_review test_ingest test_smartlead test_report; do echo "$m: $(python3 -m tools.ingest.$m 2>&1 | tail -1)"; done; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py | tail -1	\b(pass|ok|passed)\b
+F15.8	DS2	repeat	-	for m in test_person_vars test_dispatch_cap test_dispatch_scope test_enroll_unconfirmed test_preflight test_review test_ingest test_smartlead test_report; do echo "$m: $(python3 -m tools.ingest.$m 2>&1 | tail -1)"; done; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py | tail -1	\A(?=(?:(?!FAIL)[\s\S])*\Z)[\s\S]*\b(pass|ok|passed)\b[\s\S]*\Z
 F15.9	DS2	repeat	-	python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F15.10	DS7	repeat	D10	python3 -m tools.ingest.sales_campaigns readback --batch $B2 --env prod	paused: 0
 F15.11	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch	all sales dispatch tests passed
@@ -182,7 +182,7 @@ F21.4	DS5	repeat	-	ls $HOME/gtm-hub-rollback/*/; aws s3 ls s3://${INGEST_BUCKET}
 F21.5	DS2	repeat	-	python3 -m tools.test_all && python3 -m tools.ingest.test_sales_chain	ALL GREEN: \d+ passed, 0 new failed, \d+ known \(BASE-0 pin\) across \d+ suites
 F21.6	DS2	repeat	-	grep -c '^## Lead magnets' tools/ingest/docs/fast-reply.md	^1$
 F21.7	DS5	repeat	-	bash tools/ingest/deploy/test_deploy_clean.sh	all checks passed
-F21.8	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-ingest-dev --query Environment.Variables.GTM_COMMIT; aws lambda get-function-configuration --function-name gtm-reply-agent-dev --query Environment.Variables.GTM_COMMIT	\"$C\"
+F21.8	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-ingest-dev --query Environment.Variables.GTM_COMMIT; aws lambda get-function-configuration --function-name gtm-reply-agent-dev --query Environment.Variables.GTM_COMMIT	\A\s*"$C"\s*"$C"\s*\Z
 F21.9	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-reply-agent-dev --query '{autosend:Environment.Variables.REPLY_AUTOSEND,magnet:Environment.Variables.MAGNET_REPLY,commit:Environment.Variables.GTM_COMMIT}'; python3 -m tools.ingest.reply_agent thread --env dev --lead $CANARY_E	\"magnet\"
 F21.10	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-reply-agent-dev --query Environment.Variables.MAGNET_REPLY	\"(on|off)\"
 F21.11	DS2	repeat	-	grep -n 'Deploy' tools/ingest/CLAUDE.md	Deploy

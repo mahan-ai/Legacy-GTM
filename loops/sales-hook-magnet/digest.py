@@ -79,11 +79,20 @@ def read_tsv(path):
     """Read digest_checks.tsv, skipping blank lines and '#'-prefixed comment
     lines (e.g. a line citing prd-full's Re-check table for a specific row)
     before csv.DictReader ever sees them, so a comment never becomes a
-    bogus criterion row."""
+    bogus criterion row.
+
+    quoting=csv.QUOTE_NONE: several expect columns are regexes that start
+    or are full of literal '"' characters (F21.3's '"commit":...', F21.8's
+    '\\"$C\\"', etc). csv's default QUOTE_MINIMAL treats '"' as the quote
+    character regardless of delimiter, so a field that happens to start
+    with '"' gets that leading quote silently eaten (and the rest of its
+    quote-balancing logic can mangle the field further) -- a tab-delimited
+    file has no need for '"'-quoting at all, so it is disabled outright.
+    """
     rows = []
     with open(path, newline="") as f:
         lines = [l for l in f if l.strip() and not l.lstrip().startswith("#")]
-    reader = csv.DictReader(lines, delimiter="\t")
+    reader = csv.DictReader(lines, delimiter="\t", quoting=csv.QUOTE_NONE)
     for r in reader:
         rows.append(r)
     return rows
