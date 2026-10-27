@@ -29,7 +29,8 @@ level, company, send_vars, enrollment}` each, merged by email). With
 `DEV_FIXTURES_OVERLAY_KEY` set (the dev reply Lambda only) `load()` merges
 them over the file, an overlay entry replacing a file lead with the same
 email; read through `OVERLAY_READER` (the reply Lambda's S3 store), cached
-60 s. A failed read means the file alone, plus one log line.
+60 s. A failed read means the file alone, plus one log line; the failure
+is cached the same 60 s, so a broken overlay is not re-read on every lookup.
 """
 from __future__ import annotations
 
@@ -123,7 +124,7 @@ def overlay_leads() -> list[dict]:
     except Exception as e:
         print("fastreply " + json.dumps({"kind": "dev_overlay_failed", "key": key,
                                          "error": type(e).__name__}, sort_keys=True), flush=True)
-        return []
+        leads = []   # cached too: a broken overlay is read and logged once per 60 s
     _OVERLAY_CACHE[key] = (now, leads)
     return leads
 

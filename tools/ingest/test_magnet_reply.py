@@ -1244,14 +1244,21 @@ def test_dev_overlay() -> None:
               (ref or {}).get("hook_id") == "H90" and ref.get("magnet_id") == "91" and ref.get("source") == "enrollment")
         dev_fixtures._OVERLAY_CACHE.clear()
 
+        tries: list[str] = []
+
         def broken(key):
+            tries.append(key)
             raise RuntimeError("s3 down")
         dev_fixtures.OVERLAY_READER = broken
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             leads = dev_fixtures.load()
+            dev_fixtures.lookup(seed)
+            dev_fixtures.load()
         check("an unreadable overlay: the file alone, one log line",
               len(leads) == base_count and "dev_overlay_failed" in out.getvalue())
+        check("a failed read is cached 60 s: three lookups, one S3 read, one log line",
+              len(tries) == 1 and out.getvalue().count("dev_overlay_failed") == 1)
     finally:
         if saved[0] is None:
             os.environ.pop(dev_fixtures.OVERLAY_ENV, None)
