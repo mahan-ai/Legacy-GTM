@@ -346,8 +346,8 @@ class FakeDispatch:
     calls: list = []
 
     @staticmethod
-    def dispatch(rs, save, batches, apply, approval, root):
-        FakeDispatch.calls.append(('dispatch', list(batches), apply, approval))
+    def dispatch(rs, save, batches, apply, approval, root, rerun=False):
+        FakeDispatch.calls.append(('dispatch', list(batches), apply, approval, rerun))
         rs['approval'] = {'text': approval, 'at': now(), 'batches': list(batches)}
         rs['dispatch'] = {b: {'status': 'dry' if not apply else 'done'} for b in batches}
         save()
@@ -631,7 +631,7 @@ def test_full_round():
               (1, True, []))
         code, out = call(rp, 'dispatch', '--approval', line, '--batches', f'{L}-b1,b2,b4')
         check('dispatch dry run routed with exactly the named batches (both name forms)', (code, FakeDispatch.calls),
-              (0, [('dispatch', ['b1', 'b2', 'b4'], False, line)]))
+              (0, [('dispatch', ['b1', 'b2', 'b4'], False, line, False)]))
         check('dispatch result saved through save()', sorted(rstate(root)['dispatch']), ['b1', 'b2', 'b4'])
         code, out = call(rp, 'next', '--max-seconds', '2')
         check('approved but not dispatched: next says run dispatch again',
@@ -844,7 +844,16 @@ def test_pick_gets_today_and_accounts_check_pulls_first():
         check('pick.py got --today', f'--today {T}' in pick_line, True)
         check('pick.py got --accounts 10', '--accounts 10' in pick_line, True)
         pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
-        check("check's own step recorded a pull attempt", 'pull' in pf['steps']['check'], True)
+        # step_check runs in a real subprocess (_prepare), so a monkeypatched
+        # git_pull in this process can't be observed there (M6: step_check
+        # never calling git_pull must still fail this test). This fixture's
+        # root has no .git, so a real call to batch.merge_upstream's own
+        # git_pull deterministically returns exactly this string; a mutant
+        # that drops the call would need to hardcode this same value to
+        # survive, which 'pull' in d (the old, trivially-true check) let
+        # through.
+        check("check's own step carries git_pull's real result, not just the key",
+              pf['steps']['check'].get('pull'), 'no git checkout here')
 
 
 def test_hiring_step_runs_only_when_h2_is_live():
@@ -935,7 +944,7 @@ def test_dispatch_pulls_then_reexecs_before_loading_round_dispatch():
         FakeDispatch.calls = []
         code, out = call(rp, 'dispatch', '--approval', line, '--batches', 'b1')
         check('the re-exec\'d process dispatches normally', (code, FakeDispatch.calls),
-              (0, [('dispatch', ['b1'], False, line)]))
+              (0, [('dispatch', ['b1'], False, line, False)]))
 
 
 def test_source_failed_counts_as_a_failed_search():

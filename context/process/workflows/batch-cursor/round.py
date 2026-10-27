@@ -1440,13 +1440,15 @@ def _dispatch_argv(a) -> list[str]:
         argv += ['--approval', a.approval]
     if a.apply:
         argv.append('--apply')
+    if getattr(a, 'rerun', False):
+        argv.append('--rerun')
     return argv
 
 
 def reexec_self(argv: list[str]) -> None:
     """Replaces this process with a fresh one running the same command, so
-    a round_dispatch.py that `git_pull` just updated loads from disk fresh
-    — never the module this process already had in memory before the pull
+    a round_dispatch.py that `git_pull` just updated loads from disk fresh,
+    never the module this process already had in memory before the pull
     (F1.8b: a stale VM must see a just-merged archive refusal). Never
     returns in production; a test patches it instead of actually exec'ing."""
     os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)] + argv)
@@ -1456,6 +1458,12 @@ def cmd_dispatch(a) -> int:
     if not os.environ.get('ROUND_DISPATCH_REEXECED'):
         pulled = git_pull()
         print(f'pull before dispatch: {pulled}')
+        if pulled.startswith('pull failed'):
+            # A stale VM must never dispatch on old code (F1.8b): refuse
+            # rather than re-exec against a checkout that may be missing a
+            # just-merged archive refusal or gate fix.
+            print('REFUSED: dispatch needs a clean pull first; fix the pull and run dispatch again')
+            return 1
         os.environ['ROUND_DISPATCH_REEXECED'] = '1'
         reexec_self(_dispatch_argv(a))
         return 1   # unreachable in prod; reexec_self never returns there
@@ -1479,7 +1487,8 @@ def cmd_dispatch(a) -> int:
         if unknown:
             print(f"REFUSED: no such batch in round {L}: {', '.join(unknown)}")
             return 1
-        code = _lib('round_dispatch').dispatch(rs, _saver(rs), batches, a.apply, a.approval, ROOT)
+        code = _lib('round_dispatch').dispatch(rs, _saver(rs), batches, a.apply, a.approval, ROOT,
+                                               rerun=getattr(a, 'rerun', False))
         save_round(rs)
         print(f'commit: {commit(rs, "dispatch" if a.apply else "dispatch dry run")}')
         return code
@@ -1536,6 +1545,8 @@ def main(argv=None) -> int:
     d.add_argument('--approval')
     d.add_argument('--batches', help="required: exactly the batches Luka approved, e.g. b1,b2,b4")
     d.add_argument('--apply', action='store_true')
+    d.add_argument('--rerun', action='store_true',
+                   help='re-run an already-dispatched batch (a straggler Luka fixed, F23.3)')
     wb = sub.add_parser('writeback')
     wb.add_argument('--apply', action='store_true')
     cm = sub.add_parser('commit')
