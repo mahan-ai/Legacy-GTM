@@ -204,9 +204,10 @@ def cmd_run(stage):
 def main(argv):
     if argv[0] == 'check':
         call_log('check ' + ' '.join(argv[1:]))
-        if '--out' in argv:          # the preflight findings round_report reads
+        if '--out' in argv:          # the preflight findings round_report (and step_hiring) read
             with open(os.path.join(ROOT, argv[argv.index('--out') + 1]), 'w') as f:
                 json.dump({'vendor_health': {'flags': scenario().get('vendor_flags', [])},
+                           'outreach_copy': {'live_hooks': scenario().get('live_hooks', [])},
                            'ready': not scenario().get('check_exit')}, f)
         return int(scenario().get('check_exit', 0))
     if argv[0] == 'init':
@@ -287,6 +288,18 @@ json.dump({}, open(os.path.join(ROOT, f'tools/ingest/runs/{DAY}-{label}-bank.jso
 
 FAKE_SWEEP = COMMON + "log('sweep')\n"
 
+FAKE_HIRING = COMMON + r'''
+args = sys.argv[1:]
+assert args and args[0] == 'hiring', args
+label = args[args.index('--label') + 1]
+log('hiring ' + ' '.join(args[1:]))
+if SC.get('hiring_vendor_failed'):
+    print('!!! VENDOR FAILED: indeed timed out on 3 of 5 accounts')
+if SC.get('hiring_exit'):
+    sys.exit(SC['hiring_exit'])
+json.dump({'facts': []}, open(os.path.join(ROOT, f'tools/research/runs/{DAY}-{label}-facts.json'), 'w'))
+'''
+
 FAKE_BATCH_LOG = COMMON + r'''
 log('batch_log ' + ' '.join(sys.argv[1:]))
 sys.exit(SC.get('batch_log_exit', 0))
@@ -300,7 +313,8 @@ def make_root(scenario: dict | None = None) -> str:
         os.makedirs(os.path.join(root, d), exist_ok=True)
     files = {'fake_batch.py': FAKE_BATCH, 'tools/__init__.py': '', 'tools/ingest/__init__.py': '',
              'tools/ingest/sweep_completed.py': FAKE_SWEEP, 'tools/finder/__init__.py': '',
-             'tools/finder/__main__.py': FAKE_FINDER, 'context/process/workflows/batch/pick.py': FAKE_PICK,
+             'tools/finder/__main__.py': FAKE_FINDER, 'tools/research/__init__.py': '',
+             'tools/research/__main__.py': FAKE_HIRING, 'context/process/workflows/batch/pick.py': FAKE_PICK,
              'context/process/workflows/batch/bank.py': FAKE_BANK, 'fake_find.py': FAKE_FIND,
              'context/process/workflows/batch/batch_log.py': FAKE_BATCH_LOG,
              'context/process/workflows/batch/find.sh': f'#!/bin/bash\nexec "{sys.executable}" "{root}/fake_find.py" "$@"\n',
@@ -829,6 +843,64 @@ def test_pick_gets_today_and_accounts_check_pulls_first():
         check("check's own step recorded a pull attempt", 'pull' in pf['steps']['check'], True)
 
 
+def test_hiring_step_runs_only_when_h2_is_live():
+    """ORC-CUR: step_hiring is skipped ($0) with no Live hiring hook, runs
+    once per round and commits right after (like pick/find/bank) when one
+    is Live, is skipped again on a resume (the facts file is its own
+    lock), and a vendor failure is a red flag on the result, never a
+    PrepError."""
+    with repo({'live_hooks': [{'id': 'H1', 'signal': 'listing'}]}) as (root, rp):
+        init(rp, 'b1,b2')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        for b in ('b1', 'b2'):
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc0-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc1-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc2-com.json'), 'w'))
+        call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('H1 (listing) is not H2: hiring skipped', pf['steps']['hiring'].get('skipped') is not None, True)
+        check('hiring.py never ran', [x for x in calls(root) if x.startswith('hiring')], [])
+    with repo({'live_hooks': [{'id': 'H2', 'signal': 'hiring'}]}) as (root, rp):
+        init(rp, 'b1,b2')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        for b in ('b1', 'b2'):
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc0-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc1-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc2-com.json'), 'w'))
+        call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('H2 (hiring) is Live: hiring ran', pf['steps']['hiring'].get('skipped'), None)
+        check('hiring ran once, cohort per batch, capped and labelled',
+              [x for x in calls(root) if x.startswith('hiring')],
+              [f'hiring --cohort {RUNS}/{D}-{L}-b1-cohort.txt --cohort {RUNS}/{D}-{L}-b2-cohort.txt '
+               f'--label {L}-hiring --cap-usd 0.1 --apply'])
+        check('hiring facts file written', os.path.exists(os.path.join(root, 'tools/research/runs',
+                                                                        f'{day}-{L}-hiring-facts.json')), True)
+        check('committed right after, like pick/find/bank',
+              'hiring done' in open(os.path.join(root, RUNS, f'{D}-{L}-round.log')).read(), True)
+        # a resume: the facts file is its own lock, hiring.py never runs again
+        before = len(calls(root))
+        pf['status'] = 'retry'
+        json.dump(pf, open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json'), 'w'))
+        with contextlib.redirect_stdout(io.StringIO()):
+            rp.cmd_prepare_bg(type('A', (), {'state': f'{RUNS}/{D}-{L}-round-state.json'}))
+        check('no second hiring run', [x for x in calls(root)[before:] if x.startswith('hiring')], [])
+
+
+def test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error():
+    with repo({'live_hooks': [{'id': 'H2', 'signal': 'hiring'}], 'hiring_vendor_failed': True}) as (root, rp):
+        init(rp, 'b1')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-b1-find-b1-acc0-com.json'), 'w'))
+        json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-b1-find-b1-acc1-com.json'), 'w'))
+        json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-b1-find-b1-acc2-com.json'), 'w'))
+        code, out = call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('prepare still finishes (not failed)', pf['status'], 'done')
+        check('the vendor failure is on the step as a red flag',
+              any('VENDOR FAILED' in f for f in pf['steps']['hiring'].get('red_flags') or []), True)
+
+
 def test_source_failed_counts_as_a_failed_search():
     with repo({}) as (root, rp):
         d = os.path.join(root, 'tools/finder/runs')
@@ -1189,7 +1261,8 @@ def test_contract_note():
 TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle_merges_close_finishers,
          test_wave_holders, test_lookups_never_hold_a_wave, test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
          test_init_resume_regenerates_pointers, test_prepare_skips_what_exists,
-         test_pick_gets_today_and_accounts_check_pulls_first, test_source_failed_counts_as_a_failed_search,
+         test_pick_gets_today_and_accounts_check_pulls_first, test_hiring_step_runs_only_when_h2_is_live,
+         test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error, test_source_failed_counts_as_a_failed_search,
          test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
          test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced,

@@ -1259,8 +1259,31 @@ def step_bank(rs: dict) -> dict:
     return {'tail': tail(out, 3)}
 
 
+def step_hiring(rs: dict) -> dict:
+    """SIG-H2, once per round: hiring.py only when a Live sales hook's
+    signal is hiring (read from step_check's own preflight json, never
+    re-read here) and only when this round hasn't already paid for it (a
+    `*-{L}-hiring-facts.json` file is itself the lock, same idiom as
+    step_bank's). A vendor failure is a red flag on the result, never a
+    reason to stop the round (hiring.py itself still exits 0 for one)."""
+    L = rs['label']
+    if glob.glob(os.path.join(ROOT, 'tools/research/runs', f'*-{L}-hiring-facts.json')):
+        return {'skipped': 'a hiring facts file already exists'}
+    pre = readj(preflight_rel(rs)) or {}
+    live_hooks = (pre.get('outreach_copy') or {}).get('live_hooks') or []
+    if not any(h.get('signal') == 'hiring' for h in live_hooks):
+        return {'skipped': 'no Live hiring hook (H2 not Live)'}
+    cmd = ['-m', 'tools.research', 'hiring']
+    for b in rs['batches']:
+        cmd += ['--cohort', cohort_rel(rs, b)]
+    cmd += ['--label', f'{L}-hiring', '--cap-usd', str(round(0.05 * len(rs['batches']), 2)), '--apply']
+    out = prep_sh(rs, py(*cmd), 'hiring')
+    flags = [line.strip() for line in out.splitlines() if 'VENDOR FAILED' in line]
+    return {'tail': tail(out, 4), 'red_flags': flags}
+
+
 PREP_STEPS = (('check', step_check), ('sweep', step_sweep), ('pick', step_pick), ('find', step_find),
-              ('bank', step_bank))
+              ('bank', step_bank), ('hiring', step_hiring))
 
 
 def cmd_prepare_bg(a) -> int:
@@ -1290,7 +1313,7 @@ def cmd_prepare_bg(a) -> int:
             writej(pp, pf)
             steps[name] = dict(fn(rs), status='done', started=t0, at=now(), host=me)
             writej(pp, pf)
-            if name in ('pick', 'find', 'bank'):
+            if name in ('pick', 'find', 'bank', 'hiring'):
                 # the step's files and this record on GitHub first, then the Batches tab
                 log_event(rs, f"{name} done; commit: {sync_point(rs, f'{name} done', background=False)}")
         name, t0 = 'commit', now()
