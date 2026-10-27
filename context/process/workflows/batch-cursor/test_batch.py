@@ -678,8 +678,8 @@ def test_presence_background_read_feeds_f1_and_final_not_p2():
         for label in ('exp-b1-f1', 'exp-b1-r1', 'exp-b1-final'):
             check(f'{label} plan has the presence facts', f'--facts {PRESENCE_FACTS}' in plans.get(label, ''), True)
         check('listing facts still passed too', 'tools/research/runs/r1/facts.json' in plans['exp-b1-f1'], True)
-        openers = [x for x in sim.calls if 'openers prepare' in x]
-        check('openers read listing facts only', bool(openers) and 'presence' not in openers[0], True)
+        email1 = [x for x in sim.calls if 'email1 prepare' in x]
+        check('email1 reads listing facts only, never presence', bool(email1) and 'presence' not in email1[0], True)
         check('it took about the read time, not the 25-min cap', time.time() - t0 < 20, True)
 
 
@@ -807,7 +807,7 @@ def test_given_up_tasks_run_with_what_exists():
         rs_ = lambda kind, n: f'{hk_dir}/responses/{kind}-{n:02d}.json'
         rel_of = lambda p: os.path.relpath(p, root)
         s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pr('identify', 1), pr('identify', 2)]},
-                       'openers': {'run_id': 'o1', 'prompts': [os.path.join(root, 'tools/research/runs/o1/prompts/openers-01.md')]}}
+                       'email1': {'run_id': None, 'prompts': []}}
         batch.save(s)
         sim = Sim(root, s)
         batch.sh_code = sim
@@ -836,18 +836,18 @@ def test_given_up_tasks_run_with_what_exists():
             batch.save(s)
         check('all identify given up -> finish, no ingest', (s['next'], s['tasks'], sim.calls), ('finish', [], []))
         check('noted', any('identify' in n for n in s.get('gave_up_notes', [])), True)
-        # finish: openers and judge all given up -> skipped, render still runs, the summary says so
+        # finish: judge all given up -> skipped, render still runs, the summary says so
         s['writes']['hooks'].pop('skipped')
         s['writes']['hooks']['judge'] = [pr('judge', 1)]
         batch.save(s)
-        gave = [rel_of(pr('judge', 1)), rel_of(s['writes']['openers']['prompts'][0])]
+        gave = [rel_of(pr('judge', 1))]
         with environ(BATCH_GAVE_UP=json.dumps(gave)):
             s = batch.load()
             batch.stage_finish(s)
         joined = ' | '.join(sim.calls)
-        check('no judge or openers ingest', ('ingest judge' in joined, 'openers ingest' in joined), (False, False))
+        check('no judge ingest', 'ingest judge' in joined, False)
         check('render still ran', 'review render' in joined, True)
-        check('summary names the skips', len(s['summary'].get('gave_up') or []), 3)
+        check('summary names the skips', len(s['summary'].get('gave_up') or []), 2)
         with environ(BATCH_GAVE_UP=None):
             try:
                 batch.stage_finish(batch.load())

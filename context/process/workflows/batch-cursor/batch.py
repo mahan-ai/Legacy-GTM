@@ -6,8 +6,9 @@ context/process/workflows/batch/ + batch-to-review-v5.js (Claude Code).
 Why a script: Cursor has no equivalent of Claude Code's Workflow tool, and on
 10-12 the agents that babysat long commands (the email-lookup rounds) returned
 mid-run and killed them in 5 of 7 batches. Here every fixed step is plain code
-and the agent only does what needs judgment: listing research, openers, hook
-research, hook writing, the judge, and the report. Each stage is idempotent,
+and the agent only does what needs judgment: listing research, sales email 1
+(email1-write, email1-verify), hook research, hook writing, the judge, and
+the report. Each stage is idempotent,
 writes its state, and checkpoint-commits this batch's run files, so a lost VM
 loses nothing that was pushed.
 
@@ -27,13 +28,15 @@ Stages, in order (status prints which comes next):
                  -> task: listings
     contact      listings ingest, contact rounds, frozen final plan, last round,
                  coverage; listings prepare for uncovered accounts if any
-                 -> task: listings (round 2) or openers + identify
+                 -> task: listings (round 2) or email1 + identify
     contact2     only after a round-2 listings task: ingest, re-freeze, last round
-                 -> task: openers + identify
-    hooks-write  ingest identify, prepare write  -> task: write (or straight to judge)
-    hooks-judge  ingest write, prepare judge     -> task: judge
-    finish       ingest judge, stamp openers + hooks, render to Attio review,
-                 batch-index row, summary  -> task: report
+                 -> task: email1 + identify
+    hooks-write  ingest identify, prepare write, ingest email1, verify-prepare
+                 -> task: write + verify1 (or straight to judge/finish)
+    hooks-judge  ingest write, prepare judge, verify-ingest email1 -> task: judge
+    finish       ingest judge, stamp hooks, render to Attio review (--vars
+                 the verified email1, if any), batch-index row, summary
+                 -> task: report
 
 Round mode (DESIGN-v3, `init --round`): round.py runs the shared steps once for
 4 batches (one pick, one find.sh, one bank), then 4 of these pipelines run in
@@ -481,8 +484,8 @@ def freeze(s: dict, label: str, facts: list[str]) -> dict:
 
 def plan_facts(s: dict) -> list[str]:
     """Listing facts plus the LinkedIn presence verdicts, for f1, the re-plans
-    and the final plans. Not p2 (it runs before the read) and not the openers
-    (they read listing facts only), as in v5."""
+    and the final plans. Not p2 (it runs before the read) and not email1
+    (it reads listing facts only), as in v5."""
     return s['facts'] + ([s['presence_facts']] if s.get('presence_facts') else [])
 
 
@@ -707,8 +710,17 @@ def presence_collect(s: dict) -> None:
     save(s)
 
 
+def hiring_facts_file(L: str) -> str | None:
+    """The newest `*-{L}-hiring-facts.json` (SIG-H2, run once per round), or
+    None when H2 never ran for this round (no Live hiring hook, or it's
+    off). Sorted lexically: these run files are named `<today>-...`, so the
+    newest sorts last."""
+    hits = sorted(glob.glob(os.path.join(ROOT, 'tools/research/runs', f'*-{L}-hiring-facts.json')))
+    return os.path.relpath(hits[-1], ROOT) if hits else None
+
+
 def prep_writes(s: dict) -> None:
-    D, B, T, f = s['plan_date'], s['B'], s['today'], s['final']
+    D, B, L, T, f = s['plan_date'], s['B'], s['label'], s['today'], s['final']
     facts = s['facts']
     if len(facts) > 1:
         merged = readj(facts[0], {})
@@ -718,13 +730,19 @@ def prep_writes(s: dict) -> None:
     else:
         allf = facts[0] if facts else None
     w = s.setdefault('writes', {})
+    # email1 prepare always runs (idempotent: a restart re-runs it and gets the
+    # same label/run back). Listing facts and this round's hiring facts are
+    # each an optional --facts, never a gate on whether email1 runs at all.
+    e1_cmd = ['-m', 'tools.research', 'email1', 'prepare', '--plan', f['plan'], '--label', f'{B}-email1']
     if allf:
-        out = sh_prepare(s, py('-m', 'tools.research', 'openers', 'prepare', '--facts', allf, '--people',
-                               f['plan'], '--label', f'{B}-openers'))
-        paths = prompt_paths(out)
-        w['openers'] = {'run_id': run_id(out, paths), 'prompts': paths}
-    else:
-        w['openers'] = {'run_id': None, 'prompts': []}
+        e1_cmd += ['--facts', allf]
+    hf = hiring_facts_file(L)
+    if hf:
+        e1_cmd += ['--facts', hf]
+    out = sh_prepare(s, py(*e1_cmd))
+    paths = prompt_paths(out)
+    w['email1'] = {'run_id': run_id(out, paths), 'prompts': paths, 'verify': [], 'ingested': False,
+                   'verified': False, 'skipped': None}
     sh(s, py('-m', 'tools.planner', 'hookable', f['research'], '--out', f['emailable']))
     if readj(f['emailable'], []):
         out = sh_prepare(s, py('-m', 'tools.research', 'prepare', 'identify', '--from', f['emailable'],
@@ -734,10 +752,10 @@ def prep_writes(s: dict) -> None:
     else:
         w['hooks'] = {'run_id': None, 'identify': []}
     s['tasks'] = [t for t in (
-        {'kind': 'openers', 'prompts': w['openers']['prompts']} if w['openers']['prompts'] else None,
+        {'kind': 'email1', 'prompts': w['email1']['prompts']} if w['email1']['prompts'] else None,
         {'kind': 'identify', 'prompts': w['hooks']['identify']} if w['hooks']['identify'] else None,
     ) if t]
-    s['next'] = 'hooks-write' if w['hooks']['identify'] else 'finish'
+    s['next'] = 'hooks-write' if (w['hooks']['identify'] or w['email1']['prompts']) else 'finish'
     save(s)
 
 
@@ -885,52 +903,110 @@ def stage_contact2(s: dict) -> None:
     prep_writes(s)
 
 
-def stage_hooks_write(s: dict) -> None:
+def _hooks_write(s: dict) -> list[dict]:
+    """The old stage_hooks_write body: ingest identify, prepare write. Never
+    touches s['tasks'] / s['next'] — the caller combines this with
+    _email1_to_verify's task. [] with no identify prompts at all (email1
+    alone can now reach this stage)."""
     hk = s['writes']['hooks']
+    if not hk.get('identify'):
+        return []
     rid = hk['run_id']
     files = parseable(s, sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/identify-*.json'))))
     if not files:
         if not all_given_up(hk['identify']):
             raise StageError('no identify responses yet (the identify task is not done)')
-        gave_up_note(s, 'identify: every prompt given up, no hooks this batch (openers and content still go)')
+        gave_up_note(s, 'identify: every prompt given up, no hooks this batch (email1 and content still go)')
         hk.update(write=[], judge=[], skipped='every identify prompt given up')
-        s['tasks'], s['next'] = [], 'finish'
-        return
+        return []
     sh(s, py('-m', 'tools.research', 'ingest', 'identify', *files, '--run', rid))
     out = sh_prepare(s, py('-m', 'tools.research', 'prepare', 'write', '--run', rid))
     paths = prompt_paths(out)
-    s['writes']['hooks']['write'] = paths
-    if paths:
-        s['tasks'] = [{'kind': 'write', 'prompts': paths}]
-        s['next'] = 'hooks-judge'
-    else:
-        s['tasks'] = []
-        s['next'] = 'finish'
-        s['writes']['hooks']['judge'] = []
+    hk['write'] = paths
+    if not paths:
+        hk['judge'] = []
+    return [{'kind': 'write', 'prompts': paths}] if paths else []
 
 
-def stage_hooks_judge(s: dict) -> None:
-    rid = s['writes']['hooks']['run_id']
+def _email1_to_verify(s: dict) -> list[dict]:
+    """Ingests the email1 writer's responses, then `verify-prepare`, giving
+    a `verify1` task. [] with no email1 prompts at all. With no responses
+    yet: StageError, unless every prompt was given up, which is a note, not
+    a failure (podcast/advice/content and LinkedIn still go without it)."""
+    e1 = s['writes'].get('email1') or {}
+    if not e1.get('prompts'):
+        return []
+    rid = e1['run_id']
+    files = parseable(s, sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/email1-*.json'))))
+    if not files:
+        if not all_given_up(e1['prompts']):
+            raise StageError('no email1 responses yet (the email1 task is not done)')
+        gave_up_note(s, 'email1: every prompt given up, no sales email 1 this batch '
+                        '(podcast, advice, content and LinkedIn still go)')
+        e1.update(verify=[], ingested=False, skipped='every email1 prompt given up')
+        return []
+    sh(s, py('-m', 'tools.research', 'email1', 'ingest', *files, '--run', rid))
+    e1['ingested'] = True
+    out = sh_prepare(s, py('-m', 'tools.research', 'email1', 'verify-prepare', '--run', rid))
+    paths = prompt_paths(out)
+    e1['verify'] = paths
+    return [{'kind': 'verify1', 'prompts': paths}] if paths else []
+
+
+def stage_hooks_write(s: dict) -> None:
+    s['tasks'] = _hooks_write(s) + _email1_to_verify(s)
+    s['next'] = 'hooks-judge' if s['tasks'] else 'finish'
+
+
+def _hooks_judge(s: dict) -> list[dict]:
+    """The old stage_hooks_judge body. [] with no write prompts (either none
+    were ever assigned, or identify's give-up already set write=[])."""
+    hk = s['writes']['hooks']
+    if not hk.get('write'):
+        return []
+    rid = hk['run_id']
     files = parseable(s, sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/write-*.json'))))
     if not files:
-        if not all_given_up(s['writes']['hooks'].get('write') or []):
+        if not all_given_up(hk.get('write') or []):
             raise StageError('no write responses yet (the write task is not done)')
         gave_up_note(s, 'write: every prompt given up, no hooks written this batch')
-        s['writes']['hooks']['judge'] = []
-        s['tasks'], s['next'] = [], 'finish'
-        return
+        hk['judge'] = []
+        return []
     sh(s, py('-m', 'tools.research', 'ingest', 'write', *files, '--run', rid))
     out = sh_prepare(s, py('-m', 'tools.research', 'prepare', 'judge', '--run', rid))
     paths = prompt_paths(out)
-    s['writes']['hooks']['judge'] = paths
-    s['tasks'] = [{'kind': 'judge', 'prompts': paths}] if paths else []
+    hk['judge'] = paths
+    return [{'kind': 'judge', 'prompts': paths}] if paths else []
+
+
+def _email1_verified(s: dict) -> list[dict]:
+    """Ingests the verifier's responses (`verify-ingest`); always terminal
+    (never hands back a further subagent task). [] with no verify1 prompts."""
+    e1 = s['writes'].get('email1') or {}
+    if not e1.get('verify'):
+        return []
+    rid = e1['run_id']
+    files = parseable(s, sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/verify1-*.json'))))
+    if not files:
+        if not all_given_up(e1['verify']):
+            raise StageError('no verify1 responses yet (the verify1 task is not done)')
+        gave_up_note(s, 'verify1: every prompt given up, no sales email 1 verified this batch')
+        e1['verified'] = False
+        return []
+    sh(s, py('-m', 'tools.research', 'email1', 'verify-ingest', *files, '--run', rid))
+    e1['verified'] = True
+    return []
+
+
+def stage_hooks_judge(s: dict) -> None:
+    s['tasks'] = _hooks_judge(s) + _email1_verified(s)
     s['next'] = 'finish'
 
 
 def stage_finish(s: dict) -> None:
     D, B, f = s['plan_date'], s['B'], s['final']
     w = s.get('writes') or {}
-    hk, op = w.get('hooks') or {}, w.get('openers') or {}
+    hk, e1 = w.get('hooks') or {}, w.get('email1') or {}
     if hk.get('judge'):
         files = parseable(s, sorted(glob.glob(os.path.join(
             ROOT, f"tools/research/runs/{hk['run_id']}/responses/judge-*.json"))))
@@ -940,18 +1016,16 @@ def stage_finish(s: dict) -> None:
             gave_up_note(s, 'judge: every prompt given up, no hook passed the judge this batch')
         else:
             raise StageError('no judge responses yet (the judge task is not done)')
-    if op.get('run_id') and op.get('prompts'):
-        files = sorted(glob.glob(os.path.join(ROOT, f"tools/research/runs/{op['run_id']}/responses/openers-*.json")))
-        if files:
-            sh(s, py('-m', 'tools.research', 'openers', 'ingest', *files, '--run', op['run_id']))
-            sh(s, py('-m', 'tools.research', 'openers', 'stamp', '--run', op['run_id'], '--apply'))
-        elif all_given_up(op['prompts']):
-            gave_up_note(s, 'openers: every prompt given up, no openers this batch')
-        else:
-            raise StageError('no opener responses yet (the openers task is not done)')
     if hk.get('run_id') and hk.get('identify') and not hk.get('skipped'):
         sh(s, py('-m', 'tools.research', 'stamp', '--run', hk['run_id'], '--apply'))
-    out = sh(s, py('-m', 'tools.ingest.review', 'render', f['routing'], '--label', f'{B}-review', '--apply'))
+    render_args = ['-m', 'tools.ingest.review', 'render', f['routing'], '--label', f'{B}-review', '--apply']
+    verified_vars = None
+    if e1.get('run_id'):
+        cand = f"tools/research/runs/{e1['run_id']}-email1-verified.json"
+        if os.path.exists(os.path.join(ROOT, cand)):
+            verified_vars = cand
+            render_args += ['--vars', cand]
+    out = sh(s, py(*render_args))
     if s.get('linkedin') and not s.get('linkedin_queued'):
         # The judge's pass is LinkedIn's approval (Luka 10-09); the script needs
         # this batch's hooks run. Once only: a re-run of finish must not re-queue.
@@ -969,6 +1043,11 @@ def stage_finish(s: dict) -> None:
         'with_email': sum(1 for p in fp.get('picks') or [] if p.get('email')),
         'contact_spend_usd': s['contact']['spend'], 'contact_rounds': s['contact']['rounds'],
         'review_render_tail': '\n'.join(out.strip().splitlines()[-12:]),
+    }
+    s['summary']['email1'] = {
+        'prompts': len(e1.get('prompts') or []), 'ingested': bool(e1.get('ingested')),
+        'verified': bool(e1.get('verified')), 'skipped': e1.get('skipped'),
+        'vars_applied': verified_vars,
     }
     if s.get('gave_up_notes'):
         s['summary']['gave_up'] = s['gave_up_notes']
