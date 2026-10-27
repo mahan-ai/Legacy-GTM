@@ -355,6 +355,81 @@ def test_lane_counting():
           {'Email:sales': 2, 'LinkedIn:podcast': 1, 'Email:podcast': 1})
 
 
+def test_fetch_enrollments_excludes_canary():
+    print("fetch_enrollments drops the canary company (CONTEXT.md 3.14, F22, F22.11): "
+          "\"canaries never inflate the north star\"")
+
+    def enr_row(rid, *, person, company=None, at='2026-10-14T10:00:00Z'):
+        v = {'enrolled_date': [{'value': '2026-10-14'}], 'channel': [{'option': {'title': 'Email'}}],
+             'campaign_name': [{'value': 'sales/Leasing/L4/C-suite/11-250/magnet'}],
+             'person': [{'target_record_id': person}]}
+        if company is not None:
+            v['company'] = [{'target_record_id': company}]
+        return {'id': {'record_id': rid}, 'created_at': at, 'values': v}
+
+    def company(cid, name):
+        return {'id': {'record_id': cid}, 'values': {'name': [{'value': name}]}}
+
+    raw = [enr_row('e1', person='p-real', company='c-real'),
+           enr_row('e2', person='p-canary', company='c-canary'),
+           enr_row('e3', person='p-no-company')]      # no company ref at all: never dropped on that account
+    companies = {'c-real': company('c-real', 'Atrium'), 'c-canary': company('c-canary', bl.CANARY_COMPANY_NAME)}
+
+    class FakeAttio:
+        def __init__(self):
+            self.by_ids_calls = []
+
+        def query(self, obj, flt):
+            assert obj == 'campaign_enrollments' and flt == {'enrolled_date': {'$gte': '2026-10-14'}}
+            return list(raw)
+
+        def by_ids(self, obj, ids):
+            self.by_ids_calls.append((obj, sorted(ids)))
+            assert obj == 'companies'
+            return {cid: companies[cid] for cid in ids if cid in companies}
+
+    a = FakeAttio()
+    enr = bl.fetch_enrollments(date(2026, 10, 14), a)
+    check('the canary enrollment is dropped; the real one and the one with no company stay',
+          sorted(e['person'] for e in enr), ['p-no-company', 'p-real'])
+    check('one by_ids(companies, ...) call, for exactly the two company ids seen',
+          a.by_ids_calls, [('companies', ['c-canary', 'c-real'])])
+
+    class NoByIdsAttio:
+        """A client with no `by_ids` at all (test_lane_counting's FakeAttio is
+        one): fetch_enrollments must never call it when no enrollment carries
+        a company ref, or every pre-canary caller would break."""
+
+        def query(self, obj, flt):
+            return [enr_row('e1', person='p1')]       # no company ref
+    check('no company refs at all: by_ids is never called, nothing dropped',
+          [e['person'] for e in bl.fetch_enrollments(date(2026, 10, 14), NoByIdsAttio())], ['p1'])
+
+
+def test_preferred_report_by_started_not_filename():
+    print("_preferred: the newest report by its own started time (report.newest's rule), never by filename or mtime")
+    docs = {'tools/ingest/runs/2026-10-14-b1-review.json': {'applied': True, 'started': '2026-10-14T09:00:00Z',
+                                                             'v': 'old'},
+            'tools/ingest/runs/2026-10-14-b1-review-2.json': {'applied': True, 'started': '2026-10-14T08:00:00Z',
+                                                               'v': 'earlier, but a "-2" filename'}}
+    check('a later-looking filename (-2) with an earlier started time loses to the real newest',
+          bl._preferred(list(docs), docs)['v'], 'old')
+    docs2 = {'tools/ingest/runs/2026-10-14-b1-dispatch-dry.json': {'applied': False,
+                                                                   'started': '2026-10-14T10:00:00Z', 'v': 'dry'},
+             'tools/ingest/runs/2026-10-14-b1-dispatch.json': {'applied': True,
+                                                                'started': '2026-10-14T09:00:00Z', 'v': 'applied'}}
+    check('an applied report wins over a dry one even when the dry one is newer',
+          bl._preferred(list(docs2), docs2)['v'], 'applied')
+    check('no candidates at all: None', bl._preferred([], {}), None)
+    check('every candidate unreadable (never loaded into docs): None', bl._preferred(['x.json'], {}), None)
+    docs3 = {'a.json': {'applied': True, 'v': 'no started'},
+             'b.json': {'applied': True, 'started': '2026-10-14T09:00:00Z', 'v': 'has started'}}
+    check('a report missing started sorts as the oldest (never crashes)',
+          bl._preferred(list(docs3), docs3)['v'], 'has started')
+    check('only dry reports exist (none applied): the dry fallback still works, newest by started',
+          bl._preferred(list(docs2), {k: {**v, 'applied': False} for k, v in docs2.items()})['v'], 'dry')
+
+
 def test_statuses_and_numbers():
     print('statuses and numbers from the run files')
     root = make_repo()
@@ -1313,6 +1388,33 @@ def test_claude_code_lifecycle():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def test_email1_progress_combines_with_hooks():
+    print('Writing emails: email1 (sales) and hooks (podcast/advice/LinkedIn) run in parallel, one combined '
+          'written/total (ORC-CC, F12)')
+    root = tempfile.mkdtemp(prefix='batch-log-email1-')
+    P, R = 'tools/planner/runs', 'tools/research/runs'
+    B = 'loop-z2-b1'
+    t0 = datetime(2026, 10, 15, 9, 0)
+    try:
+        w(root, f'{P}/{PD}-{B}-cohort.txt', text='A1\tda1.com\tda1.com\n', mtime=t0)
+        w(root, f'{P}/{PD}-{B}-final-plan.json',
+          {'picks': [{'record_id': f'p{i}', 'email': 'x@y.z'} for i in range(4)]}, mtime=t0)
+        w(root, f'{P}/{PD}-{B}-final-routing.json', {'people': ['p0', 'p1', 'p2', 'p3']}, mtime=t0)
+        check('frozen, nothing written yet', stage_row(root, B), ('Writing emails', ''))
+        w(root, f'{R}/{TD}-{B}-email1/state.json', {'batch': B, 'people': {
+            'p0': {'status': 'verified'}, 'p1': {'status': 'written'}, 'p2': {'status': 'prompted'}}}, mtime=t0)
+        os.utime(os.path.join(root, f'{R}/{TD}-{B}-email1'), (ts(t0), ts(t0)))
+        check('email1 alone: verified and written count as done, prompted does not (3 total)',
+              stage_row(root, B), ('Writing emails', '2 of 3 written'))
+        w(root, f'{R}/{TD}-{B}-hooks/state.json', {'people': {
+            'a': {'status': 'stamped'}, 'b': {'status': 'tiered'}}}, mtime=t0)
+        os.utime(os.path.join(root, f'{R}/{TD}-{B}-hooks'), (ts(t0), ts(t0)))
+        check('email1 and hooks combine into one written/total, never two progress lines',
+              stage_row(root, B), ('Writing emails', '3 of 5 written'))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def test_cursor_lifecycle():
     print('Cursor batch: the state files win over the files; Failed from a stage, a dispatch, a prepare')
     root = tempfile.mkdtemp(prefix='batch-log-cu-')
@@ -1953,14 +2055,15 @@ def test_e_formulas_by_header():
 
 
 if __name__ == '__main__':
-    for t in [test_lane_counting, test_statuses_and_numbers, test_attribution_rows,
+    for t in [test_lane_counting, test_fetch_enrollments_excludes_canary, test_preferred_report_by_started_not_filename,
+              test_statuses_and_numbers, test_attribution_rows,
               test_setup_seed_formulas_and_rerun, test_adjust_persists, test_failures_and_interval,
               test_dates_are_real_dates, test_narrow_grid, test_same_rows_on_a_fresh_clone, test_attribution_by_dispatch_window,
               test_dry_dispatch_note, test_future_day_kept, test_adjustments_never_lost,
               test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through,
               test_people_found_by_membership, test_not_sent_and_spend_fixes, test_daily_tab,
               test_daily_never_breaks_batches, test_conversations_match_north_star, test_fixed_zone,
-              test_claude_code_lifecycle, test_cursor_lifecycle,
+              test_claude_code_lifecycle, test_email1_progress_combines_with_hooks, test_cursor_lifecycle,
               test_stage_of_pure, test_trailing_sync, test_throttle_on_attempt, test_merge_across_machines,
               test_archived_batches, test_merge_keeps_tab_status_over_fallback_sent, test_nits, test_e_formulas_by_header]:
         t()

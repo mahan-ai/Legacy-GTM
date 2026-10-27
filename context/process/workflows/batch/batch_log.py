@@ -246,6 +246,7 @@ MAX_ROUNDS = 6                                    # email rounds (contact_driver
 # Cursor batch.py stage -> stage number; prepare is left to the files (1-3).
 CURSOR_STAGE = {'contact': 4, 'contact2': 4, 'hooks-write': 5, 'hooks-judge': 5, 'finish': 5}
 HOOK_DONE = ('written', 'judged', 'stamped', 'stopped')   # a hooks state.json person that is done
+EMAIL1_DONE = ('written', 'verified', 'stopped')  # an email1 state.json person that is done (CONTEXT.md 3.8)
 
 
 def _stamp(ts: float) -> str:
@@ -311,8 +312,8 @@ def stage_of(ev: dict, now_ts: float) -> tuple[str, str, float | None]:
 
     ev: picking (the candidates file names it), cohort, accounts,
     accounts_done, bank_ended, contact_round, max_rounds, frozen (final
-    plan), picks, written (hooks people done), hooks_total (the hooks
-    state's people), rendered (an applied review, None = no review yet),
+    plan), picks, written (hooks plus email1 people done), hooks_total (the
+    hooks plus email1 states' people), rendered (an applied review, None = no review yet),
     approved (an approved marker with approved > 0, or a Cursor dispatch
     past the approval: approved_at, gate, dispatching, done),
     dispatch_started (a dispatch dry run before an apply, or an applied
@@ -672,11 +673,18 @@ def _mtime(root, rel) -> float | None:
 
 
 def _preferred(paths: list[str], docs: dict) -> dict | None:
-    """The applied report wins over a dry one, else the latest filename."""
-    have = [p for p in sorted(paths) if isinstance(docs.get(p), dict)]
+    """The applied report wins over a dry one; among those, the newest by
+    its own `started` (report.newest's rule: never by filename or mtime,
+    which a fresh clone or a retry's `-retry`/`-2` suffix can reorder). The
+    path is the final tiebreak, only for an exact-same `started` or a report
+    with none to read."""
+    have = [p for p in paths if isinstance(docs.get(p), dict)]
     applied = [p for p in have if docs[p].get('applied') is True]
-    pick = (applied or have)
-    return docs[pick[-1]] if pick else None
+    pick = applied or have
+    if not pick:
+        return None
+    newest = max(pick, key=lambda p: (_epoch(docs[p].get('started')) or 0.0, p))
+    return docs[newest]
 
 
 def batch_accounts(root: str, b: dict) -> dict[str, set[str]]:
@@ -795,6 +803,12 @@ def batch_numbers(root: str, b: dict, found=None, ctx=None) -> dict:
     hooks = load([f'{f}/state.json' for f in files if f.startswith('tools/research/runs/')
                   and re.search(rf'-{re.escape(name)}-hooks[^/]*$', f)
                   and os.path.isdir(os.path.join(root, f))])
+    # Sales hook x magnet (ORC-CC, F12): email1's own state.json, read the
+    # same way as hooks' (a separate run dir, `prompted/written/verified/
+    # stopped`), so "Writing emails" counts the sales lane too.
+    email1s = load([f'{f}/state.json' for f in files if f.startswith('tools/research/runs/')
+                    and re.search(rf'-{re.escape(name)}-email1[^/]*$', f)
+                    and os.path.isdir(os.path.join(root, f))])
 
     accounts = None
     if b.get('cohort'):
@@ -895,7 +909,8 @@ def batch_numbers(root: str, b: dict, found=None, ctx=None) -> dict:
     if not stamps and b['files']:
         stamps.append(max(b['files'].values()))
     ev = batch_evidence(root, b, j, ctx or {}, files=files, accounts=accounts, picks=picks, plans=plans,
-                        reviews=reviews, dispatches=dispatches, applied=applied, hooks=hooks, stamps=stamps)
+                        reviews=reviews, dispatches=dispatches, applied=applied, hooks=hooks, email1s=email1s,
+                        stamps=stamps)
     return {'accounts': accounts, 'people': people, 'picks': picks, 'with_email': with_email, 'bench': bench,
             'in_review': in_review, 'spend': spend, 'notes': notes,
             'review_holds': review_holds, 'pick_accounts': pick_accounts,
@@ -906,7 +921,7 @@ def batch_numbers(root: str, b: dict, found=None, ctx=None) -> dict:
 
 
 def batch_evidence(root: str, b: dict, j: dict, ctx: dict, *, files, accounts, picks, plans, reviews,
-                   dispatches, applied, hooks, stamps) -> dict:
+                   dispatches, applied, hooks, email1s=(), stamps) -> dict:
     """The stage_of() evidence of one batch (everything but its Attio sends,
     which _collect adds). `j` = the batch's loaded run files; `ctx` =
     round_context() plus 'covered' (finder_people). Read-only, never raises
@@ -993,7 +1008,11 @@ def batch_evidence(root: str, b: dict, j: dict, ctx: dict, *, files, accounts, p
     for f in files:
         if f.startswith('tools/finder/runs/') and f.endswith('-contact-finds.jsonl'):
             add(local_time(f))
-    # Writing emails: the hooks state.json people that are done, of picks
+    # Writing emails: the hooks state.json people that are done, of picks,
+    # plus email1's own (sales) people that are done, of its own total
+    # (ORC-CC, F12): the writer/verifier pair runs in parallel with the
+    # hooks pipeline in the same Write phase, so one combined count, never
+    # two separate progress lines for the same stage.
     people = {}
     for p in sorted(hooks):
         for key, v in ((j.get(p) or {}).get('people') or {}).items():
@@ -1001,8 +1020,22 @@ def batch_evidence(root: str, b: dict, j: dict, ctx: dict, *, files, accounts, p
                 people[key] = v.get('status')
     for p in hooks:
         add(local_time(p))
+    email1_people = {}
+    for p in sorted(email1s):
+        for key, v in ((j.get(p) or {}).get('people') or {}).items():
+            if isinstance(v, dict):
+                email1_people[key] = v.get('status')
+    for p in email1s:
+        add(local_time(p))
     written = sum(1 for s in people.values() if s in HOOK_DONE) if people else None
     hooks_total = len(people) or None
+    email1_written = sum(1 for s in email1_people.values() if s in EMAIL1_DONE) if email1_people else None
+    email1_total = len(email1_people) or None
+    if written is None and email1_written is None:
+        written = hooks_total = None
+    else:
+        written = (written or 0) + (email1_written or 0)
+        hooks_total = (hooks_total or 0) + (email1_total or 0)
     # Waiting for you: an applied review (it is in Attio), else the index row
     rendered = None
     rev_docs = [p for p in reviews if (j.get(p) or {}).get('applied') is True]
@@ -1130,13 +1163,35 @@ def _cursor_failure(root, logs) -> str | None:
 
 # -------------------------------------------------------------------- truth
 
+# Sales hook x magnet canaries (CONTEXT.md 3.14, F22, F22.11): "canaries
+# never inflate the north star." The one canary company's name, copied
+# rather than imported from tools.ingest.canary, the same "copy, never
+# import" pattern tools.planner.daily_review's own CANARY_COMPANY_NAME (and
+# models.MAGNET_USE_CASE) uses, so this file never grows a dependency on a
+# module another wave owns.
+CANARY_COMPANY_NAME = 'Nairon E2E Canary'
+
+
+def _ref(record: dict, slug: str) -> str | None:
+    v = (record.get('values') or {}).get(slug) or []
+    return v[0].get('target_record_id') if v and isinstance(v[0], dict) else None
+
+
 def fetch_enrollments(since: date, attio=None) -> list[dict]:
     """Every campaign_enrollment with enrolled_date >= since (one Attio read,
-    the same filter writeback.py uses), normalised."""
+    the same filter writeback.py uses), normalised. F22.11: an enrollment at
+    the canary company is dropped here, never counted, so a canary send
+    never inflates the Batches tab's Sent lanes or the Daily tab's People
+    contacted / New conversations (both read from this)."""
     from tools.ingest.attio import Attio
     attio = attio or Attio(dry_run=True)
+    recs = attio.query('campaign_enrollments', {'enrolled_date': {'$gte': since.isoformat()}})
+    company_ids = {cid for cid in (_ref(e, 'company') for e in recs) if cid}
+    companies = attio.by_ids('companies', company_ids) if company_ids else {}
     out = []
-    for e in attio.query('campaign_enrollments', {'enrolled_date': {'$gte': since.isoformat()}}):
+    for e in recs:
+        if Attio.value(companies.get(_ref(e, 'company'), {}), 'name') == CANARY_COMPANY_NAME:
+            continue
         day = str(Attio.value(e, 'enrolled_date') or '')[:10]
         try:
             d = date.fromisoformat(day)
