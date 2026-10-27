@@ -9,3 +9,5 @@ W0d digest.sh (F26.1) | FAIL | ae048d48 | verifier: loose expect regexes give fa
 Wave 1 W1 W2 W4 W5 W6 W7 | FAIL (never reached a verifier) | none (partial work uncommitted in ../gtm-hub-W*) | all 6 builders killed by the 3-min stall watchdog 6x each: Mac on battery kept suspending; coordinator brief also allowed 10-min commands. Fixed in shm-wave-v2.js (resume from disk, commit per deliverable, <90 s per call)
 PROBE-0 | 1 PASS, 2 partial, 3 PASS, 4 pending D14, 5 PASS | evidence/PROBE-0.md | paused Google leads' reply webhooks fired ~59 min late (window 15 min)
 ## BLOCKED: waiting on Luka for D14 (+ machine awake) — see conversation 2026-10-27 ~05:10 UTC
+PROBE-0 lines 2 and 4-outbound | PASS | evidence/PROBE-0.md (dev_relay http 200; both outbound in-thread) | -
+Wave 1 relaunch on shm-wave-v2.js (restart-safe) + W0d rerun | running | wf_abf29c73-8f1, wf_be38f4c1-86b | -
