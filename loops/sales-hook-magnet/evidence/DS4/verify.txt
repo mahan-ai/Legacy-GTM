@@ -1,0 +1,21 @@
+VERIFY DS4 · two fresh read-only verifier agents (did not do the work)
+A) DS3+DS4 live-state verifier, 2026-10-27 ~18:40-18:50Z — DS4 checks PASS:
+ 10 schema apply (dry) "no_changes": true; magnet_list schema {'list': 'present', 'created': [], ...} list_id 0a68ef67
+ 11 inspect --env prod: 4 magnet campaigns 4253751/4253753/4253755/4253758 DRAFT(ED), delays [3, 5, 0], subjects ["{{subject_1}}","",""], bodies ["{{email_1}}","{{email_2}}","{{email_3}}"], senders 136 (diff vs 4086413: 2), bcc crm@naironai.com, plain_text True, tracking off, windows 10:00/10:05/10:10/10:15-18:00 America/Detroit Mon-Fri; every other GET /campaigns field equals 4086413 (add_unsubscribe_tag true, unsubscribe_text null); 136 vs 138 CONFIRMED: the 2 missing boxes are naironpartners.com at warmup_reputation 89% < 90% (shared pool rule)
+ 12 inspect --legacy byte-identical to evidence/INT-1/inspect-before.txt: 4 legacy PAUSED, 0 in sequence
+ 13 rows (dry): REFUSED already on the tab; Campaigns rows 69-72 Planning, required vars subject_1, email_1, email_2, email_3, ids filled, shares 50/90/70/70; legacy rows 2,3,7,9,11 unchanged
+ 14 dev READBACK: unpush seed keys 4 all equal; rb keys 4 equal
+ 15 cursor-oct23a: dispatch + approve REFUSED archived exit 2; reject dry 'would clear 0', read-back none (b2 keeps 2 Luka-rejected); unqueue dry Email 0 of n / LinkedIn 0 of n; round state {} None; held back 0
+ Coordinator-run (pasted in session): activate --campaign-id 999999999 --apply -> "REFUSED: campaign 999999999 not found", exit 2 (after W5h)
+B) DS4 open-items verifier, 2026-10-27 ~20:45Z — PASS:
+ F14.6: campaign 4253789 3 steps delay 0/0/0; smoke lead SENT seq1 18:19:34Z, seq2 20:02:37Z, seq3 20:38:04Z; InboxKit: 3 messages, threadId 1a17e96d20aaa669 (= step 1), steps 2-3 "RE: Quick one on leasing calls" quoting the earlier ones; text parts: no "<p", no "{{", no em dash, no "&lt;"; each body equals its pushed field; readback keys 4 all equal
+ F15.11 dev leg: readback-check 4253795 ACTIVE ~18:48:52Z-19:33Z; rb2 (forced mismatch, created 18:49:05Z) PAUSED, 0 history; control rb SENT 18:52:17Z, 19:26:57Z, REPLY 19:32:29Z, on-it SENT 19:36:49Z
+Coordinator render-test output for rb2 (session, 18:49:11Z):
+  render-test: pushed lukaeric+e2e-d1-rb2@naironapp.com to dev-e2e/sales/readback-check (4253795)
+  lukaeric+e2e-d1-rb2@naironapp.com · dev-e2e/sales/readback-check · keys 4 · subject equal · email_1 equal · email_2 differs · email_3 equal · _keys none · luka_edit: no
+  PER-LEAD paused 1
+  lukaeric+e2e-d1-rb2@naironapp.com: status PAUSED
+  dev-e2e/sales/readback-check: left read-back-paused
+F15.9 dev leg (session): unpush 'deleting (removed)' (first run crashed after the DELETE landed -> W5i fix, rerun clean), re-push, 'fixed and read back equal', READBACK keys 4 all equal
+Deviations accepted: readback-check needed `activate --env dev` (campaigns --env dev creates DRAFTED); render-test prints no 'push:readback_paused' string; senders 136 not 138 (pool rule).
+Verdict: DS4 PASS.
