@@ -517,7 +517,8 @@ def company_matches(a: str | None, b: str | None) -> bool:
 # ───────────────────────────────────────────── banking Y on Approve (Attio)
 
 def bank_referral(attio, rec: dict, *, campaign_id: str, campaign_name: str,
-                  smartlead_lead_id: str | None, today: str, previous: dict | None = None) -> dict:
+                  smartlead_lead_id: str | None, today: str, previous: dict | None = None,
+                  magnet_ref: dict | None = None) -> dict:
     """On Approve (REFERRAL_ATTIO_WRITES=on): Y goes into Attio through the
     batch pipeline's own banking code (`resolve.Resolver` by email first,
     then `write.Writer.write_row`, fill-blank merges), linked to X's company
@@ -527,7 +528,19 @@ def bank_referral(attio, rec: dict, *, campaign_id: str, campaign_name: str,
     email_sent and replies resolve; and a note on Y and on X. Existing
     options only (found_via is free text). Idempotent: Y resolved by email,
     the enrollment looked up before it is created, notes already posted
-    (`previous`) are skipped."""
+    (`previous`) are skipped.
+
+    `magnet_ref` (F16.10, CONTEXT.md §3.14): when a referral card comes
+    from a thread that has one (W6's call site resolves it from the
+    thread's own `magnet_ref` and passes it here; this module never reads
+    S3 or a thread file itself), X's `hook_id`, `magnet_id` and
+    `config_version` are copied onto Y's freshly created enrollment,
+    never onto one that already existed (`existing`, above), since those
+    three are DS-2's create-only Attio fields and an existing enrollment
+    was created (with or without them) by whatever pushed it first. A
+    missing or incomplete `magnet_ref` (any of the three keys absent or
+    blank) carries nothing; it is never an error, since most referrals
+    come from a plain reply, not a magnet thread."""
     from . import enrich
     from .attio import Attio
     from .normalize import Row
@@ -588,6 +601,8 @@ def bank_referral(attio, rec: dict, *, campaign_id: str, campaign_name: str,
         if existing:
             done["enrollment"] = Attio.record_id(existing[0])
         else:
+            ref_ids = {k: str(magnet_ref[k]) for k in ("hook_id", "magnet_id", "config_version")
+                      if magnet_ref and str(magnet_ref.get(k) or "").strip()}
             created = attio.create("campaign_enrollments", {
                 "name": f"{full or y_email} \u2014 {campaign_name or campaign_id}",
                 "person": [{"target_object": "people", "target_record_id": pid}],
@@ -597,7 +612,7 @@ def bank_referral(attio, rec: dict, *, campaign_id: str, campaign_name: str,
                 "smartlead_campaign_id": str(campaign_id),
                 **({"smartlead_lead_id": str(smartlead_lead_id)} if smartlead_lead_id else {}),
                 "provider": "smartlead", "enrolled_date": today, "outcome": "Active",
-                "channel": "Email"})
+                "channel": "Email", **ref_ids})
             done["enrollment"] = Attio.record_id(created["data"]) if created else None
             done["enrollment_created"] = bool(created)
     x = rec.get("x_name") or rec.get("x_email")
@@ -1124,6 +1139,47 @@ def selftest() -> list[str]:
           == "<p>Line one.</p><p>Line two &amp; &lt;more&gt;.</p>")
     check("to_field('text') is untouched by the delegation (still raw)",
           to_field(sample, "text") == sample)
+
+    # F16.10 (2026-10-26): bank_referral carries X's hook_id/magnet_id/
+    # config_version onto Y's freshly created enrollment when W6's call
+    # site passes magnet_ref; never onto an already-existing one.
+    ref_bank = BankAttio()
+    ref_done = bank_referral(ref_bank, rec, campaign_id="4104577",
+                             campaign_name="referral/Leasing/L1", smartlead_lead_id="9",
+                             today="2026-10-26",
+                             magnet_ref={"hook_id": "H1", "magnet_id": "24",
+                                        "config_version": "oc-abc123def4"})
+    ref_enrol = [v for o, v in ref_bank.created if o == "campaign_enrollments"][0]
+    check("a fresh enrollment carries X's hook_id/magnet_id/config_version",
+          (ref_enrol.get("hook_id"), ref_enrol.get("magnet_id"), ref_enrol.get("config_version"))
+          == ("H1", "24", "oc-abc123def4"))
+    no_ref_bank = BankAttio()
+    bank_referral(no_ref_bank, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
+                  smartlead_lead_id="9", today="2026-10-26")
+    no_ref_enrol = [v for o, v in no_ref_bank.created if o == "campaign_enrollments"][0]
+    check("no magnet_ref: nothing extra on the enrollment, no empty keys either",
+          not ({"hook_id", "magnet_id", "config_version"} & set(no_ref_enrol)))
+    partial_bank = BankAttio()
+    bank_referral(partial_bank, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
+                  smartlead_lead_id="9", today="2026-10-26",
+                  magnet_ref={"hook_id": "H1", "magnet_id": "", "config_version": None})
+    partial_enrol = [v for o, v in partial_bank.created if o == "campaign_enrollments"][0]
+    check("a partial magnet_ref carries only the non-blank keys",
+          {k: v for k, v in partial_enrol.items()
+           if k in ("hook_id", "magnet_id", "config_version")} == {"hook_id": "H1"})
+    existing_bank = BankAttio(people={"alexandrah@pmcpropertygroup.com": {
+        "id": {"record_id": "y-old2"}, "values": {"email_addresses": [{"email_address": "x"}]}}},
+        enrollments=[{"person": "y-old2", "id": {"record_id": "enr-old2"},
+                      "values": {"smartlead_campaign_id": [{"value": "4104577"}]}}])
+    existing_done = bank_referral(existing_bank, rec, campaign_id="4104577",
+                                  campaign_name="referral/Leasing/L1", smartlead_lead_id="1",
+                                  today="2026-10-26", previous={"notes": ["y-old2", "p-sharee"]},
+                                  magnet_ref={"hook_id": "H1", "magnet_id": "24",
+                                             "config_version": "oc-abc123def4"})
+    check("an already-existing enrollment is never touched by magnet_ref "
+          "(create-only, DS-2): no campaign_enrollments create call at all",
+          existing_done["enrollment"] == "enr-old2"
+          and [o for o, _ in existing_bank.created if o == "campaign_enrollments"] == [])
 
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall referrals checks passed")
     return failures

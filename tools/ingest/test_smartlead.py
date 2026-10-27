@@ -139,6 +139,7 @@ def test_no_network_guard():
         check("keyless campaigns()", p.campaigns(), [])
         check("keyless lead_cap(10)", p.lead_cap(10), None)
         check("keyless campaigns_holding([...])", p.campaigns_holding(["a@x.com"]), {})
+        check("keyless lead_status_counts(cid)", p.lead_status_counts("c-1"), {})
 
 
 def test_module_never_logs_a_built_url():
@@ -1014,8 +1015,39 @@ def test_resume_lead_false_when_the_lead_cannot_be_resolved():
     check("resume_lead is False, not an exception, when Smartlead has no such lead", got, False)
 
 
+def test_delete_lead_dry_run_or_no_key_short_circuits_true():
+    for p in (SmartleadProvider(api_key="k", dry_run=True),
+             SmartleadProvider(api_key="", dry_run=False)):
+        check("delete_lead short-circuits True with no live call possible",
+              p.delete_lead("cid-1", "bob@examplepm.com"), True)
+
+
+def test_delete_lead_resolves_the_id_then_deletes():
+    calls = []
+
+    def fake(req, timeout=None):
+        calls.append((req.get_method(), req.full_url))
+        if req.get_method() == "GET":
+            return _FakeResponse(b'{"data": [{"id": 555, "email": "bob@examplepm.com"}]}')
+        return _FakeResponse(b'{"ok": true}')
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    got = _with_urlopen(fake, lambda: p.delete_lead("cid-1", "bob@examplepm.com"))
+    check("delete_lead returns True once the lead resolves", got, True)
+    check("it DELETEs the resolved lead id",
+          calls[-1], ("DELETE", f"{SMARTLEAD_BASE}/campaigns/cid-1/leads/555?api_key=test-key"))
+
+
+def test_delete_lead_false_when_the_lead_cannot_be_resolved():
+    def fake(req, timeout=None):
+        return _FakeResponse(b'{"data": []}')
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    got = _with_urlopen(fake, lambda: p.delete_lead("cid-1", "ghost@examplepm.com"))
+    check("delete_lead is False, not an exception, when Smartlead has no such lead", got, False)
+
+
 def test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape():
-    # Byte-for-byte proof the two are a mirrored pair — only the verb differs.
+    # Byte-for-byte proof the two are a mirrored pair. Only the verb differs.
     calls = []
 
     def fake(req, timeout=None):
@@ -1032,6 +1064,58 @@ def test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape():
           any(u.startswith(f"{SMARTLEAD_BASE}/campaigns/cid-9/leads/42/pause") for u in posts), True)
     check("resume_lead POSTs .../leads/42/resume (the same shape, verb swapped)",
           any(u.startswith(f"{SMARTLEAD_BASE}/campaigns/cid-9/leads/42/resume") for u in posts), True)
+
+
+def test_lead_status_counts_pages_and_counts_by_status():
+    # Page 1 is a full 100 rows (so the real limit=100/offset=100 loop
+    # keeps going, the same `len(rows) < limit` stop rule `campaigns()`
+    # uses), mostly blank-status filler plus one INPROGRESS and one
+    # lower-cased "inprogress"; page 2 is short (1 row), which stops it.
+    # Mirrors the 2026-10-25 pause run's own status_before shape
+    # (INPROGRESS/COMPLETED/BLOCKED/PAUSED).
+    page1 = [{"status": None} for _ in range(98)] + [{"status": "INPROGRESS"},
+                                                      {"status": "inprogress"}]
+    page2 = [{"status": "COMPLETED"}]
+    calls = []
+
+    def fake(method, path, params=None, body=None):
+        calls.append((method, path, dict(params or {})))
+        offset = (params or {}).get("offset", 0)
+        return {"data": page1 if offset == 0 else (page2 if offset == 100 else [])}
+
+    with _clean_smartlead_env():
+        p = SmartleadProvider(api_key="test-key", dry_run=False)
+        p._request = fake
+        counts = p.lead_status_counts("cid-1")
+    check("lead_status_counts: paginated past the first 100-row page",
+          len(calls), 2)
+    check("lead_status_counts: every row counted, case folded "
+          "(INPROGRESS appears twice, once already lower-cased)",
+          counts.get("INPROGRESS"), 2)
+    check("lead_status_counts: COMPLETED counted once from page 2", counts.get("COMPLETED"), 1)
+    check("lead_status_counts: a row with no status contributes nothing",
+          sum(counts.values()), 3)
+    check("lead_status_counts: GET /campaigns/{id}/leads, not the bare /leads/ lookup",
+          all(path == "/campaigns/cid-1/leads" for _, path, _ in calls), True)
+    check("lead_status_counts: keyless short-circuits to {} with no call at all",
+          SmartleadProvider(api_key="", dry_run=True).lead_status_counts("cid-1"), {})
+
+
+def test_lead_status_counts_reads_campaign_lead_map_when_present():
+    # A row shaped like the per-email GET /leads/?email= membership list
+    # (`campaign_lead_map`) rather than a flat `status` key: the same
+    # per-campaign status must still resolve, scoped to THIS campaign id
+    # and never a sibling campaign's status on the same lead.
+    row = {"id": 1, "campaign_lead_map": [
+        {"campaign_id": "cid-2", "status": "PAUSED"},
+        {"campaign_id": "cid-9", "status": "COMPLETED"},
+    ]}
+    with _clean_smartlead_env():
+        p = SmartleadProvider(api_key="test-key", dry_run=False)
+        p._request = lambda *a, **k: {"data": [row]}
+        counts = p.lead_status_counts("cid-2")
+    check("lead_status_counts: resolves via campaign_lead_map, scoped to cid",
+          counts, {"PAUSED": 1})
 
 
 # ------------------------------------------------------------------ 7. lead_cap arithmetic
@@ -1807,7 +1891,12 @@ TESTS = (
     test_resume_lead_dry_run_or_no_key_short_circuits_true,
     test_resume_lead_resolves_the_id_then_posts_resume,
     test_resume_lead_false_when_the_lead_cannot_be_resolved,
+    test_delete_lead_dry_run_or_no_key_short_circuits_true,
+    test_delete_lead_resolves_the_id_then_deletes,
+    test_delete_lead_false_when_the_lead_cannot_be_resolved,
     test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape,
+    test_lead_status_counts_pages_and_counts_by_status,
+    test_lead_status_counts_reads_campaign_lead_map_when_present,
     test_enrich_warmup,
     test_no_network_guard,
     test_module_never_logs_a_built_url,

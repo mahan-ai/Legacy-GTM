@@ -1,0 +1,3271 @@
+"""
+tools/ingest/sales_campaigns.py: operator CLI for the 4 production sales
+hook x magnet Smartlead campaigns and their dev twins (DS-8; CONTEXT.md
+§3.11, §3.14 "Campaigns, activation, repair").
+
+Dry by default. Every subcommand that could write anything to a live
+system takes `--apply`; without it, every subcommand prints what it would
+do and touches nothing. stdlib + relative imports only at module level
+(this ships in the Lambda zip): `tools.planner` (sheet writes for `rows`/
+`status`) and W4's `tools/ingest/sales_send.py` (built in parallel, this
+module calls `readback_lead` and its per-lead parsing, when present) are
+imported lazily, inside the functions that need them, never at the top.
+Where `sales_send` isn't available yet, a documented local fallback keeps
+every subcommand working; `--selftest` exercises both paths (it injects a
+fake `sales_send` module into `sys.modules` for the "W4 has landed" half
+of the coverage).
+
+    python3 -m tools.ingest.sales_campaigns rows [--apply]
+    python3 -m tools.ingest.sales_campaigns status --to Live|Planning [--archive-legacy] [--apply]
+    python3 -m tools.ingest.sales_campaigns inspect [--env prod|dev] [--legacy] [--lead EMAIL] [--apply]
+    python3 -m tools.ingest.sales_campaigns campaigns --env dev [--apply] [--sender EMAIL]
+    python3 -m tools.ingest.sales_campaigns render-test (--person RID | --fixture F) --to ADDR
+        [--campaign magnet|render-check|unpush-check|readback-check] [--allow-draft]
+        [--no-activate] [--force-mismatch] [--apply]
+    python3 -m tools.ingest.sales_campaigns readback (--email ADDR | --batch LABEL) [--env prod|dev]
+    python3 -m tools.ingest.sales_campaigns unpush --batch B [--lead E] [--fix [--resume]]
+        [--active-ok] [--apply]
+    python3 -m tools.ingest.sales_campaigns unpush --email E --env dev [--fix] [--apply]
+    python3 -m tools.ingest.sales_campaigns activate --env prod --batch B [--batch B2] [--apply]
+    python3 -m tools.ingest.sales_campaigns --selftest
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+from . import account_state
+from . import canary
+from . import copy_doc
+from .smartlead import SmartleadProvider, html_field
+
+# ---------------------------------------------------------------- constants
+
+SHEET_ID = "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90"  # the planner's own sheet (campaign_reconcile.SHEET_ID)
+CAMPAIGNS_TAB = "Campaigns"
+
+PROD_CAMPAIGN_NAMES: tuple[str, ...] = (
+    "sales/Leasing/L4/C-suite/11-250/magnet",
+    "sales/Leasing/L3/Head/11-250/magnet",
+    "sales/Leasing/L2/Manager/11-250/magnet",
+    "sales/Leasing/L1/Agent/11-250/magnet",
+)
+DEV_MAGNET_CAMPAIGN = "dev-e2e/sales/magnet"
+DEV_RENDER_CHECK_CAMPAIGN = "dev-e2e/sales/render-check"
+DEV_UNPUSH_CHECK_CAMPAIGN = "dev-e2e/sales/unpush-check"
+DEV_READBACK_CHECK_CAMPAIGN = "dev-e2e/sales/readback-check"
+DEV_CAMPAIGN_NAMES: tuple[str, ...] = (
+    DEV_MAGNET_CAMPAIGN, DEV_RENDER_CHECK_CAMPAIGN, DEV_UNPUSH_CHECK_CAMPAIGN,
+    DEV_READBACK_CHECK_CAMPAIGN)
+
+# The 4 legacy email sales campaigns `rows` copies persona/Department/
+# Share %/Employee_range/sub-niche from, one donor per level (CONTEXT.md
+# §3.14 "rows"; L1 has no slow-listing row, only intro).
+SHARE_DONOR_BY_LEVEL: dict[str, str] = {
+    "L4": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "L3": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "L2": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "L1": "sales/Leasing/L1/Agent/11-250/intro",
+}
+# The 5 legacy email sales rows `status --archive-legacy` sets Archived and
+# `inspect --legacy` lists (CONTEXT.md §3.14 "status"/"inspect", the PRD's
+# "the 5 legacy email sales rows go to Archived"). One more than
+# SHARE_DONOR_BY_LEVEL above: L4 has TWO legacy rows (slow-listing is the
+# Share % donor; listing-named has no donor role at all, but it is still a
+# live email sales row that must retire with its siblings).
+LEGACY_ARCHIVE_NAMES: tuple[str, ...] = (
+    "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "sales/Leasing/L3/Head/11-250/slow-listing",
+    "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "sales/Leasing/L1/Agent/11-250/intro",
+)
+FALLBACK_BY_LEVEL: dict[str, str] = {
+    "L4": "content/Leasing/L4/C-suite/11-250/advice",
+    "L3": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "L2": "content/Leasing/L2/Manager/11-250/advice",
+    "L1": "content/Leasing/L1/Agent/11-250/advice",
+}
+# Column order L4 -> L1, matching PROD_CAMPAIGN_NAMES.
+LEVELS_IN_ORDER: tuple[str, ...] = ("L4", "L3", "L2", "L1")
+
+REQUIRED_VARS: tuple[str, ...] = copy_doc.PER_LEAD_TOKENS  # ("subject_1","email_1","email_2","email_3")
+
+# The header row this module reads/writes on the Campaigns tab, by logical
+# name (mirrors `tools/planner/sheet.py`'s CAMPAIGN_HEADERS literally, kept
+# as its own copy here rather than importing tools.planner at module level,
+# see the module docstring).
+HEADER_TEXT: dict[str, str] = {
+    "name": "name", "status": "Status", "approach": "Approach", "use_case": "copy-angle",
+    "department": "Department", "niche": "niche", "sub_niche": "sub-niche",
+    "target_level": "target_level", "persona": "persona", "employee_range": "Employee_range",
+    "required_vars": "required vars", "channel": "channel", "share": "Share %",
+    "fallback": "Fallback", "smartlead_id": "Smartlead id",
+}
+# What `rows` copies from the level's donor row, verbatim.
+COPIED_FIELDS: tuple[str, ...] = ("persona", "department", "share", "employee_range", "sub_niche")
+
+# The diff-vs baseline `inspect` reports against (CONTEXT.md §3.14's exact
+# phrase "diff vs 4086413", the legacy L4 C-suite slow-listing campaign,
+# whose pool is the live production fleet).
+BASELINE_SENDER_CAMPAIGN_ID = "4086413"
+
+
+# -------------------------------------------------------------- header/grid
+
+def _norm_header(text) -> str:
+    """Lowercase/trimmed, spaces-underscores-hyphens equivalent, the same
+    rule `tools/planner/sheet.py:_norm_header` uses, copied rather than
+    imported (module-level tools.planner import is never allowed here)."""
+    import re
+    return re.sub(r"[\s_\-]+", " ", str(text or "").strip().lower()).strip()
+
+
+def header_index(header_row: list) -> dict[str, int]:
+    """`{logical_name: 0-based column index}` for every name in HEADER_TEXT
+    that is present on `header_row`. Silently omits one that's missing
+    (callers that need it raise their own clear error); a name that
+    appears twice raises, ambiguous, never guessed."""
+    wanted = {_norm_header(v): k for k, v in HEADER_TEXT.items()}
+    seen: dict[str, list[int]] = {}
+    for i, cell in enumerate(header_row or []):
+        norm = _norm_header(cell)
+        if norm in wanted:
+            seen.setdefault(wanted[norm], []).append(i)
+    dupes = {k: idx for k, idx in seen.items() if len(idx) > 1}
+    if dupes:
+        raise ValueError(f"Campaigns tab: repeated header(s) for {sorted(dupes)}")
+    return {k: idx[0] for k, idx in seen.items()}
+
+
+def col_letter(index: int) -> str:
+    """1-based column index -> spreadsheet column letters (same rule as
+    `tools/planner/sheet.py:col_letter`, copied for the same Lambda-safety
+    reason the rest of this module's header handling is)."""
+    letters = ""
+    n = index
+    while n > 0:
+        n, remainder = divmod(n - 1, 26)
+        letters = chr(65 + remainder) + letters
+    return letters
+
+
+def _cell(row: list, idx: dict, key: str) -> str:
+    i = idx.get(key)
+    if i is None or i >= len(row):
+        return ""
+    return str(row[i] or "")
+
+
+# --------------------------------------------------------------------- rows
+
+def build_new_rows(grid: list[list]) -> tuple[list[dict[str, str]], list[str]]:
+    """PURE (CONTEXT.md §3.14 "rows"): given the Campaigns tab's current
+    `grid` (row 0 = header), returns `(new_rows, refused)`.
+
+    `new_rows` is the 4 magnet rows to append, L4 to L1, each a
+    `{header_key: value}` dict built by copying `persona`/`Department`/
+    `Share %`/`Employee_range`/`sub-niche` from that level's donor legacy
+    row, with `target_level` from the name's level token, `niche` fixed to
+    "Property Management", `Status` "Planning", `Approach` "sales",
+    `copy-angle`/`Offer` "magnet", `required vars` the 4 per-lead tokens,
+    `channel` "Email", and `Fallback` the level's content/podcast row.
+
+    `refused` lists any of the 4 target names that already exist on the
+    tab, when non-empty, the caller must append NOTHING (a partial
+    append would silently duplicate work on the next run)."""
+    if not grid:
+        return [], list(PROD_CAMPAIGN_NAMES)
+    idx = header_index(grid[0])
+    for required in ("name", "status", "approach", "use_case", "department", "niche",
+                     "sub_niche", "target_level", "persona", "employee_range",
+                     "required_vars", "channel"):
+        if required not in idx:
+            raise ValueError(f"Campaigns tab: missing required header {HEADER_TEXT[required]!r}")
+    by_name: dict[str, list] = {}
+    for row in grid[1:]:
+        name = _cell(row, idx, "name").strip()
+        if name:
+            by_name[name] = row
+
+    refused = [name for name in PROD_CAMPAIGN_NAMES if name in by_name]
+    if refused:
+        return [], refused
+
+    new_rows: list[dict[str, str]] = []
+    for level, name in zip(LEVELS_IN_ORDER, PROD_CAMPAIGN_NAMES):
+        donor_name = SHARE_DONOR_BY_LEVEL[level]
+        donor = by_name.get(donor_name)
+        if donor is None:
+            raise ValueError(f"Campaigns tab: donor row {donor_name!r} for level {level} not found")
+        new_row = {k: _cell(donor, idx, k) for k in COPIED_FIELDS}
+        new_row.update({
+            "name": name,
+            "status": "Planning",
+            "approach": "sales",
+            "use_case": "magnet",
+            "target_level": level,
+            "niche": "Property Management",
+            "required_vars": ", ".join(REQUIRED_VARS),
+            "channel": "Email",
+            "fallback": FALLBACK_BY_LEVEL[level],
+        })
+        new_rows.append(new_row)
+    return new_rows, []
+
+
+def render_row_values(row: dict[str, str], header_row: list) -> list[str]:
+    """`row` (a `{logical_name: value}` dict from `build_new_rows`) as a
+    plain value list in `header_row`'s column order. Blank for any
+    column this module has no opinion on (Smartlead id included: left for
+    `campaign_reconcile --only` to fill on create)."""
+    idx = header_index(header_row)
+    width = max(idx.values(), default=-1) + 1
+    out = [""] * width
+    for key, value in row.items():
+        i = idx.get(key)
+        if i is not None:
+            out[i] = value
+    return out
+
+
+def cmd_rows(args) -> int:
+    client = _sheet_client(args)
+    grid = client.get(f"'{CAMPAIGNS_TAB}'!A1:Z300")
+    try:
+        new_rows, refused = build_new_rows(grid)
+    except ValueError as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 2
+    if refused:
+        print(f"REFUSED: already on the tab: {', '.join(refused)}; nothing appended",
+              file=sys.stderr)
+        return 2
+    header = grid[0] if grid else []
+    values = [render_row_values(r, header) for r in new_rows]
+    next_row = len(grid) + 1
+    a1 = f"'{CAMPAIGNS_TAB}'!A{next_row}:Z{next_row + len(values) - 1}"
+    print(f"{'would append' if not args.apply else 'appending'} {len(values)} row(s) at {a1}:")
+    for r in new_rows:
+        print(f"  {r['name']} · level {r['target_level']} · persona {r.get('persona', '')} "
+              f"· share {r.get('share', '')} · fallback {r['fallback']}")
+    if not args.apply:
+        print(f"DRY RUN: would write {a1} and read it back")
+        return 0
+    client.update(a1, values)
+    readback = client.get(a1)
+    if readback != values:
+        print("REFUSED: read-back after append did not match what was sent", file=sys.stderr)
+        return 2
+    print(f"rows: appended and read back {len(values)} row(s) at {a1}")
+    return 0
+
+
+# -------------------------------------------------------------------- status
+
+def status_updates(grid: list[list], *, to: str, archive_legacy: bool) -> list[tuple[int, int, str]]:
+    """PURE: `[(1-based row number, 0-based column index, new value), ...]`
+    the 4 magnet rows' Status -> `to`, plus (with `archive_legacy`) the
+    5 legacy sales rows' Status -> "Archived". One write per row changed;
+    a row already at the target value is left out (no-op writes never
+    happen)."""
+    if not grid:
+        return []
+    idx = header_index(grid[0])
+    if "name" not in idx or "status" not in idx:
+        raise ValueError("Campaigns tab: missing 'name' or 'Status' header")
+    legacy_names = set(LEGACY_ARCHIVE_NAMES)
+    updates: list[tuple[int, int, str]] = []
+    for row_num, row in enumerate(grid[1:], start=2):
+        name = _cell(row, idx, "name").strip()
+        if name in PROD_CAMPAIGN_NAMES:
+            if _cell(row, idx, "status").strip() != to:
+                updates.append((row_num, idx["status"], to))
+        elif archive_legacy and name in legacy_names:
+            if _cell(row, idx, "status").strip() != "Archived":
+                updates.append((row_num, idx["status"], "Archived"))
+    return updates
+
+
+def cmd_status(args) -> int:
+    client = _sheet_client(args)
+    grid = client.get(f"'{CAMPAIGNS_TAB}'!A1:Z300")
+    try:
+        updates = status_updates(grid, to=args.to, archive_legacy=args.archive_legacy)
+    except ValueError as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 2
+    if not updates:
+        print("status: nothing to change (every row already at its target status)")
+        return 0
+    print(f"{'would flip' if not args.apply else 'flipping'} {len(updates)} row(s):")
+    for row_num, col, value in updates:
+        print(f"  row {row_num} {col_letter(col + 1)} -> {value!r}")
+    if not args.apply:
+        print("DRY RUN: would write each cell and read it back")
+        return 0
+    for row_num, col, value in updates:
+        a1 = f"'{CAMPAIGNS_TAB}'!{col_letter(col + 1)}{row_num}"
+        client.update(a1, [[value]])
+        back = client.get(a1)
+        if not back or not back[0] or back[0][0] != value:
+            print(f"REFUSED: read-back of {a1} did not match {value!r}", file=sys.stderr)
+            return 2
+    print(f"status: flipped and read back {len(updates)} cell(s)")
+    return 0
+
+
+# ------------------------------------------------------------------- inspect
+
+@dataclass(frozen=True)
+class InspectView:
+    name: str
+    status: str
+    delays: tuple[int, ...]
+    subjects: tuple[str, ...]
+    bodies: tuple[str, ...]
+    senders: tuple[str, ...]
+    bcc: tuple[str, ...]
+    plain_text: bool
+    tracking_off: bool
+    window: tuple[str, str, str]  # (start, end, timezone)
+
+
+def view_from_campaign(c) -> InspectView:
+    """`c` is a `tools.ingest.provider.Campaign` (real or fake)."""
+    sched = c.schedule
+    return InspectView(
+        name=c.name or "", status=c.status,
+        delays=tuple(s.delay_after_days for s in c.steps),
+        subjects=tuple((s.variants[0].subject if s.variants else "") for s in c.steps),
+        bodies=tuple((s.variants[0].body if s.variants else "") for s in c.steps),
+        senders=tuple(c.senders), bcc=tuple(c.bcc), plain_text=bool(c.text_only),
+        tracking_off=not (c.link_tracking or c.open_tracking),
+        window=((sched.start or "") if sched else "", (sched.end or "") if sched else "",
+               (sched.timezone or "") if sched else ""),
+    )
+
+
+def format_inspect_line(view: InspectView, *, baseline_senders: tuple[str, ...] | None = None) -> str:
+    """CONTEXT.md §3.14's exact phrasing: `… · status DRAFTED · delays
+    [3, 5, 0] · subjects [...] · bodies [...] · senders 138 (diff vs
+    4086413: 0) · bcc crm@naironai.com · plain_text True · tracking off ·
+    window <days> <hours> <tz> …`."""
+    diff = "n/a" if baseline_senders is None else len(set(view.senders) ^ set(baseline_senders))
+    subjects = json.dumps(list(view.subjects))
+    bodies = json.dumps([b[:40] + ("…" if len(b) > 40 else "") for b in view.bodies])
+    return (f"{view.name} · status {view.status.upper()} · delays {list(view.delays)} "
+            f"· subjects {subjects} · bodies {bodies} "
+            f"· senders {len(view.senders)} (diff vs {BASELINE_SENDER_CAMPAIGN_ID}: {diff}) "
+            f"· bcc {', '.join(view.bcc) or '(none)'} · plain_text {view.plain_text} "
+            f"· tracking {'off' if view.tracking_off else 'on'} "
+            f"· window {view.window[0]}-{view.window[1]} {view.window[2]}")
+
+
+# Smartlead's own per-lead status word -> our plain vocabulary, for
+# `inspect --lead` only (CONTEXT.md §3.14: "prints the lead's ACTIVE or
+# PAUSED"). Anything not named here (COMPLETED, BLOCKED) prints as-is.
+_LEAD_STATUS_WORD: dict[str, str] = {"INPROGRESS": "ACTIVE"}
+
+
+def cmd_inspect(args) -> int:
+    provider = _provider(args.env, apply=False)
+    names = list(PROD_CAMPAIGN_NAMES if args.env != "dev" else DEV_CAMPAIGN_NAMES)
+    if args.legacy:
+        names += list(LEGACY_ARCHIVE_NAMES)
+    ids_by_name = _campaign_ids(args.env)
+    baseline = None
+    baseline_id = ids_by_name.get(SHARE_DONOR_BY_LEVEL["L4"]) or BASELINE_SENDER_CAMPAIGN_ID
+    baseline_campaign = provider.campaign(baseline_id)
+    if baseline_campaign is not None:
+        baseline = tuple(baseline_campaign.senders)
+    for name in names:
+        cid = ids_by_name.get(name)
+        if cid is None:
+            print(f"{name} · no id on the tab yet")
+            continue
+        c = provider.campaign(cid)
+        if c is None:
+            print(f"{name} · id {cid} not found")
+            continue
+        print(format_inspect_line(view_from_campaign(c), baseline_senders=baseline))
+        if args.legacy and name in LEGACY_ARCHIVE_NAMES:
+            counts = provider.lead_status_counts(cid)
+            print(f"  lead status counts {counts}")
+    if args.lead:
+        attio = _attio_client(apply=False)
+        _inspect_lead(provider, attio, args.lead, ids_by_name, env=args.env)
+    return 0
+
+
+def _inspect_lead(provider, attio, email: str, ids_by_name: dict[str, str],
+                  *, env: str = "prod") -> None:
+    """CONTEXT.md §3.14 "inspect --lead": the lead's OWN campaign, found by
+    actual Smartlead membership (`campaigns_holding`), never "whichever
+    named campaign happens to come first", since `provider._resolve_lead_id`
+    alone only proves the lead EXISTS somewhere, not which of the named
+    campaigns it is in; the lead's own ACTIVE/PAUSED status, never the
+    campaign's; and the 4 field-equal lines the same comparison `readback`
+    uses (expected from Attio's `review_email` + `send_vars`, actual from
+    the lead's own `custom_fields`)."""
+    held = provider.campaigns_holding([email]).get(email.strip().lower(), set())
+    name_by_id = {cid: name for name, cid in ids_by_name.items()}
+    matches = [cid for cid in held if cid in name_by_id]
+    if not matches:
+        print(f"{email} · not found in any named campaign")
+        return
+    cid = matches[0]
+    name = name_by_id[cid]
+    from .smartlead import _lead_row_from_response, _lead_status_for_campaign
+    resp = provider._request("GET", "/leads/", params={"email": email})
+    row = _lead_row_from_response(resp) or {}
+    raw_status = _lead_status_for_campaign(row, cid) or "UNKNOWN"
+    print(f"{email} · {name} · {_LEAD_STATUS_WORD.get(raw_status, raw_status)}")
+    send_vars, review_email_text = {}, ""
+    if env == "dev" and canary.is_e2e(email):
+        # Same overlay fallback `_unpush_one_dev`/`_readback_one_email`
+        # use (verifier finding 2b): an e2e seed has no Attio person,
+        # so the Attio query below would always read 'not found' and
+        # falsely report every field as 'differs'. `send_vars` and
+        # `review_email` come from the dev overlay doc `render-test
+        # --apply` wrote.
+        entry = read_dev_overlay_entry(email)
+        if entry is not None:
+            send_vars = entry.get("send_vars") or {}
+            review_email_text = entry.get("review_email", "")
+    else:
+        from .attio import Attio
+        people = attio.query("people", filter={"email_addresses": email})
+        person = people[0] if people else None
+        if person is not None:
+            send_vars_raw = Attio.value(person, "send_vars") or "{}"
+            send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+            review_email_text = Attio.value(person, "review_email") or ""
+    try:
+        expected = per_lead_vars(review_email_text, send_vars)
+    except ValueError:
+        expected = {k: "" for k in REQUIRED_VARS}
+    eq = fields_equal(expected, row.get("custom_fields") or {})
+    for key in REQUIRED_VARS:
+        label = "subject" if key == "subject_1" else key
+        print(f"  {label} {'equal' if eq.get(key, False) else 'differs'}")
+
+
+# ---------------------------------------------------------------- campaigns
+
+def dev_campaign_configs(sender: str) -> dict[str, dict]:
+    """PURE: the 4 dev campaigns' create configs (CONTEXT.md §3.11 "Dev").
+    24/7 Etc/GMT, gap 3, 50/day. `magnet`, `unpush-check` and
+    `readback-check` share the real 3-step shape, delays [0, 0, 0] in our
+    after-semantics (PROBE-0: a newly STARTed campaign sends step 1 within
+    about 30 seconds; steps 2 and 3 thread under it and send on Smartlead's
+    own ~36-minute scheduler tick, so the [1, 1, 0] fallback is never
+    needed). `render-check` is the one-step twin render-test targets to
+    prove rendering alone, all 4 per-lead values combined into a single
+    body rather than spread across 3 real steps."""
+    schedule = {"timezone": "Etc/GMT", "days_of_the_week": [0, 1, 2, 3, 4, 5, 6],
+                "start_hour": "00:00", "end_hour": "23:59",
+                "min_time_btw_emails": 3, "max_new_leads_per_day": 50}
+    settings = {"send_as_plain_text": True, "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]}
+    from .provider import Step, Variant
+    magnet_steps = [Step(delay_after_days=0, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
+                   Step(delay_after_days=0, variants=(Variant("", "{{email_2}}"),)),
+                   Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))]
+    # Frozen byte for byte (CONTEXT.md §3.11): the "{{email_1}}..." body
+    # text itself, not just the 3 tokens somewhere inside it.
+    render_check_steps = [Step(delay_after_days=0, variants=(Variant(
+        "{{subject_1}}",
+        "{{email_1}}\n\n--- email 2 ---\n\n{{email_2}}\n\n--- email 3 ---\n\n{{email_3}}"),))]
+    return {
+        DEV_MAGNET_CAMPAIGN: {"steps": magnet_steps, "settings": settings, "schedule": schedule,
+                             "senders": [sender]},
+        DEV_RENDER_CHECK_CAMPAIGN: {"steps": render_check_steps, "settings": settings,
+                                    "schedule": schedule, "senders": [sender]},
+        DEV_UNPUSH_CHECK_CAMPAIGN: {"steps": magnet_steps, "settings": settings, "schedule": schedule,
+                                    "senders": [sender]},
+        DEV_READBACK_CHECK_CAMPAIGN: {"steps": magnet_steps, "settings": settings, "schedule": schedule,
+                                      "senders": [sender]},
+    }
+
+
+def cmd_campaigns(args) -> int:
+    if args.env != "dev":
+        print("REFUSED: campaigns --env prod is not a thing, prod rows go through "
+              "'sales_campaigns rows' then 'campaign_reconcile --only NAME --apply'",
+              file=sys.stderr)
+        return 2
+    from .referrals import DEV_SENDER
+    sender = args.sender or DEV_SENDER
+    provider = _provider("dev", apply=args.apply)
+    configs = dev_campaign_configs(sender)
+    created = {}
+    for name, config in configs.items():
+        print(f"{'would create' if not args.apply else 'creating'} {name} (sender {sender})")
+        if args.apply:
+            campaign = provider.create_campaign(name, config)
+            created[name] = campaign.id
+    if args.apply:
+        print(f"SALES_DEV_CAMPAIGNS_JSON={json.dumps(created)}")
+    else:
+        print(f"DRY RUN: would create the {len(DEV_CAMPAIGN_NAMES)} dev campaigns "
+              f"and print SALES_DEV_CAMPAIGNS_JSON")
+    return 0
+
+
+# -------------------------------------------------------------- render-test
+
+def per_lead_vars(review_email_text: str, send_vars: dict) -> dict:
+    """The 4 custom_variables for a per-lead push: `subject_1`/`email_1`
+    from the parsed, APPROVED `review_email` text (never re-derived from
+    send_vars, which may be stale once Luka edits the draft. CONTEXT.md
+    §3.9/§3.14), `email_2`/`email_3` from `send_vars` (code-filled, never
+    hand-edited). Prefers W4's `sales_send.per_lead_vars` when that module
+    is importable; this is the documented local fallback otherwise, and
+    the one `--selftest` exercises when it hasn't injected a fake."""
+    try:
+        from . import sales_send  # type: ignore
+        return sales_send.per_lead_vars(review_email_text, send_vars)
+    except ImportError:
+        pass
+    parsed = parse_review_email_fallback(review_email_text)
+    if parsed is None:
+        raise ValueError("per_lead_vars: review_email does not parse (no Subject line found)")
+    subject, body = parsed
+    return {"subject_1": subject, "email_1": body,
+            "email_2": send_vars.get("email_2", ""), "email_3": send_vars.get("email_3", "")}
+
+
+def parse_review_email_fallback(text: str):
+    """A minimal stand-in for `sales_send.parse_review_email` (CONTEXT.md
+    §3.9), used only until that module exists. Skips leading
+    `campaign|pair|verifier|variant [a-z]:` header lines and blanks, then
+    requires a `Subject:` line; the rest (leading blanks dropped,
+    stripped) is the body. `None` when there is no Subject line or the
+    body is empty."""
+    import re
+    lines = (text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    lines = [ln.rstrip() for ln in lines]
+    i = 0
+    header_re = re.compile(r"^(campaign|pair|verifier|variant [a-z])\s*:", re.IGNORECASE)
+    while i < len(lines) and (not lines[i].strip() or header_re.match(lines[i])):
+        i += 1
+    if i >= len(lines) or not re.match(r"^subject:\s*(.*)$", lines[i], re.IGNORECASE):
+        return None
+    subject = re.match(r"^subject:\s*(.*)$", lines[i], re.IGNORECASE).group(1)
+    if not subject.strip():
+        return None
+    rest = lines[i + 1:]
+    while rest and not rest[0].strip():
+        rest = rest[1:]
+    while rest and not rest[-1].strip():
+        rest = rest[:-1]
+    body = "\n".join(rest).strip()
+    if not body:
+        return None
+    return subject, body
+
+
+def build_render_test_payload(*, to_addr: str, first_name: str, last_name: str,
+                              company_name: str, review_email_text: str, send_vars: dict) -> dict:
+    """PURE: the `add_lead` payload `render-test` pushes. Only email and
+    names swapped for the seed address (CONTEXT.md §3.14 "render-test").
+    `custom_fields` is intentionally left for `smartlead.lead_body` to
+    build (never built here), so the HTML conversion happens in the one
+    place it's specified to."""
+    cv = per_lead_vars(review_email_text, send_vars)
+    return {"email": to_addr, "first_name": first_name, "last_name": last_name,
+            "company_name": company_name, "custom_variables": cv}
+
+
+def per_lead_hold(person: dict, send_vars: dict, campaign_name: str):
+    """render-test's own one-person hold check (CONTEXT.md §3.14 "Dispatch
+    per-lead path" steps 1/2/4/5/6/7, in that order). It never calls W4's
+    real `sales_send.per_lead_hold` directly: that function's staleness
+    check (step 3: `_batch`/`rendered_ids`) and magnet-repeat check (step
+    8: `sent_magnets`) both need batch history (a review report, who else
+    this batch already rendered, who this person already received) that
+    a one-off render-test invocation, outside any batch, never has.
+    `batch` and `rendered_ids` are required keyword args on the real
+    function, with no sentinel that means "skip me": passing `batch=""`
+    (an earlier version tried `dispatch.per_lead_hold`, which never
+    existed, so this always silently fell through to the equivalent of
+    what follows) would hit its unconditional `not batch` branch and
+    refuse every person, approved or not. So this stays a standalone
+    check: the same hook_status/blank-id checks the real function runs
+    with no batch dependency, plus (steps 6/7, lazy import, never
+    required) the review_email-parses and email_2/email_3 structural
+    checks when `sales_send` happens to be importable. `None` means clear
+    to push."""
+    sv = send_vars or {}
+    if not sv:
+        return "push:review_pending", f"no send_vars written for {campaign_name}"
+    from . import dispatch
+    from .attio import Attio
+    status = Attio.value(person, dispatch.HOOK_STATUS)
+    if status == dispatch.REJECTED:
+        return "push:review_rejected", "hook_status is 'rejected'"
+    if status != dispatch.APPROVED:
+        return "push:review_pending", f"hook_status is {status!r}"
+    for key in ("_hook_id", "_magnet_id", "_config_version"):
+        if not sv.get(key):
+            return "push:per_lead_invalid", f"blank {key}"
+    try:
+        from . import sales_send  # type: ignore
+        if sales_send.parse_review_email(Attio.value(person, "review_email")) is None:
+            return "push:per_lead_invalid", ("review_email has no Subject line, an empty "
+                                             "subject or an empty body")
+        for k in ("email_2", "email_3"):
+            problems = sales_send.followup_problems(sv.get(k))
+            if problems:
+                return "push:per_lead_invalid", f"{k}: {', '.join(problems)}"
+    except (ImportError, AttributeError):
+        pass
+    return None
+
+
+_RENDER_TEST_CAMPAIGNS: dict[str, str] = {
+    "magnet": DEV_MAGNET_CAMPAIGN, "render-check": DEV_RENDER_CHECK_CAMPAIGN,
+    "unpush-check": DEV_UNPUSH_CHECK_CAMPAIGN, "readback-check": DEV_READBACK_CHECK_CAMPAIGN,
+}
+
+
+def _render_test_should_activate(campaign_name: str, no_activate: bool) -> bool:
+    """`unpush-check` never activates, whatever the flag (CONTEXT.md §3.11:
+    it stays DRAFTED so `unpush` has a never-started lead to work on).
+    `--no-activate` holds off the rest."""
+    if no_activate or campaign_name == DEV_UNPUSH_CHECK_CAMPAIGN:
+        return False
+    return True
+
+
+def _activate_one(provider, cid: str, *, apply: bool) -> None:
+    c = provider.campaign(cid)
+    if c is not None and c.status == "active":
+        print("already active")
+        return
+    print(f"{'would activate' if not apply else 'activating'} ({cid})")
+    if apply:
+        provider.activate(cid)
+
+
+def cmd_render_test(args) -> int:
+    attio = _attio_client(apply=False)
+    person, company, review_email_text, send_vars = _render_test_source(args, attio)
+    hold_campaign = send_vars.get("_campaign", "") if isinstance(send_vars, dict) else ""
+    hold = per_lead_hold(person, send_vars, hold_campaign)
+    if hold is not None:
+        code, reason = hold
+        if not (code == "push:review_pending" and args.allow_draft):
+            print(f"REFUSED: per_lead_hold {code}: {reason}", file=sys.stderr)
+            return 2
+    try:
+        payload = build_render_test_payload(
+            to_addr=args.to, first_name="E2E", last_name="Render",
+            company_name=company, review_email_text=review_email_text, send_vars=send_vars)
+    except ValueError as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 2
+    expected = dict(payload["custom_variables"])
+    campaign_name = _RENDER_TEST_CAMPAIGNS[args.campaign]
+    print(f"{'would push' if not args.apply else 'pushing'} to {campaign_name}: "
+          f"{json.dumps({k: v for k, v in payload.items() if k != 'custom_variables'})}")
+    for k in REQUIRED_VARS:
+        print(f"  {k}: {payload['custom_variables'].get(k, '')!r}")
+    if not args.apply:
+        print("DRY RUN: would check the e2e address right before add_lead, push, read back, "
+              "and (unless --no-activate, or the campaign is unpush-check) activate")
+        return 0
+    # The e2e-address and Attio-person refusals run on the FINAL payload's
+    # own email, right before add_lead (CONTEXT.md §3.14 "render-test"),
+    # never on `args.to` up front: whatever is actually about to be sent is
+    # what gets checked.
+    final_addr = payload["email"]
+    if not canary.is_e2e(final_addr):
+        print(f"REFUSED: {final_addr} is not an e2e address (needs the +e2e-<slug> shape)",
+              file=sys.stderr)
+        return 2
+    existing = attio.query("people", filter={"email_addresses": final_addr})
+    if existing:
+        rid = (existing[0].get("id") or {}).get("record_id", "")
+        print(f"REFUSED: {final_addr} is an Attio person ({rid}): use a +e2e-d1-… seed",
+              file=sys.stderr)
+        return 2
+    provider = _provider("dev", apply=True)
+    ids = _campaign_ids("dev")
+    cid = ids.get(campaign_name)
+    if cid is None:
+        print(f"REFUSED: no id on record for {campaign_name}", file=sys.stderr)
+        return 2
+    ok = provider.add_lead(cid, payload)
+    if not ok:
+        print("REFUSED: add_lead did not confirm", file=sys.stderr)
+        return 2
+    print(f"render-test: pushed {final_addr} to {campaign_name} ({cid})")
+    if args.force_mismatch:
+        # CONTEXT.md §3.14: alters email_2 BETWEEN push and read-back,
+        # never before push, so the read-back comparison below is proven
+        # to actually catch a mismatch rather than quietly agreeing with
+        # whatever landed. Dev-only; Smartlead has no in-place field edit,
+        # so this is the same delete + re-add shape `unpush --fix` uses.
+        mismatched = dict(payload["custom_variables"])
+        mismatched["email_2"] = mismatched.get("email_2", "") + " (forced mismatch)"
+        provider.delete_lead(cid, final_addr)
+        provider.add_lead(cid, {**payload, "custom_variables": mismatched})
+    # The SAME per-lead read-back dispatch's own `_enroll_and_push` runs
+    # right after every real `add_lead` (CONTEXT.md §3.14 "Per-push
+    # read-back and pause"): `sales_send.readback_lead`, lazy import
+    # (W4's module, not always on this worktree's path), so
+    # `--force-mismatch` proves the live pause path rather than a
+    # render-test-only stand-in of it. Where `sales_send` isn't
+    # importable yet (this worktree, standalone), falls back to the
+    # local `fields_equal` comparison this command always ran before.
+    try:
+        from . import sales_send  # type: ignore
+        rb = sales_send.readback_lead(provider, final_addr, expected)
+        rb_ok, rb_field = rb["ok"], rb["field"]
+        rb_fields_equal, rb_keys, rb_underscore = rb["fields"], rb["keys"], tuple(rb["underscore_keys"])
+    except (ImportError, AttributeError):
+        actual = _lead_custom_fields(provider, final_addr) or {}
+        rb_keys, rb_underscore = _row_keys(actual)
+        rb_fields_equal = fields_equal(expected, actual)
+        rb_ok = (rb_keys == len(REQUIRED_VARS) and not rb_underscore
+                and all(rb_fields_equal.values()))
+        rb_field = next((k for k, v in rb_fields_equal.items() if not v), None)
+    # `paused_field` stays None here: a read-back MISMATCH prints the
+    # ordinary "<field> differs" line (format_readback_line already names
+    # it from `fields_equal`/`key_count`/`underscore_keys`); `paused_field`
+    # is reserved for a row this module could not even find a lead for
+    # (the `_readback_batch` "not_found" case). The pause ITSELF (the
+    # per-push action below) is reported on its own lines.
+    row = ReadbackRow(email=final_addr, campaign=campaign_name, paused_field=None,
+                      fields_equal=rb_fields_equal, luka_edit=False,
+                      key_count=rb_keys, underscore_keys=rb_underscore)
+    print(format_readback_line(row))
+    from .attio import Attio
+    title = Attio.value(person, "job_title") or "" if person else ""
+    level = Attio.value(person, "target_level") or "" if person else ""
+    enrollment_outcome = "Active"
+    if not rb_ok:
+        # Mismatch: the real per-push pause path (CONTEXT.md §3.14),
+        # fenced to the 4 magnet names and `dev-e2e/` names, which is
+        # exactly where render-test always pushes. A failed pause call
+        # prints a line starting `!!!` and never activates or claims the
+        # lead is a clean push.
+        paused_ok = provider.pause_lead(cid, final_addr)
+        print(f"PER-LEAD paused {1 if paused_ok else 0}")
+        print(f"{final_addr}: status {'PAUSED' if paused_ok else 'PAUSE FAILED'}")
+        if not paused_ok:
+            print(f"!!! {final_addr}: pause_lead did not confirm after a read-back mismatch",
+                  file=sys.stderr)
+            return 2
+        enrollment_outcome = "Paused"
+    overlay_entry = {
+        "email": final_addr, "first_name": payload["first_name"], "last_name": payload["last_name"],
+        "title": title, "level": level, "company": company, "send_vars": send_vars,
+        # Additive, beyond CONTEXT.md §3.14's named keys: the approved
+        # review_email text itself, never stored anywhere else for an
+        # e2e seed (it has no Attio person). `unpush --email --env dev
+        # --fix` (F15.9) needs it to recompute the 4 fields the same way
+        # the Attio-backed `--lead` path does from a real person's
+        # `review_email` attribute; without it there is no source of
+        # truth to repair from.
+        "review_email": review_email_text,
+        "enrollment": {"campaign_name": campaign_name, "smartlead_campaign_id": cid,
+                      "lane": "sales", "outcome": enrollment_outcome,
+                      "hook_id": send_vars.get("_hook_id"), "magnet_id": send_vars.get("_magnet_id"),
+                      "config_version": send_vars.get("_config_version")},
+    }
+    write_dev_overlay_entry(overlay_entry)
+    print(f"render-test: wrote the dev overlay entry for {final_addr}")
+    if enrollment_outcome == "Paused":
+        print(f"{campaign_name}: left read-back-paused")
+    elif _render_test_should_activate(campaign_name, args.no_activate):
+        _activate_one(provider, cid, apply=True)
+    else:
+        print(f"{campaign_name}: left as is (--no-activate or unpush-check)")
+    return 0
+
+
+def _render_test_source(args, attio):
+    """Resolves (person, company_name, review_email_text, send_vars) from
+    either `--person RID` (live Attio) or `--fixture F` (a local JSON file
+    shaped `{person, company_name, review_email, send_vars}`, selftest's
+    own path)."""
+    if args.fixture:
+        with open(args.fixture, encoding="utf-8") as f:
+            doc = json.load(f)
+        return (doc.get("person"), doc.get("company_name", ""),
+               doc.get("review_email", ""), doc.get("send_vars", {}))
+    people = attio.by_ids("people", [args.person])
+    person = people.get(args.person)
+    if person is None:
+        raise ValueError(f"no such person {args.person}")
+    from .attio import Attio
+    review_email_text = Attio.value(person, "review_email") or ""
+    send_vars_raw = Attio.value(person, "send_vars") or "{}"
+    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    company_name = _person_company_name(attio, person)
+    return person, company_name, review_email_text, send_vars
+
+
+def _person_company_name(attio, person: dict) -> str:
+    """The name of this person's first linked company, the same lookup
+    `_render_test_source` already did inline (now shared with `_unpush_one`'s
+    `--fix` re-add, which needs it for the same reason: the original push's
+    `company_name` field, not just its 4 custom variables). `company` is a
+    record-reference field (`{target_record_id: ...}` entries, no `value`/
+    `option`/`full_name`/`domain`/`email_address`), so this reads it raw
+    the same way dispatch.py's own queue-build does, never through
+    `Attio.value` (which resolves none of those keys and always returns
+    `None` for a reference field)."""
+    from .attio import Attio
+    ref = (person.get("values") or {}).get("company") or []
+    if not ref:
+        return ""
+    company_id = ref[0].get("target_record_id")
+    if not company_id:
+        return ""
+    companies = attio.by_ids("companies", [company_id])
+    comp = companies.get(company_id)
+    return (Attio.value(comp, "name") or "") if comp is not None else ""
+
+
+# -------------------------------------------------------------- dev overlay
+
+DEV_OVERLAY_KEY = "dev/e2e/leads.json"  # the S3 key DEV_FIXTURES_OVERLAY_KEY names (W7's cal.py/chase.py read side)
+
+
+def _dev_bucket() -> str:
+    from . import chase
+    return os.environ.get("INGEST_BUCKET") or chase.DEFAULT_BUCKET
+
+
+def _s3_get_json(bucket: str, key: str):
+    """`aws s3 cp s3://bucket/key -`, the same local-CLI read `chase.
+    AwsCliStore.get` uses (no boto3 outside the Lambda). `None` for a
+    missing key, never raised."""
+    import subprocess
+    r = subprocess.run(["aws", "s3", "cp", f"s3://{bucket}/{key}", "-"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        err = str(r.stderr or "")
+        if any(s in err for s in ("404", "NoSuchKey", "Not Found", "does not exist")):
+            return None
+        raise RuntimeError(f"s3 read failed for {key}: {err.strip()[:200]}")
+    return json.loads(r.stdout or "null")
+
+
+def _s3_put_json(bucket: str, key: str, value) -> None:
+    """`aws s3 cp <tmpfile> s3://bucket/key`. render-test is the one write
+    path this module has to S3 at all (the rest of this module's writes
+    go to the sheet, Attio or Smartlead); kept local to this function
+    rather than added to `chase.AwsCliStore`, which is read-only by
+    design (W7's file, never W5's to extend)."""
+    import subprocess
+    import tempfile
+    data = json.dumps(value, indent=2, sort_keys=True) + "\n"
+    fd, tmp_path = tempfile.mkstemp(suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(data)
+        r = subprocess.run(["aws", "s3", "cp", tmp_path, f"s3://{bucket}/{key}"],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"s3 write failed for {key}: {(r.stderr or '').strip()[:200]}")
+    finally:
+        os.unlink(tmp_path)
+
+
+def write_dev_overlay_entry(entry: dict, *, getter=None, putter=None) -> dict:
+    """Merges `entry` into the dev overlay doc by email (CONTEXT.md §3.14
+    "render-test": `{email, first_name, last_name, title, level, company,
+    send_vars, enrollment:{...}}`, merged by email) and writes the result
+    back. `getter`/`putter` default to the real S3 read/write above;
+    `--selftest` injects fakes so nothing here ever touches S3. Returns
+    the new document, `{"leads": [...]}`, the same shape `dev_fixtures.py`
+    reads for the OTHER (fast-reply) dev overlay."""
+    getter = getter or (lambda: _s3_get_json(_dev_bucket(), DEV_OVERLAY_KEY))
+    putter = putter or (lambda doc: _s3_put_json(_dev_bucket(), DEV_OVERLAY_KEY, doc))
+    doc = getter() or {}
+    leads = list(doc.get("leads") or [])
+    email = str(entry.get("email") or "").strip().lower()
+    leads = [L for L in leads if str(L.get("email") or "").strip().lower() != email]
+    leads.append(entry)
+    doc = {**doc, "leads": leads}
+    putter(doc)
+    return doc
+
+
+def read_dev_overlay_entry(email: str, *, getter=None) -> dict | None:
+    """The pair to `write_dev_overlay_entry`: looks up one entry by email
+    (case-insensitive, the same normalization the write side merges on).
+    `getter` defaults to the real S3 read; `--selftest` injects a fake.
+    `None` when the overlay doc, or this email in it, isn't there (the
+    `--email --env dev` form of `unpush`, F15.9, has no Attio person to
+    fall back to)."""
+    getter = getter or (lambda: _s3_get_json(_dev_bucket(), DEV_OVERLAY_KEY))
+    doc = getter() or {}
+    wanted = str(email or "").strip().lower()
+    for entry in doc.get("leads") or []:
+        if str(entry.get("email") or "").strip().lower() == wanted:
+            return entry
+    return None
+
+
+# --------------------------------------------------------------------- readback
+
+@dataclass(frozen=True)
+class ReadbackRow:
+    email: str
+    campaign: str
+    paused_field: str | None
+    fields_equal: dict[str, bool]
+    luka_edit: bool
+    # The lead's ACTUAL custom-field key count and any `_`-prefixed keys
+    # among them, read off the real Smartlead lead (never assumed).
+    # Defaults match a clean push (exactly the 4 required keys, no `_`
+    # keys) so every existing call site that doesn't pass these stays
+    # correct; a caller that CAN see a stray key (readback, render-test,
+    # inspect --lead) passes the real count so a lead holding e.g.
+    # `_hook_id`/`_magnet_id` plus an extra key is never reported equal.
+    key_count: int = len(REQUIRED_VARS)
+    underscore_keys: tuple[str, ...] = ()
+
+    @property
+    def row_all_equal(self) -> bool:
+        """CONTEXT.md §3.11/§3.14: "Exactly 4 custom keys … no `_` keys"
+        AND every required field equal — not just the 4 required fields
+        on their own, which is all `fields_equal` ever checked. A lead
+        holding `_hook_id`/`_magnet_id` plus an extra key fails here even
+        when its 4 required fields read back equal."""
+        return (not self.paused_field and self.key_count == len(REQUIRED_VARS)
+                and not self.underscore_keys
+                and all(self.fields_equal.get(k, False) for k in REQUIRED_VARS))
+
+
+def fields_equal(expected: dict, actual_custom_fields: dict) -> dict[str, bool]:
+    """`subject_1` compared raw; `email_1`/`email_2`/`email_3` compared
+    after `html_field` (what actually lands on Smartlead, per DS-4)."""
+    out = {}
+    for key in REQUIRED_VARS:
+        want = expected.get(key, "")
+        got = actual_custom_fields.get(key, "")
+        want_rendered = want if key == "subject_1" else html_field(want)
+        out[key] = (want_rendered == got)
+    return out
+
+
+_READBACK_LABELS = {"subject_1": "subject", "email_1": "email_1",
+                    "email_2": "email_2", "email_3": "email_3"}
+
+
+def _row_keys(actual_custom_fields: dict) -> tuple[int, tuple[str, ...]]:
+    """`(key_count, underscore_keys)` off a lead's REAL `custom_fields`
+    dict, for `ReadbackRow`'s key check (CONTEXT.md §3.11 "Exactly 4
+    custom keys … no `_` keys")."""
+    keys = list((actual_custom_fields or {}).keys())
+    return len(keys), tuple(sorted(k for k in keys if str(k).startswith("_")))
+
+
+def format_readback_line(row: ReadbackRow) -> str:
+    """CONTEXT.md §3.14 "readback": criteria grep the frozen substring
+    `keys 4 · subject equal · email_1 equal · email_2 equal · email_3
+    equal · _keys none` byte for byte, so that exact line prints ONLY
+    when the row really is all-equal (`row.row_all_equal`); any other
+    case names which field(s) differ and the real key count/`_` keys
+    instead of silently repeating the frozen text with the wrong label
+    style (the old bug printed Python's `True`/`False` here, which never
+    matches the grepped substring either way)."""
+    if row.paused_field:
+        return f"{row.email} · {row.campaign} · paused · {row.paused_field}"
+    if row.row_all_equal:
+        parts = [row.email, row.campaign, "keys 4"]
+        for key in REQUIRED_VARS:
+            parts.append(f"{_READBACK_LABELS[key]} equal")
+        parts.append("_keys none")
+        parts.append(f"luka_edit: {'yes' if row.luka_edit else 'no'}")
+        return " · ".join(parts)
+    parts = [row.email, row.campaign, f"keys {row.key_count}"]
+    for key in REQUIRED_VARS:
+        ok = row.fields_equal.get(key, False)
+        parts.append(f"{_READBACK_LABELS[key]} {'equal' if ok else 'differs'}")
+    parts.append(f"_keys {','.join(row.underscore_keys)}" if row.underscore_keys else "_keys none")
+    parts.append(f"luka_edit: {'yes' if row.luka_edit else 'no'}")
+    return " · ".join(parts)
+
+
+def readback_all_equal(rows: list[ReadbackRow], *, not_pushed: int, unpushed: int,
+                       enrolled_not_in_smartlead: int, in_smartlead_not_in_report: int) -> bool:
+    """CONTEXT.md §3.14's definition, verbatim: at least one lead line,
+    every line equal (no paused field, exactly 4 keys, no `_` keys, and
+    every required var equal), and the LAST THREE counts (paused,
+    enrolled-not-in-Smartlead, in-Smartlead-not-in-report) 0. `not_pushed`
+    AND `unpushed` are both information only (prd-full: "not pushed and
+    unpushed are information only") — a rejected/held pick or a lead
+    someone has since unpushed is expected and reported separately, never
+    a reason to block `activate` forever."""
+    if not rows:
+        return False
+    if enrolled_not_in_smartlead or in_smartlead_not_in_report:
+        return False
+    return all(r.row_all_equal for r in rows)
+
+
+def _runs_dir() -> str:
+    return os.path.join(os.path.dirname(__file__), "runs")
+
+
+def find_dispatch_reports(batch: str, runs_dir: str | None = None) -> list[str]:
+    """Best-effort local stand-in for W4's `report.all('dispatch', batch)`
+    (not built yet in this worktree): every `*-<batch>-dispatch*.json` in
+    `runs_dir` whose JSON has `applied: true` at the top level, sorted by
+    `started`. Excludes `-dry`/`-dry-check` stems. Once `report.py` gains
+    `all`/`newest`, this is the one place to swap the glob for that call,
+    every other function here takes the resulting list of dicts, not a
+    path, so the swap is local to this function."""
+    runs_dir = runs_dir or _runs_dir()
+    paths = sorted(glob.glob(os.path.join(runs_dir, f"*-{batch}-dispatch*.json")))
+    out = []
+    for p in paths:
+        base = os.path.basename(p)
+        if "-dry" in base:
+            continue
+        try:
+            with open(p, encoding="utf-8") as f:
+                doc = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if doc.get("applied") is True:
+            out.append((doc.get("started") or "", p))
+    out.sort(key=lambda t: t[0])
+    return [p for _, p in out]
+
+
+def per_lead_sends_for_batch(batch: str, runs_dir: str | None = None) -> list[dict]:
+    """The union of every applied dispatch report's `report.per_lead.sends`
+    for `batch`, deduped by `record_id` (the newest report's entry wins,
+    reports are read oldest to newest, so a later dict.update overwrites)."""
+    by_record: dict[str, dict] = {}
+    for path in find_dispatch_reports(batch, runs_dir):
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        for send in (((doc.get("report") or {}).get("per_lead") or {}).get("sends") or []):
+            rid = send.get("record_id")
+            if rid:
+                by_record[rid] = send
+    return list(by_record.values())
+
+
+def cmd_readback(args) -> int:
+    if args.email:
+        return _readback_one_email(args)
+    return _readback_batch(args)
+
+
+def _today_iso() -> str:
+    """UTC today, the same shape `events._today()` writes onto
+    `ended_date` (copied rather than importing that large module for one
+    line)."""
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def _norm_text(text: str | None) -> str:
+    """Line endings and trailing spaces never count as a change (the same
+    rule `review._norm` applies), copied locally rather than importing
+    W4's `review.py` for one private helper."""
+    lines = (text or "").replace("\r\n", "\n").split("\n")
+    return "\n".join(line.rstrip() for line in lines).strip()
+
+
+def detect_luka_edit(review_email_text: str, send_vars: dict) -> bool:
+    """True when Luka's stored `review_email` no longer matches what the
+    system itself rendered into `send_vars`'s own `subject_1`/`email_1`
+    (RV-1, CONTEXT.md §3.14 "Review render v2": "Luka edited ... parsed
+    stored review_email != send_vars subject_1/email_1"). `send_vars`
+    carrying neither key at all (nothing rendered yet, e.g. a fixture
+    built by hand) reads as no edit, never a guess."""
+    if send_vars.get("subject_1") is None and send_vars.get("email_1") is None:
+        return False
+    parsed = parse_review_email_fallback(review_email_text)
+    if parsed is None:
+        return False
+    subject, body = parsed
+    return (_norm_text(subject) != _norm_text(send_vars.get("subject_1") or "")
+           or _norm_text(body) != _norm_text(send_vars.get("email_1") or ""))
+
+
+def _attio_send_vars_and_review(attio, record_id: str | None) -> tuple[dict, str]:
+    """`(send_vars, review_email_text)` for one Attio person by record id,
+    `({}, "")` when the id is missing or the record can't be found."""
+    if not record_id:
+        return {}, ""
+    from .attio import Attio
+    people = attio.by_ids("people", [record_id])
+    person = people.get(record_id)
+    if person is None:
+        return {}, ""
+    send_vars_raw = Attio.value(person, "send_vars") or "{}"
+    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    review_email_text = Attio.value(person, "review_email") or ""
+    return send_vars, review_email_text
+
+
+def _readback_one_email(args) -> int:
+    provider = _provider(args.env, apply=False)
+    if args.env == "dev" and canary.is_e2e(args.email):
+        # Same overlay fallback `_unpush_one_dev` uses (verifier finding
+        # 2a): an e2e seed render-test pushed has no Attio person at all
+        # (render-test refuses any address that IS one), so there is
+        # nothing for the Attio lookup below to resolve. `send_vars` and
+        # `review_email` come from the dev overlay doc `render-test
+        # --apply` wrote instead.
+        entry = read_dev_overlay_entry(args.email)
+        if entry is None:
+            print(f"{args.email} · no dev overlay entry")
+            return 1
+        enr = entry.get("enrollment") or {}
+        send_vars = entry.get("send_vars") or {}
+        review_email_text = entry.get("review_email", "")
+        campaign_name = enr.get("campaign_name", "")
+        cid = enr.get("smartlead_campaign_id")
+    else:
+        attio = _attio_client(apply=False)
+        from .attio import Attio
+        people = attio.query("people", filter={"email_addresses": args.email})
+        if not people:
+            print(f"{args.email} · not an Attio person")
+            return 1
+        person = people[0]
+        send_vars_raw = Attio.value(person, "send_vars") or "{}"
+        send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+        review_email_text = Attio.value(person, "review_email") or ""
+        campaign_name = send_vars.get("_campaign", "")
+        ids_by_name = _campaign_ids(args.env)
+        cid = ids_by_name.get(campaign_name)
+    if cid is None:
+        print(f"{args.email} · {campaign_name or '(no _campaign)'} · not a magnet campaign")
+        return 1
+    lead_id = provider._resolve_lead_id(args.email)
+    if lead_id is None:
+        print(f"{args.email} · {campaign_name} · not pushed (rejected or held)")
+        return 1
+    # Expected is `per_lead_vars(review_email, send_vars)`, the SAME text
+    # that actually went out (subject_1/email_1 from the approved,
+    # possibly-Luka-edited review_email; email_2/email_3 from send_vars),
+    # never `send_vars` compared on its own (CONTEXT.md §3.14: "It should
+    # enumerate from Attio send_vars plus review_email as the contract
+    # says").
+    try:
+        expected = per_lead_vars(review_email_text, send_vars)
+    except ValueError:
+        expected = {k: (send_vars.get(k) or "") for k in REQUIRED_VARS}
+    actual = _lead_custom_fields(provider, args.email)
+    key_count, underscore_keys = _row_keys(actual or {})
+    row = ReadbackRow(email=args.email, campaign=campaign_name, paused_field=None,
+                      fields_equal=fields_equal(expected, actual or {}),
+                      luka_edit=detect_luka_edit(review_email_text, send_vars),
+                      key_count=key_count, underscore_keys=underscore_keys)
+    print(format_readback_line(row))
+    return 0
+
+
+def _lead_custom_fields(provider, email: str) -> dict | None:
+    resp = provider._request("GET", "/leads/", params={"email": email})
+    from .smartlead import _lead_row_from_response
+    row = _lead_row_from_response(resp)
+    return (row or {}).get("custom_fields") if row else None
+
+
+def _readback_batch(args) -> int:
+    from .attio import Attio
+    attio = _attio_client(apply=False)
+    sends = per_lead_sends_for_batch(args.batch)
+    provider = _provider(args.env, apply=False)
+    rows: list[ReadbackRow] = []
+    lines: list[str] = []
+    paused = 0
+    unpushed = 0
+    for send in sends:
+        email = send.get("email", "")
+        campaign = send.get("campaign", "")
+        record_id = send.get("record_id")
+        send_vars, review_email_text = _attio_send_vars_and_review(attio, record_id)
+        try:
+            expected = per_lead_vars(review_email_text, send_vars)
+        except ValueError:
+            # No Attio record (deleted?), or review_email doesn't parse:
+            # the frozen `per_lead.sends` shape on the report itself only
+            # ever carries `subject_1` (CONTEXT.md §3.14 "readback"), never
+            # the 3 bodies, so that is all this fallback can know.
+            expected = {"subject_1": send.get("subject_1", ""), "email_1": "",
+                       "email_2": "", "email_3": ""}
+        actual = _lead_custom_fields(provider, email) if email else None
+        if actual is None:
+            # Not on Smartlead any more: either someone `unpush`ed this
+            # lead (Attio enrollment outcome -> Never sent; F15.15 case 1
+            # says this is information only, never a block on `activate`)
+            # or it's genuinely missing some other way (a real paused/
+            # not_found row, which DOES block). Told apart by the
+            # enrollment's own outcome, read live, never guessed from the
+            # mere absence of a Smartlead lead.
+            cid = send.get("campaign_id")
+            enrollment = _find_enrollment(attio, record_id, cid) if record_id and cid else None
+            outcome = Attio.value(enrollment, "outcome") if enrollment else None
+            if outcome == account_state.NEVER_SENT_OUTCOME:
+                unpushed += 1
+                lines.append(f"{email} · {campaign} · unpushed (Never sent)")
+            else:
+                rows.append(ReadbackRow(email=email, campaign=campaign, paused_field="not_found",
+                                        fields_equal={}, luka_edit=False))
+                paused += 1
+                lines.append(format_readback_line(rows[-1]))
+            continue
+        key_count, underscore_keys = _row_keys(actual)
+        rows.append(ReadbackRow(email=email, campaign=campaign, paused_field=None,
+                                fields_equal=fields_equal(expected, actual),
+                                luka_edit=detect_luka_edit(review_email_text, send_vars),
+                                key_count=key_count, underscore_keys=underscore_keys))
+        lines.append(format_readback_line(rows[-1]))
+    for line in lines:
+        print(line)
+    all_equal = readback_all_equal(rows, not_pushed=0, unpushed=unpushed,
+                                   enrolled_not_in_smartlead=0, in_smartlead_not_in_report=0)
+    # `not_pushed`/`enrolled_not_in_smartlead`/`in_smartlead_not_in_report`
+    # need Attio-wide enumeration and W4's report.all, both wave 2 work
+    # (CONTEXT.md §7.2), so they stay hard-coded 0 for now; `unpushed` and
+    # `paused` this module can already compute live off the enrollment's
+    # own outcome (F15.15 case 1: unpushed is information only and never
+    # blocks `activate`; readback_all_equal already treats it that way).
+    print(f"not pushed (rejected or held): 0")
+    print(f"unpushed (Never sent): {unpushed}")
+    print(f"paused: {paused}")
+    print(f"enrolled, not in Smartlead: 0")
+    print(f"in Smartlead, not in any report: 0")
+    print(f"READBACK {args.batch}: {'all equal' if all_equal else 'NOT all equal'}")
+    return 0 if all_equal else 1
+
+
+# ----------------------------------------------------------------------- unpush
+
+def cmd_unpush(args) -> int:
+    email_arg = getattr(args, "email", None)
+    env = getattr(args, "env", "prod") or "prod"
+    if email_arg:
+        # The dev-overlay form (CONTEXT.md §3.14 "unpush": "and --email E
+        # --env dev", F15.9): an e2e seed render-test pushed has no Attio
+        # person to look its campaign up on (render-test refuses any
+        # address that IS one), so there is nothing for `--batch`/`--lead`
+        # to resolve through Attio. `--batch`/`--lead` stay unused for
+        # this form.
+        if env != "dev":
+            print("REFUSED: unpush --email is a dev-only form; pass --env dev",
+                  file=sys.stderr)
+            return 2
+        if args.batch or args.lead:
+            print("REFUSED: pass exactly one of --batch, --lead, --email",
+                  file=sys.stderr)
+            return 2
+        provider = _provider("dev", apply=args.apply)
+        return 0 if _unpush_one_dev(args, email_arg, provider) else 2
+    attio = _attio_client(apply=args.apply)
+    provider = _provider(env, apply=args.apply)
+    emails = [args.lead] if args.lead else [s.get("email") for s in
+                                            per_lead_sends_for_batch(args.batch)]
+    emails = [e for e in emails if e]
+    if not emails:
+        print(f"unpush: no leads found for batch {args.batch!r}" if not args.lead
+              else f"unpush: {args.lead} not found in batch {args.batch!r}", file=sys.stderr)
+        return 2
+    ids_by_name = _campaign_ids(env)
+    ok = True
+    for email in emails:
+        ok = _unpush_one(args, email, provider, attio, ids_by_name) and ok
+    return 0 if ok else 2
+
+
+def _unpush_one_dev(args, email: str, provider) -> bool:
+    """The `--email E --env dev` form (and the `--lead <e2e seed> --env
+    dev` fallback `_unpush_one` hands off here, F15.11/F15.9): reads the
+    dev overlay entry `render-test --apply` wrote instead of querying
+    Attio (there is no Attio person for an e2e seed, and so no
+    enrollment row either), then runs the SAME "no SENT row" live check,
+    delete/fix shape and `--fix --resume` resume path `_unpush_one` runs
+    for a real lead, against the overlay's own `enrollment` dict in
+    place of an Attio enrollment row. `True` unless this hit a
+    `REFUSED:` line."""
+    entry = read_dev_overlay_entry(email)
+    if entry is None:
+        print(f"{email} · no dev overlay entry, skipped")
+        return True
+    enr = entry.get("enrollment") or {}
+    campaign_name = enr.get("campaign_name", "")
+    cid = enr.get("smartlead_campaign_id")
+    if not cid:
+        print(f"{email} · {campaign_name or '(no campaign)'} · not a magnet campaign, skipped")
+        return True
+    if not campaign_name.startswith("dev-e2e/"):
+        # Verifier LOW: nothing else fenced this form to the dev-e2e/
+        # names `_campaign_ids('dev')` ever hands out; the overlay entry
+        # is trusted data this module itself wrote, but it should never
+        # be able to point `unpush --email --env dev` at a name outside
+        # the dev-e2e/ namespace.
+        print(f"REFUSED: {campaign_name} is not a dev-e2e/ campaign; this form only "
+              f"touches dev-e2e/ campaigns", file=sys.stderr)
+        return False
+    outcome = enr.get("outcome")
+    resuming_paused = args.fix and args.resume and outcome == "Paused"
+    if args.fix and not args.resume and outcome == "Paused":
+        print(f"REFUSED: {email} is read-back-paused (outcome 'Paused'); --fix alone "
+              f"would re-add it live on Smartlead while the overlay still reads Paused. "
+              f"Pass --fix --resume.", file=sys.stderr)
+        return False
+    c = provider.campaign(cid)
+    is_active = bool(c) and c.status == "active"
+    if is_active and not args.active_ok and not resuming_paused:
+        print(f"REFUSED: {campaign_name} is ACTIVE; pass --active-ok (or --fix --resume "
+              f"on a read-back-paused lead)", file=sys.stderr)
+        return False
+    if args.fix and args.resume and not resuming_paused:
+        print(f"REFUSED: {email} is not read-back-paused (outcome {outcome!r}); "
+              f"--fix --resume only resumes a lead push:readback_paused left Paused",
+              file=sys.stderr)
+        return False
+    lead_id = provider._resolve_lead_id(email)
+    # Unconditional, same as `_unpush_one` (CONTEXT.md §3.14 "unpush": the
+    # 2026-10-26 ruling only accepts the small send window a lead can
+    # have slipped through before a pause was noticed; it never exempts
+    # `--fix --resume` from the check).
+    if _refuse_if_already_sent(email, campaign_name, outcome=outcome,
+                               provider=provider, cid=cid, lead_id=lead_id):
+        return False
+    if not args.fix:
+        print(f"{'would delete' if not args.apply else 'deleting (removed)'} {email} from "
+              f"{campaign_name}; overlay enrollment -> Never sent")
+        if args.apply:
+            provider.delete_lead(cid, email)
+            write_dev_overlay_entry({**entry, "enrollment":
+                                     {**enr, "outcome": account_state.NEVER_SENT_OUTCOME}})
+        return True
+    send_vars = entry.get("send_vars") or {}
+    review_email = entry.get("review_email", "")
+    try:
+        cv = per_lead_vars(review_email, send_vars)
+    except ValueError as e:
+        print(f"{email} · REFUSED: {e}", file=sys.stderr)
+        return False
+    print(f"{'would rewrite' if not args.apply else 'rewriting'} the 4 fields for {email} "
+          f"on {campaign_name}" + (" and resume" if args.resume else ""))
+    if not args.apply:
+        return True
+    provider.delete_lead(cid, email)
+    provider.add_lead(cid, {"email": email, "first_name": entry.get("first_name", ""),
+                            "last_name": entry.get("last_name", ""),
+                            "company_name": entry.get("company", ""), "custom_variables": cv})
+    actual = _lead_custom_fields(provider, email) or {}
+    eq = fields_equal(cv, actual)
+    if not all(eq.values()):
+        print(f"{email} · REFUSED: read-back after --fix still mismatched: "
+              f"{[k for k, v in eq.items() if not v]}", file=sys.stderr)
+        return False
+    if args.resume:
+        provider.resume_lead(cid, email)
+        write_dev_overlay_entry({**entry, "enrollment": {**enr, "outcome": "Active"}})
+    print(f"{email} · fixed and read back equal" + (" · resumed" if args.resume else ""))
+    return True
+
+
+def _find_enrollment(attio, person_id: str, cid: str) -> dict | None:
+    """The `campaign_enrollments` row for this person on this campaign,
+    the same server-side-filtered-by-person, matched-by-id way `events.
+    EventSink.open_enrollment` already looks one up (never a page of all
+    37k rows)."""
+    from .attio import Attio
+    rows = attio.query("campaign_enrollments",
+                       {"person": {"target_record_id": person_id}}, limit=50)
+    for row in rows:
+        if str(Attio.value(row, "smartlead_campaign_id") or "") == str(cid):
+            return row
+    return None
+
+
+# Outcomes that can only exist once at least one step actually sent. A
+# cheap first check before any Smartlead call: an enrollment still
+# sitting at a bare "Active" has had nothing REPORTED happen to it since
+# dispatch wrote it, while any of these means a real send already landed
+# and was later followed by a reply, bounce or unsubscribe.
+_IMPLIES_SENT_OUTCOMES = frozenset({
+    "Completed - no reply", "Replied - positive", "Replied - negative",
+    "Bounced", "Unsubscribed", "Meeting booked",
+})
+
+
+def _message_history(provider, cid: str, lead_id: str) -> list[dict]:
+    """`GET /campaigns/{cid}/leads/{lead_id}/message-history`, the same
+    endpoint dev_relay.py and inbox_check.py already read for their own
+    reply-matching (never a page of the lead's custom fields). Returns
+    `[]` on any shape Smartlead might send back for "nothing sent yet",
+    but RAISES on a request error (`SmartleadError` after retries, a
+    network error, …): a read failure here must never turn into a false
+    "safe to touch" by quietly reporting an empty, assumed-clean history.
+    `_refuse_if_already_sent` is the one caller and converts this into a
+    REFUSAL, never a crash of the whole batch."""
+    resp = provider._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history")
+    rows = resp.get("history") if isinstance(resp, dict) else resp
+    return [r for r in rows or [] if isinstance(r, dict)]
+
+
+def _has_sent_row(provider, cid: str, lead_id: str | None) -> bool:
+    """True once ANY step of this lead's sequence on this campaign has
+    actually gone out (CONTEXT.md §3.14 "unpush": "only touches leads
+    whose message history has no SENT row"), read from Smartlead's own
+    message history, never approximated from the Attio enrollment outcome
+    alone: an enrollment can still read bare "Active" after step 1 has
+    already sent (the outcome only changes on a reply, bounce or
+    unsubscribe), which is exactly the gap an outcome-only proxy misses.
+    `lead_id=None` (nothing on Smartlead to have sent anything) is
+    False."""
+    if lead_id is None:
+        return False
+    return any(str(r.get("type") or "").upper() == "SENT"
+              for r in _message_history(provider, cid, lead_id))
+
+
+def _refuse_if_already_sent(email: str, campaign_name: str, *, outcome, provider, cid,
+                            lead_id) -> bool:
+    """Both signals, either one enough: the cheap outcome proxy, or (CONTEXT.md
+    §3.14 "unpush": "only touches leads whose message history has no SENT
+    row") Smartlead's own message history, read live. Applies whether or
+    not `--fix` was passed: a repair is still a delete-then-re-add
+    (`SmartleadProvider.delete_lead`'s own docstring), which restarts the
+    sequence exactly as a bare unpush would, so a lead that already sent
+    is no safer to "fix" than to pull. Prints the refusal and returns
+    True (caller returns False) when either signal fires. A read failure
+    on the live message-history call is a THIRD signal that refuses,
+    never a false "safe to touch" (`_message_history`'s own docstring):
+    this is the one place that error can surface, since every other
+    caller only reaches Smartlead through this function."""
+    if outcome in _IMPLIES_SENT_OUTCOMES:
+        print(f"REFUSED: {email} · {campaign_name} · a message has already sent "
+              f"(outcome {outcome!r}); unpush only touches leads with no SENT row",
+              file=sys.stderr)
+        return True
+    try:
+        sent = _has_sent_row(provider, cid, lead_id)
+    except Exception as e:
+        print(f"REFUSED: {email} · {campaign_name} · could not read Smartlead's "
+              f"message history ({e}); unpush refuses rather than risk a false "
+              f"safe-to-touch", file=sys.stderr)
+        return True
+    if sent:
+        print(f"REFUSED: {email} · {campaign_name} · a message has already sent "
+              f"(outcome {outcome!r}); unpush only touches leads with no SENT row",
+              file=sys.stderr)
+        return True
+    return False
+
+
+def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) -> bool:
+    """`True` unless this lead hit a `REFUSED:` line (a skip, printed
+    without that prefix, is not a failure: the lead just doesn't apply).
+    `cmd_unpush` ANDs this across the batch so a refusal is never silently
+    exit 0."""
+    from .attio import Attio
+    people = attio.query("people", filter={"email_addresses": email})
+    if not people:
+        env = getattr(args, "env", "prod") or "prod"
+        if env == "dev" and canary.is_e2e(email):
+            # F15.11/F15.9: the PRD's `unpush --env dev --lead <e2e seed>
+            # --fix --resume --apply` form. An e2e seed is never an Attio
+            # person (render-test refuses any address that is one), so
+            # `--lead`/`--batch` can never resolve one through Attio —
+            # fall back to the SAME dev-overlay path `--email --env dev`
+            # uses, rather than a no-op "not an Attio person, skipped".
+            return _unpush_one_dev(args, email, provider)
+        print(f"{email} · not an Attio person, skipped")
+        return True
+    person = people[0]
+    person_id = ((person.get("id") or {}).get("record_id")) or ""
+    send_vars_raw = Attio.value(person, "send_vars") or "{}"
+    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    campaign_name = send_vars.get("_campaign", "")
+    cid = ids_by_name.get(campaign_name)
+    if cid is None:
+        print(f"{email} · {campaign_name or '(no _campaign)'} · not a magnet campaign, skipped")
+        return True
+    enrollment = _find_enrollment(attio, person_id, cid) if person_id else None
+    enrollment_id = (enrollment.get("id") or {}).get("record_id") if enrollment else None
+    outcome = Attio.value(enrollment, "outcome") if enrollment else None
+    lead_id = provider._resolve_lead_id(email)
+    c = provider.campaign(cid)
+    is_active = bool(c) and c.status == "active"
+    resuming_paused = args.fix and args.resume and outcome == "Paused"
+    if args.fix and not args.resume and outcome == "Paused":
+        # `--fix` alone is a delete-then-re-add, which lands the lead back
+        # on Smartlead live (unpaused): without `--resume` nothing sets
+        # the Attio enrollment back from "Paused", so the two systems
+        # would disagree about whether this lead is sending. The contract
+        # (CONTEXT.md §3.14 "unpush") only ever resumes through `--fix
+        # --resume`; this refuses the combination that would silently
+        # desync the two instead.
+        print(f"REFUSED: {email} is read-back-paused (outcome 'Paused'); --fix alone "
+              f"would re-add it live on Smartlead while Attio still reads Paused. "
+              f"Pass --fix --resume.", file=sys.stderr)
+        return False
+    # The "only leads with no SENT row" rule (CONTEXT.md §3.14 "unpush")
+    # applies UNCONDITIONALLY, `--fix --resume` on a read-back-paused
+    # lead included: `--fix` is still a delete-then-re-add
+    # (`SmartleadProvider.delete_lead`'s own docstring), which restarts
+    # the sequence exactly as a bare unpush would. "Paused" is a
+    # pre-existing schema outcome any writer (Luka included) can set, not
+    # proof the pause came from our own read-back-paused path, and the
+    # 2026-10-26 ruling ("the small send window is accepted") only
+    # accepts the window where step 1 already sent before the pause was
+    # noticed, never a silent skip of the check. `resuming_paused` never
+    # bypasses this; it only ever bypasses the ACTIVE-campaign refusal
+    # below.
+    if _refuse_if_already_sent(
+            email, campaign_name, outcome=outcome, provider=provider, cid=cid, lead_id=lead_id):
+        return False
+    if is_active and not args.active_ok and not resuming_paused:
+        print(f"REFUSED: {campaign_name} is ACTIVE; pass --active-ok (or --fix --resume "
+              f"on a read-back-paused lead)", file=sys.stderr)
+        return False
+    if args.fix and args.resume and not resuming_paused:
+        # `--fix --resume` only ever resumes a lead OUR OWN read-back
+        # paused (CONTEXT.md §3.14: "checks that the lead was read-back-
+        # paused before bypassing the ACTIVE refusal"); anything else
+        # that happens to be ACTIVE still needs `--active-ok` above, and
+        # anything PAUSED for some other reason is not this command's job.
+        print(f"REFUSED: {email} is not read-back-paused (outcome {outcome!r}); "
+              f"--fix --resume only resumes a lead push:readback_paused left Paused",
+              file=sys.stderr)
+        return False
+    if not args.fix:
+        print(f"{'would delete' if not args.apply else 'deleting'} {email} from {campaign_name}; "
+              f"enrollment -> Never sent")
+        if args.apply:
+            provider.delete_lead(cid, email)
+            if enrollment_id is not None:
+                from . import dispatch
+                attio.merge(dispatch.ENROLLMENTS, enrollment_id,
+                           {"outcome": account_state.NEVER_SENT_OUTCOME,
+                            "ended_date": _today_iso()})
+        return True
+    review_email = Attio.value(person, "review_email") or ""
+    try:
+        cv = per_lead_vars(review_email, send_vars)
+    except ValueError as e:
+        print(f"{email} · REFUSED: {e}", file=sys.stderr)
+        return False
+    print(f"{'would rewrite' if not args.apply else 'rewriting'} the 4 fields for {email} "
+          f"on {campaign_name}" + (" and resume" if args.resume else ""))
+    if not args.apply:
+        return True
+    from . import dispatch as _dispatch_mod
+    first_name, last_name = _dispatch_mod._names(person)
+    company_name = _person_company_name(attio, person)
+    provider.delete_lead(cid, email)
+    provider.add_lead(cid, {"email": email, "first_name": first_name, "last_name": last_name,
+                            "company_name": company_name, "custom_variables": cv})
+    actual = _lead_custom_fields(provider, email) or {}
+    eq = fields_equal(cv, actual)
+    if not all(eq.values()):
+        print(f"{email} · REFUSED: read-back after --fix still mismatched: "
+              f"{[k for k, v in eq.items() if not v]}", file=sys.stderr)
+        return False
+    if args.resume:
+        provider.resume_lead(cid, email)
+        if enrollment_id is not None:
+            from . import dispatch
+            attio.merge(dispatch.ENROLLMENTS, enrollment_id, {"outcome": "Active"})
+    print(f"{email} · fixed and read back equal" + (" · resumed" if args.resume else ""))
+    return True
+
+
+# ---------------------------------------------------------------------- activate
+
+def activate_guard(*, name: str, campaign_id: str, campaign_exists: bool, is_magnet_name: bool,
+                   lead_count: int, readback_all_equal_by_batch: dict[str, bool],
+                   has_approved_magnet_dispatch: bool) -> tuple[bool, str]:
+    """PURE: every refusal CONTEXT.md §3.14 "activate" names, in order.
+    `(ok, message)`; `ok=True` with a `"skipped"` message is the 0-lead
+    case, which is not a refusal (exit 0, nothing started), checked
+    BEFORE the after-approval proof (a campaign nobody has leads for yet
+    is skipped outright, never refused for lacking a dispatch it could
+    never have received). The unknown-id message is byte for byte
+    `REFUSED: campaign <id> not found` (the live negative test:
+    `--campaign-id 999999999` -> `REFUSED: campaign 999999999 not
+    found`); the skip message is byte for byte `skipped <name>: 0 leads
+    (Smartlead refuses an empty start)` (the name is already in the
+    message; the caller prints it as-is, never prefixed again).
+    `has_approved_magnet_dispatch` is computed once, across all 4 magnet
+    campaign ids together (CONTEXT.md §3.14: "one applied non-e2e report
+    with a send into ANY of the 4 magnet ids"), never scoped to just this
+    one campaign's own id."""
+    if not campaign_exists:
+        return False, f"REFUSED: campaign {campaign_id} not found"
+    if not is_magnet_name:
+        return False, "REFUSED: not one of the 4 magnet campaign names"
+    if not readback_all_equal_by_batch:
+        return False, "REFUSED: no batch named; pass --batch"
+    not_equal = [b for b, ok in readback_all_equal_by_batch.items() if not ok]
+    if not_equal:
+        return False, f"REFUSED: READBACK not all equal for batch(es) {', '.join(sorted(not_equal))}"
+    if lead_count == 0:
+        return True, f"skipped {name}: 0 leads (Smartlead refuses an empty start)"
+    if not has_approved_magnet_dispatch:
+        return False, ("REFUSED: no applied dispatch report (non-e2e batch) has sent into a "
+                       "magnet campaign yet. Activate only after Luka's first approved magnet dispatch")
+    return True, "ok"
+
+
+def _has_approved_magnet_dispatch(magnet_ids: set[str], *, created_at: dict[str, str],
+                                  runs_dir: str | None = None) -> bool:
+    """Scans every applied dispatch report in `runs/` (never an `e2e-`
+    batch) for a `per_lead.sends` entry whose `campaign_id` is ANY of
+    `magnet_ids` (CONTEXT.md §3.14: "a send into any of the 4 magnet
+    ids", never scoped to one campaign's own id) and whose report started
+    after THAT campaign's `created_at`. Local stand-in for the same
+    reason `find_dispatch_reports` is (W4's `report.all` isn't built
+    yet). `runs_dir` is injected by `--selftest`, which never reads the
+    real `runs/` directory for this."""
+    runs_dir = runs_dir or _runs_dir()
+    for path in sorted(glob.glob(os.path.join(runs_dir, "*-dispatch*.json"))):
+        base = os.path.basename(path)
+        if "-dry" in base:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                doc = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if doc.get("applied") is not True:
+            continue
+        # Every reader reads `d['report'][...]`, never the top level
+        # (CONTEXT.md §3.14 "Persisted fields"): dispatch.py's finalize
+        # step writes `batch` into the nested `extra`/`report` dict
+        # (`rep.get("batch")` -> `report['report']['batch']`), never at
+        # the document's top level. A top-level `doc.get("batch")` is
+        # always "" on a real report, so the e2e- exclusion just below
+        # would silently never fire.
+        batch = ((doc.get("report") or {}).get("batch")) or ""
+        if batch.startswith("e2e-"):
+            continue
+        started = doc.get("started") or ""
+        for send in (((doc.get("report") or {}).get("per_lead") or {}).get("sends") or []):
+            cid = str(send.get("campaign_id") or "")
+            if cid in magnet_ids and started > created_at.get(cid, ""):
+                return True
+    return False
+
+
+def cmd_activate(args) -> int:
+    if args.env != "prod":
+        return _activate_dev(args)
+    provider = _provider("prod", apply=args.apply)
+    ids_by_name = _campaign_ids("prod")
+    campaign_id_override = getattr(args, "campaign_id", None)
+    if campaign_id_override:
+        # The live negative test (CONTEXT.md §3.14 "activate"): a direct
+        # `--campaign-id` target, resolved before any batch or READBACK
+        # work, and before building any status call. An id this module
+        # doesn't recognise as one of the 4 prod names is never silently
+        # activated, whether or not Smartlead has heard of it.
+        name_by_id = {v: k for k, v in ids_by_name.items()}
+        name = name_by_id.get(campaign_id_override)
+        c = provider.campaign(campaign_id_override)
+        ok, msg = activate_guard(
+            name=name or str(campaign_id_override), campaign_id=campaign_id_override,
+            campaign_exists=c is not None, is_magnet_name=name in PROD_CAMPAIGN_NAMES,
+            lead_count=1, readback_all_equal_by_batch={"-": True}, has_approved_magnet_dispatch=True)
+        if not ok:
+            print(msg, file=sys.stderr)
+            return 2
+        target_names = [name]
+    else:
+        target_names = list(PROD_CAMPAIGN_NAMES)
+    readback_cache: dict[str, bool] = {}
+    for batch in args.batch:
+        rc = cmd_readback(argparse.Namespace(email=None, batch=batch, env="prod"))
+        readback_cache[batch] = (rc == 0)
+    # Resolve every target's id, campaign and lead count FIRST, so the
+    # after-approval proof below can be computed once, across all 4 magnet
+    # ids together, never scoped to one campaign's own id alone (CONTEXT.md
+    # §3.14: "one applied non-e2e report with a send into any of the 4
+    # magnet ids").
+    campaigns: dict[str, object] = {}
+    lead_counts: dict[str, int] = {}
+    created_at: dict[str, str] = {}
+    for name in target_names:
+        cid = ids_by_name.get(name)
+        c = provider.campaign(cid) if cid else None
+        campaigns[name] = c
+        lead_counts[name] = _lead_count(provider, cid) if cid else 0
+        if c is not None and cid:
+            created_at[cid] = (c.raw or {}).get("created_at", "")
+        print(f"{name}: lead_count {lead_counts[name]}")
+    magnet_ids = {ids_by_name[n] for n in target_names if n in ids_by_name}
+    has_proof = _has_approved_magnet_dispatch(magnet_ids, created_at=created_at)
+    exit_code = 0
+    for name in target_names:
+        cid = ids_by_name.get(name)
+        c = campaigns[name]
+        ok, msg = activate_guard(
+            name=name, campaign_id=cid or "", campaign_exists=c is not None,
+            is_magnet_name=True, lead_count=lead_counts[name],
+            readback_all_equal_by_batch=readback_cache, has_approved_magnet_dispatch=has_proof)
+        if not ok:
+            print(f"{name}: {msg}", file=sys.stderr)
+            exit_code = 2
+            continue
+        if msg.startswith("skipped"):
+            print(msg)
+            continue
+        if c is not None and c.status == "active":
+            print(f"{name}: already active")
+            continue
+        print(f"{'would activate' if not args.apply else 'activating'} {name} ({cid})")
+        if args.apply:
+            provider.activate(cid)
+    return exit_code
+
+
+def _activate_dev(args) -> int:
+    """In dev it starts only `dev-e2e/` names (CONTEXT.md §3.14 "activate").
+    `unpush-check` never activates, whatever command is run: CONTEXT.md
+    §3.11 names it as the one campaign that stays DRAFTED on purpose, so
+    `unpush` can be exercised against a lead that was never started."""
+    for name in DEV_CAMPAIGN_NAMES:
+        if not name.startswith("dev-e2e/"):
+            print(f"REFUSED: {name} is not a dev-e2e/ name", file=sys.stderr)
+            return 2
+    ids_by_name = _campaign_ids("dev")
+    provider = _provider("dev", apply=args.apply)
+    for name in DEV_CAMPAIGN_NAMES:
+        if name == DEV_UNPUSH_CHECK_CAMPAIGN:
+            print(f"{name}: never activated (CONTEXT.md §3.11)")
+            continue
+        cid = ids_by_name.get(name)
+        if cid is None:
+            print(f"{name}: no id on record yet (export SALES_DEV_CAMPAIGNS_JSON first)")
+            continue
+        c = provider.campaign(cid)
+        if c is not None and c.status == "active":
+            print(f"{name}: already active")
+            continue
+        print(f"{'would activate' if not args.apply else 'activating'} {name} ({cid})")
+        if args.apply:
+            provider.activate(cid)
+    return 0
+
+
+def _lead_count(provider, cid) -> int:
+    c = provider.campaign(cid)
+    return int(((c.raw or {}).get("lead_count")) or 0) if c is not None else 0
+
+
+# ------------------------------------------------------------------- resolvers
+
+def _campaign_ids(env: str) -> dict[str, str]:
+    """`{name: smartlead_id}` for every name this module cares about, in
+    `env`. The 4 prod names (and the 5 legacy ones) live on the planner
+    Campaigns tab's own id column; the dev names never do (CONTEXT.md
+    §3.11/§3.14: "their ids are printed as SALES_DEV_CAMPAIGNS_JSON"), so
+    `env == "dev"` reads that JSON object straight off the environment
+    instead, the same env var `cmd_campaigns --env dev --apply` prints for
+    the operator to export. A missing id (never written, or the env var
+    never exported) is simply absent from the result, never a crash."""
+    if env == "dev":
+        raw = os.environ.get("SALES_DEV_CAMPAIGNS_JSON", "")
+        if not raw.strip():
+            return {}
+        try:
+            ids = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+        return {str(k): str(v) for k, v in (ids or {}).items() if k and v}
+    try:
+        client = _sheet_client(argparse.Namespace(apply=False))
+        grid = client.get(f"'{CAMPAIGNS_TAB}'!A1:Z300")
+    except Exception:
+        return {}
+    if not grid:
+        return {}
+    idx = header_index(grid[0])
+    if "name" not in idx or "smartlead_id" not in idx:
+        return {}
+    out = {}
+    for row in grid[1:]:
+        name = _cell(row, idx, "name").strip()
+        cid = _cell(row, idx, "smartlead_id").strip()
+        if name and cid:
+            out[name] = cid
+    return out
+
+
+def _sheet_client(args):
+    """Lazy `tools.planner.sheet.GsheetsCLI`. Never imported at module
+    level (Lambda-safety rule, module docstring)."""
+    from tools.planner.sheet import DEFAULT_SHEET_ID, GsheetsCLI
+    return GsheetsCLI(sheet_id=SHEET_ID, dry_run=not getattr(args, "apply", False))
+
+
+def _attio_client(*, apply: bool):
+    from .attio import Attio
+    return Attio(dry_run=not apply)
+
+
+def _provider(env: str, *, apply: bool) -> SmartleadProvider:
+    return SmartleadProvider(dry_run=not apply)
+
+
+# --------------------------------------------------------------------- selftest
+
+def _fake_sheet_grid() -> list[list[str]]:
+    header = ["name", "Status", "Approach", "copy-angle", "Department", "niche", "sub-niche",
+             "target_level", "persona", "Employee_range", "required vars", "channel",
+             "Share %", "Fallback", "Smartlead id"]
+    rows = [
+        ["sales/Leasing/L4/C-suite/11-250/slow-listing", "Live", "sales", "slow-listing",
+         "Leasing", "Property Management", "third_party_pm", "L4", "C-suite", "11-250",
+         "firstName, listing_name, outreach_hook", "Email", "0.4", "", "4086413"],
+        ["sales/Leasing/L3/Head/11-250/slow-listing", "Live", "sales", "slow-listing",
+         "Leasing", "Property Management", "third_party_pm", "L3", "Head", "11-250",
+         "firstName, listing_name, outreach_hook", "Email", "0.3", "", "4086414"],
+        ["sales/Leasing/L2/Manager/11-250/slow-listing", "Live", "sales", "slow-listing",
+         "Leasing", "Property Management", "third_party_pm", "L2", "Manager", "11-250",
+         "firstName, listing_name, outreach_hook", "Email", "0.3", "", "4086415"],
+        ["sales/Leasing/L1/Agent/11-250/intro", "Live", "sales", "intro",
+         "Leasing", "Property Management", "third_party_pm", "L1", "Agent", "11-250",
+         "firstName", "Email", "0.5", "", "4086416"],
+    ]
+    return [header] + rows
+
+
+class _FakeSheet:
+    def __init__(self, grid):
+        self.grid = [list(r) for r in grid]
+        self.writes = []
+        self.dry_run = False
+
+    @staticmethod
+    def _col_idx(letters: str) -> int:
+        n = 0
+        for ch in letters:
+            n = n * 26 + (ord(ch) - 64)
+        return n - 1
+
+    @staticmethod
+    def _parse_a1(a1: str):
+        """`(col1_idx, row1, col2_idx_or_None, row2_or_None)`, 0-based
+        columns, 1-based rows. `None`s mean "a single cell", not a range,
+        which is the one ambiguity a bare `:`-less A1 address has."""
+        import re
+        m = re.match(r".*!([A-Z]+)(\d+)(?::([A-Z]*)(\d*))?$", a1)
+        if not m:
+            return None
+        col1 = _FakeSheet._col_idx(m.group(1))
+        row1 = int(m.group(2))
+        if not m.group(3) and not m.group(4):
+            return col1, row1, None, None
+        col2 = _FakeSheet._col_idx(m.group(3)) if m.group(3) else col1
+        row2 = int(m.group(4)) if m.group(4) else row1
+        return col1, row1, col2, row2
+
+    def get(self, a1):
+        parsed = self._parse_a1(a1)
+        if parsed is None:
+            return self.grid
+        col1, row1, col2, row2 = parsed
+        if col2 is None:
+            # a single cell
+            if row1 - 1 >= len(self.grid):
+                return []
+            row = self.grid[row1 - 1]
+            return [[row[col1] if col1 < len(row) else ""]]
+        return [list(r) for r in self.grid[row1 - 1:row2]]
+
+    def update(self, a1, values):
+        parsed = self._parse_a1(a1)
+        col1, row1 = (parsed[0], parsed[1]) if parsed else (0, len(self.grid) + 1)
+        row0 = row1 - 1
+        single_cell = parsed is not None and parsed[2] is None
+        for i, row in enumerate(values):
+            while len(self.grid) <= row0 + i:
+                self.grid.append([])
+            if single_cell:
+                while len(self.grid[row0 + i]) <= col1:
+                    self.grid[row0 + i].append("")
+                self.grid[row0 + i][col1] = row[0]
+            else:
+                self.grid[row0 + i] = list(row)
+        self.writes.append((a1, values))
+
+
+class _FakeProvider:
+    """A tiny stand-in for SmartleadProvider, enough for inspect/readback/
+    unpush/activate selftest coverage, never a network call."""
+
+    def __init__(self):
+        from .provider import Campaign, Schedule, Step, Variant
+        self._campaigns = {
+            "4086413": Campaign(id="4086413", name="sales/Leasing/L4/C-suite/11-250/slow-listing",
+                               status="active", steps=(), senders=tuple(f"s{i}@x.com" for i in range(138)),
+                               bcc=("crm@naironai.com",), text_only=True,
+                               schedule=Schedule(timezone="America/Detroit", start="09:00", end="18:00")),
+            "9000001": Campaign(
+                id="9000001", name="sales/Leasing/L4/C-suite/11-250/magnet", status="draft",
+                steps=(Step(delay_after_days=3, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
+                      Step(delay_after_days=5, variants=(Variant("", "{{email_2}}"),)),
+                      Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))),
+                senders=tuple(f"s{i}@x.com" for i in range(138)), bcc=("crm@naironai.com",),
+                text_only=True, schedule=Schedule(timezone="America/Detroit", start="10:00", end="18:00"),
+                raw={"created_at": "2026-10-26T00:00:00Z", "lead_count": 1}),
+        }
+        self._leads = {}  # email -> {"id": str, "custom_fields": dict, "cid": str, "status": str}
+        self._message_history: dict[str, list[dict]] = {}  # lead_id -> message-history rows
+        self._last_add_lead: dict | None = None
+        self.calls = []
+        self.dry_run = False
+        self.api_key = "fake"
+
+    def campaign(self, cid):
+        return self._campaigns.get(str(cid))
+
+    def _resolve_lead_id(self, email):
+        row = self._leads.get(email)
+        return row["id"] if row else None
+
+    def _request(self, method, path, params=None, body=None):
+        self.calls.append((method, path, params, body))
+        if method == "GET" and path == "/leads/":
+            row = self._leads.get((params or {}).get("email"))
+            if not row:
+                return {"data": []}
+            return {"data": [{"id": row["id"], "custom_fields": row["custom_fields"],
+                              "campaign_lead_map": [{"campaign_id": row["cid"],
+                                                     "status": row["status"]}]}]}
+        if method == "GET" and path.endswith("/message-history"):
+            # path shape: /campaigns/{cid}/leads/{lead_id}/message-history
+            lead_id = path.strip("/").split("/")[3] if path.count("/") >= 4 else None
+            return {"history": self._message_history.get(lead_id, [])}
+        return {"ok": True}
+
+    def add_lead(self, cid, lead):
+        cv = dict(lead.get("custom_variables") or {})
+        cf = {}
+        for k, v in cv.items():
+            cf[k] = html_field(v) if k in ("email_1", "email_2", "email_3") else v
+        self._leads[lead["email"]] = {"id": f"lead-{len(self._leads) + 1}", "custom_fields": cf,
+                                      "cid": str(cid), "status": "INPROGRESS"}
+        self._last_add_lead = dict(lead)  # the raw payload, for callers that check
+        return True                       # first_name/last_name/company_name landed too
+
+    def delete_lead(self, cid, email):
+        self._leads.pop(email, None)
+        return True
+
+    def campaigns_holding(self, emails):
+        out = {}
+        for e in emails:
+            row = self._leads.get(e)
+            if row:
+                out[e.strip().lower()] = {row["cid"]}
+        return out
+
+    def lead_status_counts(self, cid):
+        counts: dict[str, int] = {}
+        for row in self._leads.values():
+            if row["cid"] == str(cid):
+                counts[row["status"]] = counts.get(row["status"], 0) + 1
+        return counts
+
+    def resume_lead(self, cid, email):
+        self.calls.append(("resume", cid, email))
+        if email in self._leads:
+            self._leads[email]["status"] = "INPROGRESS"
+        return True
+
+    def pause_lead(self, cid, email):
+        self.calls.append(("pause", cid, email))
+        if email in self._leads:
+            self._leads[email]["status"] = "PAUSED"
+        return True
+
+    def activate(self, cid):
+        c = self._campaigns[str(cid)]
+        import dataclasses
+        self._campaigns[str(cid)] = dataclasses.replace(c, status="active")
+
+
+class _FakeAttio:
+    """A tiny stand-in for `attio.Attio`, enough for this module's own
+    `--selftest` coverage of inspect/unpush/readback/render-test: never a
+    network call, never requires `ATTIO_API_KEY`. `people`/`enrollments`
+    are plain Attio-shaped records; `query`/`by_ids` read them, `merge`
+    mutates them in place and is recorded onto `.merges`."""
+
+    def __init__(self, people=(), enrollments=(), companies=()):
+        self.people = [dict(p) for p in people]
+        self.enrollments = [dict(e) for e in enrollments]
+        self.companies = [dict(c) for c in companies]
+        self.merges = []
+        self.dry_run = False
+
+    def query(self, object_name, filter=None, limit=None):
+        from .attio import Attio
+        filt = filter or {}
+        if object_name == "people":
+            email = str(filt.get("email_addresses") or "").strip().lower()
+            if not email:
+                return list(self.people)
+            return [p for p in self.people if Attio.value(p, "email_addresses") == email]
+        if object_name == "campaign_enrollments":
+            person_ref = (filt.get("person") or {}).get("target_record_id")
+            return [e for e in self.enrollments
+                   if ((e.get("values") or {}).get("person") or [{}])[0].get("target_record_id")
+                   == person_ref]
+        return []
+
+    def by_ids(self, object_name, ids):
+        from .attio import Attio
+        wanted = set(ids)
+        source = {"people": self.people, "companies": self.companies}.get(
+            object_name, self.enrollments)
+        return {Attio.record_id(r): r for r in source if Attio.record_id(r) in wanted}
+
+    def merge(self, object_name, record_id, values):
+        self.merges.append((object_name, record_id, dict(values)))
+        target = self.enrollments if object_name == "campaign_enrollments" else self.people
+        for r in target:
+            if r.get("id", {}).get("record_id") == record_id:
+                r.setdefault("values", {})
+                for k, v in values.items():
+                    r["values"][k] = [{"value": v, "option": {"title": v}}]
+
+
+def _fixture_person(rid: str, email: str, *, send_vars: dict | None = None,
+                    review_email: str = "", job_title: str = "", target_level: str = "",
+                    hook_status: str = "", first_name: str = "", last_name: str = "",
+                    company_id: str = "") -> dict:
+    values = {
+        "email_addresses": [{"email_address": email}],
+        "send_vars": [{"value": json.dumps(send_vars or {})}],
+        "review_email": [{"value": review_email}],
+    }
+    if job_title:
+        values["job_title"] = [{"value": job_title}]
+    if target_level:
+        values["target_level"] = [{"option": {"title": target_level}}]
+    if hook_status:
+        values["hook_status"] = [{"option": {"title": hook_status}}]
+    if first_name or last_name:
+        values["name"] = [{"first_name": first_name, "last_name": last_name}]
+    if company_id:
+        values["company"] = [{"target_record_id": company_id}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _fixture_enrollment(rid: str, person_id: str, *, smartlead_campaign_id: str,
+                        outcome: str = "Active") -> dict:
+    return {"id": {"record_id": rid}, "values": {
+        "person": [{"target_record_id": person_id}],
+        "smartlead_campaign_id": [{"value": smartlead_campaign_id}],
+        "outcome": [{"option": {"title": outcome}}],
+    }}
+
+
+def _fake_sales_send_module():
+    import types
+    m = types.ModuleType("tools.ingest.sales_send")
+    m.PER_LEAD_VARS = REQUIRED_VARS
+
+    def _per_lead_vars(review_email_text, send_vars):
+        parsed = parse_review_email_fallback(review_email_text)
+        if parsed is None:
+            raise ValueError("review_email does not parse")
+        subject, body = parsed
+        return {"subject_1": subject, "email_1": body,
+               "email_2": send_vars.get("email_2", ""), "email_3": send_vars.get("email_3", "")}
+    m.per_lead_vars = _per_lead_vars
+    return m
+
+
+def selftest() -> list[str]:
+    failures: list[str] = []
+
+    def check(label: str, got, want) -> None:
+        if got != want:
+            failures.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+    # ---- rows
+    grid = _fake_sheet_grid()
+    new_rows, refused = build_new_rows(grid)
+    check("rows: 4 new rows built, none refused", (len(new_rows), refused), (4, []))
+    check("rows: L4 magnet copies share/persona/fallback from the L4 slow-listing donor",
+          (new_rows[0]["name"], new_rows[0]["share"], new_rows[0]["persona"], new_rows[0]["fallback"]),
+          ("sales/Leasing/L4/C-suite/11-250/magnet", "0.4", "C-suite",
+           "content/Leasing/L4/C-suite/11-250/advice"))
+    check("rows: L1 magnet copies from intro (its only donor), not slow-listing",
+          (new_rows[3]["name"], new_rows[3]["share"]),
+          ("sales/Leasing/L1/Agent/11-250/magnet", "0.5"))
+    check("rows: required vars are the 4 per-lead tokens, comma-joined",
+          new_rows[0]["required_vars"], "subject_1, email_1, email_2, email_3")
+    already = [row[:] for row in grid]
+    already.append(["sales/Leasing/L4/C-suite/11-250/magnet"] + [""] * 14)
+    _, refused2 = build_new_rows(already)
+    check("rows: an existing magnet name refuses the WHOLE append",
+          refused2, ["sales/Leasing/L4/C-suite/11-250/magnet"])
+    values = render_row_values(new_rows[0], grid[0])
+    idx = header_index(grid[0])
+    check("render_row_values: name lands in the 'name' column",
+          values[idx["name"]], "sales/Leasing/L4/C-suite/11-250/magnet")
+    check("render_row_values: Smartlead id column is left blank (campaign_reconcile fills it)",
+          values[idx["smartlead_id"]], "")
+
+    # ---- status
+    live_grid = [list(r) for r in grid]
+    live_grid.append(["sales/Leasing/L4/C-suite/11-250/magnet", "Planning"] + [""] * 13)
+    updates = status_updates(live_grid, to="Live", archive_legacy=True)
+    names_touched = {live_grid[row_num - 1][idx["name"]] for row_num, _, _ in updates}
+    check("status: flips the one magnet row to Live and all 4 legacy rows to Archived",
+          (len(updates), "sales/Leasing/L4/C-suite/11-250/magnet" in names_touched,
+           sum(1 for _, _, v in updates if v == "Archived")),
+          (5, True, 4))
+    check("status is pure: re-running against the same unmodified grid gives the same answer",
+          status_updates(live_grid, to="Live", archive_legacy=True), updates)
+    check("status: the untouched Planning magnet row needs no write at all "
+          "(status_updates never emits a no-op)",
+          status_updates(live_grid, to="Planning", archive_legacy=False), [])
+    check("LEGACY_ARCHIVE_NAMES is the 5 legacy rows, listing-named included "
+          "(the PRD: 'the 5 legacy email sales rows go to Archived')",
+          sorted(LEGACY_ARCHIVE_NAMES),
+          sorted(["sales/Leasing/L4/C-suite/11-250/slow-listing",
+                 "sales/Leasing/L4/C-suite/11-250/listing-named",
+                 "sales/Leasing/L3/Head/11-250/slow-listing",
+                 "sales/Leasing/L2/Manager/11-250/slow-listing",
+                 "sales/Leasing/L1/Agent/11-250/intro"]))
+    # The base fixture grid has only 4 legacy rows; add the 5th
+    # (listing-named) by hand so the fix actually gets exercised, not
+    # just the 4 the fixture happened to already carry (the bug this
+    # catches: a fixture with only 4 legacy rows can "pass" either way).
+    five_legacy_grid = [list(r) for r in live_grid]
+    five_legacy_grid.append(["sales/Leasing/L4/C-suite/11-250/listing-named", "Live"] + [""] * 13)
+    five_updates = status_updates(five_legacy_grid, to="Live", archive_legacy=True)
+    five_touched = {five_legacy_grid[row_num - 1][idx["name"]] for row_num, _, _ in five_updates}
+    check("status --archive-legacy archives listing-named too, not just its 4 siblings",
+          "sales/Leasing/L4/C-suite/11-250/listing-named" in five_touched, True)
+    check("status --archive-legacy archives all 5 legacy rows when all 5 are on the tab",
+          sum(1 for _, _, v in five_updates if v == "Archived"), 5)
+
+    # ---- cmd_rows / cmd_status end to end, against a _FakeSheet (read-back included)
+    real_sheet_client = _sheet_client
+    fake_sheet = _FakeSheet(_fake_sheet_grid())
+    globals()["_sheet_client"] = lambda args: fake_sheet
+    try:
+        rc = cmd_rows(argparse.Namespace(apply=True))
+        check("cmd_rows --apply exits 0 and appends+reads back 4 rows",
+              (rc, len(fake_sheet.grid), len(fake_sheet.writes)), (0, 9, 1))
+        rc_again = cmd_rows(argparse.Namespace(apply=True))
+        check("cmd_rows is refused the second time (names now exist)", rc_again, 2)
+
+        status_sheet = _FakeSheet(_fake_sheet_grid())
+        status_sheet.grid.append(["sales/Leasing/L4/C-suite/11-250/magnet", "Planning"] + [""] * 13)
+        globals()["_sheet_client"] = lambda args: status_sheet
+        rc2 = cmd_status(argparse.Namespace(to="Live", archive_legacy=True, apply=True))
+        flipped_status_col = header_index(status_sheet.grid[0])["status"]
+        check("cmd_status --apply flips the magnet row to Live and all 4 legacy rows Archived",
+              (rc2, status_sheet.grid[5][flipped_status_col], status_sheet.grid[1][flipped_status_col]),
+              (0, "Live", "Archived"))
+    finally:
+        globals()["_sheet_client"] = real_sheet_client
+
+    # ---- inspect
+    from .provider import Campaign, Schedule, Step, Variant
+    c = Campaign(id="9000001", name="sales/Leasing/L4/C-suite/11-250/magnet", status="draft",
+                steps=(Step(delay_after_days=3, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
+                      Step(delay_after_days=5, variants=(Variant("", "{{email_2}}"),)),
+                      Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))),
+                senders=("a@x.com", "b@x.com"), bcc=("crm@naironai.com",), text_only=True,
+                link_tracking=False, open_tracking=False,
+                schedule=Schedule(timezone="America/Detroit", start="10:00", end="18:00"))
+    view = view_from_campaign(c)
+    check("view_from_campaign: delays in order", view.delays, (3, 5, 0))
+    check("view_from_campaign: subjects (only step 1 has one)",
+          view.subjects, ("{{subject_1}}", "", ""))
+    check("view_from_campaign: plain_text True, tracking off",
+          (view.plain_text, view.tracking_off), (True, True))
+    line = format_inspect_line(view, baseline_senders=("a@x.com", "c@x.com"))
+    check("format_inspect_line: status upper-cased", "status DRAFT" in line, True)
+    check("format_inspect_line: delays printed as a list", "delays [3, 5, 0]" in line, True)
+    check("format_inspect_line: senders count and diff vs baseline (b and c differ: 2)",
+          "senders 2 (diff vs 4086413: 2)" in line, True)
+    check("format_inspect_line: bcc/plain_text/tracking/window all present",
+          all(s in line for s in ("bcc crm@naironai.com", "plain_text True", "tracking off",
+                                 "window 10:00-18:00 America/Detroit")),
+          True)
+
+    # ---- dev_campaign_configs, _campaign_ids(env), _activate_dev
+    dev_configs = dev_campaign_configs("dev-sender@naironapp.com")
+    check("dev_campaign_configs: all 4 dev-e2e names are built",
+          set(dev_configs), set(DEV_CAMPAIGN_NAMES))
+    check("dev_campaign_configs: the 3-step magnet/unpush-check/readback-check twins "
+          "use PROBE-0's [0, 0, 0] delays, never [3, 5, 0]",
+          all(tuple(s.delay_after_days for s in dev_configs[n]["steps"]) == (0, 0, 0)
+             for n in (DEV_MAGNET_CAMPAIGN, DEV_UNPUSH_CHECK_CAMPAIGN, DEV_READBACK_CHECK_CAMPAIGN)),
+          True)
+    check("dev_campaign_configs: render-check is its own one-step, combined-body twin, "
+          "the exact byte-for-byte body CONTEXT.md §3.11 freezes (not just the 3 tokens "
+          "present somewhere in it)",
+          (len(dev_configs[DEV_RENDER_CHECK_CAMPAIGN]["steps"]),
+           dev_configs[DEV_RENDER_CHECK_CAMPAIGN]["steps"][0].variants[0].body),
+          (1, "{{email_1}}\n\n--- email 2 ---\n\n{{email_2}}\n\n--- email 3 ---\n\n{{email_3}}"))
+
+    old_env = dict(os.environ)
+    try:
+        os.environ.pop("SALES_DEV_CAMPAIGNS_JSON", None)
+        check("_campaign_ids('dev') with no env var exported: empty, never a sheet read",
+              _campaign_ids("dev"), {})
+        os.environ["SALES_DEV_CAMPAIGNS_JSON"] = json.dumps(
+            {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
+        check("_campaign_ids('dev') reads SALES_DEV_CAMPAIGNS_JSON, never the prod sheet",
+              _campaign_ids("dev"),
+              {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
+        os.environ["SALES_DEV_CAMPAIGNS_JSON"] = "not json"
+        check("_campaign_ids('dev') with unparseable JSON in the env var: empty, never a crash",
+              _campaign_ids("dev"), {})
+    finally:
+        os.environ.clear()
+        os.environ.update(old_env)
+
+    dev_provider = _FakeProvider()
+    import dataclasses as _dc
+    dev_provider._campaigns["9000001"] = _dc.replace(dev_provider._campaigns["9000001"],
+                                                      name=DEV_MAGNET_CAMPAIGN, status="draft")
+    dev_provider._campaigns["9000002"] = _dc.replace(dev_provider._campaigns["9000001"],
+                                                      id="9000002", name=DEV_UNPUSH_CHECK_CAMPAIGN,
+                                                      status="draft")
+    dev_provider._campaigns["9000003"] = _dc.replace(dev_provider._campaigns["9000001"],
+                                                      id="9000003", name=DEV_READBACK_CHECK_CAMPAIGN,
+                                                      status="draft")
+    real_provider3, real_campaign_ids3 = _provider, _campaign_ids
+    globals()["_provider"] = lambda env, **k: dev_provider
+    globals()["_campaign_ids"] = lambda env: ({DEV_MAGNET_CAMPAIGN: "9000001",
+                                               DEV_UNPUSH_CHECK_CAMPAIGN: "9000002",
+                                               DEV_READBACK_CHECK_CAMPAIGN: "9000003"}
+                                              if env == "dev" else {})  # render-check: no id yet, on purpose
+    try:
+        rc_ad = _activate_dev(argparse.Namespace(apply=True))
+        check("_activate_dev: activates magnet and readback-check...",
+              (dev_provider.campaign("9000001").status, dev_provider.campaign("9000003").status),
+              ("active", "active"))
+        check("...but never unpush-check, even on a bulk activate (CONTEXT.md §3.11: "
+              "it stays DRAFTED on purpose)",
+              dev_provider.campaign("9000002").status, "draft")
+        check("_activate_dev exits 0 and never crashes on the one name with no id yet "
+              "(render-check, blank in this test's _campaign_ids)",
+              rc_ad, 0)
+    finally:
+        globals()["_provider"], globals()["_campaign_ids"] = real_provider3, real_campaign_ids3
+
+    # ---- _inspect_lead: the lead's OWN campaign, never the first in dict order
+    lead_provider = _FakeProvider()
+    lead_review = "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    lead_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+              "subject_1": "leasing at Atrium",
+              "email_1": "Hi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka",
+              "email_2": "", "email_3": ""}
+    lead_person = _fixture_person("p1", "bob@acmepm.com", send_vars=lead_sv, review_email=lead_review)
+    lead_attio = _FakeAttio(people=[lead_person])
+    # ids_by_name deliberately puts the OTHER campaign (4086413, where this
+    # lead is NOT) first: the old bug read whichever name came first in
+    # dict order, since `provider._resolve_lead_id(email)` alone proves
+    # only that the lead exists SOMEWHERE, not in which named campaign.
+    lead_ids_by_name = {"sales/Leasing/L4/C-suite/11-250/slow-listing": "4086413",
+                       "sales/Leasing/L4/C-suite/11-250/magnet": "9000001"}
+    lead_provider.add_lead("9000001", {"email": "bob@acmepm.com",
+                                       "custom_variables": {"subject_1": lead_sv["subject_1"],
+                                                            "email_1": lead_sv["email_1"],
+                                                            "email_2": "", "email_3": ""}})
+    import io
+    import contextlib as _ctx
+    buf = io.StringIO()
+    with _ctx.redirect_stdout(buf):
+        _inspect_lead(lead_provider, lead_attio, "bob@acmepm.com", lead_ids_by_name)
+    out = buf.getvalue()
+    check("_inspect_lead: names the campaign the lead is ACTUALLY in "
+          "(sales/.../magnet), not the first id in ids_by_name's dict order "
+          "(sales/.../slow-listing)",
+          "sales/Leasing/L4/C-suite/11-250/magnet" in out
+          and "slow-listing" not in out,
+          True)
+    check("_inspect_lead: prints ACTIVE (our vocabulary), never Smartlead's own "
+          "INPROGRESS word and never the campaign's own status",
+          "ACTIVE" in out and "INPROGRESS" not in out and "DRAFT" not in out,
+          True)
+    check("_inspect_lead: prints all 4 field-equal lines, all equal for a clean push "
+          "(named 'equal'/'differs', never Python's True/False)",
+          (out.count(" equal"), out.count(" differs")), (4, 0))
+    buf2 = io.StringIO()
+    with _ctx.redirect_stdout(buf2):
+        _inspect_lead(lead_provider, lead_attio, "nobody@x.com", lead_ids_by_name)
+    check("_inspect_lead: an unknown email reports plainly, not found in any named campaign",
+          buf2.getvalue(), "nobody@x.com · not found in any named campaign\n")
+
+    # ---- _inspect_lead --env dev (verifier finding 2b, F15.11): an e2e
+    # seed has no Attio person at all, so `inspect --env dev --lead <seed>`
+    # must resolve send_vars/review_email from the dev overlay instead.
+    # Attio is a FakeAttio with no people in it: a regression that falls
+    # through to the Attio branch reads back "not found" and every field
+    # DIFFERS, failing the check below cleanly rather than crashing.
+    insp_dev_email = "bob+e2e-d1-004@naironapp.com"
+    insp_dev_sv = {"_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+                  "email_2": "dev e2", "email_3": "dev e3"}
+    insp_dev_review = "Subject: dev subj\n\ndev body line."
+    insp_dev_entry = {"email": insp_dev_email, "send_vars": insp_dev_sv,
+                      "review_email": insp_dev_review}
+    insp_dev_provider = _FakeProvider()
+    insp_dev_provider.add_lead("9000001", {"email": insp_dev_email,
+                                           "custom_variables": per_lead_vars(insp_dev_review,
+                                                                             insp_dev_sv)})
+    insp_dev_attio = _FakeAttio(people=[])
+    insp_dev_ids_by_name = {"dev-e2e/sales/magnet": "9000001"}
+    real_read_overlay_insp = read_dev_overlay_entry
+    globals()["read_dev_overlay_entry"] = lambda e, **k: (
+        insp_dev_entry if e == insp_dev_email else None)
+    try:
+        buf_insp_dev = io.StringIO()
+        with _ctx.redirect_stdout(buf_insp_dev):
+            _inspect_lead(insp_dev_provider, insp_dev_attio, insp_dev_email,
+                          insp_dev_ids_by_name, env="dev")
+        out_insp_dev = buf_insp_dev.getvalue()
+        check("_inspect_lead --env dev (verifier 2b): resolves an e2e seed from the dev "
+              "overlay and reads back all 4 fields equal, never the false 'differs' an "
+              "Attio-only lookup would print for a seed with no Attio person",
+              (out_insp_dev.count(" equal"), out_insp_dev.count(" differs")), (4, 0))
+    finally:
+        globals()["read_dev_overlay_entry"] = real_read_overlay_insp
+
+    # ---- per_lead_vars / render-test, with and without a fake sales_send
+    review = "Campaign: sales/Leasing/L4/C-suite/11-250/magnet\nPair: H1 x 24\nVerifier: pass\n\n" \
+            "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    sv = {"email_2": "Bob, one more thing.", "email_3": "Last note."}
+    parsed = parse_review_email_fallback(review)
+    check("parse_review_email_fallback: subject and body split correctly",
+          parsed, ("leasing at Atrium", "Hi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"))
+    cv_fallback = per_lead_vars(review, sv)
+    check("per_lead_vars (no sales_send importable): subject_1/email_1 from review_email, "
+          "email_2/email_3 from send_vars",
+          cv_fallback, {"subject_1": "leasing at Atrium",
+                       "email_1": "Hi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka",
+                       "email_2": "Bob, one more thing.", "email_3": "Last note."})
+    fake_mod = _fake_sales_send_module()
+    sys.modules["tools.ingest.sales_send"] = fake_mod
+    try:
+        cv_injected = per_lead_vars(review, sv)
+        check("per_lead_vars: once sales_send is importable (injected fake), delegates to it",
+              cv_injected, cv_fallback)
+    finally:
+        del sys.modules["tools.ingest.sales_send"]
+    check("render-test refuses a non-e2e address", canary.is_e2e("bob@acmepm.com"), False)
+    check("render-test accepts an e2e address", canary.is_e2e("bob+e2e-d1-001@naironapp.com"), True)
+    payload = build_render_test_payload(
+        to_addr="bob+e2e-d1-001@naironapp.com", first_name="E2E", last_name="Render",
+        company_name="Acme PM", review_email_text=review, send_vars=sv)
+    check("build_render_test_payload: email/first/last swapped, company kept, 4 custom vars",
+          (payload["email"], payload["first_name"], payload["company_name"],
+           set(payload["custom_variables"])),
+          ("bob+e2e-d1-001@naironapp.com", "E2E", "Acme PM", set(REQUIRED_VARS)))
+
+    # ---- cmd_render_test --apply: per_lead_hold, the frozen Attio-person refusal
+    # (F26.4's mutation-check target), --force-mismatch timing, the dev overlay
+    # write, and --no-activate/unpush-check, all through monkeypatched factories
+    # (never a real Attio/Smartlead/S3 call).
+    real_attio_client, real_provider, real_campaign_ids, real_overlay = (
+        _attio_client, _provider, _campaign_ids, write_dev_overlay_entry)
+
+    def _rt_run(person, *, campaign="magnet", allow_draft=False, no_activate=False,
+               force_mismatch=False, to="bob+e2e-d1-001@naironapp.com",
+               extra_people=(), cid="9000001"):
+        fake_provider = _FakeProvider()
+        fake_attio = _FakeAttio(people=[person, *extra_people])
+        overlay_calls = []
+        globals()["_attio_client"] = lambda **k: fake_attio
+        globals()["_provider"] = lambda env, **k: fake_provider
+        globals()["_campaign_ids"] = lambda env: {_RENDER_TEST_CAMPAIGNS[campaign]: cid}
+        globals()["write_dev_overlay_entry"] = lambda entry, **k: overlay_calls.append(entry)
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_render_test(argparse.Namespace(
+                    person="p1", fixture=None, to=to, campaign=campaign,
+                    allow_draft=allow_draft, no_activate=no_activate,
+                    force_mismatch=force_mismatch, apply=True))
+            return rc, buf.getvalue(), fake_provider, overlay_calls
+        finally:
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client, real_provider
+            globals()["_campaign_ids"] = real_campaign_ids
+            globals()["write_dev_overlay_entry"] = real_overlay
+
+    approved_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                  "_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+                  "email_2": "Bob, one more thing.", "email_3": "Last note."}
+    approved_review = "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    approved_person = _fixture_person("p1", "bob@acmepm.com", send_vars=approved_sv,
+                                      review_email=approved_review, hook_status="approved")
+
+    rc, out, fp, overlay_calls = _rt_run(approved_person)
+    check("render-test --apply: an approved per-lead person pushes clean, "
+          "the frozen all-equal line byte for byte (CONTEXT.md §3.14 'readback')",
+          (rc, "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 equal "
+               "· _keys none" in out),
+          (0, True))
+    check("render-test --apply: writes exactly one dev overlay entry, by email, "
+          "with the enrollment's hook_id/magnet_id/config_version",
+          (len(overlay_calls), overlay_calls[0]["email"], overlay_calls[0]["enrollment"]["hook_id"],
+           overlay_calls[0]["enrollment"]["magnet_id"]),
+          (1, "bob+e2e-d1-001@naironapp.com", "H1", "24"))
+    check("render-test --apply: a magnet-campaign push activates the dev campaign "
+          "(it started DRAFT)",
+          fp.campaign("9000001").status, "active")
+
+    draft_person = _fixture_person("p1", "bob@acmepm.com", send_vars=approved_sv,
+                                   review_email=approved_review, hook_status="draft")
+    rc_draft, out_draft, _, _ = _rt_run(draft_person, allow_draft=False)
+    check("render-test --apply: a draft (unapproved) pick refuses without --allow-draft",
+          (rc_draft, "REFUSED" in out_draft), (2, True))
+    rc_allowed, out_allowed, _, _ = _rt_run(draft_person, allow_draft=True)
+    check("render-test --apply: --allow-draft lets a review_pending (draft) pick through",
+          rc_allowed, 0)
+    rejected_person = _fixture_person("p1", "bob@acmepm.com", send_vars=approved_sv,
+                                      review_email=approved_review, hook_status="rejected")
+    rc_rejected, out_rejected, _, _ = _rt_run(rejected_person, allow_draft=True)
+    check("render-test --apply: --allow-draft never lets a REJECTED pick through "
+          "(only review_pending is 'draft')",
+          rc_rejected, 2)
+
+    # End-to-end proof of the e2e-address guard (sales_campaigns.py ~675),
+    # run through cmd_render_test itself rather than probing canary.is_e2e
+    # in isolation: a mutation that disables the guard (`if False and not
+    # canary.is_e2e(final_addr):`) must fail this check, not just the
+    # standalone is_e2e assertion above.
+    rc_real, out_real, fp_real, _ = _rt_run(approved_person, to="someone.real@gmail.com")
+    check("render-test --apply: end to end, refuses a non-e2e FINAL address "
+          "(the guard at ~line 675) and never calls add_lead for it",
+          (rc_real,
+           "REFUSED: someone.real@gmail.com is not an e2e address "
+           "(needs the +e2e-<slug> shape)" in out_real,
+           "someone.real@gmail.com" in fp_real._leads),
+          (2, True, False))
+
+    # The mutation-check target (F26.4): the exact frozen refusal string,
+    # ellipsis character included, the record id included. A mutation that
+    # drops the (<rid>) or swaps the ellipsis for three dots must make this
+    # fail.
+    existing = _fixture_person("existing-1", "bob+e2e-d1-001@naironapp.com")
+    rc_attio, out_attio, _, _ = _rt_run(approved_person, extra_people=[existing])
+    check("render-test --apply: REFUSED, byte for byte, when the final address is "
+          "already an Attio person (F26.4 mutation-check target)",
+          (rc_attio,
+           "REFUSED: bob+e2e-d1-001@naironapp.com is an Attio person (existing-1): "
+           "use a +e2e-d1-… seed" in out_attio),
+          (2, True))
+
+    rc_fm, out_fm, fp_fm, overlay_calls_fm = _rt_run(approved_person, force_mismatch=True,
+                                                     campaign="readback-check")
+    check("render-test --force-mismatch: the push itself still lands the CORRECT "
+          "email_1 (only email_2 is corrupted, and only AFTER the push)",
+          fp_fm._leads["bob+e2e-d1-001@naironapp.com"]["custom_fields"].get("email_1"),
+          html_field(approved_review.split("\n\n", 1)[1]))
+    check("render-test --force-mismatch: the printed read-back line catches exactly "
+          "the corrupted field (email_2 'differs'), the others still 'equal' (never "
+          "Python's True/False, and never the frozen all-equal line)",
+          ("email_2 differs" in out_fm, "subject equal" in out_fm,
+           "email_1 equal" in out_fm, "email_3 equal" in out_fm,
+           "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 equal "
+           "· _keys none" in out_fm),
+          (True, True, True, True, False))
+    check("render-test --force-mismatch: proves the live per-push pause path "
+          "(CONTEXT.md §3.14 'Per-push read-back and pause'): PER-LEAD paused 1, "
+          "the lead's own status PAUSED, and the overlay enrollment outcome set Paused",
+          (rc_fm, "PER-LEAD paused 1" in out_fm,
+           "bob+e2e-d1-001@naironapp.com: status PAUSED" in out_fm,
+           fp_fm._leads["bob+e2e-d1-001@naironapp.com"]["status"],
+           overlay_calls_fm[0]["enrollment"]["outcome"]),
+          (0, True, True, "PAUSED", "Paused"))
+
+    rc_na, out_na, fp_na, _ = _rt_run(approved_person, no_activate=True)
+    check("render-test --no-activate: pushes and reads back, but leaves the "
+          "campaign exactly as it found it",
+          fp_na.campaign("9000001").status, "draft")
+    rc_uc, out_uc, fp_uc, _ = _rt_run(approved_person, campaign="unpush-check")
+    check("render-test: unpush-check never activates, even without --no-activate "
+          "(CONTEXT.md §3.11: it stays DRAFTED on purpose)",
+          fp_uc.campaign("9000001").status, "draft")
+
+    # ---- readback
+    fake_provider = _FakeProvider()
+    expected = {"subject_1": "leasing at Atrium", "email_1": "Hi Bob,\n\nhook. magnet.\n\nBest,\nLuka",
+               "email_2": "Bob, one more thing.", "email_3": "Last note."}
+    fake_provider.add_lead("9000001", {"email": "bob@acmepm.com", "custom_variables": dict(expected)})
+    actual_cf = fake_provider._leads["bob@acmepm.com"]["custom_fields"]
+    eq = fields_equal(expected, actual_cf)
+    check("fields_equal: subject_1 compared raw, email_1/2/3 compared via html_field",
+          eq, {"subject_1": True, "email_1": True, "email_2": True, "email_3": True})
+    row = ReadbackRow(email="bob@acmepm.com", campaign="sales/Leasing/L4/C-suite/11-250/magnet",
+                      paused_field=None, fields_equal=eq, luka_edit=False)
+    rline = format_readback_line(row)
+    check("format_readback_line: the frozen all-equal line, byte for byte "
+          "(CONTEXT.md §3.14 'readback': criteria grep this exact substring)",
+          rline,
+          "bob@acmepm.com · sales/Leasing/L4/C-suite/11-250/magnet · keys 4 · "
+          "subject equal · email_1 equal · email_2 equal · email_3 equal · "
+          "_keys none · luka_edit: no")
+    check("readback_all_equal: one clean row, zero bad counts -> True",
+          readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                             in_smartlead_not_in_report=0),
+          True)
+    check("readback_all_equal: no rows at all -> False (never vacuously true)",
+          readback_all_equal([], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                             in_smartlead_not_in_report=0),
+          False)
+    mismatched = dict(actual_cf)
+    mismatched["email_2"] = "something else entirely"
+    bad_row = ReadbackRow(email="bob@acmepm.com", campaign="x",
+                          paused_field=None, fields_equal=fields_equal(expected, mismatched),
+                          luka_edit=False)
+    check("readback_all_equal: one mismatched field -> False",
+          readback_all_equal([bad_row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                             in_smartlead_not_in_report=0),
+          False)
+    check("format_readback_line: a mismatch names the differing field ('email_2 differs'), "
+          "never Python's True/False, and never the frozen all-equal line",
+          ("email_2 differs" in format_readback_line(bad_row),
+           "email_2 equal True" not in format_readback_line(bad_row),
+           "subject equal · email_1 equal · email_2 equal · email_3 equal · _keys none"
+           in format_readback_line(bad_row)),
+          (True, True, False))
+    paused_row = ReadbackRow(email="x@y.com", campaign="z", paused_field="email_2",
+                             fields_equal={}, luka_edit=False)
+    check("format_readback_line: a paused row prints 'paused · <field>', never the 4 equal tokens",
+          format_readback_line(paused_row), "x@y.com · z · paused · email_2")
+    check("readback_all_equal: any paused row -> False",
+          readback_all_equal([paused_row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                             in_smartlead_not_in_report=0),
+          False)
+    # F15.15 case 1 (verifier MEDIUM): `unpushed` is information only, per
+    # prd-full ("not pushed and unpushed are information only") — the
+    # OPPOSITE of the old pinned rule here. A nonzero `unpushed` must
+    # never block `activate` on its own.
+    check("readback_all_equal: a nonzero 'unpushed' count does NOT block all-equal "
+          "(F15.15 case 1: unpushed is information only, never a gate)",
+          readback_all_equal([row], not_pushed=0, unpushed=1, enrolled_not_in_smartlead=0,
+                             in_smartlead_not_in_report=0),
+          True)
+    check("readback_all_equal: enrolled_not_in_smartlead/in_smartlead_not_in_report "
+          "still gate, unlike unpushed",
+          (readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=1,
+                              in_smartlead_not_in_report=0),
+           readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                              in_smartlead_not_in_report=1)),
+          (False, False))
+    # verifier MEDIUM: "keys 4" and "_keys none" were hard-coded and never
+    # checked. A lead holding exactly the 4 required fields equal, but
+    # with a stray extra key (an underscore key included), must NOT read
+    # as all-equal: the frozen line's own claims ("keys 4", "_keys none")
+    # would otherwise be printed false.
+    extra_key_row = ReadbackRow(email="bob@acmepm.com", campaign="x", paused_field=None,
+                                fields_equal=eq, luka_edit=False,
+                                key_count=5, underscore_keys=("_hook_id",))
+    check("ReadbackRow.row_all_equal: a stray extra ('_hook_id') key fails even "
+          "though all 4 required fields read back equal",
+          extra_key_row.row_all_equal, False)
+    check("format_readback_line: the stray-key row names the real count and the "
+          "underscore key, never the frozen 'keys 4 · … · _keys none' line",
+          (("keys 5" in format_readback_line(extra_key_row)),
+           ("_keys _hook_id" in format_readback_line(extra_key_row))),
+          (True, True))
+    check("readback_all_equal: a stray-key row -> False even though every required "
+          "field is equal",
+          readback_all_equal([extra_key_row], not_pushed=0, unpushed=0,
+                             enrolled_not_in_smartlead=0, in_smartlead_not_in_report=0),
+          False)
+
+    # ---- detect_luka_edit (pure)
+    base_sv = {"subject_1": "leasing at Atrium",
+              "email_1": "Hi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"}
+    check("detect_luka_edit: stored review_email matches send_vars's own render -> no edit",
+          detect_luka_edit(review, base_sv), False)
+    edited_review = "Subject: leasing at Atrium (edited)\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    check("detect_luka_edit: a changed Subject -> edit detected",
+          detect_luka_edit(edited_review, base_sv), True)
+    check("detect_luka_edit: trailing whitespace/CRLF differences never count as an edit",
+          detect_luka_edit(review.replace("\n", "\r\n") + "   ", base_sv), False)
+    check("detect_luka_edit: send_vars with neither key at all (nothing rendered yet) "
+          "reads as no edit, never a guess",
+          detect_luka_edit(review, {}), False)
+
+    # ---- _readback_batch / _readback_one_email: expected comes from Attio's send_vars
+    # + review_email (CONTEXT.md §3.14 "readback"), never from the frozen per_lead.sends
+    # shape alone (which carries no email_1/2/3 at all) and never from send_vars alone.
+    real_runs_dir, real_attio_client4, real_provider4 = _runs_dir, _attio_client, _provider
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as tmp_runs2:
+        rb_report = {"applied": True, "batch": "b1", "started": "2026-10-27T00:00:00",
+                    "report": {"per_lead": {"sends": [
+                        {"record_id": "p9", "email": "carol@acmepm.com",
+                         "campaign_id": "9000001",
+                         "campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                         "hook_id": "H1", "magnet_id": "24", "config_version": "v1",
+                         "subject_1": "leasing at Atrium"}]}}}
+        with open(os.path.join(tmp_runs2, "2026-10-27-b1-dispatch.json"), "w") as f:
+            json.dump(rb_report, f)
+        rb_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet", "_hook_id": "H1",
+                "_magnet_id": "24", "_config_version": "v1", "subject_1": "leasing at Atrium",
+                "email_1": "Hi Carol,\n\nhook. magnet.\n\nBest,\nLuka", "email_2": "e2", "email_3": "e3"}
+        rb_review = "Subject: leasing at Atrium\n\nHi Carol,\n\nhook. magnet.\n\nBest,\nLuka"
+        rb_person = _fixture_person("p9", "carol@acmepm.com", send_vars=rb_sv, review_email=rb_review)
+        rb_provider = _FakeProvider()
+        rb_provider.add_lead("9000001", {"email": "carol@acmepm.com", "custom_variables": {
+            "subject_1": rb_sv["subject_1"], "email_1": rb_sv["email_1"],
+            "email_2": rb_sv["email_2"], "email_3": rb_sv["email_3"]}})
+        rb_attio = _FakeAttio(people=[rb_person])
+        globals()["_runs_dir"] = lambda: tmp_runs2
+        globals()["_attio_client"] = lambda **k: rb_attio
+        globals()["_provider"] = lambda env, **k: rb_provider
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf):
+                rc_rb = _readback_batch(argparse.Namespace(batch="b1", env="prod"))
+            out_rb = buf.getvalue()
+            check("_readback_batch: a correctly pushed lead reads all 4 fields equal "
+                  "(the old bug forced email_1/2/3 to False, since the report's own "
+                  "per_lead.sends shape has no body fields at all), the frozen line",
+                  (rc_rb,
+                   "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 "
+                   "equal · _keys none" in out_rb,
+                   "all equal" in out_rb and "NOT all equal" not in out_rb),
+                  (0, True, True))
+
+            rb_person2 = _fixture_person(
+                "p9", "carol@acmepm.com",
+                send_vars=rb_sv, review_email="Subject: edited subject\n\nHi Carol,\n\nhook. magnet.\n\nBest,\nLuka")
+            rb_attio.people = [rb_person2]
+            buf2 = io.StringIO()
+            with _ctx.redirect_stdout(buf2):
+                _readback_batch(argparse.Namespace(batch="b1", env="prod"))
+            check("_readback_batch: luka_edit: yes when the stored review_email no longer "
+                  "matches send_vars's own render",
+                  "luka_edit: yes" in buf2.getvalue(), True)
+        finally:
+            globals()["_runs_dir"] = real_runs_dir
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client4, real_provider4
+
+    # ---- verifier repro R10: an unpushed lead (Attio enrollment outcome
+    # -> Never sent) must read as "unpushed (Never sent): 1", never a
+    # false "paused · not_found", and must NOT block "all equal" (F15.15
+    # case 1; the OLD bug printed "unpushed (Never sent): 0 · paused: 1 ·
+    # NOT all equal").
+    with _tf.TemporaryDirectory() as tmp_runs3:
+        up_report = {"applied": True, "batch": "b2", "started": "2026-10-27T00:00:00",
+                    "report": {"per_lead": {"sends": [
+                        {"record_id": "p9", "email": "carol@acmepm.com",
+                         "campaign_id": "9000001",
+                         "campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                         "hook_id": "H1", "magnet_id": "24", "config_version": "v1",
+                         "subject_1": "leasing at Atrium"},
+                        {"record_id": "p11", "email": "dave@acmepm.com",
+                         "campaign_id": "9000001",
+                         "campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                         "hook_id": "H1", "magnet_id": "24", "config_version": "v1",
+                         "subject_1": "leasing at Atrium"}]}}}
+        with open(os.path.join(tmp_runs3, "2026-10-27-b2-dispatch.json"), "w") as f:
+            json.dump(up_report, f)
+        up_person = _fixture_person("p9", "carol@acmepm.com", send_vars=rb_sv, review_email=rb_review)
+        up_person2 = _fixture_person("p11", "dave@acmepm.com", send_vars=rb_sv, review_email=rb_review)
+        up_enrollment = _fixture_enrollment("enr-dave", "p11", smartlead_campaign_id="9000001",
+                                            outcome=account_state.NEVER_SENT_OUTCOME)
+        up_provider = _FakeProvider()
+        up_provider.add_lead("9000001", {"email": "carol@acmepm.com", "custom_variables": {
+            "subject_1": rb_sv["subject_1"], "email_1": rb_sv["email_1"],
+            "email_2": rb_sv["email_2"], "email_3": rb_sv["email_3"]}})
+        # dave is NOT added: `unpush` (no --fix) already deleted him.
+        up_attio = _FakeAttio(people=[up_person, up_person2], enrollments=[up_enrollment])
+        globals()["_runs_dir"] = lambda: tmp_runs3
+        globals()["_attio_client"] = lambda **k: up_attio
+        globals()["_provider"] = lambda env, **k: up_provider
+        try:
+            buf_up = io.StringIO()
+            with _ctx.redirect_stdout(buf_up):
+                rc_up = _readback_batch(argparse.Namespace(batch="b2", env="prod"))
+            out_up = buf_up.getvalue()
+            check("_readback_batch (R10): an unpushed lead prints 'unpushed (Never "
+                  "sent)', never 'paused · not_found', and the batch's trailing "
+                  "counts read unpushed 1 / paused 0",
+                  (rc_up, "dave@acmepm.com · sales/Leasing/L4/C-suite/11-250/magnet · "
+                   "unpushed (Never sent)" in out_up,
+                   "dave@acmepm.com · sales/Leasing/L4/C-suite/11-250/magnet · paused "
+                   "· not_found" in out_up,
+                   "unpushed (Never sent): 1" in out_up, "paused: 0" in out_up,
+                   "all equal" in out_up and "NOT all equal" not in out_up),
+                  (0, True, False, True, True, True))
+        finally:
+            globals()["_runs_dir"] = real_runs_dir
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client4, real_provider4
+
+    one_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+             "email_1": "Hi Dana,\n\nhook. magnet.\n\nBest,\nLuka", "email_2": "e2", "email_3": "e3"}
+    one_review = "Subject: leasing at Atrium\n\nHi Dana,\n\nhook. magnet.\n\nBest,\nLuka"
+    one_person = _fixture_person("p10", "dana@acmepm.com", send_vars=one_sv, review_email=one_review)
+    one_provider = _FakeProvider()
+    one_provider.add_lead("9000001", {"email": "dana@acmepm.com", "custom_variables": {
+        "subject_1": "leasing at Atrium", "email_1": one_sv["email_1"],
+        "email_2": "e2", "email_3": "e3"}})
+    one_attio = _FakeAttio(people=[one_person])
+    real_attio_client5, real_provider5, real_campaign_ids5 = _attio_client, _provider, _campaign_ids
+    globals()["_attio_client"] = lambda **k: one_attio
+    globals()["_provider"] = lambda env, **k: one_provider
+    globals()["_campaign_ids"] = lambda env: {one_sv["_campaign"]: "9000001"}
+    try:
+        buf3 = io.StringIO()
+        with _ctx.redirect_stdout(buf3):
+            _readback_one_email(argparse.Namespace(email="dana@acmepm.com", env="prod"))
+        check("_readback_one_email: expected is per_lead_vars(review_email, send_vars), "
+              "never send_vars alone (which has no subject_1 key here at all)",
+              "subject equal" in buf3.getvalue() and "email_1 equal" in buf3.getvalue(),
+              True)
+    finally:
+        globals()["_attio_client"], globals()["_provider"] = real_attio_client5, real_provider5
+        globals()["_campaign_ids"] = real_campaign_ids5
+
+    # ---- _readback_one_email --env dev (verifier finding 2a, F15.9/F15.15):
+    # an e2e seed has no Attio person at all, so `readback --email <seed>
+    # --env dev` must resolve send_vars/review_email from the dev overlay
+    # `render-test --apply` wrote, never print "not an Attio person", and
+    # produce the same frozen all-equal line the real `--lead`/Attio path
+    # does.
+    rb_dev_email = "bob+e2e-d1-003@naironapp.com"
+    rb_dev_sv = {"_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+                "email_2": "dev e2", "email_3": "dev e3"}
+    rb_dev_review = "Subject: dev subj\n\ndev body line."
+    rb_dev_entry = {"email": rb_dev_email, "send_vars": rb_dev_sv, "review_email": rb_dev_review,
+                   "enrollment": {"campaign_name": "dev-e2e/sales/magnet",
+                                 "smartlead_campaign_id": "9000001"}}
+    rb_dev_provider = _FakeProvider()
+    rb_dev_provider.add_lead("9000001", {"email": rb_dev_email,
+                                         "custom_variables": per_lead_vars(rb_dev_review, rb_dev_sv)})
+    real_provider_rb, real_read_overlay_rb = _provider, read_dev_overlay_entry
+    globals()["_provider"] = lambda env, **k: rb_dev_provider
+    globals()["read_dev_overlay_entry"] = lambda e, **k: (rb_dev_entry if e == rb_dev_email else None)
+    try:
+        buf_rb_dev = io.StringIO()
+        with _ctx.redirect_stdout(buf_rb_dev):
+            rc_rb_dev = _readback_one_email(argparse.Namespace(email=rb_dev_email, env="dev"))
+        out_rb_dev = buf_rb_dev.getvalue()
+        check("_readback_one_email --env dev (verifier 2a): resolves an e2e seed from "
+              "the dev overlay, never Attio ('not an Attio person' is never printed), "
+              "and the frozen all-equal line reads keys 4, all 4 fields equal",
+              (rc_rb_dev, "not an Attio person" in out_rb_dev,
+               "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 equal "
+               "· _keys none" in out_rb_dev),
+              (0, False, True))
+        buf_rb_miss = io.StringIO()
+        with _ctx.redirect_stdout(buf_rb_miss):
+            rc_rb_miss = _readback_one_email(argparse.Namespace(
+                email="nobody+e2e-d1-x@naironapp.com", env="dev"))
+        out_rb_miss = buf_rb_miss.getvalue()
+        check("_readback_one_email --env dev: no overlay entry for this seed is a plain "
+              "'no dev overlay entry' exit 1, never the Attio-flavoured 'not an Attio "
+              "person' message",
+              (rc_rb_miss, "no dev overlay entry" in out_rb_miss,
+               "not an Attio person" in out_rb_miss),
+              (1, True, False))
+    finally:
+        globals()["_provider"], globals()["read_dev_overlay_entry"] = (
+            real_provider_rb, real_read_overlay_rb)
+
+    # ---- activate_guard
+    check("activate_guard: unknown campaign refuses, byte for byte, the live "
+          "negative test's exact message",
+          activate_guard(name="x", campaign_id="999999999", campaign_exists=False, is_magnet_name=True,
+                         lead_count=1, readback_all_equal_by_batch={"b1": True},
+                         has_approved_magnet_dispatch=True),
+          (False, "REFUSED: campaign 999999999 not found"))
+    check("activate_guard: a non-magnet name refuses",
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=False,
+                         lead_count=1, readback_all_equal_by_batch={"b1": True},
+                         has_approved_magnet_dispatch=True)[0],
+          False)
+    check("activate_guard: READBACK not all equal refuses",
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+                         lead_count=1, readback_all_equal_by_batch={"b1": False},
+                         has_approved_magnet_dispatch=True)[0],
+          False)
+    check("activate_guard: before any approved magnet dispatch refuses",
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+                         lead_count=1, readback_all_equal_by_batch={"b1": True},
+                         has_approved_magnet_dispatch=False)[0],
+          False)
+    ok0, msg0 = activate_guard(name="sales/Leasing/L4/C-suite/11-250/magnet", campaign_id="cid-1",
+                              campaign_exists=True, is_magnet_name=True,
+                              lead_count=0, readback_all_equal_by_batch={"b1": True},
+                              has_approved_magnet_dispatch=True)
+    check("activate_guard: a 0-lead campaign is SKIPPED, not refused, with the frozen "
+          "'skipped <name>: 0 leads ...' string (the name is IN the message)",
+          (ok0, msg0), (True, "skipped sales/Leasing/L4/C-suite/11-250/magnet: 0 leads "
+                              "(Smartlead refuses an empty start)"))
+    check("activate_guard: a 0-lead campaign is skipped even with NO approved magnet "
+          "dispatch at all, proving the 0-lead skip is checked BEFORE the proof "
+          "(a 0-lead campaign could never have received a per-lead send yet)",
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+                         lead_count=0, readback_all_equal_by_batch={"b1": True},
+                         has_approved_magnet_dispatch=False)[0],
+          True)
+    ok1, msg1 = activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+                              lead_count=5, readback_all_equal_by_batch={"b1": True},
+                              has_approved_magnet_dispatch=True)
+    check("activate_guard: everything clean -> ok", (ok1, msg1), (True, "ok"))
+
+    # ---- _has_approved_magnet_dispatch: any-of-4, hermetic (its own tmp runs dir, never
+    # the real tools/ingest/runs/)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp_runs:
+        # The real shape (dispatch.py's finalize step): `batch` sits
+        # under the nested `report` key, never at the top level.
+        report = {"applied": True, "started": "2026-10-27T00:00:00",
+                 "report": {"batch": "b1", "per_lead": {"sends": [{"campaign_id": "cid-L2"}]}}}
+        with open(os.path.join(tmp_runs, "2026-10-27-b1-dispatch.json"), "w") as f:
+            json.dump(report, f)
+        check("a send into cid-L2 (not cid-L4, the id this check is nominally 'for') still "
+              "counts, since the proof is checked across all 4 magnet ids together",
+              _has_approved_magnet_dispatch({"cid-L4", "cid-L2", "cid-L1", "cid-L3"},
+                                            created_at={"cid-L4": "2026-10-01", "cid-L2": "2026-10-01",
+                                                       "cid-L1": "2026-10-01", "cid-L3": "2026-10-01"},
+                                            runs_dir=tmp_runs),
+              True)
+        check("the same report proves nothing for a set of ids it never sent into",
+              _has_approved_magnet_dispatch({"cid-L4", "cid-L1", "cid-L3"},
+                                            created_at={"cid-L4": "2026-10-01", "cid-L1": "2026-10-01",
+                                                       "cid-L3": "2026-10-01"},
+                                            runs_dir=tmp_runs),
+              False)
+    with tempfile.TemporaryDirectory() as tmp_e2e:
+        e2e_report = {"applied": True, "started": "2026-10-27T00:00:00",
+                     "report": {"batch": "e2e-s1-canary",
+                               "per_lead": {"sends": [{"campaign_id": "cid-L2"}]}}}
+        with open(os.path.join(tmp_e2e, "2026-10-27-e2e-s1-canary-dispatch.json"), "w") as f:
+            json.dump(e2e_report, f)
+        check("an e2e- batch never counts as proof, whatever it sent into",
+              _has_approved_magnet_dispatch({"cid-L2"}, created_at={"cid-L2": "2026-10-01"},
+                                            runs_dir=tmp_e2e),
+              False)
+
+    # ---- unpush --fix (via the fake provider directly, pure-ish)
+    fake_provider2 = _FakeProvider()
+    fake_provider2.add_lead("9000001", {"email": "stale@acmepm.com",
+                                        "custom_variables": {"subject_1": "old subj",
+                                                             "email_1": "old body", "email_2": "x",
+                                                             "email_3": "y"}})
+    fixed_review = "Subject: new subj\n\nnew body here."
+    fixed_sv = {"email_2": "x2", "email_3": "y2"}
+    cv2 = per_lead_vars(fixed_review, fixed_sv)
+    fake_provider2.delete_lead("9000001", "stale@acmepm.com")
+    fake_provider2.add_lead("9000001", {"email": "stale@acmepm.com", "custom_variables": cv2})
+    after = fake_provider2._leads["stale@acmepm.com"]["custom_fields"]
+    check("unpush --fix's rewrite path (delete+re-add) lands the new fields",
+          fields_equal(cv2, after), {k: True for k in REQUIRED_VARS})
+
+    # ---- cmd_unpush / _unpush_one, for real (not re-implemented by hand): the
+    # enrollment write, the SENT-row refusal, --fix --resume's own guard, and
+    # the exit code on a refusal.
+    real_attio_client2, real_provider2, real_campaign_ids2 = _attio_client, _provider, _campaign_ids
+    up_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet", "email_2": "x2", "email_3": "y2"}
+    up_review = "Subject: new subj\n\nnew body here."
+
+    def _up_run(outcome, *, email="stale@acmepm.com", fix=False, resume=False,
+               active_ok=False, campaign_active=False, sent_history=None,
+               first_name="", last_name="", company_id="", companies=()):
+        import dataclasses
+        person = _fixture_person("up1", email, send_vars=up_sv, review_email=up_review,
+                                 first_name=first_name, last_name=last_name,
+                                 company_id=company_id)
+        enrollment = _fixture_enrollment("enr1", "up1", smartlead_campaign_id="9000001",
+                                         outcome=outcome)
+        fake_provider = _FakeProvider()
+        if campaign_active:
+            fake_provider._campaigns["9000001"] = dataclasses.replace(
+                fake_provider._campaigns["9000001"], status="active")
+        fake_provider.add_lead("9000001", {"email": email,
+                                           "custom_variables": {"subject_1": "old subj",
+                                                                "email_1": "old body",
+                                                                "email_2": "x", "email_3": "y"}})
+        if sent_history is not None:
+            lead_id = fake_provider._leads[email]["id"]
+            fake_provider._message_history[lead_id] = sent_history
+        fake_attio = _FakeAttio(people=[person], enrollments=[enrollment], companies=companies)
+        globals()["_attio_client"] = lambda **k: fake_attio
+        globals()["_provider"] = lambda env, **k: fake_provider
+        globals()["_campaign_ids"] = lambda env: {up_sv["_campaign"]: "9000001"}
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_unpush(argparse.Namespace(batch=None, lead=email, env="prod", fix=fix,
+                                                   resume=resume, active_ok=active_ok, apply=True))
+            return rc, buf.getvalue(), fake_provider, fake_attio
+        finally:
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client2, real_provider2
+            globals()["_campaign_ids"] = real_campaign_ids2
+
+    rc_up1, out_up1, fp_up1, at_up1 = _up_run("Active")
+    check("unpush (no --fix), outcome Active: deletes the lead and sets the "
+          "enrollment Never sent, with an ended_date",
+          (rc_up1, "stale@acmepm.com" in fp_up1._leads, at_up1.merges[0][2].get("outcome"),
+           "ended_date" in at_up1.merges[0][2]),
+          (0, False, account_state.NEVER_SENT_OUTCOME, True))
+
+    rc_up2, out_up2, fp_up2, at_up2 = _up_run("Replied - positive")
+    check("unpush (no --fix) refuses a lead whose outcome already implies a real "
+          "send (the 'only leads with no SENT row' rule), and cmd_unpush exits "
+          "non-zero rather than silently exit 0 on a REFUSED",
+          (rc_up2, "stale@acmepm.com" in fp_up2._leads, "REFUSED" in out_up2),
+          (2, True, True))
+
+    rc_up3, out_up3, fp_up3, at_up3 = _up_run("Active", fix=True, resume=True,
+                                              campaign_active=True)
+    check("--fix --resume refuses an ACTIVE campaign when the lead was never "
+          "read-back-paused (outcome is Active, not Paused)",
+          rc_up3, 2)
+
+    rc_up4, out_up4, fp_up4, at_up4 = _up_run("Paused", fix=True, resume=True,
+                                              campaign_active=True)
+    check("--fix --resume on a read-back-paused lead (outcome Paused) bypasses "
+          "the ACTIVE refusal, rewrites the fields, resumes the lead, and sets "
+          "the outcome back to Active",
+          (rc_up4, ("resume", "9000001", "stale@acmepm.com") in fp_up4.calls,
+           at_up4.merges[-1][2].get("outcome")),
+          (0, True, "Active"))
+
+    rc_up4b, out_up4b, fp_up4b, at_up4b = _up_run("Paused", fix=True, resume=False)
+    check("--fix WITHOUT --resume on a read-back-paused lead (outcome Paused) refuses "
+          "outright, rather than silently re-adding it live on Smartlead while Attio "
+          "still reads Paused",
+          (rc_up4b, "stale@acmepm.com" in fp_up4b._leads, "REFUSED" in out_up4b),
+          (2, True, True))
+
+    rc_up5, out_up5, fp_up5, at_up5 = _up_run("Active", campaign_active=True)
+    check("unpush (no --fix) on an ACTIVE campaign refuses without --active-ok",
+          rc_up5, 2)
+    rc_up6, out_up6, fp_up6, at_up6 = _up_run("Active", campaign_active=True, active_ok=True)
+    check("unpush (no --fix) on an ACTIVE campaign proceeds with --active-ok",
+          rc_up6, 0)
+
+    # The gap finding W5a's verifier caught: outcome alone ("Active") never
+    # proves step 1 hasn't already sent. `--fix --active-ok` on a lead whose
+    # Smartlead message history actually holds a SENT row must still refuse,
+    # live-checked, not just the (no --fix) branch.
+    rc_up7, out_up7, fp_up7, at_up7 = _up_run(
+        "Active", fix=True, active_ok=True, sent_history=[{"type": "SENT"}])
+    check("unpush --fix --active-ok still refuses when outcome reads 'Active' but "
+          "Smartlead's own message history shows a SENT row (the outcome proxy alone "
+          "would have missed this; --fix used to skip the check entirely)",
+          (rc_up7, "stale@acmepm.com" in fp_up7._leads, "REFUSED" in out_up7),
+          (2, True, True))
+    rc_up8, out_up8, fp_up8, at_up8 = _up_run(
+        "Active", fix=False, sent_history=[{"type": "SENT"}])
+    check("unpush (no --fix) also refuses on a live SENT row, outcome Active",
+          (rc_up8, "REFUSED" in out_up8), (2, True))
+
+    # Verifier repro R4: `--fix --resume` on a lead OUR OWN read-back
+    # paused (outcome Paused) still has a SENT row (step 1 already went
+    # out before the pause was noticed, the "small send window" the
+    # 2026-10-26 ruling accepts as a real possibility) -> the old code's
+    # `resuming_paused` exemption skipped the SENT-row check entirely and
+    # re-added the lead, restarting its sequence. It must now refuse,
+    # live-checked, same as every other combination.
+    rc_up4r, out_up4r, fp_up4r, at_up4r = _up_run(
+        "Paused", fix=True, resume=True, campaign_active=True, sent_history=[{"type": "SENT"}])
+    check("unpush --fix --resume (R4): a read-back-paused lead whose message "
+          "history already holds a SENT row still refuses (the exemption used "
+          "to skip this check for `resuming_paused`, and the re-add would have "
+          "restarted an already-sent sequence)",
+          (rc_up4r, "stale@acmepm.com" in fp_up4r._leads, "REFUSED" in out_up4r),
+          (2, True, True))
+
+    # Verifier repro R5: a read error on the live message-history call
+    # (SmartleadError after retries, a 5xx, a network error, …) must
+    # REFUSE, never fail open to "no SENT row found, safe to touch".
+    class _RaisingHistoryProvider(_FakeProvider):
+        def _request(self, method, path, params=None, body=None):
+            if method == "GET" and path.endswith("/message-history"):
+                raise RuntimeError("Smartlead 503 after 3 retries")
+            return super()._request(method, path, params=params, body=body)
+
+    raising_person = _fixture_person("up1", "stale@acmepm.com", send_vars=up_sv,
+                                     review_email=up_review)
+    raising_enrollment = _fixture_enrollment("enr1", "up1", smartlead_campaign_id="9000001",
+                                             outcome="Active")
+    raising_provider = _RaisingHistoryProvider()
+    import dataclasses as _dc
+    raising_provider._campaigns["9000001"] = _dc.replace(
+        raising_provider._campaigns["9000001"], status="active")
+    raising_provider.add_lead("9000001", {"email": "stale@acmepm.com",
+                                          "custom_variables": {"subject_1": "old subj",
+                                                               "email_1": "old body",
+                                                               "email_2": "x", "email_3": "y"}})
+    raising_attio = _FakeAttio(people=[raising_person], enrollments=[raising_enrollment])
+    globals()["_attio_client"] = lambda **k: raising_attio
+    globals()["_provider"] = lambda env, **k: raising_provider
+    globals()["_campaign_ids"] = lambda env: {up_sv["_campaign"]: "9000001"}
+    try:
+        buf_r5 = io.StringIO()
+        with _ctx.redirect_stdout(buf_r5), _ctx.redirect_stderr(buf_r5):
+            rc_r5 = cmd_unpush(argparse.Namespace(batch=None, lead="stale@acmepm.com", env="prod",
+                                                  fix=True, resume=False, active_ok=True, apply=True))
+        out_r5 = buf_r5.getvalue()
+        check("unpush --fix --active-ok (R5): a message-history read failure REFUSES "
+              "rather than failing open to 'no SENT row' (the lead stays untouched)",
+              (rc_r5, "stale@acmepm.com" in raising_provider._leads, "REFUSED" in out_r5),
+              (2, True, True))
+    finally:
+        globals()["_attio_client"], globals()["_provider"] = real_attio_client2, real_provider2
+        globals()["_campaign_ids"] = real_campaign_ids2
+
+    # The --fix re-add payload carries first_name/last_name/company_name,
+    # not just the 4 custom_variables (CONTEXT.md §3.14 "rewrites the 4
+    # fields from Attio"; the original push's identity fields must survive
+    # the repair's delete+re-add, same as `build_render_test_payload`).
+    acme = {"id": {"record_id": "co1"}, "values": {"name": [{"value": "Acme PM"}]}}
+    rc_up9, out_up9, fp_up9, at_up9 = _up_run(
+        "Active", fix=True, first_name="Bob", last_name="Jones", company_id="co1",
+        companies=[acme])
+    check("unpush --fix's delete+re-add carries first_name/last_name/company_name "
+          "through from Attio, not just email and the 4 custom_variables",
+          (rc_up9, fp_up9._last_add_lead["first_name"], fp_up9._last_add_lead["last_name"],
+           fp_up9._last_add_lead["company_name"]),
+          (0, "Bob", "Jones", "Acme PM"))
+
+    # ---- unpush --email --env dev (F15.9 dev leg): an e2e seed render-test
+    # pushed has no Attio person (render-test refuses any address that IS
+    # one), so this form reads the dev overlay entry it wrote instead.
+    real_provider_dev, real_read_overlay = _provider, read_dev_overlay_entry
+
+    def _up_dev_run(*, email="bob+e2e-d1-002@naironapp.com", fix=False, apply=True,
+                   entry=None, provider=None, resume=False, active_ok=False):
+        fp = provider if provider is not None else _FakeProvider()
+        overlay_writes = []
+        globals()["_provider"] = lambda env, **k: fp
+        globals()["read_dev_overlay_entry"] = lambda e, **k: (
+            entry if entry and e == entry.get("email") else None)
+        globals()["write_dev_overlay_entry"] = lambda doc_entry, **k: overlay_writes.append(doc_entry)
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_unpush(argparse.Namespace(
+                    batch=None, lead=None, email=email, env="dev", fix=fix, resume=resume,
+                    active_ok=active_ok, apply=apply))
+            return rc, buf.getvalue(), fp, overlay_writes
+        finally:
+            globals()["_provider"], globals()["read_dev_overlay_entry"] = (
+                real_provider_dev, real_read_overlay)
+            globals()["write_dev_overlay_entry"] = real_overlay
+
+    rc_d0, out_d0, _, _ = _up_dev_run(entry=None)
+    check("unpush --email --env dev: no overlay entry for this address is a plain skip "
+          "(never a REFUSED), exit 0",
+          (rc_d0, "REFUSED" not in out_d0), (0, True))
+
+    dev_sv = {"_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+             "email_2": "dev e2", "email_3": "dev e3"}
+    dev_review = "Subject: dev subj\n\ndev body line."
+    dev_email = "bob+e2e-d1-002@naironapp.com"
+    dev_entry = {"email": dev_email, "first_name": "E2E", "last_name": "Render",
+                "company": "Acme PM", "send_vars": dev_sv, "review_email": dev_review,
+                "enrollment": {"campaign_name": "dev-e2e/sales/unpush-check",
+                              "smartlead_campaign_id": "9000003", "outcome": "Active"}}
+    fp_dev = _FakeProvider()
+    fp_dev.add_lead("9000003", {"email": dev_email,
+                                "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    rc_d1, out_d1, fp_dev, ow_d1 = _up_dev_run(entry=dev_entry, provider=fp_dev)
+    check("unpush --email --env dev (no --fix): removed, no Attio call needed",
+          (rc_d1, dev_email in fp_dev._leads), (0, False))
+
+    fp_dev.add_lead("9000003", {"email": dev_email,
+                                "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    check("...re-pushed: the lead is back on the campaign", dev_email in fp_dev._leads, True)
+
+    fp_dev._leads[dev_email]["custom_fields"]["email_2"] = "corrupted between push and fix"
+    rc_d2, out_d2, fp_dev, ow_d2 = _up_dev_run(entry=dev_entry, provider=fp_dev, fix=True)
+    check("unpush --email --env dev --fix: fixed, rewriting the 4 fields from the dev "
+          "overlay's own send_vars/review_email (never Attio, which has no record for an "
+          "e2e seed), and reads back equal",
+          (rc_d2, fields_equal(per_lead_vars(dev_review, dev_sv),
+                               fp_dev._leads[dev_email]["custom_fields"]),
+           "fixed and read back equal" in out_d2),
+          (0, {k: True for k in REQUIRED_VARS}, True))
+
+    rc_d3, out_d3, _, _ = _up_dev_run(entry=dev_entry, provider=fp_dev,
+                                      email="not-pushed@naironapp.com")
+    check("unpush --email --env dev: an overlay entry for a DIFFERENT address than the "
+          "one looked up is never matched (a plain skip, not a false fix)",
+          (rc_d3, "no dev overlay entry, skipped" in out_d3), (0, True))
+
+    # Verifier finding 6(b): `--email --env dev --fix --resume` used to
+    # parse and accept `--resume` but never call `resume_lead` or print
+    # '· resumed'. A read-back-paused overlay entry must now actually
+    # resume, the same as the real `--lead`/Attio path.
+    dev_entry_paused = {**dev_entry, "enrollment": {**dev_entry["enrollment"], "outcome": "Paused"}}
+    fp_dev_r = _FakeProvider()
+    fp_dev_r.add_lead("9000003", {"email": dev_email,
+                                  "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    rc_d4, out_d4, fp_dev_r, ow_d4 = _up_dev_run(entry=dev_entry_paused, provider=fp_dev_r,
+                                                fix=True, resume=True)
+    check("unpush --email --env dev --fix --resume (6b): resumes for real "
+          "(resume_lead called, '· resumed' printed, overlay outcome written back "
+          "to Active)",
+          (rc_d4, ("resume", "9000003", dev_email) in fp_dev_r.calls,
+           "· resumed" in out_d4,
+           ow_d4[-1]["enrollment"]["outcome"] if ow_d4 else None),
+          (0, True, True, "Active"))
+
+    # Verifier finding 6(b), the mirror: `--fix` alone (no --resume) on a
+    # read-back-paused overlay entry still refuses outright, same as the
+    # real `--lead`/Attio path (never silently re-adds it live while the
+    # overlay still reads Paused).
+    fp_dev_r2 = _FakeProvider()
+    fp_dev_r2.add_lead("9000003", {"email": dev_email,
+                                   "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    rc_d5, out_d5, fp_dev_r2, _ = _up_dev_run(entry=dev_entry_paused, provider=fp_dev_r2,
+                                             fix=True, resume=False)
+    check("unpush --email --env dev --fix (no --resume) on a Paused overlay entry refuses",
+          (rc_d5, "REFUSED" in out_d5, dev_email in fp_dev_r2._leads),
+          (2, True, True))
+
+    # Verifier finding 6(a): `unpush --env dev --lead <e2e seed> --apply`
+    # (the PRD's exact command shape) must fall through to the SAME
+    # dev-overlay path `--email --env dev` uses, never a no-op "not an
+    # Attio person, skipped" with the lead left live on the campaign.
+    class _EmptyAttio:
+        def query(self, *a, **k):
+            return []
+
+    fp_lead = _FakeProvider()
+    fp_lead.add_lead("9000003", {"email": dev_email,
+                                 "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    real_provider_lead, real_overlay_lead_r = _provider, read_dev_overlay_entry
+    real_overlay_lead_w = write_dev_overlay_entry
+    globals()["_provider"] = lambda env, **k: fp_lead
+    globals()["read_dev_overlay_entry"] = lambda e, **k: (
+        dev_entry if e == dev_entry.get("email") else None)
+    globals()["write_dev_overlay_entry"] = lambda doc_entry, **k: None
+    try:
+        buf_lead = io.StringIO()
+        with _ctx.redirect_stdout(buf_lead), _ctx.redirect_stderr(buf_lead):
+            ok_lead = _unpush_one(argparse.Namespace(env="dev", fix=False, resume=False,
+                                                     active_ok=False, apply=True),
+                                  dev_email, fp_lead, _EmptyAttio(), {})
+        out_lead = buf_lead.getvalue()
+        check("_unpush_one (6a): `--lead` with `--env dev` on an e2e seed falls "
+              "through to the dev-overlay path, never the old no-op "
+              "'not an Attio person, skipped'",
+              (ok_lead, "not an Attio person" in out_lead, dev_email in fp_lead._leads),
+              (True, False, False))
+    finally:
+        globals()["_provider"], globals()["read_dev_overlay_entry"] = (
+            real_provider_lead, real_overlay_lead_r)
+        globals()["write_dev_overlay_entry"] = real_overlay_lead_w
+
+    return failures
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python3 -m tools.ingest.sales_campaigns", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--selftest", action="store_true")
+    sub = parser.add_subparsers(dest="cmd")
+
+    r = sub.add_parser("rows")
+    r.add_argument("--apply", action="store_true")
+
+    s = sub.add_parser("status")
+    s.add_argument("--to", choices=("Live", "Planning"), required=True)
+    s.add_argument("--archive-legacy", action="store_true")
+    s.add_argument("--apply", action="store_true")
+
+    i = sub.add_parser("inspect")
+    i.add_argument("--env", choices=("prod", "dev"), default="prod")
+    i.add_argument("--legacy", action="store_true")
+    i.add_argument("--lead", default=None)
+
+    c = sub.add_parser("campaigns")
+    c.add_argument("--env", choices=("prod", "dev"), required=True)
+    c.add_argument("--apply", action="store_true")
+    c.add_argument("--sender", default=None)
+
+    rt = sub.add_parser("render-test")
+    g = rt.add_mutually_exclusive_group(required=True)
+    g.add_argument("--person", default=None)
+    g.add_argument("--fixture", default=None)
+    rt.add_argument("--to", required=True)
+    rt.add_argument("--campaign", choices=("magnet", "render-check", "unpush-check", "readback-check"),
+                    default="magnet")
+    rt.add_argument("--allow-draft", action="store_true")
+    rt.add_argument("--no-activate", action="store_true")
+    rt.add_argument("--force-mismatch", action="store_true")
+    rt.add_argument("--apply", action="store_true")
+
+    rb = sub.add_parser("readback")
+    gg = rb.add_mutually_exclusive_group(required=True)
+    gg.add_argument("--email", default=None)
+    gg.add_argument("--batch", default=None)
+    rb.add_argument("--env", choices=("prod", "dev"), default="prod")
+
+    u = sub.add_parser("unpush")
+    u.add_argument("--batch", default=None)
+    u.add_argument("--lead", default=None)
+    u.add_argument("--email", default=None,
+                   help="the dev-only form (F15.9): an e2e seed with no Attio person, "
+                        "resolved through the dev overlay instead; needs --env dev")
+    u.add_argument("--env", choices=("prod", "dev"), default="prod")
+    u.add_argument("--fix", action="store_true")
+    u.add_argument("--resume", action="store_true")
+    u.add_argument("--active-ok", action="store_true")
+    u.add_argument("--apply", action="store_true")
+
+    a = sub.add_parser("activate")
+    a.add_argument("--env", choices=("prod", "dev"), required=True)
+    a.add_argument("--batch", action="append", default=[])
+    a.add_argument("--campaign-id", default=None,
+                   help="the live negative test: a direct id, resolved before any batch "
+                        "or READBACK work (CONTEXT.md §3.14)")
+    a.add_argument("--apply", action="store_true")
+
+    args = parser.parse_args(argv)
+    if args.selftest:
+        failures = selftest()
+        if failures:
+            print(f"{len(failures)} FAILURE(S)")
+            for f in failures:
+                print(f"- {f}")
+            return 1
+        print("sales_campaigns selftest: all checks passed")
+        return 0
+
+    if not args.cmd:
+        parser.print_help()
+        return 1
+
+    return {
+        "rows": cmd_rows, "status": cmd_status, "inspect": cmd_inspect,
+        "campaigns": cmd_campaigns, "render-test": cmd_render_test,
+        "readback": cmd_readback, "unpush": cmd_unpush, "activate": cmd_activate,
+    }[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

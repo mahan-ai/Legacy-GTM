@@ -1815,6 +1815,20 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
             try:
                 config = build_create_body(a.row.name, None, placeholder=False,
                                            spec=spec, variant_policy=variant_policy)
+                if copy_doc.uses_per_lead_copy(spec):
+                    # DS-7: a per-lead row (the 4 sales magnet campaigns,
+                    # `subject_1`/`email_1`/`email_2`/`email_3`) cannot wait
+                    # for WP13's later sender pass the way a normal content/
+                    # podcast create does. It has no WP13 step in this
+                    # loop, and the spec requires senders at create (§3.11:
+                    # "senders = referrals.prod_senders(provider) at create
+                    # (138 today)"). Lazy import: referrals imports this
+                    # module's sibling `smartlead`, never this module, so
+                    # there's no cycle, but keeping it inside the per-lead
+                    # branch means a normal (non-sales) reconcile run never
+                    # pays for the fleet lookups `prod_senders` makes.
+                    from . import referrals
+                    config = {**config, "senders": referrals.prod_senders(provider)}
                 campaign = provider.create_campaign(a.row.name, config)
             except SmartleadCreateIncomplete as e:
                 # The campaign DOES exist, half-built. Do NOT write the id
@@ -2203,7 +2217,8 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
              provider_name: str = "instantly",
              specs: dict | None = None,
              variant_policy: str = "all", content_copy: str = "doc",
-             copy_doc_errors: dict[str, str] | None = None) -> Run:
+             copy_doc_errors: dict[str, str] | None = None,
+             only: tuple[str, ...] = ()) -> Run:
     """table -> [copy] -> match -> [apply] -> check -> orphans, in that
     order. `copy` runs for Smartlead only (`copy_stage`, `CampaignSpec`);
     the Instantly report shape is unchanged.
@@ -2228,11 +2243,29 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     re-reads the tab with `read_grid` and targets the row by name, never by
     `grid`'s row number (`apply_actions`); ids it could not write land in
     `Run.unwritten`.
+
+    `only` (DS-7, repeatable `--only NAME` on the CLI): when non-empty,
+    every stage after the header read sees only the rows whose exact name
+    is in this set, a scoped run against a handful of rows (the 4 sales
+    magnet campaigns, say) without the full tab's actions, checks or apply
+    touching anything else. `run.rows` reflects the narrowing, so blank/
+    excluded/archived counts in the report are the scoped counts, not the
+    whole-tab ones. The orphan sweep is the one exception: it recomputes a
+    throwaway, unscoped `table_stage` + `plan()` pass over the WHOLE tab
+    (pure, no client, no sheet, never `run.ledger`, never copy_stage,
+    apply_actions or check_stage) so a row this run never touched still
+    owns its campaign, by id or by name adopt, exactly as an unscoped run
+    would, and is never reported as a stranger just because it sits
+    outside `only`.
     """
     run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
     layout = resolve_layout(grid[0] if grid else [], required=required_fields(provider_name))
     run.id_letter = layout.letter(_id_field(provider_name))
-    run.rows, run.blanks = tab_rows(grid, provider_name=provider_name, layout=layout)
+    all_rows, run.blanks = tab_rows(grid, provider_name=provider_name, layout=layout)
+    run.rows = all_rows
+    if only:
+        wanted = set(only)
+        run.rows = [r for r in run.rows if r.name in wanted]
     run.archived_ids = {r.campaign_id for r in run.rows
                         if r.status == STATUS_ARCHIVED and r.campaign_id}
     channel_rows, run.excluded_rows = select_channel(run.rows, channel_for(provider_name))
@@ -2293,6 +2326,30 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
                              specs=specs, variant_policy=variant_policy,
                              id_letter=run.id_letter)
     tab_ids = {a.effective_id for a in run.actions if a.effective_id} | run.archived_ids
+    if only:
+        # The orphan sweep is the one stage `only` never narrows (its own
+        # docstring above): a row outside `only` is never planned or
+        # applied THIS run, but it still owns its campaign on an unscoped
+        # run, by id or (Smartlead) by the same ambiguity-checked name
+        # adopt `plan()` always runs. Recomputing that shadow plan over
+        # the WHOLE tab, through the same `table_stage` + `plan()` pure
+        # pair (a throwaway ledger, never `run.ledger`; never copy_stage,
+        # apply_actions or check_stage, so nothing outside `only` is
+        # checked, applied or reported on) gives the exact set an unscoped
+        # run would have protected, id-declared or name-adopted alike.
+        whole_channel_rows, _ = select_channel(all_rows, channel_for(provider_name))
+        whole_archived_ids = {r.campaign_id for r in all_rows
+                              if r.status == STATUS_ARCHIVED and r.campaign_id}
+        whole_table_survivors = table_stage(
+            Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("table"),
+            whole_channel_rows)
+        whole_actions = plan(whole_table_survivors, by_id, by_name, provider_name=provider_name,
+                             archived_ids=whole_archived_ids)
+        # `campaign_id` here, never `effective_id`: a row outside `only` is
+        # never applied this run, so it has no `applied_id` to wait for;
+        # `plan()`'s own match (declared id, or Smartlead's ambiguity-
+        # checked name adopt) is already the final word for it.
+        tab_ids |= {a.campaign_id for a in whole_actions if a.campaign_id} | whole_archived_ids
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
     run.archived_campaigns = sum(1 for v in workspace if v.id in run.archived_ids)
@@ -3508,6 +3565,64 @@ def selftest() -> bool:
     check("every id write landed in column K",
           all(col == "K" for _, _, col in sl_cells), True)
 
+    print("\nreconcile(only=...) (DS-7): a scoped run touches only the "
+          "named rows, repeatable on the CLI as --only NAME --only NAME2")
+    only_fake = FakeSmartlead(workspace_json)
+    only_names = (sl_all_rows[0].name, sl_all_rows[2].name)  # rows 2 and 4
+    only_run = reconcile(only_fake, sl_grid, apply=False, sheet_id="fake",
+                         read_grid=lambda _s: sl_grid, provider_name="smartlead",
+                         specs=specs, only=only_names)
+    check("only the 2 named rows survive table_rows' narrowing",
+          sorted(r.name for r in only_run.rows), sorted(only_names))
+    check("a plain run (no only=) sees every row instead",
+          len(sl_run.rows) > len(only_run.rows), True)
+    check("every stage still balances on the scoped run", only_run.ledger.balanced(), True)
+    check("the orphan sweep is unaffected by --only: the scoped run reports the SAME "
+          "orphans as the plain run (0), never every row outside the --only scope "
+          "(the bug: tab_ids used to come only from the narrowed run.rows)",
+          (sorted(o['id'] for o in only_run.orphans), sorted(o['id'] for o in sl_run.orphans)),
+          ([], []))
+    check("a NAMED row (inside --only) never shows up as its own orphan either",
+          all(o['id'] not in {sl_run.rows[0].campaign_id, sl_run.rows[2].campaign_id}
+             for o in only_run.orphans),
+          True)
+
+    print("\napply_actions (smartlead): a per-lead copy row (DS-7, the 4 "
+          "sales magnet campaigns) gets the live sender pool assigned at "
+          "create, since it has no later WP13 sender pass the way a "
+          "fresh content/podcast row does")
+    pl_name = "sales/Leasing/L4/C-suite/11-250/magnet"
+    pl_row = TabRow(70, pl_name, "", copy_doc.PER_LEAD_TOKENS, STATUS_PLANNING)
+    pl_row.parts, _ = parse_name(pl_name)
+    pl_spec = dataclasses.replace(clean_spec, name=pl_name,
+                                  required_vars=copy_doc.PER_LEAD_TOKENS)
+    check("the synthetic spec actually reads as per-lead copy",
+          copy_doc.uses_per_lead_copy(pl_spec), True)
+    pl_actions = plan([pl_row], sl_by_id, sl_by_name, provider_name="smartlead")
+    check("the per-lead row is a create (no such campaign yet)",
+          pl_actions[0].action, "create")
+    pl_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    pl_stage = pl_ledger.stage("apply")
+    pl_grid = [list(row) for row in sl_grid]
+    pl_grid.append([pl_name, "Planning", "", "Property Management", "Third-party PM",
+                    "L4", "C-suite", "11-250", "magnet", "subject_1, email_1, email_2, "
+                    "email_3", ""])
+    from . import referrals as _referrals_for_selftest
+    _orig_prod_senders = _referrals_for_selftest.prod_senders
+    _referrals_for_selftest.prod_senders = lambda provider: ["a@fleet.com", "b@fleet.com"]
+    try:
+        apply_actions(fsl, pl_actions, pl_stage, sheet_id="fake",
+                      write_cell=lambda *a, **k: None, read_grid=lambda _s: pl_grid,
+                      provider_name="smartlead", specs={pl_name: pl_spec})
+    finally:
+        _referrals_for_selftest.prod_senders = _orig_prod_senders
+    pl_creates = [c for c in fsl.calls if c[0] == "create_campaign" and c[1] == pl_name]
+    check("create_campaign was called once for the per-lead row", len(pl_creates), 1)
+    check("its config carries the live sender pool, not an empty one",
+          pl_creates[0][2].get("senders"), ["a@fleet.com", "b@fleet.com"])
+    check("apply stopped nothing on the per-lead row",
+          [s.reason for s in pl_stage._stopped], [])
+
     print("\nWP12 incident replay (2026-09-16): 35 rows, every column K "
           "blank, every campaign already exists DRAFTED with a real "
           "sequence but NO schedule at all — exactly the state tonight's "
@@ -4422,6 +4537,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--content-copy", choices=("doc", "placeholder"), default="doc",
                    help="smartlead only: use the doc's content-lane copy as written "
                         "(default), or force the COPY PENDING placeholder regardless")
+    p.add_argument("--only", action="append", default=None, metavar="NAME",
+                   help="DS-7: scope this run to exact tab row name(s) only (repeatable); "
+                        "every other row is left untouched and unreported")
     p.add_argument("--rename-b-header", action="store_true",
                    help="with --apply: rename the Instantly id column's header (found by "
                         "header text, D1 on 2026-09-30) to 'instantly_id' (default: off; "
@@ -4512,7 +4630,7 @@ def main(argv: list[str] | None = None) -> int:
                     log=lambda m: print(m, file=sys.stderr),
                     provider_name=provider_name, specs=specs,
                     variant_policy=args.variant_policy, content_copy=args.content_copy,
-                    copy_doc_errors=copy_doc_errors)
+                    copy_doc_errors=copy_doc_errors, only=tuple(args.only or ()))
 
     _print_run(run.actions, run.checks, run.orphans, run.ignored,
                archived_rows=run.archived_rows, archived_campaigns=run.archived_campaigns)

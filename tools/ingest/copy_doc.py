@@ -76,10 +76,18 @@ SIGNATURE_TOKENS: frozenset[str] = frozenset({"accountSignature"})
 PICK_VAR_TOKENS: tuple[str, ...] = ("listing_category", "listing_name", "listing_days",
                                     "l3_first_name")
 
+# The sales hook x magnet redesign's per-lead variables (phase 1,
+# `loops/sales-hook-magnet/`, F14): one subject and three bodies, written
+# per PERSON (a hook line plus a magnet line the writer/verifier pipeline
+# produces, never per-campaign copy). `sales_send.PER_LEAD_VARS`
+# (`tools/ingest/sales_send.py`, W4) is pinned equal to this tuple by
+# test_copy_doc, so the two single-source-of-truth lists can never drift.
+PER_LEAD_TOKENS: tuple[str, ...] = ("subject_1", "email_1", "email_2", "email_3")
+
 # Tokens a pushed lead actually carries once (a) has run.
 KNOWN_TOKENS: frozenset[str] = frozenset({
     "first_name", "last_name", "company_name", "email", "location", "outreach_hook",
-    *PICK_VAR_TOKENS,
+    *PICK_VAR_TOKENS, *PER_LEAD_TOKENS,
 })
 
 # (c) — no Attio attribute can fill these. Carried across unchanged.
@@ -500,6 +508,25 @@ def parse_lenient(path: str = COPY_DOC) -> tuple[dict[str, CampaignSpec], dict[s
     with open(path, "r", encoding="utf-8") as f:
         text = f.read()
     return parse_text_lenient(text)
+
+
+def uses_per_lead_copy(spec: CampaignSpec) -> bool:
+    """DS-3: True when `spec`'s tab-required vars are exactly the 4
+    per-lead variables (`PER_LEAD_TOKENS`), a sales hook x magnet
+    campaign, never one of the research-driven rows above that fill
+    `firstName`/`listing_name`/`outreach_hook` per pick. `campaign_
+    reconcile.apply_actions` reads this on a fresh create to decide
+    whether the row needs the live sender pool assigned immediately
+    (these 4 rows have no later WP13 sender pass) rather than left at 0
+    senders like every other fresh create.
+
+    `sales_send.uses_per_lead_copy(copy_required_vars)` (W4) answers the
+    same question from a bare `required_vars` tuple, without importing
+    this module. The dispatch/review/preflight path takes it that way
+    so `tools/ingest/sales_send.py` stays Lambda-safe with no `copy_doc`
+    import. The two must agree: test_copy_doc pins the set comparison
+    identical between them."""
+    return set(spec.required_vars) == set(PER_LEAD_TOKENS)
 
 
 def validate_lines(specs: dict[str, CampaignSpec]) -> list[str]:
