@@ -89,7 +89,11 @@ CHASE_STATUSES = (WAITING, SCHEDULED, BOOKED, CLOSED_QUIET, CLOSED_NO, STOPPED)
 # Stopped is split by why (`attio_status`); a draft pending is Waiting on Luka.
 CHASE_TO_ATTIO = {chase_mod.CHASING: SCHEDULED, chase_mod.WAITING_DATE: SCHEDULED,
                   chase_mod.WAITING_ANSWER: WAITING, chase_mod.BOOKED: BOOKED,
-                  chase_mod.SAID_NO: CLOSED_NO, chase_mod.NO_ANSWER: CLOSED_QUIET}
+                  chase_mod.SAID_NO: CLOSED_NO, chase_mod.NO_ANSWER: CLOSED_QUIET,
+                  # A magnet owed pauses the chase (Luka, 2026-10-25): the
+                  # Chase status field has no "waiting on a magnet" option of
+                  # its own, so it reads the same as any other Luka-side wait.
+                  chase_mod.MAGNET: WAITING}
 # (The cadence itself is `chase.OFFSETS`, Luka 2026-10-09: touch n is due
 # 2 / 5 / 10 / 20 days after our answer; read through `chase.plan`.)
 PREVIEW_CHARS = 280
@@ -1013,6 +1017,9 @@ def selftest() -> list[str]:
            and attio_status("Stopped", {"objection": {"closed_at": "x"}}) == CLOSED_NO
            and attio_status("Booked", {}) == BOOKED and attio_status("Closed - no answer after 4", {}) == CLOSED_QUIET
            and attio_status("Something new", {}) is None, failures)
+    _check("chase.MAGNET (a lead magnet is owed) maps to Waiting on Luka too: the Chase status field has no "
+           "magnet option of its own (Luka, 2026-10-25)",
+           attio_status(chase_mod.MAGNET, {}) == WAITING, failures)
     sync_lead(touched(2), email="dana@x.com", attio=fa, now=now, log=log,
               extra={"touch": 2, "chase_status": "Chasing", "last_touch_at": "2026-10-14T15:00:00Z"})
     _check("...the chase's sync (extra chase_status 'Chasing') writes the option 'Scheduled', never a new option",
