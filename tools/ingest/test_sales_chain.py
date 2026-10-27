@@ -12,8 +12,10 @@ The chain, one check per link (each check prints `ok check N: ...`):
      validates through loads, and every launched level (the 4 magnet rows)
      has an always-fit pair (`pairs.preflight_gaps` is empty).
   2. `email1 prepare` on a synthetic final plan (8 picks, 4 firms, L1-L4,
-     p-dover-l1 already tried magnet 90) splits evenly and never gives
-     p-dover-l1 magnet 90.
+     p-dover-l1 already tried magnet 91) splits evenly and never gives
+     p-dover-l1 magnet 91. A control run of the same plan with the tried
+     magnets stripped gives p-dover-l1 magnet 91, so the exclusion is what
+     moves it (the check is not passing by luck of the tie-break).
   3. Canned writer and verifier responses (good, the verifier fixes,
      magnet altered, "ai", em dash) through ingest, verify-prepare and
      verify-ingest: the bad ones stop with the WV codes.
@@ -77,7 +79,8 @@ with open(os.path.join(FIX, 'chain-people.json'), encoding='utf-8') as _f:
     W = json.load(_f)
 B = W['batch']
 TODAY = W['today']
-TRIED = 'p-dover-l1'            # tried_magnets ['90'] in the fixture
+TRIED = 'p-dover-l1'            # tried_magnets ['91'] in the fixture (and an old enrollment with 91)
+TRIED_MAGNET, FREE_MAGNET = '91', '90'   # what TRIED already had; what it must get instead
 EDITED = 'p-atrium-l4'          # the person whose draft Luka edits (check 5)
 EXPORTED_AT = '2026-10-26T00:00:00Z'
 PER_LEAD_STEPS = [{'steps': [
@@ -458,10 +461,22 @@ def check_2_prepare() -> None:
         mine = [got[p['record_id']][1] for p in W['people'] if p['account_id'] == acc]
         check(f'colleagues at {acc} get different magnets', len(set(mine)), len(mine))
     # F8.4: the magnet already sent to this person is never offered or chosen again.
-    check(f'{TRIED} tried magnet 90: no fitting pair offers 90', [m for _, m in fits[TRIED].options if m == '90'], [])
-    check(f'{TRIED} never gets magnet 90', got[TRIED][1], '91')
+    check(f'{TRIED} tried magnet {TRIED_MAGNET}: no fitting pair offers it',
+          [m for _, m in fits[TRIED].options if m == TRIED_MAGNET], [])
+    check(f'{TRIED} never gets magnet {TRIED_MAGNET}, gets {FREE_MAGNET}', got[TRIED][1], FREE_MAGNET)
     check(f'{TRIED} the plan carries its tried magnet', next(
-        x for x in plan['picks'] if x['record_id'] == TRIED)['tried_magnets'], ['90'])
+        x for x in plan['picks'] if x['record_id'] == TRIED)['tried_magnets'], [TRIED_MAGNET])
+    # The control: the same plan with no tried magnets. TRIED then gets the
+    # magnet it already had, so the exclusion (prepare -> pairs.fit) is what
+    # moved it above, end to end.
+    bare = dict(plan, picks=[{k: v for k, v in x.items() if k != 'tried_magnets'} for x in plan['picks']])
+    bare_path = os.path.join(tmp, 'no-tried-final-plan.json')
+    with open(bare_path, 'w', encoding='utf-8') as f:
+        json.dump(bare, f)
+    ctrl = email1.prepare(bare_path, batch=B, config_path=S['yaml_path'], today=TODAY,
+                          root=os.path.join(tmp, 'research-ctrl'), attio=attio)
+    check(f'control: with no tried magnets {TRIED} would get {TRIED_MAGNET}',
+          ctrl['run'].load()['people'][TRIED]['magnet_id'], TRIED_MAGNET)
     # Deterministic: the same picks in reverse order give the same pairs.
     rev_plan = dict(plan, picks=list(reversed(plan['picks'])))
     rev_path = os.path.join(tmp, 'reversed-final-plan.json')
@@ -594,8 +609,8 @@ def check_4_review_render() -> None:
               ss.parse_review_email(Attio.value(rec, 'review_email')),
               (want['send_vars']['subject_1'], want['send_vars']['email_1']))
         expect(f'{rid}: no _expires_at, no braces left', '_expires_at' not in sv and '{{' not in json.dumps(sv), sv)
-    check(f'{TRIED}: rendered with magnet 91, never 90',
-          json.loads(Attio.value(attio.record('people', TRIED), 'send_vars'))['_magnet_id'], '91')
+    check(f'{TRIED}: rendered with magnet {FREE_MAGNET}, never {TRIED_MAGNET}',
+          json.loads(Attio.value(attio.record('people', TRIED), 'send_vars'))['_magnet_id'], FREE_MAGNET)
     S['render_result'] = result
 
 
@@ -713,9 +728,9 @@ def check_6_dispatch() -> None:
            EDIT_LINE in provider.payloads[person_of(EDITED)['email']][1]['custom_variables']['email_1'],
            '&amp;' in smartlead.lead_body(provider.payloads[person_of(EDITED)['email']][1])['lead_list'][0]
            ['custom_fields']['email_1']), (EDIT_SUBJECT, True, True))
-    check(f'{TRIED}: pushed with magnet 91 (90 already sent), not held as a repeat',
+    check(f'{TRIED}: pushed with magnet {FREE_MAGNET} ({TRIED_MAGNET} already sent), not held as a repeat',
           (provider.payloads[person_of(TRIED)['email']][0], enrollments[TRIED]['magnet_id']),
-          (W['campaigns']['L1']['id'], '91'))
+          (W['campaigns']['L1']['id'], FREE_MAGNET))
     check('report per_lead.sends carry the ids', sorted((s['record_id'], s['hook_id'], s['magnet_id'],
                                                          s['config_version']) for s in report['per_lead']['sends']),
           sorted((rid, *S['pairs'][rid], S['cfg'].version) for rid in S['hook_lines']))
