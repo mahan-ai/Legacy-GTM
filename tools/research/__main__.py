@@ -20,6 +20,8 @@ Research CLI.
     python3 -m tools.research openers prepare --facts FACTS.json --people FILE --label L [--copy FILE]
     python3 -m tools.research openers ingest RESPONSES... --run RUN_ID         # sales openers, openers.py
     python3 -m tools.research openers stamp --run RUN_ID [--apply]
+    python3 -m tools.research hiring --cohort F [--cohort F ...] --label <L>-hiring [--cap-usd 0.05] [--apply]
+                                                                               # hiring signal, hiring.py (treg, PAYG)
 
 `prepare` is the only command that can start a fresh run (`--from`, no
 `--run`): it runs intake then discover over the source file, then calls the
@@ -495,6 +497,15 @@ def cmd_email1(args) -> int:
     return code
 
 
+def cmd_hiring(args) -> int:
+    """`hiring` (hiring.py, SIG-H2): the hiring signal through treg. Dry by
+    default (the estimate line, nothing spent); `--apply` spends up to
+    `--cap-usd`. The module writes its own facts file and report."""
+    from . import hiring
+
+    return hiring.cmd(args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='python3 -m tools.research')
     sub = p.add_subparsers(dest='command', required=True)
@@ -593,6 +604,11 @@ def build_parser() -> argparse.ArgumentParser:
     evi.add_argument('responses', nargs='+')
     evi.add_argument('--run', required=True)
     pe.set_defaults(func=cmd_email1)
+
+    from . import hiring
+    ph = sub.add_parser('hiring', help='hiring signal facts through treg (dry unless --apply)')
+    hiring.add_arguments(ph)
+    ph.set_defaults(func=cmd_hiring)
 
     return p
 
