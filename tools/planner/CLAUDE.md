@@ -16,7 +16,7 @@ module reference: `tools/planner/docs/`, `context/history/`.
 | 1 | Demand + daily totals + Rules | `sheet.read_demand`, `sheet.read_daily_totals`, `sheet.read_rules` / `max_per_level` | `demand` |
 | 2 | Pick accounts | `accounts.py` (bank candidates first, never searched next) | `accounts` |
 | 3 | Refill trigger | `accounts.py` (`accounts:refill_needed` = never searched) | `accounts` (flag) |
-| 4 | Fill + allocate | `fill.py` (screening, one per level, `l3_first_name`) + `allocate.py` (Share % split, the chain walk) + `facts.py` (the R1 reader) | `fill` |
+| 4 | Fill + allocate | `fill.py` (screening, one per level, `l3_first_name`) + `allocate.py` (Share % split, the chain walk) + `facts.py` (the R1 reader) + `pairs.py` (sales hook x magnet fit, `magnet_fit` plugged into the chain walk, pure, stdlib, imports `outreach_copy` only) | `fill` |
 | 5 | Route | `route.py`, the one assigned row over `sheet.read_campaigns` | `route` |
 | 6 | Research trigger | `research.py` | `research` |
 | 9 | Write-back | `writeback.py`, driven off `dispatch execute`'s report | `writeback` |
@@ -44,6 +44,7 @@ python3 -m tools.planner hookable tools/planner/runs/<date>-research.json --out 
 python3 -m tools.planner.test_planner                        # every suite, no network
 python3 -m tools.planner.batch_index --batch <label> --plan-date <D> --today <T> [--append]   # one summary row per batch
 python3 -m tools.planner.daily_review [--date D] [--write] [--slack]   # the daily outbound review; dry = prints only
+python3 -m tools.planner.sheet demand --day <T>               # P and E off the planner month tab for one day, read-only
 ```
 
 Batch runbook (how to run a full round, accounts to dispatched):
@@ -82,6 +83,13 @@ each batch.
   facts (from `--facts`) are present and unexpired; no `--facts` = no
   walk, pick keeps its head. Full design in
   `tools/planner/docs/allocation-design.md`.
+- **A Live, Email, magnet-use-case row with no fitting hook x magnet pair
+  counts as exhausted for that person** (`pairs.fit`, plugged in as
+  `magnet_fit`): the walk takes the row's Fallback the same as a missing
+  research fact would. `run.plan` passes the config's live pairs; a missing
+  or invalid Outreach Copy config falls back to never skipping (`magnet_fit
+  = None`), so the plan never refuses on a bad config. Full contract:
+  `loops/sales-hook-magnet/CONTEXT.md` §3.6.
 - **One campaign per pick (C3), enforced at dispatch too** via
   `campaign_row`/`campaign_ids`/`person_campaign`.
 - **Only Status `Live` rows route**; Campaigns-tab columns are read by
