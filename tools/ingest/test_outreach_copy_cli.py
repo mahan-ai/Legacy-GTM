@@ -772,8 +772,24 @@ def test_deploy_sh_names_outreach_copy_once_ra6_merges():
     if '${REPLY_STATE_PREFIX}outreach-copy/*' not in text:
         print('  deploy.sh has no outreach-copy IAM line yet (pending W7 RA-6); skipped, not failed')
         return
-    get_block = re.search(r'"s3:GetObject"[^\]]*\]', text)
-    list_block = re.search(r'"s3:ListBucket"[\s\S]{0,600}?\}\}', text)
+    # deploy.sh builds its IAM policy document as a quoted shell string, so
+    # every JSON quote inside it is backslash-escaped (`\"s3:GetObject\"`,
+    # not `"s3:GetObject"`). The reply role also grants a *separate*,
+    # standalone GetObject statement for outreach-copy/* (distinct from the
+    # array-form `"Action":["s3:GetObject","s3:PutObject"]` statement that
+    # covers the other reply-state prefixes), and the outreach-copy prefix
+    # sits in the reply role's ListBucket condition, not the unrelated
+    # ingest role's. `\\?"` matches the quote whether or not it is escaped.
+    # The window must look past the closing `}` of `${REPLY_STATE_PREFIX}`
+    # itself (a shell variable, not the JSON statement's end) to the one
+    # that actually closes the statement, so it requires outreach-copy/*
+    # to show up before that closing brace rather than stopping early.
+    get_block = re.search(
+        r'\\?"Action\\?"\s*:\s*\\?"s3:GetObject\\?"[\s\S]{0,300}?outreach-copy/\*[\s\S]{0,80}?\}',
+        text)
+    list_block = re.search(
+        r'\\?"Action\\?"\s*:\s*\\?"s3:ListBucket\\?"[\s\S]{0,700}?outreach-copy/\*[\s\S]{0,60}?\}\}',
+        text)
     check_true('GetObject statement names outreach-copy/*',
                bool(get_block) and 'outreach-copy/*' in get_block.group(0))
     check_true('ListBucket condition names outreach-copy/*',
