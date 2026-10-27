@@ -1,6 +1,6 @@
 """Tables for the batch report, built from one email1 run: the hook x magnet
-pair table, the per-person table, and the "Email 1 rules" check (how many of
-the batch's hook lines still trip a check_email1 finding or flag).
+pair table (by level), the per-person table, and the "Email 1 rules" check
+(how many of the batch's verified hook lines still trip a finding or flag).
 
 WHY (batch-report-tables, 2026-10-06): both batch systems' finish/report
 steps need the same three tables from the same run, so a Claude Code batch
@@ -16,7 +16,7 @@ and its test run before email1.py exists, and `test_email1_tables.py` fakes
 it instead of importing the real thing.
 
 CLI:
-    PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py <batch> [--runs-dir DIR]
+    PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch <B> [--runs-dir DIR]
 
 Prints the Config line, the hook x magnet table, the per-person table and
 the Email 1 rules line, in that order. Exit 1, printing "no email1 run for
@@ -35,6 +35,7 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 RUNS_DIR = os.path.join(REPO, 'tools', 'research', 'runs')
+LEVELS = ('L4', 'L3', 'L2', 'L1')
 
 
 def _check_email1():
@@ -43,26 +44,26 @@ def _check_email1():
     return check_email1
 
 
-def load_rows(batch: str, *, runs_dir: str | None = None) -> tuple[str | None, dict]:
-    """The newest email1 run directory for this batch (tools/research/runs/
-    <run_id>, run_id ending `-<batch>-email1`) and its state.json's
-    `people` dict. (None, {}) when no run directory matches or none of
-    them has a readable, dict-shaped `people`.
+def load_rows(root: str, batch: str) -> tuple[str | None, dict]:
+    """The newest email1 run directory for this batch under `root`
+    (tools/research/runs, or a round's own root; run_id ending
+    `-<batch>-email1`) and its state.json's `people` dict. (None, {}) when
+    no run directory matches or none of them has a readable, dict-shaped
+    `people`.
 
     Directory names are date-prefixed (`<T>-<batch>-email1`), so a plain
     sort of the matching names puts the newest run last; that one is the
     one this report reads, matching `report.newest`'s "newest wins" rule
     elsewhere in this directory."""
-    d = runs_dir or RUNS_DIR
     try:
-        names = os.listdir(d)
+        names = os.listdir(root)
     except OSError:
         return None, {}
     suffix = f'-{batch}-email1'
     candidates = sorted(n for n in names if n.endswith(suffix)
-                        and os.path.isdir(os.path.join(d, n)))
+                        and os.path.isdir(os.path.join(root, n)))
     for run_id in reversed(candidates):
-        path = os.path.join(d, run_id, 'state.json')
+        path = os.path.join(root, run_id, 'state.json')
         try:
             with open(path, encoding='utf-8') as f:
                 doc = json.load(f)
@@ -76,29 +77,60 @@ def load_rows(batch: str, *, runs_dir: str | None = None) -> tuple[str | None, d
     return None, {}
 
 
-def _config_version(people: dict) -> str | None:
+def _config_line(people: dict) -> str:
+    """'Config: outreach copy <version>', or, when more than one distinct
+    `config_version` appears across the run's people (a config change mid
+    batch, or two runs' rows merged by hand), '!!!' plus the mixed counts
+    so Luka catches it before approving anything."""
+    versions: dict[str, int] = {}
     for row in people.values():
         if isinstance(row, dict) and row.get('config_version'):
-            return row['config_version']
-    return None
+            v = row['config_version']
+            versions[v] = versions.get(v, 0) + 1
+    if not versions:
+        return 'Config: outreach copy (unknown)'
+    if len(versions) == 1:
+        return f'Config: outreach copy {next(iter(versions))}'
+    mixed = ', '.join(f'{v} {n}' for v, n in sorted(versions.items()))
+    return f'Config: outreach copy !!! mixed versions: {mixed}'
 
 
 def pair_table(people: dict) -> str:
-    """Markdown table 'Hook x magnet | People', one row per (hook_id,
-    magnet_id) pair found in `people`, sorted by hook id then magnet id
-    (both compared as strings, so H10 sorts after H9 the way the sheet's
-    ids read)."""
-    counts: dict[tuple[str, str], int] = {}
+    """Markdown table 'Hook | Magnet | L4 | L3 | L2 | L1 | Total', one row
+    per (hook_id, magnet_id) pair found among VERIFIED people only (status
+    == 'verified': a held or not-yet-verified row never reaches review),
+    sorted by hook id then magnet id (both compared as strings, so H10
+    sorts after H9 the way the sheet's ids read). Ends with a "Held before
+    review: n (reasons)" line counting every other person, by their stop
+    reason (or status, when there is no stop)."""
+    counts: dict[tuple[str, str], dict[str, int]] = {}
+    held = 0
+    held_reasons: dict[str, int] = {}
     for row in people.values():
         if not isinstance(row, dict):
             continue
+        if row.get('status') != 'verified':
+            held += 1
+            stop = row.get('stop')
+            reason = stop.get('reason') if isinstance(stop, dict) and stop.get('reason') else None
+            reason = reason or row.get('status') or 'unknown'
+            held_reasons[reason] = held_reasons.get(reason, 0) + 1
+            continue
         key = (str(row.get('hook_id') or '?'), str(row.get('magnet_id') or '?'))
-        counts[key] = counts.get(key, 0) + 1
-    lines = ['| Hook x magnet | People |', '|---|---|']
+        c = counts.setdefault(key, {lv: 0 for lv in LEVELS})
+        level = row.get('level')
+        if level in LEVELS:
+            c[level] += 1
+    lines = ['| Hook | Magnet | L4 | L3 | L2 | L1 | Total |', '|---|---|---|---|---|---|---|']
     if not counts:
-        lines.append('| (none) | 0 |')
-    for (h, m), n in sorted(counts.items()):
-        lines.append(f'| {h}x{m} | {n} |')
+        lines.append('| (none) | (none) | 0 | 0 | 0 | 0 | 0 |')
+    else:
+        for (h, m), c in sorted(counts.items()):
+            total = sum(c[lv] for lv in LEVELS)
+            lines.append(f"| {h} | {m} | {c['L4']} | {c['L3']} | {c['L2']} | {c['L1']} | {total} |")
+    reasons_str = ', '.join(f'{k} {v}' for k, v in sorted(held_reasons.items())) or 'none'
+    lines.append('')
+    lines.append(f'Held before review: {held} ({reasons_str})')
     return '\n'.join(lines)
 
 
@@ -132,20 +164,64 @@ def _hook_line_of(row: dict) -> str:
     return email_1
 
 
+def _magnet_altered(row: dict) -> bool:
+    """The magnet line (prepare's filled `magnet_line`, F13.11) is sent
+    word for word: it must appear verbatim inside the rendered `email_1`.
+    A row with no `magnet_line` (an older run, or a held person) is never
+    flagged here."""
+    magnet_line = row.get('magnet_line')
+    if not magnet_line:
+        return False
+    return magnet_line not in (row.get('email_1') or '')
+
+
+def _subject_mismatch(people: dict) -> set:
+    """record_ids whose `subject_1` doesn't match its hook_id peers': the
+    subject is fixed by the hook and filled only with company/listing
+    (F13.11), so every person sharing a hook_id should read the same once
+    their own company name is removed. An outlier (hand-edited, or paired
+    to the wrong hook) stands out against its own hook_id's majority. A
+    hook_id with fewer than 2 verified people is never flagged (no peer to
+    compare against)."""
+    by_hook: dict[str, dict[str, list]] = {}
+    for rid, row in people.items():
+        if not isinstance(row, dict) or row.get('status') != 'verified':
+            continue
+        hook_id = str(row.get('hook_id') or '?')
+        subject = row.get('subject_1') or ''
+        company = row.get('company_short') or ''
+        sig = subject.replace(company, '\x00') if company else subject
+        by_hook.setdefault(hook_id, {}).setdefault(sig, []).append(rid)
+    out = set()
+    for sigs in by_hook.values():
+        if len(sigs) < 2:
+            continue
+        majority = max(sigs.values(), key=len)
+        for sig, rids in sigs.items():
+            if rids is not majority:
+                out.update(rids)
+    return out
+
+
 def rule_hits(people: dict) -> dict:
-    """check_email1 findings/flags across every person's current hook line
-    (re-derived from `frame`/`email_1`, never a copied regex, A80):
-    {'people': N, 'findings': {code: n}, 'flags': {code: n}}. A person with
-    no `stop` is checked; a held/stopped person (no email_1 was ever sent)
-    is skipped and counted in 'stopped'."""
+    """check_email1 findings/flags across every verified person's current
+    hook line (re-derived from `frame`/`email_1`, never a copied regex,
+    A80), plus the two checks that are this module's own (F11.3): the
+    magnet line not verbatim in `email_1`, and `subject_1` not matching its
+    hook_id peers. A person with `status != 'verified'` (held/stopped,
+    never sent to review) is skipped and counted in 'stopped'.
+
+    {'people': N, 'stopped': M, 'findings': {code: n}, 'flags': {code: n},
+     'magnet_altered': n, 'subject_mismatch': n}"""
     check_email1 = _check_email1()
     findings: dict[str, int] = {}
     flags: dict[str, int] = {}
-    n = stopped = 0
-    for row in people.values():
+    n = stopped = magnet_altered = 0
+    mismatched = _subject_mismatch(people)
+    for rid, row in people.items():
         if not isinstance(row, dict):
             continue
-        if row.get('stop'):
+        if row.get('status') != 'verified':
             stopped += 1
             continue
         n += 1
@@ -155,32 +231,47 @@ def rule_hits(people: dict) -> dict:
             findings[code] = findings.get(code, 0) + 1
         for code, _detail in flgs:
             flags[code] = flags.get(code, 0) + 1
-    return {'people': n, 'stopped': stopped, 'findings': findings, 'flags': flags}
+        if _magnet_altered(row):
+            magnet_altered += 1
+    return {'people': n, 'stopped': stopped, 'findings': findings, 'flags': flags,
+            'magnet_altered': magnet_altered, 'subject_mismatch': len(mismatched)}
+
+
+def _total_hits(hits: dict) -> int:
+    return (sum(hits['findings'].values()) + sum(hits['flags'].values())
+            + hits['magnet_altered'] + hits['subject_mismatch'])
 
 
 def _counts_str(d: dict) -> str:
     return ', '.join(f'{k} {v}' for k, v in sorted(d.items())) or 'none'
 
 
+def _rule_line(hits: dict) -> str:
+    total = _total_hits(hits)
+    if total == 0:
+        return 'Email 1 rules: 0 hits'
+    return (f"Email 1 rules: {total} hits; findings {_counts_str(hits['findings'])}; "
+            f"flags {_counts_str(hits['flags'])}; magnet_altered {hits['magnet_altered']}; "
+            f"subject_mismatch {hits['subject_mismatch']}")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog='python3 context/process/workflows/batch/email1_tables.py')
-    p.add_argument('batch')
+    p.add_argument('--batch', required=True)
     p.add_argument('--runs-dir', default=None)
     args = p.parse_args(argv)
-    run_id, people = load_rows(args.batch, runs_dir=args.runs_dir)
+    root = args.runs_dir or RUNS_DIR
+    run_id, people = load_rows(root, args.batch)
     if not people:
         print(f'no email1 run for {args.batch}')
         return 1
-    version = _config_version(people)
-    print(f"Config: outreach copy {version or '(unknown)'}")
+    print(_config_line(people))
     print()
     print(pair_table(people))
     print()
     print(person_table(people))
     print()
-    hits = rule_hits(people)
-    print(f"Email 1 rules: {hits['people']} people checked, {hits['stopped']} stopped; "
-          f"findings {_counts_str(hits['findings'])}; flags {_counts_str(hits['flags'])}")
+    print(_rule_line(rule_hits(people)))
     return 0
 
 

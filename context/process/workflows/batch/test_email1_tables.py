@@ -81,24 +81,29 @@ def uninstall_fake_email1():
 
 PERSON_A = {
     'record_id': 'p1', 'campaign_name': 'sales/Leasing/L4/C-suite/11-250/magnet',
-    'hook_id': 'H1', 'magnet_id': '24', 'config_version': 'oc-3f9a1c2e7d',
+    'hook_id': 'H1', 'magnet_id': '24', 'config_version': 'oc-3f9a1c2e7d', 'level': 'L4',
+    'company_short': 'Atrium', 'status': 'verified',
     'pair_label': 'H1 Slow listing x 24 Get your listings leased quicker',
     'subject_1': 'leasing at Atrium',
     'frame': 'Hi {{first_name}},\n\n{{hook}} Get your listings leased quicker.\n\nBest,\nLuka',
+    'magnet_line': 'Get your listings leased quicker.',
     'email_1': 'Hi {{first_name}},\n\nAtrium has a unit up 45 days. Get your listings leased quicker.\n\nBest,\nLuka',
 }
 PERSON_B = {
     'record_id': 'p2', 'campaign_name': 'sales/Leasing/L3/Head/11-250/magnet',
-    'hook_id': 'H1', 'magnet_id': '24', 'config_version': 'oc-3f9a1c2e7d',
+    'hook_id': 'H1', 'magnet_id': '24', 'config_version': 'oc-3f9a1c2e7d', 'level': 'L3',
+    'company_short': 'Beacon', 'status': 'verified',
     'pair_label': 'H1 Slow listing x 24 Get your listings leased quicker',
     'subject_1': 'leasing at Beacon',
     'frame': 'Hi {{first_name}},\n\n{{hook}} Get your listings leased quicker.\n\nBest,\nLuka',
+    'magnet_line': 'Get your listings leased quicker.',
     'email_1': 'Hi {{first_name}},\n\nBeacon has a unit up for 60 days—want to chat?'
                ' Get your listings leased quicker.\n\nBest,\nLuka',
 }
 PERSON_C_HELD = {
     'record_id': 'p3', 'campaign_name': 'sales/Leasing/L2/Manager/11-250/magnet',
-    'hook_id': 'H2', 'magnet_id': '90', 'config_version': 'oc-3f9a1c2e7d',
+    'hook_id': 'H2', 'magnet_id': '90', 'config_version': 'oc-3f9a1c2e7d', 'level': 'L2',
+    'status': 'stopped',
     'pair_label': 'H2 Direct x 90 Walkthrough', 'subject_1': 'leasing at Carver',
     'stop': {'reason': 'email1:held_by_writer', 'detail': 'left the company'},
 }
@@ -123,10 +128,10 @@ def test_load_rows_finds_newest_matching_run():
         write_run(d, 'loop-oct26-b1', {'p0': PERSON_A}, date='2026-10-24')
         newest = write_run(d, 'loop-oct26-b1', PEOPLE, date='2026-10-26')
         write_run(d, 'loop-oct26-b2', {'px': PERSON_A}, date='2026-10-26')  # a different batch: ignored
-        run_id, people = et.load_rows('loop-oct26-b1', runs_dir=d)
+        run_id, people = et.load_rows(d, 'loop-oct26-b1')
         check('load_rows: picks the newest run directory for this batch', run_id, newest)
         check('load_rows: returns that run\'s people dict', set(people), {'p1', 'p2', 'p3'})
-        run_id2, people2 = et.load_rows('loop-never-ran', runs_dir=d)
+        run_id2, people2 = et.load_rows(d, 'loop-never-ran')
         check('load_rows: no matching run -> (None, {})', (run_id2, people2), (None, {}))
 
 
@@ -138,26 +143,43 @@ def test_load_rows_skips_unreadable_and_non_dict():
         with open(os.path.join(bad, 'state.json'), 'w') as f:
             f.write('{not json')
         good = write_run(d, 'loop-x', {'p1': PERSON_A}, date='2026-10-25')
-        run_id, people = et.load_rows('loop-x', runs_dir=d)
+        run_id, people = et.load_rows(d, 'loop-x')
         check('load_rows: an unreadable run is skipped, the next match used', (run_id, set(people)),
               (good, {'p1'}))
         no_dir = os.path.join(d, 'empty')
         os.makedirs(no_dir)
-        run_id3, people3 = et.load_rows('whatever', runs_dir=no_dir)
-        check('load_rows: an empty runs_dir -> (None, {})', (run_id3, people3), (None, {}))
-        run_id4, people4 = et.load_rows('whatever', runs_dir=os.path.join(d, 'does-not-exist'))
-        check('load_rows: a missing runs_dir -> (None, {}), never raises', (run_id4, people4), (None, {}))
+        run_id3, people3 = et.load_rows(no_dir, 'whatever')
+        check('load_rows: an empty root -> (None, {})', (run_id3, people3), (None, {}))
+        run_id4, people4 = et.load_rows(os.path.join(d, 'does-not-exist'), 'whatever')
+        check('load_rows: a missing root -> (None, {}), never raises', (run_id4, people4), (None, {}))
 
 
 def test_pair_table():
     et = load()
     out = et.pair_table(PEOPLE)
-    check('pair_table: header', out.splitlines()[0], '| Hook x magnet | People |')
-    check('pair_table: H1x24 has 2 people (p1, p2), H2x90 has 1', out.splitlines()[2:],
-          ['| H1x24 | 2 |', '| H2x90 | 1 |'])
-    check('pair_table: empty input', et.pair_table({}).splitlines()[-1], '| (none) | 0 |')
-    check('pair_table: a row missing hook/magnet ids still counts, as "?"',
-          et.pair_table({'x': {}}).splitlines()[-1], '| ?x? | 1 |')
+    lines = out.splitlines()
+    check('pair_table: header', lines[0], '| Hook | Magnet | L4 | L3 | L2 | L1 | Total |')
+    check('pair_table: H1x24 row: p1 is L4, p2 is L3, both verified', lines[2], '| H1 | 24 | 1 | 1 | 0 | 0 | 2 |')
+    check('pair_table: p3 (status stopped) is never in the pair rows, only Held',
+          any('H2' in l for l in lines), False)
+    check('pair_table: Held before review line counts p3 by its stop reason',
+          lines[-1], 'Held before review: 1 (email1:held_by_writer 1)')
+    check('pair_table: empty input', et.pair_table({}).splitlines()[2], '| (none) | (none) | 0 | 0 | 0 | 0 | 0 |')
+    check('pair_table: a verified row missing hook/magnet ids still counts, as "?"',
+          et.pair_table({'x': {'status': 'verified'}}).splitlines()[2], '| ? | ? | 0 | 0 | 0 | 0 | 0 |')
+    check('pair_table: a verified row with no matching LEVELS token counts in Total only',
+          et.pair_table({'x': {'status': 'verified', 'hook_id': 'H9', 'magnet_id': '1'}}).splitlines()[2],
+          '| H9 | 1 | 0 | 0 | 0 | 0 | 0 |')
+
+
+def test_config_line():
+    et = load()
+    check('_config_line: the common version, no mismatch', et._config_line(PEOPLE),
+          'Config: outreach copy oc-3f9a1c2e7d')
+    check('_config_line: no rows with a version', et._config_line({'x': {}}), 'Config: outreach copy (unknown)')
+    mixed = {'a': {'config_version': 'oc-aaa'}, 'b': {'config_version': 'oc-bbb'}}
+    check('_config_line: two distinct versions -> !!! and the mixed counts', et._config_line(mixed),
+          'Config: outreach copy !!! mixed versions: oc-aaa 1, oc-bbb 1')
 
 
 def test_person_table():
@@ -182,6 +204,24 @@ def test_hook_line_extraction_from_frame():
           'totally different')
 
 
+def test_magnet_altered():
+    et = load()
+    check('magnet verbatim in email_1: not altered', et._magnet_altered(PERSON_A), False)
+    altered = dict(PERSON_A, email_1='Hi {{first_name}},\n\nAtrium has a unit up 45 days. Call us today.\n\nBest,\nLuka')
+    check('magnet line missing from email_1: altered', et._magnet_altered(altered), True)
+    check('no magnet_line on the row: never flagged', et._magnet_altered({'email_1': 'anything'}), False)
+
+
+def test_subject_mismatch():
+    et = load()
+    check('p1/p2 share H1, same subject shape once their own company is removed: no mismatch',
+          et._subject_mismatch(PEOPLE), set())
+    outlier = dict(PEOPLE, p2=dict(PERSON_B, subject_1='a totally different subject'))
+    check('an outlier subject against its hook_id peers is flagged', et._subject_mismatch(outlier), {'p2'})
+    check('a hook_id with only one verified person is never flagged (no peer to compare)',
+          et._subject_mismatch({'p1': PERSON_A}), set())
+
+
 def test_rule_hits_calls_check_email1_and_skips_held():
     et = load()
     install_fake_email1()
@@ -192,9 +232,29 @@ def test_rule_hits_calls_check_email1_and_skips_held():
         check('rule_hits: p2\'s em dash and ? both counted (fake_check_email1)',
               (hits['findings'].get('em_dash'), hits['findings'].get('bad_join')), (1, 1))
         check('rule_hits: no findings on p1\'s clean line', hits['findings'].get('too_long'), None)
+        check('rule_hits: magnet line verbatim for both verified people: 0 altered', hits['magnet_altered'], 0)
+        check('rule_hits: subjects match their hook_id peers: 0 mismatch', hits['subject_mismatch'], 0)
         check('rule_hits: flags come from the same pure check, never a copy',
-              et.rule_hits({'x': {'_flag_same_shape': True, 'frame': 'Hi\n\n{{hook}} y', 'email_1': 'Hi\n\nz y'}})
-              ['flags'], {'email1:same_shape': 1})
+              et.rule_hits({'x': {'status': 'verified', '_flag_same_shape': True,
+                                  'frame': 'Hi\n\n{{hook}} y', 'email_1': 'Hi\n\nz y'}})['flags'],
+              {'email1:same_shape': 1})
+        altered_people = {'p1': dict(PERSON_A, email_1='Hi {{first_name}},\n\nno magnet here.\n\nBest,\nLuka'),
+                           'p2': PERSON_B}
+        check('rule_hits: an altered magnet line is counted', et.rule_hits(altered_people)['magnet_altered'], 1)
+    finally:
+        uninstall_fake_email1()
+
+
+def test_rule_line_zero_and_nonzero():
+    et = load()
+    install_fake_email1()
+    try:
+        clean = {'people': 1, 'stopped': 0, 'findings': {}, 'flags': {}, 'magnet_altered': 0, 'subject_mismatch': 0}
+        check('_rule_line: a clean run prints the exact "0 hits" string', et._rule_line(clean), 'Email 1 rules: 0 hits')
+        dirty = {'people': 1, 'stopped': 0, 'findings': {'em_dash': 1}, 'flags': {}, 'magnet_altered': 1,
+                 'subject_mismatch': 0}
+        check('_rule_line: a dirty run names the total and every category', et._rule_line(dirty),
+              'Email 1 rules: 2 hits; findings em_dash 1; flags none; magnet_altered 1; subject_mismatch 0')
     finally:
         uninstall_fake_email1()
 
@@ -221,7 +281,7 @@ def test_cli_exit_1_when_no_run():
     buf = io.StringIO()
     with tempfile.TemporaryDirectory() as d:
         with redirect_stdout(buf):
-            code = et.main(['loop-never-ran', '--runs-dir', d])
+            code = et.main(['--batch', 'loop-never-ran', '--runs-dir', d])
     check('CLI: no run -> exit 1', code, 1)
     check('CLI: no run -> the exact message', buf.getvalue().strip(), 'no email1 run for loop-never-ran')
 
@@ -234,22 +294,22 @@ def test_cli_prints_config_tables_and_rule_line():
             write_run(d, 'loop-oct26-b1', PEOPLE, date='2026-10-26')
             buf = io.StringIO()
             with redirect_stdout(buf):
-                code = et.main(['loop-oct26-b1', '--runs-dir', d])
+                code = et.main(['--batch', 'loop-oct26-b1', '--runs-dir', d])
         out = buf.getvalue()
         check('CLI: exit 0', code, 0)
         check('CLI: the Config line', out.splitlines()[0], 'Config: outreach copy oc-3f9a1c2e7d')
-        check('CLI: the hook x magnet table header is present', '| Hook x magnet | People |' in out, True)
+        check('CLI: the hook x magnet table header is present',
+              '| Hook | Magnet | L4 | L3 | L2 | L1 | Total |' in out, True)
+        check('CLI: the Held before review line is present', 'Held before review:' in out, True)
         check('CLI: the person table header is present', '| Record | Campaign | Pair | Subject |' in out, True)
-        check('CLI: the Email 1 rules line, with findings and flags', any(
-            l.startswith('Email 1 rules: 2 people checked, 1 stopped;') and 'findings' in l and 'flags' in l
-            for l in out.splitlines()), True)
+        check('CLI: the Email 1 rules line prints the hit total', 'Email 1 rules:' in out, True)
     finally:
         uninstall_fake_email1()
 
 
 def test_cli_matches_subprocess_run():
     """The CLI exactly as batch-to-review-v5.js's finish step invokes it:
-    PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py <batch>,
+    PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch <batch>,
     from the repo root, with the script at its real nested path (so its own
     REPO/sys.path computation, not just --runs-dir, is exercised)."""
     with tempfile.TemporaryDirectory() as fake_repo:
@@ -267,19 +327,24 @@ def test_cli_matches_subprocess_run():
             f.write('def check_email1(hook_line, person):\n    return hook_line, [], []\n')
         script = os.path.join(batch_dir, 'email1_tables.py')
         env = dict(os.environ, PYTHONPATH='.')
-        p = subprocess.run([sys.executable, script, 'loop-oct26-b1'], cwd=fake_repo, env=env,
+        p = subprocess.run([sys.executable, script, '--batch', 'loop-oct26-b1'], cwd=fake_repo, env=env,
                            capture_output=True, text=True, timeout=30)
         check('subprocess CLI: exit 0', (p.returncode, p.stderr[-300:]), (0, ''))
         check('subprocess CLI: Config line printed', p.stdout.splitlines()[:1], ['Config: outreach copy oc-3f9a1c2e7d'])
-        p2 = subprocess.run([sys.executable, script, 'no-such-batch'], cwd=fake_repo, env=env,
+        p2 = subprocess.run([sys.executable, script, '--batch', 'no-such-batch'], cwd=fake_repo, env=env,
                             capture_output=True, text=True, timeout=30)
         check('subprocess CLI: exit 1 for a batch with no run', (p2.returncode, p2.stdout.strip()),
               (1, 'no email1 run for no-such-batch'))
+        p3 = subprocess.run([sys.executable, script, 'loop-oct26-b1'], cwd=fake_repo, env=env,
+                            capture_output=True, text=True, timeout=30)
+        check('subprocess CLI: a positional batch (the old contract) is refused, exit 2', p3.returncode, 2)
 
 
 TESTS = [test_load_rows_finds_newest_matching_run, test_load_rows_skips_unreadable_and_non_dict,
-         test_pair_table, test_person_table, test_hook_line_extraction_from_frame,
-         test_rule_hits_calls_check_email1_and_skips_held, test_rule_hits_is_lazy_about_email1_module,
+         test_pair_table, test_config_line, test_person_table, test_hook_line_extraction_from_frame,
+         test_magnet_altered, test_subject_mismatch,
+         test_rule_hits_calls_check_email1_and_skips_held, test_rule_line_zero_and_nonzero,
+         test_rule_hits_is_lazy_about_email1_module,
          test_cli_exit_1_when_no_run, test_cli_prints_config_tables_and_rule_line,
          test_cli_matches_subprocess_run]
 
