@@ -766,7 +766,8 @@ def run_hiring(*, cohorts: list[str], label: str, cap_usd: float = DEFAULT_CAP_U
         else:
             client = TregClient.from_env(cap_usd=cap_usd, max_cost_usd=0.005, timeout_s=60,
                                          log_path=os.path.join(directory, f'{today_d.isoformat()}-{label}-calls.jsonl'))
-    run = Run(client, win, today_d, cap_usd=cap_usd, wait_s=0 if fixtures_dir else RETRY_WAIT_S) if client else None
+    replayed = isinstance(client, FixtureTreg)
+    run = Run(client, win, today_d, cap_usd=cap_usd, wait_s=0 if replayed else RETRY_WAIT_S) if client else None
     canary = {'linkedin': 'skipped', 'indeed': 'skipped', 'detail': {}}
     blocked = None                        # (stop code, detail) for every account, or None
     if run is None:
@@ -785,35 +786,33 @@ def run_hiring(*, cohorts: list[str], label: str, cap_usd: float = DEFAULT_CAP_U
         if run.refused:
             blocked = ('hiring:treg_refused', run.refused)
     canary_ok = canary['linkedin'] == 'ok' and canary['indeed'] == 'ok'
-    if blocked is None and not canary_ok:
-        failed = [s for s in ('indeed', 'linkedin') if canary[s] != 'ok']
-        alarms.append(f"!!! HIRING CANARY FAILED: {', '.join(failed)} · hiring VENDOR FAILED: no hiring pair "
-                      f"is offered this run ({len(accounts)} accounts skipped, no facts); the round goes on. "
-                      f"{'; '.join(f'{k}: {v}' for k, v in canary['detail'].items())}")
 
     # ---- the accounts, in input order
-    results: list[dict] = []
-    if blocked is None and canary_ok and accounts:
+    results: list = []
+    todo = []
+    canary_note = 'canary: ' + ', '.join(f'{s} {canary[s]}' for s in ('indeed', 'linkedin'))
+    for a in accounts:
+        base = {'account_id': a['account_id'], 'stop': None, 'category': None, 'flags': [], 'facts': []}
+        if not (a['domain'] or a['name'] or page_slug(a['linkedin'])):
+            results.append({**base, 'stop': ('hiring:no_identity', f"{a['where']}: no domain, Attio name or company page")})
+        elif blocked is not None:
+            results.append({**base, 'stop': blocked})
+        elif not canary_ok:
+            results.append({**base, 'flags': [('hiring:canary_failed', canary_note)]})
+        else:
+            results.append(None)
+            todo.append((len(results) - 1, a))
+    if todo:
         n = threads or int(os.environ.get('RESEARCH_HIRING_THREADS') or THREADS)
-        todo = []
-        for a in accounts:
-            if not (a['domain'] or a['name'] or page_slug(a['linkedin'])):
-                results.append({'account_id': a['account_id'], 'stop': ('hiring:no_identity',
-                                f"{a['where']}: no domain, Attio name or company page"), 'flags': [], 'facts': []})
-            else:
-                results.append(None)
-                todo.append((len(results) - 1, a))
         with ThreadPoolExecutor(max_workers=max(1, n)) as pool:
             for (i, _a), res in zip(todo, pool.map(lambda t: check_account(run, t[1]), todo)):
                 results[i] = res
-    else:
-        for a in accounts:
-            if blocked is not None:
-                results.append({'account_id': a['account_id'], 'stop': blocked, 'flags': [], 'facts': []})
-            else:
-                results.append({'account_id': a['account_id'], 'stop': None, 'category': None, 'facts': [],
-                                'flags': [('hiring:canary_failed', 'canary: ' + ', '.join(
-                                    f'{s} {canary[s]}' for s in ('indeed', 'linkedin')))]})
+    if blocked is None and not canary_ok:
+        failed = [s for s in ('indeed', 'linkedin') if canary[s] != 'ok']
+        skipped = sum(1 for r in results if r['flags'] and r['flags'][0][0] == 'hiring:canary_failed')
+        alarms.append(f"!!! HIRING CANARY FAILED: {', '.join(failed)} · hiring VENDOR FAILED: no hiring pair "
+                      f"is offered this run ({skipped} accounts skipped, no facts); the round goes on. "
+                      f"{'; '.join(f'{k}: {v}' for k, v in canary['detail'].items())}")
     if run is not None and run.refused and not any('treg refused' in x for x in alarms):
         alarms.insert(0, _ALARM_REFUSED.format(why=run.refused))
     for res in results:
@@ -852,11 +851,10 @@ def _finish(*, ledger, results, canary, alarms, notes, client, cap_usd, label, t
     checked = [r for r in results if r.get('category')]
     hired = sum(1 for r in checked if r['category'] == 'hiring')
     unknown = sum(1 for r in checked if any(c == 'hiring:indeed_unknown' for c, _ in r['flags']))
-    stops: dict[str, int] = {}
-    for r in results:
-        if r.get('stop'):
-            code = r['stop'][0].split(':', 1)[1]
-            stops[code] = stops.get(code, 0) + 1
+    stops: dict[str, int] = {}            # every stop the ledger holds, bad input and duplicates too
+    for s in ledger.stage(STAGE).to_dict()['stopped']:
+        code = s['reason'].split(':', 1)[1]
+        stops[code] = stops.get(code, 0) + 1
     skipped = sum(1 for r in results if not r.get('stop') and not r.get('category'))
     extra = ''
     if stops:
