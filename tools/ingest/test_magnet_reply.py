@@ -310,7 +310,7 @@ def make(mod=None, *, mods: Mods | None = None, copy: bool = True, crm=None, **o
                       sleep=lambda s: None, log=logs.append)
     if not cfg.dev_fixtures:
         agent._attio_read_factory = lambda: None
-    (mods or Mods()).install()
+    mods = (mods or Mods()).install()
     return NS(agent=agent, fakes=fakes, store=store, logs=logs, mods=mods, mod=mod)
 
 
@@ -581,7 +581,8 @@ def same_as_base(label: str, email: str, cid: str, outs, *, text: str = "Yes ple
     ref = sigs.get("base") or sigs["off"]
     check(f"{label}: MAGNET_REPLY on and off byte-identical to the BASE-0 module "
           f"({'base' if 'base' in sigs else 'off'}): model request, card, sends, decision",
-          json.dumps(sigs["on"], sort_keys=True) == json.dumps(ref, sort_keys=True)
+          bool(ref["messages"]) and bool(ref["parent"])
+          and json.dumps(sigs["on"], sort_keys=True) == json.dumps(ref, sort_keys=True)
           and json.dumps(sigs["off"], sort_keys=True) == json.dumps(ref, sort_keys=True))
     return sigs
 
@@ -720,9 +721,176 @@ def test_11_canary() -> None:
           and calls[0].get("person_id") == "dev-person-0")
 
 
+
+# ──────────────────────────────────────────────────────────── F16.10-F16.19
+
+def fixture_lead_crm(lead: dict):
+    """A CRM stand-in for one lead dict, with the dev fixture's own ref read."""
+    return lambda ev: {"source": "dev_fixture", **lead,
+                       **({"magnet_ref": ra.fixture_magnet_ref(ev, lead)} if ra.fixture_magnet_ref(ev, lead) else {})}
+
+
+def test_f16_10_referral() -> None:
+    print("F16.10 · a referral from a magnet thread carries X's hook and magnet; Y's yes takes the magnet path")
+    x, y = L2, "yara.testcase@e2e-canary.naironai.com"
+    t = make(dev_fixtures=False, referral_attio_writes=True, referral_campaigns={"L2": REF_CID},
+             crm=fixture_lead_crm({"email": y, "name": "Yara Testcase", "target_level": "L2",
+                                   "enrollment": {"hook_id": "H91", "magnet_id": "91",
+                                                  "config_version": "oc-test000001"}}))
+    t.agent._attio_factory = lambda: object()
+    t.store.put(t.agent.thread_key(x), {"lead_email": x, "channel": "C-TEST", "thread_ts": "1.1",
+                                        "magnet_ref": {"hook_id": "H91", "magnet_id": "91",
+                                                       "config_version": "oc-test000001", "source": "send_vars",
+                                                       "campaign_id": MAGNET_CID}})
+    t.store.put(t.agent.referral_key(y), {"y_email": y, "x_email": x, "status": "pending", "level": "L2",
+                                          "first_name": "Yara", "last_name": "Testcase", "company": "Nairon E2E",
+                                          "subject": "leasing calls", "body": "Hi Yara,\n\nRiley pointed me to you.",
+                                          "bump": "Hi Yara, one more note."})
+    seen: list = []
+    real = ra.referrals_mod.bank_referral
+    ra.referrals_mod.bank_referral = lambda writer, rec, **kw: seen.append(dict(rec)) or {"ok": True}
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            t.agent._handle_referral_action("ref_approve", f"{y}|L2", "luka")
+    finally:
+        ra.referrals_mod.bank_referral = real
+    check("bank_referral gets X's hook_id, magnet_id and config_version on the record",
+          seen and seen[-1].get("magnet_ref") == {"hook_id": "H91", "magnet_id": "91",
+                                                  "config_version": "oc-test000001"})
+    r = run(t, y, REF_CID, mout(text="Thanks Yara, on it. It'll be with you in the next few days."))
+    st = state(t, y)
+    check("Y's yes (referral campaign, enrollment ids): auto 'on it', magnet 91 registered",
+          r.get("decision") == "auto_sent" and (st.get("magnet") or {}).get("id") == "91"
+          and (st.get("magnet_ref") or {}).get("source") == "enrollment")
+    synced = t.mods.ml.synced
+    check("Y lands on Magnet needed (magnet_list.sync, entry_values with the sheet names)",
+          synced and synced[-1][0] == "dev-person-0"
+          and synced[-1][1].get("magnet") == "91 · TEST · Custom after-hours check"
+          and synced[-1][1].get("deliver_by") == DELIVER_BY and synced[-1][1].get("stage") == "Needed")
+
+
+def test_f16_11_asset_token() -> None:
+    print("F16.11 · an asset token can't auto-send")
+    problems = ra.text_guards("Here it is: [asset 12]", intent="yes", asset_value="", allowed_links=set())
+    check("text_guards flags [asset 12] (and '[Asset 3]')",
+          "contains an asset token" in problems
+          and "contains an asset token" in ra.text_guards("see [Asset 3]", intent="later", asset_value="",
+                                                          allowed_links=set()))
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout(text="Thanks Quinn, on it. [asset 90] is on its way."))
+    check("a model reply holding [asset 90] is a draft, not an auto-send",
+          r.get("decision") == "draft" and "contains an asset token" in (r.get("gate") or []))
+    words = prompt(t)
+    check("the prompt never holds a raw [asset N] token", "[asset" not in words.lower())
+    try:
+        from . import magnet_context as real_mc
+    except ImportError:
+        real_mc = None
+    if real_mc is not None:
+        cfg = FakeCopy()
+        out = real_mc.block({"hook_id": "H90", "magnet_id": "90", "config_version": "oc-x"},
+                            cfg.magnets["90"], cfg.hooks["H90"], level="L4", deliver_by=DELIVER_BY,
+                            status_line="no yes yet", assets=cfg.assets)
+        check("magnet_context.block (merged module): no '[asset', holds '<name> (<Link>)'",
+              "[asset" not in out.lower() and f"TEST · Demo walkthrough ({DEMO})" in out)
+    else:
+        print("  (magnet_context not merged here: its block is checked by its own selftest)")
+
+
+def test_f16_12_times() -> None:
+    print("F16.12 · call times follow the Reply context's times_from; no timing rule in code")
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout(times_from="2026-10-08"))
+    st, text = state(t, L4), sent_text(t)
+    first = cal_mod.first_offered_start(st.get("offered"))
+    check("a Reply context with no rule (times_from today): today's window, link dated today",
+          r.get("decision") == "auto_sent" and dated_link("2026-10-08") in text
+          and cal_mod.HOSPITABLE_LINE not in text and first is not None
+          and first >= NOW + timedelta(hours=20))
+    for label, value in (("missing", None), ("before today", "2026-10-01"), ("unparseable", "Oct 13")):
+        t2 = make()
+        r2 = run(t2, L4, MAGNET_CID, mout(times_from=value))
+        check(f"times_from {label}: a draft", r2.get("decision") == "draft" and send_bodies(t2) == [])
+    seen: list = []
+    real = cal_mod.Cal.days
+
+    def spy(self, cal, now, *a, not_before=None, **kw):
+        seen.append(not_before)
+        return real(self, cal, now, *a, **kw)
+    cal_mod.Cal.days = spy
+    try:
+        t3 = make()
+        r3 = run(t3, L4, MAGNET_CID, mout())
+    finally:
+        cal_mod.Cal.days = real
+    check("Cal.days is asked with not_before = times_from",
+          r3.get("decision") == "auto_sent" and date(2026, 10, 13) in seen)
+    t4 = make()
+    t4.fakes.cal_ranges = {"2026-10-09": t4.fakes.cal_ranges["2026-10-09"]}
+    r4 = run(t4, L4, MAGNET_CID, mout())
+    check("no open time on or after times_from: a draft",
+          r4.get("decision") == "draft" and any("no open call times" in g for g in r4.get("gate") or []))
+    src = open(os.path.join(HERE, "reply_agent.py")).read()
+    check("no code computes times_from (the F16.12 grep is empty)",
+          not re.search(r"deliver_by.*(days|timedelta)|times_from *= ", src))
+    t5 = make()
+    run(t5, L4, MAGNET_CID, mout())
+    n_top, n_all = len(top_level(t5)), len(posts(t5))
+    with contextlib.redirect_stdout(io.StringIO()):
+        t5.agent.handle_booking({"triggerEvent": "BOOKING_CREATED", "createdAt": ra._iso(NOW), "payload": {
+            "uid": "bk-early", "type": "nairon-demo-call", "startTime": "2026-10-09T13:00:00Z",
+            "attendees": [{"name": "Quinn Testcase", "email": L4}]}})
+    card = top_level(t5)[-1]
+    check("a booking before times_from: noted inside the existing booking card, no extra post",
+          "booked before the magnet's call date 2026-10-13" in json.dumps(card["blocks"])
+          and len(top_level(t5)) == n_top + 1 and len(posts(t5)) == n_all + 2)
+    check("a booking on or after times_from: no note",
+          t5.agent._magnet_booking_note(state(t5, L4), {"start": "2026-10-13T14:00:00Z", "status": "Accepted"}) == ""
+          and t5.agent._magnet_booking_note({}, {"start": "2026-10-09T13:00:00Z"}) == "")
+
+
+def test_f16_13_named_times() -> None:
+    print("F16.13 · a named time before times_from never books; a later one may; always registered")
+    early = {"kind": "new_time_with_tz", "start_local": "2026-10-08T14:00", "tz": "America/New_York"}
+    t = make(autobook=True)
+    r = run(t, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.", booking=early),
+            text="Yes please, Thursday at 2 works")
+    check("Thursday 2pm (before Oct 13): a draft, registered, no Cal.com booking",
+          r.get("decision") == "draft" and t.fakes.bookings == []
+          and (state(t, L4).get("magnet") or {}).get("status") == "needed")
+    late = {"kind": "new_time_with_tz", "start_local": "2026-10-13T10:00", "tz": "America/New_York"}
+    lead = dict(dev_fixtures.lookup(L4))
+    t2 = make(autobook=True, dev_fixtures=False, crm=fixture_lead_crm(lead))
+    t2.agent._attio_factory = lambda: object()
+    r2 = run(t2, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.", booking=late),
+             text="Yes please, Tuesday Oct 13 at 10am ET works")
+    check("Tue Oct 13 10am (on times_from): booked, registered, a Magnet needed entry",
+          len(t2.fakes.bookings) == 1 and (state(t2, L4).get("magnet") or {}).get("id") == "90"
+          and bool(t2.mods.ml.synced) and r2.get("decision") in ("auto_sent", "booked"))
+
+
+def test_f16_15_magnet_yes_flag() -> None:
+    print("F16.15 · a yes the model did not flag as a magnet yes never auto-sends")
+    for label, flag in (("magnet_yes false", False), ("magnet_yes missing", None)):
+        t = make()
+        r = run(t, L4, MAGNET_CID, mout(magnet_yes=flag))
+        check(f"{label}: a draft noting '{ra.MAGNET_NOT_YES_NOTE}', nothing registered",
+              r.get("decision") == "draft" and ra.MAGNET_NOT_YES_NOTE in (r.get("gate") or [])
+              and not state(t, L4).get("magnet"))
+    m = Mods()
+    m.ml.fail = "attio 500"
+    t = make(mods=m, dev_fixtures=False, crm=fixture_lead_crm(dict(dev_fixtures.lookup(L4))))
+    t.agent._attio_factory = lambda: object()
+    r = run(t, L4, MAGNET_CID, mout())
+    check("magnet_yes true, the Magnet needed write fails: a draft, magnet_register_failed logged",
+          r.get("decision") == "draft" and bool(logged(t, "magnet_register_failed"))
+          and any(g.startswith("magnet not registered") for g in r.get("gate") or []))
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
-         test_9_links, test_10_repeat_yes, test_11_canary]
+         test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
+         test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag]
 
 
 def main() -> int:
