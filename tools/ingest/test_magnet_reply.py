@@ -555,8 +555,174 @@ def test_5_no_ref() -> None:
           and not state(t, L4).get("magnet"))
 
 
+
+def signature(t: NS, r: dict) -> dict:
+    """What a lead sees and what the model got: the model request, the
+    parent card, every Smartlead send, the decision and its gate."""
+    body = (model_bodies(t) or [{}])[-1]
+    tops = top_level(t)
+    return {"messages": body.get("messages"), "format": body.get("response_format"),
+            "parent": tops[0]["blocks"] if tops else None, "sends": send_bodies(t),
+            "decision": r.get("decision"), "gate": r.get("gate")}
+
+
+def same_as_base(label: str, email: str, cid: str, outs, *, text: str = "Yes please, send it over.",
+                 mods: Mods | None = None) -> dict:
+    """The turn on this tree with MAGNET_REPLY on and off, and on the BASE-0
+    module: byte-identical model request, card, sends and decision."""
+    sigs = {}
+    for name, mod, extra in (("on", ra, {"magnet_reply": True}), ("off", ra, {"magnet_reply": False}),
+                             ("base", base_module(), {})):
+        if mod is None:
+            continue
+        t = make(mod, mods=mods, **extra)
+        r = run(t, email, cid, [dict(o) for o in (outs if isinstance(outs, list) else [outs])], text=text)
+        sigs[name] = signature(t, r)
+    ref = sigs.get("base") or sigs["off"]
+    check(f"{label}: MAGNET_REPLY on and off byte-identical to the BASE-0 module "
+          f"({'base' if 'base' in sigs else 'off'}): model request, card, sends, decision",
+          json.dumps(sigs["on"], sort_keys=True) == json.dumps(ref, sort_keys=True)
+          and json.dumps(sigs["off"], sort_keys=True) == json.dumps(ref, sort_keys=True))
+    return sigs
+
+
+def test_6_old_sales_unchanged() -> None:
+    print("6 · old sales (no ids) and MAGNET_REPLY=off: byte-identical, tour video still offered")
+    sigs = same_as_base("old sales yes (Sam)", SAM, OLD_CID,
+                        old_out(f"Thanks Sam, here's a quick tour: {VIDEO}"))
+    words = json.dumps(sigs["on"]["messages"])
+    check("old sales: the tour video is still in the prompt and in the email",
+          VIDEO in words and any(VIDEO in (s.get("email_body") or "") for s in sigs["on"]["sends"]))
+    same_as_base("old sales L2 (pointer intro ask, F16.14)", L2, OLD_CID,
+                 old_out("Thanks Riley. Who runs leasing at Nairon E2E?", intent="question", ok=False))
+
+
+def test_7_podcast_no_lookup() -> None:
+    print("7 · podcast, advice, content: no ref lookup, no copy read, byte-identical")
+    for label, email, cid, out in (
+            ("podcast", DANA, POD_CID,
+             old_out("Amazing, thanks Dana.\n\nGrab any time here: https://cal.com/nairon-dev-test/25min")),
+            ("advice", MORGAN, ADV_CID, old_out("Great to hear, Morgan.", intent="question", ok=False)),
+            ("content", DANA, CON_CID, old_out("Thanks Dana.", intent="question", ok=False))):
+        m = Mods()
+        same_as_base(label, email, cid, out, mods=m)
+        check(f"{label}: magnet_context never touched (no ref lookup, no copy load)",
+              m.mc.calls == [] and m.mc.keys == [])
+    t = make()
+    run(t, DANA, POD_CID, old_out("Amazing, thanks Dana.\n\nGrab any time here: https://cal.com/nairon-dev-test/25min"))
+    check("podcast: no magnet_ref or magnet_* log line",
+          not [x for x in logged(t) if str(x.get("kind", "")).startswith("magnet")])
+
+
+def test_8_l1_l2_on_it() -> None:
+    print("8 · L1/L2 magnet leads: 'on it', no pointer research, no intro ask (F16.14)")
+    t = make(exa_key="exa-test-SECRET", apify_token="apify-test-SECRET")
+    r = run(t, L2, MAGNET_CID, mout(text="Thanks Riley, on it. It'll be with you in the next few days."))
+    st = state(t, L2)
+    check("L2 (send_vars ids): auto-sent 'on it', magnet 91 registered",
+          r.get("decision") == "auto_sent" and (st.get("magnet") or {}).get("id") == "91"
+          and (st.get("magnet_ref") or {}).get("source") == "send_vars")
+    check("L2: 0 pointer research calls (no Exa query, one model call, no pointer log), no INTRO_ASK_NOTE",
+          t.fakes.exa_queries == [] and len(t.fakes.model_calls()) == 1 and not logged(t, "pointer")
+          and ra.INTRO_ASK_NOTE not in json.dumps(r) and "replier_level" not in st)
+    lead_l1 = lambda ev: {**ra.fixture_crm(ev), "target_level": "L1", "job_title": "Leasing Agent"}  # noqa: E731
+    t1 = make(crm=lead_l1, exa_key="exa-test-SECRET")
+    r1 = run(t1, L4, MAGNET_CID, mout())
+    check("L1: auto-sent 'on it', no pointer research",
+          r1.get("decision") == "auto_sent" and t1.fakes.exa_queries == [] and not logged(t1, "pointer"))
+    t2 = make()
+    r2 = run(t2, L2, OLD_CID, old_out("Thanks Riley.", intent="question", ok=False))
+    check("control: the same L2 in an old sales campaign still gets the pointer intro ask",
+          bool(logged(t2, "pointer")) and ra.INTRO_ASK_NOTE in (r2.get("gate") or []))
+
+
+def test_9_links() -> None:
+    print("9 · links: a Reply-context asset link passes the guards, others don't, no tour video")
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout("question", False, f"Here's the walkthrough: {DEMO}\nIt covers weekends too.",
+                                     offer=False), text="Yes. Does it cover weekends?")
+    gate = r.get("gate") or []
+    check("the named asset's link is allowed", r.get("decision") == "draft"
+          and "contains a link that is not a configured asset" not in gate)
+    check("offer_times false: the reply carries no tour video", VIDEO not in json.dumps(draft(t, r)))
+    t2 = make()
+    r2 = run(t2, L4, MAGNET_CID, mout("question", False, f"Here's a tour: {VIDEO}", offer=False),
+             text="Yes. Does it cover weekends?")
+    check("the tour video (not named by the Reply context) is not allowed",
+          "contains a link that is not a configured asset" in (r2.get("gate") or []))
+    t3 = make()
+    r3 = run(t3, L4, MAGNET_CID, mout(text=f"Thanks Quinn, on it. Here it is: {DEMO}"))
+    check("a link in the model's own lines on a clean yes: a draft",
+          r3.get("decision") == "draft" and "a link in the model's own lines on a magnet yes" in (r3.get("gate") or []))
+
+
+def _second_reply_history(first_mid: str = "<r1@mail.com>") -> list[dict]:
+    return [{"type": "REPLY", "time": ra._iso(REPLY_AT), "stats_id": "st-1", "message_id": first_mid,
+             "subject": "Re: leasing calls", "email_body": "<div>Yes please, send it over.</div>"},
+            {"type": "SENT", "time": ra._iso(REPLY_AT + timedelta(seconds=20)), "stats_id": "st-1",
+             "message_id": "<s2@naironscale.com>", "email_body": "<p>Thanks Quinn, on it.</p>"}]
+
+
+def test_10_repeat_yes() -> None:
+    print("10 · a repeat yes never gets a second 'on it' (F16.18)")
+    t = make()
+    run(t, L4, MAGNET_CID, mout())
+    before = dict(state(t, L4).get("magnet") or {})
+    r = run(t, L4, MAGNET_CID, mout(text="Great, talk soon."), mid="<r2@mail.com>", text="yes thanks!",
+            reply_at=NOW - timedelta(seconds=5), before=_second_reply_history())
+    st = state(t, L4)
+    rec = st.get("magnet") or {}
+    check(f"a draft with 'magnet already needed (deliver by {DELIVER_BY})'",
+          r.get("decision") == "draft" and f"magnet already needed (deliver by {DELIVER_BY})" in (r.get("gate") or []))
+    check("auto_sends stays 1; yes_at, draft_due and deliver_by unchanged",
+          st.get("auto_sends") == 1 and all(rec.get(k) == before.get(k)
+                                           for k in ("yes_at", "draft_due", "deliver_by", "times_from")))
+    check("the block shows the registered deliver_by, never a fresh date",
+          "already needed" in prompt(t) and f"Deliver by, if they say yes now: {DELIVER_BY}" in prompt(t))
+    st["magnet"] = {**rec, "status": "delivered", "delivered_at": "2026-10-12T15:00:00.000Z"}
+    t.store.put(t.agent.thread_key(L4), st)
+    r3 = run(t, L4, MAGNET_CID, mout(text="Thanks Quinn, on it."), mid="<r3@mail.com>", text="yes!",
+             reply_at=NOW - timedelta(seconds=2), before=_second_reply_history())
+    check("a yes after delivery: a draft, flagged if it says 'on it', block shows delivered_at",
+          r3.get("decision") == "draft"
+          and any(g.startswith("magnet already delivered") for g in r3.get("gate") or [])
+          and 'says "on it" after the magnet was delivered' in (r3.get("gate") or [])
+          and "already delivered on 2026-10-12" in prompt(t)
+          and "Deliver by, if they say yes now: 2026-10-12" in prompt(t))
+    check("a first yes still auto-sends (case 1), and only once in this thread",
+          state(t, L4).get("auto_sends") == 1 and len(send_bodies(t)) == 1)
+
+
+def test_11_canary() -> None:
+    print("11 · canaries: reply sheet row to 'Dev tests', call-prep skipped; a real lead unchanged")
+    from . import call_prep as call_prep_mod
+    sheet = dict(sheet_id="SHEET-1", sheet_tab="Replies", gsheets_client_id="cid-1",
+                 gsheets_client_secret="gs-SECRET-xyz", gsheets_refresh_token="rt-SECRET-abc")
+    calls: list = []
+    real = call_prep_mod.append_call_prep
+    call_prep_mod.append_call_prep = lambda **kw: calls.append(kw) or {"applied": True}
+    try:
+        ra._TOKEN_CACHE.clear()
+        t = make(call_prep=True, **sheet)
+        t.agent.call_prep_attio = NS(by_ids=lambda obj, ids: {})
+        run(t, L4, MAGNET_CID, mout())
+        e2e_urls = [c["url"] for c in t.fakes.sheet_calls(":append")]
+        run(t, SAM, OLD_CID, old_out(f"Thanks Sam, here's a quick tour: {VIDEO}"))
+        all_urls = [c["url"] for c in t.fakes.sheet_calls(":append")]
+    finally:
+        call_prep_mod.append_call_prep = real
+    check("canary: its row goes to the 'Dev tests' tab",
+          len(e2e_urls) == 1 and "Dev%20tests" in e2e_urls[0] and "Replies" not in e2e_urls[0])
+    check("canary: call_prep returns early, logged 'call_prep skipped:e2e'",
+          any(x.get("reason") == "call_prep skipped:e2e" and x.get("lead") == L4 for x in logged(t, "call_prep")))
+    check("a real lead: its row on the main tab, call-prep runs as today",
+          len(all_urls) == 2 and "Replies" in all_urls[1] and len(calls) == 1
+          and calls[0].get("person_id") == "dev-person-0")
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
-         test_5_no_ref]
+         test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
+         test_9_links, test_10_repeat_yes, test_11_canary]
 
 
 def main() -> int:
