@@ -74,7 +74,17 @@ def _always_fresh_outreach_copy():
     return FakeOutreachCopy(FakeCfg())
 
 
+def _fake_outreach_copy_cli():
+    """`outreach_copy_cli.default_client()` (CONTEXT.md §4.2): the client
+    bound to the outreach-copy sheet, distinct from the planner-sheet
+    client `pk.sheet_mod.GsheetsCLI` builds for `read_campaigns`. The fake
+    `require_fresh` above ignores its argument entirely, so this stub's
+    `default_client()` only has to exist and be callable."""
+    return SimpleNamespace(default_client=lambda: SimpleNamespace(sheet_id='fake-outreach-copy-sheet'))
+
+
 pk._load_outreach_copy = _always_fresh_outreach_copy
+pk._load_outreach_copy_cli = _fake_outreach_copy_cli
 
 KEYS = ['at', 'label', 'plan_date', 'in_icp', 'never_picked', 'never_picked_by_band', 'definition']
 
@@ -676,7 +686,7 @@ def test_freshness_gate():
         pk._load_outreach_copy = lambda: FakeOutreachCopy(error=FakeConfigError('config:stale', 'export is stale'))
         buf = io.StringIO()
         with redirect_stdout(buf):
-            ok, cfg = pk.freshness_gate(None, [], apply=True)
+            ok, cfg = pk.freshness_gate([], apply=True)
         out = buf.getvalue()
         check('ConfigError + apply: refused', ok, False)
         check('ConfigError + apply: cfg is None', cfg, None)
@@ -686,7 +696,7 @@ def test_freshness_gate():
 
         buf = io.StringIO()
         with redirect_stdout(buf):
-            ok, _cfg = pk.freshness_gate(None, [], apply=False)
+            ok, _cfg = pk.freshness_gate([], apply=False)
         check('ConfigError + dry: continues (ok=True)', ok, True)
         check('ConfigError + dry: WARNING prefix', 'WARNING (dry run continues): REFUSED' in buf.getvalue(), True)
 
@@ -694,7 +704,7 @@ def test_freshness_gate():
         rows = [_magnet_row()]
         buf = io.StringIO()
         with redirect_stdout(buf):
-            ok, cfg = pk.freshness_gate(None, rows, apply=True)
+            ok, cfg = pk.freshness_gate(rows, apply=True)
         out = buf.getvalue()
         check('gaps + apply: refused', ok, False)
         check('gaps + apply: pairs preflight REFUSED', 'pairs preflight: REFUSED' in out, True)
@@ -705,7 +715,7 @@ def test_freshness_gate():
 
         buf = io.StringIO()
         with redirect_stdout(buf):
-            ok, _cfg = pk.freshness_gate(None, rows, apply=False)
+            ok, _cfg = pk.freshness_gate(rows, apply=False)
         out = buf.getvalue()
         check('gaps + dry: continues (ok=True)', ok, True)
         check('gaps + dry: every line carries the WARNING prefix',
@@ -714,7 +724,7 @@ def test_freshness_gate():
         pk._load_outreach_copy = _always_fresh_outreach_copy
         buf = io.StringIO()
         with redirect_stdout(buf):
-            ok, cfg = pk.freshness_gate(None, [], apply=True)
+            ok, cfg = pk.freshness_gate([], apply=True)
         check('clean pass: ok', ok, True)
         check('clean pass: FRESH line', buf.getvalue().strip(), f'outreach copy: FRESH {cfg.version}')
     finally:

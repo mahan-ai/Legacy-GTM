@@ -364,17 +364,34 @@ def _load_outreach_copy():
     return importlib.import_module('tools.ingest.outreach_copy')
 
 
-def freshness_gate(sheet_client, rows, *, apply: bool) -> tuple[bool, object | None]:
+def _load_outreach_copy_cli():
+    """`tools.ingest.outreach_copy_cli` (W1, CONTEXT.md §4.2): not on this
+    branch yet either. Its `default_client()` lazily builds the
+    `GsheetsCLI(sheet_id=SHEET_ID, dry_run=True)` bound to the outreach
+    copy sheet (1wXhVf7y...) — never the planner sheet client this file
+    builds for `read_campaigns` (1kQGmoW1...). A plain function, mockable
+    like `_load_outreach_copy`."""
+    return importlib.import_module('tools.ingest.outreach_copy_cli')
+
+
+def freshness_gate(rows, *, apply: bool) -> tuple[bool, object | None]:
     """The gate right after the `--batches` check, before `Attio(...)`
     (skipped entirely for `--pool-only`): `require_fresh`, then `pairs.
     preflight_gaps`. `apply=True` and a refusal means the caller exits 2
     before any Attio read or spend; `apply=False` prints the same lines
     prefixed `WARNING (dry run continues): ` and the dry run goes on.
-    Returns `(ok, cfg)`; `cfg` is the loaded config only on a clean pass."""
+    Returns `(ok, cfg)`; `cfg` is the loaded config only on a clean pass.
+
+    `require_fresh` reads the outreach-copy sheet through its own client
+    (`outreach_copy_cli.default_client()`), engineering-spec PLN-3 and
+    CONTEXT.md §4.2 — this file's planner-sheet client is never handed to
+    it, so a stale planner-sheet read never masks (or stands in for) a
+    stale outreach-copy export."""
     prefix = '' if apply else 'WARNING (dry run continues): '
     try:
         outreach_copy = _load_outreach_copy()
-        cfg = outreach_copy.require_fresh(sheet_client)
+        outreach_copy_cli = _load_outreach_copy_cli()
+        cfg = outreach_copy.require_fresh(outreach_copy_cli.default_client())
     except Exception as e:  # noqa: BLE001 - outreach_copy.ConfigError, or the module missing entirely
         code = getattr(e, 'code', type(e).__name__)
         detail = getattr(e, 'detail', str(e))
@@ -419,7 +436,7 @@ def main() -> int:
     if not a.pool_only:
         # Right after the --batches check, before Attio(...); skipped whole
         # for --pool-only, which spends nothing (CONTEXT.md §3.14 Picker).
-        gate_ok, magnet_cfg = freshness_gate(sheet_client, rows, apply=a.apply)
+        gate_ok, magnet_cfg = freshness_gate(rows, apply=a.apply)
         if not gate_ok:
             return 2
 
