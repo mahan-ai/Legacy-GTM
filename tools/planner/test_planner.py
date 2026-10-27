@@ -258,16 +258,25 @@ def test_plan_threads_magnet_fact_names_into_fill() -> None:
     kwargs — the one hop `test_magnet_config_wiring_in_plan` (the three
     helpers, called directly, never through `plan()`) cannot see. A spy
     wraps the REAL `fill.fill` (so the rest of the plan still runs for
-    real) over the canonical fixture, where `tools.ingest.outreach_copy`
-    isn't on this branch yet, so `_magnet_config` takes the 'missing
-    config' branch: `magnet_fact_names` becomes `models.ACCOUNT_FACT_NAMES`
-    (CONTEXT.md §3.7) and the WARNING line prints with the bare code, no
-    detail after it."""
+    real) over the canonical fixture.
+
+    Finding 2 (verifier, W2 fix round): this must NOT depend on whatever
+    `tools.ingest.outreach_copy` the environment happens to have. We force
+    the 'missing config' branch ourselves by making `run.importlib.import_module`
+    raise, the same technique `test_magnet_config_wiring_in_plan` already
+    uses, so the test is true whether or not W1's config module, or a real
+    exported YAML, is sitting on disk. With that forced: `magnet_fact_names`
+    becomes `models.ACCOUNT_FACT_NAMES` (CONTEXT.md §3.7) and the WARNING
+    line prints with the bare code, no detail after it."""
     saved = (run.fill.load_persona_fn, run.fill.load_rank_fn, os.environ.get('SENDING_PROVIDER'),
-             run.fill.fill)
+             run.fill.fill, run.importlib.import_module)
     run.fill.load_persona_fn = lambda: (None, 'missing: test')
     run.fill.load_rank_fn = lambda: (None, 'test stub')
     os.environ['SENDING_PROVIDER'] = 'instantly'
+
+    def boom(name):
+        raise ImportError(f'no module named {name}')
+    run.importlib.import_module = boom
     captured: dict = {}
     real_fill = run.fill.fill
 
@@ -284,6 +293,7 @@ def test_plan_threads_magnet_fact_names_into_fill() -> None:
     finally:
         run.fill.load_persona_fn, run.fill.load_rank_fn = saved[0], saved[1]
         run.fill.fill = saved[3]
+        run.importlib.import_module = saved[4]
         if saved[2] is None:
             os.environ.pop('SENDING_PROVIDER', None)
         else:

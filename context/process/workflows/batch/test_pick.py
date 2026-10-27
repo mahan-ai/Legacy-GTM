@@ -58,13 +58,23 @@ class FakeCfg:
 
 class FakeOutreachCopy:
     """A module-like namespace: `require_fresh(client)` and `ConfigError`,
-    the two names `freshness_gate` reads off it."""
+    the two names `freshness_gate` reads off it.
+
+    Finding 3 (verifier, W2 fix round): `require_fresh` records the
+    `client` it was called with (`self.received_client`), so a test can
+    assert `freshness_gate` actually handed it the outreach-copy client —
+    `outreach_copy_cli.default_client()` — and not, say, this file's own
+    planner-sheet `GsheetsCLI`. Ignoring the argument (the old behaviour)
+    would let `pick.py` pass the wrong client and every test here would
+    still pass."""
     ConfigError = FakeConfigError
 
     def __init__(self, cfg=None, error=None):
         self._cfg, self._error = cfg, error
+        self.received_client = None
 
     def require_fresh(self, client):
+        self.received_client = client
         if self._error is not None:
             raise self._error
         return self._cfg if self._cfg is not None else FakeCfg()
@@ -74,13 +84,18 @@ def _always_fresh_outreach_copy():
     return FakeOutreachCopy(FakeCfg())
 
 
+# `outreach_copy_cli.default_client()` (CONTEXT.md §4.2): the client bound
+# to the outreach-copy sheet (1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8),
+# distinct from the planner-sheet client `pk.sheet_mod.GsheetsCLI` builds
+# for `read_campaigns`. A single module-level instance, so a test can
+# assert `is` on the object `freshness_gate` actually passed through —
+# `outreach_copy_cli` is not on this branch yet (W1 adds it this round),
+# so this fake stands in for it entirely.
+_FAKE_OUTREACH_COPY_CLIENT = SimpleNamespace(sheet_id='1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8')
+
+
 def _fake_outreach_copy_cli():
-    """`outreach_copy_cli.default_client()` (CONTEXT.md §4.2): the client
-    bound to the outreach-copy sheet, distinct from the planner-sheet
-    client `pk.sheet_mod.GsheetsCLI` builds for `read_campaigns`. The fake
-    `require_fresh` above ignores its argument entirely, so this stub's
-    `default_client()` only has to exist and be callable."""
-    return SimpleNamespace(default_client=lambda: SimpleNamespace(sheet_id='fake-outreach-copy-sheet'))
+    return SimpleNamespace(default_client=lambda: _FAKE_OUTREACH_COPY_CLIENT)
 
 
 pk._load_outreach_copy = _always_fresh_outreach_copy
@@ -683,7 +698,8 @@ def test_freshness_gate():
     <v>`."""
     saved = pk._load_outreach_copy
     try:
-        pk._load_outreach_copy = lambda: FakeOutreachCopy(error=FakeConfigError('config:stale', 'export is stale'))
+        stale_oc = FakeOutreachCopy(error=FakeConfigError('config:stale', 'export is stale'))
+        pk._load_outreach_copy = lambda: stale_oc
         buf = io.StringIO()
         with redirect_stdout(buf):
             ok, cfg = pk.freshness_gate([], apply=True)
@@ -693,6 +709,8 @@ def test_freshness_gate():
         check('ConfigError + apply: the exact REFUSED line, no WARNING prefix',
               ('REFUSED: outreach copy config:stale: export is stale' in out, 'WARNING' in out), (True, False))
         check('ConfigError + apply: names the fix', 'outreach_copy export --apply' in out, True)
+        check("ConfigError + apply: require_fresh got outreach_copy_cli's client (M23)",
+              stale_oc.received_client is _FAKE_OUTREACH_COPY_CLIENT, True)
 
         buf = io.StringIO()
         with redirect_stdout(buf):
@@ -721,12 +739,15 @@ def test_freshness_gate():
         check('gaps + dry: every line carries the WARNING prefix',
               all(line.startswith('WARNING (dry run continues): ') for line in out.splitlines() if line), True)
 
-        pk._load_outreach_copy = _always_fresh_outreach_copy
+        clean_oc = FakeOutreachCopy(FakeCfg())
+        pk._load_outreach_copy = lambda: clean_oc
         buf = io.StringIO()
         with redirect_stdout(buf):
             ok, cfg = pk.freshness_gate([], apply=True)
         check('clean pass: ok', ok, True)
         check('clean pass: FRESH line', buf.getvalue().strip(), f'outreach copy: FRESH {cfg.version}')
+        check("clean pass: require_fresh got outreach_copy_cli's client, not the planner-sheet one",
+              clean_oc.received_client is _FAKE_OUTREACH_COPY_CLIENT, True)
     finally:
         pk._load_outreach_copy = saved
 
