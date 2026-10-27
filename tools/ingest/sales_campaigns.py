@@ -2256,10 +2256,10 @@ def _has_approved_magnet_dispatch(magnet_ids: set[str], *, created_at: dict[str,
     batch) for a `per_lead.sends` entry whose `campaign_id` is ANY of
     `magnet_ids` (CONTEXT.md §3.14: "a send into any of the 4 magnet
     ids", never scoped to one campaign's own id) and whose report started
-    after THAT campaign's `created_at`. Local stand-in for the same
-    reason `find_dispatch_reports` is (W4's `report.all` isn't built
-    yet). `runs_dir` is injected by `--selftest`, which never reads the
-    real `runs/` directory for this."""
+    after THAT campaign's `created_at`. A directory scan, not
+    `report.all`: that API answers for one named batch, and this proof
+    must look across every batch. `runs_dir` is injected by `--selftest`,
+    which never reads the real `runs/` directory for this."""
     runs_dir = runs_dir or _runs_dir()
     for path in sorted(glob.glob(os.path.join(runs_dir, "*-dispatch*.json"))):
         base = os.path.basename(path)
