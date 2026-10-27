@@ -650,3 +650,205 @@ def check_5_edit_and_approve() -> None:
     S['approved_text'] = {rid: (EDIT_SUBJECT, new_email) if rid == EDITED else
                           (expected_email(rid)['send_vars']['subject_1'], expected_email(rid)['send_vars']['email_1'])
                           for rid in S['hook_lines']}
+
+
+def dry_dispatch(attio, rids=None):
+    """`dispatch execute <routing> --batch B` without --apply: Attio and
+    Smartlead both dry, no run report, rendered_ids read from the batch's
+    newest review report (check 5)."""
+    attio.dry_run = True
+    provider = ChainSmartlead(S['provider_campaigns'], dry_run=True)
+    d = Dispatcher(attio, provider, icp=_ICP)
+    d.sleep = lambda s: None
+    routing = S['routing'] if rids is None else routing_for(S['plan'], attio, rids)
+    report = d.execute(copy.deepcopy(routing), write_run_report=False, label=f'{B}-dispatch-dry-check',
+                       batch=B, rendered_ids=S['rendered_ids'])
+    return report, provider
+
+
+def check_6_dispatch() -> None:
+    attio = S['attio']
+    S['merges_before_dispatch'] = len(attio.merges)
+    report, provider = dry_dispatch(attio)
+    S.update(dispatch_report=report, provider=provider)
+    check('dispatch dry run balanced', (report['balanced'], report.get('unbalanced')), (True, []))
+    pushed = {lead['email']: cid for cid, lead in provider.payloads.values()}
+    by_email = {person_of(rid)['email']: rid for rid in list(S['hook_lines']) + [W['podcast']['record_id']]}
+    check('would push exactly the 5 approved per-lead picks and the podcast pick', sorted(pushed), sorted(by_email))
+    push_stage = next(s for s in report['ledger'] if s['name'] == 'push')
+    check('the 3 with no email 1 wait as review_pending', {s['id']: s['reason'] for s in push_stage['stopped']}, {
+        'p-harbor-l3': 'push:review_pending', 'p-bluehill-l2': 'push:review_pending',
+        'p-dover-l2': 'push:review_pending'})
+    check('the PER-LEAD gate line', dispatch.per_lead_lines(report, apply=False)[:2], [
+        'PER-LEAD 5 would push · held review 3 · invalid 0 · magnet repeat 0',
+        'PER-LEAD 5 would push · rejected 0 · invalid 0 · magnet repeat 0 · stale 0 · campaign_retired 0'])
+    enrollments = {vals['person'][0]['target_record_id']: vals for obj, vals in attio.create_bodies
+                   if obj == 'campaign_enrollments'}
+    for rid in sorted(S['hook_lines']):
+        p = person_of(rid)
+        camp = W['campaigns'][p['level']]
+        sv = json.loads(Attio.value(attio.record('people', rid), 'send_vars'))
+        cid, lead = provider.payloads[p['email']]
+        subject, body = S['approved_text'][rid]
+        check(f'{rid}: into its level\'s magnet campaign', cid, camp['id'])
+        check(f'{rid}: custom_variables are exactly the 4 keys', sorted(lead['custom_variables']),
+              sorted(ss.PER_LEAD_VARS))
+        check(f'{rid}: equal to the approved text', lead['custom_variables'], {
+            'subject_1': subject, 'email_1': body, 'email_2': sv['email_2'], 'email_3': sv['email_3']})
+        underscored = [k for k in list(lead) + list(lead['custom_variables']) if str(k).startswith('_')]
+        check(f'{rid}: no `_` key anywhere in the payload', underscored, [])
+        check(f'{rid}: plain text in the payload (HTML only at the Smartlead boundary)',
+              '<p>' in json.dumps(lead['custom_variables']), False)
+        fields = smartlead.lead_body(lead)['lead_list'][0]['custom_fields']
+        check(f'{rid}: lead_body: subject_1 raw, email_1..3 through html_field', fields, {
+            'subject_1': subject, 'email_1': independent_html(body),
+            'email_2': independent_html(sv['email_2']), 'email_3': independent_html(sv['email_3'])})
+        enr = enrollments.get(rid) or {}
+        check(f'{rid}: the enrollment carries hook_id, magnet_id, config_version',
+              (enr.get('hook_id'), enr.get('magnet_id'), enr.get('config_version'), enr.get('campaign_name'),
+               enr.get('smartlead_campaign_id')),
+              (sv['_hook_id'], sv['_magnet_id'], S['cfg'].version, camp['name'], camp['id']))
+    check('his edited words go out as he wrote them (escaped only in the HTML)',
+          (provider.payloads[person_of(EDITED)['email']][1]['custom_variables']['subject_1'],
+           EDIT_LINE in provider.payloads[person_of(EDITED)['email']][1]['custom_variables']['email_1'],
+           '&amp;' in smartlead.lead_body(provider.payloads[person_of(EDITED)['email']][1])['lead_list'][0]
+           ['custom_fields']['email_1']), (EDIT_SUBJECT, True, True))
+    check(f'{TRIED}: pushed with magnet 91 (90 already sent), not held as a repeat',
+          (provider.payloads[person_of(TRIED)['email']][0], enrollments[TRIED]['magnet_id']),
+          (W['campaigns']['L1']['id'], '91'))
+    check('report per_lead.sends carry the ids', sorted((s['record_id'], s['hook_id'], s['magnet_id'],
+                                                         s['config_version']) for s in report['per_lead']['sends']),
+          sorted((rid, *S['pairs'][rid], S['cfg'].version) for rid in S['hook_lines']))
+    check('dry run: nothing written to Attio, all 6 pushes skipped',
+          (len(attio.merges), attio.log.count(('create', EDITED)), provider.pushes_skipped),
+          (S['merges_before_dispatch'], 0, 6))
+    S['enrollments'] = enrollments
+
+
+def raw_enrollment(values: dict) -> dict:
+    """An enrollment create body as Attio returns the record (text fields)."""
+    return {'id': {'record_id': 'enr-chain'},
+            'values': {k: [{'value': v}] for k, v in values.items() if isinstance(v, str)}}
+
+
+def check_7_magnet_context() -> None:
+    cfg_text = S['yaml_text']
+    key = 'dev/' + magnet_context.DEFAULT_KEY
+    store = FakeS3({key: cfg_text})
+    cfg, why = magnet_context.load(store, key, now=1_000_000.0)
+    check('the reply Lambda reads the export from S3', (why, getattr(cfg, 'version', None), store.calls),
+          (None, S['cfg'].version, [key]))
+    seen = set()
+    for rid in sorted(S['hook_lines']):
+        p = person_of(rid)
+        camp_name = W['campaigns'][p['level']]['name']
+        person_raw = S['attio'].record('people', rid)
+        enr_raw = raw_enrollment(S['enrollments'][rid])
+        h, m = S['pairs'][rid]
+        ref = magnet_context.ref_from_records(person_raw, enr_raw, camp_name)
+        check(f'{rid}: the ref comes from the enrollment', ref,
+              {'hook_id': h, 'magnet_id': m, 'config_version': S['cfg'].version, 'source': 'enrollment'})
+        check(f'{rid}: no enrollment ids: the send_vars of this campaign give the same ref',
+              magnet_context.ref_from_records(person_raw, None, camp_name),
+              {'hook_id': h, 'magnet_id': m, 'config_version': S['cfg'].version, 'source': 'send_vars'})
+        check(f'{rid}: send_vars of another campaign never count',
+              magnet_context.ref_from_records(person_raw, None, 'sales/Leasing/L4/C-suite/11-250/referral'), None)
+        magnet, hook = cfg.magnet(ref['magnet_id']), cfg.hook(ref['hook_id'])
+        text = magnet_context.block(ref, magnet, hook, level=p['level'], deliver_by='2026-10-31',
+                                    status_line='needed', assets=cfg.assets, today=TODAY)
+        asset = S['cfg'].asset('90')
+        want_context = S['cfg'].magnet(m).reply_context.replace('[asset 90]', f'{asset.name} ({asset.link})')
+        expect(f"{rid}: the block holds magnet {m}'s reply context, the asset named with its link",
+               f'Reply context: {want_context}' in text, text)
+        expect(f"{rid}: the block holds hook {h}'s reply notes",
+               f'Reply notes: {S["cfg"].hook(h).reply_notes}' in text and bool(S['cfg'].hook(h).reply_notes), text)
+        expect(f'{rid}: no [asset N] token reaches the model', '[asset' not in text.lower(), text)
+        seen.add((h, m))
+    expect('both hooks and both magnets reached a reply',
+           {h for h, _ in seen} == {'H90', 'H91'} and {m for _, m in seen} == {'90', '91'}, seen)
+
+
+def check_8_require_fresh() -> None:
+    sheet_now = FakeSheet(S['raw'])
+    cfg = oc.require_fresh(sheet_now, S['yaml_path'])
+    check('an unchanged sheet is FRESH', cfg.version, S['cfg'].version)
+    check('require_fresh read the 4 tabs', sorted(sheet_now.calls), sorted(oc.RANGES.values()))
+    ignored = copy.deepcopy(S['raw'])
+    hdr = ignored['hooks'][0]
+    row = next(r for r in ignored['hooks'] if r and r[0] == 'H90')
+    row[hdr.index('Evidence')] = 'a new note in a column the code never reads'
+    check('an edit to an ignored column (Evidence) stays FRESH',
+          oc.require_fresh(FakeSheet(ignored), S['yaml_path']).version, S['cfg'].version)
+    changed = copy.deepcopy(S['raw'])
+    mhdr = changed['magnets'][0]
+    mrow = next(r for r in changed['magnets'] if r and r[0] == '90')
+    mrow[mhdr.index('Copy (email 1 line)')] = mrow[mhdr.index('Copy (email 1 line)')].replace('short', 'quick')
+    try:
+        oc.require_fresh(FakeSheet(changed), S['yaml_path'])
+        expect('one changed copy cell -> config:stale', False, 'require_fresh returned a config')
+    except oc.ConfigError as e:
+        check('one changed copy cell -> config:stale', e.code, 'config:stale')
+
+
+def check_9_podcast() -> None:
+    pod = W['podcast']
+    cid, payload = S['provider'].payloads[pod['email']]
+    with open(PODCAST_GOLDEN, encoding='utf-8') as f:
+        golden = json.load(f)
+    check('the podcast pick goes to its own campaign', cid, W['campaigns']['podcast']['id'])
+    check("the podcast payload is byte-identical to today's (origin/main dispatch)",
+          json.dumps(payload, ensure_ascii=False), json.dumps(golden['payload'], ensure_ascii=False))
+    _report, alone = dry_dispatch(S['attio'], [pod['record_id']])
+    check('and to a podcast-only run on this code',
+          json.dumps(alone.payloads[pod['email']][1], ensure_ascii=False), json.dumps(payload, ensure_ascii=False))
+    check('no per-lead variable rides the podcast payload',
+          sorted(set(payload.get('custom_variables') or {}) & set(ss.PER_LEAD_VARS)), [])
+
+
+CHECKS = (
+    (1, 'the YAML validates; every launched level has an always-fit pair', check_1_yaml),
+    (2, 'email1 prepare splits evenly; the tried magnet is never chosen again', check_2_prepare),
+    (3, 'writer, verifier: the bad ones stop with the WV codes', check_3_writer_verifier),
+    (4, 'review render writes the §3.10 send_vars and §3.9 review_email', check_4_review_render),
+    (5, 'a Luka edit, then approved', check_5_edit_and_approve),
+    (6, 'dispatch dry run: 4 keys = the approved text, HTML at lead_body, ids on the enrollment', check_6_dispatch),
+    (7, 'magnet_context: the ref, then the block with the reply context and reply notes', check_7_magnet_context),
+    (8, 'require_fresh: a changed cell is stale', check_8_require_fresh),
+    (9, "the podcast pick's payload is byte-identical to today's", check_9_podcast),
+)
+
+
+def main() -> int:
+    passed = 0
+    with tempfile.TemporaryDirectory() as tmp, no_network(), isolated_runs():
+        S.clear()
+        S['tmp'] = tmp
+        for n, title, fn in CHECKS:
+            CURRENT[0] = f'check {n} ({title})'
+            before = len(FAILURES)
+            try:
+                fn()
+            except Exception as e:      # noqa: BLE001 - a crash is a failed check; later checks depend on it
+                FAILURES.append(f'{CURRENT[0]}: crashed: {type(e).__name__}: {e}\n'
+                                + ''.join(traceback.format_exc().splitlines(True)[-6:]))
+                print(f'FAIL check {n}: {title} (crashed: {type(e).__name__}: {e})')
+                for m, t, _ in CHECKS[n:]:
+                    FAILURES.append(f'check {m} ({t}): not run (check {n} crashed)')
+                break
+            if len(FAILURES) == before:
+                passed += 1
+                print(f'ok check {n}: {title}')
+            else:
+                print(f'FAIL check {n}: {title}')
+    if FAILURES:
+        print()
+        for f in FAILURES:
+            print(f'FAIL {f}')
+        print(f'sales chain: FAILED ({passed} of {len(CHECKS)} checks passed, {len(FAILURES)} failures)')
+        return 1
+    print(f'sales chain: {passed} checks passed')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
