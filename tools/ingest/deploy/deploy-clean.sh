@@ -268,6 +268,13 @@ else
     && cp tools/linkedin/__init__.py tools/linkedin/timezones.py "$BUILD/linkedin/" \
     && cp -R context/reply-agent/. "$BUILD/reply_context/" \
     && rm -rf "$BUILD/ingest/docs" "$BUILD/ingest/deploy" "$BUILD/ingest/runs" "$BUILD/ingest/fleet_credentials.csv")
+  # Same cleanup as deploy.sh's own build (verifier finding, 2026-10-27: this
+  # pre-build had drifted from deploy.sh's file list, missing both lines) —
+  # this zip is only ever thrown away after the smoke test below, never
+  # shipped, but a drifted file list is exactly how the smoke test ends up
+  # testing a different package from the one deploy.sh actually ships.
+  find "$BUILD" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
+  find "$BUILD" -name 'bench_models.py' -delete 2>/dev/null || true
   (cd "$BUILD" && zip -qr "$EXPECTED_ZIP" .)
   rm -rf "$BUILD"
   echo "package $(du -h "$EXPECTED_ZIP" 2>/dev/null | cut -f1)"
