@@ -1100,11 +1100,126 @@ def test_f16_19_replay() -> None:
           ra.latest_reply_campaign(sl, "x@y.com") == "12")
 
 
+
+# ──────────────────────────────────────────────────────────── F19, the reader, the overlay
+
+def test_f19_5_no_new_posts() -> None:
+    print("F19.5 · the magnet flows post nothing new: one parent per thread, in-thread kinds as today")
+    t = make()
+    run(t, L4, MAGNET_CID, mout())
+    run(t, L4, MAGNET_CID, mout(text="Great, talk soon."), mid="<r2@mail.com>", text="yes thanks!",
+        reply_at=NOW - timedelta(seconds=5), before=_second_reply_history())
+    run(t, L2, MAGNET_CID, mout("question", False, "Happy to send it. It covers weekends too."),
+        text="Yes please, does it cover weekends?")
+    run(t, SAM, MAGNET_CID, old_out("Thanks Sam."), replay=True, force_draft=True)
+    ps = posts(t)
+    tops = [p for p in ps if not p["thread_ts"]]
+    threads = {state(t, e).get("thread_ts") for e in (L4, L2, SAM)}
+    kinds = {ra.slack_kind(p) for p in ps if p["thread_ts"]}
+    check("3 threads, 3 top-level posts (the parent cards), nothing else top-level",
+          len(tops) == 3 and {p["ts"] for p in tops} == threads)
+    check("every other post sits in a lead thread, of today's kinds (draft, scheduled, their reply)",
+          all(p["thread_ts"] in threads for p in ps if p["thread_ts"])
+          and kinds <= {"draft", "scheduled", "their_reply", "warning"} and {"draft", "scheduled"} <= kinds)
+    check("no magnet emoji, no 'Magnet needed' or 'deliver by' line of its own",
+          "\U0001F9F2" not in json.dumps(ps, ensure_ascii=False)
+          and not any(ra.slack_kind(p) == "other" for p in ps if p["thread_ts"]))
+    st = state(t, L4)
+    mine = [p for p in ps if p["ts"] == st["thread_ts"] or p["thread_ts"] == st["thread_ts"]]
+    t.agent.slack.replies = lambda channel, ts: list(reversed(mine))
+    lines = ra.thread_lines(t.agent, L4) or []
+    check("thread reader: one line per message, the parent card first (ts · thread_ts · kind · text · buttons)",
+          len(lines) == len(mine) and lines[0].startswith(f"{st['thread_ts']} · - · parent · ")
+          and any(" · scheduled · " in x for x in lines)
+          and any(" · draft · " in x and x.rsplit(" · ", 1)[1] != "-" and "Send" in x.rsplit(" · ", 1)[1]
+                  for x in lines))
+    check("thread reader: a lead with no thread gives None", ra.thread_lines(t.agent, "nobody@x.com") is None)
+    t.agent.slack.history = lambda channel, oldest: list(tops) + [
+        {"ts": "1760000099.000001", "text": "digest", "blocks": [ra._section("Morning digest")]}]
+    top = ra.top_level_lines(t.agent, 1760000000000)
+    check("--top-level-since: every top-level post, a parent card matched to its lead",
+          top[0] == "top-level posts since 1760000000000: 4"
+          and sum(1 for x in top[1:] if " · parent · " in x) == 3 and L4 in "\n".join(top)
+          and any(x.endswith(" · Morning digest · -") for x in top))
+
+    class PagedHttp:
+        def __init__(self) -> None:
+            self.urls: list[str] = []
+
+        def call(self, method, url, timeout=15, headers=None, body=None):
+            self.urls.append(url)
+            if "cursor=c2" in url:
+                return 200, {"ok": True, "messages": [{"ts": "2"}]}
+            return 200, {"ok": True, "messages": [{"ts": "1"}], "response_metadata": {"next_cursor": "c2"}}
+    http = PagedHttp()
+    got = ra.Slack(http, "xoxb-test-SECRET").replies("C-TEST", "1.1")
+    check("Slack.replies pages through conversations.replies (read-only GET)",
+          [m["ts"] for m in got] == ["1", "2"] and all("conversations.replies" in u for u in http.urls))
+
+
+def test_dev_overlay() -> None:
+    print("dev overlay · dev_fixtures merges s3 dev/e2e/leads.json when DEV_FIXTURES_OVERLAY_KEY is set")
+    seed = "lukaeric+e2e-d1-smoke@naironapp.com"
+    entries = [{"email": seed, "first_name": "Sky", "last_name": "Seed", "title": "CEO", "level": "L4",
+                "company": "Nairon E2E Canary",
+                "send_vars": {"_campaign": "dev-e2e/sales/magnet", "_hook_id": "H91", "_magnet_id": "90"},
+                "enrollment": {"campaign_name": "dev-e2e/sales/magnet", "smartlead_campaign_id": MAGNET_CID,
+                               "lane": "sales", "outcome": "Active", "hook_id": "H90", "magnet_id": "91",
+                               "config_version": "oc-test000001"}},
+               {"email": L4.upper(), "first_name": "Quinn", "last_name": "Overlay", "title": "CEO", "level": "L4",
+                "company": {"name": "Nairon E2E Canary"}, "enrollment": {"hook_id": "H91", "magnet_id": "90"}}]
+    calls: list[str] = []
+    saved = (os.environ.get(dev_fixtures.OVERLAY_ENV), dev_fixtures.OVERLAY_READER)
+    base_count = len(dev_fixtures.load(dev_fixtures.FIXTURE_PATH))
+    try:
+        os.environ.pop(dev_fixtures.OVERLAY_ENV, None)
+        dev_fixtures.OVERLAY_READER = lambda key: calls.append(key) or json.dumps(entries)
+        dev_fixtures._OVERLAY_CACHE.clear()
+        check("no DEV_FIXTURES_OVERLAY_KEY: the file alone, no read",
+              len(dev_fixtures.load()) == base_count and calls == [])
+        os.environ[dev_fixtures.OVERLAY_ENV] = "dev/e2e/leads.json"
+        leads, again = dev_fixtures.load(), dev_fixtures.load()
+        emails = [str(x.get("email")).lower() for x in leads]
+        check("merged by email: a new seed appended, a file lead replaced; read once (60 s cache)",
+              len(leads) == base_count + 1 and emails.count(L4) == 1 and seed in emails
+              and next(x for x in leads if x["email"] == L4)["last_name"] == "Overlay"
+              and calls == ["dev/e2e/leads.json"] and len(again) == len(leads))
+        found = dev_fixtures.lookup(seed)
+        check("the seed is found by its exact address, render-test shape mapped",
+              found and found.get("first_name") == "Sky" and found.get("target_level") == "L4"
+              and found.get("job_title") == "CEO" and (found.get("company") or {}).get("name") == "Nairon E2E Canary")
+        Mods().install()
+        ref = ra.fixture_magnet_ref({"campaign_name": "dev-e2e/sales/magnet"}, found or {})
+        check("the reply agent reads the seed's ids (enrollment first)",
+              (ref or {}).get("hook_id") == "H90" and ref.get("magnet_id") == "91" and ref.get("source") == "enrollment")
+        dev_fixtures._OVERLAY_CACHE.clear()
+
+        def broken(key):
+            raise RuntimeError("s3 down")
+        dev_fixtures.OVERLAY_READER = broken
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            leads = dev_fixtures.load()
+        check("an unreadable overlay: the file alone, one log line",
+              len(leads) == base_count and "dev_overlay_failed" in out.getvalue())
+    finally:
+        if saved[0] is None:
+            os.environ.pop(dev_fixtures.OVERLAY_ENV, None)
+        else:
+            os.environ[dev_fixtures.OVERLAY_ENV] = saved[0]
+        dev_fixtures.OVERLAY_READER = saved[1]
+        dev_fixtures._OVERLAY_CACHE.clear()
+    lead = dev_fixtures.lookup(L2)
+    check("fixture lead e2e-ra-l2: ids in send_vars only (its enrollment has none)",
+          lead and not (lead.get("enrollment") or {}).get("magnet_id")
+          and (lead.get("send_vars") or {}).get("_magnet_id") == "91")
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
          test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag, test_f16_16_card,
-         test_f16_17_stores, test_f16_19_replay]
+         test_f16_17_stores, test_f16_19_replay, test_f19_5_no_new_posts, test_dev_overlay]
 
 
 def main() -> int:
