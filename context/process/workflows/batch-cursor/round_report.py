@@ -999,9 +999,11 @@ def preflight(rs: dict, root: str) -> dict:
 
 
 def email1_tables_mod():
-    """context/process/workflows/batch/email1_tables.py (W2, built in
-    parallel with or after this file): load_rows, pair_table, rule_hits.
-    Lazy, by path like batch.py's own siblings, and fault tolerant -- a
+    """context/process/workflows/batch/email1_tables.py (W2), the settled
+    contract: load_rows(runs_dir, batch) -> (run_id | None, people dict),
+    rule_hits(people) -> {people, stopped, findings, flags, magnet_altered,
+    subject_mismatch}, pair_table(people) -> str, person_table(people) ->
+    str. Lazy, by path like batch.py's own siblings, and fault tolerant -- a
     round report must still render when that module, or any email1 run,
     doesn't exist yet. None when it can't be loaded at all."""
     path = os.path.join(HERE, '..', 'batch', 'email1_tables.py')
@@ -1038,28 +1040,54 @@ def hook_magnet_section(rs: dict, root: str, facts: list[dict], pre: dict) -> li
     if et is None:
         lines += ['', 'Pair table and check 7 (email1 rule hits): email1_tables.py is not built yet.', '']
         return lines
-    rows: list = []
-    hits: Counter = Counter()
+    runs_dir = os.path.join(root, 'tools/research/runs')
+    people: dict = {}
+    runs: list[str] = []
     for f in facts:
         try:
-            rows += list(et.load_rows(f['B']) or [])
-        except Exception:  # noqa: BLE001 - no email1 run for this batch: skip it, never fail the report
+            run_id, rows = et.load_rows(runs_dir, f['B'])
+        except Exception as e:  # noqa: BLE001 - one unreadable run never fails the report
+            runs.append(f"{f['B']} unreadable ({type(e).__name__}: {str(e)[:80]})")
             continue
-        try:
-            for code, n in dict(et.rule_hits(f['B']) or {}).items():
-                hits[code] += n
-        except Exception:  # noqa: BLE001
-            pass
-    if not rows:
-        lines += ['', 'No email1 run for any batch this round.', '']
+        if run_id and isinstance(rows, dict) and rows:
+            runs.append(f"{f['B']} `{run_id}` ({len(rows)} people)")
+            people.update(rows)               # record ids are unique across a round's batches
+    if not people:
+        lines += ['', 'No email1 run for any batch this round.'
+                  + (f" ({'; '.join(runs)})" if runs else ''), '']
         return lines
+    lines += ['', f"Email 1 runs: {'; '.join(runs)}.", '']
+    for name in ('pair_table', 'person_table'):
+        try:
+            lines += str(getattr(et, name)(people)).split('\n') + ['']
+        except Exception as e:  # noqa: BLE001 - a table is a nicety; check 7 still renders
+            lines += [f'{name} could not be built ({type(e).__name__}: {str(e)[:120]}).', '']
     try:
-        lines += [''] + list(et.pair_table(rows) or [])
-    except Exception:  # noqa: BLE001 - the pair table is a nicety; check 7's count still renders
-        pass
-    lines += ['', f"Check 7 (email1 rules, {sum(hits.values())} hit(s) across {len(rows)} email(s)): "
-                  + (', '.join(f'{code} {n}' for code, n in sorted(hits.items())) if hits else 'none'), '']
+        lines += [email1_rules_line(et.rule_hits(people)), '']
+    except Exception as e:  # noqa: BLE001 - never silent: the agent runs the CLI and lists its line
+        lines += [f'Email 1 rules (check 7): could not run ({type(e).__name__}: {str(e)[:120]}). Run '
+                  f'`python3 context/process/workflows/batch/email1_tables.py --batch <B>` per batch and list '
+                  f'its `Email 1 rules` line.', '']
     return lines
+
+
+def email1_rules_line(hits: dict) -> str:
+    """Check 7 from email1_tables.rule_hits: every check_email1 finding and
+    flag on a verified email, plus a magnet line not sent word for word
+    (magnet_altered) and a subject that does not match the hook's subject
+    (subject_mismatch). 'Email 1 rules: 0 hits' when clean (F11.4)."""
+    findings, flags = dict(hits.get('findings') or {}), dict(hits.get('flags') or {})
+    total = (sum(findings.values()) + sum(flags.values()) + int(hits.get('magnet_altered') or 0)
+             + int(hits.get('subject_mismatch') or 0))
+    scope = f"{hits.get('people', 0)} verified email(s), {hits.get('stopped', 0)} held before review"
+    if not total:
+        return f'Email 1 rules: 0 hits (check 7 = 0; {scope})'
+
+    def counts(d: dict) -> str:
+        return ', '.join(f'{k} {v}' for k, v in sorted(d.items())) or 'none'
+    return (f"Email 1 rules: {total} hits (check 7 = {total}; {scope}); findings {counts(findings)}; "
+            f"flags {counts(flags)}; magnet_altered {hits.get('magnet_altered', 0)}; "
+            f"subject_mismatch {hits.get('subject_mismatch', 0)}")
 
 
 def render_vendor(rs: dict, root: str) -> list[str]:

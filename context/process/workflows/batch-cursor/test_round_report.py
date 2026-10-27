@@ -251,44 +251,131 @@ def test_report_fake_round():
             'email1_tables.py is not built yet')
 
 
+FRAME = 'Hi {{first_name}},\n\n{{hook}} I can send you a one-page plan to lease it faster.\n\nBest,\nLuka'
+MAGNET_LINE = 'I can send you a one-page plan to lease it faster.'
+
+
+def e1_row(rid, hook, magnet, level, line, *, status='verified', subject='leasing at Acme', company='Acme',
+           listing_days=None, found_at='2026-10-13', listing_name='The Lenox', account_id='b1-a0'):
+    """One email1 state.json person row (CONTEXT SS3.8), as W3's prepare and
+    verify-ingest leave it."""
+    facts = {}
+    if listing_days is not None:
+        facts = {'listing_category': {'name': 'listing_category', 'value': 'with_days', 'found_at': found_at},
+                 'listing_name': {'name': 'listing_name', 'value': listing_name, 'found_at': found_at},
+                 'listing_days': {'name': 'listing_days', 'value': str(listing_days), 'found_at': found_at}}
+    return {'record_id': rid, 'account_id': account_id, 'level': level, 'hook_id': hook, 'magnet_id': magnet,
+            'status': status, 'subject_1': subject, 'company_short': company, 'frame': FRAME,
+            'magnet_line': MAGNET_LINE, 'email_1': FRAME.replace('{{hook}}', line), 'listing_name': listing_name,
+            'hook': {'name': hook, 'signal': 'listing' if listing_days is not None else 'none',
+                     'criteria': {'listing_days': [30, 90]} if listing_days is not None else {}},
+            'facts': facts, 'stop': None if status == 'verified' else {'reason': status, 'detail': ''}}
+
+
+def email1_state(root, B, people, T_=None):
+    return w(root, f'tools/research/runs/{T_ or T}-{B}-email1/state.json', {'batch': B, 'people': people})
+
+
+class FakeET:
+    """email1_tables.py's settled API (origin/sm/W2-w2), signature for
+    signature: load_rows(root, batch) -> (run_id, people), rule_hits(people)
+    -> dict, pair_table(people) -> str, person_table(people) -> str. Reads
+    the same state.json files the real module does."""
+    seen_roots: list = []
+
+    @staticmethod
+    def load_rows(root, batch):
+        FakeET.seen_roots.append(root)
+        names = sorted(n for n in os.listdir(root) if n.endswith(f'-{batch}-email1'))
+        if not names:
+            return None, {}
+        return names[-1], json.load(open(os.path.join(root, names[-1], 'state.json')))['people']
+
+    @staticmethod
+    def rule_hits(people):
+        v = [r for r in people.values() if r.get('status') == 'verified']
+        return {'people': len(v), 'stopped': len(people) - len(v), 'findings': {'em_dash': 1},
+                'flags': {'email1:same_shape': 2}, 'magnet_altered': 1, 'subject_mismatch': 1}
+
+    @staticmethod
+    def pair_table(people):
+        return '| Hook | Magnet | L4 | L3 | L2 | L1 | Total |\n|---|---|---|---|---|---|---|\n' + \
+               f'| H1 | 24 | {len(people)} | 0 | 0 | 0 | {len(people)} |\n\nHeld before review: 0 (none)'
+
+    @staticmethod
+    def person_table(people):
+        return '| Record | Campaign | Pair | Subject |\n|---|---|---|---|\n' + \
+               '\n'.join(f'| {rid} |  |  | {r.get("subject_1")} |' for rid, r in sorted(people.items()))
+
+
+def hook_magnet_round(root):
+    rs = make_round(root)
+    L_ = rs['label']
+    w(root, f'{RUNS}/{rs["plan_date"]}-{L_}-preflight.json',
+      {'at': '2026-10-26T12:00:00Z',
+       'outreach_copy': {'status': 'fresh', 'version': 'oc-test-9', 'live_hooks': [
+           {'id': 'H1', 'signal': 'listing'}, {'id': 'H2', 'signal': 'hiring'}]}})
+    w(root, f'tools/research/runs/2026-10-13-{L_}-hiring-facts.json', {'facts': []})
+    for b in ('b1', 'b2'):
+        email1_state(root, f'{L_}-{b}', {
+            f'{b}-p1': e1_row(f'{b}-p1', 'H1', '24', 'L4', 'The Lenox has been listed 40 days.', listing_days=40),
+            f'{b}-p2': e1_row(f'{b}-p2', 'H1', '24', 'L3', 'The Lenox has been listed 40 days.', listing_days=40,
+                              status='verify1:hold')})
+    return rs
+
+
 def test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables():
-    """ORC-CUR check 7 / Config line / H2 row, with a fake email1_tables.py
-    (W2's module, built in parallel: CONTEXT says fake it in tests) so the
-    found-module path renders too, not just the graceful fallback."""
+    """ORC-CUR check 7 / Config line / H2 row through a fake that mirrors
+    W2's email1_tables API exactly (load_rows(root, batch) -> (run_id,
+    people) and the rest take the people dict), so a signature drift fails
+    here instead of hiding behind 'No email1 run'."""
     with tempfile.TemporaryDirectory() as root:
-        rs = make_round(root)
-        L = rs['label']
-        w(root, f'{RUNS}/{rs["plan_date"]}-{L}-preflight.json',
-          {'at': '2026-10-26T12:00:00Z',
-           'outreach_copy': {'status': 'fresh', 'version': 'oc-test-9', 'live_hooks': [
-               {'id': 'H1', 'signal': 'listing'}, {'id': 'H2', 'signal': 'hiring'}]}})
-        w(root, f'tools/research/runs/2026-10-13-{L}-hiring-facts.json', {'facts': []})
-
-        class FakeET:
-            @staticmethod
-            def load_rows(B):
-                return [{'record_id': f'{B}-p1', 'hook_id': 'H2', 'magnet_id': '24'}]
-
-            @staticmethod
-            def rule_hits(B):
-                return {'email1:em_dash': 1, 'email1:banned_tell': 2}
-
-            @staticmethod
-            def pair_table(rows):
-                return ['| Pair | People |', '|---|---|', f'| H2 x 24 | {len(rows)} |']
+        rs = hook_magnet_round(root)
         real = rr.email1_tables_mod
         rr.email1_tables_mod = lambda: FakeET()
+        FakeET.seen_roots = []
         try:
-            path = rr.draft(rs, root)
-            text = open(os.path.join(root, path)).read()
+            text = open(os.path.join(root, rr.draft(rs, root))).read()
         finally:
             rr.email1_tables_mod = real
         has('config line shows the real version and status', text, 'Config: outreach copy oc-test-9 (fresh), '
             '2 live hook(s).')
         has('H2 row says Live and that hiring.py ran', text, 'H2 (hiring): Live, hiring.py ran this round.')
-        has('the fake pair table rendered', text, '| H2 x 24 | 2 |')
-        has('check 7 sums hits across both batches', text,
-            'Check 7 (email1 rules, 6 hit(s) across 2 email(s)): email1:banned_tell 4, email1:em_dash 2')
+        check('load_rows got the runs dir under the round root, once per batch', FakeET.seen_roots,
+              [os.path.join(root, 'tools/research/runs')] * 2)
+        has('both batches\' runs named', text, f'{L}-b2 `{T}-{L}-b2-email1` (2 people)')
+        check('never the no-run line', 'No email1 run' in text, False)
+        has('the pair table header (F12.4)', text, '| Hook | Magnet | L4 | L3 | L2 | L1 | Total |')
+        has('one people dict across the round', text, '| H1 | 24 | 4 | 0 | 0 | 0 | 4 |')
+        has('the person table', text, '| b2-p2 |  |  | leasing at Acme |')
+        has('check 7 from rule_hits', text, 'Email 1 rules: 5 hits (check 7 = 5; 2 verified email(s), 2 held before '
+            'review); findings em_dash 1; flags email1:same_shape 2; magnet_altered 1; subject_mismatch 1')
+        check('the section sits before the listing groups', text.index('Email 1 rules:')
+              < text.index('### Listing groups (round)'), True)
+
+
+def test_hook_magnet_section_with_the_real_email1_tables_when_present():
+    """W2's real email1_tables.py, once it sits beside batch-cursor (after
+    the merge; before it, nothing to test): its check_email1 import is
+    replaced by a clean fake (W2's own test does the same), so the report
+    must show the real pair table and 'Email 1 rules: 0 hits'."""
+    et = rr.email1_tables_mod()
+    if et is None:
+        return
+    if hasattr(et, '_check_email1'):
+        et._check_email1 = lambda: (lambda line, row: (line, [], []))
+    with tempfile.TemporaryDirectory() as root:
+        rs = hook_magnet_round(root)
+        real = rr.email1_tables_mod
+        rr.email1_tables_mod = lambda: et
+        try:
+            text = open(os.path.join(root, rr.draft(rs, root))).read()
+        finally:
+            rr.email1_tables_mod = real
+        check('real module: never the no-run line', 'No email1 run' in text, False)
+        has('real module: pair table', text, '| H1 | 24 | 2 | 0 | 0 | 0 | 2 |')
+        has('real module: held before review', text, 'Held before review: 2 (verify1:hold 2)')
+        has('real module: check 7 clean', text, 'Email 1 rules: 0 hits (check 7 = 0; 2 verified email(s)')
 
 
 def test_subagent_exa_spend():
@@ -1318,6 +1405,7 @@ def test_reject_rule_breakers():
 
 
 TESTS = [test_report_fake_round, test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables,
+         test_hook_magnet_section_with_the_real_email1_tables_when_present,
         test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
