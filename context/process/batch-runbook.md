@@ -28,7 +28,7 @@ switch, and what to measure: "Speed-up 2026-10-16" below.
 - **Accounts:** niche PM, in size: icp_status In ICP at any vendor size
   below 251-1K (blank or 1-10 count as 11–50), or 11–250 by vendor size when
   unverified (Luka 2026-10-21, Rule 10). Each batch is 12 at 51–250 + 13 at
-  11–50; a short 51–250 band fills from 11–50. Any past firm may be picked
+  11-50; a short 51-250 band fills from 11-50. Any past firm may be picked
   again (Luka 2026-10-25); one already in an unsent round is held back, and
   the bank never pays to search it a second time. The 90-day rule protects
   each person. The pre-check runs before any account is pinned.
@@ -231,10 +231,13 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 
 ### Step 1 — pick
 
-- Ranks the whole universe with the planner's own `accounts.pick_accounts`.
-- Drops every account id in any cohort, final-plan or finder-accounts file,
-  before taking candidates (a capped top 400 filled up with used accounts,
-  2026-10-21).
+- Ranks the whole universe with the planner's own `accounts.pick_accounts`,
+  uncapped, before taking candidates (a capped top 400 filled up with used
+  accounts, 2026-10-21; fixed).
+- Holds back only accounts in a round that is still open (`open_ids`): a
+  candidates file started on or after 2026-10-26 whose batch is neither
+  archived nor already dispatched. Any past firm from a closed round may be
+  picked again; it reuses the bank instead of paying to search it twice.
 - Pre-checks about 25% spares. The pre-check costs about $0.0002 per account.
 - Drops Out verdicts and unverified names. A short size band fills from the
   other band.
@@ -322,13 +325,14 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 
 ### Step 3b - hiring signal (only when H2 is Live)
 
-- Skip this step whenever `outreach_copy check --json`'s `live_hooks` has no
-  entry with signal hiring, or when this batch's hiring-facts file already
-  exists. A `hiring: off` first line or a `VENDOR FAILED` red flag is
-  normal, never a reason to stop the round.
+- Skip this step whenever `outreach_copy check --json <path>`'s `live_hooks`
+  (read from `<path>`) has no entry with signal hiring, or when this
+  batch's hiring-facts file already exists. A `hiring: off` first line or
+  a `VENDOR FAILED` red flag is normal, never a reason to stop the round.
 - Window (`posted_within_days`, `title_has`, `title_not`) comes from the
-  union of the Live hiring hooks' criteria on the sheet, never a hard-coded
-  number.
+  Live hiring hooks' criteria on the sheet, never a hard-coded number: the
+  minimum `posted_within_days`, the union of `title_has`, the intersection
+  of `title_not`.
 - Pass its output file, `tools/research/runs/<T>-<L>-hiring-facts.json`, to
   step 4's workflow as `hiring_facts`.
 - Full contract: `tools/research/docs/hiring.md`.
@@ -342,7 +346,7 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
   repo: '<repo>', plan_date: '2026-10-06', today: '<today>', plan_today: '<date with P on the sheet>',
   batch: 'loop-oct10-b21', cohort: 'tools/planner/runs/2026-10-06-loop-oct10-b21-cohort.txt',
   skip_find: true, skip_sweep: true, linkedin: true,
-  hiring_facts: 'tools/research/runs/<T>-<L>-hiring-facts.json',   # from step 3b; omit when that step was skipped
+  hiring_facts: 'tools/research/runs/<T>-<L>-hiring-facts.json',   // from step 3b; omit when that step was skipped
   planlock: '<repo>/context/process/workflows/batch/planlock.sh' } })
 ```
 
@@ -492,8 +496,22 @@ Output checks. List every hit, with the person and the file it is in:
   - the listing-groups table and the plan-by-campaign table
 - Before he approves, reject hard rule-breakers: listing gone or not theirs,
   a sales hook line with a listing over the hook's `listing_days` max from
-  the sheet (never a fixed day count), senior/nonprofit housing, person
+  the sheet (never a fixed day count for the hook line), an opener's
+  listing over 70 days (unchanged, F9.6), senior/nonprofit housing, person
   left the firm. Set those to `hook_status=rejected`.
+- **If Luka names a magnet or hook swap for a person during review, run it
+  now, before `approve_drafts`:**
+  `python3 -m tools.ingest.sales_campaigns set-magnet --person <RID> --magnet <id> [--hook <id>] --apply`.
+  Dry by default; prints every field before and after; refuses an unknown
+  magnet id or one already sent to that person. It never touches the
+  Subject or the body Luka wrote, so it never rewrites the magnet line
+  itself: it rewrites send_vars `_magnet_id` (and `_hook_id` with
+  `--hook`) and `_config_version`, refills `email_2` and `email_3` through
+  the config, and rewrites the review_email `Pair:` header line. Caught
+  only after dispatch: the same command also updates the enrollment and
+  the reply agent's cache, but Smartlead's `email_2`/`email_3` keep the
+  old text until `sales_campaigns unpush --fix`, which needs Luka's word
+  for a real prospect (D18).
 - "Approved" → run `approve_drafts.py`. It flips only drafts that are still
   drafts, then reads them back. When the approval reaches you through
   someone else (Grok on the box), pass Grok's relay line verbatim as
@@ -575,10 +593,9 @@ of it queue reads. Now:
     (`writeback:e_is_formula`).
 - Commit the run artifacts (`tools/*/runs/` files of this round, the
   candidates file and the approved / linkedin-queued markers included) and push.
-- **A wrong magnet or hook, caught before dispatch:**
-  `python3 -m tools.ingest.sales_campaigns set-magnet --person <RID> --magnet <id> [--hook <id>] --apply`
-  (dry by default; rewrites the magnet line and refills email_2/email_3
-  through the config, never the Subject or the body Luka approved).
+- **A wrong magnet or hook, named by Luka:** `set-magnet` (Steps 6-7 above)
+  runs before `approve_drafts`, so by this point it is already done, not a
+  dispatch-time step.
 - **The 4 magnet campaigns start Active only on Luka's go**, once a real
   per-lead batch has already dispatched into them and a read-back shows
   every field equal:
