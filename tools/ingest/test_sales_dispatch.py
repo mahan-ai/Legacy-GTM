@@ -125,6 +125,9 @@ class _Smartlead(_FakeInstantly):
 
     def pause_lead(self, cid, email):
         self.paused.append((cid, email))
+        if email in getattr(self, "pause_decode", ()):
+            # PROBE-0: a 2xx whose body is not JSON (`_request`'s json.loads).
+            raise json.JSONDecodeError("Expecting value", "OK", 0)
         return email not in self.pause_fail
 
 
@@ -441,6 +444,20 @@ def test_failed_pause_halts_per_lead_pushes() -> None:
     check("F15.11: exit non-zero, !!! on stderr", (code, any(l.startswith("!!!") for l in err)), (1, True))
 
 
+def test_pause_tolerates_a_non_json_2xx_body() -> None:
+    sl = _Smartlead(CAMPAIGNS, alter={"pa@x.example": {"email_2": "x"}})
+    sl.pause_decode = {"pa@x.example"}
+    report, _, sl, _, _ = _run([(_pl("pa"), "c-mag"), (_pl("pb"), "c-mag")], provider=sl)
+    check("PROBE-0: a pause answered 2xx with a non-JSON body is a pause, not a failure",
+          (_stops(report), report["per_lead"]["pause_failed"], "pb@x.example" in sl.payloads, verdict(report)[0]),
+          ({"pa": "push:readback_paused"}, [], True, 0))
+    sl = _Smartlead(CAMPAIGNS, read_fail={"pa@x.example"})
+    sl.pause_decode = {"pa@x.example"}
+    report, _, sl, _, _ = _run([(_pl("pa"), "c-mag")], provider=sl)
+    check("an unreadable lead whose pause raises a decode error fails closed (!!!)",
+          (len(report["per_lead"]["pause_failed"]), verdict(report)[0]), (1, 1))
+
+
 def test_pause_fence() -> None:
     sl = _Smartlead(CAMPAIGNS, alter={"po@x.example": {"email_1": "x"}})
     odd = _pl("po", _campaign=NAME["c-odd"])
@@ -567,6 +584,7 @@ TESTS = (
     test_readback_mismatch_pauses_only_that_lead,
     test_readback_retry_and_fail_closed,
     test_failed_pause_halts_per_lead_pushes,
+    test_pause_tolerates_a_non_json_2xx_body,
     test_pause_fence,
     test_one_dispatch_carries_every_lane_byte_identical,
     test_dry_run_and_summary_lines,

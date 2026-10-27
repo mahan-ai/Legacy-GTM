@@ -3014,6 +3014,16 @@ class Dispatcher:
                                               f"(only the 4 magnet campaigns and dev-e2e/)")
         try:
             paused = provider.pause_lead(campaign_id, email)
+        except json.JSONDecodeError as e:
+            # PROBE-0: some Smartlead POSTs answer 2xx with a non-JSON text
+            # body, which `_request`'s json.loads raises on AFTER the 2xx.
+            # The read-back just parsed `GET /leads/?email=` (the lookup
+            # pause_lead makes first), so a decode error here is the pause
+            # POST's own 2xx body: the pause landed. An unreadable lead gets
+            # no such benefit of the doubt (its GET may be what fails).
+            if field == "unreadable":
+                return ReadbackPauseFailed(field, f"pause_lead raised: {e}"[:200])
+            paused = True
         except Exception as e:      # noqa: BLE001
             return ReadbackPauseFailed(field, f"pause_lead raised: {e}"[:200])
         if not paused:
