@@ -31,6 +31,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 CURSOR_BATCH_PY = os.path.join(ROOT, 'context', 'process', 'workflows', 'batch-cursor', 'batch.py')
 GSHEETS_BIN = os.environ.get('GSHEETS_BIN') or os.path.expanduser('~/bin/gsheets')
+# Where every export run report lands. One module-level seam (the same shape
+# as `report.RUNS_DIR`, `test_run_isolation.py`): a test swaps it for a temp
+# dir so a test run never leaves a report in the real, committed-evidence
+# `tools/ingest/runs/`. Real runs never touch it.
+RUNS_DIR = os.path.join(ROOT, 'tools', 'ingest', 'runs')
 
 
 def _canonical_path() -> str:
@@ -175,12 +180,11 @@ def _report_path_for(label: str, exported_at: str) -> str:
     target paths clean": the committed YAML, and this export's own
     report — never the whole `tools/ingest/runs/` directory, which every
     other export's leftover report file also lives in)."""
-    runs_dir = os.path.join(ROOT, 'tools', 'ingest', 'runs')
     date = (exported_at or oc.now_iso())[:10]
-    path = os.path.join(runs_dir, f'{date}-outreach-copy-{label}.json')
+    path = os.path.join(RUNS_DIR, f'{date}-outreach-copy-{label}.json')
     n = 2
     while os.path.exists(path):
-        path = os.path.join(runs_dir, f'{date}-outreach-copy-{label}-{n}.json')
+        path = os.path.join(RUNS_DIR, f'{date}-outreach-copy-{label}-{n}.json')
         n += 1
     return path
 
