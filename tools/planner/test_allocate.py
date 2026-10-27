@@ -14,9 +14,13 @@ import random
 import sys
 
 from .allocate import (
-    Allocation, Assignment, Candidate, allocate, eligible_rows, largest_remainder, row_matches,
+    Allocation, Assignment, Candidate, allocate, chain_fact_names, eligible_rows,
+    largest_remainder, row_matches, walk,
 )
-from .models import LINKEDIN, STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING, CampaignRow
+from .models import (
+    ACCOUNT_FACT_NAMES, LINKEDIN, MAGNET_USE_CASE, STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING,
+    CampaignRow, Fact,
+)
 
 FAILURES: list[str] = []
 
@@ -350,6 +354,79 @@ def test_empty() -> None:
           {'remaining': 5, 'assigned_live': 0, 'kept': 0, 'trimmed': 0})
 
 
+# --------------------------------------------- sales hook x magnet (F8, F9.1)
+
+
+def _magnet_row(row: int, level: str = 'L4', fallback: str = '') -> CampaignRow:
+    r = _row(row, 'sales', MAGNET_USE_CASE, level, 50)
+    return dataclasses.replace(r, required_vars=('subject_1', 'email_1', 'email_2', 'email_3'),
+                               fallback=fallback)
+
+
+def test_walk_magnet_fit_false_falls_back() -> None:
+    magnet_row = _magnet_row(20, fallback='content/Leasing/L4/C-suite/11-250/advice')
+    advice_row = dataclasses.replace(_row(21, 'content', 'advice', 'L4', 20), name=magnet_row.fallback)
+    chain = [magnet_row, advice_row]
+    cand = _cand('p1', 0)
+    assignment, why = walk(cand, chain, {}, magnet_fit=lambda c: False)
+    check("no fit -> lands on the Fallback row", assignment.row.row, advice_row.row)
+    check("fell_back is set", assignment.fell_back, True)
+    assignment2, _ = walk(cand, chain, {}, magnet_fit=lambda c: True)
+    check("a fit -> stays on the magnet row", assignment2.row.row, magnet_row.row)
+    assignment3, _ = walk(cand, chain, {})  # magnet_fit=None: never skip on it
+    check("magnet_fit=None never skips the magnet row", assignment3.row.row, magnet_row.row)
+    check("a failing magnet_fit still names why", 'no fitting hook x magnet pair' in why or why == '', True)
+
+
+def test_walk_magnet_fit_only_applies_to_live_email_magnet_rows() -> None:
+    """A Planning magnet row, a LinkedIn magnet row and a non-magnet Email
+    row are never skipped by `magnet_fit` — it only ever gates a Live,
+    Email, `MAGNET_USE_CASE` row."""
+    planning = dataclasses.replace(_magnet_row(30), status=STATUS_PLANNING)
+    linkedin_magnet = dataclasses.replace(_magnet_row(31), channel=LINKEDIN)
+    other_use_case = _row(32, 'sales', 'intro', 'L4', 50)
+    cand = _cand('p1', 0, has_linkedin=True)
+    always_false = lambda c: False  # noqa: E731
+    a1, _ = walk(cand, [planning], {}, magnet_fit=always_false)
+    check("a Planning magnet row is unaffected by magnet_fit", a1.row.row, 30)
+    a2, _ = walk(cand, [linkedin_magnet], {}, magnet_fit=always_false)
+    check("a LinkedIn magnet row is unaffected by magnet_fit", a2.row.row, 31)
+    a3, _ = walk(cand, [other_use_case], {}, magnet_fit=always_false)
+    check("a non-magnet row is unaffected by magnet_fit", a3.row.row, 32)
+
+
+def test_chain_fact_names_magnet_row_asks_for_listing_facts() -> None:
+    magnet_row = _magnet_row(40)
+    check("a magnet row alone asks nothing extra with magnet_fact_names=()",
+          chain_fact_names([magnet_row]), [])
+    check("with magnet_fact_names, a magnet chain asks for the listing facts too",
+          chain_fact_names([magnet_row], ACCOUNT_FACT_NAMES), list(ACCOUNT_FACT_NAMES))
+    non_magnet = _row(41, 'sales', 'intro', 'L4', 50)
+    check("a non-magnet row is unaffected by magnet_fact_names",
+          chain_fact_names([non_magnet], ACCOUNT_FACT_NAMES), [])
+
+
+def test_allocate_threads_magnet_fit_into_the_walk() -> None:
+    """End to end: `allocate(... magnet_fact_names=..., magnet_fit=...)`
+    makes the same choice `walk` would, and the flag lands on the
+    Assignment `fill.py` reads (`fill:fell_back`)."""
+    magnet_row = _magnet_row(50, fallback='content/Leasing/L4/C-suite/11-250/advice')
+    advice_row = dataclasses.replace(_row(51, 'content', 'advice', 'L4', 20), name=magnet_row.fallback)
+    rows = [magnet_row, advice_row]
+    cands = [_with_rows(_cand('m1', 0), rows)]
+    facts = {'acct-m1': {'listing_category': Fact(value='none')}}
+    alloc = allocate(cands, rows, {'Email': 5}, facts,
+                     magnet_fact_names=ACCOUNT_FACT_NAMES, magnet_fit=lambda c: False)
+    check("one pick, landed on the Fallback", [a.row.row for a in alloc.picks], [advice_row.row])
+    check("fell_back is True", alloc.picks[0].fell_back, True)
+    alloc_fit = allocate(cands, rows, {'Email': 5}, facts,
+                         magnet_fact_names=ACCOUNT_FACT_NAMES, magnet_fit=lambda c: True)
+    check("a fitting pair keeps the head row", [a.row.row for a in alloc_fit.picks], [magnet_row.row])
+    alloc_default = allocate(cands, rows, {'Email': 5}, facts)
+    check("no magnet_fit passed -> default behaviour, head row kept",
+          [a.row.row for a in alloc_default.picks], [magnet_row.row])
+
+
 TESTS = [
     test_largest_remainder,
     test_swrr_exact_order,
@@ -369,6 +446,10 @@ TESTS = [
     test_determinism,
     test_partition_invariant,
     test_empty,
+    test_walk_magnet_fit_false_falls_back,
+    test_walk_magnet_fit_only_applies_to_live_email_magnet_rows,
+    test_chain_fact_names_magnet_row_asks_for_listing_facts,
+    test_allocate_threads_magnet_fit_into_the_walk,
 ]
 
 

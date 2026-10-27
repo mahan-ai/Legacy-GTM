@@ -262,6 +262,59 @@ def test_north_star() -> None:
     check('no conversation yet: no needed sequencing pace', zero['needed_sequenced_per_day'] is None)
 
 
+# ------------------------------------ canary exclusion (F22.11, sales hook x magnet)
+
+
+class _FakeAttio:
+    """Only `query`/`by_ids`, the two reads `attio_conversations` and
+    `attio_enrolled` make."""
+
+    def __init__(self, companies, people=(), enrollments=()):
+        self._data = {'companies': list(companies), 'people': list(people),
+                      'campaign_enrollments': list(enrollments)}
+
+    def query(self, obj, filter=None, limit=500):
+        return list(self._data.get(obj, []))
+
+    def by_ids(self, obj, ids):
+        wanted = {i for i in ids if i}
+        return {r['id']['record_id']: r for r in self._data.get(obj, []) if r['id']['record_id'] in wanted}
+
+
+def _co(rid, name, icp='In ICP'):
+    return {'id': {'record_id': rid}, 'values': {'name': [{'value': name}],
+                                                 'icp_status': [{'option': {'title': icp}}]}}
+
+
+def _enr(rid, company, person, *, interest=None, outcome=None, replied=None):
+    values = {'company': [{'target_record_id': company}], 'person': [{'target_record_id': person}]}
+    if interest:
+        values['interest_status'] = [{'option': {'title': interest}}]
+    if outcome:
+        values['outcome'] = [{'option': {'title': outcome}}]
+    if replied:
+        values['replied_date'] = [{'value': replied}]
+    return {'id': {'record_id': rid}, 'values': values}
+
+
+def test_attio_conversations_drops_the_canary_company() -> None:
+    companies = [_co('c-real', 'Acme PM'), _co('c-canary', 'Nairon E2E Canary')]
+    enrs = [_enr('e-real', 'c-real', 'p-real', interest='Interested', replied='2026-10-20'),
+            _enr('e-canary', 'c-canary', 'p-canary', interest='Interested', replied='2026-10-21')]
+    rows = dr.attio_conversations(_FakeAttio(companies, enrollments=enrs))
+    check('only the real conversation is counted', {r['person_id'] for r in rows} == {'p-real'})
+
+
+def test_attio_enrolled_drops_the_canary_company() -> None:
+    companies = [_co('c-real', 'Acme PM'), _co('c-canary', 'Nairon E2E Canary')]
+    enrs = [_enr('e-real', 'c-real', 'p-real', outcome='Active'),
+            _enr('e-canary', 'c-canary', 'p-canary', outcome='Active')]
+    for e, enrolled in zip(enrs, ('2026-10-20', '2026-10-20')):
+        e['values']['enrolled_date'] = [{'value': enrolled}]
+    rows = dr.attio_enrolled(_FakeAttio(companies, enrollments=enrs), '2026-10-01')
+    check('only the real enrollment is counted', {r['person_id'] for r in rows} == {'p-real'})
+
+
 def _p(level, state, channel=None, linkedin=False):
     return {'level': level, 'state': state, 'channel': channel, 'linkedin': linkedin}
 

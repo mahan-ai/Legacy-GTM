@@ -240,6 +240,28 @@ def test_read_demand_stops() -> None:
     check("exactly seven stops (3 email + 4 LinkedIn)", len(stops), 7)
 
 
+def test_demand_line_p_cells_check() -> None:
+    """`sheet.demand_line` (F22.6, the P-CELLS shared check): the sales lane
+    on Sep 15 is row 5 (`by_lane['sales'].row` in `test_read_demand_stops`
+    terms), P column AD, E column AE."""
+    from .sheet import demand_line
+    ranges = _load('sheet_sep_2026.json')
+    client = FixtureSheet(ranges)
+    line = demand_line(client, _DAY)
+    check("the exact P-CELLS line shape", line,
+          "2026-09-15 · tab 'Sep 2026' · P cell AD5 = 10 · E cell AE5 = 0")
+    check("a lane not on the tab raises SheetError naming why",
+          _raises_sheet_error(lambda: demand_line(client, _DAY, lane='bogus-lane')), True)
+
+
+def _raises_sheet_error(fn) -> bool:
+    try:
+        fn()
+    except SheetError:
+        return True
+    return False
+
+
 def test_read_demand_linkedin_block() -> None:
     """The LinkedIn block (rows 12-15), read on 2026-09-16 — the day the
     live sheet fact sheet says it actually carries demand: Podcast 20,
@@ -1595,7 +1617,7 @@ TESTS = (
     test_vocabulary_shape,
     test_col_letter, test_month_tab, test_day_columns_hit, test_day_columns_miss,
     test_day_columns_zero_padded_header,
-    test_read_demand_stops, test_read_demand_linkedin_block,
+    test_read_demand_stops, test_demand_line_p_cells_check, test_read_demand_linkedin_block,
     test_read_demand_no_day_column, test_read_campaigns,
     test_read_campaigns_linkedin_row,
     test_read_campaigns_linkedin_use_case_falls_back_to_variant,

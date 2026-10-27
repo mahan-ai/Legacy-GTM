@@ -72,10 +72,10 @@ from datetime import date, datetime, timezone
 
 from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger
-from tools.planner import accounts as accounts_mod, fill, reasons, sheet as sheet_mod
+from tools.planner import accounts as accounts_mod, fill, pairs, reasons, sheet as sheet_mod
 from tools.planner.accounts import size_band
 
-BIG, SMALL = 12, 13          # 51-250 / 11-50 accounts per batch
+BIG, SMALL = 12, 13          # 51-250 / 11-50 accounts per batch, no --accounts
 SPARE = 1.25                 # pre-check this many candidates per needed slot
 BANDS = ('51-250', '11-50')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
@@ -83,8 +83,26 @@ POOL_DEF = ('never_picked = accounts pick_accounts would return (its own gate), 
             'cohort/final plan/finder accounts CSV (used_ids); a pick writes it after its own cohorts')
 HERE = os.path.dirname(os.path.abspath(__file__))
 CURSOR_BATCH_PY = os.path.join(HERE, '..', 'batch-cursor', 'batch.py')
+ARCHIVED_BATCHES_PATH = os.path.join(HERE, 'archived-batches.json')
 COMMIT_BODY = 'Run files only, written by context/process/workflows/batch/pick.py (coexistence rule 2).'
 _GIT = None
+
+# Sales hook x magnet (CONTEXT.md §3.14 Picker, Luka 2026-10-25/26, F6/F7):
+# any PAST firm is re-pickable now — the 90-day rule already protects each
+# PERSON, so holding a firm forever just because it was once cohorted was
+# never the actual rule. What still needs holding is a firm in a round that
+# is PICKED but not yet DISPATCHED (so two rounds never fight over the same
+# accounts): `open_ids()`, used only by `main()`'s own candidate selection.
+# `pool()`'s historical "never picked" stat is unrelated and keeps
+# `used_ids()` exactly as it reads today.
+OPEN_SINCE = '2026-10-26'
+
+# The one canary company (CONTEXT.md §3.14): never a real candidate. The
+# name is `tools.ingest.canary`'s own literal, never imported (W5, not
+# merged on this branch yet) — the same "copy, never import" pattern
+# `models.MAGNET_USE_CASE` uses. Every `is_e2e` PERSON email is `fill.py`'s
+# concern (pick.py candidates are companies, never people).
+CANARY_COMPANY_NAME = 'Nairon E2E Canary'
 
 
 def log_sync() -> None:
@@ -132,19 +150,32 @@ def pick_files(label: str, plan_date: str, batches: list[str], pool_path: str) -
     return sorted({p for p in paths if os.path.isfile(p)})
 
 
+def _tracks_origin_main(g) -> bool:
+    """HEAD's upstream (`@{u}`) is exactly `origin/main`. No upstream at
+    all (a plain local branch) or an upstream to anything else (a Cursor
+    VM's `cursor/...` branch, tracking its own remote) both read False."""
+    r = g.git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}')
+    return r.returncode == 0 and r.stdout.strip() == 'origin/main'
+
+
 def commit_pick(label: str, paths: list[str], push: bool = True) -> str:
     """Coexistence rule 2: commit exactly `paths` and push them to main
     (batch.commit_and_push: one git lock, upstream merged in when it moved,
-    never a stash, never `git add -A`; unchanged files commit nothing). Only
-    from main: on any other branch nothing is committed (a Cursor VM's
-    cursor/... branch, where round.py commits next; a side branch must never
-    push to main). Fault tolerant: anything but a clean push prints one loud
+    never a stash, never `git add -A`; unchanged files commit nothing).
+
+    Only when HEAD's upstream is `origin/main` (Luka, 2026-10-25/26): the
+    live worktree runs on a branch named `live`, which tracks origin/main,
+    so this commits and pushes from THAT branch too — the rule is never
+    the branch's name. A Cursor VM's `cursor/...` branch (where round.py
+    commits next) tracks something else, or nothing at all, and stays
+    excluded. Fault tolerant: anything but a clean push prints one loud
     line and returns; it never fails the pick."""
     try:
         g = git_mod()
-        branch = g.git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
-        if branch != 'main':
-            out = f'on branch {branch or "?"}, not main: nothing committed (round.py commits a Cursor pick itself)'
+        if not _tracks_origin_main(g):
+            branch = g.git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+            out = (f'on branch {branch or "?"}, upstream is not origin/main: nothing committed '
+                   f'(round.py commits a Cursor pick itself)')
         else:
             rel = [os.path.relpath(os.path.realpath(p), os.path.realpath(g.ROOT)) for p in paths]
             out = g.commit_and_push(rel, f'{label}: accounts picked', COMMIT_BODY, push=push, target='main')
@@ -171,26 +202,51 @@ def used_ids() -> set[str]:
     return used
 
 
-def rank(attio, universe, n: int, plan_date: str, rows, persona_fn) -> list:
+def rank(attio, universe, n: int, today: date, rows, persona_fn) -> list:
     """pick_accounts' survivors in rank order (its own gate and ranking).
     `n` caps the bands at n/2 each; n = the universe size keeps every
-    survivor. A fresh ledger per call: a stage takes each account once."""
+    survivor. `today` is the REAL day (CLI `--today`, default `date.
+    today()`) — never a frozen `--plan-date` label, which only names this
+    pick's files: ranking by `plan_date` was a bug (a firm touched after
+    2026-10-06 read `fill:in_sequence` forever, since every day-based gate
+    measured from a date that never advanced). A fresh ledger per call: a
+    stage takes each account once."""
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('accounts')
-    picked, _ = accounts_mod.pick_accounts(attio, n, today=date.fromisoformat(plan_date), stage=stage,
+    picked, _ = accounts_mod.pick_accounts(attio, n, today=today, stage=stage,
                                            universe=universe, rows=rows, persona_fn=persona_fn,
                                            share_51_250=50, linkedin=False)
     return picked
 
 
+def band_sizes(n: int | None) -> tuple[int, int]:
+    """`(at 51-250, at 11-50)` per batch: the fixed 12/13 split with no
+    `--accounts`, else `n` split evenly between the two bands — an odd `n`
+    gives the extra account to 11-50, the same direction as today's 12/13."""
+    if n is None:
+        return BIG, SMALL
+    small = (n + 1) // 2
+    return n - small, small
+
+
+def canary_ids(companies: list[dict]) -> set[str]:
+    """The one canary company's id, if it's in `companies` at all (F22.8):
+    never a real candidate, in the pool count or in a cohort."""
+    return {Attio.record_id(c) for c in companies if Attio.value(c, 'name') == CANARY_COMPANY_NAME}
+
+
 def fresh_bands(ranked_all: list, used: set[str]) -> dict[str, list[dict]]:
     """The never-used survivors per band, in rank order. `used` goes first:
     the candidates come from the uncapped ranking minus used ids, never
-    from a capped top-N that used accounts can fill (bug hunt 2026-10-21)."""
+    from a capped top-N that used accounts can fill (bug hunt 2026-10-21).
+    Each row carries `searched` (`bool(p.people_found_at)`, F6/F7): a
+    re-picked firm the finder already has a bank for needs no second
+    search, only `find.txt` reads this key."""
     bands: dict[str, list[dict]] = {b: [] for b in BANDS}
     for p in ranked_all:
         if p.record_id not in used and p.employee_range in bands:
             bands[p.employee_range].append({'record_id': p.record_id, 'name': p.name, 'domain': p.domain,
-                                            'employee_range': p.employee_range})
+                                            'employee_range': p.employee_range,
+                                            'searched': bool(p.people_found_at)})
     return bands
 
 
@@ -210,8 +266,12 @@ def pool(label: str, plan_date: str, companies: list[dict], ranked_all: list, ou
     unverified names and out_ verdicts on a blank icp_status, not missing
     identity rows or accounts already 'In ICP'), so the rest come straight back
     on the next pick and belong in the pool (review 2026-10-15). used_ids() is
-    read now, so a pick's own new cohorts already count as used."""
-    out = set(out)
+    read now, so a pick's own new cohorts already count as used.
+
+    F22.8: the canary company is always left out too, on top of whatever
+    `out` names — it is never part of this count, which is unrelated to
+    whether it was ever "picked"."""
+    out = set(out) | canary_ids(companies)
     used = used_ids() | out
     never = [p for p in ranked_all if p.record_id not in used]
     return {'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'label': label, 'plan_date': plan_date,
@@ -233,11 +293,116 @@ def pool_line(doc: dict) -> str:
             f"(51-250 {by['51-250']}, 11-50 {by['11-50']})")
 
 
+# -------------------------------------------------------- open rounds (re-pick)
+
+
+def _archived_batches() -> dict:
+    try:
+        with open(ARCHIVED_BATCHES_PATH) as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _dispatch_applied(batch: str) -> bool:
+    """Whether `batch` already has an applied dispatch report
+    (`tools.ingest.report.newest`, Rev 5 — not merged on this branch yet;
+    lazy import). Never on this branch yet means never applied: a batch
+    never looks closed just because the report resolver isn't built,
+    which only widens `open_ids()`, the safe direction (never over-picks
+    an account someone else's round is still working)."""
+    try:
+        from tools.ingest.report import newest
+    except Exception:  # noqa: BLE001 - report.py's Rev 5 additions, W4's, not merged yet
+        return False
+    return newest('dispatch', batch) is not None
+
+
+def open_ids() -> set[str]:
+    """Accounts in a round that is still OPEN: its candidates file started
+    on or after `OPEN_SINCE`, and it is neither archived nor already
+    dispatched (`_dispatch_applied`). A closed round's accounts are free
+    to re-pick (Luka, 2026-10-25: "re-pick: any past firm" — the 90-day
+    rule already protects each PERSON, never the firm). While a batch
+    hasn't pinned a cohort yet, its own candidates file's
+    `refill_accounts` is what is held (nothing more specific exists)."""
+    archived = _archived_batches()
+    held: set[str] = set()
+    for cfile in glob.glob('tools/planner/runs/*-candidates.json'):
+        try:
+            with open(cfile) as f:
+                doc = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        started = doc.get('started') or ''
+        if started < OPEN_SINCE:
+            continue
+        for b in doc.get('batches') or []:
+            if b in archived or _dispatch_applied(b):
+                continue
+            cohorts = glob.glob(f'tools/planner/runs/*-{b}-cohort.txt')
+            if cohorts:
+                for cf in cohorts:
+                    try:
+                        held.update(UUID.findall(open(cf).read()))
+                    except OSError:
+                        pass
+            else:
+                held.update(x['record_id'] for x in doc.get('refill_accounts') or [] if x.get('record_id'))
+    return held
+
+
+# ------------------------------------------------- freshness + pairs preflight
+
+
+def _load_outreach_copy():
+    """`tools.ingest.outreach_copy` (W1, CONTEXT.md §3.4): not on this
+    branch yet. A plain function, never a module-level import, so a test
+    can monkeypatch it with a fake module-like object exposing
+    `require_fresh(client)` and `ConfigError` without that module needing
+    to exist."""
+    return importlib.import_module('tools.ingest.outreach_copy')
+
+
+def freshness_gate(sheet_client, rows, *, apply: bool) -> tuple[bool, object | None]:
+    """The gate right after the `--batches` check, before `Attio(...)`
+    (skipped entirely for `--pool-only`): `require_fresh`, then `pairs.
+    preflight_gaps`. `apply=True` and a refusal means the caller exits 2
+    before any Attio read or spend; `apply=False` prints the same lines
+    prefixed `WARNING (dry run continues): ` and the dry run goes on.
+    Returns `(ok, cfg)`; `cfg` is the loaded config only on a clean pass."""
+    prefix = '' if apply else 'WARNING (dry run continues): '
+    try:
+        outreach_copy = _load_outreach_copy()
+        cfg = outreach_copy.require_fresh(sheet_client)
+    except Exception as e:  # noqa: BLE001 - outreach_copy.ConfigError, or the module missing entirely
+        code = getattr(e, 'code', type(e).__name__)
+        detail = getattr(e, 'detail', str(e))
+        print(f'{prefix}REFUSED: outreach copy {code}: {detail}. '
+              f'Luka runs: python3 -m tools.ingest.outreach_copy export --apply')
+        return (not apply), None
+    gaps = pairs.preflight_gaps(cfg, rows)
+    if gaps:
+        print(f'{prefix}pairs preflight: REFUSED')
+        for g in gaps:
+            print(f'{prefix}  {g.persona} · {g.level} · row {g.row} {g.name}: {g.detail}')
+        print(f'{prefix}Fix: tick a Live pair that needs no signal for that level, '
+              f'or set that magnet row to Planning')
+        return (not apply), None
+    print(f'outreach copy: FRESH {cfg.version}')
+    return True, cfg
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--label', required=True)
     ap.add_argument('--batches', help='comma list, e.g. b21,b22,b23,b24 (required unless --pool-only)')
     ap.add_argument('--plan-date', default='2026-10-06')
+    ap.add_argument('--today', help='YYYY-MM-DD: the real day used for ranking and the freshness gate '
+                    '(default: date.today()); never the --plan-date label, which only names files')
+    ap.add_argument('--accounts', type=int, default=None,
+                    help='N accounts per batch in place of 25, split evenly between 51-250 and 11-50 '
+                         '(an odd N gives the extra one to 11-50); no flag keeps 12 + 13')
     ap.add_argument('--pool-only', action='store_true',
                     help='count the fresh pool, pick nothing; --apply writes the pool json only')
     ap.add_argument('--apply', action='store_true')
@@ -246,12 +411,22 @@ def main() -> int:
     a = ap.parse_args()
     if not a.pool_only and not a.batches:
         ap.error('--batches is required (or --pool-only)')
+    today = date.fromisoformat(a.today) if a.today else date.today()
+
+    sheet_client = sheet_mod.GsheetsCLI(dry_run=True)
+    rows = sheet_mod.read_campaigns(sheet_client)
+    magnet_cfg = None
+    if not a.pool_only:
+        # Right after the --batches check, before Attio(...); skipped whole
+        # for --pool-only, which spends nothing (CONTEXT.md §3.14 Picker).
+        gate_ok, magnet_cfg = freshness_gate(sheet_client, rows, apply=a.apply)
+        if not gate_ok:
+            return 2
 
     attio = Attio(dry_run=True)
-    rows = sheet_mod.read_campaigns(sheet_mod.GsheetsCLI(dry_run=True))
     persona_fn, _ = fill.load_persona_fn()
     universe = accounts_mod.load_universe(attio)     # one read, shared by both rankings
-    ranked_all = rank(attio, universe, len(universe[0]), a.plan_date, rows, persona_fn)
+    ranked_all = rank(attio, universe, len(universe[0]), today, rows, persona_fn)
     if a.pool_only:
         doc = pool(a.label, a.plan_date, universe[0], ranked_all)
         print(f"pool: {pool_line(doc)} -> {write_pool(doc) if a.apply else '(dry run)'}")
@@ -259,8 +434,11 @@ def main() -> int:
 
     batches = a.batches.split(',')
     n = len(batches)
-    bands = fresh_bands(ranked_all, used_ids())
-    want = {'51-250': int(BIG * n * SPARE) + 2, '11-50': int(SMALL * n * SPARE) + 2}
+    big_n, small_n = band_sizes(a.accounts)
+    held = open_ids()
+    print(f're-pick: any past firm (Luka 2026-10-25); held back as in an unsent round: {len(held)}')
+    bands = fresh_bands(ranked_all, held | canary_ids(universe[0]))
+    want = {'51-250': int(big_n * n * SPARE) + 2, '11-50': int(small_n * n * SPARE) + 2}
     for b, other in (('51-250', '11-50'), ('11-50', '51-250')):   # a short band's slots
         want[other] += max(0, want[b] - len(bands[b]))            # go to the other band
     cand = bands['51-250'][:want['51-250']] + bands['11-50'][:want['11-50']]
@@ -268,6 +446,8 @@ def main() -> int:
     print(f"fresh pool before this pick (uncapped): {pool_line(pool(a.label, a.plan_date, universe[0], ranked_all))}")
     cfile = f'tools/planner/runs/{a.plan_date}-{a.label}-candidates.json'
     cdoc = {'refill_accounts': cand}
+    if magnet_cfg is not None:
+        cdoc['outreach_copy_version'] = magnet_cfg.version
     if a.apply:      # the start marker: these batches show as Picking accounts until their cohorts exist
         cdoc.update(batches=[f'{a.label}-{b}' for b in batches],
                    started=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
@@ -294,9 +474,9 @@ def main() -> int:
 
     find_lines = []
     for b in batches:
-        take_b, big = big[:BIG], big[BIG:]
-        take_s, small = small[:SMALL], small[SMALL:]
-        short = BIG + SMALL - len(take_b) - len(take_s)
+        take_b, big = big[:big_n], big[big_n:]
+        take_s, small = small[:small_n], small[small_n:]
+        short = big_n + small_n - len(take_b) - len(take_s)
         if short:                                 # a short band fills from the other
             extra = (big or small)[:short]
             big, small = (big[short:], small) if big else (big, small[short:])
@@ -306,8 +486,12 @@ def main() -> int:
         path = f'tools/planner/runs/{a.plan_date}-{a.label}-{b}-cohort.txt'
         if a.apply:
             open(path, 'w').write(''.join(f"{x['record_id']}\t{x['domain']}\t{x['domain']}\n" for x in cohort))
-        find_lines += [f"{a.label}-{b} {x['domain']}" for x in cohort]
-        print(f'{b}: {len(cohort)} accounts ({len(take_b)} at 51-250) -> {path if a.apply else "(dry run)"}')
+        # re-picked firms reuse the bank: find.txt (the finder job list)
+        # carries only firms never searched before; the cohort keeps all.
+        find_lines += [f"{a.label}-{b} {x['domain']}" for x in cohort if not x.get('searched')]
+        repicked = sum(1 for x in cohort if x.get('searched'))
+        print(f"{b}: {len(cohort)} accounts (51-250: {len(take_b)} · 11-50: {len(take_s)}; "
+              f"{repicked} re-picked: bank reused, not searched again) -> {path if a.apply else '(dry run)'}")
     if a.apply:
         out = f'tools/planner/runs/{a.plan_date}-{a.label}-find.txt'
         open(out, 'w').write('\n'.join(find_lines) + '\n')
