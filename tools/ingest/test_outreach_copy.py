@@ -440,6 +440,156 @@ def test_tick_across_approach_and_asset_refs_and_promise_and_window():
                 'oc:listing_window_outside_default' not in codes(probs11))
 
 
+def _test_set_with_matrix(columns, rows):
+    """`builder.test_set_stage_1_2()` (H90-H93, magnets 90/91 Live, Luka's
+    H1/H3/24, podcast H6/1) with its Hook x magnet tab replaced by
+    `columns` [(approach, magnet_id)] in sheet order and `rows`
+    [(section, hook_id, {magnet_id: 'TRUE'})], then row 1 put in the live
+    sheet's shape (label once, ragged) by `builder.live_shape_matrix`."""
+    b = builder.test_set_stage_1_2()
+    b._matrix_cols, b._matrix_hooks = [], []
+    names = {'24': 'Get your listings leased quicker', '90': 'TEST · Walkthrough link',
+             '91': 'TEST · Custom after-hours check', '1': 'Podcast guest spot + media pack'}
+    for approach, mid in columns:
+        b.matrix_column(approach, mid, names[mid])
+    for entry in rows:
+        if entry == 'new_sales':
+            b.matrix_new_section('sales')
+            continue
+        section, hook_id, ticks = entry
+        b.matrix_row(section, hook_id, hook_id, ticks)
+    return b.raw(), builder.live_shape_matrix(b.raw())
+
+
+def test_matrix_ragged_row1_last_section_inherits_its_label():
+    """2026-10-27 DS3 bug: row 1 writes each section label once and the
+    Sheets API drops trailing blanks, so with the TEST columns appended at
+    the right (`SALES` above O, P1 blank) row 1 came back ending at O and
+    every tick on P read `(None)`. A missing cell to the right of the last
+    label belongs to that label's section."""
+    padded, raw = _test_set_with_matrix(
+        [('sales', '24'), ('podcast', '1'), ('sales', '90'), ('sales', '91')],
+        [('sales', 'H1', {}), 'new_sales',
+         ('sales', 'H90', {'90': 'TRUE', '91': 'TRUE'}), ('sales', 'H91', {'90': 'TRUE', '91': 'TRUE'}),
+         ('sales', 'H92', {'90': 'TRUE', '91': 'TRUE'}), ('sales', 'H93', {'90': 'TRUE', '91': 'TRUE'}),
+         ('podcast', 'H6', {'1': 'TRUE'})])
+    row1, header = raw['matrix'][0], raw['matrix'][1]
+    check('ragged fixture: row 1 is the live shape, cut right after the last label',
+          row1, ['', '', 'SALES', 'PODCAST', 'SALES'])
+    check_true('ragged fixture: header runs past row 1 (magnet 91 has no row-1 cell)', len(header) > len(row1))
+
+    cfg, problems = oc.build(raw, oc.now_iso())
+    check('ragged row 1: no oc:tick_cross_approach', sorted(p.message for p in problems
+                                                           if p.code == 'oc:tick_cross_approach'), [])
+    check('ragged row 1: 0 errors', [p.code for p in problems if p.severity == 'error'], [])
+    check_true('ragged row 1: cfg built', cfg is not None)
+    if cfg is None:
+        return
+    for hook_id in ('H90', 'H91', 'H92', 'H93'):
+        check_true(f'ragged row 1: {hook_id} x 91 (last column, no row-1 cell) accepted as sales',
+                    (hook_id, '91') in cfg.ticks)
+        check_true(f'ragged row 1: {hook_id} x 90 accepted', (hook_id, '90') in cfg.ticks)
+    check_true('ragged row 1: H90 x 91 is a live pair',
+                any(p.hook_id == 'H90' and p.magnet_id == '91' for p in cfg.live_pairs()))
+    cfg_padded, _ = oc.build(padded, oc.now_iso())
+    check('ragged row 1 exports the same ticks as a fully-labelled row 1', cfg.ticks, cfg_padded.ticks)
+    check('ragged row 1 exports the same version as a fully-labelled row 1', cfg.version, cfg_padded.version)
+
+    # 3 trailing columns, row 1 cut after the first: both blanks inherit
+    b = builder.SheetBuilder()
+    b.hook('sales', 'H1', 'S', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+           signal='none')
+    for mid in ('1', '2', '3', '4'):
+        b.magnet('podcast' if mid == '1' else 'sales', mid, f'M{mid}', status='Idea')
+    b.matrix_column('podcast', '1', 'M1')
+    for mid in ('2', '3', '4'):
+        b.matrix_column('sales', mid, f'M{mid}')
+    b.matrix_row('sales', 'H1', 'S', {'4': 'TRUE', '3': 'TRUE'})
+    raw3 = builder.live_shape_matrix(b.raw())
+    check('3-wide trailing section: row 1 cut after its label', raw3['matrix'][0], ['', '', 'PODCAST', 'SALES'])
+    cfg3, probs3 = oc.build(raw3, oc.now_iso())
+    check('3-wide trailing section: no cross-approach', 'oc:tick_cross_approach' in codes(probs3), False)
+    check('3-wide trailing section: ticks on the 2 missing cells accepted', cfg3.ticks,
+          frozenset({('H1', '3'), ('H1', '4')}))
+
+
+def test_matrix_label_once_in_a_middle_section_is_unaffected():
+    """A middle section written label-once (its blanks are real '' cells,
+    not trailing) inherits exactly as before the fix, and the result is the
+    same as a fully-labelled row 1."""
+    b = builder.SheetBuilder()
+    b.hook('sales', 'H1', 'S', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+           signal='none')
+    b.hook('podcast', 'H6', 'P', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+           signal='none')
+    b.magnet('sales', '24', 'A', status='Idea')
+    b.magnet('podcast', '1', 'B', status='Idea')
+    b.magnet('podcast', '2', 'C', status='Idea')
+    b.magnet('podcast', '3', 'D', status='Idea')
+    b.magnet('content', '7', 'E', status='Idea')
+    b.magnet('advice', '8', 'F', status='Idea')
+    b.matrix_column('sales', '24', 'A')
+    for mid, name in (('1', 'B'), ('2', 'C'), ('3', 'D')):
+        b.matrix_column('podcast', mid, name)
+    b.matrix_column('content', '7', 'E')
+    b.matrix_column('advice', '8', 'F')
+    b.matrix_row('sales', 'H1', 'S', {'24': 'TRUE'})
+    b.matrix_row('podcast', 'H6', 'P', {'1': 'TRUE', '3': 'TRUE'})
+    raw = builder.live_shape_matrix(b.raw())
+    check('middle section: row 1 label-once', raw['matrix'][0],
+          ['', '', 'SALES', 'PODCAST', '', '', 'CONTENT', 'ADVICE'])
+    cfg, probs = oc.build(raw, oc.now_iso())
+    check('middle section: no cross-approach', 'oc:tick_cross_approach' in codes(probs), False)
+    check('middle section: only the sales tick is exported', cfg.ticks, frozenset({('H1', '24')}))
+    cfg_padded, probs_padded = oc.build(b.raw(), oc.now_iso())
+    check('middle section: same ticks as a fully-labelled row 1', cfg.ticks, cfg_padded.ticks)
+    check('middle section: same problem codes as a fully-labelled row 1', sorted(p.code for p in probs),
+          sorted(p.code for p in probs_padded))
+
+    # a podcast-row tick on the middle section's LAST blank column is still
+    # podcast, so a sales hook ticked there is still a cross tick
+    b.matrix_row('sales', 'H1', 'S', {'3': 'TRUE'})
+    _, probs2 = oc.build(builder.live_shape_matrix(b.raw()), oc.now_iso())
+    check('middle section: sales hook on the blank podcast column is a cross tick',
+          [p.message for p in probs2 if p.code == 'oc:tick_cross_approach'],
+          ['H1 (sales) ticked against magnet 3 (podcast)'])
+
+
+def test_matrix_ragged_row1_cross_approach_still_fires():
+    """The fix only fills missing cells to the right of a label: a real
+    cross tick is still `oc:tick_cross_approach` (always an error), now
+    naming the right approach for the cut-off column; a column left of the
+    first label still has no approach."""
+    _, raw = _test_set_with_matrix(
+        [('sales', '24'), ('podcast', '1'), ('sales', '90'), ('sales', '91')],
+        [('sales', 'H1', {}), 'new_sales', ('sales', 'H90', {'1': 'TRUE', '90': 'TRUE'}),
+         ('podcast', 'H6', {'1': 'TRUE', '91': 'TRUE'})])
+    check('cross fixture is ragged', raw['matrix'][0], ['', '', 'SALES', 'PODCAST', 'SALES'])
+    cfg, probs = oc.build(raw, oc.now_iso())
+    check('real cross ticks: build refuses', cfg, None)
+    cross = sorted(p.message for p in probs if p.code == 'oc:tick_cross_approach')
+    check('real cross ticks: both fire, the cut-off column reads sales (not None)', cross,
+          ['H6 (podcast) ticked against magnet 91 (sales)', 'H90 (sales) ticked against magnet 1 (podcast)'])
+    check('real cross ticks: always errors',
+          {p.severity for p in probs if p.code == 'oc:tick_cross_approach'}, {'error'})
+
+    # a column LEFT of the first label still has no approach
+    b = builder.SheetBuilder()
+    b.hook('sales', 'H1', 'S', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+           signal='none')
+    b.magnet('sales', '24', 'A', status='Idea')
+    b.magnet('sales', '25', 'B', status='Idea')
+    b.matrix_column('', '24', 'A')
+    b.matrix_column('sales', '25', 'B')
+    b.matrix_row('sales', 'H1', 'S', {'24': 'TRUE', '25': 'TRUE'})
+    raw2 = builder.live_shape_matrix(b.raw())
+    check('unlabelled first column: row 1', raw2['matrix'][0], ['', '', '', 'SALES'])
+    _, probs2 = oc.build(raw2, oc.now_iso())
+    check('unlabelled first column: still no approach',
+          [p.message for p in probs2 if p.code == 'oc:tick_cross_approach'],
+          ['H1 (sales) ticked against magnet 24 (None)'])
+
+
 def test_remaining_validation_codes_fire():
     """Closes out CONTEXT.md §3.4's validation-code list: every `oc:*` code
     NOT already exercised by `test_every_error_code_fires_live_and_warns_idea`
@@ -883,6 +1033,9 @@ FAILURE_TESTS = (
     test_fingerprint_ignores_evidence_changes_on_copy_and_tick,
     test_every_error_code_fires_live_and_warns_idea,
     test_tick_across_approach_and_asset_refs_and_promise_and_window,
+    test_matrix_ragged_row1_last_section_inherits_its_label,
+    test_matrix_label_once_in_a_middle_section_is_unaffected,
+    test_matrix_ragged_row1_cross_approach_still_fires,
     test_remaining_validation_codes_fire,
     test_row_removed_is_a_cli_level_check_not_build,
     test_alias_rewrite_unknown_placeholder_and_strict_fill,
