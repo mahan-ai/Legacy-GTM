@@ -1372,6 +1372,36 @@ def send_refusal(draft: dict, draft_id: str, thread: dict) -> str:
     return ""
 
 
+# Lead magnets (Luka, 2026-10-25): the day-3 delivery draft holds
+# `chase.MAGNET_SLOT` until Luka puts the link in with Edit. A magnet is a
+# link, never an attachment. Send is refused while the slot (or any other
+# unreplaced placeholder) is left: `delivery_refusal`, its own check OUTSIDE
+# `send_refusal`, so the morning digest (which skips whatever `send_refusal`
+# refuses) keeps listing the draft (F18.12). Always on, MAGNET_REPLY=off too.
+MAGNET_LINK_MISSING = "magnet_link_missing"
+MAGNET_LINK_WARNING = ("⚠️ Add the magnet link first: tap Edit and replace {slot} with the link, "
+                       "then Send. Nothing sent.")
+MAGNET_DELIVERY_GATE = "magnet delivery: put the link in with Edit"
+MAGNET_ROLLBACK_HEADER = "↓ Replaced: magnet deliveries rolled back, send the link from Smartlead"
+
+
+def delivery_refusal(draft: dict | None) -> str:
+    """`MAGNET_LINK_MISSING` while Send must not send this draft: a magnet
+    delivery draft (`magnet_delivery`) still holding `chase.MAGNET_SLOT` or
+    any other unreplaced placeholder (`[ADD LINK]`, `{{link}}`: the
+    `text_guards` placeholder pattern); '' = go.
+    Only delivery drafts are read for placeholders (F18.5: a normal draft
+    with a `[` in it sends as before); the slot itself is reserved for the
+    delivery draft, so no draft ever goes out holding it."""
+    draft = draft or {}
+    text = str(draft.get("reply_text") or "")
+    if chase_mod.MAGNET_SLOT in text:
+        return MAGNET_LINK_MISSING
+    if draft.get("magnet_delivery") and _PLACEHOLDER.search(text):
+        return MAGNET_LINK_MISSING
+    return ""
+
+
 # A draft's times are frozen when it is written and Send stays instant (Luka,
 # 2026-10-09): at Send, times starting sooner than this are re-fetched.
 STALE_TIMES_HOURS = 2
@@ -2912,6 +2942,61 @@ def _magnet_record(state: dict | None) -> dict | None:
     return rec if isinstance(rec, dict) and rec.get("id") else None
 
 
+@dataclass
+class _Named:
+    """A magnet or hook named by the thread's own record, for
+    `magnet_list.entry_values` when no config is read (the chase run)."""
+    id: str
+    name: str
+
+
+def magnet_line(rec: dict, notes=()) -> str:
+    """The chase listing's magnet line (and the CLIs'): `magnet: <id>
+    <status> · draft due <d> · deliver by <d>`, a delivered one `magnet:
+    <id> delivered <day> via send|manual`, then what this run did."""
+    status = str(rec.get("status") or "needed")
+    head = f"magnet: {rec.get('id')} {status}"
+    if status == "delivered":
+        parts = [f"{head} {str(rec.get('delivered_at') or '')[:10]} via {rec.get('delivered_via') or '?'}"]
+    elif status == "cancelled":
+        parts = [f"{head} ({rec.get('cancel_reason') or 'no reason'})"]
+    else:
+        parts = [head, f"draft due {rec.get('draft_due')}", f"deliver by {rec.get('deliver_by')}"]
+        if rec.get("draft_id"):
+            parts.append(f"draft {rec['draft_id']}")
+    return " · ".join(parts + [n for n in notes if n])
+
+
+def magnet_state_lines(state: dict | None) -> list[str]:
+    """The thread state's magnet, the way the loop's THREAD check prints it:
+    `magnet: <id> <status> yes <yes_at> due <draft_due> by <deliver_by> via
+    <delivered_via>` and `answer==delivered: True|False`. [] without one."""
+    rec = _magnet_record(state)
+    if not rec:
+        return []
+    head = " ".join(str(x) for x in ("magnet:", rec.get("id"), rec.get("status"), "yes", rec.get("yes_at"),
+                                     "due", rec.get("draft_due"), "by", rec.get("deliver_by"),
+                                     "via", rec.get("delivered_via")))
+    return [head, f"answer==delivered: {(state or {}).get('chase_answer_at') == rec.get('delivered_at')}"]
+
+
+def magnet_delivery_brief(rec: dict, open_q: dict | None) -> str:
+    """The delivery prompt's brief after the magnet block: what was promised,
+    the placeholder rule and, when an older draft is still open (F18.10),
+    their unanswered question and that draft's text."""
+    lines = ["MAGNET DELIVERY (the day-3 draft; Luka pastes the link in before he sends it):",
+             f"- Lead magnet {rec.get('id')} · {rec.get('name') or ''}; they said yes on "
+             f"{str(rec.get('yes_at') or '')[:10]}.",
+             f"- Deliver by: {rec.get('deliver_by')}.",
+             f"- Code adds {chase_mod.MAGNET_SLOT} as its own line: never write a link or a URL yourself."]
+    if open_q:
+        lines += ["", "OPEN QUESTION: an unsent draft of ours answered their last reply. This delivery "
+                      "email replaces that draft, so answer their question here too, in one line.",
+                  f"Their words: {open_q.get('their') or '(not readable)'}",
+                  f"The unsent draft said: {open_q.get('ours') or '(empty)'}"]
+    return "\n".join(lines)
+
+
 class LeadMagnets:
     """The magnet half of `Agent` (its own section so it stays readable)."""
 
@@ -3318,7 +3403,8 @@ class LeadMagnets:
                "yes_message_id": (ev.get("smartlead") or {}).get("message_id"),
                "draft_due": due, "deliver_by": by, "times_from": floor.isoformat() if floor else None,
                "status": "needed", "draft_id": None, "drafted_at": None, "delivered_at": None,
-               "delivered_via": None, "delivered_by": None, "cancelled_at": None, "cancel_reason": None}
+               "delivered_via": None, "delivered_by": None, "cancelled_at": None, "cancel_reason": None,
+               "person_id": ev.get("person_id")}
         state["magnet"] = rec
         state.setdefault("magnets_done", [])
         self.store.put(self.thread_key(email), state)
@@ -3418,6 +3504,391 @@ class LeadMagnets:
         if error:
             out["warning"] = str(error)
         return out
+
+    # the chase's magnet track (RA-4b, Luka 2026-10-25) ----------------------
+    #
+    # On `draft_due` the weekday chase drafts the delivery email in the lead's
+    # own thread (Send and Edit), holding `chase.MAGNET_SLOT`. Luka pastes the
+    # link in with Edit and taps Send (`delivery_refusal` refuses it before);
+    # that Send marks it delivered and the 2/5/10/20-day nudges count from it.
+    # No new Slack line of any kind (F19): the draft card, the existing Sent
+    # notice and the in-thread warning only.
+
+    def _magnet_step(self, state: dict, *, apply: bool, budget_left: bool = True,
+                     force: bool = False) -> dict | None:
+        """One thread's magnet track, in order: reconcile with what actually
+        went out (`_magnet_reconcile`, the re-open included), cancel (an
+        opt-out or a stop, `chase.magnet_cancel_reason`), then the delivery
+        draft once `draft_due` is reached (`force`: now, `magnet-draft`).
+        None without a magnet. `{line, changed}` plus `drafted` (the new
+        draft id, '' when it failed) when a draft was attempted. Nothing is
+        written without `apply`: a dry run works on a copy."""
+        if not _magnet_record(state):
+            return None
+        work = state if apply else _json_copy(state)
+        rec = work["magnet"]
+        out: dict = {"changed": False}
+        notes: list[str] = []
+        if rec.get("status") == "drafted":
+            got = self._magnet_reconcile(work, apply=apply)
+            if got:
+                notes.append(got)
+                out["changed"] = True
+        reason = chase_mod.magnet_cancel_reason(work)
+        due = chase_mod.magnet_due(work)
+        if reason:
+            if apply:
+                self._magnet_cancel(work, reason)
+            out["changed"] = True
+            notes.append(f"{'cancelled' if apply else 'would cancel'} ({reason})")
+        elif due and (force or due <= _et(self.now()).date().isoformat()):
+            if not self.config.magnet_reply:
+                notes.append("no delivery draft: magnet replies are off (MAGNET_REPLY=off)")
+            elif not apply:
+                notes.append(f"would draft the delivery (due {due})")
+            elif not budget_left:
+                notes.append("delivery draft waits: run time budget used (next run)")
+            else:
+                result = self._magnet_delivery_turn(work)
+                out["drafted"] = str(result.get("draft_id") or "")
+                if out["changed"] and not out["drafted"]:
+                    self.store.put(self.thread_key(work["lead_email"]), work)
+                return {**out, "changed": True, "line": (
+                    f"magnet: drafted {out['drafted']}" if out["drafted"]
+                    else f"magnet: failed: {result.get('error') or result.get('action')}")}
+        if apply and out["changed"]:
+            self.store.put(self.thread_key(work["lead_email"]), work)
+        return {**out, "line": magnet_line(work["magnet"], notes)}
+
+    def _magnet_reconcile(self, state: dict, *, apply: bool) -> str:
+        """Square a `drafted` magnet with what actually went out (frozen,
+        F18.11): its delivery draft `sent` -> delivered via send
+        (`delivered_at` = the draft's `sent_at`: a Send whose thread re-read
+        failed); superseded `ANSWERED_IN_SMARTLEAD` (an uncertain Send that
+        landed) -> delivered via manual; superseded `REPLACED_BY_REPLY` (they
+        wrote again) -> back to needed, redrafted on the next due run.
+        Anything else stays. '' when nothing changed."""
+        rec = state["magnet"]
+        draft_id = rec.get("draft_id")
+        if not draft_id:
+            return ""
+        try:
+            draft = self.store.get(self.draft_key(draft_id)) or {}
+        except Exception as e:
+            self.log(kind="magnet_reconcile_failed", lead=state.get("lead_email"), draft=draft_id,
+                     error=type(e).__name__)
+            return ""
+        status, header = draft.get("status"), draft.get("superseded_header")
+        if status == "sent":
+            self._magnet_delivered(state, draft_id, at=str(draft.get("sent_at") or _iso(self.now())),
+                                   via="send", by=draft.get("sent_by"), apply=apply)
+            return "reconciled: its delivery draft was sent"
+        if status == "superseded" and header == ANSWERED_IN_SMARTLEAD:
+            self._magnet_delivered(state, draft_id, at=str(draft.get("superseded_at") or _iso(self.now())),
+                                   via="manual", by=None, apply=apply)
+            return "reconciled: answered in Smartlead"
+        if status == "superseded" and header == REPLACED_BY_REPLY:
+            rec.update(status="needed", draft_id=None, drafted_at=None)
+            rec["replaced_drafts"] = list(rec.get("replaced_drafts") or []) + [draft_id]
+            if apply:
+                self._magnet_list_stage(state, rec, "needed")
+                self.log(kind="magnet_reopened", lead=state.get("lead_email"), magnet=rec.get("id"),
+                         draft=draft_id)
+            return "re-opened: their reply replaced the delivery draft"
+        return ""
+
+    def _magnet_delivered(self, state: dict, draft_id: str | None, *, at: str, via: str,
+                          by: str | None, apply: bool = True) -> bool:
+        """The magnet went out (`chase.mark_magnet_delivered`: status
+        delivered, `chase_answer_at` = `at`, so the nudges count from
+        delivery); its id joins `magnets_done`; under `apply` its Magnet
+        needed entry comes off and `magnet_delivered` is logged. The caller
+        saves the thread. False when no magnet was open."""
+        if not chase_mod.mark_magnet_delivered(state, at, via=via, by=by):
+            return False
+        rec = state["magnet"]
+        done = state.setdefault("magnets_done", [])
+        if rec.get("id") not in done:
+            done.append(rec.get("id"))
+        if apply:
+            listed = self._magnet_list_remove(state, rec)
+            self.log(kind="magnet_delivered", lead=state.get("lead_email"), magnet=rec.get("id"), via=via,
+                     by=by, draft=draft_id, at=at, list=listed)
+        return True
+
+    def _magnet_cancel(self, state: dict, reason: str) -> bool:
+        """An open magnet cancelled (an opt-out, a stop, a no after the yes):
+        status cancelled, its Magnet needed entry off. The caller saves."""
+        rec = _magnet_record(state)
+        if not rec or rec.get("status") not in ("needed", "drafted"):
+            return False
+        rec.update(status="cancelled", cancelled_at=_iso(self.now()), cancel_reason=str(reason)[:120])
+        listed = self._magnet_list_remove(state, rec)
+        self.log(kind="magnet_cancelled", lead=state.get("lead_email"), magnet=rec.get("id"),
+                 reason=rec["cancel_reason"], list=listed)
+        return True
+
+    def _magnet_list_attio(self, state: dict, rec: dict):
+        """(Attio writer, the person's record id) for a Magnet needed write."""
+        attio = self._attio_factory() if self._attio_factory else None
+        if attio is None:
+            from .attio import Attio
+            attio = Attio(dry_run=False)
+        pid = rec.get("person_id")
+        if not pid:
+            from . import bookings as bookings_mod
+            pid = bookings_mod.find_person(attio, [state.get("lead_email")])[0]
+        if not pid:
+            raise ReplyAgentError("person not in Attio")
+        return attio, str(pid)
+
+    def _magnet_list_remove(self, state: dict, rec: dict) -> str:
+        """The person's Magnet needed entry off (delivered or cancelled), only
+        through `magnet_list.remove` (F17.5). Dev has no Attio: skipped.
+        Never raises: removed / not on the list / skipped / failed."""
+        email = state.get("lead_email")
+        if self.config.dev_fixtures:
+            self.log(kind="magnet_list", lead=email, magnet=rec.get("id"), op="remove",
+                     result="skipped: no Attio")
+            return "skipped"
+        try:
+            attio, pid = self._magnet_list_attio(state, rec)
+            ml = _magnet_mod("magnet_list")
+            gone = ml.remove(attio, person_id=pid, slug=getattr(ml, "MAGNET_LIST_SLUG", "magnet_needed"))
+        except Exception as e:
+            why = str(e)[:120] if isinstance(e, (ReplyAgentError, RuntimeError, ValueError)) else type(e).__name__
+            self.log(kind="magnet_list_failed", lead=email, magnet=rec.get("id"), op="remove", error=why)
+            return "failed"
+        result = "removed" if gone else "not on the list"
+        self.log(kind="magnet_list", lead=email, magnet=rec.get("id"), op="remove", result=result)
+        return result
+
+    def _magnet_list_stage(self, state: dict, rec: dict, stage: str) -> str:
+        """The entry's stage: `Draft in Slack` once the delivery draft lands
+        ("draft"), back to `Needed` on a re-open ("needed"), through
+        `magnet_list.sync` with the thread record's own values. Dev: skipped.
+        Never raises."""
+        email = state.get("lead_email")
+        if self.config.dev_fixtures:
+            self.log(kind="magnet_list", lead=email, magnet=rec.get("id"), op=stage, result="skipped: no Attio")
+            return "skipped"
+        try:
+            ml = _magnet_mod("magnet_list")
+            name = getattr(ml, "STAGE_DRAFT", "Draft in Slack") if stage == "draft" \
+                else getattr(ml, "STAGE_NEEDED", "Needed")
+            magnet = _Named(str(rec.get("id")), str(rec["name"])) if rec.get("name") else None
+            hook = _Named(str(rec.get("hook_id")), str(rec["hook_name"])) if rec.get("hook_name") else None
+            values = ml.entry_values(
+                {"hook_id": rec.get("hook_id"), "magnet_id": rec.get("id")}, magnet, hook,
+                said_yes_at=rec.get("yes_at"), draft_due=rec.get("draft_due"), deliver_by=rec.get("deliver_by"),
+                stage=name, campaign=state.get("campaign_name"),
+                slack_thread=slack_thread_link(state.get("channel"), state.get("thread_ts")))
+            attio, pid = self._magnet_list_attio(state, rec)
+            result = str(ml.sync(attio, person_id=pid, values=values))
+        except Exception as e:
+            why = str(e)[:120] if isinstance(e, (ReplyAgentError, RuntimeError)) else type(e).__name__
+            self.log(kind="magnet_list_failed", lead=email, magnet=rec.get("id"), op=stage, error=why)
+            return "failed"
+        self.log(kind="magnet_list", lead=email, magnet=rec.get("id"), op=stage, result=result)
+        return result
+
+    def _magnet_open_question(self, state: dict, ctx: dict) -> dict | None:
+        """An older open draft (a yes-plus-question draft Luka never sent,
+        F18.10): their words and its unsent text, for the delivery prompt.
+        The delivery draft then supersedes it (`_deliver`'s one open draft)."""
+        for draft_id in state.get("open_drafts") or []:
+            try:
+                d = self.store.get(self.draft_key(draft_id)) or {}
+            except Exception:
+                continue
+            if d.get("status") != "pending" or d.get("magnet_delivery"):
+                continue
+            their = html_to_text((d.get("target") or {}).get("email_body") or "") or str(ctx.get("reply_text") or "")
+            return {"draft_id": draft_id, "their": their.strip()[:1500],
+                    "ours": strip_signoff(str(d.get("reply_text") or ""))[:1500]}
+        return None
+
+    def _delivery_floor(self, rec: dict) -> date:
+        """The delivery's call times start on the record's `times_from` (the
+        Reply context's day, the model's read at the yes), never before today."""
+        today = _et(self.now()).date()
+        day = _iso_day(rec.get("times_from"))
+        return max(date.fromisoformat(day), today) if day else today
+
+    def _magnet_delivery_turn(self, state: dict) -> dict:
+        """The delivery email, a DRAFT with Send and Edit in the lead's own
+        thread, holding `chase.MAGNET_SLOT` for the link; never sent by code.
+        The model writes the lines (`chase.MAGNET_DELIVERY_INSTRUCTIONS`, the
+        magnet block, `magnet_delivery_brief`), code adds the slot line and,
+        when it offers times, the floored availability block. An older open
+        draft is superseded and its question answered. The magnet becomes
+        `drafted`, its list stage `Draft in Slack`. `{action, draft_id}`."""
+        email = state["lead_email"]
+        rec = state["magnet"]
+        self._row = {}
+        if is_opted_out(state) or chase_mod.unsub_pending(state):
+            return {"action": "skip: opted out" if is_opted_out(state) else "skip: Unsubscribe? card pending"}
+        if not (state.get("channel") and state.get("thread_ts")):
+            # Never a new top-level post (F19): the delivery lives in their thread.
+            return {"action": "failed", "error": "no Slack thread for this lead"}
+        name = state.get("lead_name") or email
+        ev = {"lead_email": email, "lead_name": state.get("lead_name"),
+              "campaign_id": state.get("campaign_id"), "campaign_name": state.get("campaign_name"),
+              "smartlead": {"lead_id": state.get("lead_id")}, "is_positive": True,
+              "force_draft": True, "followup": True}
+        try:
+            ctx = self._gather(ev, state)
+            lead = self._safe_crm(self._with_crm_ids(ev))
+            mag = self._magnet_context(ev, state, lead, ctx)
+            if not (mag and mag.get("active")):
+                raise ReplyAgentError("magnet delivery: " + ("; ".join((mag or {}).get("notes") or [])
+                                                            or "not a magnet thread"))
+            open_q = self._magnet_open_question(state, ctx)
+            assets = self._magnet_assets()
+            messages = build_messages(
+                pack=load_pack(self.config.context_dir, "sales"), assets=assets, lane="sales",
+                asset=lane_asset("sales", assets), campaign_name=ctx["campaign_name"], lead={},
+                thread=ctx["thread"], reply_text=ctx["reply_text"], reply_class=None, now=self.now(),
+                availability=MAGNET_AVAILABILITY, tour_video="",
+                instructions=chase_mod.MAGNET_DELIVERY_INSTRUCTIONS,
+                extra="\n\n".join(p for p in (mag["block"], magnet_delivery_brief(rec, open_q)) if p),
+                companies=turn_companies(state=state))
+            out, usage = self.model.complete_json(messages, chase_mod.MAGNET_DELIVERY_SCHEMA, "magnet_delivery")
+            self._row["company_names"] = turn_companies(state=state)
+            short_names(out, self._row["company_names"])
+            opening = chase_mod.finish_delivery(str(out.get("reply_text") or ""))
+            if not opening:
+                raise ReplyAgentError("the model wrote no delivery email")
+            offer = out.get("offer_times") is True
+            avail = (self._magnet_availability(email, cal_mod.lead_zone(lead), self._delivery_floor(rec))
+                     if offer else {"block": "", "offered": None, "link": "", "days": []})
+        except ReplyAgentError as e:
+            return {"action": "failed", "error": self._fail(state, str(e))["error"]}
+        except Exception as e:
+            return {"action": "failed", "error": self._fail(state, f"unexpected {type(e).__name__}")["error"]}
+        text = compose(opening, avail["block"] if avail["link"] else "")
+        mine = strip_signoff(str(out.get("reply_text") or ""))
+        links = set(mag["links"]) | ({avail["link"]} if avail["link"] else set())
+        reasons = ([MAGNET_DELIVERY_GATE]
+                   + text_guards(text, intent="later", asset_value="", allowed_links=links, model_text=mine,
+                                 company_names=self._row.get("company_names"))
+                   + (['says "attached": a magnet is a link, never an attachment'] if _ATTACHED.search(mine) else [])
+                   + (["no open call times on or after the magnet's call date"] if offer and not avail["days"] else []))
+        by = rec.get("deliver_by")
+        result = self._deliver(
+            ev, state, ctx, text=text, intent="magnet delivery",
+            reason=f"magnet {rec.get('id')} · deliver by {by} · Edit: replace {chase_mod.MAGNET_SLOT} with the link",
+            reasons=reasons, base={"lane": "sales", "usage": usage, "magnet_id": rec.get("id")},
+            first=_first_name(name), name=name, offered=avail["offered"] if avail["link"] else None,
+            draft_extra={"magnet_delivery": True, "magnet_id": str(rec.get("id")),
+                         **({"replaces_draft": open_q["draft_id"]} if open_q else {})})
+        if not result.get("draft_id"):
+            return {"action": "failed", "error": "no Smartlead ids to answer with (posted without Send)"}
+        rec.update(status="drafted", draft_id=result["draft_id"], drafted_at=_iso(self.now()))
+        self.store.put(self.thread_key(email), state)
+        self._magnet_list_stage(state, rec, "draft")
+        self.log(kind="magnet_drafted", lead=email, magnet=rec.get("id"), draft=result["draft_id"],
+                 replaced=(open_q or {}).get("draft_id"), usage=usage)
+        return {"action": "drafted", "draft_id": result["draft_id"]}
+
+    # the magnet CLIs' agent side (magnet-draft, magnet-delivered, the rollback) --
+
+    def _magnet_thread(self, lead: str) -> tuple[str, dict | None, str]:
+        email = str(lead or "").strip().lower()
+        if not email:
+            return email, None, "no lead given"
+        try:
+            state = self.store.get(self.thread_key(email))
+        except Exception as e:
+            return email, None, f"thread unreadable ({type(e).__name__})"
+        if not state:
+            return email, None, f"no thread in {self.config.prefix}reply-threads/"
+        if not _magnet_record(state):
+            return email, None, "no magnet on this thread"
+        return email, state, ""
+
+    def magnet_draft(self, lead: str, *, apply: bool = False) -> dict:
+        """`reply_agent magnet-draft --lead E [--apply]`: this lead's magnet
+        step now, the delivery draft forced whatever its `draft_due` (F17.3,
+        F18.3 prove the draft without waiting). Dry: reads only."""
+        email, state, why = self._magnet_thread(lead)
+        if state is None:
+            return {"ok": False, "lead": email, "error": why}
+        mag = self._magnet_step(state, apply=apply, force=True) or {}
+        if apply and mag.get("drafted"):
+            self._chase_refresh(state, force=True)
+        line = str(mag.get("line") or "")
+        return {"ok": not line.startswith("magnet: failed"), "lead": email, "apply": apply, "line": line,
+                **({"draft_id": mag["drafted"]} if mag.get("drafted") else {}),
+                "magnet": (state.get("magnet") if apply else None)}
+
+    def magnet_mark_delivered(self, lead: str, *, by: str = "manual", apply: bool = False) -> dict:
+        """`reply_agent magnet-delivered --lead E --apply`: Luka sent the
+        magnet from Smartlead himself. Delivered via manual from now; an
+        open delivery draft is closed as answered in Smartlead, so it is
+        never sent twice."""
+        email, state, why = self._magnet_thread(lead)
+        if state is None:
+            return {"ok": False, "lead": email, "error": why}
+        if state["magnet"].get("status") == "drafted":
+            # Square it with what went out first: a delivery draft already
+            # `sent` (its thread re-read failed) is delivered via send.
+            work = state if apply else _json_copy(state)
+            got = self._magnet_reconcile(work, apply=apply)
+            if got and work["magnet"].get("status") == "delivered":
+                if apply:
+                    self.store.put(self.thread_key(email), work)
+                    self._chase_refresh(work, force=True)
+                return {"ok": True, "lead": email, "apply": apply,
+                        "line": f"{magnet_line(work['magnet'])} · {got}",
+                        "magnet": work["magnet"] if apply else None}
+            state = work
+        rec = state["magnet"]
+        if rec.get("status") not in ("needed", "drafted"):
+            return {"ok": False, "lead": email, "error": f"the magnet is {rec.get('status')}",
+                    "line": magnet_line(rec)}
+        at = _iso(self.now())
+        if not apply:
+            return {"ok": True, "lead": email, "apply": False,
+                    "line": f"{magnet_line(rec)} · would mark delivered {at[:10]} via manual"}
+        if rec.get("draft_id"):
+            self._mark_superseded(str(rec["draft_id"]), ANSWERED_IN_SMARTLEAD, delete=False)
+            state["open_drafts"] = [d for d in state.get("open_drafts") or [] if d != rec["draft_id"]]
+        self._magnet_delivered(state, rec.get("draft_id"), at=at, via="manual", by=by)
+        self.store.put(self.thread_key(email), state)
+        self._chase_refresh(state, force=True)
+        return {"ok": True, "lead": email, "apply": True, "line": magnet_line(state["magnet"]),
+                "magnet": state["magnet"]}
+
+    def supersede_delivery_drafts(self, *, apply: bool = False) -> dict:
+        """The hard rollback's first step (F21.9): every open magnet delivery
+        draft marked `superseded` (buttons off, text kept), which the
+        pre-loop code's `send_refusal` already refuses. Dry: lists them."""
+        drafts: list[dict] = []
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            try:
+                state = self.store.get(key) or {}
+            except Exception as e:
+                self.log(kind="magnet_supersede_skip", key=key, error=type(e).__name__)
+                continue
+            gone = []
+            for draft_id in state.get("open_drafts") or []:
+                try:
+                    d = self.store.get(self.draft_key(draft_id)) or {}
+                except Exception:
+                    continue
+                if d.get("status") != "pending" or not d.get("magnet_delivery"):
+                    continue
+                drafts.append({"lead": state.get("lead_email"), "draft_id": draft_id})
+                if apply:
+                    self._mark_superseded(draft_id, MAGNET_ROLLBACK_HEADER, draft=d, delete=False)
+                    gone.append(draft_id)
+            if gone:
+                state["open_drafts"] = [d for d in state.get("open_drafts") or [] if d not in gone]
+                self.store.put(key, state)
+        self.log(kind="magnet_supersede", apply=apply, drafts=len(drafts))
+        return {"ok": True, "apply": apply, "superseded": len(drafts) if apply else 0,
+                "would_supersede": 0 if apply else len(drafts), "drafts": drafts}
 
 
 # ──────────────────────────────────────────────────────────────── agent
@@ -4984,6 +5455,20 @@ class Agent(LeadMagnets):
             return item
 
         p = chase_mod.plan(state, now)
+        # The magnet track (RA-4b, Luka 2026-10-25): reconcile, cancel (an
+        # opt-out included, so it runs before that branch), re-open, and the
+        # delivery draft on draft_due. Threads without a magnet: None, and
+        # everything below is exactly as before.
+        mag = self._magnet_step(state, apply=apply, budget_left=budget_left) if email else None
+        if mag:
+            if mag.get("drafted") is not None:
+                # A delivery draft was attempted: its line is this run's action.
+                p = (self._chase_refresh(state, force=True) if mag["drafted"] else None) \
+                    or chase_mod.plan(state, now)
+                return done(p, mag["line"], **({"draft_id": mag["drafted"]} if mag["drafted"] else {}))
+            item["magnet"] = mag["line"]
+            if apply and mag.get("changed"):
+                p = chase_mod.plan(state, now)
         if is_opted_out(state):
             # Opted out (the unsubscribe package): never chased, never checked.
             if apply and email:
@@ -5317,6 +5802,10 @@ class Agent(LeadMagnets):
         if status == chase_mod.STOPPED:
             opted = chase_mod.is_opted_out(state) or result.get("action") in chase_mod.OPTED_OUT_ACTIONS
             state.setdefault("chase_reason", "unsubscribed (opted out)" if opted else "they said no again")
+        if status in (chase_mod.STOPPED, chase_mod.SAID_NO) and chase_mod.magnet_open(state):
+            # A stop or a no after a magnet yes cancels the magnet (RA-4b); its
+            # Magnet needed entry comes off. Saved by the refresh just below.
+            self._magnet_cancel(state, state.get("chase_reason") or status)
         # The Attio mirror is written once, by the reply turn's own hook
         # (`_lead_lists_reply`, right after this), from the same plan.
         self._chase_refresh(state, force=True, sync=False)
@@ -6626,17 +7115,23 @@ class Agent(LeadMagnets):
     def _deliver(self, ev: dict, state: dict, ctx: dict, *, text: str, intent: str, reason: str,
                  reasons: list[str], base: dict, first: str, name: str,
                  follow_up: str | None = None, offered: dict | None = None,
-                 book: dict | None = None, row_notes: str = "", send_note: str = "") -> dict:
+                 book: dict | None = None, row_notes: str = "", send_note: str = "",
+                 draft_extra: dict | None = None) -> dict:
         """Auto-send `text` when `reasons` is empty (scheduled, posted as
         "Scheduled"), else post it as a draft (Send, or Book it when `book`
         is set). `offered` (the availability we put in front of them) goes
         to the thread state once sent, for booking later. A replay with
         `force_draft` is always a draft. `send_note`: one more part of the
-        Scheduled/Sent message's note line (a magnet's dates, 2026-10-26)."""
+        Scheduled/Sent message's note line (a magnet's dates, 2026-10-26).
+        `draft_extra`: fields on the draft record from its first write (a
+        magnet delivery draft's `magnet_delivery`, RA-4b)."""
         if ev.get("force_draft"):
             forced = FOLLOWUP_DRAFT_REASON if ev.get("followup") else REPLAY_DRAFT_REASON
             if forced not in reasons:
                 reasons = list(reasons) + [forced]
+        if draft_extra and delivery_refusal({**draft_extra, "reply_text": text}) \
+                and MAGNET_DELIVERY_GATE not in reasons:
+            reasons = list(reasons) + [MAGNET_DELIVERY_GATE]
         if not reasons:
             reasons = self._claim_send(state, ev)
         uncertain_at = None
@@ -6729,7 +7224,7 @@ class Agent(LeadMagnets):
                      # auto-send attempt that may have landed.
                      "queued_when_drafted": QUEUED_NOTE in (ctx.get("guard_notes") or []),
                      "send_uncertain_at": uncertain_at,
-                     "created_at": _iso(self.now())}
+                     "created_at": _iso(self.now()), **(draft_extra or {})}
             self.store.put(self.draft_key(draft_id), draft)
         ts = self._post_in_thread(state, fallback, blocks)
         if draft_id and ts:
@@ -6991,6 +7486,13 @@ class Agent(LeadMagnets):
         if not draft or draft.get("status") not in ("pending", "superseded"):
             return
         first_time = draft.get("status") == "pending"
+        if draft.get("magnet_delivery"):
+            if first_time and header in (REPLACED_BY_DRAFT, REPLACED_BY_SEND):
+                # A newer answer to a newer reply of theirs replaced the magnet
+                # delivery draft: they wrote again (`_magnet_step` re-opens it).
+                header = REPLACED_BY_REPLY
+            # Why it went (RA-4b): the magnet reconcile reads this back.
+            draft.setdefault("superseded_header", header)
         draft.update(status="superseded", superseded_at=draft.get("superseded_at") or _iso(self.now()))
         if self._claim(self.draft_key(draft_id), draft, "status") is not None:
             return  # a Send click got it first: it is being sent, not replaced
@@ -8081,6 +8583,14 @@ class Agent(LeadMagnets):
         if refusal:
             self._mark_superseded(draft_id, REPLACED_BY_REPLY, draft=draft, delete=False)
             return {"ok": True, "action": "noop", "status": refusal}
+        if delivery_refusal(draft):
+            # Lead magnets (2026-10-25): the link is not in yet. The draft
+            # stays pending (the digest keeps listing it); a warning in the
+            # lead's thread, nothing sent. Always on.
+            note = MAGNET_LINK_WARNING.format(slot=chase_mod.MAGNET_SLOT)
+            self._post_in_thread(where, note, [_section(note)])
+            self.log(kind=MAGNET_LINK_MISSING, lead=draft.get("lead_email"), draft=draft_id)
+            return {"ok": True, "action": "noop", "status": MAGNET_LINK_MISSING}
         # Smartlead's own thread (review 2026-10-09): a reply of ours sent or
         # queued after this draft (Luka answered by hand, or an auto-send
         # that "failed" but landed) means this one is never sent twice.
@@ -8183,6 +8693,10 @@ class Agent(LeadMagnets):
             follow = thread.get("follow_up") or {}
             if follow.get("draft_id") == draft_id and not follow.get("sent_at"):
                 follow["sent_at"] = _iso(self.now())
+            if draft.get("magnet_delivery"):
+                # The magnet went out (RA-4b): delivered via send, the 2/5/10/20
+                # nudges count from now, its Magnet needed entry comes off.
+                self._magnet_delivered(thread, draft_id, at=_iso(when), via="send", by=user)
             self._supersede_open(thread, keep=None, header=REPLACED_BY_SEND)
             self.store.put(self.thread_key(draft["lead_email"]), thread)
             self._set_status(thread, f"sent by {user} {shown}")
@@ -15738,6 +16252,8 @@ def print_chase(r: dict, env: str) -> None:
                   + (f" · Cal.com {t['cal']}" if t.get("cal") else ""))
         if t.get("error"):
             print(f"    error: {t['error']}")
+        if t.get("magnet"):
+            print(f"    {t['magnet']}")
     for t in r.get("no_thread") or []:
         print(f"- {t.get('lead')} · {t.get('status', '')} · {t.get('action')}")
 
@@ -15747,12 +16263,15 @@ def cmd_chase(args) -> int:
     CLI, Smartlead and Cal.com GETs for a touch that is due; no model call,
     no Slack, no write (the store refuses writes). `--as-of YYYY-MM-DD`
     plans as of that day, 13:00 UTC (dry only). `--apply`: one sync invoke
-    of the agent Lambda (kind "chase"), which drafts the due touches."""
+    of the agent Lambda (kind "chase"), which drafts the due touches.
+    `--as-of` with `--apply` runs in dev only (the dev Lambda honours it,
+    DEV_FIXTURES=1); in prod it is refused, exit 2 (F18.8)."""
     if args.apply:
-        if args.as_of:
-            print("refused: --as-of is for dry runs only")
+        if args.as_of and args.env == "prod":
+            print("refused: --as-of with --apply runs in dev only (a dry --as-of runs in prod)")
             return 2
-        r = _invoke(_agent_function(args.env), {"kind": "chase", "apply": True}, read_timeout=330)
+        payload = {"kind": "chase", "apply": True, **({"as_of": args.as_of} if args.as_of else {})}
+        r = _invoke(_agent_function(args.env), payload, read_timeout=330)
     else:
         cfg = Config.from_env()
         cfg.prefix = "prod/" if args.env == "prod" else "dev/"
@@ -15840,6 +16359,9 @@ def cmd_thread(args) -> int:
             print(f"{args.lead.strip().lower()}: no Slack thread in {cfg.prefix}reply-threads/")
             return 1
         print("\n".join(lines))
+        # The S3 thread state's magnet (lead magnets, RA-4b), after the messages.
+        for line in magnet_state_lines(agent.store.get(agent.thread_key(args.lead.strip().lower()))):
+            print(line)
     if args.top_level_since:
         print("\n".join(top_level_lines(agent, int(args.top_level_since))))
     return 0
@@ -15868,6 +16390,164 @@ def top_level_lines(agent: "Agent", since_ms: int) -> list[str]:
         kind = "parent" if lead else (re.sub(r"\s+", " ", _block_texts(m)[0]).strip()[:40] or "other")
         lines.append(f"{m.get('ts')} · {kind} · {lead or '-'}")
     return lines
+
+
+# ─────────────────────────────── lead magnet CLIs (RA-4b, Luka 2026-10-25)
+
+NEVER_SENT = "Never sent"   # account_state.NEVER_SENT_OUTCOME: an unpushed enrollment
+
+
+def _ref_target(record: dict, slug: str) -> str:
+    entries = ((record or {}).get("values") or {}).get(slug) or []
+    return str((entries[0] if entries and isinstance(entries[0], dict) else {}).get("target_record_id") or "")
+
+
+def magnet_check_rows(*, env: str, leads=(), campaigns=(), attio=None, fixtures=None,
+                      campaign_names=None) -> list[dict]:
+    """Read-only (F16.2): one row per lead `{email, campaign, ref}`, its hook
+    and magnet ids resolved exactly as the reply agent does (the enrollment
+    first, else send_vars for that campaign; `magnet_context`). prod reads
+    Attio with a dry-run client (by campaign: its enrollments, `Never sent`
+    skipped; by lead: their enrollments in a magnet campaign); dev reads the
+    fixture leads. `campaign_names(cid)`: a campaign's name when an
+    enrollment has none."""
+    mc = _magnet_mod("magnet_context")
+    rows: list[dict] = []
+    cids = [str(c) for c in campaigns or []]
+    if env == "dev":
+        pool = dev_fixtures.load() if fixtures is None else fixtures
+        picked = [lead for lead in pool
+                  if str((lead.get("enrollment") or {}).get("smartlead_campaign_id") or "") in cids]
+        for email in leads or []:
+            found = dev_fixtures.match(email, pool)
+            picked.append(found[1] if found else {"email": str(email).strip().lower(), "_missing": True})
+        for lead in picked:
+            enr = lead.get("enrollment") or {}
+            name = enr.get("campaign_name") or (lead.get("send_vars") or {}).get("_campaign") or ""
+            ref = None if lead.get("_missing") else _clean_ref(mc.ref_from_fixture(lead, name))
+            rows.append({"email": str(lead.get("email") or "").lower(), "campaign": name, "ref": ref})
+        return rows
+    from .attio import Attio
+    attio = attio or Attio(dry_run=True)
+    pairs: list[tuple[dict | None, dict | None, str]] = []
+    for cid in cids:
+        enrollments = [e for e in attio.query("campaign_enrollments", {"smartlead_campaign_id": cid})
+                       if Attio.value(e, "outcome") != NEVER_SENT]
+        people = attio.by_ids("people", [_ref_target(e, "person") for e in enrollments])
+        for enr in enrollments:
+            pairs.append((people.get(_ref_target(enr, "person")), enr, cid))
+    for email in leads or []:
+        email = str(email).strip().lower()
+        person = attio.resolve_by("people", "email_addresses", email)
+        if not person:
+            rows.append({"email": email, "campaign": "", "ref": None})
+            continue
+        mine = [e for e in attio.referencing("campaign_enrollments", "person", [Attio.record_id(person)])
+                if Attio.value(e, "outcome") != NEVER_SENT and is_magnet_campaign(Attio.value(e, "campaign_name"))]
+        if not mine:
+            rows.append({"email": email, "campaign": "", "ref": None})
+        pairs += [(person, e, str(Attio.value(e, "smartlead_campaign_id") or "")) for e in mine]
+    for person, enr, cid in pairs:
+        name = str(Attio.value(enr, "campaign_name") or (campaign_names(cid) if campaign_names and cid else "")
+                   or "")
+        ref = _clean_ref(mc.ref_from_records(person, enr, name)) if person else None
+        email = str(Attio.value(person or {}, "email_addresses") or "").lower()
+        rows.append({"email": email, "campaign": name, "ref": ref})
+    return rows
+
+
+def magnet_check_summary(rows: list[dict], cfg) -> tuple[list[str], dict]:
+    """The listing lines and `N leads · N resolved (enrollment a / send_vars
+    b) · m missing · u unknown magnet` (a resolved id the exported config
+    doesn't know is unknown)."""
+    lines, n = [], {"enrollment": 0, "send_vars": 0, "missing": 0, "unknown": 0}
+    for row in rows:
+        ref = row.get("ref")
+        if not ref:
+            n["missing"] += 1
+            lines.append(f"{row['email']} · {row.get('campaign') or '-'} · missing")
+            continue
+        source = "send_vars" if ref.get("source") == "send_vars" else "enrollment"
+        n[source] += 1
+        known = cfg is not None and cfg.magnet(ref["magnet_id"]) is not None and cfg.hook(ref["hook_id"]) is not None
+        if not known:
+            n["unknown"] += 1
+        lines.append(f"{row['email']} · {row.get('campaign') or '-'} · {source} · hook {ref['hook_id']} · "
+                     f"magnet {ref['magnet_id']}" + ("" if known else " · unknown magnet"))
+    resolved = n["enrollment"] + n["send_vars"]
+    lines.append(f"{len(rows)} leads · {resolved} resolved (enrollment {n['enrollment']} / send_vars "
+                 f"{n['send_vars']}) · {n['missing']} missing · {n['unknown']} unknown magnet")
+    return lines, n
+
+
+def _local_agent(env: str) -> "Agent":
+    """A local, READ-ONLY agent on the env's S3 prefix (the aws CLI store
+    refuses every write): the dry runs."""
+    cfg = Config.from_env()
+    cfg.prefix = "prod/" if env == "prod" else "dev/"
+    cfg.bucket = os.environ.get("INGEST_BUCKET") or chase_mod.DEFAULT_BUCKET
+    return Agent(cfg, chase_mod.AwsCliStore(cfg.bucket), log=lambda line: None)
+
+
+def cmd_magnet_check(args) -> int:
+    """`magnet-check --env E (--lead E... | --campaign CID...)`: read-only.
+    `--supersede-delivery-drafts [--apply]`: the hard rollback's first step
+    (dry lists; --apply: one sync invoke of the agent Lambda)."""
+    if args.supersede_delivery_drafts:
+        if args.apply:
+            r = _invoke(_agent_function(args.env), {"kind": "magnet_draft", "op": "supersede", "apply": True})
+        else:
+            r = _local_agent(args.env).supersede_delivery_drafts(apply=False)
+        for d in r.get("drafts") or []:
+            print(f"{d.get('lead')} · delivery draft {d.get('draft_id')}")
+        if not r.get("ok"):
+            print(f"failed: {r.get('error') or r}")
+            return 1
+        print(f"superseded {r.get('superseded')} delivery drafts" if args.apply
+              else f"would supersede {r.get('would_supersede')} delivery drafts (dry run)")
+        return 0
+    if args.apply:
+        print("refused: magnet-check is read-only (--apply goes with --supersede-delivery-drafts)")
+        return 2
+    if not (args.lead or args.campaign):
+        print("refused: pass --lead E... or --campaign CID...")
+        return 2
+    agent = _local_agent(args.env)
+    cfg, error = _magnet_mod("magnet_context").load(agent.store, f"{agent.config.prefix}{agent.config.outreach_copy_key}")
+    if cfg is None:
+        print(f"outreach copy unreadable ({error}): every resolved id counts as unknown")
+    names = (lambda cid: agent.smartlead.campaign_name(cid)) if args.env == "prod" else None
+    rows = magnet_check_rows(env=args.env, leads=args.lead or (), campaigns=args.campaign or (),
+                             campaign_names=names)
+    lines, n = magnet_check_summary(rows, cfg)
+    print("\n".join(lines))
+    return 0 if rows and not n["missing"] and not n["unknown"] else 1
+
+
+def cmd_magnet_draft(args) -> int:
+    """`magnet-draft --env E --lead E [--apply]`: the lead's delivery draft
+    now, whatever its date (dry here, read-only; --apply: one sync invoke of
+    the agent Lambda, kind magnet_draft)."""
+    if args.apply:
+        r = _invoke(_agent_function(args.env), {"kind": "magnet_draft", "lead": args.lead, "apply": True},
+                    read_timeout=330)
+    else:
+        r = _local_agent(args.env).magnet_draft(args.lead, apply=False)
+    print(f"{r.get('lead')}: {r.get('line') or r.get('error')}"
+          + ("" if args.apply else " (dry run: nothing drafted, nothing written)"))
+    return 0 if r.get("ok") else 1
+
+
+def cmd_magnet_delivered(args) -> int:
+    """`magnet-delivered --env E --lead E --apply`: Luka sent the magnet from
+    Smartlead himself (dry without --apply)."""
+    if args.apply:
+        r = _invoke(_agent_function(args.env), {"kind": "magnet_draft", "op": "delivered", "lead": args.lead,
+                                                "by": os.environ.get("USER") or "manual", "apply": True})
+    else:
+        r = _local_agent(args.env).magnet_mark_delivered(args.lead, apply=False)
+    print(f"{r.get('lead')}: {r.get('line') or r.get('error')}")
+    return 0 if r.get("ok") else 1
 
 
 def latest_reply_campaign(sl: "Smartlead", lead: str) -> str:
@@ -15943,11 +16623,29 @@ def main(argv: list[str] | None = None) -> int:
                                       "(dry and local unless --apply)")
     ch.add_argument("--env", choices=("dev", "prod"), required=True)
     ch.add_argument("--apply", action="store_true", help="invoke the agent Lambda: draft the due touches")
-    ch.add_argument("--as-of", help="YYYY-MM-DD: plan as of that day (dry only)")
+    ch.add_argument("--as-of", help="YYYY-MM-DD: plan as of that day (dry; with --apply, dev only)")
     th = sub.add_parser("thread", help="a lead's Slack thread, one line per message (read-only)")
     th.add_argument("--env", choices=("dev", "prod"), required=True)
     th.add_argument("--lead", help="the lead's email")
     th.add_argument("--top-level-since", help="epoch ms: the bot's top-level posts in #alerts since then")
+    md = sub.add_parser("magnet-draft", help="a lead's magnet delivery draft now, whatever its date "
+                                             "(dry unless --apply)")
+    md.add_argument("--env", choices=("dev", "prod"), required=True)
+    md.add_argument("--lead", required=True)
+    md.add_argument("--apply", action="store_true", help="invoke the agent Lambda: post the draft")
+    mv = sub.add_parser("magnet-delivered", help="mark a lead's magnet delivered: Luka sent it from "
+                                                 "Smartlead (dry unless --apply)")
+    mv.add_argument("--env", choices=("dev", "prod"), required=True)
+    mv.add_argument("--lead", required=True)
+    mv.add_argument("--apply", action="store_true")
+    mc = sub.add_parser("magnet-check", help="each lead's hook and magnet ids, resolved (read-only); "
+                                             "--supersede-delivery-drafts for the hard rollback")
+    mc.add_argument("--env", choices=("dev", "prod"), required=True)
+    mc.add_argument("--lead", nargs="+", help="lead emails")
+    mc.add_argument("--campaign", nargs="+", help="Smartlead campaign ids")
+    mc.add_argument("--supersede-delivery-drafts", action="store_true",
+                    help="every open delivery draft superseded (hard rollback step 1)")
+    mc.add_argument("--apply", action="store_true", help="with --supersede-delivery-drafts only")
     args = parser.parse_args(argv)
     if args.selftest:
         return 0 if not (selftest() + _lead_lists_selftest() + _call_prep_selftest()) else 1
@@ -15955,6 +16653,12 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_chase(args)
     if args.cmd == "thread":
         return cmd_thread(args)
+    if args.cmd == "magnet-draft":
+        return cmd_magnet_draft(args)
+    if args.cmd == "magnet-delivered":
+        return cmd_magnet_delivered(args)
+    if args.cmd == "magnet-check":
+        return cmd_magnet_check(args)
     if args.cmd == "objection-stats":
         return cmd_objection_stats(args)
     if args.cmd == "edits":
