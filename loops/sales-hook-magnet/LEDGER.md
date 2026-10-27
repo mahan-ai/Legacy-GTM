@@ -37,3 +37,10 @@ Wave 2 W3 WV-1/2 | FAIL, retried | 2e030d2c | 2 MEDIUM: F11.9 tests do not prove
 Wave 2 W5 sales_campaigns rest | FAIL, retried | 7d5205ed | 3 HIGH (dry canary writes prod Attio; exercise-plan creates Attio people at seed addresses; READBACK miscounts paused) + 6 MEDIUM
 DS1 | CHECKED OFF | 8145a3e4 (evidence F1.*.txt, F14.8.txt, PROBE-0.md; Luka D14 2026-10-27T14:08:50Z) | -
 Wave 2b (wf_0ab26712-aeb) W1 W2 W3 W5 + W0d (F1.2a recorded) | running | - | -
+Wave 2b (wf_26615e27-de7) W0d digest F1.2a recorded | PASS | 5cd908a2, merged to main 42983c8f (digest FAIL 0) | -
+Wave 2b W3 WV-1/2 | PASS, retried | f520a425, merged sales-magnet 2c8097ba | -
+Wave 2b W2 ORC-CC | PASS, retried | cfbfb64d, merged f28d9248 | -
+Wave 2b W1 ORC-CUR | PASS | 59839eea, merged b7bf8bdd | -
+Wave 2 W6 RA-4b | merged 91857f1f | test_all --fast: ALL GREEN 102 passed, 0 new failed, 14 known, 109 suites (2 reruns; one earlier test_deploy_clean.sh flake under parallel load, passes alone) | -
+Wave 2b W5 sales_campaigns rest | in retry | - | -
+Wave 3 (wf_e704ba1b-832) W3 SIG-H2, W5 DOCS, W7 RA-5 | running | base 91857f1f | TEST-1 after W5 merges
