@@ -355,3 +355,298 @@ def load_approve_drafts():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def short_of(account_id: str) -> str:
+    return company_of(account_id)['short']
+
+
+def person_of(rid: str) -> dict:
+    return next(p for p in W['people'] + [W['podcast']] if p['record_id'] == rid)
+
+
+class _Row:
+    """A planner CampaignRow, duck-typed for `pairs.preflight_gaps`."""
+
+    def __init__(self, camp: dict, level: str):
+        self.row, self.name, self.persona = camp['row'], camp['name'], camp['persona']
+        self.channel, self.use_case, self.status, self.share = 'Email', pairs.MAGNET_USE_CASE, 'Live', 25.0
+        self.target_level, self.target_levels = level, (level,)
+
+
+def launched_rows() -> list:
+    return [_Row(camp, lvl) for lvl, camp in campaign_by_level().items()]
+
+
+# ------------------------------------------------------------ the checks
+# S carries the chain from one check to the next (one TemporaryDirectory).
+S: dict = {}
+
+
+def check_1_yaml() -> None:
+    raw = sheet().raw()
+    path, text = export_yaml(S['tmp'], raw)
+    cfg = oc.load(path)
+    S.update(raw=raw, yaml_path=path, yaml_text=text, cfg=cfg)
+    check('loads(dumps(build(sheet))) is the same config', oc.dumps(cfg), text)
+    check('the version is stored and recomputed', cfg.version.startswith('oc-') and len(cfg.version) == 13, True)
+    check('the fingerprint is of this sheet', cfg.fingerprint, oc.fingerprint(raw))
+    tampered = text.replace('a short walkthrough of how it works', 'a long walkthrough of how it works', 1)
+    expect('the edit hit the file', tampered != text)
+    try:
+        oc.loads(tampered)
+        expect('a hand edit of the YAML is refused config:tampered', False)
+    except oc.ConfigError as e:
+        check('a hand edit of the YAML is refused', e.code, 'config:tampered')
+    check('the live sales pairs are the TEST pairs', [p.key for p in cfg.live_pairs()],
+          ['H90x90', 'H90x91', 'H91x90', 'H91x91'])
+    for lvl in oc.LEVELS:
+        expect(f'{lvl} has an always-fit pair', bool(cfg.coverage()[lvl]['always']), cfg.coverage()[lvl])
+    check('the 4 launched magnet rows have no pairs preflight gap', pairs.preflight_gaps(cfg, launched_rows()), [])
+    # The control: with H90 (the only signal-free hook) off, every launched level is a gap.
+    off = sheet()
+    for i, entry in enumerate(off._hooks):
+        if entry[0] == 'row' and entry[2][0] == 'H90':
+            row = list(entry[2])
+            row[4] = 'Idea'
+            off._hooks[i] = ('row', entry[1], row)
+    cfg_off, _ = oc.build(off.raw(), EXPORTED_AT)
+    check('control: no always-fit pair -> a gap at each launched level',
+          [g.level for g in pairs.preflight_gaps(oc.loads(oc.dumps(cfg_off)), launched_rows())],
+          ['L4', 'L3', 'L2', 'L1'])
+
+
+def check_2_prepare() -> None:
+    from ..research.facts import facts_for_files
+    cfg, tmp = S['cfg'], S['tmp']
+    facts_path = write_facts(tmp)
+    plan_path, plan = final_plan(tmp, facts_path)
+    attio = ChainAttio(attio_people(), attio_companies(), attio_enrollments(), dry_run=True)
+    res = email1.prepare(plan_path, batch=B, config_path=S['yaml_path'], today=TODAY,
+                         root=os.path.join(tmp, 'research'), attio=attio)
+    S.update(facts_path=facts_path, plan_path=plan_path, plan=plan, run=res['run'])
+    check('prepare error', res['error'], None)
+    stage = next(s for s in res['report']['stages'] if s['name'] == email1.STAGE)
+    check('arrivals: the 8 magnet picks (the podcast pick never arrives), all prompted, balanced',
+          (stage['arrived'], stage['passed'], stage['stopped'], res['report']['balanced']), (8, 8, [], True))
+    check('one prompt for 8 people', len(res['prompts']), 1)
+    check('company names read once, from Attio', [b[:2] for b in attio.batches], [('by_ids', 'companies')])
+    state = res['run'].load()
+    check('the state carries --batch', state['batch'], B)
+    got = {rid: (p['hook_id'], p['magnet_id']) for rid, p in state['people'].items()}
+    check('every pick got a pair', sorted(got), sorted(p['record_id'] for p in W['people']))
+    fits = {}
+    for p in W['people']:
+        values = facts_for_files([facts_path], account_id=p['account_id'], today=TODAY)
+        fits[p['record_id']] = pairs.fit(cfg, p['level'], values, frozenset(p.get('tried_magnets', ())),
+                                         date.fromisoformat(TODAY))
+    for rid, (h, m) in got.items():
+        expect(f'{rid}: {h}x{m} is one of its fitting pairs', (h, m) in fits[rid].options, fits[rid].options)
+    # The even split (F8.2, F8.3): per (level, set of fitting hooks) the hook counts differ by at most 1.
+    groups: dict = {}
+    for p in W['people']:
+        key = (p['level'], tuple(sorted({h for h, _ in fits[p['record_id']].options})))
+        groups.setdefault(key, {h: 0 for h in key[1]})[got[p['record_id']][0]] += 1
+    for key, counts in sorted(groups.items()):
+        expect(f'hook split {key}: counts differ by at most 1', max(counts.values()) - min(counts.values()) <= 1,
+               counts)
+    check('both hooks were offered somewhere (the split is not vacuous)',
+          sorted(k for k in groups if len(k[1]) == 2), [('L3', ('H90', 'H91')), ('L4', ('H90', 'H91'))])
+    magnets = [m for _, m in got.values()]
+    check('the magnet split over the batch is even', (magnets.count('90'), magnets.count('91')), (4, 4))
+    for acc in sorted({p['account_id'] for p in W['people']}):
+        mine = [got[p['record_id']][1] for p in W['people'] if p['account_id'] == acc]
+        check(f'colleagues at {acc} get different magnets', len(set(mine)), len(mine))
+    # F8.4: the magnet already sent to this person is never offered or chosen again.
+    check(f'{TRIED} tried magnet 90: no fitting pair offers 90', [m for _, m in fits[TRIED].options if m == '90'], [])
+    check(f'{TRIED} never gets magnet 90', got[TRIED][1], '91')
+    check(f'{TRIED} the plan carries its tried magnet', next(
+        x for x in plan['picks'] if x['record_id'] == TRIED)['tried_magnets'], ['90'])
+    # Deterministic: the same picks in reverse order give the same pairs.
+    rev_plan = dict(plan, picks=list(reversed(plan['picks'])))
+    rev_path = os.path.join(tmp, 'reversed-final-plan.json')
+    with open(rev_path, 'w', encoding='utf-8') as f:
+        json.dump(rev_plan, f)
+    again = email1.prepare(rev_path, batch=B, config_path=S['yaml_path'], today=TODAY,
+                           root=os.path.join(tmp, 'research-rev'), attio=attio)
+    check('shuffled input, same pairs', {r: (p['hook_id'], p['magnet_id'])
+                                         for r, p in again['run'].load()['people'].items()}, got)
+    for rid, p in state['people'].items():
+        m = cfg.magnet(p['magnet_id'])
+        want = m.copy.replace('{{company}}', short_of(p['account_id']))
+        check(f'{rid}: the magnet line is the sheet copy, short firm name filled', p['magnet_line'], want)
+    S['pairs'] = got
+
+
+def check_3_writer_verifier() -> None:
+    from ..research.reasons import REASONS
+    run, tmp = S['run'], S['tmp']
+    ing = email1.ingest(run, [WRITER_RESPONSE], root=os.path.join(tmp, 'research'))
+    check('ingest error, balanced', (ing['error'], ing['report']['balanced']), (None, True))
+    check('every writer row is written (findings go to the verifier)', len(ing['written']), 8)
+    state = run.load()['people']
+    fixes = {rid: sorted({f['code'] for f in p['required_fixes']}) for rid, p in state.items() if p['required_fixes']}
+    check('the writer findings became required fixes', fixes, {
+        'p-atrium-l3': ['email1:bad_join'],                                   # a question: the verifier fixes it
+        'p-harbor-l3': ['email1:bad_join', 'email1:invented_number'],        # magnet altered
+        'p-bluehill-l2': ['email1:says_ai'],                                  # "ai"
+        'p-dover-l2': ['email1:em_dash']})                                    # em dash
+    vp = email1_verify.verify_prepare(run, root=os.path.join(tmp, 'research'))
+    check('verify-prepare: one prompt, balanced', (len(vp['prompts']), vp['report']['balanced']), (1, True))
+    vi = email1_verify.verify_ingest(run, [VERIFIER_RESPONSE], root=os.path.join(tmp, 'research'))
+    check('verify-ingest error, balanced', (vi['error'], vi['report']['balanced']), (None, True))
+    stage = next(s for s in vi['report']['stages'] if s['name'] == email1_verify.STAGE)
+    stops = {s['id']: (s['reason'], s.get('detail', '')) for s in stage['stopped']}
+    check('the bad ones stop verify1:fix_failed', {r: c for r, (c, _) in stops.items()}, {
+        'p-harbor-l3': 'verify1:fix_failed', 'p-bluehill-l2': 'verify1:fix_failed',
+        'p-dover-l2': 'verify1:fix_failed'})
+    for rid, code in (('p-harbor-l3', 'email1:bad_join'), ('p-bluehill-l2', 'email1:says_ai'),
+                      ('p-dover-l2', 'email1:em_dash')):
+        expect(f'{rid} stops naming {code}', code in stops.get(rid, ('', ''))[1], stops.get(rid))
+    expect('every stop code is in the verify1 vocabulary', {c for c, _ in stops.values()} <= REASONS['verify1'])
+    check('the clean fix is flagged verify1:fixed',
+          [(f['id'], f['reason']) for f in stage['flags'] if f['reason'] == 'verify1:fixed'],
+          [('p-atrium-l3', 'verify1:fixed')])
+    with open(vi['verified_path'], encoding='utf-8') as f:
+        verified = json.load(f)
+    good = ['p-atrium-l3', 'p-atrium-l4', 'p-bluehill-l1', 'p-dover-l1', 'p-harbor-l4']
+    check('the verified file: batch, config, the 5 who passed', (verified['batch'], verified['config_version'],
+          sorted(verified['people'])), (B, S['cfg'].version, good))
+    writer = {r['record_id']: r for r in json.load(open(WRITER_RESPONSE, encoding='utf-8'))['people']}
+    verifier = {r['record_id']: r for r in json.load(open(VERIFIER_RESPONSE, encoding='utf-8'))['people']}
+    lines = {}
+    for rid, row in verified['people'].items():
+        check(f'{rid}: exactly the §3.8 keys', sorted(row), sorted(email1_verify.VERIFIED_KEYS))
+        v = verifier[rid]
+        line = v['hook_line'] if v['verdict'] == 'fix' else writer[rid]['hook_line']
+        magnet_line = state[rid]['magnet_line']
+        check(f'{rid}: email 1 = the frame, the final hook line, the magnet line word for word',
+              row['email_1'], f'Hi {{{{first_name}}}},\n\n{line} {magnet_line}\n\nBest,\nLuka')
+        check(f'{rid}: the pair is the one prepare chose', (row['hook_id'], row['magnet_id']), S['pairs'][rid])
+        lines[rid] = line
+    S.update(verified_path=vi['verified_path'], hook_lines=lines, verifier=verifier)
+
+
+def render(attio, provider, email_vars, batch):
+    led = Ledger('ingest', REVIEW_REASONS, REVIEW_FLAGS)
+    started = now_iso()
+    result = review.render(S['routing'], attio, provider, led, email_vars=email_vars, batch=batch)
+    # The applied review report, as `review run` persists it (tmp dir only):
+    # dispatch and approve_drafts read `rendered_ids` from the newest one.
+    path, rep = write_report(tool='ingest', label=f'{batch}-review', ledger=led, started=started, ended=now_iso(),
+                             applied=True, extra={'review': result}, directory=S['reports'])
+    return result, rep, path
+
+
+def expected_email(rid: str) -> dict:
+    """The §3.10 send_vars and §3.9 review_email for one verified person,
+    built here from the fixtures and the sheet copy (not from the code under
+    test): frame, final hook line, magnet line, greeting name, short firm."""
+    cfg, (h, m) = S['cfg'], S['pairs'][rid]
+    hook, magnet, p = cfg.hook(h), cfg.magnet(m), person_of(rid)
+    short = short_of(p['account_id'])
+    fill = {'{{first_name}}': p['first'], '{{company}}': short}
+
+    def filled(text):
+        for k, v in fill.items():
+            text = text.replace(k, v)
+        return text
+    email_1 = f"Hi {p['first']},\n\n{S['hook_lines'][rid]} {filled(magnet.copy)}\n\nBest,\nLuka"
+    camp = W['campaigns'][p['level']]
+    sv = {'_campaign': camp['name'], '_hook_id': h, '_magnet_id': m, '_config_version': cfg.version, '_batch': B,
+          'subject_1': filled(hook.subject), 'email_1': email_1,
+          'email_2': filled(magnet.email_2), 'email_3': filled(magnet.email_3)}
+    v = S['verifier'][rid]
+    note = v['verdict'] + ': ' + '; '.join(v['reasons'])
+    label = f'{hook.id} {hook.name} x {magnet.id} {magnet.name}'
+    text = f"Campaign: {camp['name']}\nPair: {label}\nVerifier: {note}\n\nSubject: {sv['subject_1']}\n\n{email_1}"
+    return {'send_vars': sv, 'review_email': text}
+
+
+def check_4_review_render() -> None:
+    S['reports'] = os.path.join(S['tmp'], 'reports')
+    attio = ChainAttio(attio_people(), attio_companies(), attio_enrollments(), dry_run=False)
+    provider = ChainSmartlead(provider_campaigns(), dry_run=True)
+    S.update(attio=attio, provider_campaigns=provider_campaigns())
+    S['routing'] = routing_for(S['plan'], attio)
+    email_vars, batch = review.load_email_vars([S['verified_path']])
+    check('the --vars file names the batch', batch, B)
+    result, rep, path = render(attio, provider, email_vars, batch)
+    check('render balanced', rep['balanced'], True)
+    stopped = {s['id']: s['reason'] for st in rep['stages'] for s in st['stopped']}
+    check('the 3 the verifier stopped have no email 1 to render', stopped, {
+        'p-harbor-l3': 'review:no_email1', 'p-bluehill-l2': 'review:no_email1', 'p-dover-l2': 'review:no_email1'})
+    outcomes = {r['record_id']: r['outcome'] for r in result['renders']}
+    pod = W['podcast']['record_id']
+    check('5 per-lead renders and the podcast pick, every one written', outcomes, {
+        **{rid: 'rendered' for rid in S['hook_lines']}, pod: 'reset_to_draft'})
+    for rid in sorted(S['hook_lines']):
+        rec = attio.record('people', rid)
+        want = expected_email(rid)
+        sv = json.loads(Attio.value(rec, 'send_vars'))
+        check(f'{rid}: send_vars keys are exactly the F13.1 nine', sorted(sv),
+              ['_batch', '_campaign', '_config_version', '_hook_id', '_magnet_id', 'email_1', 'email_2', 'email_3',
+               'subject_1'])
+        check(f'{rid}: the §3.10 send_vars', sv, want['send_vars'])
+        check(f'{rid}: the §3.9 review_email', Attio.value(rec, 'review_email'), want['review_email'])
+        check(f'{rid}: hook_status draft', Attio.value(rec, 'hook_status'), 'draft')
+        check(f'{rid}: the review_email parses back to the subject and email 1',
+              ss.parse_review_email(Attio.value(rec, 'review_email')),
+              (want['send_vars']['subject_1'], want['send_vars']['email_1']))
+        expect(f'{rid}: no _expires_at, no braces left', '_expires_at' not in sv and '{{' not in json.dumps(sv), sv)
+    check(f'{TRIED}: rendered with magnet 91, never 90',
+          json.loads(Attio.value(attio.record('people', TRIED), 'send_vars'))['_magnet_id'], '91')
+    S['render_result'] = result
+
+
+# Luka's edit of one draft in Attio's "To approve" view: his own subject and
+# hook line (with &, < and > in it, so the HTML step has something to escape).
+EDIT_SUBJECT = 'leasing calls at Atrium'
+EDIT_LINE = 'Luka here: I run Nairon & we pick up leasing calls <after 6pm> for teams like Atrium.'
+
+
+def check_5_edit_and_approve() -> None:
+    attio = S['attio']
+    rec = attio.record('people', EDITED)
+    before_sv = Attio.value(rec, 'send_vars')
+    draft = Attio.value(rec, 'review_email')
+    head, body = draft.split('\n\nSubject: ', 1)
+    old_subject, old_email = body.split('\n\n', 1)
+    new_email = old_email.replace(S['hook_lines'][EDITED], EDIT_LINE)
+    expect('the edit replaced the hook line', new_email != old_email)
+    edited = f'{head}\n\nSubject: {EDIT_SUBJECT}\n\n{new_email}'
+    attio.merge('people', EDITED, {'review_email': edited})
+    check('review.luka_edited sees his edit', review.luka_edited(edited, json.loads(before_sv)), True)
+    # A re-render of the same batch keeps his words (luka_edit_kept) and leaves the rest as they were.
+    email_vars, batch = review.load_email_vars([S['verified_path']])
+    result, rep, path = render(attio, ChainSmartlead(provider_campaigns(), dry_run=True), email_vars, batch)
+    outcomes = {r['record_id']: r['outcome'] for r in result['renders']}
+    check('re-render: his edit kept, every other draft unchanged', outcomes, {
+        **{rid: 'unchanged' for rid in S['hook_lines']}, EDITED: 'luka_edit_kept', W['podcast']['record_id']: 'unchanged'})
+    check('re-render flags review:luka_edit_kept', [(f['id'], f['reason']) for st in rep['stages']
+                                                    for f in st['flags'] if f['reason'] == 'review:luka_edit_kept'],
+          [(EDITED, 'review:luka_edit_kept')])
+    check('his review_email and the send_vars are untouched by the re-render',
+          (Attio.value(attio.record('people', EDITED), 'review_email'),
+           Attio.value(attio.record('people', EDITED), 'send_vars')), (edited, before_sv))
+    # Luka says "approved": approve_drafts.decide on the batch's newest review report, then its flip.
+    ad = load_approve_drafts()
+    rpath, rdoc, problem = ss.review_report(B, directory=S['reports'])
+    check('the newest applied review report is the re-render', (rpath, problem), (path, None))
+    email_ids = [p['record_id'] for p in S['plan']['picks'] if p['channel'] == 'Email']
+    dec = ad.decide(B, S['plan'], attio.by_ids('people', email_ids), review=(rpath, rdoc, problem))
+    want_flip = sorted(list(S['hook_lines']) + [W['podcast']['record_id']])
+    check('approve: every fresh draft flips (the 5 per-lead and the podcast pick); none stale or rejected',
+          (sorted(dec['flip']), sorted(dec['fresh']), dec['stale'], dec['rejected']),
+          (want_flip, sorted(S['hook_lines']), [], []))
+    for rid in dec['flip']:
+        attio.merge('people', rid, {dispatch.HOOK_STATUS: dispatch.APPROVED})
+    after = attio.by_ids('people', email_ids)
+    check('read-back: those 6 approved, the 3 stopped ones untouched',
+          {rid: Attio.value(after[rid], dispatch.HOOK_STATUS) for rid in email_ids},
+          {**{rid: 'approved' for rid in want_flip}, 'p-harbor-l3': None, 'p-bluehill-l2': None, 'p-dover-l2': None})
+    check('approved keeps his words', Attio.value(after[EDITED], 'review_email'), edited)
+    S['rendered_ids'] = ss.rendered_ids(rdoc)
+    S['approved_text'] = {rid: (EDIT_SUBJECT, new_email) if rid == EDITED else
+                          (expected_email(rid)['send_vars']['subject_1'], expected_email(rid)['send_vars']['email_1'])
+                          for rid in S['hook_lines']}
