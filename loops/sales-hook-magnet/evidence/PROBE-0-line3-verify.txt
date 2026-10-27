@@ -1,0 +1,16 @@
+VERIFY PROBE-0 line 3 (treg) · verifier verify-ds1b (not worker W0) · at 2026-10-27T14:10:40Z
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub-live && git show origin/main:loops/sales-hook-magnet/evidence/PROBE-0.md | cat -n | sed -n 3,4p ; ls -l tools/research/fixtures/hiring/live-2026-10-26/ ; git ls-tree --name-only origin/main tools/research/fixtures/hiring/live-2026-10-26/ ; python3 -c "import json; d='tools/research/fixtures/hiring/live-2026-10-26/'; a=json.load(open(d+'domain-to-linkedin-greystar.json')); print('domain-to-linkedin: found',a['found'],'company_linkedin_url',a['company_linkedin_url']); b=json.load(open(d+'blitz-jobs-company-greystar.json')); r=b['results']; print('blitz jobs.company: results',len(r),'total_results',b['total_results'],'results_length',b.get('results_length'),'leas-in-title',sum('leas' in (x.get('title') or '').lower() for x in r),'greystar-company',sum('greystar' in (x.get('company_name') or '').lower() for x in r)); c=json.load(open(d+'indeed-search-greystar.json')); rows=c['rows']; print('indeed: rows',len(rows),'leas-in-title',sum('leas' in (x.get('title') or '').lower() for x in rows),'greystar-company',sum('greystar' in (x.get('company') or '').lower() for x in rows),'leas+greystar',sum('leas' in (x.get('title') or '').lower() and 'greystar' in (x.get('company') or '').lower() for x in rows))"
+exit: 0
+output:
+     3	2. PASS · InboxKit reply 1a17973dbece3316 at 18:23:18 -> Smartlead REPLY row 18:23:18, webhook marker 18:24:04; `dev_relay --once ...` -> relayed {...}.
+     4	3. PASS · treg: domain-to-linkedin greystar.com 200 (linkedin.com/company/greystar), blitzapi.jobs.company 200 (5 leasing rows of 9), crawl4ai.indeed.search.jobs 200 (10 Greystar leasing rows); spend $0.003615 (one aborted re-run included). Raw bodies: tools/research/fixtures/hiring/live-2026-10-26/.
+total 40
+-rw-r--r--@ 1 lukaeric  staff  4438 Oct 26 17:57 blitz-jobs-company-greystar.json
+-rw-r--r--@ 1 lukaeric  staff  1120 Oct 26 17:57 domain-to-linkedin-greystar.json
+-rw-r--r--@ 1 lukaeric  staff  6878 Oct 26 17:58 indeed-search-greystar.json
+tools/research/fixtures/hiring/live-2026-10-26/blitz-jobs-company-greystar.json
+tools/research/fixtures/hiring/live-2026-10-26/domain-to-linkedin-greystar.json
+tools/research/fixtures/hiring/live-2026-10-26/indeed-search-greystar.json
+domain-to-linkedin: found True company_linkedin_url https://www.linkedin.com/company/greystar
+blitz jobs.company: results 5 total_results 9 results_length 5 leas-in-title 5 greystar-company 5
+indeed: rows 10 leas-in-title 10 greystar-company 10 leas+greystar 10
