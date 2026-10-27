@@ -2632,8 +2632,9 @@ def _create_canary_person(attio, *, seed: str, level: str, company_id: str) -> s
     create (Attio people emails are unique). Value shapes mirror
     `write.Writer.write_person`. `None` on any failure."""
     from .attio import Attio
-    if not canary.is_e2e(seed):
-        raise ValueError(f"refusing to create a canary person at a non-e2e address {seed!r}")
+    if not canary_person_address_ok(seed):
+        raise ValueError(f"refusing to create an Attio person at {seed!r}: only +e2e-s<k>- "
+                         f"canary addresses; seeds are never Attio people")
     existing = _find_person_by_email(attio, seed)
     if existing:
         return existing
@@ -3034,41 +3035,107 @@ def exercise_plan_facts_doc(today: date, *, account_id: str, domain: str, run_id
                      row("hiring_posted", posted_at)]}
 
 
+_CANARY_PERSON_TAG_RE = re.compile(r"\+e2e-s\d-")
+
+
+def canary_person_address_ok(email: str) -> bool:
+    """PURE: True only for a CANARY address (`+e2e-s1-…`, `+e2e-s2-…`,
+    `+e2e-s3-…`, CONTEXT.md §3.14/§5.3), the only addresses that may become
+    Attio people. Seeds (`+e2e-d…`, `+e2e-probe…`, `+e2e-ra-…`) are never
+    Attio people (F22.13): a dev send to an Attio person's address reaches
+    the prod reply agent, and render-test refuses an Attio person."""
+    return canary.is_e2e(email) and bool(_CANARY_PERSON_TAG_RE.search(str(email or "").lower()))
+
+
+def exercise_canary_address(stage: str, level: str, pair_key: str) -> str:
+    """The exerciser's canary person for one pair: `+e2e-s<k>-<lvl>-<pair>`."""
+    return f"lukaeric+e2e-s{stage[-1]}-{level.lower()}-{pair_key.lower()}@naironapp.com"
+
+
+def exercise_seed_address(stage: str, level: str, pair_key: str) -> str:
+    """The render-test seed inbox for one pair: `+e2e-d<k>-<lvl>-<pair>`
+    (CONTEXT.md §5.3 "per pair"). Never an Attio person."""
+    return f"lukaeric+e2e-d{stage[-1]}-{level.lower()}-{pair_key.lower()}@naironapp.com"
+
+
 def exercise_plan_picks(pairs: list[tuple[str, str]], *, account_id: str,
-                        people_by_pair: dict[str, dict]) -> list[dict]:
-    """PURE: one pick per Live pair (CONTEXT.md §3.14 "exercise-plan":
-    "one canary person per Live pair ... each pick carries pin_pair"),
-    the matching canary person's own record id/email/campaign id
-    (`people_by_pair`, built by the caller since creating a person is a
-    real Attio write, never something a pure function does), levels
-    spread across the 4 slots so every one of the pair's eligible
-    levels is exercised, never just one. A pair with no matching
-    person yet (creation failed) still gets a pick -- `record_id`/
-    `email` blank -- so the caller can report it rather than silently
-    dropping a Live pair from the plan."""
+                        people_by_pair: dict[str, dict],
+                        row_by_name: dict[str, int]) -> list[dict]:
+    """PURE: one pick per Live pair (CONTEXT.md §3.14 "exercise-plan": "one
+    canary person per Live pair ... each pick carries pin_pair"), in the
+    real final-plan pick shape: `channel` Email, `use_case` magnet,
+    `campaign_row` the int row index the plan's `allocation.groups[].rows`
+    carry (`row_by_name`), `campaign_ids`, `lane`, `level`, `persona`.
+    Levels spread across the 4 slots. A pair with no canary person yet
+    still gets a pick (blank `record_id`/`email`), never silently dropped."""
     picks = []
     for i, (hook_id, magnet_id) in enumerate(pairs):
         level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
         pair_key = f"{hook_id}x{magnet_id}"
         person = people_by_pair.get(pair_key) or {}
+        name = _campaign_name_for_level(level)
         picks.append({"record_id": person.get("record_id", ""), "account_id": account_id,
-                     "lane": "sales", "level": level, "email": person.get("email", ""),
-                     "campaign_row": _campaign_name_for_level(level),
-                     "campaign_ids": [person.get("campaign_id", "")], "pin_pair": pair_key})
+                      "email": person.get("email", ""), "verification": "Verified",
+                      "level": level, "persona": _CANARY_PERSONA.get(level, ""),
+                      "slice": f"e2e-canary-{level.lower()}", "lane": "sales", "channel": "Email",
+                      "campaign_row": row_by_name.get(name),
+                      "campaign_ids": [person.get("campaign_id", "")],
+                      "use_case": "magnet", "use_cases": ["magnet"],
+                      "company_domain": _CANARY_DOMAIN, "pin_pair": pair_key})
     return picks
 
 
 def exercise_plan_final_plan_doc(*, account_id: str, domain: str, facts_path: str,
-                                 picks: list[dict]) -> dict:
+                                 picks: list[dict], row_by_name: dict[str, int]) -> dict:
     """PURE: the synthetic final plan, in the real `<date>-<batch>-final-
-    plan.json` shape (`tools/planner/batch_index.py`'s own selftest
-    fixture: `accounts`/`facts_paths`/`picks`/`allocation`). One canary
-    account; `facts_paths` points at the facts fixture the SAME run
-    writes alongside it."""
+    plan.json` shape (`accounts`/`facts_paths`/`picks`/`allocation`). One
+    canary account; `allocation.groups[].rows` carries `{row, name,
+    status}` for every campaign row a pick names, so `campaign_row`
+    resolves to the magnet campaign name the way every reader resolves
+    it (`per_lead_picks_for_batch`, `approve_drafts.is_per_lead_pick`)."""
+    groups = []
+    for name, row in sorted(row_by_name.items(), key=lambda kv: kv[1]):
+        n = sum(1 for p in picks if p.get("campaign_row") == row)
+        if not n:
+            continue
+        level = next((lv for lv in LEVELS_IN_ORDER if _campaign_name_for_level(lv) == name), "")
+        groups.append({"persona": _CANARY_PERSONA.get(level, ""), "row_ids": [row],
+                       "size": "11-50", "rows": [{"row": row, "name": name, "status": "Live",
+                                                  "quota": n, "assigned": n}]})
     return {"accounts": [{"record_id": account_id, "name": canary.CANARY_COMPANY_NAME,
                           "domain": domain, "employee_range": "11-50"}],
-           "facts_paths": [facts_path], "picks": picks,
-           "allocation": {"groups": [], "walk": {}}}
+            "facts_paths": [facts_path], "picks": picks,
+            "allocation": {"groups": groups, "walk": {}}}
+
+
+def _campaign_sheet_rows() -> dict[str, int]:
+    """`{name: sheet row number}` off the planner Campaigns tab (row 1 is
+    the header), the number a final plan's `campaign_row` carries. `{}`
+    when the tab can't be read."""
+    try:
+        grid = _sheet_client(argparse.Namespace(apply=False)).get(f"'{CAMPAIGNS_TAB}'!A1:Z300")
+    except Exception:
+        return {}
+    if not grid:
+        return {}
+    idx = header_index(grid[0])
+    if "name" not in idx:
+        return {}
+    return {_cell(r, idx, "name").strip(): n for n, r in enumerate(grid[1:], start=2)
+            if _cell(r, idx, "name").strip()}
+
+
+def _run_email1_prepare(label: str) -> tuple[int, str]:
+    """`python3 -m tools.research email1 prepare --batch <label>` (W3's
+    module) as a subprocess; `(returncode, output)`, `(-1, <why>)` when it
+    cannot run. The seam `--selftest` always replaces (never a process)."""
+    import subprocess
+    try:
+        proc = subprocess.run([sys.executable, "-m", "tools.research", "email1", "prepare",
+                               "--batch", label], capture_output=True, text=True, timeout=60)
+    except Exception as e:
+        return -1, f"{type(e).__name__}: {e}"
+    return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
 
 def cmd_exercise_plan(args) -> int:
@@ -3078,70 +3145,87 @@ def cmd_exercise_plan(args) -> int:
     pairs = exercise_plan_pairs(args.stage, live_pairs)
     missing = exercise_plan_not_exercised(args.stage, live_pairs)
     print(f"exercise-plan --stage {args.stage}: label {label}")
-    for hook_id, magnet_id in pairs:
+    plan_rows = []
+    for i, (hook_id, magnet_id) in enumerate(pairs):
+        level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
         pair_key = f"{hook_id}x{magnet_id}"
-        print(f"  {pair_key}: pin_pair={pair_key} -> seed +e2e-d{args.stage[-1]}-{pair_key.lower()}")
+        plan_rows.append((pair_key, level, exercise_canary_address(args.stage, level, pair_key),
+                          exercise_seed_address(args.stage, level, pair_key)))
+    for pair_key, level, person_addr, seed in plan_rows:
+        print(f"  {pair_key}: pin_pair={pair_key} {level} -> canary {person_addr} · "
+              f"render-test seed {seed}")
     for hook_id, magnet_id in missing:
         print(f"  {hook_id}x{magnet_id}: not exercised (not Live right now)", file=sys.stderr)
     if not pairs:
         print(f"REFUSED: no Live pair for stage {args.stage} could be resolved "
-             f"(outreach copy config unreadable, or nothing Live yet)", file=sys.stderr)
+              f"(outreach copy config unreadable, or nothing Live yet)", file=sys.stderr)
         return 2
+    for _pair_key, _level, person_addr, seed in plan_rows:
+        # Never an Attio person at a seed address (F22.13).
+        if not canary_person_address_ok(person_addr) or canary_person_address_ok(seed):
+            print(f"REFUSED: {person_addr} is not a +e2e-s… canary address (seeds are never "
+                  f"Attio people)", file=sys.stderr)
+            return 2
     if not args.apply:
-        print(f"DRY RUN: would write the synthetic final plan/routing/facts fixture under "
-             f"{label}, run email1 prepare --batch {label}, then the writer, verifier, render "
-             f"(canaries only), a render-test to a +e2e-d{args.stage[-1]}-… seed and a reply, "
-             f"per pair")
+        print(f"DRY RUN: nothing written. With --apply: create the canary people above under "
+              f"{canary.CANARY_COMPANY_NAME}, write the synthetic final plan/routing/facts "
+              f"fixture under {label}, run email1 prepare --batch {label}; then the writer, "
+              f"verifier, render (canaries only), a render-test to each pair's +e2e-d… seed and "
+              f"a reply")
         return 0
 
     # ---- the in-scope part: one canary person per Live pair, the
     # synthetic final plan/facts/routing fixtures, and the one deterministic
     # pipeline step (`email1 prepare --batch <label>`) this CLI can itself
     # attempt. The writer, verifier, render, render-test and reply steps
-    # that follow are each a live subagent call this stdlib module never
-    # makes on its own; they are named, never silently skipped as done.
+    # that follow are live subagent calls this stdlib module never makes.
     attio = _attio_client(apply=True)
     try:
         company_id = _ensure_canary_company(attio)
     except Exception as e:
         print(f"REFUSED: could not resolve the canary company ({type(e).__name__}: {e})",
-             file=sys.stderr)
+              file=sys.stderr)
         return 2
     if not company_id:
         print("REFUSED: could not resolve the canary company", file=sys.stderr)
         return 2
     cids_by_name = _campaign_ids("prod")
+    sheet_rows = _campaign_sheet_rows()
+    row_by_name = {name: sheet_rows.get(name) or (i + 1)
+                   for i, name in enumerate(PROD_CAMPAIGN_NAMES)}
+    if any(name not in sheet_rows for name in PROD_CAMPAIGN_NAMES):
+        print("  note: a magnet row is not on the Campaigns tab yet; the plan numbers it by "
+              "position (1-4), consistent inside the plan", file=sys.stderr)
     people_by_pair: dict[str, dict] = {}
-    for i, (hook_id, magnet_id) in enumerate(pairs):
-        level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
-        pair_key = f"{hook_id}x{magnet_id}"
-        seed = f"lukaeric+e2e-d{args.stage[-1]}-{pair_key.lower()}@naironapp.com"
+    for pair_key, level, person_addr, _seed in plan_rows:
         try:
-            person_id = _create_canary_person(attio, seed=seed, level=level, company_id=company_id)
+            person_id = _create_canary_person(attio, seed=person_addr, level=level,
+                                              company_id=company_id)
         except Exception as e:
             person_id = None
             print(f"  {pair_key}: could not create the canary person ({type(e).__name__}: {e})",
-                 file=sys.stderr)
-        campaign_id = cids_by_name.get(_campaign_name_for_level(level), "")
-        people_by_pair[pair_key] = {"record_id": person_id or "", "email": seed,
-                                    "campaign_id": campaign_id}
-        print(f"  {pair_key}: {'created' if person_id else 'FAILED to create'} {seed} "
-             f"({person_id or '-'})")
+                  file=sys.stderr)
+        people_by_pair[pair_key] = {"record_id": person_id or "", "email": person_addr,
+                                    "campaign_id": cids_by_name.get(
+                                        _campaign_name_for_level(level), "")}
+        print(f"  {pair_key}: {'canary' if person_id else 'FAILED to create'} {person_addr} "
+              f"({person_id or '-'})")
 
     today = date.today()
     date_str = today.isoformat()
-    domain = "e2e-canary.naironai.com"
-    picks = exercise_plan_picks(pairs, account_id=company_id, people_by_pair=people_by_pair)
+    picks = exercise_plan_picks(pairs, account_id=company_id, people_by_pair=people_by_pair,
+                                row_by_name=row_by_name)
     facts_rel = f"tools/research/runs/{date_str}-{label}-facts.json"
     facts_abs = os.path.join(_research_runs_dir(), f"{date_str}-{label}-facts.json")
     plan_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-final-plan.json")
     routing_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-routing.json")
-    facts_doc = exercise_plan_facts_doc(today, account_id=company_id, domain=domain,
-                                       run_id=f"{date_str}-{label}-facts")
-    plan_doc = exercise_plan_final_plan_doc(account_id=company_id, domain=domain,
-                                            facts_path=facts_rel, picks=picks)
+    facts_doc = exercise_plan_facts_doc(today, account_id=company_id, domain=_CANARY_DOMAIN,
+                                        run_id=f"{date_str}-{label}-facts")
+    plan_doc = exercise_plan_final_plan_doc(account_id=company_id, domain=_CANARY_DOMAIN,
+                                            facts_path=facts_rel, picks=picks,
+                                            row_by_name=row_by_name)
     routing_doc = {"person_campaign": {p["record_id"]: p["campaign_ids"][0] for p in picks
-                                      if p.get("record_id") and (p.get("campaign_ids") or [""])[0]}}
+                                       if p.get("record_id") and (p.get("campaign_ids") or [""])[0]}}
     try:
         for path, doc in ((facts_abs, facts_doc), (plan_abs, plan_doc), (routing_abs, routing_doc)):
             os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -3149,34 +3233,22 @@ def cmd_exercise_plan(args) -> int:
                 json.dump(doc, f, indent=1)
     except OSError as e:
         print(f"REFUSED: could not write the plan/facts/routing fixture ({type(e).__name__}: {e})",
-             file=sys.stderr)
+              file=sys.stderr)
         return 2
     print(f"{label}: wrote the final plan ({plan_abs}), facts ({facts_abs}) and routing "
-         f"({routing_abs}) fixtures; {len(picks)} pick(s), listing_days="
-         f"{exercise_plan_listing_days()}, hiring posted "
-         f"{(today - timedelta(days=3)).isoformat()} titled {exercise_plan_hiring_title()!r}")
-
-    # `email1 prepare --batch <label>`: W3's module (tools.research.email1),
-    # not merged into this wave's base. Best-effort, exactly like
-    # `_canary_dry_dispatch`'s own subprocess seam: a module that isn't
-    # there yet is reported plainly, never silently "succeeded".
-    import subprocess
-    try:
-        proc = subprocess.run([sys.executable, "-m", "tools.research", "email1", "prepare",
-                              "--batch", label], capture_output=True, text=True, timeout=30)
-        ok = proc.returncode == 0
-        print(f"  email1 prepare --batch {label}: {'ok' if ok else 'FAILED'} (rc={proc.returncode})")
-        if not ok:
-            tail = [ln for ln in (proc.stderr or proc.stdout or "").splitlines() if ln.strip()][-1:]
-            if tail:
-                print(f"    {tail[0]}", file=sys.stderr)
-    except Exception as e:
-        print(f"  email1 prepare --batch {label}: could not run ({type(e).__name__}: {e})",
-             file=sys.stderr)
-    print(f"  remaining (needs the live writer/verifier subagents, run by hand or by the "
-         f"loop, never by this CLI alone): the real writer, verifier, render (canaries "
-         f"only), a render-test to a +e2e-d{args.stage[-1]}-… seed, and a reply")
-    return 0
+          f"({routing_abs}) fixtures; {len(picks)} pick(s), listing_days="
+          f"{exercise_plan_listing_days()}, hiring posted "
+          f"{(today - timedelta(days=3)).isoformat()} titled {exercise_plan_hiring_title()!r}")
+    rc, out = _run_email1_prepare(label)
+    print(f"  email1 prepare --batch {label}: {'ok' if rc == 0 else 'FAILED'} (rc={rc})")
+    if rc != 0:
+        tail = [ln for ln in (out or "").splitlines() if ln.strip()][-1:]
+        if tail:
+            print(f"    {tail[0]}", file=sys.stderr)
+    print(f"  remaining (live writer/verifier subagents, run by hand or by the loop, never by "
+          f"this CLI alone): the real writer, verifier, render (canaries only), a render-test "
+          f"to each pair's +e2e-d{args.stage[-1]}-… seed above, and a reply")
+    return 0 if rc == 0 else 1
 
 
 # --------------------------------------------------------------------- selftest
@@ -5113,7 +5185,14 @@ def selftest() -> list[str]:
                      _OCPair(hook_id="H91", magnet_id="91", levels=("L1", "L2", "L3", "L4"),
                              always=False)]
     real_load_cfg_ep = _load_outreach_copy_config
+    real_attio_client_ep = _attio_client
+    ep_dry_attio_calls: list = []
+
+    def _ep_dry_attio(**k):
+        ep_dry_attio_calls.append(k)
+        return _FakeAttio()
     globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(full_s1_pairs)
+    globals()["_attio_client"] = _ep_dry_attio
     try:
         buf_ep = io.StringIO()
         with _ctx.redirect_stdout(buf_ep), _ctx.redirect_stderr(buf_ep):
@@ -5121,8 +5200,31 @@ def selftest() -> list[str]:
         out_ep = buf_ep.getvalue()
     finally:
         globals()["_load_outreach_copy_config"] = real_load_cfg_ep
+        globals()["_attio_client"] = real_attio_client_ep
     check("cmd_exercise_plan --stage s1 dry: all 4 Live pairs listed under label e2e-s1-x, exit 0",
           (rc_ep, "label e2e-s1-x" in out_ep, out_ep.count("pin_pair=")), (0, True, 4))
+    check("cmd_exercise_plan dry: never builds an Attio client at all (the dry gate; F26.4 "
+          "mutation-check target, independent of whether ATTIO_API_KEY is set)",
+          ep_dry_attio_calls, [])
+    check("cmd_exercise_plan dry: prints each pair's canary as +e2e-s1-… and its render-test "
+          "seed as +e2e-d1-…",
+          ("canary lukaeric+e2e-s1-l4-h90x90@naironapp.com · render-test seed "
+           "lukaeric+e2e-d1-l4-h90x90@naironapp.com" in out_ep), True)
+    check("canary_person_address_ok: +e2e-s<k>- canaries yes; +e2e-d seeds, probes, W6 "
+          "fixture leads and real people no (F22.13: seeds are never Attio people)",
+          [canary_person_address_ok(a) for a in (
+              "lukaeric+e2e-s1-l4-h90x90@naironapp.com", canary_seed_address("s2", level="L2"),
+              "lukaeric+e2e-d1-l4-h90x90@naironapp.com", "lukaeric+e2e-probe1@naironapp.com",
+              "lukaeric+e2e-ra-l4@naironapp.com", "pat@acmepm.com")],
+          [True, True, False, False, False, False])
+    seed_refused = None
+    try:
+        _create_canary_person(_FakeAttio(), seed="lukaeric+e2e-d1-l4-h90x90@naironapp.com",
+                              level="L4", company_id="co")
+    except ValueError as e:
+        seed_refused = str(e)
+    check("_create_canary_person: refuses a +e2e-d seed address before any Attio call",
+          bool(seed_refused) and "seeds are never Attio people" in seed_refused, True)
 
     globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise([])
     try:
@@ -5150,83 +5252,101 @@ def selftest() -> list[str]:
          "title_has (F22.10, F26.4 mutation-check target)",
           (facts_by_name_ep["hiring_posted"]["value"], facts_by_name_ep["hiring_title"]["value"]),
           ("2026-10-24", "Leasing Agent"))
+    rows_ep = {n: 40 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
     picks_ep = exercise_plan_picks([("H90", "90"), ("H91", "91")], account_id="co-ep",
                                    people_by_pair={"H90x90": {"record_id": "p1", "email": "a@x",
-                                                             "campaign_id": "c1"}})
+                                                             "campaign_id": "c1"}},
+                                   row_by_name=rows_ep)
     check("exercise_plan_picks: every pick carries pin_pair (CONTEXT.md §3.14 'each pick "
          "carries pin_pair')",
           [p["pin_pair"] for p in picks_ep], ["H90x90", "H91x91"])
+    check("exercise_plan_picks: the real final-plan pick shape: channel Email, use_case "
+          "magnet, campaign_row the INT row index",
+          [(p["channel"], p["use_case"], p["campaign_row"]) for p in picks_ep],
+          [("Email", "magnet", 40), ("Email", "magnet", 41)])
     check("exercise_plan_picks: a pair with no canary person yet still gets a pick, never "
          "silently dropped",
           (picks_ep[1]["record_id"], picks_ep[1]["email"]), ("", ""))
     plan_doc_ep = exercise_plan_final_plan_doc(account_id="co-ep", domain="d",
-                                               facts_path="f.json", picks=picks_ep)
+                                               facts_path="f.json", picks=picks_ep,
+                                               row_by_name=rows_ep)
     check("exercise_plan_final_plan_doc: the real batch_index.py shape (accounts/facts_paths/"
-         "picks/allocation)",
-          set(plan_doc_ep), {"accounts", "facts_paths", "picks", "allocation"})
+         "picks/allocation) with allocation.groups[].rows naming each pick's row",
+          (set(plan_doc_ep), sorted(r["row"] for g in plan_doc_ep["allocation"]["groups"]
+                                    for r in g["rows"])),
+          ({"accounts", "facts_paths", "picks", "allocation"}, [40, 41]))
 
     # ---- cmd_exercise_plan --apply end to end: a tempdir stands in for
-    # tools/planner/runs and tools/research/runs (selftest must never
-    # write into the real repo tree), and the canary person/company
-    # creation is mocked (never a real Attio write).
+    # tools/planner/runs and tools/research/runs, a recording fake Attio
+    # for Attio, a fake for email1 prepare (never a process).
     import tempfile as _tmp_ep
     ep_tmp = _tmp_ep.mkdtemp(prefix="exercise-plan-selftest-")
-    real_ep = (_load_outreach_copy_config, _attio_client, _ensure_canary_company,
-              _create_canary_person, _campaign_ids, _planner_runs_dir, _research_runs_dir)
-    ep_created_people: list[dict] = []
+    real_ep = (_load_outreach_copy_config, _attio_client, _campaign_ids, _planner_runs_dir,
+               _research_runs_dir, _run_email1_prepare, _campaign_sheet_rows)
+    ep_attio = _FakeAttio()
+    ep_attio_calls: list = []
+    ep_prepare_calls: list = []
     globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(full_s1_pairs)
-    globals()["_attio_client"] = lambda **k: object()
-    globals()["_ensure_canary_company"] = lambda attio: "co-ep-live"
+    globals()["_attio_client"] = lambda **k: (ep_attio_calls.append(k), ep_attio)[1]
     globals()["_campaign_ids"] = lambda env: {n: f"cid-{i}" for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+    globals()["_campaign_sheet_rows"] = lambda: {n: 30 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
     globals()["_planner_runs_dir"] = lambda: os.path.join(ep_tmp, "planner-runs")
     globals()["_research_runs_dir"] = lambda: os.path.join(ep_tmp, "research-runs")
-
-    def _fake_create_canary_person(attio, *, seed, level, company_id):
-        pid = f"canary-{level.lower()}"
-        ep_created_people.append({"seed": seed, "level": level, "company_id": company_id, "id": pid})
-        return pid
-    globals()["_create_canary_person"] = _fake_create_canary_person
+    globals()["_run_email1_prepare"] = lambda label: (ep_prepare_calls.append(label), (0, "ok"))[1]
     try:
         buf_ep3 = io.StringIO()
         with _ctx.redirect_stdout(buf_ep3), _ctx.redirect_stderr(buf_ep3):
             rc_ep3 = cmd_exercise_plan(argparse.Namespace(stage="s1", apply=True))
         out_ep3 = buf_ep3.getvalue()
+        today_ep = date.today().isoformat()
+        plan_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-final-plan.json")
+        facts_path_ep = os.path.join(ep_tmp, "research-runs", f"{today_ep}-e2e-s1-x-facts.json")
+        routing_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-routing.json")
+        files_ep = all(os.path.exists(p) for p in (plan_path_ep, facts_path_ep, routing_path_ep))
+        roundtrip_ep = per_lead_picks_for_batch("e2e-s1-x")
+        with open(plan_path_ep, encoding="utf-8") as f:
+            written_plan_ep = json.load(f)
+        with open(facts_path_ep, encoding="utf-8") as f:
+            written_facts_ep = json.load(f)
     finally:
         (globals()["_load_outreach_copy_config"], globals()["_attio_client"],
-         globals()["_ensure_canary_company"], globals()["_create_canary_person"],
          globals()["_campaign_ids"], globals()["_planner_runs_dir"],
-         globals()["_research_runs_dir"]) = real_ep
-    today_ep = date.today().isoformat()
-    plan_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-final-plan.json")
-    facts_path_ep = os.path.join(ep_tmp, "research-runs", f"{today_ep}-e2e-s1-x-facts.json")
-    routing_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-routing.json")
-    check("cmd_exercise_plan --apply: creates one canary person per Live pair (F22.10, F26.4 "
-         "mutation-check target: the bug this closes was 'not wired in this build', doing "
-         "nothing on any path)",
-          (rc_ep3, len(ep_created_people)), (0, 4))
+         globals()["_research_runs_dir"], globals()["_run_email1_prepare"],
+         globals()["_campaign_sheet_rows"]) = real_ep
+        import shutil as _shutil_ep
+        _shutil_ep.rmtree(ep_tmp, ignore_errors=True)
+    ep_people = sorted(v["email_addresses"][0] for o, v in ep_attio.creates if o == "people")
+    check("cmd_exercise_plan --apply: creates one canary person per Live pair, each at a "
+          "+e2e-s1-… address, never a +e2e-d seed (F22.10, F22.13)",
+          (rc_ep3, ep_people),
+          (0, sorted(f"lukaeric+e2e-s1-{lv}-{pk}@naironapp.com" for lv, pk in
+                     (("l4", "h90x90"), ("l3", "h90x91"), ("l2", "h91x90"), ("l1", "h91x91")))))
+    check("cmd_exercise_plan --apply: one live Attio client, the canary company created under "
+          "its own name",
+          (ep_attio_calls, [v.get("name") for o, v in ep_attio.creates if o == "companies"]),
+          ([{"apply": True}], [canary.CANARY_COMPANY_NAME]))
     check("cmd_exercise_plan --apply: writes the final plan, facts and routing fixtures under "
-         "e2e-s1-x, never silently skipping them",
-          all(os.path.exists(p) for p in (plan_path_ep, facts_path_ep, routing_path_ep)), True)
-    with open(plan_path_ep, encoding="utf-8") as f:
-        written_plan_ep = json.load(f)
-    check("cmd_exercise_plan --apply: the written final plan's picks all carry pin_pair, one "
-         "per Live pair",
-          sorted(p["pin_pair"] for p in written_plan_ep["picks"]),
-          ["H90x90", "H90x91", "H91x90", "H91x91"])
-    with open(facts_path_ep, encoding="utf-8") as f:
-        written_facts_ep = json.load(f)
+         "e2e-s1-x", files_ep, True)
+    check("cmd_exercise_plan --apply: the written plan round-trips through this module's own "
+          "per_lead_picks_for_batch (Email per-lead picks on the 4 magnet rows)",
+          sorted((p["email"], p["campaign_name"]) for p in roundtrip_ep),
+          sorted((f"lukaeric+e2e-s1-{lv.lower()}-{pk}@naironapp.com", _campaign_name_for_level(lv))
+                 for lv, pk in (("L4", "h90x90"), ("L3", "h90x91"), ("L2", "h91x90"),
+                                ("L1", "h91x91"))))
+    check("cmd_exercise_plan --apply: the written final plan's picks all carry pin_pair and "
+          "the sheet row index",
+          sorted((p["pin_pair"], p["campaign_row"]) for p in written_plan_ep["picks"]),
+          [("H90x90", 30), ("H90x91", 31), ("H91x90", 32), ("H91x91", 33)])
     written_facts_by_name_ep = {r["name"]: r["value"] for r in written_facts_ep["facts"]}
     check("cmd_exercise_plan --apply: the written facts fixture holds the H91-range listing "
          "days and the H92-titled 3-day-old hiring post",
           (written_facts_by_name_ep["listing_days"],
            written_facts_by_name_ep["hiring_title"]),
           ("49", "Leasing Agent"))
-    check("cmd_exercise_plan --apply: reports the email1 prepare attempt plainly (the "
-         "cross-owner tools.research.email1 module isn't merged into this wave's base), "
-         "never a silent claim of success",
-          "email1 prepare --batch e2e-s1-x:" in out_ep3, True)
-    import shutil as _shutil_ep
-    _shutil_ep.rmtree(ep_tmp, ignore_errors=True)
+    check("cmd_exercise_plan --apply: runs email1 prepare --batch e2e-s1-x through its seam "
+          "and reports it",
+          (ep_prepare_calls, "email1 prepare --batch e2e-s1-x: ok" in out_ep3),
+          (["e2e-s1-x"], True))
 
     # ---- unpush --fix (via the fake provider directly, pure-ish)
     fake_provider2 = _FakeProvider()
