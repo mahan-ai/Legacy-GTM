@@ -882,13 +882,24 @@ def test_f16_12_times() -> None:
 
 def test_f16_13_named_times() -> None:
     print("F16.13 · a named time before times_from never books; a later one may; always registered")
-    early = {"kind": "new_time_with_tz", "start_local": "2026-10-08T14:00", "tz": "America/New_York"}
+    # Fri Oct 9 09:00 ET is an OPEN fake Cal.com slot, past the 20 h cutoff
+    # and before times_from (Oct 13): only the times_from guard stops the
+    # booking, so dropping `>= floor` fails this check.
+    early = {"kind": "new_time_with_tz", "start_local": "2026-10-09T09:00", "tz": "America/New_York"}
     t = make(autobook=True)
     r = run(t, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.", booking=early),
-            text="Yes please, Thursday at 2 works")
-    check("Thursday 2pm (before Oct 13): a draft, registered, no Cal.com booking",
+            text="Yes please, Friday at 9am ET works")
+    check("Fri 9am (an open slot before Oct 13): a draft, registered, no Cal.com booking",
           r.get("decision") == "draft" and t.fakes.bookings == []
           and (state(t, L4).get("magnet") or {}).get("status") == "needed")
+    check("the draft notes the time before the magnet's call date",
+          "they named a time before the magnet's call date 2026-10-13: needs Luka" in (r.get("gate") or []))
+    t1 = make(autobook=True)
+    run(t1, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.",
+                                 booking={**early, "start_local": "2026-10-13T10:00"}),
+        text="Yes please, Tuesday Oct 13 at 10am ET works")
+    check("control: the same harness books an open slot on times_from",
+          len(t1.fakes.bookings) == 1)
     late = {"kind": "new_time_with_tz", "start_local": "2026-10-13T10:00", "tz": "America/New_York"}
     lead = dict(dev_fixtures.lookup(L4))
     t2 = make(autobook=True, dev_fixtures=False, crm=fixture_lead_crm(lead))
