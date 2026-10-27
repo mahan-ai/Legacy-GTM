@@ -30,3 +30,10 @@ Wave 1c (wf_bf9ab9d7-28b) W5 smartlead/core | PASS | 20e51c27 (W5a 72a37cf0) | -
 Wave 1 merged into sales-magnet in §7.3 order: W1 e6a2a3fc, W5a 94bc8996, W4 e9f71e95, W5 f43c4efe, W2 82febafb, W7 4a70f35a, W6 7d791332 | test_all --fast at 7d791332: 95 passed, 2 new failed (W1 IAM regex vs escaped deploy.sh quotes), 1 unexplained (test_batch_hooks DRY_ONLY vs W4's dispatch.sh review-report refusal), 14 known; test_all exits 0 on NOT GREEN | seams routed to wave-2 owners W1, W2, W5
 Wave 2 (wf_3cd3b25d-830) W1 ORC-CUR, W2 ORC-CC, W3 WV-1/2, W5 sales_campaigns rest, W6 RA-4b | running | base sales-magnet 7d791332 | TEST-1 moved to wave 3 (needs W3 merged)
 D14 ruling (Luka 2026-10-27T14:08:50Z) | accepted: ~1 h Google paused-lead webhook delay; nothing changes | evidence/approvals.md, decisions.md | BLOCKED on D14 cleared
+Wave 2 (wf_3cd3b25d-830) W6 RA-4b | PASS, retried | 0395eb0f | - (merge waits for W3, W2, W1 per §7.3)
+Wave 2 W1 ORC-CUR | FAIL, retried | ac563a94 | 2 HIGH (per_lead_invalid gate, --rerun gate), email1_tables API seam with W2, F9.6 missing
+Wave 2 W2 ORC-CC | FAIL, retried | bcc01f9c | 1 MEDIUM: v5 LISTING_RULES window wording vs F9
+Wave 2 W3 WV-1/2 | FAIL, retried | 2e030d2c | 2 MEDIUM: F11.9 tests do not prove campaign_id / campaign_name
+Wave 2 W5 sales_campaigns rest | FAIL, retried | 7d5205ed | 3 HIGH (dry canary writes prod Attio; exercise-plan creates Attio people at seed addresses; READBACK miscounts paused) + 6 MEDIUM
+DS1 | CHECKED OFF | 8145a3e4 (evidence F1.*.txt, F14.8.txt, PROBE-0.md; Luka D14 2026-10-27T14:08:50Z) | -
+Wave 2b (wf_0ab26712-aeb) W1 W2 W3 W5 + W0d (F1.2a recorded) | running | - | -
