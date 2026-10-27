@@ -25,6 +25,13 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"; git worktree prune >/dev/null 2>&1 || true' EXIT
 FAKES="$WORK/fakes"
 mkdir -p "$FAKES"
+# deploy-clean.sh's rollback-zip save (step 8) writes to $HOME/gtm-hub-rollback
+# unconditionally, even in a forward (non-rollback) test run, even when there's
+# nothing yet to save (an empty stamp dir). Sandbox HOME for every test
+# invocation below so a test run never litters the real $HOME (verifier
+# finding, 2026-10-27: 25 empty stamp dirs found there).
+export HOME="$WORK/home"
+mkdir -p "$HOME"
 
 # ── the fake aws: a tiny stateful Lambda simulator (Python, one state file
 # per test, path in FAKE_AWS_STATE) ─────────────────────────────────────────
@@ -111,8 +118,27 @@ def main():
 
     functions = state.setdefault("functions", {})
     if op == "get-function-configuration" or op == "get-function":
+        # resolve_switch (deploy-clean.sh) distinguishes "the function
+        # doesn't exist" (ResourceNotFoundException, fine: no live value
+        # yet) from any other read failure (refuse) by grepping stderr, the
+        # same way real ClientErrors read. get-function-configuration must
+        # therefore actually fail like the real API does for a missing
+        # function; get-function (used only for create-vs-update branching,
+        # never for a switch read) keeps its existing lenient 0+None.
+        fail_switch_read_for = set(filter(None, os.environ.get("FAKE_FAIL_GET_CONFIG_FOR", "").split(",")))
+        if op == "get-function-configuration" and fn in fail_switch_read_for:
+            sys.stderr.write(
+                "An error occurred (ThrottlingException) when calling the "
+                "GetFunctionConfiguration operation (reached max retries): Rate exceeded\n")
+            return 1
         rec = functions.get(fn)
         if rec is None:
+            if op == "get-function-configuration":
+                sys.stderr.write(
+                    "An error occurred (ResourceNotFoundException) when calling the "
+                    f"GetFunctionConfiguration operation: Function not found: "
+                    f"arn:aws:lambda:us-east-1:111111111111:function:{fn}\n")
+                return 1
             emit(None if output == "text" else {}); return 0
         root = {"Configuration": rec} if op == "get-function" else rec
         if op == "get-function":

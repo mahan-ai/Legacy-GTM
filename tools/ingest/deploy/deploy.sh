@@ -191,6 +191,14 @@ else
   OWN_GTM_ZIP=0
 fi
 rm -f "$GTM_ZIP"
+# Only clean up GTM_ZIP on exit when THIS script made it. deploy-clean.sh
+# pre-sets and exports GTM_ZIP (OWN_GTM_ZIP=0 here) so it can hash the exact
+# shipped file after this script returns for its post-check — deleting it
+# in this script's trap would pull the file out from under that check
+# every forward prod deploy (verifier finding, 2026-10-27: rc=1 on
+# `openssl dgst` after a successful deploy, no REFUSED/rollback line, no
+# evidence/deploys.txt entry). deploy-clean.sh owns GTM_ZIP's cleanup itself
+# in that case.
 if [ "$OWN_GTM_ZIP" = 1 ]; then
   trap 'rm -f "$GTM_ZIP"' EXIT
 fi
@@ -231,7 +239,11 @@ echo "package $(du -h "$GTM_ZIP" | cut -f1)"
 # value is written through a tiny stdlib json.dumps rather than hand-quoted
 # into a string — never sed a secret into JSON.
 ENVFILE=$(mktemp -t gtm-ingest-env)
-trap 'rm -f "$ENVFILE" "$GTM_ZIP"' EXIT
+if [ "$OWN_GTM_ZIP" = 1 ]; then
+  trap 'rm -f "$ENVFILE" "$GTM_ZIP"' EXIT
+else
+  trap 'rm -f "$ENVFILE"' EXIT
+fi
 # The KEY="value" lines below must sit BEFORE `python3 -c`, not after it —
 # a `command \` continuation followed by `KEY=val \` lines makes those lines
 # ARGV to the command that precedes them, not environment assignments, the
@@ -317,7 +329,11 @@ if [ "$FAST_REPLY" = on ]; then
        \"Resource\":\"arn:aws:lambda:$REGION:$ACCOUNT:function:$FUNCTION\"}]}" >/dev/null
 
   REPLY_ENVFILE=$(mktemp -t gtm-reply-agent-env)
-  trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE" "$GTM_ZIP"' EXIT
+  if [ "$OWN_GTM_ZIP" = 1 ]; then
+    trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE" "$GTM_ZIP"' EXIT
+  else
+    trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE"' EXIT
+  fi
   # The reply sheet's OAuth client and crm@naironai.com's refresh token are
   # read from these two local files here, never printed and never in the
   # repo. Missing files leave the sheet off; replies are unaffected.

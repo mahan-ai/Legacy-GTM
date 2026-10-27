@@ -57,10 +57,18 @@ cd "$ROOT"
 echo "deploy-clean: $SHA -> $ENV_NAME" "$([ "$DRY" = 1 ] && echo '(dry)' || true)" \
      "$([ "$ROLLBACK" = 1 ] && echo '(rollback)' || true)"
 
-# ── step 1: prod gate — the sha must be on origin/main ──────────────────────
+# ── step 1: prod gate — the sha must be on origin/main; dev gate — the sha
+#    must be on SOME remote branch (contract §5.6 step 1 / RA-6: "dev accepts
+#    any sha on a remote branch", never an unpushed commit-tree sha a worker
+#    built by hand and never pushed) ─────────────────────────────────────────
 git fetch --quiet origin >/dev/null 2>&1 || true
 if [ "$ENV_NAME" = prod ] && ! git merge-base --is-ancestor "$SHA" origin/main 2>/dev/null; then
   echo "REFUSED: $SHA is not on origin/main" >&2
+  exit 2
+fi
+if [ "$ENV_NAME" = dev ] && [ "$ROLLBACK" != 1 ] && \
+   [ -z "$(git branch -r --contains "$SHA" 2>/dev/null)" ]; then
+  echo "REFUSED: $SHA is not on any remote branch" >&2
   exit 2
 fi
 
@@ -131,11 +139,28 @@ fi
 FN_FOR_SWITCHES="gtm-reply-agent$([ "$ENV_NAME" = dev ] && echo '-dev' || true)"
 
 resolve_switch() {  # name default
-  local name="$1" default="$2" live caller_set wanted resolved
+  local name="$1" default="$2" live caller_set wanted resolved err
   caller_set=0
   eval "caller_set=\${$name+1}"; [ "$caller_set" = 1 ] || caller_set=0
-  live="$(aws lambda get-function-configuration --function-name "$FN_FOR_SWITCHES" --region "$REGION" \
-    --query "Environment.Variables.$name" --output text 2>/dev/null || true)"
+  # A transient AWS read failure must never be read as "no live value yet"
+  # (that silently falls to `default`, which for MAGNET_REPLY/REPLY_AUTOSEND
+  # is "on" — flipping a live off switch back on with no caller intent,
+  # F21.10). Distinguish the two the same way AwsCliStore does for S3 (chase.py):
+  # ResourceNotFoundException (the function doesn't exist yet — a genuinely
+  # first-ever deploy, no live value to keep) is fine; any other failure
+  # (throttling, a network blip, ...) refuses rather than guess.
+  err="$(mktemp -t gtm-switch-err)"
+  if live="$(aws lambda get-function-configuration --function-name "$FN_FOR_SWITCHES" --region "$REGION" \
+    --query "Environment.Variables.$name" --output text 2>"$err")"; then
+    :
+  elif grep -qi 'ResourceNotFoundException' "$err"; then
+    live=""
+  else
+    echo "REFUSED: could not read $FN_FOR_SWITCHES's live $name ($(head -c 200 "$err" | tr '\n' ' ')); refusing rather than risk silently flipping it" >&2
+    rm -f "$err"
+    exit 2
+  fi
+  rm -f "$err"
   [ "$live" = "None" ] && live=""
   if [ "$caller_set" = 1 ]; then
     eval "wanted=\"\${$name}\""
@@ -176,7 +201,25 @@ WT_BASE="${TMPDIR:-/tmp}"
 WORKTREE="${WT_BASE%/}/deploy-$SHA"
 rm -rf "$WORKTREE" 2>/dev/null || true
 git worktree add --detach "$WORKTREE" "$SHA" >/dev/null
-cleanup() { git worktree remove --force "$WORKTREE" >/dev/null 2>&1 || rm -rf "$WORKTREE"; }
+cleanup() {
+  # An EXIT trap's own exit status becomes the WHOLE script's exit status
+  # when the main script already finished successfully (bash gotcha,
+  # confirmed 2026-10-27: a trap ending on a false `[ ]` turns a clean
+  # `rc=0` run into `rc=1` with no message, which is exactly how the
+  # --rollback path broke here) — every statement in this function must
+  # therefore never be its last if it can be false, so it always ends
+  # with an explicit, unconditional `true`.
+  git worktree remove --force "$WORKTREE" >/dev/null 2>&1 || rm -rf "$WORKTREE"
+  # EXPECTED_ZIP (forward path only) is this script's own mktemp'd private
+  # zip (F21.13); deploy.sh never deletes it (OWN_GTM_ZIP=0, fixed
+  # 2026-10-27), so this is the one place it gets cleaned up, after the
+  # post-check has hashed it. --rollback's EXPECTED_ZIP is the legacy fixed
+  # /tmp/gtm-ingest.zip path, which prod-0's own scripts own; left alone.
+  if [ "$ROLLBACK" != 1 ] && [ -n "${EXPECTED_ZIP:-}" ]; then
+    rm -f "$EXPECTED_ZIP" 2>/dev/null
+  fi
+  true
+}
 trap cleanup EXIT
 ln -sf "$ROOT/.env" "$WORKTREE/.env"
 
@@ -263,12 +306,23 @@ fi
 if [ "$ROLLBACK" = 1 ]; then
   for fn in $FUNCTIONS; do
     MERGE_FILE="$(mktemp -t gtm-rollback-env)"
-    CUR_JSON="$(aws lambda get-function-configuration --function-name "$fn" --region "$REGION" \
-      --query 'Environment.Variables' --output json 2>/dev/null || echo '{}')"
+    # update-function-configuration REPLACES the whole Environment map, so a
+    # failed read here must REFUSE, never fall back to '{}' — that would
+    # merge GTM_COMMIT/MAGNET_REPLY/REPLY_AUTOSEND onto an empty map and wipe
+    # every other secret on this prod Lambda (verifier finding, 2026-10-27).
+    # The deploy itself already succeeded (step 10, above); this merge is a
+    # best-effort extra on top of it, so a refusal here does not undo that.
+    if ! CUR_JSON="$(aws lambda get-function-configuration --function-name "$fn" --region "$REGION" \
+      --query 'Environment.Variables' --output json 2>/dev/null)"; then
+      echo "REFUSED: could not read $fn's current env; GTM_COMMIT/MAGNET_REPLY/REPLY_AUTOSEND NOT merged (its old env is untouched)" >&2
+      rm -f "$MERGE_FILE"
+      DEPLOY_RC=1
+      continue
+    fi
     # every var the python body reads must be a prefix assignment BEFORE the
     # command name: one placed after `python3 -c '...'` is just another
     # argv entry to python3, never an env var (bug fixed 2026-10-27).
-    PROD0_SHA="$PROD0_SHA" MAGNET_REPLY="$MAGNET_REPLY" REPLY_AUTOSEND="$REPLY_AUTOSEND" \
+    if ! PROD0_SHA="$PROD0_SHA" MAGNET_REPLY="$MAGNET_REPLY" REPLY_AUTOSEND="$REPLY_AUTOSEND" \
       CUR_JSON="$CUR_JSON" MERGE_FILE_OUT="$MERGE_FILE" \
       python3 -c '
 import json, os
@@ -277,14 +331,21 @@ current["GTM_COMMIT"] = os.environ["PROD0_SHA"]
 current["MAGNET_REPLY"] = os.environ["MAGNET_REPLY"]
 current["REPLY_AUTOSEND"] = os.environ["REPLY_AUTOSEND"]
 json.dump({"Variables": current}, open(os.environ["MERGE_FILE_OUT"], "w"))
-' 2>/dev/null || true
-    if [ -s "$MERGE_FILE" ]; then
-      aws lambda update-function-configuration --function-name "$fn" --region "$REGION" \
-        --environment "file://$MERGE_FILE" >/dev/null
-      aws lambda wait function-updated --function-name "$fn" --region "$REGION" 2>/dev/null || true
+' 2>/dev/null || [ ! -s "$MERGE_FILE" ]; then
+      echo "REFUSED: could not build $fn's merged env; GTM_COMMIT/MAGNET_REPLY/REPLY_AUTOSEND NOT merged" >&2
+      rm -f "$MERGE_FILE"
+      DEPLOY_RC=1
+      continue
     fi
+    aws lambda update-function-configuration --function-name "$fn" --region "$REGION" \
+      --environment "file://$MERGE_FILE" >/dev/null
+    aws lambda wait function-updated --function-name "$fn" --region "$REGION" 2>/dev/null || true
     rm -f "$MERGE_FILE"
   done
+  if [ "$DEPLOY_RC" != 0 ]; then
+    echo "REFUSED: rollback env merge failed for at least one function" >&2
+    exit "$DEPLOY_RC"
+  fi
   echo "rollback: GTM_COMMIT, MAGNET_REPLY and REPLY_AUTOSEND merged into both functions' env (values not printed)"
 fi
 
