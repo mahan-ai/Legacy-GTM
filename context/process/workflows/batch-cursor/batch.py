@@ -7,8 +7,8 @@ Why a script: Cursor has no equivalent of Claude Code's Workflow tool, and on
 10-12 the agents that babysat long commands (the email-lookup rounds) returned
 mid-run and killed them in 5 of 7 batches. Here every fixed step is plain code
 and the agent only does what needs judgment: listing research, sales email 1
-(email1-write, email1-verify), hook research, hook writing, the judge, and
-the report. Each stage is idempotent,
+(`python3 -m tools.research email1 prepare|ingest|verify-prepare|verify-ingest`),
+hook research, hook writing, the judge, and the report. Each stage is idempotent,
 writes its state, and checkpoint-commits this batch's run files, so a lost VM
 loses nothing that was pushed.
 

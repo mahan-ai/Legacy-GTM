@@ -113,7 +113,8 @@ judgment tasks through the six subagents in `.cursor/agents/batch-*.md`:
 - the judge
 
 `batch-openers` is retired (2026-10-26): sales email 1 now comes from the hook/magnet
-pairing and email1-write/email1-verify, never a standalone opener.
+pairing and `python3 -m tools.research email1 prepare|ingest|verify-prepare|verify-ingest`,
+never a standalone opener.
 
 It also writes the report. The subagents' rules are copied from `batch-to-review-v5.js`.
 

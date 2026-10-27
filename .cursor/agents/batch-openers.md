@@ -1,6 +1,6 @@
 ---
 name: batch-openers
-description: RETIRED 2026-10-26: never launch. Sales email 1 now comes from the hook/magnet pairing and email1-write/email1-verify (ORC-CUR), not a standalone opener. Kept only so an old round's history still resolves; batch.py and round.py no longer assign it any prompts.
+description: RETIRED 2026-10-26: never launch. Sales email 1 now comes from the hook/magnet pairing and `python3 -m tools.research email1 prepare|ingest|verify-prepare|verify-ingest` (ORC-CUR), not a standalone opener. Kept only so an old round's history still resolves; batch.py and round.py no longer assign it any prompts.
 model: grok-4.7[fast=false]
 ---
 
