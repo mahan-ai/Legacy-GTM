@@ -890,23 +890,30 @@ def test_hiring_fact_set() -> None:
         path = facts_mod.write_facts(os.path.join(tmp, 'none.json'), 'r-none', none_only)
         check('LST-15 hiring_category none with no source_url round-trips',
               facts_mod.load_facts(path)[0]['value'], 'none')
-        old = [_hfact('hiring_category', 'hiring', '2026-10-03'),
-               _hfact('hiring_title', 'Leasing Agent', '2026-10-03'),
-               _hfact('hiring_board', 'Indeed', '2026-10-03'),
-               _hfact('hiring_posted', '2026-09-30', '2026-10-03')]
-        new = [_hfact('hiring_category', 'hiring', '2026-10-04'),
-               _hfact('hiring_title', 'Leasing Consultant', '2026-10-04'),
-               _hfact('hiring_board', 'LinkedIn', '2026-10-04')]
-        one = facts_mod.facts_for(old + new, account_id=TX, today=TODAY)
-        check('LST-15 one file: the later pass wins whole, no posted from the old pass',
-              (one.get('hiring_title'), one.get('hiring_board'), one.get('hiring_posted')),
-              ('Leasing Consultant', 'LinkedIn', None))
+        # Both passes are alive on TODAY (old expires 10-06, new 10-07), so only
+        # the "latest found_at decides the whole set" rule keeps them apart.
+        old = [_hfact('hiring_category', 'hiring', '2026-10-04'),
+               _hfact('hiring_title', 'Leasing Agent', '2026-10-04'),
+               _hfact('hiring_board', 'Indeed', '2026-10-04'),
+               _hfact('hiring_posted', '2026-09-30', '2026-10-04')]
+        new = [_hfact('hiring_category', 'hiring', TODAY),
+               _hfact('hiring_title', 'Leasing Consultant', TODAY),
+               _hfact('hiring_board', 'LinkedIn', TODAY)]
+        hiring = lambda d: {k: v for k, v in d.items() if k in facts_mod.HIRING_FACT_NAMES}
+        newest = {'hiring_category': 'hiring', 'hiring_title': 'Leasing Consultant',
+                  'hiring_board': 'LinkedIn'}
+        check('LST-15 precondition: the old pass alone is still alive on TODAY',
+              hiring(facts_mod.facts_for(old, account_id=TX, today=TODAY)),
+              {'hiring_category': 'hiring', 'hiring_title': 'Leasing Agent',
+               'hiring_board': 'Indeed', 'hiring_posted': '2026-09-30'})
+        for label, mixed in (('old first', old + new), ('new first', new + old)):
+            check(f'LST-15 one file ({label}): the later pass wins whole, no posted from the old pass',
+                  hiring(facts_mod.facts_for(mixed, account_id=TX, today=TODAY)), newest)
         p_old = facts_mod.write_facts(os.path.join(tmp, 'old.json'), 'r-old', old)
         p_new = facts_mod.write_facts(os.path.join(tmp, 'new.json'), 'r-new', new)
-        many = facts_mod.facts_for_files([p_new, p_old], account_id=TX, today=TODAY)
-        check('LST-15 two files: the set comes from the latest pass only',
-              (many.get('hiring_category'), many.get('hiring_title'), many.get('hiring_posted')),
-              ('hiring', 'Leasing Consultant', None))
+        for label, paths in (('new file first', [p_new, p_old]), ('old file first', [p_old, p_new])):
+            check(f'LST-15 two files ({label}): the set comes from the latest pass only',
+                  hiring(facts_mod.facts_for_files(paths, account_id=TX, today=TODAY)), newest)
         orphan = [_hfact('hiring_title', 'Leasing Agent', '2026-10-04')]
         check('LST-15 a title with no category is never taken',
               facts_mod.facts_for(orphan, account_id=TX, today=TODAY), {})
@@ -922,12 +929,20 @@ TESTS = [test_load_accounts, test_prepare_csv, test_prepare_facts_needed, test_i
 def main() -> int:
     # The default window must not depend on whichever outreach copy YAML this
     # checkout holds: tests that pass no config read a path that is never there.
+    # Restored afterwards: test_research runs this in-process before other suites.
+    saved = os.environ.get('OUTREACH_COPY_PATH')
     os.environ['OUTREACH_COPY_PATH'] = os.path.join(tempfile.gettempdir(), 'no-such-outreach-copy.yaml')
-    for fn in TESTS:
-        try:
-            fn()
-        except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
-            FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    try:
+        for fn in TESTS:
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
+                FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    finally:
+        if saved is None:
+            os.environ.pop('OUTREACH_COPY_PATH', None)
+        else:
+            os.environ['OUTREACH_COPY_PATH'] = saved
     if FAILURES:
         print(f'{len(FAILURES)} FAILED')
         for f in FAILURES:
