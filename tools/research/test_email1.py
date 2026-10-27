@@ -364,3 +364,269 @@ def test_pin_pair() -> None:
         people = res['run'].load()['people']
         check('F22.12 a pin under a non-e2e batch is ignored',
               ({people[r]['pinned'] for r in people}, 'c4' in people), ({False}, True))
+
+
+# ------------------------------------------------------------ check_email1
+
+GOOD = '1420 Maple Ave has been up for rent 36 days now, and I run a company that answers leasing calls.'
+
+
+def people_of(tmp: str) -> dict:
+    return prep(tmp)['run'].load()['people']
+
+
+def codes(line: str, person: dict) -> list[str]:
+    _line, findings, _flags = email1.check_email1(line, person)
+    return [c for c, _ in findings]
+
+
+def test_check_codes() -> None:
+    """One case per check_email1 code, each alone (no false positives)."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        people = people_of(tmp)
+    p = people['p-atrium-l4']          # L4, H91 listing, 1420 Maple Ave, 36 days, magnet 90
+    check('clean line: no findings, no flags', email1.check_email1(GOOD, p), (GOOD, [], []))
+    cases = [
+        ('em_dash', GOOD.replace(', and', ' — and')),
+        ('em_dash', GOOD.replace(', and', ' – and')),
+        ('says_ai', GOOD.replace('a company', 'an AI company')),
+        ('says_ai', GOOD.replace('a company', 'an A.I. company')),
+        ('says_ai', GOOD.replace('a company', 'an artificial intelligence company')),
+        ('unfilled_variable', GOOD.replace('leasing calls', 'leasing calls at {{company}}')),
+        ('too_long', GOOD.replace('leasing calls.', 'leasing calls and books tours for property managers.')),
+        ('too_long', '1420 Maple Ave is up. It has been 36 days. I answer leasing calls.'),
+        ('discovery_verb', 'I noticed ' + GOOD[0].lower() + GOOD[1:]),
+        ('discovery_verb', 'I came across ' + GOOD[0].lower() + GOOD[1:]),
+        ('banned_tell', GOOD.replace('answers leasing calls', 'helps streamline leasing calls')),
+        ('invented_number', GOOD.replace('36 days', '40 days')),
+        ('missing_signal', 'Your home has been up for rent 36 days now, and I run a company that answers calls.'),
+        ('bad_join', GOOD[:-1] + '?'),
+        ('bad_join', GOOD[:-1] + ', would you like help.'),
+        ('bad_join', 'Hi David, ' + GOOD),
+        ('bad_join', GOOD + ' Best, Luka'),
+        ('bad_join', GOOD[:-1]),
+        ('bad_join', '1420 Maple Ave has been up 36 days, so I can send you a short walkthrough.'),
+    ]
+    for code, line in cases:
+        check(f'CHK {code}: {line[:50]!r}', codes(line, p), [f'email1:{code}'])
+    for word in ('said', 'aim', 'email', 'Thai'):
+        line = f'1420 Maple Ave has been up 36 days, {word} is a word I use.'
+        check(f'CHK says_ai never matches {word!r}', 'email1:says_ai' in codes(line, p), False)
+    check('CHK caught my eye mid-line is a discovery verb (and a banned tell)',
+          sorted(codes('1420 Maple Ave caught my eye at 36 days, and I run a company that answers calls.', p)),
+          ['email1:banned_tell', 'email1:discovery_verb'])
+    check('CHK weeks from listing_days are allowed (36 // 7 = 5)',
+          codes('1420 Maple Ave has been up for rent 5 weeks, and I run a company that answers calls.', p), [])
+    check('CHK {{first_name}} is not an unfilled variable',
+          codes('{{first_name}}, ' + GOOD[0].lower() + GOOD[1:], p), [])
+
+    q = dict(p, subject_1='')
+    check('CHK subject empty', codes(GOOD, q), ['email1:subject'])
+    q = dict(p, subject_1='1420 Maple Ave')
+    check('CHK subject names the listing', codes(GOOD, q), ['email1:subject'])
+    q = dict(p, subject_1='AI for leasing')
+    check('CHK says_ai in the subject', codes(GOOD, q), ['email1:says_ai'])
+    q = dict(p, subject_1='Atrium Management Company leasing')
+    check('CHK full_company_name outside the line', codes(GOOD, q), ['email1:full_company_name'])
+
+    line, findings, flags = email1.check_email1(
+        '1420 Maple Ave at Atrium Management Company has been up 36 days, and I answer leasing calls.', p)
+    check('CHK company_shortened: fixed and flagged, not a finding',
+          (line, findings, [c for c, _ in flags]),
+          ('1420 Maple Ave at Atrium has been up 36 days, and I answer leasing calls.', [],
+           ['email1:company_shortened']))
+
+    light = dict(p, level='L2')
+    check('CHK level_detail: L2 listing line with days',
+          codes('1420 Maple Ave has been up for rent 36 days, and I run a company that answers calls.', light),
+          ['email1:level_detail'])
+    check('CHK level_detail: L2 says it is up, fine',
+          codes('1420 Maple Ave is up for rent, and I run a company that answers leasing calls.', light), [])
+
+    hire = dict(p, hook=dict(p['hook'], signal='hiring'), hiring_title='Leasing Agent',
+                listing_name='', allowed_numbers=[])
+    check('CHK missing_signal hiring: the title named (a plural counts)',
+          codes('Harbor is hiring leasing agents, and I run a company that answers leasing calls.', hire), [])
+    check('CHK missing_signal hiring: title left out',
+          codes('Harbor is hiring, and I run a company that answers leasing calls.', hire),
+          ['email1:missing_signal'])
+
+    long_p = dict(p, frame=p['frame'].replace('{{hook}}', '{{hook} ' + 'word ' * 60 + '{{hook}}'))
+    _l, _f, flags = email1.check_email1(GOOD, long_p)
+    check('CHK long_email is a flag over 80 words', [c for c, _ in flags], ['email1:long_email'])
+    check('CHK never short-circuits: several findings at once',
+          sorted(codes('I noticed — an AI tool for 1420 Maple Ave at 99 days?', p)),
+          sorted(['email1:em_dash', 'email1:says_ai', 'email1:discovery_verb', 'email1:invented_number',
+                  'email1:bad_join']))
+    check('CHK every code is a registered email1 flag',
+          {f'email1:{c}' for c, _ in cases} <= FLAGS['email1'], True)
+
+
+# ----------------------------------------------------------------- ingest
+
+def write_resp(tmp: str, people: list, n: int = 1, name: str | None = None) -> str:
+    path = os.path.join(tmp, name or f'email1-{n:02d}.json')
+    with open(path, 'w') as f:
+        json.dump({'prompt_n': n, 'people': people}, f)
+    return path
+
+
+def fixture_rows() -> list:
+    with open(os.path.join(FIX, 'responses', 'email1-01.json')) as f:
+        return json.load(f)['people']
+
+
+def test_ingest_fixture() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = prep(tmp)
+        out = email1.ingest(res['run'], [os.path.join(FIX, 'responses', 'email1-01.json')], root=tmp)
+        check('ING no error', out['error'], None)
+        check('ING written', out['written'], WRITTEN)
+        check('ING balanced', out['report']['balanced'], True)
+        check('ING prepare stops carried', len(stage_of(out['report'])['stopped']), 7)
+        state = res['run'].load()
+        p = state['people']['p-atrium-l4']
+        check('ING status written', {state['people'][r]['status'] for r in WRITTEN}, {'written'})
+        check('ING the fixture lines are clean', {r: state['people'][r]['required_fixes'] for r in WRITTEN},
+              {r: [] for r in WRITTEN})
+        check('ING email_1 assembled', p['email_1'],
+              'Hi {{first_name}},\n\n' + p['hook_line'] + ' ' + p['magnet_line'] + '\n\nBest,\nLuka')
+        check('ING the magnet line once', p['email_1'].count(p['magnet_line']), 1)
+        text, code = email1.render(out, 'ingest')
+        check('ING render exit 0', code, 0)
+
+
+def test_ingest_stops() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        rows = fixture_rows()
+
+        res = prep(tmp)
+        short = write_resp(tmp, rows[:4])
+        out = email1.ingest(res['run'], [short], root=tmp)
+        check('ING a response one person short: the chunk stops not_in_response',
+              {r: stops(out['report'])[r] for r in WRITTEN}, {r: 'email1:not_in_response' for r in WRITTEN})
+        check('ING not_in_response balanced', out['report']['balanced'], True)
+
+        res = prep(tmp)
+        bad = copy.deepcopy(rows)
+        bad[0]['hook_line'] = 'I noticed an AI tool for 1420 Maple Ave.'
+        bad[1] = {'record_id': 'p-atrium-l3', 'hook_line': '', 'facts_used': [], 'hold': 'left the firm'}
+        bad[2] = {'record_id': 'p-blue-l2', 'hook_line': '', 'facts_used': [], 'hold': ''}
+        bad[3]['record_id'] = 'p-nobody'
+        bad[4]['hook_line'] = 'I noticed an opening, and I answer leasing calls for teams.'
+        out = email1.ingest(res['run'], [write_resp(tmp, bad)], root=tmp)
+        got = stops(out['report'])
+        check('ING held_by_writer', got.get('p-atrium-l3'), 'email1:held_by_writer')
+        check('ING an empty line with no hold is bad_shape', got.get('p-blue-l2'), 'email1:bad_shape')
+        check('ING a person missing from a full-length response: no_response', got.get('p-oak-l1'),
+              'email1:no_response')
+        check('ING findings pass as required fixes', ('p-atrium-l4' in out['written'],
+              sorted(f['code'] for f in res['run'].load()['people']['p-atrium-l4']['required_fixes'])),
+              (True, ['email1:discovery_verb', 'email1:says_ai']))
+        check('ING findings are flags in the report',
+              ('p-atrium-l4', 'email1:says_ai') in flag_pairs(out['report']), True)
+        check('ING same_shape flag across the prompt',
+              sorted(r for r, c in flag_pairs(out['report']) if c == 'email1:same_shape'),
+              ['p-atrium-l4', 'p-hire-l3'])
+        check('ING stopped people carry the stop', res['run'].load()['people']['p-atrium-l3']['stop']['reason'],
+              'email1:held_by_writer')
+        check('ING mixed: balanced', out['report']['balanced'], True)
+
+        res = prep(tmp)
+        broken = os.path.join(tmp, 'email1-01.json')
+        with open(broken, 'w') as f:
+            f.write('{not json')
+        out = email1.ingest(res['run'], [broken], root=tmp)
+        check('ING unreadable response: the chunk is bad_shape', set(stops(out['report'])[r] for r in WRITTEN),
+              {'email1:bad_shape'})
+        res = prep(tmp)
+        out = email1.ingest(res['run'], [], root=tmp)
+        check('ING no response file: no_response', set(stops(out['report'])[r] for r in WRITTEN),
+              {'email1:no_response'})
+        res = prep(tmp)
+        other = copy.deepcopy(rows)
+        other[0]['hook_line'] = GOOD
+        out = email1.ingest(res['run'], [write_resp(tmp, rows), write_resp(tmp, other, name='x-01.json')], root=tmp)
+        check('ING conflicting answers: bad_shape', stops(out['report']).get('p-atrium-l4'), 'email1:bad_shape')
+
+
+def test_vocabulary_and_no_api() -> None:
+    for code in ('bad_input', 'duplicate', 'not_email', 'no_email', 'no_pair_fits', 'config_copy',
+                 'not_in_response', 'no_response', 'bad_shape', 'held_by_writer'):
+        check(f'VOC stop email1:{code}', f'email1:{code}' in REASONS['email1'], True)
+    for code in ('says_ai', 'em_dash', 'full_company_name', 'company_shortened', 'unfilled_variable', 'subject',
+                 'too_long', 'discovery_verb', 'banned_tell', 'invented_number', 'missing_signal', 'bad_join',
+                 'level_detail', 'same_shape', 'long_email', 'pair_partial'):
+        check(f'VOC flag email1:{code}', f'email1:{code}' in FLAGS['email1'], True)
+        check(f'VOC email1:{code} is not a stop', f'email1:{code}' in REASONS['email1'], False)
+    for code in ('not_in_response', 'no_response', 'bad_shape', 'hold', 'fix_failed'):
+        check(f'VOC stop verify1:{code}', f'verify1:{code}' in REASONS['verify1'], True)
+    check('VOC verify1 flags', {'verify1:fixed', 'email1:long_email'} <= FLAGS['verify1'], True)
+    for code in ('bad_input', 'duplicate', 'signal_off', 'no_identity', 'cap_reached', 'treg_refused'):
+        check(f'VOC stop hiring:{code}', f'hiring:{code}' in REASONS['hiring'], True)
+    for code in ('linkedin_differs', 'no_linkedin', 'indeed_unknown', 'name_dropped', 'stale_only',
+                 'title_rejected', 'canary_failed'):
+        check(f'VOC flag hiring:{code}', f'hiring:{code}' in FLAGS['hiring'], True)
+    for name in ('email1.py', 'email1_verify.py'):
+        path = os.path.join(HERE, name)
+        if os.path.exists(path):
+            with open(path) as f:
+                src = f.read().lower()
+            for word in ('anthropic', 'openrouter', 'api.openai', 'complete_json', 'messages.create'):
+                check(f'F11.1 {name} never names {word}', word in src, False)
+
+
+def test_cli_round_trip() -> None:
+    from . import state as state_mod
+    from .__main__ import main as cli
+
+    saved = (state_mod._default_root, email1._default_attio)
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        state_mod._default_root = lambda: tmp
+        email1._default_attio = FakeAttio
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['email1', 'prepare', '--plan', PLAN, '--batch', BATCH, '--config', config(tmp),
+                          '--today', TODAY, '--facts', 'tools/research/fixtures/email1/hiring.json'])
+            out = buf.getvalue().splitlines()
+            check('CLI prepare exit 0', rc, 0)
+            check('CLI prepare prints run, then the prompt', (out[0].startswith('run '),
+                  out[1].endswith('/prompts/email1-01.md')), (True, True))
+            run_id = out[0].split()[1]
+            check('CLI run label from the batch', run_id.endswith(f'{BATCH}-email1'), True)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['email1', 'ingest', os.path.join(FIX, 'responses', 'email1-01.json'), '--run', run_id])
+            check('CLI ingest exit 0', rc, 0)
+            check('CLI ingest balanced', 'email1  arrived 12  passed 5  stopped 7  BALANCED' in buf.getvalue(), True)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['email1', 'prepare', '--plan', PLAN, '--config', config(tmp), '--today', TODAY])
+            check('CLI no --batch: exit 1 with 0 prompts', (rc, '0 prompts written' in buf.getvalue()), (1, True))
+        finally:
+            state_mod._default_root, email1._default_attio = saved
+
+
+TESTS = [test_prepare_stops, test_prepare_inputs, test_prompt, test_fill_split, test_pin_pair,
+         test_check_codes, test_ingest_fixture, test_ingest_stops, test_vocabulary_and_no_api,
+         test_cli_round_trip]
+
+
+def main() -> int:
+    for fn in TESTS:
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
+            FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    if FAILURES:
+        print(f'{len(FAILURES)} FAILED')
+        for f in FAILURES:
+            print(f'  - {f}')
+        return 1
+    print(f'all email1 tests passed ({len(TESTS)} test functions)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
