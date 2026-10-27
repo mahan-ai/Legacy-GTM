@@ -2074,6 +2074,77 @@ def selftest() -> list[str]:
     check("unpush --fix's rewrite path (delete+re-add) lands the new fields",
           fields_equal(cv2, after), {k: True for k in REQUIRED_VARS})
 
+    # ---- cmd_unpush / _unpush_one, for real (not re-implemented by hand): the
+    # enrollment write, the SENT-row refusal, --fix --resume's own guard, and
+    # the exit code on a refusal.
+    real_attio_client2, real_provider2, real_campaign_ids2 = _attio_client, _provider, _campaign_ids
+    up_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet", "email_2": "x2", "email_3": "y2"}
+    up_review = "Subject: new subj\n\nnew body here."
+
+    def _up_run(outcome, *, email="stale@acmepm.com", fix=False, resume=False,
+               active_ok=False, campaign_active=False):
+        import dataclasses
+        person = _fixture_person("up1", email, send_vars=up_sv, review_email=up_review)
+        enrollment = _fixture_enrollment("enr1", "up1", smartlead_campaign_id="9000001",
+                                         outcome=outcome)
+        fake_provider = _FakeProvider()
+        if campaign_active:
+            fake_provider._campaigns["9000001"] = dataclasses.replace(
+                fake_provider._campaigns["9000001"], status="active")
+        fake_provider.add_lead("9000001", {"email": email,
+                                           "custom_variables": {"subject_1": "old subj",
+                                                                "email_1": "old body",
+                                                                "email_2": "x", "email_3": "y"}})
+        fake_attio = _FakeAttio(people=[person], enrollments=[enrollment])
+        globals()["_attio_client"] = lambda **k: fake_attio
+        globals()["_provider"] = lambda env, **k: fake_provider
+        globals()["_campaign_ids"] = lambda env: {up_sv["_campaign"]: "9000001"}
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_unpush(argparse.Namespace(batch=None, lead=email, env="prod", fix=fix,
+                                                   resume=resume, active_ok=active_ok, apply=True))
+            return rc, buf.getvalue(), fake_provider, fake_attio
+        finally:
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client2, real_provider2
+            globals()["_campaign_ids"] = real_campaign_ids2
+
+    rc_up1, out_up1, fp_up1, at_up1 = _up_run("Active")
+    check("unpush (no --fix), outcome Active: deletes the lead and sets the "
+          "enrollment Never sent, with an ended_date",
+          (rc_up1, "stale@acmepm.com" in fp_up1._leads, at_up1.merges[0][2].get("outcome"),
+           "ended_date" in at_up1.merges[0][2]),
+          (0, False, account_state.NEVER_SENT_OUTCOME, True))
+
+    rc_up2, out_up2, fp_up2, at_up2 = _up_run("Replied - positive")
+    check("unpush (no --fix) refuses a lead whose outcome already implies a real "
+          "send (the 'only leads with no SENT row' rule), and cmd_unpush exits "
+          "non-zero rather than silently exit 0 on a REFUSED",
+          (rc_up2, "stale@acmepm.com" in fp_up2._leads, "REFUSED" in out_up2),
+          (2, True, True))
+
+    rc_up3, out_up3, fp_up3, at_up3 = _up_run("Active", fix=True, resume=True,
+                                              campaign_active=True)
+    check("--fix --resume refuses an ACTIVE campaign when the lead was never "
+          "read-back-paused (outcome is Active, not Paused)",
+          rc_up3, 2)
+
+    rc_up4, out_up4, fp_up4, at_up4 = _up_run("Paused", fix=True, resume=True,
+                                              campaign_active=True)
+    check("--fix --resume on a read-back-paused lead (outcome Paused) bypasses "
+          "the ACTIVE refusal, rewrites the fields, resumes the lead, and sets "
+          "the outcome back to Active",
+          (rc_up4, ("resume", "9000001", "stale@acmepm.com") in fp_up4.calls,
+           at_up4.merges[-1][2].get("outcome")),
+          (0, True, "Active"))
+
+    rc_up5, out_up5, fp_up5, at_up5 = _up_run("Active", campaign_active=True)
+    check("unpush (no --fix) on an ACTIVE campaign refuses without --active-ok",
+          rc_up5, 2)
+    rc_up6, out_up6, fp_up6, at_up6 = _up_run("Active", campaign_active=True, active_ok=True)
+    check("unpush (no --fix) on an ACTIVE campaign proceeds with --active-ok",
+          rc_up6, 0)
+
     return failures
 
 
