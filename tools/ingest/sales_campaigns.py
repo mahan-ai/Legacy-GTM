@@ -1067,6 +1067,101 @@ def per_lead_sends_for_batch(batch: str, runs_dir: str | None = None) -> list[di
     return list(by_record.values())
 
 
+def _planner_runs_dir() -> str:
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "planner", "runs")
+
+
+def _final_plan_paths(batch: str, runs_dir: str | None = None) -> list[str]:
+    """Every `<date>-<batch>-final-plan.json` for this batch (there is
+    normally exactly one; a glob tolerates more without guessing which,
+    the newest path wins). Best-effort local read, same spirit as
+    `find_dispatch_reports`: `[]`, never a crash, when no plan file is
+    found (a batch dispatched off an older format, or whose plan file
+    has since moved, still gets the per-send readback rows below; it
+    only loses the 3 extra counts this enumerates)."""
+    runs_dir = runs_dir or _planner_runs_dir()
+    return sorted(glob.glob(os.path.join(runs_dir, f"*-{batch}-final-plan.json")))
+
+
+def _is_magnet_pick(pick: dict, campaign_name: str) -> bool:
+    """A sales hook x magnet pick: an Email pick on a `.../magnet` row
+    (the same test `approve_drafts.is_per_lead_pick` runs, mirrored here
+    rather than imported: that script, not this package, owns it)."""
+    try:
+        from . import sales_send
+        return pick.get("use_case") == sales_send.MAGNET_TOKEN or sales_send.is_magnet_campaign(
+            campaign_name)
+    except ImportError:
+        return (pick.get("use_case") == "magnet"
+               or str(campaign_name or "").split("/")[-1].strip().lower() == "magnet")
+
+
+def per_lead_picks_for_batch(batch: str, runs_dir: str | None = None) -> list[dict]:
+    """`[{record_id, email, campaign_name}]` for every per-lead pick in
+    this batch's final plan (CONTEXT.md §3.14 "readback": "enumerates
+    from the systems: persons with send_vars `_batch` == B and a magnet
+    `_campaign`"). The final plan is where every pick for a batch is
+    listed, independent of whether a dispatch report or an Attio
+    enrollment exists for it yet, so this is the ONE source wide enough
+    to ever notice a pick that was rejected before it could reach either
+    system (`not_pushed`) or one Smartlead has but no report claims
+    (`in_smartlead_not_in_report`); `per_lead_sends_for_batch` alone can
+    only ever see picks a report already lists."""
+    paths = _final_plan_paths(batch, runs_dir)
+    if not paths:
+        return []
+    with open(paths[-1], encoding="utf-8") as f:
+        plan = json.load(f)
+    names: dict = {}
+    for g in (plan.get("allocation") or {}).get("groups") or []:
+        for row in g.get("rows") or []:
+            if row.get("row") is not None:
+                names[row["row"]] = row.get("name")
+    out = []
+    for pick in plan.get("picks") or []:
+        if pick.get("channel") != "Email":
+            continue
+        campaign_name = names.get(pick.get("campaign_row")) or ""
+        if not _is_magnet_pick(pick, campaign_name):
+            continue
+        out.append({"record_id": pick.get("record_id"), "email": pick.get("email") or "",
+                   "campaign_name": campaign_name})
+    return out
+
+
+def classify_extra_readback_entry(*, has_enrollment: bool, on_smartlead: bool) -> str:
+    """PURE: one of the 3 buckets CONTEXT.md §3.14 "readback" names for a
+    per-lead pick that never showed up among any report's own
+    `per_lead.sends` (the caller only ever builds these for such a pick;
+    `_readback_batch`'s own per-send loop already covers every pick a
+    report DOES list, so there is no "in a report" branch to check here
+    at all). First true wins: found live on Smartlead right now ->
+    `in_smartlead_not_in_report` (Smartlead has it, no report claims it);
+    else Attio still carries a non-'Never sent' enrollment for it ->
+    `enrolled_not_in_smartlead` (the two systems disagree about whether
+    this lead sent); neither -> `not_pushed` (rejected, still held, or
+    simply never reached: information only, F15.15, never a reason to
+    block activate)."""
+    if on_smartlead:
+        return "in_smartlead_not_in_report"
+    if has_enrollment:
+        return "enrolled_not_in_smartlead"
+    return "not_pushed"
+
+
+def extra_readback_counts(entries: list[dict]) -> dict[str, int]:
+    """PURE: `entries` = `[{has_enrollment, on_smartlead}]`, one per
+    per-lead pick NOT already covered by a report's `per_lead.sends`.
+    Counts by bucket (`classify_extra_readback_entry`); the live caller
+    (`_readback_batch`) builds `entries` off Attio/Smartlead, selftest
+    calls this directly with fixtures."""
+    counts = {"not_pushed": 0, "enrolled_not_in_smartlead": 0, "in_smartlead_not_in_report": 0}
+    for e in entries:
+        counts[classify_extra_readback_entry(**e)] += 1
+    return counts
+
+
 def cmd_readback(args) -> int:
     if args.email:
         return _readback_one_email(args)
@@ -1191,6 +1286,7 @@ def _readback_batch(args) -> int:
     from .attio import Attio
     attio = _attio_client(apply=False)
     sends = per_lead_sends_for_batch(args.batch)
+    sent_record_ids = {s.get("record_id") for s in sends if s.get("record_id")}
     provider = _provider(args.env, apply=False)
     rows: list[ReadbackRow] = []
     lines: list[str] = []
@@ -1239,19 +1335,37 @@ def _readback_batch(args) -> int:
         lines.append(format_readback_line(rows[-1]))
     for line in lines:
         print(line)
-    all_equal = readback_all_equal(rows, not_pushed=0, unpushed=unpushed,
-                                   enrolled_not_in_smartlead=0, in_smartlead_not_in_report=0)
     # `not_pushed`/`enrolled_not_in_smartlead`/`in_smartlead_not_in_report`
-    # need Attio-wide enumeration and W4's report.all, both wave 2 work
-    # (CONTEXT.md §7.2), so they stay hard-coded 0 for now; `unpushed` and
-    # `paused` this module can already compute live off the enrollment's
-    # own outcome (F15.15 case 1: unpushed is information only and never
-    # blocks `activate`; readback_all_equal already treats it that way).
-    print(f"not pushed (rejected or held): 0")
+    # (wave 2, CONTEXT.md §7.2): every per-lead pick of this batch that
+    # never showed up among the dispatch reports' own `per_lead.sends` at
+    # all (the loop above only ever walks THAT list, so it can never
+    # notice one of these). Read off the final plan (`per_lead_picks_
+    # for_batch`), the one source wide enough to see a pick that was
+    # rejected before it ever reached a report, or one Smartlead has
+    # live but no report claims.
+    extra_entries = []
+    cids_by_name = _campaign_ids(args.env)
+    for pick in per_lead_picks_for_batch(args.batch):
+        rid = pick.get("record_id")
+        if not rid or rid in sent_record_ids:
+            continue  # already covered by the per-send loop above
+        cid = cids_by_name.get(pick.get("campaign_name", ""))
+        enrollment = _find_enrollment(attio, rid, cid) if cid else None
+        has_enrollment = (enrollment is not None
+                         and Attio.value(enrollment, "outcome") != account_state.NEVER_SENT_OUTCOME)
+        email = pick.get("email") or ""
+        on_smartlead = bool(email) and _lead_custom_fields(provider, email) is not None
+        extra_entries.append({"has_enrollment": has_enrollment, "on_smartlead": on_smartlead})
+    extra = extra_readback_counts(extra_entries)
+    all_equal = readback_all_equal(
+        rows, not_pushed=extra["not_pushed"], unpushed=unpushed,
+        enrolled_not_in_smartlead=extra["enrolled_not_in_smartlead"],
+        in_smartlead_not_in_report=extra["in_smartlead_not_in_report"])
+    print(f"not pushed (rejected or held): {extra['not_pushed']}")
     print(f"unpushed (Never sent): {unpushed}")
     print(f"paused: {paused}")
-    print(f"enrolled, not in Smartlead: 0")
-    print(f"in Smartlead, not in any report: 0")
+    print(f"enrolled, not in Smartlead: {extra['enrolled_not_in_smartlead']}")
+    print(f"in Smartlead, not in any report: {extra['in_smartlead_not_in_report']}")
     print(f"READBACK {args.batch}: {'all equal' if all_equal else 'NOT all equal'}")
     return 0 if all_equal else 1
 
@@ -3285,6 +3399,100 @@ def selftest() -> list[str]:
               _has_approved_magnet_dispatch({"cid-L2"}, created_at={"cid-L2": "2026-10-01"},
                                             runs_dir=tmp_e2e),
               False)
+
+    # ---- per_lead_picks_for_batch / classify_extra_readback_entry /
+    # extra_readback_counts (F15.10, F15.15): the 3 readback counts wave 1
+    # left hard-coded 0 (not pushed, enrolled-not-in-Smartlead,
+    # in-Smartlead-not-in-any-report).
+    check("classify_extra_readback_entry: found live on Smartlead but no report claims it "
+         "-> in_smartlead_not_in_report",
+          classify_extra_readback_entry(has_enrollment=True, on_smartlead=True),
+          "in_smartlead_not_in_report")
+    check("classify_extra_readback_entry: not on Smartlead but Attio still carries a live "
+         "enrollment -> enrolled_not_in_smartlead",
+          classify_extra_readback_entry(has_enrollment=True, on_smartlead=False),
+          "enrolled_not_in_smartlead")
+    check("classify_extra_readback_entry: neither -> not_pushed (rejected or held)",
+          classify_extra_readback_entry(has_enrollment=False, on_smartlead=False),
+          "not_pushed")
+    check("extra_readback_counts: tallies each bucket",
+          extra_readback_counts([
+              {"has_enrollment": True, "on_smartlead": True},
+              {"has_enrollment": True, "on_smartlead": False},
+              {"has_enrollment": False, "on_smartlead": False},
+              {"has_enrollment": False, "on_smartlead": False},
+          ]),
+          {"not_pushed": 2, "enrolled_not_in_smartlead": 1, "in_smartlead_not_in_report": 1})
+
+    with tempfile.TemporaryDirectory() as tmp_plan_dir:
+        plan_doc = {
+            "allocation": {"groups": [{"rows": [
+                {"row": 1, "name": "sales/Leasing/L2/Manager/11-250/magnet"},
+                {"row": 2, "name": "sales/Leasing/L2/Manager/11-250/slow-listing"},
+            ]}]},
+            "picks": [
+                {"record_id": "rid-held", "email": "held@acmepm.com", "channel": "Email",
+                 "use_case": "magnet", "campaign_row": 1},
+                {"record_id": "rid-enrolled", "email": "enrolled@acmepm.com", "channel": "Email",
+                 "use_case": "magnet", "campaign_row": 1},
+                {"record_id": "rid-smartlead", "email": "onsmartlead@acmepm.com", "channel": "Email",
+                 "use_case": "magnet", "campaign_row": 1},
+                {"record_id": "rid-non-magnet", "email": "x@acmepm.com", "channel": "Email",
+                 "use_case": "slow-listing", "campaign_row": 2},
+                {"record_id": "rid-li", "email": "li@acmepm.com", "channel": "LinkedIn",
+                 "use_case": "magnet", "campaign_row": 1},
+            ],
+        }
+        with open(os.path.join(tmp_plan_dir, "2026-10-27-test-rb-counts-final-plan.json"), "w") as f:
+            json.dump(plan_doc, f)
+        picks = per_lead_picks_for_batch("test-rb-counts", runs_dir=tmp_plan_dir)
+        check("per_lead_picks_for_batch: only Email picks on a magnet row/use_case, by record_id "
+             "(never a non-magnet Email pick or a LinkedIn pick)",
+              sorted(p["record_id"] for p in picks),
+              sorted(["rid-held", "rid-enrolled", "rid-smartlead"]))
+        check("per_lead_picks_for_batch: campaign_name resolved from the allocation row name",
+              next(p["campaign_name"] for p in picks if p["record_id"] == "rid-held"),
+              "sales/Leasing/L2/Manager/11-250/magnet")
+        check("per_lead_picks_for_batch: no final-plan file at all -> [] (never a crash)",
+              per_lead_picks_for_batch("no-such-batch-at-all", runs_dir=tmp_plan_dir), [])
+
+        # ---- _readback_batch end to end: the 3 extra counts, through the
+        # real function (F15.10/F15.15 mutation-check target).
+        rb_attio = _FakeAttio(
+            people=[],
+            enrollments=[_fixture_enrollment("e-rb-1", "rid-enrolled",
+                                             smartlead_campaign_id="9000002", outcome="Active")])
+        rb_provider = _FakeProvider()
+        rb_provider.add_lead("9000002", {"email": "onsmartlead@acmepm.com", "custom_variables": {}})
+        (real_attio_client_rb, real_provider_rb, real_campaign_ids_rb,
+         real_picks_rb) = (_attio_client, _provider, _campaign_ids, per_lead_picks_for_batch)
+        globals()["_attio_client"] = lambda **k: rb_attio
+        globals()["_provider"] = lambda env, **k: rb_provider
+        globals()["_campaign_ids"] = lambda env: {"sales/Leasing/L2/Manager/11-250/magnet": "9000002"}
+        globals()["per_lead_picks_for_batch"] = lambda batch, **k: picks
+        try:
+            buf_rb = io.StringIO()
+            with _ctx.redirect_stdout(buf_rb):
+                rc_rb_counts = cmd_readback(argparse.Namespace(email=None, batch="test-rb-counts",
+                                                               env="prod"))
+            out_rb_counts = buf_rb.getvalue()
+        finally:
+            globals()["_attio_client"] = real_attio_client_rb
+            globals()["_provider"] = real_provider_rb
+            globals()["_campaign_ids"] = real_campaign_ids_rb
+            globals()["per_lead_picks_for_batch"] = real_picks_rb
+        check("_readback_batch: the 3 extra counts are no longer hard-coded 0 (F15.10/F15.15 "
+             "mutation-check target): 1 not_pushed (rid-held, never enrolled, never on "
+             "Smartlead), 1 enrolled_not_in_smartlead (rid-enrolled has a live enrollment but "
+             "no Smartlead lead), 1 in_smartlead_not_in_report (rid-smartlead is live on "
+             "Smartlead with no enrollment and no report)",
+              ("not pushed (rejected or held): 1" in out_rb_counts,
+               "enrolled, not in Smartlead: 1" in out_rb_counts,
+               "in Smartlead, not in any report: 1" in out_rb_counts),
+              (True, True, True))
+        check("_readback_batch: a non-zero extra count still blocks 'all equal' even with no "
+             "per-send lead lines at all (F15.15)",
+              rc_rb_counts, 1)
 
     # ---- unpush --fix (via the fake provider directly, pure-ish)
     fake_provider2 = _FakeProvider()
