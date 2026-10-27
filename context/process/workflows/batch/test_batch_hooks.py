@@ -525,13 +525,41 @@ const run = async (args, answers) => {
     'hooks-judge': { ok: true, notes: '' },
     'stamp+render+report': { report_markdown: '# report', review_rows_written: 5, spend_usd: 1.5,
       index_appended: true, notes: '' } })
+  // same happy path, plus a hiring facts file (F8.8): email1 prepare must carry
+  // one --facts per file (listing + hiring), never merged, and every
+  // tools.planner plan call inside the contact+final prompt must carry it too.
+  const e = await run(Object.assign({}, base, { hiring_facts: 'tools/research/runs/H-hiring-facts.json' }), {
+    'find+bank+plan': FIND, 'listings-r1': { written: true, notes: '' },
+    'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' },
+    'contact+final': CONTACT,
+    'prep-writes': { email1_run_id: '2026-10-15-loop-x-b1-email1', email1_prompts: ['/r/e1-01.md'],
+      hooks_run_id: '2026-10-15-loop-x-b1-hooks', identify_prompts: ['/r/id-01.md'], notes: '' },
+    'email1-write': { ok: true, judge_prompts: ['/r/verify1-01.md'], notes: '' },
+    'email1-verify': { ok: true, notes: '' },
+    'hooks-identify': { written: true, notes: '' },
+    'hooks-write': { ok: true, judge_prompts: ['/r/judge-01.md'], notes: '' },
+    'hooks-judge': { ok: true, notes: '' },
+    'stamp+render+report': { report_markdown: '# report', review_rows_written: 5, spend_usd: 1.5,
+      index_appended: true, notes: '' } })
+  // empty email1_prompts (every sales pick held, or none this batch): email1()
+  // must return null without ever calling email1-write/email1-verify (M3).
+  const f = await run(base, { 'find+bank+plan': FIND, 'listings-r1': { written: true, notes: '' },
+    'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' },
+    'contact+final': CONTACT,
+    'prep-writes': { email1_run_id: '2026-10-15-loop-x-b1-email1', email1_prompts: [],
+      hooks_run_id: '2026-10-15-loop-x-b1-hooks', identify_prompts: ['/r/id-01.md'], notes: '' },
+    'hooks-identify': { written: true, notes: '' },
+    'hooks-write': { ok: true, judge_prompts: ['/r/judge-01.md'], notes: '' },
+    'hooks-judge': { ok: true, notes: '' },
+    'stamp+render+report': { report_markdown: '# report', review_rows_written: 5, spend_usd: 1.5,
+      index_appended: true, notes: '' } })
   // the relaunch with presence_ok, facts_path from the stop, the driver's json, and a find without
   // listing_prompts (one built by hand): it must not crash on the find log line
   const r = a.result || {}
   const find = Object.assign({}, FIND); delete find.listing_prompts
   const b = await run(Object.assign({}, base, { resume_from: 'contact', find, presence_ok: r.presence_ok,
     facts_path: r.facts_path, contact: CONTACT }), { 'prep-writes': null })
-  console.log(JSON.stringify({ a, b, c, d, FIND }))
+  console.log(JSON.stringify({ a, b, c, d, e, f, FIND }))
 })()
 """
 
@@ -579,11 +607,39 @@ def test_v5_contact_stop_and_resume():
         prompts = {c['label']: c['prompt'] for c in dd['calls']}
         check('v5 full run: email1 prepare carries --batch B (F11.10)',
               'email1 prepare' in prompts['prep-writes'] and '--batch loop-x-b1' in prompts['prep-writes'], True)
+        check('v5 full run: email1 prepare uses --plan, never --people (ORC-CC)',
+              ('--plan tools/planner/runs/2026-10-06-loop-x-b1-final-plan.json' in prompts['prep-writes'],
+               '--people' in prompts['prep-writes']), (True, False))
+        check('v5 full run: email1 prepare never combines facts files into one (F8.8)',
+              'listings-all-facts.json' in prompts['prep-writes'], False)
         check('v5 full run: review render carries --vars <verified file>',
               '--vars tools/research/runs/2026-10-15-loop-x-b1-email1-email1-verified.json'
               in prompts['stamp+render+report'], True)
+        check('v5 full run: review --vars is gated on the file existing, never unconditional',
+              '[ -f tools/research/runs/2026-10-15-loop-x-b1-email1-email1-verified.json ]'
+              in prompts['stamp+render+report'], True)
+        check('v5 full run: email1_tables.py is invoked with --batch, never a positional batch (ORC-CC)',
+              'email1_tables.py --batch loop-x-b1' in prompts['stamp+render+report'], True)
+        check('v5 full run: the campaign table reads allocation.groups, never a hardcoded campaign list',
+              'C-suite sales, C-suite podcast' in prompts['stamp+render+report'], False)
         check('v5 full run: no agent prompt hard-codes the listing window (F9.5)',
-              any('UNDER 70' in p or '70+' in p or '30-69' in p for p in prompts.values()), False)
+              any(s in p for p in prompts.values() for s in ('UNDER 70', '70+', '30-69', '30 to 69')), False)
+
+        ee = out['e']
+        check('v5 + hiring facts: no crash', ee['error'], None)
+        promptsE = {c['label']: c['prompt'] for c in ee['calls']}
+        check('v5 + hiring facts: email1 prepare carries one --facts per file (listing + hiring), no merge',
+              promptsE['prep-writes'].count('--facts tools/research/runs/'), 2)
+        check('v5 + hiring facts: the hiring facts path is one of them',
+              'tools/research/runs/H-hiring-facts.json' in promptsE['prep-writes'], True)
+        check('v5 + hiring facts: every tools.planner plan call in the contact+final prompt carries it (F8.8)',
+              promptsE['contact+final'].count('tools/research/runs/H-hiring-facts.json') >= 2, True)
+
+        ff = out['f']
+        check('v5: empty email1_prompts -> no crash', ff['error'], None)
+        check('v5: empty email1_prompts -> email1-write/verify never called (M3)',
+              ('email1-write' in ff['labels'], 'email1-verify' in ff['labels']), (False, False))
+        check('v5: empty email1_prompts -> the hooks pipeline still runs', 'hooks-write' in ff['labels'], True)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
