@@ -559,7 +559,29 @@ const run = async (args, answers) => {
   const find = Object.assign({}, FIND); delete find.listing_prompts
   const b = await run(Object.assign({}, base, { resume_from: 'contact', find, presence_ok: r.presence_ok,
     facts_path: r.facts_path, contact: CONTACT }), { 'prep-writes': null })
-  console.log(JSON.stringify({ a, b, c, d, e, f, FIND }))
+  // uncovered_accounts > 0 (F8.8): drives the final-replan (final2) path -- listings2-prep,
+  // listings-r2-*, listings2-ingest, then a second contactPrompt call labeled 'final-replan'.
+  // Also carries hiring facts, so final2's own plan call is checked too (frozen f1/final/final2 list).
+  const CONTACT_U = Object.assign({}, CONTACT, { uncovered_accounts: 2,
+    uncovered_path: 'tools/planner/runs/2026-10-06-loop-x-b1-final-uncovered-facts-needed.json' })
+  const g = await run(Object.assign({}, base, { hiring_facts: 'tools/research/runs/H-hiring-facts.json' }), {
+    'find+bank+plan': FIND, 'listings-r1': { written: true, notes: '' },
+    'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' },
+    'contact+final': CONTACT_U,
+    'listings2-prep': { notes: '{"run_id": "run2", "prompts": ["/r/p2.md"]}' },
+    'listings-r2': { written: true, notes: '' },
+    'listings2-ingest': { facts_path: 'tools/research/runs/f2-facts.json', notes: '' },
+    'final-replan': CONTACT,
+    'prep-writes': { email1_run_id: '2026-10-15-loop-x-b1-email1', email1_prompts: ['/r/e1-01.md'],
+      hooks_run_id: '2026-10-15-loop-x-b1-hooks', identify_prompts: ['/r/id-01.md'], notes: '' },
+    'email1-write': { ok: true, judge_prompts: ['/r/verify1-01.md'], notes: '' },
+    'email1-verify': { ok: true, notes: '' },
+    'hooks-identify': { written: true, notes: '' },
+    'hooks-write': { ok: true, judge_prompts: ['/r/judge-01.md'], notes: '' },
+    'hooks-judge': { ok: true, notes: '' },
+    'stamp+render+report': { report_markdown: '# report', review_rows_written: 5, spend_usd: 1.5,
+      index_appended: true, notes: '' } })
+  console.log(JSON.stringify({ a, b, c, d, e, f, g, FIND }))
 })()
 """
 
@@ -636,14 +658,42 @@ def test_v5_contact_stop_and_resume():
               promptsE['prep-writes'].count('--facts tools/research/runs/'), 2)
         check('v5 + hiring facts: the hiring facts path is one of them',
               'tools/research/runs/H-hiring-facts.json' in promptsE['prep-writes'], True)
-        check('v5 + hiring facts: every tools.planner plan call in the contact+final prompt carries it (F8.8)',
-              promptsE['contact+final'].count('tools/research/runs/H-hiring-facts.json') >= 2, True)
+        # F8.8 names the frozen interface as 'f1, final and final2' (p2 is deliberately excluded).
+        # Proving 'every plan call carries it' means every actual 'tools.planner plan' command
+        # SEGMENT in the prompt carries the path, not just that the path appears >=2 times
+        # somewhere in the prompt (which a single call repeating it, or one call missing it while
+        # another repeats it twice, would also satisfy).
+        PLAN_CMD_TXT = 'python3 -m tools.planner plan'
+        contactFinalTxt = promptsE['contact+final']
+        idxs = [i for i in range(len(contactFinalTxt)) if contactFinalTxt.startswith(PLAN_CMD_TXT, i)]
+        check('v5 + hiring facts: the contact+final prompt carries exactly 3 tools.planner plan calls '
+              '(f1, r<k>, final; F8.8)', len(idxs), 3)
+        segs = [contactFinalTxt[idxs[i]:idxs[i + 1] if i + 1 < len(idxs) else None] for i in range(len(idxs))]
+        check('v5 + hiring facts: every tools.planner plan call SEGMENT in the contact+final prompt '
+              'carries it, f1 included (F8.8)',
+              [('tools/research/runs/H-hiring-facts.json' in s) for s in segs], [True, True, True])
 
         ff = out['f']
         check('v5: empty email1_prompts -> no crash', ff['error'], None)
         check('v5: empty email1_prompts -> email1-write/verify never called (M3)',
               ('email1-write' in ff['labels'], 'email1-verify' in ff['labels']), (False, False))
         check('v5: empty email1_prompts -> the hooks pipeline still runs', 'hooks-write' in ff['labels'], True)
+
+        gg = out['g']
+        check('v5 + uncovered_accounts>0: no crash', gg['error'], None)
+        check('v5 + uncovered_accounts>0: drives the final-replan (final2) path (F8.8 names f1/final/final2)',
+              'final-replan' in gg['labels'], True)
+        check('v5 + uncovered_accounts>0: reaches the report (final2 does not stall the pipeline)',
+              (gg.get('result') or {}).get('final'),
+              {'report_markdown': '# report', 'review_rows_written': 5, 'spend_usd': 1.5,
+               'index_appended': True, 'notes': ''})
+        promptsG = {c['label']: c['prompt'] for c in gg['calls']}
+        finalReplanTxt = promptsG['final-replan']
+        idxsG = [i for i in range(len(finalReplanTxt)) if finalReplanTxt.startswith(PLAN_CMD_TXT, i)]
+        check('v5 + uncovered_accounts>0: final-replan has exactly 1 tools.planner plan call (just the freeze)',
+              len(idxsG), 1)
+        check('v5 + uncovered_accounts>0: final2\'s own plan call carries the hiring facts too (F8.8)',
+              'tools/research/runs/H-hiring-facts.json' in finalReplanTxt, True)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
