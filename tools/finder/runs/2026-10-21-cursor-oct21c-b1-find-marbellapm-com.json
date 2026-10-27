@@ -1,0 +1,274 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b1-find-marbellapm-com",
+ "label": "cursor-oct21c-b1-find-marbellapm-com",
+ "started": "2026-10-21T19:05:24Z",
+ "ended": "2026-10-21T19:06:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.449
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:marbellapm.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:marbellapm.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:marbellapm.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/marbella-properties-inc. -> https://www.linkedin.com/company/marbella-properties-inc"
+    }
+   ],
+   "seconds": 31.295
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.842
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:marbellapm.com:0",
+     "reason": "extract:site_email",
+     "detail": "dion@marbellapm.com"
+    },
+    {
+     "id": "xr:marbellapm.com:2",
+     "reason": "extract:site_email",
+     "detail": "christina@marbellapm.com"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:marbellapm.com:christina-villegas",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:marbellapm.com:dion-cheng",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:marbellapm.com:rachel-cheng",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 7.948
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000658,
+  "total_usd": 0.0302,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0302,
+  "usd_per_person": 0.0151
+ },
+ "timings": {
+  "total_seconds": 71.544,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.449,
+   "linkedin": 31.295,
+   "website": 31.842,
+   "extract": 0.01,
+   "label": 7.948,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-find-marbellapm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-find-marbellapm-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-find-marbellapm-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0302,
+   "by_kind": {
+    "persona_profile": 0.0225,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "marbellapm.com",
+    "record_id": "183fbfa7-31c3-42ee-a906-3f0475643e12",
+    "identity": {
+     "attio_name": "Marbella Properties",
+     "site_name": "Marbella",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/marbella-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/marbella-properties-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/marbella-properties-inc. -> https://www.linkedin.com/company/marbella-properties-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://marbellapm.com/about-us"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "marbellapm.com",
+     "old": "https://www.linkedin.com/company/marbella-properties-inc.",
+     "new": "https://www.linkedin.com/company/marbella-properties-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

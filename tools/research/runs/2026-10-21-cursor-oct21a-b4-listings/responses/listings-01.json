@@ -1,0 +1,85 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "08019d8c-8ca2-4941-8923-445fb7b907e4",
+      "domain": "belwoodprop.com",
+      "name": "Belwood Properties, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Belwood Properties, Inc. in Tarzana (19528 Ventura Blvd #612, 818-883-3033) describes residential and commercial management on belwoodprop.com but publishes no vacancies page. AppFolio subdomains belwood and belwoodproperties do not resolve, and searches did not turn up a current rental that names this firm.",
+      "unknowns": "Vacancies may be marketed only by phone or on a portal that is not linked from the site."
+    },
+    {
+      "account_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+      "domain": "alfanopropertymanagement.com",
+      "name": "Alfano Property Management",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://alfanopm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "145 N Pearl Causeway #204",
+        "address_full": "145 N Pearl Causeway #204, Altamonte Springs, FL 32714",
+        "days": 43,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/145-N-Pearl-Causeway-204-Altamonte-Springs,-FL-32714_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Alfano's AppFolio feed today at $1,525, matching the Zillow rent after the 2026-10-16 price change, and the listing copy matches the AppFolio description."
+      },
+      "evidence": "Zillow price history for 145 N Pearl Lake Cswy Unit 204, Altamonte Springs, FL 32714 shows the latest Listed for rent on 2026-09-08 ($1,595), which is 43 days before 2026-10-21. The same unit is on https://alfanopm.appfolio.com/listings. 2031 Dixie Belle Dr APT I has price changes back through 2026-07-27 with the Listed for rent row older than that, so it is over 70 days and was not used.",
+      "unknowns": "The exact Listed for rent date for 2031 Dixie Belle Dr Unit I is behind Zillow's Show more control; only that it is before 2026-07-27 was visible."
+    },
+    {
+      "account_id": "08451cd4-b854-4080-a74b-1bb9bc0c4d91",
+      "domain": "apartment-insight.com",
+      "name": "Apartment-Insight",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "apartment-insight.com (Apartment-Insight, Los Angeles, CA DRE #02212547) offers property analysis and management bookings and has no available-rentals page. Search hits for Los Angeles vacancies belonged to other firms, including an unrelated AppFolio account.",
+      "unknowns": "Whether they currently have a vacant unit marketed only through a private link was not visible."
+    },
+    {
+      "account_id": "08a97563-3f52-420b-a9e7-0dae1d152450",
+      "domain": "kmrealtygroup.net",
+      "name": "KM Realty Group LLC",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://kmrealtygroup.net/rentals/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The rentals page is an ihomefinder MLS search of active Chicago rentals, not KM Realty Group LLC's own inventory. The live listing that names the firm, 5307 W 95th Street #5307F in Oak Lawn, is commercial storefront space listed 2026-06-02 (141 days) and is not a residence.",
+      "unknowns": "A residential vacancy they manage may exist off the MLS widget; none naming the firm was found."
+    },
+    {
+      "account_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+      "domain": "cupropertymanagement.com",
+      "name": "CU Property Management",
+      "listing_model": "per-address",
+      "live_listings": 17,
+      "feed_url": "https://cupm.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "618 Dogwood Drive",
+        "address_full": "618 Dogwood Drive, Champaign, IL 61821",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/618-Dogwood-Dr-Champaign,-IL-61821_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium listing at cupm.managebuilding.com shows 618 Dogwood Drive, Champaign, IL 61821 at $1,650, and the Zillow rental description repeats the same Obligo and furnished-home copy."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 618 Dogwood Dr, Champaign, IL 61821 is 2026-08-18 at $1,650, which is 64 days before 2026-10-21, and the page is still a house for rent. Older Buildium homes were past 70 days and were not used: 415 N Neil St #2 listed 2026-06-24 and 610 English Creek Ct APT A listed 2026-02-27.",
+      "unknowns": "The Zillow URL for 1605 N Willow Rd Apt 214 resolved to unit 302, so that unit's list date was not read. Three storage units at 608 Kerr Avenue were excluded as non-residential."
+    }
+  ]
+}

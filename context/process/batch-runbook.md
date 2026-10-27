@@ -2,6 +2,7 @@
 
 > **HOLD (Luka, 2026-10-25): do not run any batches, on either system (Claude Code or Cursor), until the sales relaunch.**
 > Sales email is being redesigned as a hook x lead-magnet system (`context/process/decisions.md`, 2026-10-25). Running a batch now would park sales picks and mark their firms used, so they could never get the new email. Podcast, advice and LinkedIn picks pause too, by Luka's choice. Lift this only when Luka says sales is relaunched.
+> Exception: a test round Luka launches himself ("Luka launches round <label>"), quoted in the chat that runs it.
 
 How to run a round of outbound batches (usually 4 × 25 accounts), the way
 loop-oct09 b17–b20 ran on 2026-10-09, from a cold session. Every command is
@@ -24,8 +25,10 @@ switch, and what to measure: "Speed-up 2026-10-16" below.
 - **North star:** 100 conversations by end of 2026 (an in-ICP person replying
   with interest). Optimise leads per account first, then cost per lead
   (vendor spend only, never Claude tokens).
-- **Accounts:** the In-ICP view only (niche PM, 11–250 employees). Each batch
-  is 12 at 51–250 + 13 at 11–50. Never re-pick or re-search an account that
+- **Accounts:** niche PM, in size: icp_status In ICP at any vendor size
+  below 251-1K (blank or 1-10 count as 11–50), or 11–250 by vendor size when
+  unverified (Luka 2026-10-21, Rule 10). Each batch is 12 at 51–250 + 13 at
+  11–50; a short 51–250 band fills from 11–50. Never re-pick or re-search an account that
   any earlier batch used. The pre-check runs before any account is pinned.
 - **People:** leasing roles only (C-suite, head of leasing/ops, leasing
   manager, leasing agent). Never property or community managers. Keep going
@@ -216,8 +219,10 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 
 ### Step 1 — pick
 
-- Ranks with the planner's own `accounts.pick_accounts(n=400)`.
-- Drops every account id in any cohort, final-plan or finder-accounts file.
+- Ranks the whole universe with the planner's own `accounts.pick_accounts`.
+- Drops every account id in any cohort, final-plan or finder-accounts file,
+  before taking candidates (a capped top 400 filled up with used accounts,
+  2026-10-21).
 - Pre-checks about 25% spares. The pre-check costs about $0.0002 per account.
 - Drops Out verdicts and unverified names. A short size band fills from the
   other band.

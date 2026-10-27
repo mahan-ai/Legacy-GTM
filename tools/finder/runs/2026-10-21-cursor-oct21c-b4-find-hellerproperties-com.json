@@ -1,0 +1,243 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-hellerproperties-com",
+ "label": "cursor-oct21c-b4-find-hellerproperties-com",
+ "started": "2026-10-21T19:08:28Z",
+ "ended": "2026-10-21T19:09:21Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.803
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 16.001
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.886
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:hellerproperties.com:ACwAABesebIBj1V3IPc0gFa5M07ziHVWzsDYqfs",
+     "reason": "label:not_target",
+     "detail": "Assistant Superintendent"
+    },
+    {
+     "id": "web:hellerproperties.com:richard-heller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hellerproperties.com:joel-heller",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hellerproperties.com:ACwAADTP8MQBvhWhpXrQf_Ln1xEGT_EIn5Rm_y4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.594
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000387,
+  "total_usd": 0.0254,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0254,
+  "usd_per_person": 0.0254
+ },
+ "timings": {
+  "total_seconds": 51.286,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.803,
+   "linkedin": 16.001,
+   "website": 26.886,
+   "extract": 0.002,
+   "label": 7.594,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-hellerproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-hellerproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0254,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000128,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hellerproperties.com",
+    "record_id": "1f801d11-7470-40dc-8b23-90ba53cb5c49",
+    "identity": {
+     "attio_name": "Heller Properties",
+     "site_name": "Heller Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hellerproperties",
+     "linkedin": "https://www.linkedin.com/company/hellerproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hellerproperties.com/about-us/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-hellerproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22a-b2-openers-openers-prepare",
+ "label": "cursor-oct22a-b2-openers-openers-prepare",
+ "started": "2026-10-22T08:18:09Z",
+ "ended": "2026-10-22T08:18:09Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "7387ed02-ae00-4cfd-95d9-f70ab73494a1",
+     "reason": "openers:held",
+     "detail": "row 2 (ironcladpm.com): pick is held"
+    },
+    {
+     "id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+     "reason": "openers:held",
+     "detail": "row 3 (kispropertymanagement.com): pick is held"
+    },
+    {
+     "id": "a81e7d04-ddf4-43e7-a1e9-207a0f5dd097",
+     "reason": "openers:no_email",
+     "detail": "row 4 (integritypropertymgt.com): no email yet, still needs a contact lookup"
+    },
+    {
+     "id": "6904201c-d5a4-460e-8ce7-cf6a6535ba90",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (keyrenterkaty.com): lane content"
+    },
+    {
+     "id": "237a07b4-a5de-454e-af55-9ed525976719",
+     "reason": "openers:held",
+     "detail": "row 9 (firstinrealty.com): pick is held"
+    },
+    {
+     "id": "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e",
+     "reason": "openers:held",
+     "detail": "row 10 (wramanagement.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-22-cursor-oct22a-b2-openers",
+  "today": "2026-10-22",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-openers/prompts/openers-01.md"
+  ]
+ }
+}

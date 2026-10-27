@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-rljmgt-com",
+ "label": "cursor-oct23a-b2-find-rljmgt-com",
+ "started": "2026-10-23T13:02:24Z",
+ "ended": "2026-10-23T13:03:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.443
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.555
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rljmgt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 39.981
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:rljmgt.com:ACwAAAhMhS8BpC-jtfTzPaXq_dkjQh9RQNp10ks",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rljmgt.com:ACwAABOGaSIBVdnJz1XaSmZnLv5IMeMjfQ0zYSQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rljmgt.com:ACwAACYBxDYBGIlsqvOHMx0pZP6Z6EAPMnJW0fI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rljmgt.com:ACwAAB6JCGcB4_xBToHewlcd-iY-GrwFFnwrN6s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rljmgt.com:ACwAACRlbcsBS-fad_5HbGgWzcVmOhKu4J-0K_A",
+     "reason": "label:not_target",
+     "detail": "Site Operations Manager"
+    },
+    {
+     "id": "web:rljmgt.com:teresa-brush",
+     "reason": "label:not_target",
+     "detail": "Senior Staff Accountant"
+    },
+    {
+     "id": "web:rljmgt.com:beverly-patrone",
+     "reason": "label:not_target",
+     "detail": "Compliance Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rljmgt.com:ACwAAAhMhS8BpC-jtfTzPaXq_dkjQh9RQNp10ks",
+     "reason": "label:company_mismatch",
+     "detail": "R&J Consulting Management"
+    }
+   ],
+   "seconds": 16.807
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:rljmgt.com:steven-boone",
+     "reason": "merge:duplicate",
+     "detail": "li:rljmgt.com:ACwAACCx4pUBZPIECmNkT6V79VFGIVaQKMIDOvU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rljmgt.com:ACwAACCx4pUBZPIECmNkT6V79VFGIVaQKMIDOvU",
+     "reason": "merge:name_variant",
+     "detail": "Steven Boone (web:rljmgt.com:steven-boone)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000698,
+  "total_usd": 0.0427,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0427,
+  "usd_per_person": 0.0214
+ },
+ "timings": {
+  "total_seconds": 82.79,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.443,
+   "linkedin": 25.555,
+   "website": 39.981,
+   "extract": 0.004,
+   "label": 16.807,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-rljmgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-rljmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0427,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rljmgt.com",
+    "record_id": "11075abd-9900-4f0f-afe2-e33fa37a388f",
+    "identity": {
+     "attio_name": "Rlj Management",
+     "site_name": "RLJ Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rlj-management",
+     "linkedin": "https://www.linkedin.com/company/rlj-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rljmgt.com/meet-our-staff/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-rljmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

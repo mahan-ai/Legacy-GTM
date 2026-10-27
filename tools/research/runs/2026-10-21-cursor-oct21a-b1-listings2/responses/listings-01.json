@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "007005a2-e222-4f3f-89d4-6a72f9f575ca",
+      "domain": "capitalcaldwell.com",
+      "name": "Capital Caldwell LLC",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://www.rentalsource.com/listed-by/capital-caldwell/",
+      "category": "with_days",
+      "listing": {
+        "name": "18 N Meteor Ave",
+        "address_full": "18 N Meteor Ave, Clearwater, FL 33765",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-09",
+        "source_url": "https://www.zillow.com/homedetails/18-N-Meteor-Ave-Clearwater-FL-33765/47065337_zpid/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow lists the rental brokerage as Capital Caldwell, city Clearwater, and the latest Listed for rent row is 9/9/2026 at $2,000, now $1,800. The same address and $1,800 rent are on the RentalSource page of homes managed by Capital Caldwell, checked 2026-10-21."
+      },
+      "evidence": "Zillow price history for 18 N Meteor Ave, Clearwater, FL 33765 shows Listed for rent on 9/9/2026 (42 days before 2026-10-21), with later price changes to $1,800, brokerage Capital Caldwell. That address is one of 14 homes on https://www.rentalsource.com/listed-by/capital-caldwell/ marked Managed by Capital Caldwell. Two other of their rentals, 1910 E Palm Ave #11107 and #2-8111, share the same 9/9/2026 listed date.",
+      "unknowns": "capitalcaldwell.com/search-tampa-rentals is a regional MLS search (about 1,174 rentals), not their managed inventory, and caldwellpm.twa.rentmanager.com is a login. 12813 Starling Dr, 1910 E Palm Ave #Y11112 (listed 8/10/2026, 72 days), and 1900 Pelican Landing Blvd #1022 (listed 8/11/2026, 71 days) are 70+ days and were not used. 13686 Orange Sunset Dr #201 is live at $1,250 but the visible Zillow rental history only reached a 9/15/2026 price change, so its Listed for rent date was not captured. 2345 Bahia Vista St is on the RentalSource page at $4,500 but the Zillow street page resolved to a for-sale listing, so no rental list date was found."
+    },
+    {
+      "account_id": "01511458-546c-4dd7-8f04-c26c5cd893be",
+      "domain": "lukerandco.com",
+      "name": "Luker & Co. Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://lres.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2719 Merrie Oaks Rd",
+        "address_full": "2719 Merrie Oaks Rd, Winter Park, FL 32792",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.zillow.com/homedetails/2719-Merrie-Oaks-Rd-Winter-Park-FL-32792/46054138_zpid/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "lukerandco.com/property-management names LRES Property Management as its sister company and links mylres.com, whose listings and owner portal are lres.appfolio.com. 2719 Merrie Oaks Rd is on that AppFolio feed today at $2,295, and Zillow lists the brokerage as LRES Property Management with the same rent and Winter Park address."
+      },
+      "evidence": "Zillow price history for 2719 Merrie Oaks Rd, Winter Park, FL 32792 shows the latest Listed for rent row on 8/28/2026 at $3,045, then price changes down to $2,295 (54 days before 2026-10-21), brokerage LRES Property Management. The same address, rent, and 4 bed / 3 bath are on https://lres.appfolio.com/listings, which mylres.com links as the Luker sister-company feed.",
+      "unknowns": "Several other LRES homes share the same 8/28/2026 listed date (3234 Sustainable Way, 3130 Amaranth St, 3104 Harrison Ave #11, 4773 S Texas Ave #D, 3965 Marietta Way, 1605 Terrace Dr). None dated was older than 54 days and still under 70. Luker & Co.'s own /properties page is for-sale homes, not this rental feed."
+    }
+  ]
+}

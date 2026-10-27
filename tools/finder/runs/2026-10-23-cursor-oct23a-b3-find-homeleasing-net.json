@@ -1,0 +1,366 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-homeleasing-net",
+ "label": "cursor-oct23a-b3-find-homeleasing-net",
+ "started": "2026-10-23T13:04:27Z",
+ "ended": "2026-10-23T13:06:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.286
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.128
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.104
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:homeleasing.net:ACwAADCvg_oBHhFtv6eCFKh3TAuuhjTW9leQftk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:homeleasing.net:ACwAABjeB3MBAgrNPFWk_i5gtxN0YGhfaXY2nIM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:homeleasing.net:ACwAAB_dkikBMvlHrBqwCB62VJaLj7BLysFhSLo",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Property Management and Operations"
+    },
+    {
+     "id": "li:homeleasing.net:ACwAAAySwVkB-yG5dIs3fATZWwbHR1vV7N7NS34",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "li:homeleasing.net:ACwAAC3OZ7sBvJEPfRA80JO-FbiTpJvb1EoiB7k",
+     "reason": "label:not_target",
+     "detail": "Employee Resource and Training Coordinator"
+    },
+    {
+     "id": "web:homeleasing.net:catherine-sperrick",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:homeleasing.net:josh-haley",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:homeleasing.net:joe-diprospero",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:homeleasing.net:katie-hart",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management Operations"
+    },
+    {
+     "id": "web:homeleasing.net:laurie-williams",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:homeleasing.net:jill-burnham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:angela-eicholtz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:lindsey-allen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:bob-fisk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:lynette-maute",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:nick-vazquez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:maria-hall",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeleasing.net:susan-lenzo",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:homeleasing.net:ACwAAAbpHp4B3xQYFgkwBL1xHuIgeK5OAviiYdQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:homeleasing.net:ACwAAA1jh7IBG_1MGVFcvK3o03xfCh_WKCRy8j4",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:homeleasing.net:ACwAAFZeJhoB-WvlkLjGeuXCHbNICSIhUR8-1zk",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:homeleasing.net:amanda-coleman",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 26.157
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:homeleasing.net:megan-houppert",
+     "reason": "merge:duplicate",
+     "detail": "li:homeleasing.net:ACwAAAz9WCsBlXtrcJ061WlBZ4IXYF_bnfxIYHQ"
+    },
+    {
+     "id": "web:homeleasing.net:sarah-struzzi",
+     "reason": "merge:duplicate",
+     "detail": "li:homeleasing.net:ACwAABCZz7sBZgNVYQM-upWi3TvaeLyYR-oPPkE"
+    },
+    {
+     "id": "web:homeleasing.net:amanda-coleman",
+     "reason": "merge:duplicate",
+     "detail": "li:homeleasing.net:ACwAAA1jh7IBG_1MGVFcvK3o03xfCh_WKCRy8j4"
+    },
+    {
+     "id": "web:homeleasing.net:mike-bonacchi",
+     "reason": "merge:duplicate",
+     "detail": "li:homeleasing.net:ACwAAAdaZtYB8Pp9ZiiPwxfji4iYZvZWx1XfK3g"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:homeleasing.net:ACwAAAdaZtYB8Pp9ZiiPwxfji4iYZvZWx1XfK3g",
+     "reason": "merge:name_variant",
+     "detail": "Mike Bonacchi (web:homeleasing.net:mike-bonacchi)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001329,
+  "total_usd": 0.0613,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0613,
+  "usd_per_person": 0.0056
+ },
+ "timings": {
+  "total_seconds": 97.718,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.286,
+   "linkedin": 28.128,
+   "website": 43.104,
+   "extract": 0.042,
+   "label": 26.157,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-homeleasing-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-homeleasing-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0613,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.00044,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "homeleasing.net",
+    "record_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+    "identity": {
+     "attio_name": "Home Leasing",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/home-leasing-llc",
+     "linkedin": "https://www.linkedin.com/company/home-leasing-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://homeleasing.net/management",
+     "https://homeleasing.net/meet-our-team"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-homeleasing-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

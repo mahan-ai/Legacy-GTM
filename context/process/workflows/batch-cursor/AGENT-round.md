@@ -1,4 +1,6 @@
 > **HOLD (Luka, 2026-10-25): do not run any rounds until the sales relaunch.** Sales email is being redesigned (`context/process/decisions.md`, 2026-10-25). A round now would park sales picks and mark their firms used for good. Lift this only when Luka says sales is relaunched.
+>
+> Exception: a test round Luka launches himself ("Luka launches round <label>"), quoted in the chat that runs it.
 
 # Cursor round agent: one round of 4 batches (EXPERIMENTAL)
 
@@ -30,11 +32,13 @@ report at the end.** You do not decide what runs next, ever.
    Anything else — a code bug, a vendor outage, bad data, money (the spend guard) — you
    stop and report the error verbatim. Never improvise around a failing step, never skip
    one, never hand-edit a state or run file.
-6. Every subagent runs with `model: inherit` (stays on the parent's Grok). Only launch
-   the five `batch-*` subagents this file names (`batch-listings`, `batch-openers`,
-   `batch-identify`, `batch-hook-writer`, `batch-hook-judge`). Never the built-in
-   subagents (explore, browser) for batch work — another model bills outside the plan's
-   Grok pool.
+6. Every subagent runs on the model its file pins: `model: grok-4.7[fast=false]`, standard
+   (non-Fast) Grok 4.7, half the Fast rate (Fast is the default tier on our plan, so
+   `inherit` billed every subagent at 2x; 2026-10-24 cost research). Never name another
+   model when you launch one. Only launch the five `batch-*` subagents this file names
+   (`batch-listings`, `batch-openers`, `batch-identify`, `batch-hook-writer`,
+   `batch-hook-judge`). Never the built-in subagents (explore, browser) for batch work —
+   another model bills outside the plan's Grok pool.
 
 ## The loop
 
@@ -150,9 +154,11 @@ then `round.py next` again.
 Give each subagent the Exa MCP tools when they're available (load them via ToolSearch
 first). When they are not, use the terminal instead:
 ```bash
-python3 X/exa_cli.py search "<query>" --n 5
-python3 X/exa_cli.py fetch <url>
+python3 X/exa_cli.py search "<query>" --job <job>
+python3 X/exa_cli.py fetch <url> --job <job>
 ```
+`<job>` is the subagent's job (listings, identify, openers, judge). Exa bills a flat $0.007
+per search, so what costs money is the number of calls, not results (context/process/19-exa-cost-trim.md).
 A prompt file that asks you to load `mcp__exa__web_search_exa` / `web_fetch_exa` through
 ToolSearch means these two tools, by either route.
 

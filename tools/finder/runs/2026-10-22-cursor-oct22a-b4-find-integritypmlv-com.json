@@ -1,0 +1,303 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b4-find-integritypmlv-com",
+ "label": "cursor-oct22a-b4-find-integritypmlv-com",
+ "started": "2026-10-22T07:29:01Z",
+ "ended": "2026-10-22T07:30:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.811
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:integritypmlv.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:integritypmlv.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/integrity-property-management-and-investments"
+    }
+   ],
+   "seconds": 17.041
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:integritypmlv.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 37.744
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "xr:integritypmlv.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Sally / AI Staff"
+    },
+    {
+     "id": "xr:integritypmlv.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Sam / AI Staff"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.024
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:integritypmlv.com:ACwAAGM-HFwBqKuMBa7DD665TmSgfBST0yQbIkQ",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:integritypmlv.com:ashton-beaty",
+     "reason": "label:not_target",
+     "detail": "Logistics Coordinator"
+    },
+    {
+     "id": "web:integritypmlv.com:sydnee-beaty",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:integritypmlv.com:john-doe",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:integritypmlv.com:ACwAAB6AMj0BGB_YH8AAFnmmhSmJHscXfrj_di8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:integritypmlv.com:wendy-beaty",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:integritypmlv.com:jane-smith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.198
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:integritypmlv.com:wendy-beaty",
+     "reason": "merge:duplicate",
+     "detail": "li:integritypmlv.com:ACwAAB6AMj0BGB_YH8AAFnmmhSmJHscXfrj_di8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000902,
+  "total_usd": 0.0329,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0329,
+  "usd_per_person": 0.0164
+ },
+ "timings": {
+  "total_seconds": 67.818,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.811,
+   "linkedin": 17.041,
+   "website": 37.744,
+   "extract": 0.024,
+   "label": 12.198,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-integritypmlv-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-integritypmlv-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0329,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.025,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000238,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "integritypmlv.com",
+    "record_id": "2b26c2a4-35db-4cdc-859e-4884c748d562",
+    "identity": {
+     "attio_name": "Integrity Property Management and Investments",
+     "site_name": "Integrity Property Management and Investments",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/integrity-property-management-and-investments",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/integrity-property-management-and-investments",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.integritypmlv.com/about",
+     "https://www.integritypmlv.com/our-team"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "integritypmlv.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/integrity-property-management-and-investments",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-integritypmlv-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

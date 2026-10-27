@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2ca7646c-3924-4a17-8589-33a39ea9ac5c",
+      "domain": "telosproperties.com",
+      "name": "Telos Properties",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://telosproperties.com/rent",
+      "category": "no_days",
+      "listing": {
+        "name": "4702 1/2 Gramercy Pl",
+        "address_full": "4702 1/2 Gramercy Pl, Los Angeles, CA 90062",
+        "days": 15,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-07",
+        "source_url": "https://www.zillow.com/homes/4702-1-2-Gramercy-Pl-Los-Angeles,-CA-90062_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Telos Properties' Units For Lease page on 2026-10-22 lists 4702 1/2 Gramercy Pl, Los Angeles CA 90062, 4 bedrooms, 2 bathrooms, 1,302 sqft, $3,595, and links the RentCafe page for 4700-4702 1/2 Gramercy Place. Their properties page lists 4700 S Gramercy Pl as under management in 2025. Zillow's Los Angeles page for 4700 S Gramercy Pl #4702-1/2 matches the beds, baths, and square footage, and shows $3,595 on 2026-10-19."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 4700 S Gramercy Pl #4702-1/2, Los Angeles, CA 90062 is 2026-10-07, 15 days before 2026-10-22, so the unit is named only. It is the only Telos rental still under 70 days. HotPads lists 6645 Beck Ave #6645 as Listed Apr 27 with no year, managed by Telos Properties; April 27 is outside the 70-day window, so that unit was not used.",
+      "unknowns": "Two Zillow URL attempts for 6645 1/2 Beck Ave, North Hollywood, CA 91606 did not open a rental page (one resolved to Lake Saint Louis, MO, the other to the old house record). HotPads prints Listed Apr 27 with no year and $3,695, while the Telos page shows $3,295 for the same 3-bed, 1,361 sqft unit. Zillow dropped the Gramercy rent to $3,495 on 2026-10-21; the Telos page still shows $3,595. The current Zillow source line says Zillow Rentals and does not name Telos."
+    },
+    {
+      "account_id": "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70",
+      "domain": "suncastles.com",
+      "name": "SunCastles Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://suncastles.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "10561 Villa View Circle",
+        "address_full": "10561 Villa View Circle, Tampa, FL 33647",
+        "days": 36,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-16",
+        "source_url": "https://www.zillow.com/homes/10561-Villa-View-Circle-Tampa,-FL-33647_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "SunCastles Management, Inc.'s AppFolio feed on 2026-10-22 lists 10561 Villa View Circle, Tampa, FL 33647, 2 bed, 2 bath, 1,175 sqft, $1,600, and the detail page is shared as SunCastles Management Inc REALTORS. Zillow's Tampa page shows Listed for rent on 2026-09-16 at $1,600 with the same upstairs-unit description, and a 2019 row on that page is sourced to SunCastles Management Inc REALTORS."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 10561 Villa View Cir, Tampa, FL 33647 is 2026-09-16, 36 days before 2026-10-22. The same home is on the SunCastles AppFolio feed today at $1,600. 206 E South St Unit 5030 was Listed for rent on 2026-10-21 (1 day). 3154 Samosa Hill Cir was Listed for rent on 2026-07-22 (92 days) and was not used.",
+      "unknowns": "Zillow's price history for 304 E South St Unit 2024, Orlando, FL 32801 was cut off after a 2026-08-12 price change, with no Listed for rent row in the visible rows, so that list date is before 2026-08-12 and the unit is past 70 days. The current Villa View source line says Zillow Rentals and does not name SunCastles."
+    }
+  ]
+}

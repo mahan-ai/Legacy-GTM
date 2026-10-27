@@ -1,0 +1,73 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "12ad1067-2a43-420c-9255-aefe595d7fe9",
+      "domain": "releasemiami.com",
+      "name": "reLEASE Miami",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://releasemiami.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 11 at 50 NW 79th St",
+        "address_full": "50 NW 79th St, Unit 11, Miami, FL 33150",
+        "days": 16,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-05",
+        "source_url": "https://www.zillow.com/homes/50-NW-79th-St-APT-11-Miami,-FL-33150_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On releasemiami.appfolio.com today as Unit 11 at $1,250, matching the Zillow rental at that unit and rent."
+      },
+      "evidence": "Zillow's latest Listed for rent row for Unit 11 is 10/5/2026 at $1,250, which is 16 days before 2026-10-21, under the 30-day line. 901 Pennsylvania Ave #7 is on the feed but Coldwell Banker lists it for rent on 7/16/2026 (97 days), so it was not used.",
+      "unknowns": "1632 NW 16th Ter units 5 and 6 and 901 Pennsylvania Ave unit 1 had no Zillow rental price history. HotPads prints 901 Pennsylvania #7 as Listed Jan 22 with no year."
+    },
+    {
+      "account_id": "12eeab8d-cdfe-4058-92bc-ce0b865f0039",
+      "domain": "bear-pm.com",
+      "name": "Bear Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.bear-pm.com/long-term-rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "The long-term rentals page and the Buildium portal at bearpm.managebuilding.com show no rental addresses. A second read of that page also returned only the Spearfish contact block.",
+      "unknowns": "The page says Bear PM lists move-in-ready rentals, but no listing cards were in the page. No Zillow or Zumper result named this firm on a current rental."
+    },
+    {
+      "account_id": "13e620af-2ecb-49e6-8c52-42c2281f2977",
+      "domain": "thecreekcompanies.com",
+      "name": "Diamond Creek Holdings",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://thecreekcompanies.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "4675 Basilicata Ln #203",
+        "address_full": "4675 Basilicata Ln #203, North Las Vegas, NV 89084",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://thecreekcompanies.com/properties/4675-basilicata-ln-203",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Diamond Creek Holdings' available-properties page lists this 3-bed, 2-bath condo for a gross lease at $1.32/SF/mo and says it is now available."
+      },
+      "evidence": "Seven of the eight current availabilities are office, retail, or industrial. The condo page is the only home. Zillow's page for unit 203 is a for-sale listing (MLS #2800365, $259,000), not a rental, so there is no Listed for rent date.",
+      "unknowns": "No rental list date on Zillow, Zumper, or the firm's page. The sale listing's days on market were not used."
+    },
+    {
+      "account_id": "13e7f477-3aa6-4c5d-ad16-c124f1fec684",
+      "domain": "lawrencefamilyproperties.com",
+      "name": "Lawrence Family Properties, LLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "The site is a Denver developer and investor. Developments lists 3851 S King St as a current remodel and new construction, and 1446 Elmwood Ln as a past rental remodel, with no vacancy feed.",
+      "unknowns": "The homepage says the firm manages a single-family portfolio, but no public rental addresses or listing portal were found."
+    }
+  ]
+}

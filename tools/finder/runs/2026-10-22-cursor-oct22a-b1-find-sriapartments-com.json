@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b1-find-sriapartments-com",
+ "label": "cursor-oct22a-b1-find-sriapartments-com",
+ "started": "2026-10-22T07:25:02Z",
+ "ended": "2026-10-22T07:25:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.257
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:sriapartments.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:sriapartments.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/slater-realty-investments"
+    }
+   ],
+   "seconds": 11.919
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:sriapartments.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.595
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:sriapartments.com:ACwAAAAgSTgBPg3HKCvRuoviI_WNStJcy2L4SoU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAAA7ZZUsB2_0EhxvxF1aX0ah5mh8jcq1nSpc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAAAwXbugBPaFdsbPu0J4eKB-R-5AUzwNHYVA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAADFclDYBpowg-iPLfFECW6KIEpbZzrQ1jhQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAAADkf20BLIuD82hQDuy5j7Ls_HnmYDiW3jI",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sriapartments.com:ACwAAAAgSTgBPg3HKCvRuoviI_WNStJcy2L4SoU",
+     "reason": "label:company_mismatch",
+     "detail": "SpeedNetworking.com"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAAA7ZZUsB2_0EhxvxF1aX0ah5mh8jcq1nSpc",
+     "reason": "label:company_mismatch",
+     "detail": "Slater Investments"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAAAwXbugBPaFdsbPu0J4eKB-R-5AUzwNHYVA",
+     "reason": "label:company_mismatch",
+     "detail": "Slater & Co. Realty"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAADFclDYBpowg-iPLfFECW6KIEpbZzrQ1jhQ",
+     "reason": "label:company_mismatch",
+     "detail": "Slater Investments"
+    },
+    {
+     "id": "li:sriapartments.com:ACwAAADkf20BLIuD82hQDuy5j7Ls_HnmYDiW3jI",
+     "reason": "label:company_mismatch",
+     "detail": "Law Office of Terrence J. Slater LLC"
+    }
+   ],
+   "seconds": 12.606
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000434,
+  "total_usd": 0.0399,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0399,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 39.377,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.257,
+   "linkedin": 11.919,
+   "website": 14.595,
+   "extract": 0.0,
+   "label": 12.606,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b1-find-sriapartments-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b1-find-sriapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0399,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00025,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sriapartments.com",
+    "record_id": "22681d96-6c58-40b6-a461-2b77e1f15e50",
+    "identity": {
+     "attio_name": "Slater Realty Uptown and Lakeview Neighborhood Apartments",
+     "site_name": "Slater Realty & Investments",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/slater-realty-investments",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'sriapartments'; the site's title carries it; repair: exa none -> https://www.linkedin.com/company/slater-realty-investments",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "sriapartments.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/slater-realty-investments",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b1-find-sriapartments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

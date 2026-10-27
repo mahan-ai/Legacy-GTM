@@ -1,0 +1,335 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-22-cursor-oct22a-b1-openers",
+ "label": "cursor-oct22a-b1-openers",
+ "started": "2026-10-22T08:02:46Z",
+ "today": "2026-10-22",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-22-cursor-oct22a-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "8662db36-82cd-4785-9b1a-957710ba417e": {
+   "record_id": "8662db36-82cd-4785-9b1a-957710ba417e",
+   "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+   "first_name": "Terance",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pmibmoremetro.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "37 S Ellwood Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+     "domain": "pmibmoremetro.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The firm's homes-for-rent page (Rentvine widget, pmibmoremetro.rentvine.com) listed 37 S Ellwood Ave live on 2026-10-22 at $2,500. Zillow price history for that Baltimore, MD 21224 townhouse shows the latest Listed for rent row on 8/16/2026 ($2,975), which is 67 days before 2026-10-22."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+     "domain": "pmibmoremetro.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "37 S Ellwood Ave",
+     "source_url": "https://www.zillow.com/homes/37-S-Ellwood-Ave-Baltimore,-MD-21224_rb/",
+     "evidence": "On PMI Bmore Metro's Rentvine feed today at $2,500/mo, 3 beds, 3 full and 1 half baths, 1,875 sqft townhouse, matching the Zillow rental after the 10/16/2026 price change to $2,500. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+     "domain": "pmibmoremetro.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "67",
+     "source_url": "https://www.zillow.com/homes/37-S-Ellwood-Ave-Baltimore,-MD-21224_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-16"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "8",
+    "08",
+    "10",
+    "16",
+    "22",
+    "37",
+    "67",
+    "500",
+    "875",
+    "975",
+    "2026",
+    "21224"
+   ],
+   "body": ""
+  },
+  "8c0edfd1-75ff-4b07-810e-7770d085099f": {
+   "record_id": "8c0edfd1-75ff-4b07-810e-7770d085099f",
+   "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+   "first_name": "Marti",
+   "job_title": "Property Manager/ Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "mpghousing.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "11004 S Esmond St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+     "domain": "mpghousing.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 11004 S Esmond St, Chicago, IL 60643 shows the latest Listed for rent on 2026-09-10 at $2,700; 2026-10-22 minus that date is 42 days. The same date is the latest Listed for rent for 6922 S Vernon Ave Unit 3. Older live units were past 70 days: 8401 S Muskegon Ave #2R listed 2026-05-29, 7822 S South Shore Dr #1C listed 2026-07-07, and 11335 S Langley Ave #1 listed 2026-07-24."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+     "domain": "mpghousing.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "11004 S Esmond St",
+     "source_url": "https://www.zillow.com/homes/11004-S-Esmond-St-Chicago,-IL-60643_rb/",
+     "evidence": "Buildium rentals page for Marblestone Property Group LLC lists 11004 South Esmond Street as a 3-bed house at $2,700, and the Zillow rental description matches that listing. mpghousing.com redirects to marblestonepropertygroup.com, which links this Buildium portal. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+     "domain": "mpghousing.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homes/11004-S-Esmond-St-Chicago,-IL-60643_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-10"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "05",
+    "07",
+    "09",
+    "10",
+    "22",
+    "24",
+    "29",
+    "42",
+    "70",
+    "700",
+    "2026",
+    "6922",
+    "7822",
+    "8401",
+    "11004",
+    "11335",
+    "60643"
+   ],
+   "body": ""
+  },
+  "f440c085-51d0-4125-a85b-fd932732f9d5": {
+   "record_id": "f440c085-51d0-4125-a85b-fd932732f9d5",
+   "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+   "first_name": "Nikki",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "cimanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "6733 Del Norte Ln",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+     "domain": "cimanagement.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; ShowMojo feed https://showmojo.com/ca7b2bd0ac/l showed 30 live Dallas and University Park rentals on 2026-10-22, including 6733 Del Norte Ln. Zillow rental price-history pages did not resolve for the addresses checked, and Rentler day counts tied to units still on that feed were under 30."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+     "domain": "cimanagement.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "6733 Del Norte Ln",
+     "source_url": "https://showmojo.com/ca7b2bd0ac/l",
+     "evidence": "On CI Management's ShowMojo feed, linked from cimanagement.com/vacancies, as 6733 Del Norte Ln, Dallas, TX 75225, a 2-bed apartment at $2,895, and the listing text names www.cimanagement.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "22",
+    "30",
+    "895",
+    "2026",
+    "6733",
+    "75225"
+   ],
+   "body": ""
+  },
+  "635df6cb-1ea6-4572-a706-34a963740748": {
+   "record_id": "635df6cb-1ea6-4572-a706-34a963740748",
+   "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+   "first_name": "Angela",
+   "job_title": "Leasing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "hpwrentals.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1017 Bren Arbor Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+     "domain": "hpwrentals.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1017 Bren Arbor Ct, Fuquay Varina, NC 27526 shows the latest Listed for rent on 2026-10-01 at $1,850; 2026-10-22 minus that date is 21 days, under the 30-day floor. The same house is on the HPW AppFolio feed today, tied with the other oldest dated rentals."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+     "domain": "hpwrentals.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "1017 Bren Arbor Ct",
+     "source_url": "https://www.zillow.com/homes/1017-Bren-Arbor-Ct-Fuquay-Varina,-NC-27526_rb/",
+     "evidence": "Address and $1,850 rent match the live card on howardperryandwalstonrealty.appfolio.com/listings and hpwrentals.com/raleigh-homes-for-rent today. Zillow's page is Fuquay Varina, NC 27526. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "01",
+    "10",
+    "21",
+    "22",
+    "30",
+    "850",
+    "1017",
+    "2026",
+    "27526"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "8662db36-82cd-4785-9b1a-957710ba417e",
+    "8c0edfd1-75ff-4b07-810e-7770d085099f",
+    "f440c085-51d0-4125-a85b-fd932732f9d5",
+    "635df6cb-1ea6-4572-a706-34a963740748"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "9386cf45-2412-417f-bf61-5a1c520191a6",
+   "reason": "openers:held",
+   "detail": "row 2 (gameplanpropertymanagement.com): pick is held"
+  },
+  {
+   "id": "274d6a82-c016-46b4-8ec0-0ef4a213cdc5",
+   "reason": "openers:not_email",
+   "detail": "row 3 (dobsonpropertymanagement.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "ff841c9d-d4aa-4c3a-9678-e1638ea971b1",
+   "reason": "openers:not_email",
+   "detail": "row 4 (hpwrentals.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "63072c7f-724b-4c9c-be5e-bcfd50fce330",
+   "reason": "openers:held",
+   "detail": "row 6 (briarmanagement.com): pick is held"
+  },
+  {
+   "id": "1ce808a4-3252-4bae-b4d1-1b1edc3394c0",
+   "reason": "openers:held",
+   "detail": "row 7 (webcityproperties.com): pick is held"
+  },
+  {
+   "id": "cb59ce81-2a1f-4092-8cd0-a9305c54b1a6",
+   "reason": "openers:held",
+   "detail": "row 8 (elevatesdproperties.com): pick is held"
+  },
+  {
+   "id": "e1bea4cd-34d0-4bd4-9149-a5c6b7d1e267",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (dobsonpropertymanagement.com): lane content"
+  },
+  {
+   "id": "59c5ef3c-c388-4ef9-9adb-97800c80a640",
+   "reason": "openers:not_email",
+   "detail": "row 12 (huntcommercialhousing.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "825fb0e1-ff39-4b51-8f27-7a1dbef1e26d",
+   "reason": "openers:not_email",
+   "detail": "row 13 (mpghousing.com): LinkedIn pick, its copy uses only the hook"
+  }
+ ],
+ "ingested_at": "2026-10-22T08:24:10Z"
+}

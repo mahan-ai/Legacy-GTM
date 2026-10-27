@@ -1,0 +1,263 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b4-find-elitaliving-com",
+ "label": "cursor-oct21b-b4-find-elitaliving-com",
+ "started": "2026-10-21T17:27:39Z",
+ "ended": "2026-10-21T17:28:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.222
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:elitaliving.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:elitaliving.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:elitaliving.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/elita-living-real-estate-l.l.c. -> https://www.linkedin.com/company/elita-real-estate-llc"
+    }
+   ],
+   "seconds": 25.346
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.737
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:elitaliving.com:0",
+     "reason": "extract:site_email",
+     "detail": "erica@elitaliving.com"
+    },
+    {
+     "id": "xr:elitaliving.com:1",
+     "reason": "extract:site_email",
+     "detail": "kent@elitaliving.com"
+    }
+   ],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:elitaliving.com:kent-welsh",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.279
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.005,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000472,
+  "total_usd": 0.0125,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0125,
+  "usd_per_person": 0.0125
+ },
+ "timings": {
+  "total_seconds": 55.588,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.222,
+   "linkedin": 25.346,
+   "website": 17.737,
+   "extract": 0.004,
+   "label": 12.279,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-elitaliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-elitaliving-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-elitaliving-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0125,
+   "by_kind": {
+    "persona_profile": 0.005,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000198,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "elitaliving.com",
+    "record_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+    "identity": {
+     "attio_name": "Elita Living Real Estate LLC",
+     "site_name": "Elita Living Real Estate, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/elita-living-real-estate-l.l.c.",
+     "linkedin": "https://www.linkedin.com/company/elita-real-estate-llc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/elita-living-real-estate-l.l.c. -> https://www.linkedin.com/company/elita-real-estate-llc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.elitaliving.com/our-team"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "elitaliving.com",
+     "old": "https://www.linkedin.com/company/elita-living-real-estate-l.l.c.",
+     "new": "https://www.linkedin.com/company/elita-real-estate-llc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

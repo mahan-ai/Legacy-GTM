@@ -1,0 +1,312 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-jacobsonequities-com",
+ "label": "cursor-oct23a-b3-find-jacobsonequities-com",
+ "started": "2026-10-23T13:05:10Z",
+ "ended": "2026-10-23T13:06:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.386
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.475
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.413
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:jacobsonequities.com:ACwAAALFvJABb3udtH3RUFrK5Z8jw-r_UIgTBMc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAACVQSqsBPri6dRb_igdFek84e9pScVqHeHI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAAWELWIBezG2PeUAjvKjGjJFSQA6nGXgpko",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAAZwdk0BcGdw-OI19n2wWfQZNZUAr5l0Amk",
+     "reason": "label:not_target",
+     "detail": "operations manager"
+    },
+    {
+     "id": "web:jacobsonequities.com:grant-geisen",
+     "reason": "label:not_target",
+     "detail": "Director of Investments"
+    },
+    {
+     "id": "web:jacobsonequities.com:jennifer-friend",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:jacobsonequities.com:bryce-beckwith",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:jacobsonequities.com:jonah-jacobson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jacobsonequities.com:max-reissig",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jacobsonequities.com:ACwAAA5BDkcBnktl5c0yD_3yn6t5wyw7mer1w-s",
+     "reason": "label:company_mismatch",
+     "detail": "The Jacobson Company"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAA5BDkcBnktl5c0yD_3yn6t5wyw7mer1w-s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAACVQSqsBPri6dRb_igdFek84e9pScVqHeHI",
+     "reason": "label:company_mismatch",
+     "detail": "The Jacobson Agency"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAARIL4kBzucopYBYKI-WOo4aUxxWp9JFf1w",
+     "reason": "label:company_mismatch",
+     "detail": "Norman Jacobson Realty Resources, Inc."
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAARIL4kBzucopYBYKI-WOo4aUxxWp9JFf1w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAAK8WGEB6vjGcxKj0NE2PZKyrdZ34i2Viso",
+     "reason": "label:company_mismatch",
+     "detail": "The Jacobson Company"
+    },
+    {
+     "id": "li:jacobsonequities.com:ACwAAAK8WGEB6vjGcxKj0NE2PZKyrdZ34i2Viso",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.186
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:jacobsonequities.com:larry-jacobson",
+     "reason": "merge:duplicate",
+     "detail": "li:jacobsonequities.com:ACwAAAAZzuABbDLgvczHoev9gXegY2hbKPkWg3o"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000788,
+  "total_usd": 0.0408,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0408,
+  "usd_per_person": 0.0102
+ },
+ "timings": {
+  "total_seconds": 69.469,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.386,
+   "linkedin": 15.475,
+   "website": 23.413,
+   "extract": 0.009,
+   "label": 30.186,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-jacobsonequities-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-jacobsonequities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0408,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000535,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jacobsonequities.com",
+    "record_id": "027f8008-3183-4888-92b1-38f7b9a29658",
+    "identity": {
+     "attio_name": "Jacobson Equities",
+     "site_name": "Jacobson Equities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-jacobson-company",
+     "linkedin": "https://www.linkedin.com/company/the-jacobson-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jacobsonequities.com/leadership/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-jacobsonequities-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

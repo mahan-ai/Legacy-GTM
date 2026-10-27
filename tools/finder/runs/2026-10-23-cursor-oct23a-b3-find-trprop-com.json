@@ -1,0 +1,374 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-trprop-com",
+ "label": "cursor-oct23a-b3-find-trprop-com",
+ "started": "2026-10-23T13:04:29Z",
+ "ended": "2026-10-23T13:05:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.121
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:trprop.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:trprop.com:M",
+     "reason": "linkedin:repair_skipped",
+     "detail": "website gave 27 people"
+    }
+   ],
+   "seconds": 58.058
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:trprop.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:trprop.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 39.987
+  },
+  {
+   "name": "extract",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.041
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:trprop.com:tamra-potts",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:trprop.com:geoff-pickard",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:trprop.com:phil-saporito",
+     "reason": "label:not_target",
+     "detail": "Financial Analyst"
+    },
+    {
+     "id": "web:trprop.com:sydney-ebersole",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trprop.com:sierra-wiley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trprop.com:amanda-morgan",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:trprop.com:kazue-hamer",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:trprop.com:badra-wafi",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:trprop.com:jack-dillon",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:trprop.com:brian-good",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent"
+    },
+    {
+     "id": "web:trprop.com:ty-prater",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent"
+    },
+    {
+     "id": "web:trprop.com:jamie-corsi",
+     "reason": "label:not_target",
+     "detail": "Maintenance Facilitator"
+    },
+    {
+     "id": "web:trprop.com:danny-peelle",
+     "reason": "label:not_target",
+     "detail": "Maintenance Facilitator"
+    },
+    {
+     "id": "web:trprop.com:kayla-olds",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trprop.com:john-haynes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trprop.com:robert-brenner",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:trprop.com:carlos-espejel",
+     "reason": "label:not_target",
+     "detail": "IT Support Specialist"
+    },
+    {
+     "id": "web:trprop.com:courtney-stoots",
+     "reason": "label:not_target",
+     "detail": "Executive Administrator"
+    },
+    {
+     "id": "web:trprop.com:kristie-phipps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trprop.com:spencer-dobbs",
+     "reason": "label:not_target",
+     "detail": "Human Resources Coordinator"
+    },
+    {
+     "id": "web:trprop.com:sarah-natoce",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:trprop.com:lisa-durand",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trprop.com:karen-meyers",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:trprop.com:mikky-noble",
+     "reason": "label:model_disagreed",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:trprop.com:alicia-seibel",
+     "reason": "label:model_disagreed",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 14.231
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001077,
+  "total_usd": 0.0106,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0106,
+  "usd_per_person": 0.0027
+ },
+ "timings": {
+  "total_seconds": 112.438,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.121,
+   "linkedin": 58.058,
+   "website": 39.987,
+   "extract": 0.041,
+   "label": 14.231,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-trprop-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-trprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0106,
+   "by_kind": {
+    "persona_profile": 0.0025,
+    "exa_search": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000226,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "trprop.com",
+    "record_id": "234b99be-d8e2-43cd-bbe9-667ae3bdd25d",
+    "identity": {
+     "attio_name": "T&r Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/r&j-properties-group-llc",
+     "linkedin": "https://www.linkedin.com/company/r&j-properties-group-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.trprop.com/management"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

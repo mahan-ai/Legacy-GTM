@@ -1,0 +1,343 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-nrpmaustin-com",
+ "label": "cursor-oct21c-b4-find-nrpmaustin-com",
+ "started": "2026-10-21T19:08:59Z",
+ "ended": "2026-10-21T19:10:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.091
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:nrpmaustin.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/neighborhood-realty-austin-tx -> https://www.linkedin.com/company/neighborhood-realty-and-property-management"
+    }
+   ],
+   "seconds": 21.106
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:nrpmaustin.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 26.719
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:nrpmaustin.com:0",
+     "reason": "extract:site_email",
+     "detail": "patrick@nrpmaustin.com"
+    },
+    {
+     "id": "xr:nrpmaustin.com:1",
+     "reason": "extract:site_email",
+     "detail": "aubrie@nrpmaustin.com"
+    },
+    {
+     "id": "xr:nrpmaustin.com:2",
+     "reason": "extract:site_email",
+     "detail": "robbie@nrpmaustin.com"
+    },
+    {
+     "id": "xr:nrpmaustin.com:3",
+     "reason": "extract:site_email",
+     "detail": "sofia@nrpmaustin.com"
+    },
+    {
+     "id": "xr:nrpmaustin.com:4",
+     "reason": "extract:site_email",
+     "detail": "samantha@nrpmaustin.com"
+    },
+    {
+     "id": "xr:nrpmaustin.com:5",
+     "reason": "extract:site_email",
+     "detail": "griffin@nrpmaustin.com"
+    }
+   ],
+   "seconds": 0.055
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:nrpmaustin.com:aubrie-juv",
+     "reason": "label:not_target",
+     "detail": "Vice-President, Realtor"
+    },
+    {
+     "id": "web:nrpmaustin.com:robbie-sparks",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:nrpmaustin.com:sofia-baron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nrpmaustin.com:griffin-kelly",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance & Property Improvements"
+    },
+    {
+     "id": "web:nrpmaustin.com:randy-zambory",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nrpmaustin.com:ACwAAEKq4JUBp9ysZJgVqSBkqW4j5wT2rQCIbGc",
+     "reason": "label:company_mismatch",
+     "detail": "Neighborhood Realty & Property Management"
+    },
+    {
+     "id": "li:nrpmaustin.com:ACwAAEKq4JUBp9ysZJgVqSBkqW4j5wT2rQCIbGc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nrpmaustin.com:ACwAAD76VB8BvgLEdwSbdY_CSDGYjTY1q4eE1zk",
+     "reason": "label:company_mismatch",
+     "detail": "Neighborhood Realty & Property Management"
+    },
+    {
+     "id": "li:nrpmaustin.com:ACwAAD76VB8BvgLEdwSbdY_CSDGYjTY1q4eE1zk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nrpmaustin.com:ACwAABP7EEUBx7L6Bsyowb_kXYCTAYOBQKkeDiE",
+     "reason": "label:company_mismatch",
+     "detail": "Neighborhood Realty & Property Management"
+    },
+    {
+     "id": "li:nrpmaustin.com:ACwAABP7EEUBx7L6Bsyowb_kXYCTAYOBQKkeDiE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:nrpmaustin.com:samantha-campis",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 11.382
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:nrpmaustin.com:patrick-juv",
+     "reason": "merge:duplicate",
+     "detail": "li:nrpmaustin.com:ACwAABP7EEUBx7L6Bsyowb_kXYCTAYOBQKkeDiE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000747,
+  "total_usd": 0.0482,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0482,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 59.353,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.091,
+   "linkedin": 21.106,
+   "website": 26.719,
+   "extract": 0.055,
+   "label": 11.382,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-nrpmaustin-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-nrpmaustin-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-nrpmaustin-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0482,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00017,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nrpmaustin.com",
+    "record_id": "2074a6b4-1311-429f-86be-c6c1966f051d",
+    "identity": {
+     "attio_name": "Neighborhood Realty & Property Management-NRPM",
+     "site_name": "NRPM Austin",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/neighborhood-realty-austin-tx",
+     "linkedin": "https://www.linkedin.com/company/neighborhood-realty-and-property-management",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/neighborhood-realty-and-property-management; repair: homepage https://www.linkedin.com/company/neighborhood-realty-austin-tx -> https://www.linkedin.com/company/neighborhood-realty-and-property-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://nrpmaustin.com/about-us/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "nrpmaustin.com",
+     "old": "https://www.linkedin.com/company/neighborhood-realty-austin-tx",
+     "new": "https://www.linkedin.com/company/neighborhood-realty-and-property-management",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-nrpmaustin-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

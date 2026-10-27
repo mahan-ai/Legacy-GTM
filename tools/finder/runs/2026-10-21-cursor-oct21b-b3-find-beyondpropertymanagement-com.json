@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b3-find-beyondpropertymanagement-com",
+ "label": "cursor-oct21b-b3-find-beyondpropertymanagement-com",
+ "started": "2026-10-21T17:26:32Z",
+ "ended": "2026-10-21T17:27:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.46
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.698
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:beyondpropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 26.854
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.09
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:beyondpropertymanagement.com:ACwAAAN9afUBhSTRVHmSvlovSbz9bxmgQYxBC80",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:ana-alarconmorris",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:will-jordan",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:mark-davidson",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:mahalah-powell",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:cyan-biebeengel",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper / Transaction Coordinator"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:ellen-bretana",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:rubin-randolph",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:beyondpropertymanagement.com:richildine-jumaoas",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:beyondpropertymanagement.com:ACwAAAk3vRIBVLnVDX_n3TweiHYC2VEKap9c8oQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.107
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:beyondpropertymanagement.com:danyel-brooks",
+     "reason": "merge:duplicate",
+     "detail": "li:beyondpropertymanagement.com:ACwAAAk3vRIBVLnVDX_n3TweiHYC2VEKap9c8oQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000662,
+  "total_usd": 0.0282,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0282,
+  "usd_per_person": 0.0141
+ },
+ "timings": {
+  "total_seconds": 49.209,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.46,
+   "linkedin": 15.698,
+   "website": 26.854,
+   "extract": 0.09,
+   "label": 6.107,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b3-find-beyondpropertymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b3-find-beyondpropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0282,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000104,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "beyondpropertymanagement.com",
+    "record_id": "124392aa-e16b-4410-8be3-51521f47154c",
+    "identity": {
+     "attio_name": "Beyond Property Management",
+     "site_name": "Beyond Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bpmsd",
+     "linkedin": "https://www.linkedin.com/company/bpmsd",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.beyondpropertymanagement.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b3-find-beyondpropertymanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

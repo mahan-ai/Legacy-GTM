@@ -1,0 +1,115 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22a-b1-listings-listings-ingest",
+ "label": "cursor-oct22a-b1-listings-listings-ingest",
+ "started": "2026-10-22T07:54:51Z",
+ "ended": "2026-10-22T07:54:51Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-22-cursor-oct22a-b1-listings",
+  "today": "2026-10-22",
+  "facts_path": "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-listings-facts.json",
+  "facts_written": 18,
+  "by_category": {
+   "with_days": 4,
+   "no_days": 2,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+    "domain": "cimanagement.com",
+    "name": "CI Management",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+    "domain": "mpghousing.com",
+    "name": "Marblestone Property Group",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "232ed437-8b1c-4cfd-9bd4-d783338f1aa5",
+    "domain": "duomorealestate.com",
+    "name": "Duomo Realty Corp.",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "23403088-45e1-4ec3-a6dc-828029dc3f8f",
+    "domain": "simplylivingpm.com",
+    "name": "Simply Living Property Management",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "238d3f39-d296-4d2f-8f17-97276f7c96fa",
+    "domain": "elevatesdproperties.com",
+    "name": "Elevate SD Properties",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "23963339-9709-44ef-866e-b5559ae05c34",
+    "domain": "dobsonpropertymanagement.com",
+    "name": "Dobson Property Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "240f1247-2de5-4c83-8c15-0b4b8a61ab3b",
+    "domain": "gameplanpropertymanagement.com",
+    "name": "GamePlan Property Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+    "domain": "hpwrentals.com",
+    "name": "HPW Rentals",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

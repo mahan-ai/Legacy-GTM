@@ -1,0 +1,278 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-chasonaffinitycompanies-com",
+ "label": "cursor-oct23a-b2-find-chasonaffinitycompanies-com",
+ "started": "2026-10-23T13:02:41Z",
+ "ended": "2026-10-23T13:03:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.154
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.01
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:chasonaffinitycompanies.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:chasonaffinitycompanies.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 3.692
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAABDKOE4BfQB6BtzN3B3zSUaT6PbQ6_LZaHM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAAAaMrsEBrFMRXu21J98HXkc22jjzYQQyNpg",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Digital Operations"
+    },
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAAAu6EY4B83M50Ek7N2Jsy852bWjy-llRkog",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAAALtkzcBlelWaHKbzaerQcR2XL07W2_Ab9E",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAAAt_C7gBpWTgH_72i4vhyhd0KjlFDMvVLPw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAABRczboBC8RgBn7VNaoKFFv2LodFdPzTKoA",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Chason Co., LLC"
+    },
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAABRczboBC8RgBn7VNaoKFFv2LodFdPzTKoA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.617
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:chasonaffinitycompanies.com:ACwAABRczboBC8RgBn7VNaoKFFv2LodFdPzTKoA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABRczboBC8RgBn7VNaoKFFv2LodFdPzTKoA -> https://www.linkedin.com/in/rejena-machua-4a24b096"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000204,
+  "total_usd": 0.0272,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0272,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 39.473,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.154,
+   "linkedin": 23.01,
+   "website": 3.692,
+   "extract": 0.0,
+   "label": 12.617,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-chasonaffinitycompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-chasonaffinitycompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0272,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000204,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "chasonaffinitycompanies.com",
+    "record_id": "7d2cf383-35c6-43e5-b9d3-deed16a2c528",
+    "identity": {
+     "attio_name": "Chason Affinity Companies",
+     "site_name": "Chason Affinity Companies",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/affinity-chason-co.-llc",
+     "linkedin": "https://www.linkedin.com/company/affinity-chason-co.-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-chasonaffinitycompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

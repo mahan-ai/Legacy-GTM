@@ -1,0 +1,256 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b4-find-southerncalstudenthousing-com",
+ "label": "cursor-oct21b-b4-find-southerncalstudenthousing-com",
+ "started": "2026-10-21T17:28:01Z",
+ "ended": "2026-10-21T17:29:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.244
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:southerncalstudenthousing.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:southerncalstudenthousing.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/southern-california-student-housing-corp. -> https://www.linkedin.com/company/southern-california-student-housing"
+    }
+   ],
+   "seconds": 30.269
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.326
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:southerncalstudenthousing.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Marc / Owners"
+    },
+    {
+     "id": "xr:southerncalstudenthousing.com:1",
+     "reason": "extract:title_not_near_name",
+     "detail": "Andrew / Owners"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:southerncalstudenthousing.com:ACwAAAA7rS8BX3OJR5BDOTosWj5lcT0cAWdzJcY",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:southerncalstudenthousing.com:ACwAAAA7rS8BX3OJR5BDOTosWj5lcT0cAWdzJcY",
+     "reason": "label:company_mismatch",
+     "detail": "Castle Estate Planning"
+    }
+   ],
+   "seconds": 3.108
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000516,
+  "total_usd": 0.0325,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0325,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 59.949,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.244,
+   "linkedin": 30.269,
+   "website": 26.326,
+   "extract": 0.002,
+   "label": 3.108,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-southerncalstudenthousing-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-southerncalstudenthousing-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0325,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "southerncalstudenthousing.com",
+    "record_id": "15e2b70b-d4aa-407a-bb32-edbc4920b663",
+    "identity": {
+     "attio_name": "SCSH Development",
+     "site_name": "SCSH manages Southern California boutique rental homes",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/southern-california-student-housing-corp.",
+     "linkedin": "https://www.linkedin.com/company/southern-california-student-housing",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'southerncalstudenthousing'; the site's title carries it; repair: exa https://www.linkedin.com/company/southern-california-student-housing-corp. -> https://www.linkedin.com/company/southern-california-student-housing",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "southerncalstudenthousing.com",
+     "old": "https://www.linkedin.com/company/southern-california-student-housing-corp.",
+     "new": "https://www.linkedin.com/company/southern-california-student-housing",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-southerncalstudenthousing-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -83,6 +83,19 @@ SUBAGENTS = {'listings': 'batch-listings', 'openers': 'batch-openers', 'identify
 PRIORITY = ('listings', 'identify', 'openers', 'write', 'judge')
 SPLITTABLE = ('listings', 'identify')   # openers/write/judge: one writer per batch keeps sentence shapes distinct
 IDENTIFY_MAX = 4                        # prompts per identify job
+# At most this many firms per listings subagent (a listings prompt holds up to 5
+# firms, tools/research/listings.py DEFAULT_BATCH_SIZE), so each subagent's
+# context stays small (cost research 2026-10-24: a 4-prompt job re-reads 20
+# firms' pages on every call). To keep speed, a wave of listings jobs may run
+# up to LISTINGS_MAX_JOBS subagents instead of --max-jobs: single-prompt waves
+# took 15-20 min, 2-5-prompt waves 27-44 min, so ~20 prompts in 2 waves of 12
+# is about today's time, where 4 waves of 6 would add ~+20 min. Cursor has no
+# fixed subagent cap ("spinning up multiple dozens may run into issues").
+# Off switch: LISTINGS_FIRMS_PER_JOB=0 (one job per batch, split into spare
+# slots, at --max-jobs: the rule since 2026-10-13).
+LISTINGS_FIRMS_PER_PROMPT = 5
+LISTINGS_FIRMS_PER_JOB = int(os.environ.get('LISTINGS_FIRMS_PER_JOB') or 5)
+LISTINGS_MAX_JOBS = int(os.environ.get('LISTINGS_MAX_JOBS') or 12)
 MAX_ISSUES = 3                          # a prompt issued this often and still invalid is given up
 ISSUE_GRACE_S = 20 * 60                 # a re-issue sooner than this, with no response written since, is not counted
 TAKEOVER_QUIET_MIN = 30                 # another host active this recently may still be running the round
@@ -526,21 +539,35 @@ def _prio(kind: str) -> int:
     return PRIORITY.index(kind) if kind in PRIORITY else len(PRIORITY)
 
 
-def group_jobs(pending: list[tuple[str, str, list[str]]], batches: list[str], max_jobs: int) -> list[dict]:
+def group_jobs(pending: list[tuple[str, str, list[str]]], batches: list[str], max_jobs: int,
+               listings_firms: int | None = None, listings_jobs: int | None = None) -> list[dict]:
     """pending = [(batch, kind, prompts)] -> jobs [{b, kind, prompts}]. One job
-    per (batch, kind), identify in even chunks of at most 4 (5 -> 3+2, not 4+1);
-    spare slots go to splitting the biggest listings or identify job; past
-    max_jobs the order is listings > identify > openers > write > judge, then
-    batch order, and the rest wait for the next call."""
+    per (batch, kind), identify in even chunks of at most 4 (5 -> 3+2, not 4+1),
+    listings in chunks of at most listings_firms firms (LISTINGS_FIRMS_PER_JOB,
+    0 = one job per batch); spare slots go to splitting the biggest listings or
+    identify job; past the cap the order is listings > identify > openers >
+    write > judge, then batch order, and the rest wait for the next call. The
+    cap is max_jobs, raised up to listings_jobs (LISTINGS_MAX_JOBS) as far as
+    the wave's chunked listings jobs need it."""
+    lf = LISTINGS_FIRMS_PER_JOB if listings_firms is None else listings_firms
+    lj = LISTINGS_MAX_JOBS if listings_jobs is None else listings_jobs
+    listings_max = max(1, lf // LISTINGS_FIRMS_PER_PROMPT) if lf > 0 else 0
     jobs = []
     for b, kind, prompts in pending:
-        k = math.ceil(len(prompts) / IDENTIFY_MAX) if kind == 'identify' else min(1, len(prompts))
+        if kind == 'identify':
+            k = math.ceil(len(prompts) / IDENTIFY_MAX)
+        elif kind == 'listings' and listings_max:
+            k = math.ceil(len(prompts) / listings_max)
+        else:
+            k = min(1, len(prompts))
         start = 0
         for i in range(k):
             size = len(prompts) // k + (1 if i < len(prompts) % k else 0)
             jobs.append({'b': b, 'kind': kind, 'prompts': list(prompts[start:start + size])})
             start += size
     jobs.sort(key=lambda j: (_prio(j['kind']), batches.index(j['b']) if j['b'] in batches else len(batches)))
+    if listings_max:
+        max_jobs = max(max_jobs, min(lj, sum(1 for j in jobs if j['kind'] == 'listings')))
     if len(jobs) > max_jobs:
         return jobs[:max_jobs]
     while len(jobs) < max_jobs:

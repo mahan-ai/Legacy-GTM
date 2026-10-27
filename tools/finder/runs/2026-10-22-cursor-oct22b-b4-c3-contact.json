@@ -1,0 +1,435 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-c3-contact",
+ "label": "cursor-oct22b-b4-c3-contact",
+ "started": "2026-10-22T13:20:46Z",
+ "ended": "2026-10-22T13:22:08Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "b9deb2ac-4158-457a-a1b2-3c9a7bf7a630",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a403537d-7985-4f12-a9b9-11605ac746cc",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "2c05aab9-d39b-48aa-90e9-48add2e89e84",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.892
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "b9deb2ac-4158-457a-a1b2-3c9a7bf7a630",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "a403537d-7985-4f12-a9b9-11605ac746cc",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "2c05aab9-d39b-48aa-90e9-48add2e89e84",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.381
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.858
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "b9deb2ac-4158-457a-a1b2-3c9a7bf7a630",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a403537d-7985-4f12-a9b9-11605ac746cc",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "2c05aab9-d39b-48aa-90e9-48add2e89e84",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.457
+  },
+  {
+   "name": "write",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.247
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.482
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0181,
+  "by_kind": {
+   "catch_all_probe": 0.016,
+   "verify": 0.0021,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0181
+ },
+ "timings": {
+  "total_seconds": 55.317,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 7.892,
+   "finders": 23.381,
+   "verify": 7.858,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.457,
+   "write": 2.247,
+   "queue": 12.482
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct22b-b4-c3-input.json",
+  "today": "2026-10-22",
+  "rows": [
+   {
+    "record_id": "b9deb2ac-4158-457a-a1b2-3c9a7bf7a630",
+    "account_id": "185d6e9e-5309-43e8-947e-2c59dad37cbd",
+    "domain": "mshapirorealestate.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "4d2855a6-583a-45bd-995a-cb686d7afa3e",
+    "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+    "domain": "golubandcompany.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jthompson@golubandcompany.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "jthompson@golubandcompany.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "a403537d-7985-4f12-a9b9-11605ac746cc",
+    "account_id": "185d6e9e-5309-43e8-947e-2c59dad37cbd",
+    "domain": "mshapirorealestate.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "2c05aab9-d39b-48aa-90e9-48add2e89e84",
+    "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+    "domain": "danielcorp.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "b9deb2ac-4158-457a-a1b2-3c9a7bf7a630",
+   "a403537d-7985-4f12-a9b9-11605ac746cc",
+   "2c05aab9-d39b-48aa-90e9-48add2e89e84"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0181,
+   "by_kind": {
+    "catch_all_probe": 0.016,
+    "verify": 0.0021,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "mshapirorealestate.com": "No",
+   "golubandcompany.com": "No",
+   "danielcorp.com": "No"
+  },
+  "catch_all_control": {
+   "mshapirorealestate.com": {
+    "addresses": [
+     "xkkfigmrrclj@mshapirorealestate.com",
+     "gndaekjehbxs@mshapirorealestate.com",
+     "wmhxojjwjjhi@mshapirorealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "golubandcompany.com": {
+    "addresses": [
+     "dtdlkwrtktqd@golubandcompany.com",
+     "qbailjcdtihy@golubandcompany.com",
+     "hnvyrivwqvex@golubandcompany.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "danielcorp.com": {
+    "addresses": [
+     "iudcajlhpsrm@danielcorp.com",
+     "ubwnmmsgxmlf@danielcorp.com",
+     "dlljlxrpaywc@danielcorp.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "mshapirorealestate.com": "flast",
+   "golubandcompany.com": "flast",
+   "danielcorp.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

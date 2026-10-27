@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b4-find-braddockrealtycorp-com",
+ "label": "cursor-oct22a-b4-find-braddockrealtycorp-com",
+ "started": "2026-10-22T07:28:29Z",
+ "ended": "2026-10-22T07:29:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.146
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:braddockrealtycorp.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:braddockrealtycorp.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:braddockrealtycorp.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/braddockassociates"
+    }
+   ],
+   "seconds": 11.565
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.305
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:braddockrealtycorp.com:0",
+     "reason": "extract:site_email",
+     "detail": "ben@braddockrealtycorp.com"
+    }
+   ],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:braddockrealtycorp.com:ben-riegel",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 13.031
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000599,
+  "total_usd": 0.0276,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0276,
+  "usd_per_person": 0.0276
+ },
+ "timings": {
+  "total_seconds": 58.056,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.146,
+   "linkedin": 11.565,
+   "website": 33.305,
+   "extract": 0.009,
+   "label": 13.031,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-braddockrealtycorp-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-braddockrealtycorp-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-braddockrealtycorp-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0276,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.02,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000175,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "braddockrealtycorp.com",
+    "record_id": "2a6b8c26-3570-4768-a3db-19e4b169e42c",
+    "identity": {
+     "attio_name": "Braddock Realty",
+     "site_name": "Braddock Realty Corp.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/braddockassociates",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/braddockassociates",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://braddockrealtycorp.com/",
+     "https://braddockrealtycorp.com/about/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "braddockrealtycorp.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/braddockassociates",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

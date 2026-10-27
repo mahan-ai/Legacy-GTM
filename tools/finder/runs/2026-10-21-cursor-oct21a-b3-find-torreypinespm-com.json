@@ -1,0 +1,255 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b3-find-torreypinespm-com",
+ "label": "cursor-oct21a-b3-find-torreypinespm-com",
+ "started": "2026-10-21T10:56:16Z",
+ "ended": "2026-10-21T10:57:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.234
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:torreypinespm.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:torreypinespm.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/torrey-pines-properties-llc -> https://www.linkedin.com/company/torrey-pines-property-management"
+    }
+   ],
+   "seconds": 27.686
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.911
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:torreypinespm.com:ACwAAC8O51UB0fFKox1vFJCm1DhYjf2ca6T245E",
+     "reason": "label:company_mismatch",
+     "detail": "Torrey Pines Property Management"
+    },
+    {
+     "id": "li:torreypinespm.com:ACwAAC8O51UB0fFKox1vFJCm1DhYjf2ca6T245E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 2.698
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.007,
+  "llm_usd": 0.0003,
+  "total_usd": 0.0498,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0498,
+  "usd_per_person": 0.0249
+ },
+ "timings": {
+  "total_seconds": 52.531,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.234,
+   "linkedin": 27.686,
+   "website": 21.911,
+   "extract": 0.002,
+   "label": 2.698,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b3-find-torreypinespm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b3-find-torreypinespm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0498,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 3.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "torreypinespm.com",
+    "record_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+    "identity": {
+     "attio_name": "Torrey Pines Property Management | San Diego, CA",
+     "site_name": "Torrey Pines Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/torrey-pines-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/torrey-pines-property-management",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/torrey-pines-properties-llc -> https://www.linkedin.com/company/torrey-pines-property-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.torreypinespm.com/about-us"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "torreypinespm.com",
+     "old": "https://www.linkedin.com/company/torrey-pines-properties-llc",
+     "new": "https://www.linkedin.com/company/torrey-pines-property-management",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b3-find-torreypinespm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

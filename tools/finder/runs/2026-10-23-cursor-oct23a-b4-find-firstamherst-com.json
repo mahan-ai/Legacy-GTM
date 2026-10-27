@@ -1,0 +1,262 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-firstamherst-com",
+ "label": "cursor-oct23a-b4-find-firstamherst-com",
+ "started": "2026-10-23T13:07:18Z",
+ "ended": "2026-10-23T13:08:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.268
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.059
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:firstamherst.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 27.951
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:firstamherst.com:1",
+     "reason": "extract:site_email",
+     "detail": "mario@firstamherst.com"
+    }
+   ],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:firstamherst.com:mario-quaglia",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:firstamherst.com:brian-hejmanowski",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management and Construction"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:firstamherst.com:benjamin-obletz",
+     "reason": "merge:duplicate",
+     "detail": "li:firstamherst.com:ACwAAAC3a6kBwIXqhAnNuN_BsdOoWqcoYedJGR4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:firstamherst.com:ACwAAAC3a6kBwIXqhAnNuN_BsdOoWqcoYedJGR4",
+     "reason": "merge:name_variant",
+     "detail": "Benjamin Obletz (web:firstamherst.com:benjamin-obletz)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000459,
+  "total_usd": 0.035,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.035,
+  "usd_per_person": 0.0088
+ },
+ "timings": {
+  "total_seconds": 41.286,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.268,
+   "linkedin": 13.059,
+   "website": 27.951,
+   "extract": 0.005,
+   "label": 0.003,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-firstamherst-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-firstamherst-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.035,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "firstamherst.com",
+    "record_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
+    "identity": {
+     "attio_name": "First Amherst Development Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/first-amherst-development-group",
+     "linkedin": "https://www.linkedin.com/company/first-amherst-development-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://firstamherst.com/our-team/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-firstamherst-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

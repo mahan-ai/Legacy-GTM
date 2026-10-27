@@ -1,0 +1,81 @@
+VERIFY F1.2c · verifier verify-ds1-zip (not worker W0) · at 2026-10-27T08:32:54Z to 08:34:06Z
+
+(a) prod zip vs shared working tree (/Users/lukaeric/.superset/projects/gtm-hub), zip downloaded to my own scratch dir S=<scratchpad>/vds1
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub && aws lambda get-function --function-name gtm-ingest --query Code.Location --output text | xargs curl -s --max-time 80 -o $S/ingest.zip && rm -rf $S/z && unzip -q $S/ingest.zip -d $S/z && diff -rq $S/z/ingest tools/ingest -x '*.pyc' -x __pycache__ -x runs -x fixtures -x 'test_*'
+exit: 1 (diff found only the lines below; download+unzip exit 0)
+output:
+Only in tools/ingest: bench_models.py
+Only in tools/ingest: deploy
+Only in tools/ingest: docs
+Only in tools/ingest: fleet_credentials.csv
+
+zip-root diffs:
+cmd: for f in lambda_handler.py reply_handler.py; do cmp $S/z/$f tools/ingest/deploy/$f && echo "$f equal"; done; cmp $S/z/observe.py tools/observe.py && echo "observe.py equal"; for f in $(ls $S/z/finder); do cmp $S/z/finder/$f tools/finder/$f && echo "finder/$f equal"; done; diff -rq $S/z/reply_context context/reply-agent; echo "reply_context diff exit: $?"
+exit: 0
+output:
+lambda_handler.py equal
+reply_handler.py equal
+observe.py equal
+finder/__init__.py equal
+finder/apify.py equal
+finder/budget.py equal
+finder/config.json equal
+finder/models.py equal
+finder/pulls.py equal
+finder/treg.py equal
+reply_context diff exit: 0
+(zip sha256 base64 = HM5VbdZcq9Xs8eq0T1LNgt8jf454f8lnY4CwOA+r8cQ= = gtm-ingest CodeSha256; LastModified 2026-10-24T16:23:56Z)
+
+(b) F1.1 paths vs <base sha> a558717df5e2585431bb70237d4e0e11b777457d, in the shared checkout
+cmd: git diff --exit-code a558717d -- tools/ingest/{attio.py,call_prep.py,deploy/deploy.sh,deploy/lambda_handler.py,deploy/reply_handler.py,events.py,linkedin_find.py,phone_find.py,reply_agent.py,schema.py,test_call_prep.py,test_linkedin_find.py,test_phone_find.py} tools/web-uploader/api/{linkedin-find.ts,phone-find.ts}
+exit: 1
+output (summarised, 72170 bytes): 8 'diff --git ... deleted file mode 100644' entries, exactly the 8 untracked files: tools/ingest/{call_prep.py, linkedin_find.py, phone_find.py, test_call_prep.py, test_linkedin_find.py, test_phone_find.py}, tools/web-uploader/api/{linkedin-find.ts, phone-find.ts}. No hunk for any tracked file.
+cmd: git diff --exit-code a558717d -- <the 7 tracked paths: attio.py deploy.sh lambda_handler.py reply_handler.py events.py reply_agent.py schema.py>
+exit: 0
+output: (empty)
+byte-compare:
+cmd: for p in <all 15 paths>; do git show a558717d:$p | cmp - $p && echo "equal $p"; done
+exit: 0
+output:
+equal tools/ingest/attio.py
+equal tools/ingest/call_prep.py
+equal tools/ingest/deploy/deploy.sh
+equal tools/ingest/deploy/lambda_handler.py
+equal tools/ingest/deploy/reply_handler.py
+equal tools/ingest/events.py
+equal tools/ingest/linkedin_find.py
+equal tools/ingest/phone_find.py
+equal tools/ingest/reply_agent.py
+equal tools/ingest/schema.py
+equal tools/ingest/test_call_prep.py
+equal tools/ingest/test_linkedin_find.py
+equal tools/ingest/test_phone_find.py
+equal tools/web-uploader/api/linkedin-find.ts
+equal tools/web-uploader/api/phone-find.ts
+
+(c) first-deploy-delta.txt from origin/main
+cmd: git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/first-deploy-delta.txt
+exit: 0
+output:
+tools/finder/CLAUDE.md
+tools/finder/config.json
+tools/finder/config.py
+tools/finder/contact.py
+tools/finder/find.py
+tools/finder/identity.py
+tools/finder/reasons.py
+tools/finder/test_contact.py
+tools/finder/test_find.py
+tools/finder/test_identity.py
+tools/ingest/CLAUDE.md
+tools/ingest/dispatch.py
+tools/ingest/icp.json
+tools/ingest/qualify.py
+tools/ingest/report.py
+tools/ingest/size_rule.py
+tools/ingest/test_ingest.py
+tools/ingest/test_preflight.py
+tools/observe.py
+(committed in d03cba27 2026-10-26T17:43:53+04:00 'sales-hook-magnet Step 0: base sha, prod-0 sha, banners, cursor-oct23a archived')
+
+note: (a) Passes: the only lines are packaging-only (bench_models.py, deploy, docs, fleet_credentials.csv), and every zip-root file matches. The spec says 6 finder files, but the zip ships 7 (treg.py too), and all 7 match. Extra check: the zip's research/ and linkedin/ files also match tools/. (b) Literally, the git diff is NOT empty. All of its output is the known artifact: the 8 untracked files show as deletions. The diff on the 7 tracked paths is empty (exit 0), and all 15 F1.1 paths are byte-equal to the base sha. So the criterion holds. If the evaluator demands a literally empty git diff, mark (b) false. F1.2b is also tagged 'recorded' in the PRD. (c) Passes: the list is printed. It has 5 more finder .py files than the spec's 'today' summary (config.py, contact.py, find.py, identity.py, reasons.py). deploy.sh does not ship any of them, so the shipped delta still matches the spec (ingest dispatch/icp/qualify/report/size_rule, observe.py, finder/config.json). Setup: git pull --ff-only hit a ref-lock error on origin/sm/W5. After fetching main, live HEAD = origin/main = 1f846455.

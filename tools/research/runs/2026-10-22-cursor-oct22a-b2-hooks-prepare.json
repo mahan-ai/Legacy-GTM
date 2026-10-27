@@ -1,0 +1,90 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22a-b2-hooks-prepare",
+ "label": "cursor-oct22a-b2-hooks-prepare",
+ "started": "2026-10-22T08:18:10Z",
+ "ended": "2026-10-22T08:18:21Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "7387ed02-ae00-4cfd-95d9-f70ab73494a1",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "237a07b4-a5de-454e-af55-9ed525976719",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "7387ed02-ae00-4cfd-95d9-f70ab73494a1",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "237a07b4-a5de-454e-af55-9ed525976719",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.104
+  }
+ ],
+ "cost": {
+  "exa_searches": 9,
+  "exa_usd": 0.063,
+  "exa_usd_by_person": {
+   "7387ed02-ae00-4cfd-95d9-f70ab73494a1": 0.014,
+   "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d": 0.014,
+   "237a07b4-a5de-454e-af55-9ed525976719": 0.014,
+   "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e": 0.021
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0158
+ },
+ "timings": {
+  "total_seconds": 8.104,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 8.104
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 4
+  },
+  "dig_list": []
+ }
+}

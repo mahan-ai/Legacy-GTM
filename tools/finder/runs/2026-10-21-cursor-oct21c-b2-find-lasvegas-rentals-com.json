@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b2-find-lasvegas-rentals-com",
+ "label": "cursor-oct21c-b2-find-lasvegas-rentals-com",
+ "started": "2026-10-21T19:06:29Z",
+ "ended": "2026-10-21T19:07:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.581
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:lasvegas-rentals.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lasvegas-rentals.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 1.44
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.02
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:lasvegas-rentals.com:samrina-vasani",
+     "reason": "label:not_target",
+     "detail": "Salesperson & Property Manager"
+    },
+    {
+     "id": "web:lasvegas-rentals.com:nick-mccombs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lasvegas-rentals.com:anaya-cheema",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lasvegas-rentals.com:dahlia-stephens",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:lasvegas-rentals.com:braysha-nobriganamihira",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:lasvegas-rentals.com:igor-stojanoski",
+     "reason": "label:not_target",
+     "detail": "Property Service Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.338
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000667,
+  "total_usd": 0.0077,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0077,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 39.409,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.581,
+   "linkedin": 1.44,
+   "website": 31.02,
+   "extract": 0.03,
+   "label": 6.338,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-lasvegas-rentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-lasvegas-rentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0077,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 7.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lasvegas-rentals.com",
+    "record_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+    "identity": {
+     "attio_name": "Sin City Real Estate and Management LLC",
+     "site_name": "Sin City Real Estate and Management LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "attio name shares no word with 'lasvegasrentals'; the site's title carries it; repair: exa has no company page on the domain",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lasvegas-rentals.com/about"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

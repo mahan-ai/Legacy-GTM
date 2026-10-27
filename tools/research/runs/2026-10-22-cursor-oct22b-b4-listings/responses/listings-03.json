@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+      "domain": "spprop.com",
+      "name": "Sierra Pacific Properties",
+      "listing_model": "mixed",
+      "live_listings": 6,
+      "feed_url": "https://www.spprop.com/portfolio/?type=64",
+      "category": "no_days",
+      "listing": {
+        "name": "San Marco Villas",
+        "address_full": "2000 Villa Drive, Pittsburg, CA 94565",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.smv-apts.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Sierra Pacific's property feed lists San Marco Villas Apartments as multi-family for lease, and the property page links smv-apts.com. That leasing site says professionally managed by Sierra Pacific Properties."
+      },
+      "evidence": "The portfolio JSON on spprop.com (2026-10-22) has six active multi-family lease properties. San Marco's floor-plans page is live with apply and tour links at 2000 Villa Drive. Individual unit rows did not render in the HTML, so the open thing named is the community.",
+      "unknowns": "Floor-plan availability is client-rendered and was empty in the fetched HTML, so a specific vacant unit or floor plan was not visible. The other five multifamily communities were not opened."
+    },
+    {
+      "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+      "domain": "fathproperties.com",
+      "name": "Fath Management Co.",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.fathproperties.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1008 at College Woods",
+        "address_full": "1165 Hillcrest Road, Cincinnati, OH 45224",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/oh/cincinnati/college-woods/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "RentCafe's College Woods page says the property is managed by Fath Management Co. Unit 1008, a 1-bed, is available now. fathproperties.com is the firm's RentCafe site."
+      },
+      "evidence": "College Woods RentCafe (fetched 2026-10-22) says 4 units available and lists unit 1008 available now at a $1,031 monthly cost. Floor plans were marked updated today. Apartment community, so no per-unit days.",
+      "unknowns": "fathproperties.com itself returned Cloudflare 403, so the unit was confirmed on RentCafe rather than the HTML of the firm's search page. Other Fath communities were not counted."
+    },
+    {
+      "account_id": "2f2f8e9c-1267-4ecf-928f-f5af3994000f",
+      "domain": "priorityonesd.com",
+      "name": "Priority One Property Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://priorityonerec.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "13151 Cayote Ave",
+        "address_full": "13151 Cayote Ave, San Diego, CA 92129",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-05",
+        "source_url": "https://www.zillow.com/homes/13151-Cayote-Ave-San-Diego,-CA-92129_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address, 2 bed / 1 bath, and $2,750 rent match Priority One's AppFolio feed at priorityonerec.appfolio.com, linked from priorityonesd.com. Zillow's latest Listed for rent row is 9/5/2026 at $3,000, with the current price $2,750 after 9/28/2026."
+      },
+      "evidence": "AppFolio showed 7 rentals on 2026-10-22, including 13151 Cayote Ave at $2,750. Zillow price history latest Listed for rent is 9/5/2026, which is 47 days before 2026-10-22. The next oldest dated listing, 401 4th Ave #B, was listed 9/17/2026 (35 days).",
+      "unknowns": "277 Cedar Ave Unit A is on the AppFolio feed but its Zillow page had no Listed for rent row. Spelling Cayote is the spelling on both the feed and Zillow."
+    },
+    {
+      "account_id": "2f37d11e-66ea-4547-ac4b-0e10983559fc",
+      "domain": "cityrealestategroup.com",
+      "name": "City Real Estate Group & Property Management",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://city.managebuilding.com/Resident/public/home",
+      "category": "no_days",
+      "listing": {
+        "name": "5005 Silvery Jewel Ln",
+        "address_full": "5005 Silvery Jewel Ln, Bakersfield, CA 93313",
+        "days": 6,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-16",
+        "source_url": "https://www.zillow.com/homes/5005-Silvery-Jewel-Lane-Bakersfield,-CA-93313_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium featured rentals for City Property Management list 5005 Silvery Jewel Lane, Bakersfield, CA 93313, 5 bed / 4 bath, $3,295. The Zillow description matches that copy. Latest Listed for rent is 10/16/2026."
+      },
+      "evidence": "Buildium showed two featured rentals on 2026-10-22. Zillow price history for 5005 Silvery Jewel Ln has Listed for rent on 10/16/2026 at $3,295, which is 6 days before 2026-10-22, under the 30-day line, so the category is no_days.",
+      "unknowns": "1718 Jefferson Street unit 1 is also on the Buildium feed. Two Zillow URLs for that street resolved to an off-market unit and had no Listed for rent row, so its age is unknown."
+    },
+    {
+      "account_id": "2f3e4a3e-2310-4436-a237-961c680406ae",
+      "domain": "flowpropertymgmt.com",
+      "name": "Flow Property Management",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://u20926.rently.com/propertiesIframe?full=",
+      "category": "with_days",
+      "listing": {
+        "name": "3442 Congress St",
+        "address_full": "3442 Congress St, Erlanger, KY 41018",
+        "days": 41,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-11",
+        "source_url": "https://www.zillow.com/homes/3442-Congress-Street-Erlanger,-KY-41018_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Rently manager 20926, linked as Available Properties from flowpropertymgmt.com, lists 3442 Congress Street, Erlanger, at $1,395, 2 bed / 2 bath, 900 sq ft. Zillow's description says managed by Flow Property Management, and the latest Listed for rent is 9/11/2026."
+      },
+      "evidence": "Rently returned 8 Flow rentals on 2026-10-22. Zillow price history for 3442 Congress St shows Listed for rent on 9/11/2026 and a price change to $1,395 on 10/5/2026. That listed date is 41 days before 2026-10-22. 1321 Hermes Ave has the same 9/11/2026 listed date.",
+      "unknowns": "621 Greenup St has two units on the Rently feed; the Zillow building page lists units available now but no Listed for rent dates. 247 W 8th St and 249 W 7th St did not show a rental price history on the building pages."
+    }
+  ]
+}

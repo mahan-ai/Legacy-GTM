@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0055f4cf-37a2-4054-b945-f24add4f37f6",
+      "domain": "jjcrealtygroup.com",
+      "name": "JJC Realty",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://jjc.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "203 Richter Lane",
+        "address_full": "203 Richter Lane, Yorktown, VA 23693",
+        "days": 8,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-13",
+        "source_url": "https://www.zillow.com/homes/203-Richter-Lane-Yorktown,-VA-23693_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "jjc.appfolio.com/listings shows this Yorktown house at $3,100 with the JJC Realty logo; Zillow's latest Listed for rent row is 10/13/2026 at $3,100 and the page city is Yorktown, VA 23693."
+      },
+      "evidence": "JJC Realty's AppFolio feed had three residential rentals on 2026-10-21. The latest Listed for rent dates are 10/13/2026 for 203 Richter Lane ($3,100) and 159 North Hall St ($1,975), and 10/16/2026 for 208 Scotch Tom Way ($2,400), so the oldest listing under 70 days is 8 days.",
+      "unknowns": "The vacancies page on jjcrealtygroup.com loads listings in JavaScript, so the three addresses were confirmed on jjc.appfolio.com rather than in that page's HTML."
+    },
+    {
+      "account_id": "00f5d1ca-948f-4084-bce9-031eda46d166",
+      "domain": "navarrerealestatesource.com",
+      "name": "Navarre Real Estate Source",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://navarrerealestatesource.com/property-management/search-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "7646 Duval Street",
+        "address_full": "7646 Duval Street, Navarre, FL 32566",
+        "days": 6,
+        "days_signal": "mls_list_date",
+        "listed_date": "2026-10-15",
+        "source_url": "https://navarrerealestatesource.com/idx/7646-Duval-Street-Navarre-FL-32566-mls_1013806",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's rental search lists it as an active rental and the search results name Listing Office NAVARRE REAL ESTATE SOURCE; the IDX detail page shows Status Active and List Date 2026-10-15."
+      },
+      "evidence": "The property-management rental search had four active residential rentals, each with listing office Navarre Real Estate Source. 2713 Bay Club Drive (list date 2026-02-09, 254 days) and 300 Wildwood Street (2026-03-02, 233 days) are past 70 days. 7646 Duval Street and 1184 Longwood Drive both list-dated 2026-10-15, which is 6 days.",
+      "unknowns": ""
+    },
+    {
+      "account_id": "0105aee8-b6a0-4cbb-a7eb-3ea88d059deb",
+      "domain": "mpmsd.com",
+      "name": "Merchant Property Management, Inc",
+      "listing_model": "mixed",
+      "live_listings": 16,
+      "feed_url": "https://merchantpropertymanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4178 Kansas St #11",
+        "address_full": "4178 Kansas St, Unit 11, San Diego, CA 92104",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-04",
+        "source_url": "https://www.zillow.com/homes/4178-Kansas-St-11-San-Diego,-CA-92104_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Merchant Property Management's AppFolio feed lists 4178 Kansas St, Unit 11, San Diego, CA 92104 at $1,895, available now. Zillow's page for that unit (city San Diego, CA 92104) shows Listed for rent on 9/4/2026 and a 9/24/2026 price change to $1,895."
+      },
+      "evidence": "The AppFolio feed had 16 residential rentals (apartment units and houses) on 2026-10-21. Among dated units, 4178 Kansas St #11's latest Listed for rent is 2026-09-04 (47 days). The next oldest dated ones are 1189 W Upas St and 4178 Kansas St #14, both 2026-09-17 (34 days).",
+      "unknowns": "1340 Eureka St #21 and 4222 Alabama St #1 matched the right San Diego units on Zillow but had no Listed for rent row. The 203 S Willie James Jones Ave building URL resolved to San Jose, so those six units have no days figure."
+    },
+    {
+      "account_id": "0189c062-e481-4d88-bc88-6644d1e86372",
+      "domain": "willinproperties.com",
+      "name": "Willin Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://engproperties.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "willinproperties.com does not resolve. Willin operates with ENG Properties, and ENG's AppFolio listings page on 2026-10-21 said no vacancies and no available properties for rent. The old engwillin demo site is a 2019 template, not a live feed.",
+      "unknowns": "Dwellsy still says Willin Properties manages La Vita at 300 W Beech St and shows one 2-bedroom at $4,900, but that unit was not on the AppFolio feed. Other current La Vita ads are posted by other agents, including a Buildium listing on sdpremier.managebuilding.com."
+    },
+    {
+      "account_id": "01d1f267-9fe4-4a67-b507-b3372cb26818",
+      "domain": "milehighluxpm.com",
+      "name": "Mile High Lux Property Management",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://milehighluxpm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1586 S Sherman St",
+        "address_full": "1586 S Sherman St, Denver, CO 80210",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/1586-S-Sherman-St-Denver,-CO-80210_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "milehighluxpm.appfolio.com/listings shows 1586 S Sherman St, Denver, CO 80210 at $2,945, available now. Zillow for that Denver address lists it for rent on 9/2/2026, with later price changes to $2,945."
+      },
+      "evidence": "The AppFolio feed had 15 homes actually available to rent (many other rows are marked leased through 2027-2028). Of the ones with a Zillow Listed for rent date, 1586 S Sherman St on 2026-09-02 is the oldest under 70 days (49 days). The next oldest dated listing is 1615L Yates St on 2026-09-18 (33 days).",
+      "unknowns": "1244 Tennyson St showed on Zillow as a house for rent without a price-history extract. 4263 E 8th Ave and 3060 N Wilson Ct #2 showed off-market. 4424 W Hayward Pl resolved to a 3-bedroom sale listing, and 1330 Race St resolved to 1330 N Race St. Exa credits ran out before another pass on those five."
+    }
+  ]
+}

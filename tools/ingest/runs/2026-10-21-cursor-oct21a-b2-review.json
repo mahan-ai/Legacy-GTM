@@ -1,0 +1,101 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21a-b2-review",
+ "label": "cursor-oct21a-b2-review",
+ "started": "2026-10-21T11:44:25Z",
+ "ended": "2026-10-21T11:44:34Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "2703a390-e5a0-4812-8ea7-29852c1e412d",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "0a3c5786-14dd-4bd2-9359-f75ba0e63071",
+     "reason": "review:missing_variable",
+     "detail": "0a3c5786-14dd-4bd2-9359-f75ba0e63071 outreach_hook"
+    },
+    {
+     "id": "697303c5-93bd-4ef9-9bb8-4f9db769a298",
+     "reason": "review:missing_variable",
+     "detail": "697303c5-93bd-4ef9-9bb8-4f9db769a298 outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.942
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 8.942,
+  "by_stage": {
+   "review": 8.942
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 6,
+   "rendered": 3,
+   "written": 3,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_personalized": 1,
+    "review:missing_variable": 2
+   },
+   "renders": [
+    {
+     "record_id": "1975c659-e51d-4c25-ae5a-b67763dc9d8c",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 3809-106 at Expo Park",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: unit 3809-106 at Expo Park\n\nHi Hannah,\n\nUnit 3809-106 at Expo Park is up for rent over in Dallas.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: unit 3809-106 at Expo Park\n\nHi Hannah,\n\nUnit 3809-106 at Expo Park is up for rent over in Dallas.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "88f96bad-9a79-4505-8569-f6d6a0e0d56e",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 3809-106 at Expo Park",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: unit 3809-106 at Expo Park\n\nHi Evan,\n\nStarting at $3,500, unit 3809-106 at Expo Park is a 1-bed, 2-bath.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: unit 3809-106 at Expo Park\n\nHi Evan,\n\nStarting at $3,500, unit 3809-106 at Expo Park is a 1-bed, 2-bath.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "e187397d-b3c5-41fb-b63b-bb6260d62a0e",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 3809-106 at Expo Park",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: unit 3809-106 at Expo Park\n\nHi Molly,\n\nOn the market, unit 3809-106 at Expo Park is a rental.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: unit 3809-106 at Expo Park\n\nHi Molly,\n\nOn the market, unit 3809-106 at Expo Park is a rental.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

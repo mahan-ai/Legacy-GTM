@@ -1,0 +1,359 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-ironstate-com",
+ "label": "cursor-oct23a-b1-find-ironstate-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:02:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.084
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.568
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ironstate.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.976
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:ironstate.com:ACwAABUVjjkBntdZ-N14SgPYog45f5TkfGGk1DM",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:ironstate.com:ACwAABhnnpQBNIiIxVpUp2sSxNFDbAaMkLEWbu4",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:ironstate.com:ACwAABU2P-oBaaE8cb2T39jO_gVj-kH31HASlDk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAweFbcBPn2oFC35wwHkGEgLtQHZrRkDGx8",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAqF358BnMk-ZVdd3557EgMV2QAG2C99A3k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAABM2rgBGCL3cUgFcgGk_CLnCJnxAYmbz2k",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAcPouwBYAY_2Gak6nbedTX_w4wlpcGFuY4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAD8uMtIBvaAIdGbUDekKcZNQjzuQqjZOAcM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAD8Ub6oB-rs6VFE8YefXkFmfNtPAgZ8-J7g",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAB3qVRQB7cZjZLHCcdgvEqCtlVgYXHWUQao",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAABcvZXMB_IXC8vueqtRex_lwuEI2yp3x5FQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAErfhXsBKsMsvupJCHypT14Cz4Kn7_U1IdU",
+     "reason": "label:not_target",
+     "detail": "Human Resources Intern"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ironstate.com:ACwAABU2P-oBaaE8cb2T39jO_gVj-kH31HASlDk",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate Security"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAGLu3gBjpZFDW8MYriZR_3z88wrZM4l1z0",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate Development Company"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAGLu3gBjpZFDW8MYriZR_3z88wrZM4l1z0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ironstate.com:ACwAABx4PEUBuEHsR1HOGuNdo2QtF4CISrF6-OI",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate Development Company"
+    },
+    {
+     "id": "li:ironstate.com:ACwAABx4PEUBuEHsR1HOGuNdo2QtF4CISrF6-OI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAABM2rgBGCL3cUgFcgGk_CLnCJnxAYmbz2k",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAc-Gp4BnbYqvMYT55163Vtm7IFBCdh0JLI",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate Development Company"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAAc-Gp4BnbYqvMYT55163Vtm7IFBCdh0JLI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ironstate.com:ACwAACMkquYBQEpG-dCMfrLYSNUX6L8dPPuIl6E",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate Development Company"
+    },
+    {
+     "id": "li:ironstate.com:ACwAACMkquYBQEpG-dCMfrLYSNUX6L8dPPuIl6E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAByFerIBKJuRci5kjQbo-q_WaameZVY-lSw",
+     "reason": "label:company_mismatch",
+     "detail": "Ironstate Development Company"
+    },
+    {
+     "id": "li:ironstate.com:ACwAAByFerIBKJuRci5kjQbo-q_WaameZVY-lSw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.853
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:ironstate.com:ACwAAEEPCVUBo6kzGL_p5R_5D7tzkC2yjpYFABc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEEPCVUBo6kzGL_p5R_5D7tzkC2yjpYFABc -> https://www.linkedin.com/in/karinae-clientspecialist"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000728,
+  "total_usd": 0.0907,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0907,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 101.482,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.084,
+   "linkedin": 56.568,
+   "website": 25.976,
+   "extract": 0.0,
+   "label": 18.853,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-ironstate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-ironstate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0907,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000384,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ironstate.com",
+    "record_id": "42ba4b23-abff-4b45-a4c4-d316154dbd1e",
+    "identity": {
+     "attio_name": "Ironstate Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ironstate-properties",
+     "linkedin": "https://www.linkedin.com/company/ironstate-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 6,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 6,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 16
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-ironstate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b3-find-lrmmiami-com",
+ "label": "cursor-oct22a-b3-find-lrmmiami-com",
+ "started": "2026-10-22T07:28:00Z",
+ "ended": "2026-10-22T07:28:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.099
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.651
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.834
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:lrmmiami.com:ACwAADAQu8YBsazrh1KxqrKj4CZgZpd2cYU-qk0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:lrmmiami.com:alejandro-niemetz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lrmmiami.com:rubn-mesa",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance & Projects"
+    },
+    {
+     "id": "web:lrmmiami.com:andrea-gordillo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lrmmiami.com:andres-cuellar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lrmmiami.com:iosmel-leon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lrmmiami.com:karen-pozos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lrmmiami.com:astridh-paradela",
+     "reason": "label:not_target",
+     "detail": "Accounting & Office Manager"
+    },
+    {
+     "id": "web:lrmmiami.com:ragnier-garlobo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:lrmmiami.com:andrii-orfani",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lrmmiami.com:ACwAADAQu8YBsazrh1KxqrKj4CZgZpd2cYU-qk0",
+     "reason": "label:company_mismatch",
+     "detail": "Pristine Property Management LLC"
+    }
+   ],
+   "seconds": 11.171
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000693,
+  "total_usd": 0.0257,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0257,
+  "usd_per_person": 0.0129
+ },
+ "timings": {
+  "total_seconds": 49.778,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.099,
+   "linkedin": 10.651,
+   "website": 27.834,
+   "extract": 0.023,
+   "label": 11.171,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-lrmmiami-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-lrmmiami-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0257,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000193,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lrmmiami.com",
+    "record_id": "293927a8-dd06-44db-a7c3-8739d889822b",
+    "identity": {
+     "attio_name": "Luxury Residential Management",
+     "site_name": "Luxury Residential Management LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/luxury-residential-management-miami",
+     "linkedin": "https://www.linkedin.com/company/luxury-residential-management-miami",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'lrmmiami'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lrmmiami.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-lrmmiami-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

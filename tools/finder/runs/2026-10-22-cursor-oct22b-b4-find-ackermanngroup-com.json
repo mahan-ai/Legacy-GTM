@@ -1,0 +1,340 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-ackermanngroup-com",
+ "label": "cursor-oct22b-b4-find-ackermanngroup-com",
+ "started": "2026-10-22T12:31:42Z",
+ "ended": "2026-10-22T12:33:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.148
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 60.802
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.591
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "li:ackermanngroup.com:ACwAAFA67VgBtNqcNZhBM8YQSCOhJBO4BV337BA",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAGg2_7QBjl_qqnnyuzwBAktTAREYmBG9roM",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ackermanngroup.com:ACwAAAHrIucBGLv_PSyFdPTw6BYGU-YH-8gPiNM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAD2RNtgBcJtbWL6WCjeUfngB1JN5KYca510",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAADkF4qQBo6hNA2GrXWzlsBiEbPV7gntbEQs",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAABY2CCUBnIhI6MHALPKjcFmt85p15fp7MUg",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAGg2_7QBjl_qqnnyuzwBAktTAREYmBG9roM",
+     "reason": "label:company_mismatch",
+     "detail": "Twin boar creations"
+    },
+    {
+     "id": "web:ackermanngroup.com:john-wendt",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:ackermanngroup.com:greg-long",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:ackermanngroup.com:dina-rancourt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.617
+  },
+  {
+   "name": "merge",
+   "arrived": 31,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "web:ackermanngroup.com:chris-kohnen",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAAD2SVgBdjIyt9X_AZ9xWtdPSwIDvJUdOzA"
+    },
+    {
+     "id": "web:ackermanngroup.com:dina-rancourt",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAAHrIucBGLv_PSyFdPTw6BYGU-YH-8gPiNM"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAACtBa8sB8eHHGd7ox5qS6eQARQTYMBBuzow",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAGmSrogB66THomm55NKNMoB1qc2JmnOBtBw"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAGmPfbEBRfIdiLzVF-nyFdXsmxaLemdPkXE",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAGmSrogB66THomm55NKNMoB1qc2JmnOBtBw"
+    },
+    {
+     "id": "web:ackermanngroup.com:dobbs-ackermann",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAD2RNtgBcJtbWL6WCjeUfngB1JN5KYca510"
+    },
+    {
+     "id": "web:ackermanngroup.com:greg-long",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAADkF4qQBo6hNA2GrXWzlsBiEbPV7gntbEQs"
+    },
+    {
+     "id": "web:ackermanngroup.com:john-wendt",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAAPNsVMBCCJE7qwYmBXznkUn4lu4rzNR45g"
+    },
+    {
+     "id": "web:ackermanngroup.com:eric-baumgardner",
+     "reason": "merge:duplicate",
+     "detail": "li:ackermanngroup.com:ACwAAAN-XYoB1ITT7B_61e9Q2BLFZTBb_6MVt5o"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ackermanngroup.com:ACwAACtBa8sB8eHHGd7ox5qS6eQARQTYMBBuzow",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ackermanngroup.com:ACwAAGmSrogB66THomm55NKNMoB1qc2JmnOBtBw"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAGmPfbEBRfIdiLzVF-nyFdXsmxaLemdPkXE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ackermanngroup.com:ACwAAGmSrogB66THomm55NKNMoB1qc2JmnOBtBw"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAAPNsVMBCCJE7qwYmBXznkUn4lu4rzNR45g",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    },
+    {
+     "id": "li:ackermanngroup.com:ACwAAAPNsVMBCCJE7qwYmBXznkUn4lu4rzNR45g",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAPNsVMBCCJE7qwYmBXznkUn4lu4rzNR45g -> https://www.linkedin.com/in/john-wendt-24345419"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.085,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000937,
+  "total_usd": 0.0859,
+  "accounts_searched": 1,
+  "people": 23,
+  "usd_per_account": 0.0859,
+  "usd_per_person": 0.0037
+ },
+ "timings": {
+  "total_seconds": 122.175,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.148,
+   "linkedin": 60.802,
+   "website": 36.591,
+   "extract": 0.016,
+   "label": 24.617,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-ackermanngroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-ackermanngroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0859,
+   "by_kind": {
+    "persona_profile": 0.085,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000397,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ackermanngroup.com",
+    "record_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+    "identity": {
+     "attio_name": "Ackermann Group",
+     "site_name": "Ackermann Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ackermanngroup",
+     "linkedin": "https://www.linkedin.com/company/ackermanngroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ackermanngroup.com/about-us/"
+    ],
+    "people_found": 23,
+    "people_banked": 23,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 3,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 23,
+   "banked": 23,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 3,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "linkedin": 17
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-ackermanngroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

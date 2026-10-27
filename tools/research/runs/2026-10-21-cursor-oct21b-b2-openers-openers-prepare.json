@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b2-openers-openers-prepare",
+ "label": "cursor-oct21b-b2-openers-openers-prepare",
+ "started": "2026-10-21T18:15:32Z",
+ "ended": "2026-10-21T18:15:32Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 9,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "1f23c307-5cbb-4385-bfb3-e45857b773e0",
+     "reason": "openers:held",
+     "detail": "row 2 (pmielite.com): pick is held"
+    },
+    {
+     "id": "24322c73-6071-4e67-a94d-c870ba6f763a",
+     "reason": "openers:held",
+     "detail": "row 3 (houstonpropertymanagement.com): pick is held"
+    },
+    {
+     "id": "b5d17dc6-583e-4587-b02a-b5124696c598",
+     "reason": "openers:not_sales",
+     "detail": "row 4 (yanceymanagement.com): lane content"
+    },
+    {
+     "id": "8befd49e-56f3-4459-a439-3073871d5f45",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (ruddymgt.com): lane content"
+    },
+    {
+     "id": "7db6d44b-4639-47af-ac45-02286f9df435",
+     "reason": "openers:held",
+     "detail": "row 9 (pcshomegroup.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b2-openers",
+  "today": "2026-10-21",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct21b-b2-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-openers/prompts/openers-01.md"
+  ]
+ }
+}

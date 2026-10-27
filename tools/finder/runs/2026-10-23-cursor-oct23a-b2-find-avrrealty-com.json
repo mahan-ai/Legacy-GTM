@@ -1,0 +1,271 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-avrrealty-com",
+ "label": "cursor-oct23a-b2-find-avrrealty-com",
+ "started": "2026-10-23T13:02:11Z",
+ "ended": "2026-10-23T13:03:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.338
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.189
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:avrrealty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 39.71
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:avrrealty.com:ACwAAAE61_0BK6xwNgkC4DmIj0_Fe2zpYDKv9Mk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:avrrealty.com:ACwAAAQ5AFkBu0Cja8DM3s4PpJ8WJQRZC7paATI",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:avrrealty.com:ACwAAA1K574BJt__LS6TdsQGZzZiqPGV8_A-BpQ",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:avrrealty.com:ACwAAAGWYm8Bi2UawrFRUfTkVfhpmVg3JEwn6jk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:avrrealty.com:ACwAAB5K5-8BCJeZok4Bdu1lkkeQ7WaQKPs2erA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:avrrealty.com:ACwAABQNWv8Bm5zDKtY5mWegglXZlRrUfUnDjHQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:avrrealty.com:ACwAAAhwHZ8BN0RZhKE2blQIBcqLH6o0O9eOlf0",
+     "reason": "label:not_target",
+     "detail": "sales, leasing, property management & notary"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:avrrealty.com:ACwAAB5K5-8BCJeZok4Bdu1lkkeQ7WaQKPs2erA",
+     "reason": "label:company_mismatch",
+     "detail": "Broadway Burlingame Business Improvement District"
+    }
+   ],
+   "seconds": 17.276
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000519,
+  "total_usd": 0.048,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.048,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 93.513,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.338,
+   "linkedin": 33.189,
+   "website": 39.71,
+   "extract": 0.0,
+   "label": 17.276,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-avrrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-avrrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.048,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000323,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "avrrealty.com",
+    "record_id": "0d215282-01be-455c-b0e8-073b98515a2a",
+    "identity": {
+     "attio_name": "Avr Realty Company",
+     "site_name": "AVR Realty Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/avr-realty-company",
+     "linkedin": "https://www.linkedin.com/company/avr-realty-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-avrrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

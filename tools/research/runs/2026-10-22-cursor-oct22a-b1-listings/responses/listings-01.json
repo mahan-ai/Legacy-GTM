@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+      "domain": "cimanagement.com",
+      "name": "CI Management",
+      "listing_model": "mixed",
+      "live_listings": 30,
+      "feed_url": "https://showmojo.com/ca7b2bd0ac/l",
+      "category": "no_days",
+      "listing": {
+        "name": "6733 Del Norte Ln",
+        "address_full": "6733 Del Norte Ln, Dallas, TX 75225",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://showmojo.com/ca7b2bd0ac/l",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On CI Management's ShowMojo feed, linked from cimanagement.com/vacancies, as 6733 Del Norte Ln, Dallas, TX 75225, a 2-bed apartment at $2,895, and the listing text names www.cimanagement.com."
+      },
+      "evidence": "ShowMojo feed https://showmojo.com/ca7b2bd0ac/l showed 30 live Dallas and University Park rentals on 2026-10-22, including 6733 Del Norte Ln. Zillow rental price-history pages did not resolve for the addresses checked, and Rentler day counts tied to units still on that feed were under 30.",
+      "unknowns": "No Zillow 'Listed for rent' date for the live ShowMojo units (several Zillow URLs resolved to the wrong city or to off-market pages). Rentler showed 16 days for 4950 Live Oak St A1, which is on the feed, and 43 days for 4602 Swiss Ave unit 8, which was not among the 30 listings on the feed today."
+    },
+    {
+      "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+      "domain": "mpghousing.com",
+      "name": "Marblestone Property Group",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://marblestonepg.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "11004 S Esmond St",
+        "address_full": "11004 S Esmond St, Chicago, IL 60643",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-10",
+        "source_url": "https://www.zillow.com/homes/11004-S-Esmond-St-Chicago,-IL-60643_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium rentals page for Marblestone Property Group LLC lists 11004 South Esmond Street as a 3-bed house at $2,700, and the Zillow rental description matches that listing. mpghousing.com redirects to marblestonepropertygroup.com, which links this Buildium portal."
+      },
+      "evidence": "Zillow price history for 11004 S Esmond St, Chicago, IL 60643 shows the latest Listed for rent on 2026-09-10 at $2,700; 2026-10-22 minus that date is 42 days. The same date is the latest Listed for rent for 6922 S Vernon Ave Unit 3. Older live units were past 70 days: 8401 S Muskegon Ave #2R listed 2026-05-29, 7822 S South Shore Dr #1C listed 2026-07-07, and 11335 S Langley Ave #1 listed 2026-07-24.",
+      "unknowns": "7220 S Harvard Ave is on the Buildium feed but its Zillow page had no rental price history. 7708 S Wabash Ave #2 resolved to an off-market page."
+    },
+    {
+      "account_id": "232ed437-8b1c-4cfd-9bd4-d783338f1aa5",
+      "domain": "duomorealestate.com",
+      "name": "Duomo Realty Corp.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.duomorealestate.com/properties",
+      "category": "none",
+      "listing": null,
+      "evidence": "duomorealestate.com/properties has no rental inventory. The Zillow profile for Duomo Realty shows recent sales, for sale (0), and no for-rent section. Guessed AppFolio and Buildium subdomains were not this firm.",
+      "unknowns": "The homepage mentions a Poway 2-bed property via sites.listvt.com/13230johannesburg16; that page did not load, and the wording reads as a sale listing rather than a rental."
+    },
+    {
+      "account_id": "23403088-45e1-4ec3-a6dc-828029dc3f8f",
+      "domain": "simplylivingpm.com",
+      "name": "Simply Living Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://simplylivingpm.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "simplylivingpm.com has no vacancies or available-rentals page. https://simplylivingpm.managebuilding.com/Resident/public/rentals redirects to the resident login and shows no public listings. Searches did not turn up an AppFolio feed or a rental attributed to this Boston firm.",
+      "unknowns": "A private Buildium inventory could exist behind the resident login; nothing public was found."
+    },
+    {
+      "account_id": "238d3f39-d296-4d2f-8f17-97276f7c96fa",
+      "domain": "elevatesdproperties.com",
+      "name": "Elevate SD Properties",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://elevatesdproperties.appfolio.com/listings/",
+      "category": "with_days",
+      "listing": {
+        "name": "9430 Winter Gardens Blvd #14",
+        "address_full": "9430 Winter Gardens Blvd #14, Lakeside, CA 92040",
+        "days": 56,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/9430-Winter-Gardens-Blvd-APT-14-Lakeside,-CA-92040_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Elevate SD Properties' AppFolio feed lists 9430 Winter Gardens Blvd #14, Lakeside, CA 92040 at $1,695, and the Zillow rental uses the same Windmill Senior Villas description."
+      },
+      "evidence": "AppFolio showed 9 live rentals on 2026-10-22. Zillow price history for 9430 Winter Gardens Blvd APT 14, Lakeside, CA 92040 has the latest Listed for rent on 2026-08-27; 2026-10-22 minus that date is 56 days. Newer dated units include 3088 State St #300 (2026-09-11, 41 days) and 2892 C St (2026-09-29, 23 days). 290 2nd Ave #2 (2026-07-31, 83 days), 3088 State St #208 (2026-06-22, 122 days), and 9430 Winter Gardens Blvd #26 (2026-03-12) are 70 or more days and were not used.",
+      "unknowns": "1945 Avenida Del Mexico #241, 1949 Avenida Del Mexico #134, and 1965 Columbia St #5 are on the AppFolio feed but had no Zillow rental price history. PadMapper only says 1945 #241 was listed 5+ days ago."
+    }
+  ]
+}

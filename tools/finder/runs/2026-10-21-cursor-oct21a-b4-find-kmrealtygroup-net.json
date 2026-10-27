@@ -1,0 +1,287 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b4-find-kmrealtygroup-net",
+ "label": "cursor-oct21a-b4-find-kmrealtygroup-net",
+ "started": "2026-10-21T10:57:13Z",
+ "ended": "2026-10-21T10:59:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.409
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.557
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 80.916
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:kmrealtygroup.net:ACwAAANgVIkB8U_lupcFGN_BLFKBrgBvCJmNd_0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kmrealtygroup.net:ACwAAAcqAFEBnaNSxaK9uzlKRH6uGcSdkzmfNsc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kmrealtygroup.net:megan-wilson",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent | Chicago, IL"
+    },
+    {
+     "id": "web:kmrealtygroup.net:allison-walker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kmrealtygroup.net:shauna-jackson",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent | Chicago, IL"
+    },
+    {
+     "id": "web:kmrealtygroup.net:latrice-hamiltonpetty",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kmrealtygroup.net:danielle-holmes",
+     "reason": "label:not_target",
+     "detail": "Realtor\u00ae | Chicago, IL"
+    },
+    {
+     "id": "web:kmrealtygroup.net:yonna-banks",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent | Chicago, IL"
+    },
+    {
+     "id": "web:kmrealtygroup.net:jamila-mcintosh",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent | Chicago, IL"
+    },
+    {
+     "id": "web:kmrealtygroup.net:jakya-hobbs",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent | Chicago, IL"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:kmrealtygroup.net:tammy-jackson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.556
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:kmrealtygroup.net:tammy-jackson",
+     "reason": "merge:duplicate",
+     "detail": "li:kmrealtygroup.net:ACwAABJfgtEBJ7DxxVmEmLL--k4IRVYRIFxUVLc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000876,
+  "total_usd": 0.0284,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0284,
+  "usd_per_person": 0.0142
+ },
+ "timings": {
+  "total_seconds": 106.468,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.409,
+   "linkedin": 10.557,
+   "website": 80.916,
+   "extract": 0.03,
+   "label": 14.556,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b4-find-kmrealtygroup-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b4-find-kmrealtygroup-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0284,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000205,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kmrealtygroup.net",
+    "record_id": "08a97563-3f52-420b-a9e7-0dae1d152450",
+    "identity": {
+     "attio_name": "KM Realty Group LLC",
+     "site_name": "KM Realty Group LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kmrealtygroupllc",
+     "linkedin": "https://www.linkedin.com/company/kmrealtygroupllc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://kmrealtygroup.net/agents/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b4-find-kmrealtygroup-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

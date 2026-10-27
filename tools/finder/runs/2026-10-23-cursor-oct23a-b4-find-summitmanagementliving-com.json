@@ -1,0 +1,330 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-summitmanagementliving-com",
+ "label": "cursor-oct23a-b4-find-summitmanagementliving-com",
+ "started": "2026-10-23T13:06:02Z",
+ "ended": "2026-10-23T13:07:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.54
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.439
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:summitmanagementliving.com",
+     "reason": "website:fetch_errors",
+     "detail": "11"
+    },
+    {
+     "id": "site:summitmanagementliving.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 37.88
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "xr:summitmanagementliving.com:10",
+     "reason": "extract:duplicate",
+     "detail": "BRETT PORTER / President and Chief Operating Officer"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:summitmanagementliving.com:ACwAABEM2KEBeMyw6pIz3Nib_mOGV5nYAEhC5MY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:summitmanagementliving.com:ACwAAETE7dwBo4gMjPHLzuDZuge9JaCvH_MIL9w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitmanagementliving.com:ACwAAAGB3eEBH4yEKhwS8VQfFuJ49oxoYRdPpTE",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Business Development"
+    },
+    {
+     "id": "li:summitmanagementliving.com:ACwAAAH1B2QBJC7-KsFDb8cO5uQyRjLWbJ8IwVo",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman Of The Board"
+    },
+    {
+     "id": "web:summitmanagementliving.com:elan-krueger",
+     "reason": "label:not_target",
+     "detail": "Vice President, Business Development"
+    },
+    {
+     "id": "web:summitmanagementliving.com:maggie-vance",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:summitmanagementliving.com:tina-lawrence",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:summitmanagementliving.com:edward-newman",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman of the Board of Directors"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:summitmanagementliving.com:ACwAAB9meCkBhrkTd01Qs6A9QJxfhNIrs8QHiDE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:summitmanagementliving.com:ACwAAAN7rW4B1bl5WfCz2qP2PvJiP10ymDF8Lrk",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:summitmanagementliving.com:rick-nixon",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 25.828
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:summitmanagementliving.com:rick-nixon",
+     "reason": "merge:duplicate",
+     "detail": "li:summitmanagementliving.com:ACwAAAN7rW4B1bl5WfCz2qP2PvJiP10ymDF8Lrk"
+    },
+    {
+     "id": "web:summitmanagementliving.com:herbert-newman",
+     "reason": "merge:duplicate",
+     "detail": "li:summitmanagementliving.com:ACwAABUJ0PcBNhB6NQ4HbN_hBIkvIHj22hi8gzg"
+    },
+    {
+     "id": "web:summitmanagementliving.com:brent-meyer",
+     "reason": "merge:duplicate",
+     "detail": "li:summitmanagementliving.com:ACwAABJ2d4oBWFDvDblTcKcmO3yWkWOBS49ZnPM"
+    },
+    {
+     "id": "web:summitmanagementliving.com:brett-porter",
+     "reason": "merge:duplicate",
+     "detail": "li:summitmanagementliving.com:ACwAAAJqsEABS-0XnfYpuOSo7FEWmzN6fExAxlA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:summitmanagementliving.com:ACwAABUJ0PcBNhB6NQ4HbN_hBIkvIHj22hi8gzg",
+     "reason": "merge:name_variant",
+     "detail": "HERBERT NEWMAN (web:summitmanagementliving.com:herbert-newman)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000945,
+  "total_usd": 0.0629,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0629,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 74.695,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.54,
+   "linkedin": 10.439,
+   "website": 37.88,
+   "extract": 0.007,
+   "label": 25.828,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-summitmanagementliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-summitmanagementliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0629,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000454,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "summitmanagementliving.com",
+    "record_id": "2b81d37a-725c-42bc-bf18-7c3fcdab5920",
+    "identity": {
+     "attio_name": "Summit Management Services",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/summit-management-services-inc",
+     "linkedin": "https://www.linkedin.com/company/summit-management-services-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://summitmanagementliving.com/about-us/smsi-principals/",
+     "https://summitmanagementliving.com/about-us/smsi-principals/edward-m-newman/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-summitmanagementliving-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

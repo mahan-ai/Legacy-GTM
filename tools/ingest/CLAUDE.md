@@ -49,7 +49,9 @@ python3 -m tools.ingest.schema backfill-slice --apply   # refuses above 3,000 pe
 **The ICP gate** (`qualify.py` + `icp.json`): everything is always written to
 Attio; the gate only decides who enters the Campaign queue. Deterministic rule
 over record facts (niche, size band, target level) — AI writes the facts, the
-gate reads them, a missing fact flags instead of failing. ICP changed = edit
+gate reads them, a missing fact flags instead of failing. Size is `size_rule.size_band`
+(Luka 2026-10-21, Rule 10; the planner's pick uses the same function): In ICP
+passes below 251-1K, unverified accounts need `size_bands`. ICP changed = edit
 `icp.json`, run the sweep. Attio auto-enrichment keeps changing company facts
 in the background, so re-run the sweep periodically.
 

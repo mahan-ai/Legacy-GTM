@@ -1,0 +1,81 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b1-openers-openers-prepare",
+ "label": "cursor-oct21b-b1-openers-openers-prepare",
+ "started": "2026-10-21T18:05:54Z",
+ "ended": "2026-10-21T18:05:54Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 12,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "5bf855a6-64b2-4697-837a-16a56cbef09c",
+     "reason": "openers:held",
+     "detail": "row 2 (pmiessential.com): pick is held"
+    },
+    {
+     "id": "f9df4a05-8807-4b54-a68a-9285fb915f3d",
+     "reason": "openers:held",
+     "detail": "row 3 (blazerrealestate.com): pick is held"
+    },
+    {
+     "id": "233a33ea-a3e1-4404-872f-c61f0de776b1",
+     "reason": "openers:not_email",
+     "detail": "row 4 (pmiterminus.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "f53fd163-7154-4ff5-ac46-f6567d7d30c1",
+     "reason": "openers:not_email",
+     "detail": "row 5 (acurents.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "471891b8-9e80-4149-8609-c95a23acc53f",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (algonquin-properties.com): lane content"
+    },
+    {
+     "id": "f5041663-2811-401a-99ad-0e81053aa56c",
+     "reason": "openers:held",
+     "detail": "row 7 (swann-realty.com): pick is held"
+    },
+    {
+     "id": "16cb76bd-7a4a-4f02-a9e9-ebb3f93928f6",
+     "reason": "openers:held",
+     "detail": "row 10 (keyrenterwestseattle.com): pick is held"
+    },
+    {
+     "id": "66014bb2-3ee2-4368-b289-4255c4ee811e",
+     "reason": "openers:not_email",
+     "detail": "row 11 (roiams.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "bd815061-f871-4539-b113-b10e802ba6cb",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (rootsrealtypm.com): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b1-openers",
+  "today": "2026-10-21",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md"
+  ]
+ }
+}

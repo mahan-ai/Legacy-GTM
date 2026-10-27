@@ -1,0 +1,71 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "23963339-9709-44ef-866e-b5559ae05c34",
+      "domain": "dobsonpropertymanagement.com",
+      "name": "Dobson Property Management",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.dobsonpropertymanagement.com/dobson-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "3346 W Harmont Dr #3",
+        "address_full": "3346 W Harmont Dr #3, Phoenix, AZ 85051",
+        "days": 37,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-15",
+        "source_url": "https://www.zillow.com/homes/3346-W-Harmont-Dr-APT-3-Phoenix,-AZ-85051_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, $1,495 rent, 2 bed, and 987 sqft match the live card on dobsonpropertymanagement.com/dobson-homes-for-rent and the dobsonrealpm Rentvine listings feed today. Zillow's page is Phoenix, AZ 85051."
+      },
+      "evidence": "Zillow price history for 3346 W Harmont Dr Unit 3, Phoenix, AZ 85051 shows Listed for rent on 2026-09-15 at $1,495; 2026-10-22 minus that date is 37 days. The same apartment is on the firm's homes-for-rent page today.",
+      "unknowns": "2640 W Coolidge St, Phoenix, AZ 85017 was listed for rent on 2026-09-17 (35 days), newer than Harmont. 8245 N 31st Ave, Phoenix, AZ 85051 was listed for rent on 2026-08-11 (72 days) and was not used."
+    },
+    {
+      "account_id": "240f1247-2de5-4c83-8c15-0b4b8a61ab3b",
+      "domain": "gameplanpropertymanagement.com",
+      "name": "GamePlan Property Management",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://gameplanpropertymanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "508B Waycross Dr",
+        "address_full": "508B Waycross Dr, Nashville, TN 37211",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/508B-Waycross-Dr-Nashville,-TN-37211_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, 4 bed / 4.5 bath, and current $4,000 rent match the live card on gameplanpropertymanagement.appfolio.com/listings today. Zillow's page is Nashville, TN 37211."
+      },
+      "evidence": "Zillow price history for 508B Waycross Dr, Nashville, TN 37211 shows Listed for rent on 2026-08-19 at $4,500, now $4,000 after price changes, with no later relist; 2026-10-22 minus 2026-08-19 is 64 days. The same house is on the firm's AppFolio feed today.",
+      "unknowns": "730A 29th Ave, Nashville, TN 37209 is on the AppFolio feed at $1,100, but two Zillow URLs did not open a rental page and Zumper and PadMapper showed no days-on-market or listed date. 1202B Cline Ave (listed 2026-07-25, 89 days), 3505 Marlborough Ave (listed 2026-06-18, 126 days), and 127A 37th Ave N (listed 2026-05-02, 173 days) are over 70 days and were not used. Newer dated rentals are 6533 Thunderbird Dr Unit A (2026-09-01, 51 days), 1804 Overton St (2026-09-15, 37 days), 2413 Emmett Ave Unit A (2026-09-30, 22 days), 1714 Blair Blvd Unit C (2026-10-06, 16 days), and 3524 Shady Side Dr (2026-10-20, 2 days)."
+    },
+    {
+      "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+      "domain": "hpwrentals.com",
+      "name": "HPW Rentals",
+      "listing_model": "per-address",
+      "live_listings": 39,
+      "feed_url": "https://howardperryandwalstonrealty.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1017 Bren Arbor Ct",
+        "address_full": "1017 Bren Arbor Ct, Fuquay Varina, NC 27526",
+        "days": 21,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-01",
+        "source_url": "https://www.zillow.com/homes/1017-Bren-Arbor-Ct-Fuquay-Varina,-NC-27526_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address and $1,850 rent match the live card on howardperryandwalstonrealty.appfolio.com/listings and hpwrentals.com/raleigh-homes-for-rent today. Zillow's page is Fuquay Varina, NC 27526."
+      },
+      "evidence": "Zillow price history for 1017 Bren Arbor Ct, Fuquay Varina, NC 27526 shows the latest Listed for rent on 2026-10-01 at $1,850; 2026-10-22 minus that date is 21 days, under the 30-day floor. The same house is on the HPW AppFolio feed today, tied with the other oldest dated rentals.",
+      "unknowns": "Across the dated AppFolio rentals, the earliest latest Listed-for-rent row is 2026-10-01 (21 days); others are later (2026-10-06 through 2026-10-19). No dated listing fell in 30-69 days. 4804 Hoyle Dr Unit C, 3306 Mill Run, 6710 S NC 62 Hwy in Burlington, 1066 Washington St Unit 102, and 418 N Allen Rd opened as sale or off-market Zillow pages rather than rentals, so they have no listed-for-rent date."
+    }
+  ]
+}

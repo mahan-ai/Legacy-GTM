@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-find-upholdings-net",
+ "label": "cursor-oct22b-b3-find-upholdings-net",
+ "started": "2026-10-22T12:29:52Z",
+ "ended": "2026-10-22T12:31:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.249
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.203
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.727
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:upholdings.net:ACwAAAaDlV0B_0rTFEN8Zx8PlWf2WtFzMNbYnIY",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:upholdings.net:ACwAAA5wJt4BtFi2mm-tq9CV_ifZgPgz7EKGEp8",
+     "reason": "label:not_target",
+     "detail": "Director Of Property Management"
+    },
+    {
+     "id": "li:upholdings.net:ACwAAAqdSQIBP_Znj9er2nvcLHzMWfESwzXzqi4",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:upholdings.net:ACwAACbqdkMB7yCO3TICk9JL7hgOt7Q4mLtShGQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:upholdings.net:ACwAAFdojhMBDDS6TyRRxwk95mm1D9bMVhyj90g",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:upholdings.net:ACwAABWS2PsBmaKAhhvPZp6JNb170EK7GzGd2Uw",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:upholdings.net:ACwAAApPWuQBcqTTBG8A-3CnkUZqEhhy9u0WMKo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:upholdings.net:ACwAAAClEaMBKWMmbcWzEZKL1T13ddlQxqSRIOQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:upholdings.net:raj-kaur",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:upholdings.net:tim-martinez",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF DEVELOPMENT"
+    },
+    {
+     "id": "web:upholdings.net:michael-noeh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:upholdings.net:laqundra-williams",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF COMPLIANCE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:upholdings.net:ACwAAAClEaMBKWMmbcWzEZKL1T13ddlQxqSRIOQ",
+     "reason": "label:company_mismatch",
+     "detail": "Sonic Unyon Records and Distribution"
+    }
+   ],
+   "seconds": 19.594
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:upholdings.net:cullen-davis",
+     "reason": "merge:duplicate",
+     "detail": "li:upholdings.net:ACwAAAUK8hQBaMDzSovUadZZlHTFAbc8YLtKNj0"
+    },
+    {
+     "id": "web:upholdings.net:caitlin-saraceno",
+     "reason": "merge:duplicate",
+     "detail": "li:upholdings.net:ACwAAAnqB9cByrgWmT2_xkUpU6v62X3DPpCp56M"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:upholdings.net:ACwAAAD_Oq8BzYJjj_3Z_-KazoAvV_ykU8snHHM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAD_Oq8BzYJjj_3Z_-KazoAvV_ykU8snHHM -> https://www.linkedin.com/in/jessica-h-berzac-97b7275"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001003,
+  "total_usd": 0.051,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.051,
+  "usd_per_person": 0.0085
+ },
+ "timings": {
+  "total_seconds": 74.793,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.249,
+   "linkedin": 20.203,
+   "website": 34.727,
+   "extract": 0.02,
+   "label": 19.594,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-upholdings-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-upholdings-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.051,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000356,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "upholdings.net",
+    "record_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+    "identity": {
+     "attio_name": "UPholdings",
+     "site_name": "UPholdings",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/upholdingsllc",
+     "linkedin": "https://www.linkedin.com/company/upholdingsllc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/19058174",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.upholdings.net/about"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-upholdings-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

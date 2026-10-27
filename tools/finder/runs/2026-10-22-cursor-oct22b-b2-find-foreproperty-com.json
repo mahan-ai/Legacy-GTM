@@ -1,0 +1,467 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-foreproperty-com",
+ "label": "cursor-oct22b-b2-find-foreproperty-com",
+ "started": "2026-10-22T12:28:08Z",
+ "ended": "2026-10-22T12:29:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.078
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.097
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.497
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "xr:foreproperty.com:2",
+     "reason": "extract:duplicate",
+     "detail": "Richard P. Fore / Managing Partner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 62,
+   "passed": 39,
+   "stopped": [
+    {
+     "id": "li:foreproperty.com:ACwAAA5g3jMBkE_QEQqQFasV5cO77lGtIY5iGas",
+     "reason": "label:title_noise",
+     "detail": "Affordable Development Partner-Southeast"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAJaC9sBwy-u9wwXP4avG0KlV78w-D7pEpI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAHbhC0BJo25XSlxEBoEIyzdY_aozQdY2Qw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAALtm_oB9bL9zF8fXNGD5x_A_KJ-6eNFzP0",
+     "reason": "label:not_target",
+     "detail": "Vice President - Construction"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAABBPD-YBV6I9YZRUrMjWnBLCMg0F6yKhMOE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAF3tU0BiDCB6Ab5PWOxAWevF_7lLPzpKsQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAC8eIN8BgGCejwEAXfNtw3NnwgxE2Z69Cck",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager | Acting Property Manager \u2013 Lease-Up"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAF6XlPUBbfqTqvMjwuIuWIQXCeqNXa_iT7E",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAASJi_oBddc2PE5REpY4CO8y3yaEIrKD-b8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction - East Coast"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAADX7byIBkm0uoq5c08zA00Oc1hqy7aJHP1I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAATDiF4BwIu7Cjwi9gpNZyrKilaWunNC1xA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAABxdJK4BpCcpvhjSrElLJZfgV2Pmo3NmP5A",
+     "reason": "label:not_target",
+     "detail": "Porter"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAnoNGEBOGMOqFljngLkvoBX7i9ZUK-kyo0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAB8lFE8B915E-QeYK3tHqIUhMqFdP19IaD8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:richard-fore",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:foreproperty.com:alison-burk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:jonathan-cornelius",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:jeff-kern",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:henry-miller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:chris-new",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:ben-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:jason-wald",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foreproperty.com:peggy-walker",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:foreproperty.com:ACwAAAIchrsBXCfCyk_GhtDRGLfLej958ajvOik",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAnRWiYBLXDmLhALhmUyA-4FZragxWBuPLE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAKiciIBYvmADDXZl5c0PTe-ocryyDyXIw4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAgLV58BucnmGK6Qgr7ILUxg8T6a4QIR9jA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAA4iUsMBXxw5RcMLZgHpZO_VZ-6t6RARquc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAACqhqWUBhutpKWQwdIL0KSa4k-Lpx5tOUI0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAE-jXWwBrQnsKezroqHfeN2yzmwfuIqxzbE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAVfFJIBWzuHU1p-IDLaMyZF2o5giL_xXVU",
+     "reason": "label:company_mismatch",
+     "detail": "Fore Property Management"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAVfFJIBWzuHU1p-IDLaMyZF2o5giL_xXVU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAgEFOABK8GYAQk5I-4XF6jPG5VTLYtIiFM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAKEXu4Bw_aS6Ont0b3omm5JMqSVSfKyPpE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAKiyeQBmnM4rKWd6ZA6ool2mLGJVKbviMo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAACV0VpQBWsuWDodqyGJUzE31f_6y87XCDqc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAB8lFE8B915E-QeYK3tHqIUhMqFdP19IaD8",
+     "reason": "label:company_mismatch",
+     "detail": "Cleanliness Countz Cleaning Services LLC "
+    }
+   ],
+   "seconds": 23.331
+  },
+  {
+   "name": "merge",
+   "arrived": 39,
+   "passed": 34,
+   "stopped": [
+    {
+     "id": "web:foreproperty.com:gregory-sand",
+     "reason": "merge:duplicate",
+     "detail": "li:foreproperty.com:ACwAAAIchrsBXCfCyk_GhtDRGLfLej958ajvOik"
+    },
+    {
+     "id": "web:foreproperty.com:james-sullivan",
+     "reason": "merge:duplicate",
+     "detail": "li:foreproperty.com:ACwAAABXUHwBdkVMN5XMdyjUNxw_PINezu1DqkE"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAKEXu4Bw_aS6Ont0b3omm5JMqSVSfKyPpE",
+     "reason": "merge:duplicate",
+     "detail": "li:foreproperty.com:ACwAAA4iUsMBXxw5RcMLZgHpZO_VZ-6t6RARquc"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAgEFOABK8GYAQk5I-4XF6jPG5VTLYtIiFM",
+     "reason": "merge:duplicate",
+     "detail": "li:foreproperty.com:ACwAACUHFjgBYboLIvMDZIsObRXDsrMGr-odNk0"
+    },
+    {
+     "id": "web:foreproperty.com:ellen-richwine",
+     "reason": "merge:duplicate",
+     "detail": "li:foreproperty.com:ACwAAAJkBw0BWDR_pTagxYIh4njWvZYO-dToYEU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:foreproperty.com:ACwAAAKEXu4Bw_aS6Ont0b3omm5JMqSVSfKyPpE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:foreproperty.com:ACwAAA4iUsMBXxw5RcMLZgHpZO_VZ-6t6RARquc"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAgEFOABK8GYAQk5I-4XF6jPG5VTLYtIiFM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:foreproperty.com:ACwAACUHFjgBYboLIvMDZIsObRXDsrMGr-odNk0"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAABXUHwBdkVMN5XMdyjUNxw_PINezu1DqkE",
+     "reason": "merge:name_variant",
+     "detail": "James Sullivan (web:foreproperty.com:james-sullivan)"
+    },
+    {
+     "id": "li:foreproperty.com:ACwAAAIchrsBXCfCyk_GhtDRGLfLej958ajvOik",
+     "reason": "merge:name_variant",
+     "detail": "Gregory Sand (web:foreproperty.com:gregory-sand)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 34,
+   "passed": 34,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1225,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001148,
+  "total_usd": 0.1236,
+  "accounts_searched": 1,
+  "people": 34,
+  "usd_per_account": 0.1236,
+  "usd_per_person": 0.0036
+ },
+ "timings": {
+  "total_seconds": 97.046,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.078,
+   "linkedin": 38.097,
+   "website": 35.497,
+   "extract": 0.042,
+   "label": 23.331,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-foreproperty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-foreproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1236,
+   "by_kind": {
+    "persona_profile": 0.1225,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000455,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "foreproperty.com",
+    "record_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+    "identity": {
+     "attio_name": "Fore Property",
+     "site_name": "Fore Property",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/foreproperty",
+     "linkedin": "https://www.linkedin.com/company/foreproperty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/fore-property-company",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 49
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://foreproperty.com/leadership"
+    ],
+    "people_found": 34,
+    "people_banked": 34,
+    "by_persona": {
+     "C-suite": 12,
+     "Leasing manager": 5,
+     "Leasing agent": 17
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 34,
+   "banked": 34,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Leasing manager": 5,
+   "Leasing agent": 17
+  },
+  "found_via_counts": {
+   "linkedin": 30,
+   "linkedin, website": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-foreproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

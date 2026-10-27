@@ -1,0 +1,1213 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-24-cursor-oct23a-b2-c2-contact",
+ "label": "cursor-oct23a-b2-c2-contact",
+ "started": "2026-10-24T16:28:59Z",
+ "ended": "2026-10-24T16:31:18Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 17,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "7b960087-3236-400e-8c74-a390f3f3096e",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'G': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 16,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "236e7641-e703-409a-9b3e-67dc0c2515ac",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "dd89ae5e-7e2d-4c9c-b490-cd622fa37d95",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "db420c09-9928-474c-9614-6fd2fe2c62cf",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "8a21dbe7-b2a4-46e8-bbab-e2b806a70d77",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a0eb858e-953d-4344-8cac-58a624f3d49a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "f6533ef6-9bee-457a-8d31-d22b93aa4aca",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "21aee4da-b794-4faf-9aa3-4d818026275a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "e334b798-7145-4b7d-add4-be6900acf19c",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "2c288d05-4357-4c23-baf4-c60477e64015",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "66fde0a7-ab3f-4d8e-8b1d-b17c4a8f59a5",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "d0cfe309-7051-4841-a472-3fa8488fc475",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "9d46c92a-09cf-4917-addb-66d694fb138c",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.574
+  },
+  {
+   "name": "finders",
+   "arrived": 12,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "236e7641-e703-409a-9b3e-67dc0c2515ac",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "db420c09-9928-474c-9614-6fd2fe2c62cf",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "8a21dbe7-b2a4-46e8-bbab-e2b806a70d77",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "a0eb858e-953d-4344-8cac-58a624f3d49a",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "f6533ef6-9bee-457a-8d31-d22b93aa4aca",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "21aee4da-b794-4faf-9aa3-4d818026275a",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e334b798-7145-4b7d-add4-be6900acf19c",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "2c288d05-4357-4c23-baf4-c60477e64015",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "66fde0a7-ab3f-4d8e-8b1d-b17c4a8f59a5",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "9d46c92a-09cf-4917-addb-66d694fb138c",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "d0cfe309-7051-4841-a472-3fa8488fc475",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 47.417
+  },
+  {
+   "name": "verify",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.071
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 16,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "db420c09-9928-474c-9614-6fd2fe2c62cf",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "8a21dbe7-b2a4-46e8-bbab-e2b806a70d77",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a0eb858e-953d-4344-8cac-58a624f3d49a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "f6533ef6-9bee-457a-8d31-d22b93aa4aca",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "21aee4da-b794-4faf-9aa3-4d818026275a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "e334b798-7145-4b7d-add4-be6900acf19c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "236e7641-e703-409a-9b3e-67dc0c2515ac",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "2c288d05-4357-4c23-baf4-c60477e64015",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "66fde0a7-ab3f-4d8e-8b1d-b17c4a8f59a5",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "9d46c92a-09cf-4917-addb-66d694fb138c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.536
+  },
+  {
+   "name": "write",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.956
+  },
+  {
+   "name": "queue",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.833
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1273,
+  "by_kind": {
+   "catch_all_probe": 0.078,
+   "verify": 0.0161,
+   "findymail_find": 0.0332,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 6,
+  "usd_per_found": 0.0212
+ },
+ "timings": {
+  "total_seconds": 103.387,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 15.574,
+   "finders": 47.417,
+   "verify": 8.071,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 4.536,
+   "write": 14.956,
+   "queue": 12.833
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct23a-b2-c2-input.json",
+  "today": "2026-10-24",
+  "rows": [
+   {
+    "record_id": "db420c09-9928-474c-9614-6fd2fe2c62cf",
+    "account_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+    "domain": "jlproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "3f06b41b-9591-47cf-bb9d-721cfd924062",
+    "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+    "domain": "mccafferyinc.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "tcarr@mccafferyinc.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "tcarr@mccafferyinc.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "8a21dbe7-b2a4-46e8-bbab-e2b806a70d77",
+    "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+    "domain": "caliberliving.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "a0eb858e-953d-4344-8cac-58a624f3d49a",
+    "account_id": "b761b1ef-a4a5-42a0-9051-fe92f4d718da",
+    "domain": "continentalproperties.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "f6533ef6-9bee-457a-8d31-d22b93aa4aca",
+    "account_id": "b444ab70-886b-47b2-9db8-1c3a934e9fe2",
+    "domain": "cityrealtyboston.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "21aee4da-b794-4faf-9aa3-4d818026275a",
+    "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+    "domain": "caliberliving.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "e334b798-7145-4b7d-add4-be6900acf19c",
+    "account_id": "0d5910d2-a3f6-4f1e-a61c-a5eb5a0a513f",
+    "domain": "intermarkmgt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "236e7641-e703-409a-9b3e-67dc0c2515ac",
+    "account_id": "10257526-9755-4204-9555-64db17e0c4e8",
+    "domain": "picerne.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "3b7295c6-8515-44d5-8099-04a753994d8c",
+    "account_id": "930179e1-a048-4b70-a96d-287b497e0d48",
+    "domain": "jennetteproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "teresa@jennetteproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "teresa@jennetteproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "5cee884f-34dd-4fb2-aee2-c3e24b8aa49f",
+    "account_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+    "domain": "jlproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bpedersen@jlproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "bpedersen@jlproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "2c288d05-4357-4c23-baf4-c60477e64015",
+    "account_id": "d77a84ca-e970-4e72-ad7d-f762443e49bb",
+    "domain": "daylightproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "dd89ae5e-7e2d-4c9c-b490-cd622fa37d95",
+    "account_id": "ab83f8b6-850b-4284-a08b-f68ff8f4c295",
+    "domain": "paramountinv.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "rstewart@paramountinv.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "rstewart@paramountinv.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "66fde0a7-ab3f-4d8e-8b1d-b17c4a8f59a5",
+    "account_id": "7b075628-0439-4d60-ba42-d32355d8e5c4",
+    "domain": "wolverinecrossing.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "d0cfe309-7051-4841-a472-3fa8488fc475",
+    "account_id": "b444ab70-886b-47b2-9db8-1c3a934e9fe2",
+    "domain": "cityrealtyboston.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kim@crmpropertymanagement.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "kim@crmpropertymanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "7b960087-3236-400e-8c74-a390f3f3096e",
+    "account_id": "0c57126b-e61f-40d8-9479-44b1fc5ab090",
+    "domain": "benchmarkgrp.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091652"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'G': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "9d46c92a-09cf-4917-addb-66d694fb138c",
+    "account_id": "16e2eb60-9ac2-4d43-8809-784b04752c87",
+    "domain": "ppgmiami.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "6db9f28c-1b36-4cc8-bb4f-ccc599b43197",
+    "account_id": "822f6fe4-5fa1-4b14-a444-3f12fe2ee3ac",
+    "domain": "cabrioproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bborsuk@cabrioproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "bborsuk@cabrioproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 6,
+   "found_catch_all": 0,
+   "not_found": 11,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "db420c09-9928-474c-9614-6fd2fe2c62cf",
+   "8a21dbe7-b2a4-46e8-bbab-e2b806a70d77",
+   "a0eb858e-953d-4344-8cac-58a624f3d49a",
+   "f6533ef6-9bee-457a-8d31-d22b93aa4aca",
+   "21aee4da-b794-4faf-9aa3-4d818026275a",
+   "e334b798-7145-4b7d-add4-be6900acf19c",
+   "236e7641-e703-409a-9b3e-67dc0c2515ac",
+   "2c288d05-4357-4c23-baf4-c60477e64015",
+   "66fde0a7-ab3f-4d8e-8b1d-b17c4a8f59a5",
+   "7b960087-3236-400e-8c74-a390f3f3096e",
+   "9d46c92a-09cf-4917-addb-66d694fb138c"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.38,
+   "spent_usd": 0.1273,
+   "by_kind": {
+    "catch_all_probe": 0.078,
+    "verify": 0.0161,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "jlproperties.com": "No",
+   "mccafferyinc.com": "No",
+   "caliberliving.com": "No",
+   "continentalproperties.com": "No",
+   "cityrealtyboston.com": "No",
+   "intermarkmgt.com": "No",
+   "picerne.com": "No",
+   "jennetteproperties.com": "No",
+   "daylightproperties.com": "No",
+   "paramountinv.com": "No",
+   "wolverinecrossing.com": "No",
+   "ppgmiami.com": "No",
+   "cabrioproperties.com": "No"
+  },
+  "catch_all_control": {
+   "jlproperties.com": {
+    "addresses": [
+     "jxbqtcajtsjm@jlproperties.com",
+     "zgqegdeahbrs@jlproperties.com",
+     "vvuqzohirgsx@jlproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "mccafferyinc.com": {
+    "addresses": [
+     "emonvzjnofpg@mccafferyinc.com",
+     "ejerswnkugjg@mccafferyinc.com",
+     "lceifgqhepzc@mccafferyinc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "caliberliving.com": {
+    "addresses": [
+     "dmknjxutwrcp@caliberliving.com",
+     "pfnpgwkdvcdc@caliberliving.com",
+     "kdauviiicrcx@caliberliving.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "continentalproperties.com": {
+    "addresses": [
+     "fsjkhewcfpwp@continentalproperties.com",
+     "xckbefrqsnpp@continentalproperties.com",
+     "diycsfchojgb@continentalproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cityrealtyboston.com": {
+    "addresses": [
+     "dxnsctswwrte@cityrealtyboston.com",
+     "qyovucrfcecd@cityrealtyboston.com",
+     "htcsahewbhcd@cityrealtyboston.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "intermarkmgt.com": {
+    "addresses": [
+     "uxlvpkqmolwq@intermarkmgt.com",
+     "cjafvmyhdetf@intermarkmgt.com",
+     "lplrcgdruaps@intermarkmgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "picerne.com": {
+    "addresses": [
+     "jfhjontidqrc@picerne.com",
+     "nmdivvncbyrt@picerne.com",
+     "hkfsgjvdfvlu@picerne.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "jennetteproperties.com": {
+    "addresses": [
+     "dzhwnnloonfw@jennetteproperties.com",
+     "wdamuqvrrwrm@jennetteproperties.com",
+     "tnpgugwnhojp@jennetteproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "daylightproperties.com": {
+    "addresses": [
+     "cthezddykkbk@daylightproperties.com",
+     "zzupwfrqoctf@daylightproperties.com",
+     "ibnuoghcvcyy@daylightproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "paramountinv.com": {
+    "addresses": [
+     "rfdzavqxvhnq@paramountinv.com",
+     "aljhidfhzwpg@paramountinv.com",
+     "yrxndkpqeqfx@paramountinv.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "wolverinecrossing.com": {
+    "addresses": [
+     "ybmfguwskxhm@wolverinecrossing.com",
+     "yiitipntonqr@wolverinecrossing.com",
+     "tbyugvssfmaf@wolverinecrossing.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "ppgmiami.com": {
+    "addresses": [
+     "zcoxedubczhh@ppgmiami.com",
+     "vmvjapfbiwjf@ppgmiami.com",
+     "qicjemnwlfts@ppgmiami.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cabrioproperties.com": {
+    "addresses": [
+     "qieltlbczwto@cabrioproperties.com",
+     "mzvezatpqpdg@cabrioproperties.com",
+     "bvcmnhfcguna@cabrioproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "paramountinv.com",
+    "record_id": "ab83f8b6-850b-4284-a08b-f68ff8f4c295",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "jlproperties.com": "flast",
+   "mccafferyinc.com": "flast",
+   "caliberliving.com": "first.last",
+   "continentalproperties.com": "flast",
+   "cityrealtyboston.com": "first.last",
+   "intermarkmgt.com": "flast",
+   "jennetteproperties.com": "first",
+   "daylightproperties.com": "first",
+   "wolverinecrossing.com": "first",
+   "ppgmiami.com": "first",
+   "cabrioproperties.com": "flast",
+   "paramountinv.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 2,
+    "200 not_found": 10
+   },
+   "prospeo": {
+    "400 not_found": 10
+   },
+   "anymailfinder": {
+    "200 not_found": 10
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

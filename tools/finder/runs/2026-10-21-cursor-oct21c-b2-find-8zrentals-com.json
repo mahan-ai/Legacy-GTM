@@ -1,0 +1,310 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b2-find-8zrentals-com",
+ "label": "cursor-oct21c-b2-find-8zrentals-com",
+ "started": "2026-10-21T19:06:21Z",
+ "ended": "2026-10-21T19:07:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.3
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:8zrentals.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/8z-rentals -> https://www.linkedin.com/company/noble-pmg"
+    },
+    {
+     "id": "pull:8zrentals.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "6 already returned by the first pull"
+    }
+   ],
+   "seconds": 21.211
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:8zrentals.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:8zrentals.com",
+     "reason": "website:redirected",
+     "detail": "noblepmg.com"
+    }
+   ],
+   "seconds": 15.964
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:8zrentals.com:ACwAAC2fDccB-2I5uJQzLWuAFSG9axkPEB6E348",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAAqXBsABYOJeaZr_1kpF1RSGIrLVnO6AOcQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:8zrentals.com:ACwAAC2fDccB-2I5uJQzLWuAFSG9axkPEB6E348",
+     "reason": "label:company_mismatch",
+     "detail": "Noble Property Management Group"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAABNJAWEBRSTrcE4lLPV9boQTCS_GxUykiTY",
+     "reason": "label:company_mismatch",
+     "detail": "8z Rentals"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAABNJAWEBRSTrcE4lLPV9boQTCS_GxUykiTY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAC2o2-sBXjoDfQvLBy0IzFhTUa3KH2Th6C8",
+     "reason": "label:company_mismatch",
+     "detail": "8z Rentals"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAC2o2-sBXjoDfQvLBy0IzFhTUa3KH2Th6C8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAAmdDWQBoR0kuUiru6ZQ4Bp7HI3VwWHdao0",
+     "reason": "label:company_mismatch",
+     "detail": "8z Rentals"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAAmdDWQBoR0kuUiru6ZQ4Bp7HI3VwWHdao0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAAGsiLQBObEU5DvFzRZC-xa-exp1NDsu450",
+     "reason": "label:company_mismatch",
+     "detail": "8z Rentals"
+    },
+    {
+     "id": "li:8zrentals.com:ACwAAAGsiLQBObEU5DvFzRZC-xa-exp1NDsu450",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.847
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0005,
+  "total_usd": 0.0705,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0705,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 49.322,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.3,
+   "linkedin": 21.211,
+   "website": 15.964,
+   "extract": 0.0,
+   "label": 11.847,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-8zrentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-8zrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0705,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000255,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "8zrentals.com",
+    "record_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+    "identity": {
+     "attio_name": "FL Rentals dba 8z Rentals - Denver",
+     "site_name": "Noble Property Management Group",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/8z-rentals",
+     "linkedin": "https://www.linkedin.com/company/noble-pmg",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/noble-pmg; repair: homepage https://www.linkedin.com/company/8z-rentals -> https://www.linkedin.com/company/noble-pmg",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "8zrentals.com",
+     "old": "https://www.linkedin.com/company/8z-rentals",
+     "new": "https://www.linkedin.com/company/noble-pmg",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-8zrentals-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

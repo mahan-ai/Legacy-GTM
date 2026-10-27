@@ -1,0 +1,252 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-homerentalsdepot-com",
+ "label": "cursor-oct22b-b2-find-homerentalsdepot-com",
+ "started": "2026-10-22T12:29:17Z",
+ "ended": "2026-10-22T12:30:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.513
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:homerentalsdepot.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/home-rentals-depot)"
+    }
+   ],
+   "seconds": 18.506
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.737
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:homerentalsdepot.com:0",
+     "reason": "extract:site_email",
+     "detail": "christine@homerentalsdepot.com"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:homerentalsdepot.com:amanda-harris",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:homerentalsdepot.com:ACwAACYR8CgBzT05906LRsbbBdfysPC_pPZXrkI",
+     "reason": "label:company_mismatch",
+     "detail": "Home Rentals Depot and St.Cloud Real Estate"
+    },
+    {
+     "id": "li:homerentalsdepot.com:ACwAACYR8CgBzT05906LRsbbBdfysPC_pPZXrkI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.806
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000602,
+  "total_usd": 0.0301,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0301,
+  "usd_per_person": 0.015
+ },
+ "timings": {
+  "total_seconds": 48.572,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.513,
+   "linkedin": 18.506,
+   "website": 22.737,
+   "extract": 0.01,
+   "label": 6.806,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-homerentalsdepot-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-homerentalsdepot-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-homerentalsdepot-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0301,
+   "by_kind": {
+    "persona_profile": 0.0225,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 9.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "homerentalsdepot.com",
+    "record_id": "2cd56b65-66df-440d-a3e9-cbf0a6ffb750",
+    "identity": {
+     "attio_name": "Home Rentals Depot",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/home-rentals-depot",
+     "linkedin": "https://www.linkedin.com/company/home-rentals-depot",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/home-rentals-depot)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.homerentalsdepot.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-homerentalsdepot-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -29,7 +29,8 @@ import re
 from datetime import date
 
 from tools.ingest.attio import Attio
-from tools.ingest import account_state
+from tools.ingest import account_state, size_rule
+from tools.ingest.size_rule import size_band  # noqa: F401  (re-export)
 from tools.ingest.queue import Queue
 
 from . import fill, models
@@ -43,8 +44,16 @@ ENROLLMENTS = 'campaign_enrollments'
 _SCHEME = re.compile(r'^[a-z][a-z0-9+.\-]*://', re.IGNORECASE)
 
 
-def load_universe(attio, *, niche: str = 'Property Management',
-                  sizes: tuple[str, ...] = ('11-50', '51-250')
+# Which accounts are size-eligible, and which batch band each fills (Luka,
+# 2026-10-21, Rule 10): `tools/ingest/size_rule.size_band`, the one rule the
+# ICP gate at bank and dispatch preflight uses too. In ICP is in size below
+# 251-1K (blank and 1-10 fill the 11-50 side); an unverified account needs
+# 11-50 or 51-250. Re-exported here: `accounts.size_band` is what the
+# planner and the batch workflows call.
+IN_ICP = size_rule.IN_ICP
+
+
+def load_universe(attio, *, niche: str = 'Property Management'
                   ) -> tuple[list[dict], dict[str, list[dict]], dict[str, list[dict]]]:
     """(companies, people_by_company_id, enrollments_by_company_id).
 
@@ -53,13 +62,19 @@ def load_universe(attio, *, niche: str = 'Property Management',
     object. Never filters server-side on `sweep_state`: nothing writes it
     yet, so that filter would return zero rows every time (the same trap
     `tools/finder/accounts.py:pick` already documents).
+
+    The companies read is niche AND (11-50 or 51-250 or icp_status In ICP),
+    then `size_band` drops the In ICP accounts a vendor range calls 251-1K+
+    (before the people reads, so those stay small).
     """
     companies = attio.query(COMPANIES, {
         '$and': [
             {'niche': niche},
-            {'$or': [{'employee_range': size} for size in sizes]},
+            {'$or': [{'employee_range': b} for b in size_rule.unverified_bands()]
+                    + [{'icp_status': IN_ICP}]},
         ],
     })
+    companies = [c for c in companies if size_band(c)]
     ids = [Attio.record_id(c) for c in companies]
     people = attio.referencing(PEOPLE, 'company', ids, target_object=COMPANIES)
     enrollments = attio.referencing(ENROLLMENTS, 'company', ids, target_object=COMPANIES)
@@ -265,14 +280,13 @@ def _gate(company: dict, view, rows) -> tuple[str | None, str]:
     # mobile-home and HOA firms in a batch).
     if icp.startswith('Out'):
         return 'accounts:out_of_icp', f'icp_status {icp}'
-    # In-ICP is Luka's Attio view "In-ICP Property Management Companies":
-    # niche Property Management and an employee range of 11-50 or 51-250,
-    # which is exactly the universe `load_universe` reads (Luka, 2026-10-08:
-    # "that should be the field looked at ... forget about icp status").
-    # icp_status only EXCLUDES: Out - ... and Unreachable above, and
-    # Borderline (research found the firm only partly fits). Blank and
-    # Unclassified are eligible: 1,666 of the 1,934 were never classified,
-    # and requiring "In ICP" (2026-10-06) starved the batches.
+    # Size is `size_band` (Luka, 2026-10-21, Rule 10): icp_status In ICP is
+    # in size at any vendor range below 251-1K; an unverified account needs
+    # 11-50 or 51-250. `load_universe` reads only those; `pick_accounts`
+    # stops the rest `accounts:out_of_size`. Otherwise icp_status only
+    # EXCLUDES: Out - ... and Unreachable above, and Borderline (research
+    # found the firm only partly fits). Blank and Unclassified are eligible
+    # (requiring "In ICP", 2026-10-06, starved the batches).
     if icp == 'Borderline':
         return 'accounts:not_in_icp', 'icp_status Borderline'
     if _people_found(company) == 0:
@@ -298,7 +312,9 @@ def _account_pick(company: dict, people: list[dict], enrollments: list[dict], vi
         record_id=Attio.record_id(company),
         name=Attio.value(company, 'name'),
         domain=_account_domain(company),
-        employee_range=Attio.value(company, 'employee_range'),
+        # the batch band, so routing sees 11-50 for an In ICP account a vendor
+        # sized 1-10 or left blank (a row's '11-250' never matches '1-10')
+        employee_range=size_band(company) or Attio.value(company, 'employee_range'),
         sub_niches=tuple(Attio.options(company, 'sub_niche')),
         view=view,
         last_touch=view.last_send,
@@ -356,7 +372,7 @@ def _split_by_size(survivors: list[tuple], n: int, share_51_250: int) -> dict[st
     chosen: dict[str, str] = {}
     left: list[tuple[str, str]] = []
     for s in survivors:
-        rid, band = Attio.record_id(s[1]), Attio.value(s[1], 'employee_range') or ''
+        rid, band = Attio.record_id(s[1]), size_band(s[1]) or ''
         if band in targets and taken[band] < targets[band]:
             taken[band] += 1
             chosen[rid] = ''
@@ -365,7 +381,7 @@ def _split_by_size(survivors: list[tuple], n: int, share_51_250: int) -> dict[st
     short = '; '.join(f'{b} short ({taken[b]} of {t})' for b, t in targets.items()
                       if taken[b] < t)
     for rid, band in left[:n - len(chosen)]:
-        chosen[rid] = f"{short}; filled from {band or 'blank employee_range'}"
+        chosen[rid] = f"{short}; filled from {band or 'no size band'}"
     return chosen
 
 
@@ -410,9 +426,12 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
     never searched, which the finder fills this cycle; then anything else.
     Oldest last-touch only breaks ties.
 
-    The batch is split by size (Luka, 2026-10-08): `share_51_250` percent
-    of `n` from 51-250, the rest from 11-50 (`size_targets`: 25 = 12 + 13),
-    each band its best-ranked accounts. A band with too few eligible
+    An account `size_band` gives no band stops `accounts:out_of_size`
+    (after the gate). The batch is split by size (Luka, 2026-10-08):
+    `share_51_250` percent of `n` from 51-250, the rest from 11-50
+    (`size_targets`: 25 = 12 + 13), each band its best-ranked accounts; the
+    band is `size_band`'s, so an In ICP account sized 1-10 or blank fills
+    11-50 (Luka, 2026-10-21). A band with too few eligible
     accounts is filled from the other and those accounts flag
     `accounts:size_band_short` (`_split_by_size`). The rest stop
     `accounts:over_batch` (detail: the account's size), and the picked keep
@@ -435,6 +454,10 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
         view, cands, never_searched = _assess(company, people, enrollments, today=today,
                                               persona_fn=persona_fn, linkedin=linkedin)
         stop, detail = _gate(company, view, rows)
+        if not stop and size_band(company) is None:
+            stop, detail = 'accounts:out_of_size', (
+                f"employee_range {Attio.value(company, 'employee_range') or 'blank'}, "
+                f"icp_status {Attio.value(company, 'icp_status') or 'blank'}")
         if stop:
             stage.stop(rid, stop, detail)
             continue

@@ -1,0 +1,176 @@
+{
+ "label": "cursor-oct21b",
+ "batch": "b1",
+ "B": "cursor-oct21b-b1",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-21",
+ "plan_today": "2026-10-21",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": true,
+ "sheet_snapshot": null,
+ "no_push": false,
+ "push_main": true,
+ "round": true,
+ "linkedin": true,
+ "presence": {
+  "pid": 21721,
+  "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+  "label": "cursor-oct21b-b1-presence",
+  "started": "2026-10-21T17:38:35Z",
+  "log": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-presence.log",
+  "exit": 0,
+  "ok": true
+ },
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "done",
+   "started": "2026-10-21T17:38:07Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+   "pid": 19205,
+   "ended": "2026-10-21T17:38:35Z"
+  },
+  "contact": {
+   "status": "done",
+   "started": "2026-10-21T17:52:47Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+   "pid": 30650,
+   "ended": "2026-10-21T17:56:09Z"
+  },
+  "contact2": {
+   "status": "done",
+   "started": "2026-10-21T18:05:37Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+   "pid": 44350,
+   "ended": "2026-10-21T18:06:12Z"
+  },
+  "hooks-write": {
+   "status": "done",
+   "started": "2026-10-21T18:15:09Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+   "pid": 49995,
+   "ended": "2026-10-21T18:15:11Z"
+  },
+  "hooks-judge": {
+   "status": "done",
+   "started": "2026-10-21T18:26:39Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+   "pid": 64737,
+   "ended": "2026-10-21T18:26:41Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-21T18:32:03Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+   "pid": 71218,
+   "ended": "2026-10-21T18:32:37Z"
+  }
+ },
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings2-facts.json"
+ ],
+ "listings": [
+  {
+   "run_id": "2026-10-21-cursor-oct21b-b1-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings/prompts/listings-02.md"
+   ],
+   "ingested": true
+  },
+  {
+   "run_id": "2026-10-21-cursor-oct21b-b1-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings2/prompts/listings-01.md"
+   ],
+   "ingested": true
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
+ "current": "finish",
+ "contact": {
+  "rounds": 1,
+  "rounds_attempted": 1,
+  "spend": 0.1938,
+  "found": 7,
+  "failed": 3,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 10,
+    "cap": 1.0,
+    "spend": 0.1938,
+    "outcomes": {
+     "found_verified": 7,
+     "found_catch_all": 0,
+     "not_found": 2,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
+  "notes": [],
+  "replanned": 1,
+  "f1_done": true,
+  "round_started": 1,
+  "round_started_at": "2026-10-21T17:53:43Z",
+  "rounds_closed": true,
+  "final_picks": 12,
+  "with_email": 7
+ },
+ "summary": {
+  "final_picks": 12,
+  "with_email": 7,
+  "contact_spend_usd": 0.1938,
+  "contact_rounds": 1,
+  "review_render_tail": "REVIEW   12 picks, 4 personalized rendered, 4 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              5  review:not_email\n              2  review:not_personalized\n              1  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21b-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "approved+queued Diego Bedon sales li-sales-l4-filip-no-note queued\napproved+queued Mike Fiorillo sales li-sales-l4-mahan-no-note queued\napproved+queued Maru Alvarez Vitale podcast li-podcast-l4-mahan-no-note queued\napproved+queued Cliff Haack mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Lisa J Richardson sales li-sales-l4-luka-no-note queued\ncursor-oct21b-b1: 5 of 5 LinkedIn picks approved and queued"
+ },
+ "created": "2026-10-21T17:09:53Z",
+ "updated": "2026-10-21T18:32:37Z",
+ "p2_picks": 19,
+ "presence_facts": "tools/finder/runs/2026-10-21-cursor-oct21b-b1-presence-presence-facts.json",
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-uncovered-facts-needed.json",
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-21-cursor-oct21b-b1-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-21-cursor-oct21b-b1-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-02.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/write-01.md"
+   ],
+   "judge": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/judge-01.md"
+   ]
+  }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Diego Bedon sales li-sales-l4-filip-no-note queued\napproved+queued Mike Fiorillo sales li-sales-l4-mahan-no-note queued\napproved+queued Maru Alvarez Vitale podcast li-podcast-l4-mahan-no-note queued\napproved+queued Cliff Haack mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Lisa J Richardson sales li-sales-l4-luka-no-note queued\ncursor-oct21b-b1: 5 of 5 LinkedIn picks approved and queued"
+}

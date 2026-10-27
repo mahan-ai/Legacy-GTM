@@ -1,0 +1,747 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-mccafferyinc-com",
+ "label": "cursor-oct23a-b2-find-mccafferyinc-com",
+ "started": "2026-10-23T13:02:18Z",
+ "ended": "2026-10-23T13:05:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.077
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 63.404
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mccafferyinc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 37.943
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.149
+  },
+  {
+   "name": "label",
+   "arrived": 73,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:mccafferyinc.com:ACwAACU5wSIBPtbXLPfjjt0RB9eQfofbPQV4xc4",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAIVptcBhcGQkZyhl1cqOxqy0BMDeCEHWmM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAACWUKdEBqfiZwuL6CZjmjChWbDMUW3MaVfM",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAn2H7gBNeTpvH45LN3H9jeqE-GBRs8yO5M",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAhURLsBaXJRai6rwY0EsncB5Yb9HHDi4YM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAF2nSABFLe73idGJTgAct4nON8RiuahiQU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAACG_K8kBHFTjrXe61YCPpGAR5rzJYGwYmv0",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Leasing "
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAbDQqIBK75tzqxGGHW1kquT_D-c5T6miTU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAJ1YdwBSMsoFJ_g3ty9c0RG37uqNKdndd4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Program Development"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAHRDoQBt8eQXl_k1mIFAOxZznrus-N-f64",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAVZAY4BjVdDG_F09V8Ei4i7AHz8hI9JraQ",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAChWTMBMGgIHlit4cYajfN5ivR8dZD9v3Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABKjYBQBIjv4KBX8G1ntpLXg8xRWKw9SZVk",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAZGEaUB_Eg3J4INLfMgJyqnyeqZkv3CHGk",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAIVdl0BAUnEHSIOZnI4oBvoWvCc4niES6Q",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABLFFpwBoS1kmHRlu14Lzqbquf_tR-Tyvlo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAABt1vABE5P_wdWvysvGSLmZSIDc4QRrfjQ",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAVXE90BG2yVYNVjUDKdITAcavaFjrRlYD8",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAUg6b4BEqR3jUWJv51y0rd_Qq7P2PsL8-U",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABN0j0gB-AwqJnpBqmbgMe6qpaq8fw8Gy_I",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAQLbfAB7LE1zaY5w8hawYn1Io0xi3OijY8",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAACCOZnoB7RvQsVUAYQJz1rNYwcU4rss5o5U",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAFftdYBbKPZzsoWQNGqleqJ2cXb1c2uGQU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAbId7ABw4tTWqWCe8KaVNwjxVqj966JIi0",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAADbZ-ewBwcXYmxwgbX8xWVyz065z-N89nGo",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAeF8Q8Bq9gNdsHcA2PAmFNLmvpQcqlXfuM",
+     "reason": "label:not_target",
+     "detail": "Director of Operations and Technology"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAALtPnwBdVGhRC4PyruH1-Ll4xFLcHF3oKY",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAKVtAsBTUs5KPsehX-p6hE9avFjr_Xcyds",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAjJaMkBtx2_Leg81zAJ0ONosV5lsqBCGKc",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAFbO1DIBBBDWWyTxoA3LmrsJ8QmmixP9SJY",
+     "reason": "label:not_target",
+     "detail": "Senior Service Technician"
+    },
+    {
+     "id": "web:mccafferyinc.com:brian-munin",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments & Asset Management"
+    },
+    {
+     "id": "web:mccafferyinc.com:dean-welch",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:mccafferyinc.com:leia-bradford",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources"
+    },
+    {
+     "id": "web:mccafferyinc.com:tom-dynek",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mccafferyinc.com:katelyn-harford",
+     "reason": "label:title_noise",
+     "detail": "Office Manager & Executive Assistant"
+    },
+    {
+     "id": "web:mccafferyinc.com:jason-kaye",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Tapestry Naperville"
+    },
+    {
+     "id": "web:mccafferyinc.com:katrina-lewis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mccafferyinc.com:andrew-macafee",
+     "reason": "label:not_target",
+     "detail": "Director, Commercial Leasing"
+    },
+    {
+     "id": "web:mccafferyinc.com:derek-merricks",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "web:mccafferyinc.com:brittney-morales",
+     "reason": "label:not_target",
+     "detail": "Assistant General Manager, Tapestry Naperville"
+    },
+    {
+     "id": "web:mccafferyinc.com:makaila-moulden",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager, 1600 Smallman"
+    },
+    {
+     "id": "web:mccafferyinc.com:jessica-richardson",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Property Services"
+    },
+    {
+     "id": "web:mccafferyinc.com:luke-robbins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mccafferyinc.com:omar-sahagun",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Tapestry Naperville"
+    },
+    {
+     "id": "web:mccafferyinc.com:ali-schwartz",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager, Lincoln Common"
+    },
+    {
+     "id": "web:mccafferyinc.com:manuel-uriostegui",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mccafferyinc.com:megan-warmouth",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:mccafferyinc.com:tomeiko-windham",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mccafferyinc.com:ACwAACU5wSIBPtbXLPfjjt0RB9eQfofbPQV4xc4",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Consulting and Training, LLC"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAK7qicBS9xgfp5PoscNDwtCdYVd5-jWhWY",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAK7qicBS9xgfp5PoscNDwtCdYVd5-jWhWY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAIVptcBhcGQkZyhl1cqOxqy0BMDeCEHWmM",
+     "reason": "label:company_mismatch",
+     "detail": "Market Common Myrtle Beach"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAACWUKdEBqfiZwuL6CZjmjChWbDMUW3MaVfM",
+     "reason": "label:company_mismatch",
+     "detail": "RGS RealGreatStyles LLC"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABgUFRUB4kdW-_c7j5DKT0RtuNjzZ3OxuLg",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Nolte & Associates"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABgUFRUB4kdW-_c7j5DKT0RtuNjzZ3OxuLg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAgBDP8B4DK2OC4AXrt6TMLcvGKV-Va4oZ4",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAdtK5YBKxMPKuKvMj-8FhdpCd3Ah6ESFg8",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAdtK5YBKxMPKuKvMj-8FhdpCd3Ah6ESFg8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAPALycBBEYGKOaBq_QMJK6k1wPLer4uu18",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery and Associates"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAPALycBBEYGKOaBq_QMJK6k1wPLer4uu18",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAHRDoQBt8eQXl_k1mIFAOxZznrus-N-f64",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery & McCaffery Law Office"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAVZAY4BjVdDG_F09V8Ei4i7AHz8hI9JraQ",
+     "reason": "label:company_mismatch",
+     "detail": "Hugh McCaffery"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAHpQ6cBWV2m74jvq8KkSHVut_AoXQ755Lc",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAHpQ6cBWV2m74jvq8KkSHVut_AoXQ755Lc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABKjYBQBIjv4KBX8G1ntpLXg8xRWKw9SZVk",
+     "reason": "label:company_mismatch",
+     "detail": "Malia Management / C McCaffery Care Management LLC"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABirC2cB_G1aGhQRvxGgkAqqslL77bxHxGA",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery & Associates, Inc."
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABirC2cB_G1aGhQRvxGgkAqqslL77bxHxGA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAZGEaUB_Eg3J4INLfMgJyqnyeqZkv3CHGk",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Construction Inc."
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAOffC0Bb2_8Kww0ZrUzn1CLG5zlssBhyLs",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAOffC0Bb2_8Kww0ZrUzn1CLG5zlssBhyLs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAIVdl0BAUnEHSIOZnI4oBvoWvCc4niES6Q",
+     "reason": "label:company_mismatch",
+     "detail": "mccaffery gottlieb lane"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAABt1vABE5P_wdWvysvGSLmZSIDc4QRrfjQ",
+     "reason": "label:company_mismatch",
+     "detail": "Stephan J. McCaffery (fiduciary)"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAEHTXUBJBIIvw_ysEVlt9Czt3bZGvjwkxg",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery & Associates"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAEHTXUBJBIIvw_ysEVlt9Czt3bZGvjwkxg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAVXE90BG2yVYNVjUDKdITAcavaFjrRlYD8",
+     "reason": "label:company_mismatch",
+     "detail": "John D. McCaffery, MD, Inc."
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAJpD5gB29CHxjqzTXvKMitun5EHhd87Pwk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAdAEpUBOlY3JD1N7dSgFihP7ZPqLSoHlhg",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Associates"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAdAEpUBOlY3JD1N7dSgFihP7ZPqLSoHlhg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAP_9MABr6YzwbfKhF8go83A-V6u2fYfjew",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAP_9MABr6YzwbfKhF8go83A-V6u2fYfjew",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAUg6b4BEqR3jUWJv51y0rd_Qq7P2PsL8-U",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery & McCaffery Law Office"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAABN0j0gB-AwqJnpBqmbgMe6qpaq8fw8Gy_I",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Development, Inc"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAQLbfAB7LE1zaY5w8hawYn1Io0xi3OijY8",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Plumbing & Heating"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAABoMj4BaFT1oUy7_RE9pGE0v8AO3hUp3XQ",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAABoMj4BaFT1oUy7_RE9pGE0v8AO3hUp3XQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAARFXwsBp57RqBnBVpWMKek6eRLIDWGNT0w",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Interests"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAARFXwsBp57RqBnBVpWMKek6eRLIDWGNT0w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAACCOZnoB7RvQsVUAYQJz1rNYwcU4rss5o5U",
+     "reason": "label:company_mismatch",
+     "detail": "Julius mccaffery"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAbId7ABw4tTWqWCe8KaVNwjxVqj966JIi0",
+     "reason": "label:company_mismatch",
+     "detail": "mccaffery mary"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAADbZ-ewBwcXYmxwgbX8xWVyz065z-N89nGo",
+     "reason": "label:company_mismatch",
+     "detail": "McCaffery Estates"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAix5YMByy5A0CFV3o9m563i6be3-donOQQ",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAKVtAsBTUs5KPsehX-p6hE9avFjr_Xcyds",
+     "reason": "label:company_mismatch",
+     "detail": "Sign Designs"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAjJaMkBtx2_Leg81zAJ0ONosV5lsqBCGKc",
+     "reason": "label:company_mismatch",
+     "detail": "Magneset LLC"
+    },
+    {
+     "id": "web:mccafferyinc.com:juan-cameron",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 62.125
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:mccafferyinc.com:edmund-woodbury",
+     "reason": "merge:duplicate",
+     "detail": "li:mccafferyinc.com:ACwAAAK7qicBS9xgfp5PoscNDwtCdYVd5-jWhWY"
+    },
+    {
+     "id": "web:mccafferyinc.com:tehaera-carr",
+     "reason": "merge:duplicate",
+     "detail": "li:mccafferyinc.com:ACwAABAUlpsBbImuMgCvGpPPyxpdOSWcYIBkduk"
+    },
+    {
+     "id": "web:mccafferyinc.com:michael-reicher",
+     "reason": "merge:duplicate",
+     "detail": "li:mccafferyinc.com:ACwAABO4cEwBtfT0nT6I_VXXVg_1-nzo4YlqCSQ"
+    },
+    {
+     "id": "web:mccafferyinc.com:dan-mccaffery",
+     "reason": "merge:duplicate",
+     "detail": "li:mccafferyinc.com:ACwAAAHpQ6cBWV2m74jvq8KkSHVut_AoXQ755Lc"
+    },
+    {
+     "id": "web:mccafferyinc.com:alyssa-cordero",
+     "reason": "merge:duplicate",
+     "detail": "li:mccafferyinc.com:ACwAAG67B0gB-vqTOoRBn_FY_UqyTk34YvlxU2g"
+    },
+    {
+     "id": "web:mccafferyinc.com:juan-cameron",
+     "reason": "merge:duplicate",
+     "detail": "li:mccafferyinc.com:ACwAAAP_9MABr6YzwbfKhF8go83A-V6u2fYfjew"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mccafferyinc.com:ACwAAAHpQ6cBWV2m74jvq8KkSHVut_AoXQ755Lc",
+     "reason": "merge:name_variant",
+     "detail": "Dan McCaffery (web:mccafferyinc.com:dan-mccaffery)"
+    },
+    {
+     "id": "li:mccafferyinc.com:ACwAAAK7qicBS9xgfp5PoscNDwtCdYVd5-jWhWY",
+     "reason": "merge:name_variant",
+     "detail": "Edmund Woodbury (web:mccafferyinc.com:edmund-woodbury)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.13,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001935,
+  "total_usd": 0.1319,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.1319,
+  "usd_per_person": 0.0069
+ },
+ "timings": {
+  "total_seconds": 163.699,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.077,
+   "linkedin": 63.404,
+   "website": 37.943,
+   "extract": 0.149,
+   "label": 62.125,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-mccafferyinc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-mccafferyinc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1319,
+   "by_kind": {
+    "persona_profile": 0.13,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0011
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 42,
+    "distinct_rows": 42,
+    "batches": 2,
+    "answered": 42,
+    "retried": 0,
+    "usd": 0.001062,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mccafferyinc.com",
+    "record_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+    "identity": {
+     "attio_name": "Mccaffery",
+     "site_name": "McCaffery",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mccafferyinc",
+     "linkedin": "https://www.linkedin.com/company/mccafferyinc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 48
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mccafferyinc.com/company/people"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "C-suite": 12,
+     "Leasing manager": 3,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Leasing manager": 3,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 6,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-mccafferyinc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

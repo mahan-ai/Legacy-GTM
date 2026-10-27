@@ -1,0 +1,132 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b1-presence-presence",
+ "label": "cursor-oct21c-b1-presence-presence",
+ "started": "2026-10-21T19:22:09Z",
+ "ended": "2026-10-21T19:22:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "presence",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.208
+  }
+ ],
+ "cost": {
+  "cap_usd": 0.25,
+  "spent_usd": 0.0691,
+  "by_kind": {
+   "presence_profile": 0.056,
+   "presence_post": 0.0091,
+   "presence_comment": 0.004
+  },
+  "total_usd": 0.0691
+ },
+ "timings": {
+  "total_seconds": 44.208,
+  "by_stage": {
+   "presence": 44.208
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "needed_file": "tools/planner/runs/2026-10-06-cursor-oct21c-b1-p2-presence-needed.json",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-presence-presence-facts.json",
+  "verdicts": {
+   "strong": 4,
+   "weak": 10,
+   "left": 2
+  },
+  "cached": 0,
+  "read": 16,
+  "activity_read": 10,
+  "rows": [
+   {
+    "record_id": "2702b461-459c-4b6e-8edb-d57eb13801da",
+    "verdict": "left",
+    "why": "current company: Retire On My Budget"
+   },
+   {
+    "record_id": "36bb419f-56eb-40d7-8a74-77e290daa7c9",
+    "verdict": "left",
+    "why": "current company: MyRemotely.ai"
+   },
+   {
+    "record_id": "adee2209-0579-4d7f-908b-4cb419154879",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "5c995726-cdc1-4272-8d3c-f49d0a8585a4",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "09401c17-5b72-4b28-ace9-b9341d20a9ee",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "9858ec01-3e9e-4b22-b53a-780797375ba3",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "6b76c7b9-fdbc-486f-bc9b-3a00031df79a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "589a5d4d-e96e-4c1e-815d-51b4d32af322",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "1f20e328-dd6a-44fa-9621-09e3812910d8",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f9d01234-25c0-4b5d-a15a-83542443b5dc",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "1725c1ea-6dac-4843-a0c1-1bbefc6c93ae",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "206e7c93-7e7f-4b05-976a-2b5967f364d2",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "94df7741-a552-4a66-adc3-68d5389c8f56",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "01ccd54e-ec13-44bc-b3e6-8b1bb9813360",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "a6de2ab9-8194-467e-b94f-fca3619af1e0",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "c4f295ab-45d8-4027-a84b-68222b5f3421",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   }
+  ],
+  "failed_profile_run": false
+ }
+}

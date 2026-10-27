@@ -4,7 +4,7 @@
 The dynamic sales email system runs end to end in production on TEST hooks and magnets. The Outreach Copy sheet exports to a validated YAML file in git and S3. Each sales pick gets a hook and magnet by an even split, filtered by fit and level. Subscription agents write and verify email 1, Luka approves it in Attio, and one dispatch sends the round to 4 new per-level Smartlead campaigns with per-lead email variables. The reply agent reads each magnet's Reply context: a yes gets an "on it" reply, the lead goes on Magnet needed, and the chase drafts the delivery. All of this is proven on Claude Code in dev, on Claude Code in prod, then on Grok in prod. Podcast, advice, content and LinkedIn are unchanged. Phase 2 (real hooks and magnets) is out of scope.
 
 Done when ALL of these are true. Only a passing check flips a box, never your judgment or a worker's claim. Exact checks and evidence: `spec/done-statements.md`.
-- [ ] DS1 Safe base on origin/main (Step 0). Check: DS1 block. Independent.
+- [x] DS1 Safe base on origin/main (Step 0). Check: DS1 block. Independent.
 - [ ] DS2 Code on main sha C; test_all 0 new failed vs the BASE-0 pin; guard mutants fail; no new API calls. Depends on 1.
 - [ ] DS3 Config FRESH on TEST rows only (H90-H93, magnets 90-91); Luka's cells changed 0; S3 matches; L4-L1 covered. Depends on 2.
 - [ ] DS4 4 campaigns DRAFTED; legacy baseline; dev legs pass; cursor-oct23a cleared. Depends on 2.

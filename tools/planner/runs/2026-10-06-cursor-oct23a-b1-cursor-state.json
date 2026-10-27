@@ -1,0 +1,289 @@
+{
+ "label": "cursor-oct23a",
+ "batch": "b1",
+ "B": "cursor-oct23a-b1",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-23",
+ "plan_today": "2026-10-23",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": true,
+ "sheet_snapshot": null,
+ "no_push": false,
+ "push_main": true,
+ "round": true,
+ "linkedin": true,
+ "presence": {
+  "pid": 20049,
+  "host": "cursor:8e0f10d7-8177-4ed7-8ed6-11b0e4f5c9f0",
+  "label": "cursor-oct23a-b1-presence",
+  "started": "2026-10-23T13:28:32Z",
+  "log": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-presence.log",
+  "note": "the presence read started on another machine (lost VM)",
+  "exit": null,
+  "retry": {
+   "label": "cursor-oct23a-b1-presence2",
+   "exit": 0,
+   "tail": "presence  arrived 36  passed 36  stopped 0  BALANCED\npresence: {'strong': 10, 'weak': 21, 'left': 5} (cached 0, read 36, activity 21); spend $0.1791\nfacts: /workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json"
+  },
+  "ok": true
+ },
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "done",
+   "started": "2026-10-23T13:27:53Z",
+   "host": "cursor:8e0f10d7-8177-4ed7-8ed6-11b0e4f5c9f0",
+   "pid": 16089,
+   "ended": "2026-10-23T13:28:32Z"
+  },
+  "contact": {
+   "status": "done",
+   "started": "2026-10-24T16:23:43Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "pid": 14156,
+   "ended": "2026-10-24T16:41:14Z"
+  },
+  "contact2": {
+   "status": "done",
+   "started": "2026-10-24T16:49:19Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "pid": 47665,
+   "ended": "2026-10-24T16:51:02Z"
+  },
+  "hooks-write": {
+   "status": "done",
+   "started": "2026-10-24T16:58:42Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "pid": 57688,
+   "ended": "2026-10-24T16:58:48Z"
+  },
+  "hooks-judge": {
+   "status": "done",
+   "started": "2026-10-24T17:08:21Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "pid": 64973,
+   "ended": "2026-10-24T17:08:23Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-24T17:19:57Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "pid": 73490,
+   "ended": "2026-10-24T17:21:14Z"
+  }
+ },
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2-facts.json"
+ ],
+ "listings": [
+  {
+   "run_id": "2026-10-23-cursor-oct23a-b1-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md"
+   ],
+   "ingested": true
+  },
+  {
+   "run_id": "2026-10-24-cursor-oct23a-b1-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2/prompts/listings-01.md"
+   ],
+   "ingested": true
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
+ "current": "finish",
+ "contact": {
+  "rounds": 8,
+  "rounds_attempted": 6,
+  "spend": 0.836,
+  "found": 40,
+  "failed": 72,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 64,
+    "cap": 2.0,
+    "spend": 0.5208,
+    "outcomes": {
+     "found_verified": 30,
+     "found_catch_all": 0,
+     "not_found": 33,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 2,
+    "picks": 23,
+    "cap": 1.47,
+    "spend": 0.2252,
+    "outcomes": {
+     "found_verified": 9,
+     "found_catch_all": 0,
+     "not_found": 13,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 3,
+    "picks": 9,
+    "cap": 0.9,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 9,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 4,
+    "picks": 6,
+    "cap": 0.6,
+    "spend": 0.0381,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 6,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 5,
+    "picks": 3,
+    "cap": 0.3,
+    "spend": 0.0168,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 2,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 6,
+    "picks": 3,
+    "cap": 0.3,
+    "spend": 0.0121,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 3,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 7,
+    "picks": 2,
+    "cap": 0.2,
+    "spend": 0.0061,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 2,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 8,
+    "picks": 2,
+    "cap": 0.2,
+    "spend": 0.0168,
+    "outcomes": {
+     "found_verified": 1,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
+  "notes": [],
+  "replanned": 6,
+  "f1_done": true,
+  "round_started": 8,
+  "round_started_at": "2026-10-24T16:49:42Z",
+  "rounds_closed": true,
+  "final_picks": 49,
+  "with_email": 40
+ },
+ "summary": {
+  "final_picks": 49,
+  "with_email": 40,
+  "contact_spend_usd": 0.836,
+  "contact_rounds": 8,
+  "review_render_tail": "REVIEW   49 picks, 30 personalized rendered, 30 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n             10  review:not_personalized\n              8  review:not_email\n              1  review:no_email\n\nrun report: /workspace/tools/ingest/runs/2026-10-24-cursor-oct23a-b1-review.json",
+  "presence": {
+   "ok": true,
+   "note": "the presence read started on another machine (lost VM)"
+  },
+  "linkedin_queue": "approved+queued Paul Kiebler sales li-sales-l4-mahan-no-note queued\napproved+queued Dillon Deffense podcast li-podcast-l4-mahan-no-note queued\napproved+queued Conor Malaney sales li-sales-l4-filip-no-note queued\napproved+queued Boruch Grossberger sales li-sales-l4-mahan-no-note queued\nskip Katherine W | stamped False | hook False | name 'Katherine' 'W'\nskip Kari Kussow | stamped False | hook False | name 'Kari Kussow' ''\napproved+queued Arnold Arnie Olson mentorship li-mentorship-l4-mahan-no-note queued\ncursor-oct23a-b1: 6 of 8 LinkedIn picks approved and queued"
+ },
+ "created": "2026-10-23T12:46:43Z",
+ "updated": "2026-10-24T17:21:14Z",
+ "p2_picks": 72,
+ "presence_facts": "tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json",
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-uncovered-facts-needed.json",
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-24-cursor-oct23a-b1-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-02.md",
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-03.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-24-cursor-oct23a-b1-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-02.md",
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-03.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-01.md",
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-02.md"
+   ],
+   "judge": [
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-01.md",
+    "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md"
+   ]
+  }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Paul Kiebler sales li-sales-l4-mahan-no-note queued\napproved+queued Dillon Deffense podcast li-podcast-l4-mahan-no-note queued\napproved+queued Conor Malaney sales li-sales-l4-filip-no-note queued\napproved+queued Boruch Grossberger sales li-sales-l4-mahan-no-note queued\nskip Katherine W | stamped False | hook False | name 'Katherine' 'W'\nskip Kari Kussow | stamped False | hook False | name 'Kari Kussow' ''\napproved+queued Arnold Arnie Olson mentorship li-mentorship-l4-mahan-no-note queued\ncursor-oct23a-b1: 6 of 8 LinkedIn picks approved and queued"
+}

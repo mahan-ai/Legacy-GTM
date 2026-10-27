@@ -1,0 +1,14 @@
+VERIFY F25.1 · verifier verify-ds1-state (not worker W0) · at 2026-10-27T08:32:45Z
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub-live && for f in AGENTS.md context/process/batch-runbook.md context/history/status.md context/process/box-batch-prompt.md context/process/workflows/batch-cursor/AGENT-round.md context/process/workflows/batch-cursor/AGENT.md context/process/workflows/batch-cursor/README.md context/process/workflows/batch-cursor/prompt-for-grok-round.md; do echo "$f $(git show origin/main:$f | grep -c -e 'HOLD (Luka, 2026-10-25)' -e 'Exception: a test round Luka launches himself')"; done
+exit: 0
+output:
+AGENTS.md 2
+context/process/batch-runbook.md 2
+context/history/status.md 2
+context/process/box-batch-prompt.md 2
+context/process/workflows/batch-cursor/AGENT-round.md 2
+context/process/workflows/batch-cursor/AGENT.md 2
+context/process/workflows/batch-cursor/README.md 2
+context/process/workflows/batch-cursor/prompt-for-grok-round.md 2
+
+note: 8 lines, each ending 2. This reads origin/main, not the shared checkout's working tree, where several of these files show as modified.

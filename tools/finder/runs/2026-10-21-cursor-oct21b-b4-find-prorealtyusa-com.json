@@ -1,0 +1,324 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b4-find-prorealtyusa-com",
+ "label": "cursor-oct21b-b4-find-prorealtyusa-com",
+ "started": "2026-10-21T17:27:26Z",
+ "ended": "2026-10-21T17:29:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.548
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:prorealtyusa.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.078
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:prorealtyusa.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 89.606
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "xr:prorealtyusa.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Dianne / Senior Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.08
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:prorealtyusa.com:darwin-cabanes",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:prorealtyusa.com:christian-moreno",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:vince-tolosa",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:bernadette-gomez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prorealtyusa.com:conrad-lindsay",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "web:prorealtyusa.com:christopher-scavone",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent & Property Coordinator"
+    },
+    {
+     "id": "web:prorealtyusa.com:luis-bonilla",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:john-tolosa",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:jay-mendonez",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:james-khalid",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:george-sablayan",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prorealtyusa.com:amie-manaytay",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prorealtyusa.com:rodney-harperleroyhoyt",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:prorealtyusa.com:ACwAAF8joUYBRPnLSdpLc5I4_qrbvw7ypQCrhH8",
+     "reason": "label:company_mismatch",
+     "detail": "ProRealtyUSA.com"
+    },
+    {
+     "id": "li:prorealtyusa.com:ACwAAF8joUYBRPnLSdpLc5I4_qrbvw7ypQCrhH8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.501
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:prorealtyusa.com:david-berk",
+     "reason": "merge:duplicate",
+     "detail": "li:prorealtyusa.com:ACwAAF8joUYBRPnLSdpLc5I4_qrbvw7ypQCrhH8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000888,
+  "total_usd": 0.0304,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0304,
+  "usd_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 116.813,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.548,
+   "linkedin": 14.078,
+   "website": 89.606,
+   "extract": 0.08,
+   "label": 8.501,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-prorealtyusa-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-prorealtyusa-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0304,
+   "by_kind": {
+    "persona_profile": 0.0225,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000129,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "prorealtyusa.com",
+    "record_id": "1486591c-090b-45e6-a0e8-0a86a3452756",
+    "identity": {
+     "attio_name": "ProRealty",
+     "site_name": "ProRealty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pro-realty-team",
+     "linkedin": "https://www.linkedin.com/company/pro-realty-team",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.prorealtyusa.com/about-2/meet-our-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-prorealtyusa-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

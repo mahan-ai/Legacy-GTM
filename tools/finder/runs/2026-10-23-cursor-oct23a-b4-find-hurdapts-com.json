@@ -1,0 +1,248 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-hurdapts-com",
+ "label": "cursor-oct23a-b4-find-hurdapts-com",
+ "started": "2026-10-23T13:07:15Z",
+ "ended": "2026-10-23T13:07:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.114
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.007
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:hurdapts.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 8.862
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:hurdapts.com:ACwAAD87168Bnfmpm2GYqxatpdlOGoeNtXioM5w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hurdapts.com:ACwAABXLBJkBeQFnjqcXmHgoVY37szsAn1ryd0s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.788
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:hurdapts.com:ACwAABXLBJkBeQFnjqcXmHgoVY37szsAn1ryd0s",
+     "reason": "merge:duplicate",
+     "detail": "li:hurdapts.com:ACwAAD87168Bnfmpm2GYqxatpdlOGoeNtXioM5w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hurdapts.com:ACwAABXLBJkBeQFnjqcXmHgoVY37szsAn1ryd0s",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:hurdapts.com:ACwAAD87168Bnfmpm2GYqxatpdlOGoeNtXioM5w"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000254,
+  "total_usd": 0.0278,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0278,
+  "usd_per_person": 0.0139
+ },
+ "timings": {
+  "total_seconds": 30.771,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.114,
+   "linkedin": 13.007,
+   "website": 8.862,
+   "extract": 0.0,
+   "label": 8.788,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-hurdapts-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-hurdapts-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0278,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000141,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hurdapts.com",
+    "record_id": "0b9db81a-c018-4011-b0da-db3225aaaaa1",
+    "identity": {
+     "attio_name": "Hurd Real Estate Associates",
+     "site_name": "Hurd Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hurd-real-estate-associates-llc",
+     "linkedin": "https://www.linkedin.com/company/hurd-real-estate-associates-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-hurdapts-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

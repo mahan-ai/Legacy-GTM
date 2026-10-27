@@ -1,0 +1,373 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-mshapirorealestate-com",
+ "label": "cursor-oct22b-b4-find-mshapirorealestate-com",
+ "started": "2026-10-22T12:31:45Z",
+ "ended": "2026-10-22T12:33:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.175
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 71.008
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 24.936
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "li:mshapirorealestate.com:ACwAACVMdhsBCYjAI9iAdxoxRPLx-dyIJy57XKU",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAAKjLQBVDjV1aup4KGqSxJjWFij3k-aCko",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAGib8UBo6IWWz0V6iW-OQPDAVDV7CQdaUQ",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAABjrkG8ByDoosdSWLCEGNrTur1Pnqh_UqIs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAACQAxrQBsvpmd4bY2Ocdp0IiyYI0QYX7gI4",
+     "reason": "label:not_target",
+     "detail": "Property Manager "
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAACjrkdgBDtmUcEmFT4RuDcRY4VOlCSJpryU",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAABfM2g0Bmljo48sxQvzRAnBqa5V4l3vVRXI",
+     "reason": "label:not_target",
+     "detail": "Leasing Sales Manger at Birmingham Pointe"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAtwrkQBqaJVHyVGvxymHc4SOZ6nN8ztv9M",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAC5Xw5QB4UmSQwfVad_tAcPbpi82D1QU4kY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAEIr6D4BZpltwldHAeUI5RuFAGbFVL9R4aI",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAADJHR08BZ9RVmxUkKhu2RNfIWlzNb31tZ0M",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAmGL8kBgMFgJB1EcWET0lrEirddccOIU3c",
+     "reason": "label:title_noise",
+     "detail": "Administrative Personal Assistant"
+    },
+    {
+     "id": "web:mshapirorealestate.com:michael-sirianni",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, ACCOUNTING"
+    },
+    {
+     "id": "web:mshapirorealestate.com:marc-brandt",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, ASSET MANAGEMENT"
+    },
+    {
+     "id": "web:mshapirorealestate.com:austin-shapiro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mshapirorealestate.com:jim-latcha",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, FACILITIES"
+    },
+    {
+     "id": "web:mshapirorealestate.com:mia-reinkensmeyer",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, HUMAN RESOURCES"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAmKK_4BwWelj2Qo0bf48cMZO7E35kfVr84",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAHexjsBvsaT6p62AJPnvMEcxKq7WoM32zI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAFK_72cBTFgKXnzzJEvkxVaAH_BI4OpX1pU",
+     "reason": "label:company_mismatch",
+     "detail": "MShapiro Real Estate Group"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAFK_72cBTFgKXnzzJEvkxVaAH_BI4OpX1pU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mshapirorealestate.com:mark-kassab",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:mshapirorealestate.com:sam-madorsky",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 22.302
+  },
+  {
+   "name": "merge",
+   "arrived": 26,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "web:mshapirorealestate.com:kim-cunningham",
+     "reason": "merge:duplicate",
+     "detail": "li:mshapirorealestate.com:ACwAAAw-elABJixYbj1-s5tToOMd7jtmm-EMS_Q"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAADxDKuYBZBzSepIkoNuqQoJFUZj0LyrkYx0",
+     "reason": "merge:duplicate",
+     "detail": "li:mshapirorealestate.com:ACwAAAHexjsBvsaT6p62AJPnvMEcxKq7WoM32zI"
+    },
+    {
+     "id": "web:mshapirorealestate.com:mark-kassab",
+     "reason": "merge:duplicate",
+     "detail": "li:mshapirorealestate.com:ACwAAAHexjsBvsaT6p62AJPnvMEcxKq7WoM32zI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mshapirorealestate.com:ACwAADxDKuYBZBzSepIkoNuqQoJFUZj0LyrkYx0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:mshapirorealestate.com:ACwAAAHexjsBvsaT6p62AJPnvMEcxKq7WoM32zI"
+    },
+    {
+     "id": "li:mshapirorealestate.com:ACwAAAHexjsBvsaT6p62AJPnvMEcxKq7WoM32zI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHexjsBvsaT6p62AJPnvMEcxKq7WoM32zI -> https://www.linkedin.com/in/mark-kassab-b63611a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000856,
+  "total_usd": 0.1034,
+  "accounts_searched": 1,
+  "people": 23,
+  "usd_per_account": 0.1034,
+  "usd_per_person": 0.0045
+ },
+ "timings": {
+  "total_seconds": 118.439,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.175,
+   "linkedin": 71.008,
+   "website": 24.936,
+   "extract": 0.017,
+   "label": 22.302,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-mshapirorealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-mshapirorealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1034,
+   "by_kind": {
+    "persona_profile": 0.1025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000401,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mshapirorealestate.com",
+    "record_id": "185d6e9e-5309-43e8-947e-2c59dad37cbd",
+    "identity": {
+     "attio_name": "M. Shapiro Real Estate Group",
+     "site_name": "M. Shapiro Real Estate Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/m-shapiro-real-estate-group",
+     "linkedin": "https://www.linkedin.com/company/m-shapiro-real-estate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 33
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mshapirorealestate.com/about"
+    ],
+    "people_found": 23,
+    "people_banked": 23,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 13
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 23,
+   "banked": 23,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 4,
+   "Leasing manager": 3,
+   "Leasing agent": 13
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 2,
+   "linkedin": 18
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-mshapirorealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

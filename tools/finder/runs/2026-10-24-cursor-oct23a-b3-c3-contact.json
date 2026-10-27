@@ -1,0 +1,596 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-24-cursor-oct23a-b3-c3-contact",
+ "label": "cursor-oct23a-b3-c3-contact",
+ "started": "2026-10-24T16:45:54Z",
+ "ended": "2026-10-24T16:47:32Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 6,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "968fbe3a-e39c-4685-a675-e38e16e207c2",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "9d8c9bbd-13b1-4811-bf82-dcc2506b4d89",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "24d2d46e-4a89-41bd-8b35-aa300bf5c495",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "ace680c3-7d34-4b9c-a19c-56c8621186ce",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "9c8dfde8-b97f-4869-859f-2f68aacd3636",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.638
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "968fbe3a-e39c-4685-a675-e38e16e207c2",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "9d8c9bbd-13b1-4811-bf82-dcc2506b4d89",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "24d2d46e-4a89-41bd-8b35-aa300bf5c495",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ace680c3-7d34-4b9c-a19c-56c8621186ce",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "9c8dfde8-b97f-4869-859f-2f68aacd3636",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 37.476
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.55
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 6,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "968fbe3a-e39c-4685-a675-e38e16e207c2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "9d8c9bbd-13b1-4811-bf82-dcc2506b4d89",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "24d2d46e-4a89-41bd-8b35-aa300bf5c495",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ace680c3-7d34-4b9c-a19c-56c8621186ce",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "9c8dfde8-b97f-4869-859f-2f68aacd3636",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.444
+  },
+  {
+   "name": "write",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.658
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.134
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0421,
+  "by_kind": {
+   "catch_all_probe": 0.036,
+   "verify": 0.0061,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0421
+ },
+ "timings": {
+  "total_seconds": 68.9,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 10.638,
+   "finders": 37.476,
+   "verify": 10.55,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.444,
+   "write": 2.658,
+   "queue": 7.134
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct23a-b3-c3-input.json",
+  "today": "2026-10-24",
+  "rows": [
+   {
+    "record_id": "968fbe3a-e39c-4685-a675-e38e16e207c2",
+    "account_id": "f3b608c6-a4a1-4534-aca7-927393afaaef",
+    "domain": "olyprop.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "9d8c9bbd-13b1-4811-bf82-dcc2506b4d89",
+    "account_id": "1fad7104-d000-4324-9bc3-05e083ace5fd",
+    "domain": "eaglepointco.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "24d2d46e-4a89-41bd-8b35-aa300bf5c495",
+    "account_id": "29d179aa-5d63-4a18-8749-342da894901a",
+    "domain": "blueridgecompanies.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ace680c3-7d34-4b9c-a19c-56c8621186ce",
+    "account_id": "0587e6b8-9be9-4ed6-8e30-a19e4cc862de",
+    "domain": "questar.net",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "0f3a9a32-7b72-4276-9ddc-5ce3e9ff5f7b",
+    "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+    "domain": "phillipsmanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mariab@phillipsmanagement.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "mariab@phillipsmanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "9c8dfde8-b97f-4869-859f-2f68aacd3636",
+    "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+    "domain": "zocalodevelopment.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 5,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "968fbe3a-e39c-4685-a675-e38e16e207c2",
+   "9d8c9bbd-13b1-4811-bf82-dcc2506b4d89",
+   "24d2d46e-4a89-41bd-8b35-aa300bf5c495",
+   "ace680c3-7d34-4b9c-a19c-56c8621186ce",
+   "9c8dfde8-b97f-4869-859f-2f68aacd3636"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0421,
+   "by_kind": {
+    "catch_all_probe": 0.036,
+    "verify": 0.0061,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "olyprop.com": "No",
+   "eaglepointco.com": "No",
+   "blueridgecompanies.com": "No",
+   "questar.net": "No",
+   "phillipsmanagement.com": "No",
+   "zocalodevelopment.com": "No"
+  },
+  "catch_all_control": {
+   "olyprop.com": {
+    "addresses": [
+     "rtpsumilijpr@olyprop.com",
+     "zsrzdtvdipeu@olyprop.com",
+     "bdmrpbkxkhtu@olyprop.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "eaglepointco.com": {
+    "addresses": [
+     "lziitjxdgwqi@eaglepointco.com",
+     "ncurhzfuilpm@eaglepointco.com",
+     "txmyilnnxeia@eaglepointco.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "blueridgecompanies.com": {
+    "addresses": [
+     "oncxdfrdlkjd@blueridgecompanies.com",
+     "bmmffwqyglsd@blueridgecompanies.com",
+     "vzvxqcopwokq@blueridgecompanies.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "questar.net": {
+    "addresses": [
+     "lisevrgslaij@questar.net",
+     "fdyomyvdmmyb@questar.net",
+     "vaaqkoniaxmb@questar.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "phillipsmanagement.com": {
+    "addresses": [
+     "hzicbhubvkrx@phillipsmanagement.com",
+     "qndmalzfmcbc@phillipsmanagement.com",
+     "tambjqhusifv@phillipsmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "zocalodevelopment.com": {
+    "addresses": [
+     "hpxtjkiwuxpb@zocalodevelopment.com",
+     "ebgvzyiyaycd@zocalodevelopment.com",
+     "bmzaoxpjiqbq@zocalodevelopment.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "eaglepointco.com": "flast",
+   "blueridgecompanies.com": "flast",
+   "questar.net": "first",
+   "phillipsmanagement.com": "firstl",
+   "zocalodevelopment.com": "first.last"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 5
+   },
+   "prospeo": {
+    "400 not_found": 5
+   },
+   "anymailfinder": {
+    "200 not_found": 5
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

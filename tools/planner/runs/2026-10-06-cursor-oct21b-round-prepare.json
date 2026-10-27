@@ -1,0 +1,61 @@
+{
+ "steps": {
+  "check": {
+   "preflight": "tools/planner/runs/2026-10-06-cursor-oct21b-preflight.json",
+   "vendor_flags": 3,
+   "status": "done",
+   "started": "2026-10-21T17:17:01Z",
+   "at": "2026-10-21T17:17:07Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "sweep": {
+   "status": "done",
+   "started": "2026-10-21T17:17:07Z",
+   "at": "2026-10-21T17:17:56Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "pick": {
+   "accounts": 100,
+   "pull": "pulled",
+   "commit": "nothing new to commit",
+   "status": "done",
+   "started": "2026-10-21T17:17:56Z",
+   "at": "2026-10-21T17:24:38Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "find": {
+   "accounts": 100,
+   "searched": 100,
+   "retried": [],
+   "failed": [],
+   "source_failed": [
+    "cursor-oct21b-b3 oasisathighwoods.com (website:unreadable)"
+   ],
+   "status": "done",
+   "started": "2026-10-21T17:24:40Z",
+   "at": "2026-10-21T17:30:01Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "bank": {
+   "tail": "ledger: balanced \u2014 90 rows in, 0 queued, 90 stopped with a reason\nbatch_log: 78 rows (73 batches, 14 days) written to Batches!A1:Y79\nbatch_log: Daily: 21 days; totals People contacted 2050, Emails sent 1951, Accounts used 1546, Accounts selected 1436, People found 10158, Contacted at searched accounts 1918, New conversations 9; reached to date 1087, In-ICP 3930, never picked 2117; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2",
+   "status": "done",
+   "started": "2026-10-21T17:30:07Z",
+   "at": "2026-10-21T17:37:56Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "commit": {
+   "result": "committed and pushed to main",
+   "status": "done",
+   "started": "2026-10-21T17:37:59Z",
+   "at": "2026-10-21T17:38:02Z"
+  }
+ },
+ "status": "done",
+ "pid": 9435,
+ "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
+ "started": "2026-10-21T17:17:01Z",
+ "ended": "2026-10-21T17:38:02Z",
+ "error": null,
+ "step": null,
+ "retried": "2026-10-21T17:16:57Z"
+}

@@ -1,0 +1,643 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-rkprop-com",
+ "label": "cursor-oct22b-b1-find-rkprop-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:28:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.118
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rkprop.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 47.378
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rkprop.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 51.248
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.118
+  },
+  {
+   "name": "label",
+   "arrived": 52,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:rkprop.com:ACwAADBS4o4BvViNXFfGM7b8LBdsw8g9PutCCu4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABESq18BIcPpLk0aPzm31FX_mMRYrNTbMPQ",
+     "reason": "label:not_target",
+     "detail": "Payroll Administrator / Operations"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADytjfwBEMWzuM-_9VyVQf6L8QUc39etwRQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAGBgWfIBuMrM7QiZ2RZ4dGWP6jOamI0OV-w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAOFKx4BONx8HNgBOLG1HX5M1rXE61MO5HM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAq15k4Bx8xzYdnz5JdZjlT2akyiYGgrqmA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:steven-king",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:kaarin-kearney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:lisa-pusateri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:john-freeborn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:matt-depaula",
+     "reason": "label:not_target",
+     "detail": "SALES & ACQUISITIONS"
+    },
+    {
+     "id": "web:rkprop.com:kris-yankasammy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:mike-kochi",
+     "reason": "label:not_target",
+     "detail": "ACQUISITIONS & DISPOSITIONS ASSISTANT"
+    },
+    {
+     "id": "web:rkprop.com:jessie-king",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "web:rkprop.com:kelly-white",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF MARKETING"
+    },
+    {
+     "id": "web:rkprop.com:angelica-artis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:nakia-brown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:gina-solis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:thang-pham",
+     "reason": "label:not_target",
+     "detail": "CONTROLLER"
+    },
+    {
+     "id": "web:rkprop.com:maria-monroy",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT CONTROLLER"
+    },
+    {
+     "id": "web:rkprop.com:alicia-esqueda",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:rkprop.com:kaila-do",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:dalila-oleta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:woonsoo-kim",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:cathy-king",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rkprop.com:marilyn-munson",
+     "reason": "label:not_target",
+     "detail": "V.P. MARKETING & COMMUNICATIONS"
+    },
+    {
+     "id": "web:rkprop.com:donna-martin",
+     "reason": "label:not_target",
+     "detail": "IT DIRECTOR & INFORMATION SECURITIES OFFICER"
+    },
+    {
+     "id": "web:rkprop.com:david-griffith",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rkprop.com:ACwAAA0OAeIBrd4qSR_PN2TmU7KWxlMrS6nOTMQ",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties,Inc"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAA0OAeIBrd4qSR_PN2TmU7KWxlMrS6nOTMQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAACiygDUBagyJGEl6MZSgE9b0ZwwaSXhr_qo",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAACiygDUBagyJGEl6MZSgE9b0ZwwaSXhr_qo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABVZxaEB-AUAFAzgmvELQxhWzkujB4M_TSs",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABVZxaEB-AUAFAzgmvELQxhWzkujB4M_TSs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAACSPFaYB_8_PXHUCL-jQgYs3pjTGuJAaskk",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAACSPFaYB_8_PXHUCL-jQgYs3pjTGuJAaskk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAA7AaY8B2jeSgeWh6IX7S_FzgABkQeIdgrI",
+     "reason": "label:company_mismatch",
+     "detail": "Rk Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAA7AaY8B2jeSgeWh6IX7S_FzgABkQeIdgrI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAnfuFoBtpzjgyI5eBSvGLh2FeNKF3mpzJk",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties of Georgia LLC"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAnfuFoBtpzjgyI5eBSvGLh2FeNKF3mpzJk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAACHik8BriBXNil80p9LPlvabqIlPlbgP4k",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAACHik8BriBXNil80p9LPlvabqIlPlbgP4k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAD_NvOkBSQ70BN6beIz1RaDYkUAHBPBlWfI",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAD_NvOkBSQ70BN6beIz1RaDYkUAHBPBlWfI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAF074L8BzdEF-bA-a0FeOzcDqRx5GH-G9Jg",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAF074L8BzdEF-bA-a0FeOzcDqRx5GH-G9Jg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAGBgWfIBuMrM7QiZ2RZ4dGWP6jOamI0OV-w",
+     "reason": "label:company_mismatch",
+     "detail": " Trending Garments"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAWAciQBZ0n8HnXI3iUCF8WeVMtHYW2ZC8A",
+     "reason": "label:company_mismatch",
+     "detail": "R.K. Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAWAciQBZ0n8HnXI3iUCF8WeVMtHYW2ZC8A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAC23ot4B7YVi53rOtTg0ii6XAipM5cdDLYU",
+     "reason": "label:company_mismatch",
+     "detail": "RK PROPERTIES"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAC23ot4B7YVi53rOtTg0ii6XAipM5cdDLYU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADpv3FcBxQsG-wGojqJ4uW2tAt0TuesmqCU",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties "
+    },
+    {
+     "id": "li:rkprop.com:ACwAADpv3FcBxQsG-wGojqJ4uW2tAt0TuesmqCU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAEphHYcBhfrZPCxWi_spC10rchn4JyXVpEM",
+     "reason": "label:company_mismatch",
+     "detail": "RK PROPERTIES"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAEphHYcBhfrZPCxWi_spC10rchn4JyXVpEM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAUiKtABZ13_jJ7L8JO9n8lv0Ba6Sw-0C-o",
+     "reason": "label:company_mismatch",
+     "detail": "RKProperties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAUiKtABZ13_jJ7L8JO9n8lv0Ba6Sw-0C-o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADC-2hwBc4mkGshourl8ML0GjGSeJNlbGbc",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADC-2hwBc4mkGshourl8ML0GjGSeJNlbGbc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABc-sDoBMdHQPCqNVsRSzx1rsJNZMFukFlw",
+     "reason": "label:company_mismatch",
+     "detail": "RK properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABc-sDoBMdHQPCqNVsRSzx1rsJNZMFukFlw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABu3n-MB_LCwbgvdaPugDgVZ0o4aShOiLjE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAGFAbpEBtKtYtoXc7tV79xV0wlLbYKZyv5U",
+     "reason": "label:company_mismatch",
+     "detail": "Rk Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAGFAbpEBtKtYtoXc7tV79xV0wlLbYKZyv5U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADjnlhABVqRsjWdqXGm-qL8J2zeU3CccPLU",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADjnlhABVqRsjWdqXGm-qL8J2zeU3CccPLU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAhwnHQB6NXVyF9OlJrvtL5O4IErYjnlaQI",
+     "reason": "label:company_mismatch",
+     "detail": "rk properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAAhwnHQB6NXVyF9OlJrvtL5O4IErYjnlaQI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAB5GTdcBjm-ASLZfsbITj91xiiL2LkSbZls",
+     "reason": "label:company_mismatch",
+     "detail": "r.k properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAAB5GTdcBjm-ASLZfsbITj91xiiL2LkSbZls",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABCCXJsB759Y2_MA7azMri10j0yTmSyPoPM",
+     "reason": "label:company_mismatch",
+     "detail": "RK Properties"
+    },
+    {
+     "id": "li:rkprop.com:ACwAABCCXJsB759Y2_MA7azMri10j0yTmSyPoPM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 38.462
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:rkprop.com:ACwAABCCXJsB759Y2_MA7azMri10j0yTmSyPoPM",
+     "reason": "merge:duplicate",
+     "detail": "li:rkprop.com:ACwAAA0OAeIBrd4qSR_PN2TmU7KWxlMrS6nOTMQ"
+    },
+    {
+     "id": "web:rkprop.com:tanja-pierce",
+     "reason": "merge:duplicate",
+     "detail": "li:rkprop.com:ACwAAA0OAeIBrd4qSR_PN2TmU7KWxlMrS6nOTMQ"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADC-2hwBc4mkGshourl8ML0GjGSeJNlbGbc",
+     "reason": "merge:duplicate",
+     "detail": "li:rkprop.com:ACwAAEphHYcBhfrZPCxWi_spC10rchn4JyXVpEM"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADjnlhABVqRsjWdqXGm-qL8J2zeU3CccPLU",
+     "reason": "merge:duplicate",
+     "detail": "li:rkprop.com:ACwAABu3n-MB_LCwbgvdaPugDgVZ0o4aShOiLjE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rkprop.com:ACwAABCCXJsB759Y2_MA7azMri10j0yTmSyPoPM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rkprop.com:ACwAAA0OAeIBrd4qSR_PN2TmU7KWxlMrS6nOTMQ"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADC-2hwBc4mkGshourl8ML0GjGSeJNlbGbc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rkprop.com:ACwAAEphHYcBhfrZPCxWi_spC10rchn4JyXVpEM"
+    },
+    {
+     "id": "li:rkprop.com:ACwAADjnlhABVqRsjWdqXGm-qL8J2zeU3CccPLU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rkprop.com:ACwAABu3n-MB_LCwbgvdaPugDgVZ0o4aShOiLjE"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001635,
+  "total_usd": 0.0986,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.0986,
+  "usd_per_person": 0.0049
+ },
+ "timings": {
+  "total_seconds": 137.325,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.118,
+   "linkedin": 47.378,
+   "website": 51.248,
+   "extract": 0.118,
+   "label": 38.462,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-rkprop-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-rkprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0986,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 37,
+    "distinct_rows": 37,
+    "batches": 1,
+    "answered": 37,
+    "retried": 0,
+    "usd": 0.000741,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rkprop.com",
+    "record_id": "8205660b-1296-4d12-bce1-b5a1a615b78a",
+    "identity": {
+     "attio_name": "Rk Securities",
+     "site_name": "RK Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rk-properties",
+     "linkedin": "https://www.linkedin.com/company/rk-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rkprop.com/about/"
+    ],
+    "people_found": 20,
+    "people_banked": 20,
+    "by_persona": {
+     "C-suite": 12,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 20,
+   "banked": 20,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 18,
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-rkprop-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

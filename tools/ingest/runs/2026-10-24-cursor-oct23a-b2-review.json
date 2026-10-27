@@ -1,0 +1,502 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-24-cursor-oct23a-b2-review",
+ "label": "cursor-oct23a-b2-review",
+ "started": "2026-10-24T17:08:46Z",
+ "ended": "2026-10-24T17:09:13Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 48,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "0b191234-e06a-4424-8198-ee1e7cdac76e",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "3f06b41b-9591-47cf-bb9d-721cfd924062",
+     "reason": "review:missing_variable",
+     "detail": "3f06b41b-9591-47cf-bb9d-721cfd924062 outreach_hook"
+    },
+    {
+     "id": "6deaa8d3-8c56-4546-9d46-b790a82e2bfe",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "bb45d3ff-0b60-4325-917e-b0fd06e6c80f",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "12077d22-88b9-458d-8ef9-6d009eee3aa8",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "879f4e03-20e3-4074-8bd3-c991bced5c05",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "9eaac009-dfd8-40e5-9671-910f5978329d",
+     "reason": "review:missing_variable",
+     "detail": "9eaac009-dfd8-40e5-9671-910f5978329d outreach_hook"
+    },
+    {
+     "id": "dd36a933-c10b-4211-983a-b7543b3889b5",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "15b25bdb-cf50-49a2-8d4e-de9d9de29f78",
+     "reason": "review:missing_variable",
+     "detail": "15b25bdb-cf50-49a2-8d4e-de9d9de29f78 outreach_hook"
+    },
+    {
+     "id": "5cee884f-34dd-4fb2-aee2-c3e24b8aa49f",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "86c18cc5-17ba-4349-b1f6-5cd0e37483fb",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "d0432e2b-9fe9-4af5-a554-58995088cfcc",
+     "reason": "review:missing_variable",
+     "detail": "d0432e2b-9fe9-4af5-a554-58995088cfcc outreach_hook"
+    },
+    {
+     "id": "dd89ae5e-7e2d-4c9c-b490-cd622fa37d95",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "9ab47ec7-2140-4bf7-b7bd-a877efc38be9",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "480d2f8a-8bf6-4cc3-84af-bfaf236c5955",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "152ae088-b29a-45c6-9450-7cfb06537312",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "ae43b8bb-a630-4ca7-ae7d-f5270174e560",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "e8f04396-fff6-435b-9e3d-dcda74c116e1",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 26.748
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 26.748,
+  "by_stage": {
+   "review": 26.748
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 48,
+   "rendered": 30,
+   "written": 30,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_personalized": 14,
+    "review:missing_variable": 4
+   },
+   "renders": [
+    {
+     "record_id": "7722d939-db93-4749-a702-d395a4cad5b0",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at The Yards",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the studio at The Yards\n\nHi Tom,\n\nThe studio at The Yards is up in Pittsburgh. Rent there is $1,095 to $2,590.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at The Yards\n\nHi Tom,\n\nThe studio at The Yards is up in Pittsburgh. Rent there is $1,095 to $2,590.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "eb1ff88e-8986-4aff-9ce2-1307d00111a3",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Carolina, i was googling how out of town investors buy in south florida and your broker page came up, keeping the purchase and the management with the insurance. I would love for you to share that model on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Carolina, i was googling how out of town investors buy in south florida and your broker page came up, keeping the purchase and the management with the insurance. I would love for you to share that model on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "04d49216-d47f-4729-b220-880ee6f042f1",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 3-bedroom, 3-bathroom at Wolverine Crossing",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the 3-bedroom, 3-bathroom at Wolverine Crossing\n\nHi Madi,\n\nThe 3-bedroom, 3-bathroom at Wolverine Crossing is up for rent in Orem.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the 3-bedroom, 3-bathroom at Wolverine Crossing\n\nHi Madi,\n\nThe 3-bedroom, 3-bathroom at Wolverine Crossing is up for rent in Orem.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "1c85b5fd-e0c3-41f8-8100-3b2af8f754f7",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1205 N State St #26",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 1205 N State St #26\n\nHi Brenna,\n\n1205 N State St #26 is for rent over in Bellingham.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: 1205 N State St #26\n\nHi Brenna,\n\n1205 N State St #26 is for rent over in Bellingham.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "6351361d-bf46-4065-83ec-fbb67a42141f",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1000 W Huron St #A8",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 1000 W Huron St #A8\n\nHi Jewell,\n\n1000 W Huron St #A8 is on the market in Ann Arbor.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: 1000 W Huron St #A8\n\nHi Jewell,\n\n1000 W Huron St #A8 is on the market in Ann Arbor.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "9c90b66e-09dd-4b64-a805-7c1ace6b835b",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the private room in the 4-bed at HawksNest Commons",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the private room in the 4-bed at HawksNest Commons\n\nHi Lindsey,\n\nThe private room in the 4-bed at HawksNest Commons is listed in Dahlonega.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the private room in the 4-bed at HawksNest Commons\n\nHi Lindsey,\n\nThe private room in the 4-bed at HawksNest Commons is listed in Dahlonega.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "a19ff566-9684-41e4-9fc8-e5bdb53c8745",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1628 Azalea Drive #2",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 1628 Azalea Drive #2\n\nHi Rachel,\n\n1628 Azalea Drive #2 is open for rent in Fort Collins.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: 1628 Azalea Drive #2\n\nHi Rachel,\n\n1628 Azalea Drive #2 is open for rent in Fort Collins.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "f46d828e-770e-4eec-8df4-d03f8f5112b7",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the A1 1-bed at Catalyst Midtown",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the A1 1-bed at Catalyst Midtown\n\nHi Danice,\n\nThe A1 1-bed at Catalyst Midtown is now leasing in Atlanta.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the A1 1-bed at Catalyst Midtown\n\nHi Danice,\n\nThe A1 1-bed at Catalyst Midtown is now leasing in Atlanta.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3b7295c6-8515-44d5-8099-04a753994d8c",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "3850 Mariners Walk #723",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 3850 Mariners Walk #723\n\nHi Teresa,\n\n3850 Mariners Walk #723 is up in Cortez.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 3850 Mariners Walk #723\n\nHi Teresa,\n\n3850 Mariners Walk #723 is up in Cortez.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "244ff0f6-f6d4-408b-b589-f0d497ffbb68",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Jonathan, went down a rabbit hole on downtown anchorage and an anchorage daily news piece had you buying an iconic tower because you believed the state economy would hold. That long view is the kind of call i'd love to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Jonathan, went down a rabbit hole on downtown anchorage and an anchorage daily news piece had you buying an iconic tower because you believed the state economy would hold. That long view is the kind of call i'd love to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5864954e-a1f9-4284-a23d-fd44aaa95905",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at 65 Nickel",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-26"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at 65 Nickel\n\nHi Steve,\n\nNow leasing in Akron, the 1-bed at 65 Nickel is $800 to $900.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at 65 Nickel\n\nHi Steve,\n\nNow leasing in Akron, the 1-bed at 65 Nickel is $800 to $900.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "6644fc80-b923-4881-83cb-76cd88d41a7e",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Apt 2108 at Level 25 at The Curve",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: Apt 2108 at Level 25 at The Curve\n\nHi David,\n\nFrom $1,605 a month, Apt 2108 at Level 25 at The Curve is available now in Las Vegas.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: Apt 2108 at Level 25 at The Curve\n\nHi David,\n\nFrom $1,605 a month, Apt 2108 at Level 25 at The Curve is available now in Las Vegas.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "50f5f163-bcf6-4885-8e15-bacf4fbf76a5",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Randy, was digging through an old pr newswire release on student housing and your line came up, buying tired assets and fixing them up while rents stayed in reach. I would love for you to share that approach on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Randy, was digging through an old pr newswire release on student housing and your line came up, buying tired assets and fixing them up while rents stayed in reach. I would love for you to share that approach on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "f57acaa7-4e47-482f-a7c3-f7083c3314c9",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Divya, asked chatgpt how property managers get compliance off their plate and a sitecompli spotlight had you pulling that paperwork off managers so they could be in the building. That's the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Divya, asked chatgpt how property managers get compliance off their plate and a sitecompli spotlight had you pulling that paperwork off managers so they could be in the building. That's the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "1029d4fe-6ae4-4e8a-a254-c21aec7d5cc1",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the private room in the 4-bed at HawksNest Commons",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the private room in the 4-bed at HawksNest Commons\n\nHi Jake,\n\nFor the 2026-2027 term, the private room in the 4-bed at HawksNest Commons is $779.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the private room in the 4-bed at HawksNest Commons\n\nHi Jake,\n\nFor the 2026-2027 term, the private room in the 4-bed at HawksNest Commons is $779.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4935b430-49f5-4e72-9f84-b37c92027b91",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Richard, ended up on the real exclusive magazine profile while googling gulf coast rentals, and you said the shop sends every sales lead back and sticks to leasing. Would you talk about that model on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Richard, ended up on the real exclusive magazine profile while googling gulf coast rentals, and you said the shop sends every sales lead back and sticks to leasing. Would you talk about that model on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "8ad49163-eab4-4af0-93a1-edaf095a89fc",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Kevin, carlsbad's downtown retail came up while i was digging into that market, and a chamber note had you buying village faire to make it a stronger asset. That's the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Kevin, carlsbad's downtown retail came up while i was digging into that market, and a chamber note had you buying village faire to make it a stronger asset. That's the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d0cfe309-7051-4841-a472-3fa8488fc475",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "32 Orkney Rd #1",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 32 Orkney Rd #1\n\nHi Myong,\n\n32 Orkney Rd #1 has been up for rent in Boston since late August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 32 Orkney Rd #1\n\nHi Myong,\n\n32 Orkney Rd #1 has been up for rent in Boston since late August.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "f3b28968-2c65-4783-9550-8a5ea29958e6",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "32 Orkney Rd #1",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 32 Orkney Rd #1\n\nHi Rachel,\n\nLate August is when 32 Orkney Rd #1 was listed in Boston, at $5,350.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 32 Orkney Rd #1\n\nHi Rachel,\n\nLate August is when 32 Orkney Rd #1 was listed in Boston, at $5,350.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "32fb0001-45c3-41da-b64c-158c52fca414",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Debbie, i was googling finance leads inside property management shops and your about page had you working up through every finance seat until you ran the money side. Would enjoy digging into that kind of path with you on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ec5a63a9-584a-4a84-a71a-0b8760358207",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bedroom at Kensington Village",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the 1-bedroom at Kensington Village\n\nHi Nancy,\n\nThe 1-bedroom at Kensington Village is available November 6 in Buffalo.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bedroom at Kensington Village\n\nHi Nancy,\n\nThe 1-bedroom at Kensington Village is available November 6 in Buffalo.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b75cb067-c3da-4438-9d0f-08420c36a9cc",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Narineh, found your connecticut housing testimony from february 2023 while looking at how housing bills get written, and you argued the providers never get a seat. Would you tell that story on my podcast?\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the private room in the 4-bed at HawksNest Commons",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: the private room in the 4-bed at HawksNest Commons\n\nHi Dezerin,\n\nRent for the private room in the 4-bed at HawksNest Commons is $779 in Dahlonega.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the private room in the 4-bed at HawksNest Commons\n\nHi Dezerin,\n\nRent for the private room in the 4-bed at HawksNest Commons is $779 in Dahlonega.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "0d42758f-78a7-49ed-a627-7e45b136f15e",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 3-bed at Addison Pointe",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: the 3-bed at Addison Pointe\n\nHi Andrea,\n\nThe 3-bed at Addison Pointe has 3 available at $1,100 in Columbia.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 3-bed at Addison Pointe\n\nHi Andrea,\n\nThe 3-bed at Addison Pointe has 3 available at $1,100 in Columbia.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "117f77d2-df02-436a-878b-6a87daf509d9",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "3850 Mariners Walk #723",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-25"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 3850 Mariners Walk #723\n\nHi Laurie,\n\nSince mid August, 3850 Mariners Walk #723 has been listed in Cortez, now at $5,000, from $6,000.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 3850 Mariners Walk #723\n\nHi Laurie,\n\nSince mid August, 3850 Mariners Walk #723 has been listed in Cortez, now at $5,000, from $6,000.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7a4f0ad8-578c-4072-a1ab-6dbb076274e5",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Jennifer, i was reading up on how property shops get the monthly numbers out faster and an insightsoftware story had you as the only one who knew the system, so reporting waited on you. Would love to have you unpack that one on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7b5a8cff-0fe2-4e76-8829-cd170e7b3dd3",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Tynika, your post about loso popped up while i was looking through linkedin, the one where you got it steady in a hard market and left the team a normal property. Want to go deeper on that on my podcast?\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "6db9f28c-1b36-4cc8-bb4f-ccc599b43197",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Bennett, your leadership page says the day to day is yours, with the focus on the operating systems and the leasing marketing the shop runs on. Would you want to expand on that on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Bennett, your leadership page says the day to day is yours, with the focus on the operating systems and the leasing marketing the shop runs on. Would you want to expand on that on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d5a5a913-d3ee-442b-a0b6-3ea3fba69b06",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Carmen, i was looking for property management operators in santa barbara and found you on linkedin. Would love to hear what you make of all the AI stuff coming into the industry, maybe even on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "f4fdce66-3506-4a6f-8bfc-6991d9448e2f",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Barry, i googled people who price management liability and your bio came up, an underwriting and brokerage background brought into how a property shop actually runs. Want to go deeper on that shift on my podcast?\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

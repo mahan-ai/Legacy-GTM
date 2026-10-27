@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-kromerinvestments-com",
+ "label": "cursor-oct23a-b4-find-kromerinvestments-com",
+ "started": "2026-10-23T13:06:06Z",
+ "ended": "2026-10-23T13:07:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.637
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.106
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.82
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:kromerinvestments.com:ACwAAEPbGUABXn45EneAQI_6lIgZvWqbmk2B99k",
+     "reason": "label:not_target",
+     "detail": "Satellite Technician"
+    },
+    {
+     "id": "web:kromerinvestments.com:koralynn-birmingham",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:kromerinvestments.com:lucy-martinez",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:kromerinvestments.com:sylvia-golden",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:kromerinvestments.com:perry-peterson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kromerinvestments.com:peter-gustafson",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:kromerinvestments.com:liz-goodgold",
+     "reason": "label:not_target",
+     "detail": "Marketing and Brand Director"
+    },
+    {
+     "id": "web:kromerinvestments.com:stacy-romero",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kromerinvestments.com:amanda-duarte",
+     "reason": "label:not_target",
+     "detail": "Recruiter"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kromerinvestments.com:ACwAAFKmYBAB1w4f4Rj32meLjQQnrNxOMebGnLU",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 6.009
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:kromerinvestments.com:ACwAAFKmYBAB1w4f4Rj32meLjQQnrNxOMebGnLU",
+     "reason": "merge:duplicate",
+     "detail": "li:kromerinvestments.com:ACwAAAFQam4BBbwHS-qkXOflENxxGgy9i7QJAJ8"
+    },
+    {
+     "id": "web:kromerinvestments.com:lisa-lynes",
+     "reason": "merge:duplicate",
+     "detail": "li:kromerinvestments.com:ACwAAAFQam4BBbwHS-qkXOflENxxGgy9i7QJAJ8"
+    },
+    {
+     "id": "li:kromerinvestments.com:ACwAAFw0ChUB65Uk16IoozVqIk3ez3W8TIBqEi4",
+     "reason": "merge:duplicate",
+     "detail": "li:kromerinvestments.com:ACwAAE6gb28BwwnxaaP_XhAzA5cMXj6_-tLqXYM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kromerinvestments.com:ACwAAFKmYBAB1w4f4Rj32meLjQQnrNxOMebGnLU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kromerinvestments.com:ACwAAAFQam4BBbwHS-qkXOflENxxGgy9i7QJAJ8"
+    },
+    {
+     "id": "li:kromerinvestments.com:ACwAAFw0ChUB65Uk16IoozVqIk3ez3W8TIBqEi4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kromerinvestments.com:ACwAAE6gb28BwwnxaaP_XhAzA5cMXj6_-tLqXYM"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000679,
+  "total_usd": 0.0457,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0457,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 80.602,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.637,
+   "linkedin": 33.106,
+   "website": 39.82,
+   "extract": 0.03,
+   "label": 6.009,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-kromerinvestments-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-kromerinvestments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0457,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000121,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kromerinvestments.com",
+    "record_id": "2c37c577-bcc4-4ba2-bf23-65e1df0bff47",
+    "identity": {
+     "attio_name": "Kromer Investments",
+     "site_name": "Kromer Investments",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kromer-investments-inc",
+     "linkedin": "https://www.linkedin.com/company/kromer-investments-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.kromerinvestments.com/company/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-kromerinvestments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

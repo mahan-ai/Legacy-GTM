@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from tools.ingest.account_state import ACCOUNT_CAP  # noqa: F401  (re-exported for callers)
+from tools.ingest import size_rule
 from tools.ingest.attio import Attio
 
 LANES = ('podcast', 'mentorship', 'sales', 'content')
@@ -144,12 +145,12 @@ LOOKUP_RETRY_DAYS = 30     # 15-process-upgrade-build.md C6: a failed lookup ins
 DEFAULT_MAX_PER_LEVEL = 1  # 15-process-upgrade-build.md rules: the Rules tab default
 RULE_MAX_PER_LEVEL = 'Max people per level per account'  # 15-process-upgrade-build.md C5: the Rules tab key
 
-# The batch pool's two size bands (`accounts.load_universe`). Luka,
+# The batch pool's two size bands (`accounts.size_band`, `load_universe`). Luka,
 # 2026-10-08: every batch is an equal split, "i cant burn through 51-250 in
 # the next few weeks only. need the 11-50 to test copy on". The Rules tab
 # key holds the 51-250 percent; 11-50 gets the rest (`accounts.size_targets`).
-BAND_51_250 = '51-250'
-BAND_11_50 = '11-50'
+BAND_51_250 = size_rule.BAND_51_250   # one spelling: tools/ingest/size_rule.py
+BAND_11_50 = size_rule.BAND_11_50
 DEFAULT_SHARE_51_250 = 50
 RULE_SHARE_51_250 = '51-250 share of each batch'
 

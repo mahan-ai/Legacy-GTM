@@ -1,0 +1,79 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-24-cursor-oct23a-b4-listings2-listings-ingest",
+ "label": "cursor-oct23a-b4-listings2-listings-ingest",
+ "started": "2026-10-24T16:58:44Z",
+ "ended": "2026-10-24T16:58:44Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-24-cursor-oct23a-b4-listings2",
+  "today": "2026-10-24",
+  "facts_path": "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b4-listings2-facts.json",
+  "facts_written": 8,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 2,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "2b81d37a-725c-42bc-bf18-7c3fcdab5920",
+    "domain": "summitmanagementliving.com",
+    "name": "Summit Management Services, Inc.",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "06bbaf03-0920-4db5-b537-6f9ae91d84ad",
+    "domain": "hunterscapital.com",
+    "name": "Hunters Capital",
+    "listing_model": "mixed",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0d08e245-69b0-4c38-ba44-5c9ca3ece093",
+    "domain": "onicx.com",
+    "name": "Onicx Group",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "0f871db7-87ce-461f-ab6a-0cc51549458a",
+    "domain": "ftipm.com",
+    "name": "FTI Property Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

@@ -91,3 +91,9 @@ Today:
 #### 2. Keep growing volume
 
 In smaller increments from here, part by part.
+
+#### 3. Hiring signal as another angle (2026-10-23)
+
+Contact In-ICP accounts that are hiring leasing agents, using the job posting as the angle.
+Parked for later, and it gets tested before launch. Design, sources and test plan:
+`context/strategy/hiring-signal.md`.

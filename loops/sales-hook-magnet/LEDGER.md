@@ -1,2 +1,49 @@
 # LEDGER: sales-hook-magnet (one line per item outcome: item | outcome | evidence ref | why, if failed)
 
+Step 0 base commits (F1.1, F1.9, F1.10, F1.11 part, F1.4, F25.1) | done (earlier session) | a558717d, 3a43e75b, d03cba27, pre-loop-prod 58e180d3 | -
+BASE-0 suite pin (F21.5) | done | 5f89f221 (14 labels, vitest 1328/0) | -
+chase baseline | done | 64693a50 | -
+DS1 checks 1-10 | pass | evidence/DS1/checks-1-10.txt | -
+W0c sheet_compare.py (F2.7) | PASS, retried | cdaa9b05, merged ea6bf239 | -
+W0d digest.sh (F26.1) | FAIL | ae048d48 | verifier: loose expect regexes give false PASS, F26.2 recheck calls digest.sh recursively, rollback drift ancestor check wrong, F21.8/F10.6 inverted; fix worker stalled 6x (Mac suspended)
+Wave 1 W1 W2 W4 W5 W6 W7 | FAIL (never reached a verifier) | none (partial work uncommitted in ../gtm-hub-W*) | all 6 builders killed by the 3-min stall watchdog 6x each: Mac on battery kept suspending; coordinator brief also allowed 10-min commands. Fixed in shm-wave-v2.js (resume from disk, commit per deliverable, <90 s per call)
+PROBE-0 | 1 PASS, 2 partial, 3 PASS, 4 pending D14, 5 PASS | evidence/PROBE-0.md | paused Google leads' reply webhooks fired ~59 min late (window 15 min)
+## BLOCKED: waiting on Luka for D14 (+ machine awake) — see conversation 2026-10-27 ~05:10 UTC
+PROBE-0 lines 2 and 4-outbound | PASS | evidence/PROBE-0.md (dev_relay http 200; both outbound in-thread) | -
+Wave 1 relaunch on shm-wave-v2.js (restart-safe) + W0d rerun | running | wf_abf29c73-8f1, wf_be38f4c1-86b | -
+W0d digest.sh rerun (wf_be38f4c1-86b) | FAIL, retried | b0ece26a | 8 prior findings fixed; new: F1.2a expect EMPTY can never pass (packaging lines), F15.8 expect passes on failing suites, QUOTE_NONE fix untested -> back to the wave-2 pool
+Wave 1 (wf_abf29c73-8f1) W4 send path | PASS | 8333c41f | - (merge waits for W1 and W5a per CONTEXT §7.3)
+Wave 1 W1 config | FAIL, retried | 2cf1ff4d | no default_client() (W2 seam), S3 re-check false alarms, untested error codes; findings/W1.txt
+Wave 1 W2 planner | FAIL, retried | cf7497ce | tests do not prove colleague variety, boundaries, plan wiring, freshness-gate sheet; env-dependent test_planner
+Wave 1 W5 smartlead/core | FAIL, retried | 876b5e7b | readback reads bodies from report, unpush outcome, archive-legacy 4 not 5, render-test gaps, test_all needs .env
+Wave 1 W6 reply turn | FAIL, retried | d08a2e49 | F16.13 test does not catch the >= floor guard; bank_referral magnet_ref seam with W5
+Wave 1 W7 plumbing/deploy | FAIL, retried | 74dc47fe | deploy-clean guards fail open on AWS read errors (rollback zips, post-check), deploy-dev REPLY_AUTOSEND hard-coded
+Wave 1b fix round (wf_a7e2ef5d-579, shm-wave-v3: graded findings) W1 W2 W5 W6 W7 W0d | running | - | -
+Wave 1b (wf_c8bf27c2-da7) W1 config | PASS | 2bfdb065, merged into sales-magnet e6a2a3fc | -
+Wave 1b W2 planner | PASS | e7aa651d | - (merge waits for W5a, W4, W5 per §7.3)
+Wave 1b W6 reply turn | PASS | 50cbefca | - (merge waits per §7.3)
+Wave 1b W7 plumbing/deploy | PASS | ae2ef499 | - (merge waits per §7.3)
+Wave 1b W0d digest.sh | PASS | a796d6f5, merged to main 7880139f | -
+Wave 1b W5 smartlead/core | FAIL, retried | 1187b47a | 2 MEDIUM left: render-test e2e refusal untested; dev legs read Attio not the dev overlay -> wave 1c (wf_8c5626af-250)
+Note: a first 1b launch (wf_a7e2ef5d-579) was stopped: Luka's mid-turn status question was relayed into the workers, two answered it instead of fixing code; relaunched with a guard line
+Wave 1c (wf_bf9ab9d7-28b) W5 smartlead/core | PASS | 20e51c27 (W5a 72a37cf0) | -
+Wave 1 merged into sales-magnet in §7.3 order: W1 e6a2a3fc, W5a 94bc8996, W4 e9f71e95, W5 f43c4efe, W2 82febafb, W7 4a70f35a, W6 7d791332 | test_all --fast at 7d791332: 95 passed, 2 new failed (W1 IAM regex vs escaped deploy.sh quotes), 1 unexplained (test_batch_hooks DRY_ONLY vs W4's dispatch.sh review-report refusal), 14 known; test_all exits 0 on NOT GREEN | seams routed to wave-2 owners W1, W2, W5
+Wave 2 (wf_3cd3b25d-830) W1 ORC-CUR, W2 ORC-CC, W3 WV-1/2, W5 sales_campaigns rest, W6 RA-4b | running | base sales-magnet 7d791332 | TEST-1 moved to wave 3 (needs W3 merged)
+D14 ruling (Luka 2026-10-27T14:08:50Z) | accepted: ~1 h Google paused-lead webhook delay; nothing changes | evidence/approvals.md, decisions.md | BLOCKED on D14 cleared
+Wave 2 (wf_3cd3b25d-830) W6 RA-4b | PASS, retried | 0395eb0f | - (merge waits for W3, W2, W1 per §7.3)
+Wave 2 W1 ORC-CUR | FAIL, retried | ac563a94 | 2 HIGH (per_lead_invalid gate, --rerun gate), email1_tables API seam with W2, F9.6 missing
+Wave 2 W2 ORC-CC | FAIL, retried | bcc01f9c | 1 MEDIUM: v5 LISTING_RULES window wording vs F9
+Wave 2 W3 WV-1/2 | FAIL, retried | 2e030d2c | 2 MEDIUM: F11.9 tests do not prove campaign_id / campaign_name
+Wave 2 W5 sales_campaigns rest | FAIL, retried | 7d5205ed | 3 HIGH (dry canary writes prod Attio; exercise-plan creates Attio people at seed addresses; READBACK miscounts paused) + 6 MEDIUM
+DS1 | CHECKED OFF | 8145a3e4 (evidence F1.*.txt, F14.8.txt, PROBE-0.md; Luka D14 2026-10-27T14:08:50Z) | -
+Wave 2b (wf_0ab26712-aeb) W1 W2 W3 W5 + W0d (F1.2a recorded) | running | - | -
+Wave 2b (wf_26615e27-de7) W0d digest F1.2a recorded | PASS | 5cd908a2, merged to main 42983c8f (digest FAIL 0) | -
+Wave 2b W3 WV-1/2 | PASS, retried | f520a425, merged sales-magnet 2c8097ba | -
+Wave 2b W2 ORC-CC | PASS, retried | cfbfb64d, merged f28d9248 | -
+Wave 2b W1 ORC-CUR | PASS | 59839eea, merged b7bf8bdd | -
+Wave 2 W6 RA-4b | merged 91857f1f | test_all --fast: ALL GREEN 102 passed, 0 new failed, 14 known, 109 suites (2 reruns; one earlier test_deploy_clean.sh flake under parallel load, passes alone) | -
+Wave 2b W5 sales_campaigns rest | in retry | - | -
+Wave 3 (wf_e704ba1b-832) W3 SIG-H2, W5 DOCS, W7 RA-5 | running | base 91857f1f | TEST-1 after W5 merges
+Wave 2b W5 sales_campaigns rest | FAIL, retried | 9b6e66ac | 1 MEDIUM: set-magnet fails open on an unreadable Campaigns tab -> wave 2c
+Wave 2c (wf_c42eba43-393) W5 sales_campaigns rest | PASS | 5b5706fa, merged sales-magnet 55e05632 (also adds tools/test_test_all.py, accepted; test_all --fast now exits 1 on NOT GREEN, differs from A74 wording: docs note) | test_all --fast: 102 passed, 0 new failed, 14 known, 1 unexplained (test_deploy_clean.sh '$2 unbound' under parallel load) -> W7f
+Wave 3b (wf_e9d7d24b-ff8) W5t TEST-1 chain test, W7f test_deploy_clean robustness | running | base 55e05632 | -

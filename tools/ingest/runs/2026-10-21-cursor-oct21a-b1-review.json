@@ -1,0 +1,165 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21a-b1-review",
+ "label": "cursor-oct21a-b1-review",
+ "started": "2026-10-21T11:44:27Z",
+ "ended": "2026-10-21T11:44:38Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 15,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "02f868cf-6a54-40fd-b697-fa8fbcb0243c",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "0b79d114-3e31-4d62-bc0b-1ad06dd82e97",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "b717dcb3-be40-46d2-8206-b4596bbad4db",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "8eb6ea8a-d23d-4593-bf10-d0aee0b9db00",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "410fe1c3-cb6b-487b-836f-232492501909",
+     "reason": "review:missing_variable",
+     "detail": "410fe1c3-cb6b-487b-836f-232492501909 outreach_hook"
+    },
+    {
+     "id": "77905200-281a-4324-ac9d-5e481f7cfb6a",
+     "reason": "review:missing_variable",
+     "detail": "77905200-281a-4324-ac9d-5e481f7cfb6a outreach_hook"
+    },
+    {
+     "id": "ddf143b3-8558-4382-b574-9804b5eba55a",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "389ca6bf-01ab-4d05-8f44-61308c56ba91",
+     "reason": "review:missing_variable",
+     "detail": "389ca6bf-01ab-4d05-8f44-61308c56ba91 outreach_hook"
+    },
+    {
+     "id": "838d07ed-ad69-4b69-95c8-c37b952d0251",
+     "reason": "review:missing_variable",
+     "detail": "838d07ed-ad69-4b69-95c8-c37b952d0251 outreach_hook"
+    },
+    {
+     "id": "14dfe31c-6537-4977-8ad5-b5e18b3389e1",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.541
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 10.541,
+  "by_stage": {
+   "review": 10.541
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 15,
+   "rendered": 5,
+   "written": 5,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 4,
+    "review:missing_variable": 4,
+    "review:not_personalized": 2
+   },
+   "renders": [
+    {
+     "record_id": "0384f9f4-efef-4bb9-bb6c-25535e4b0060",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "203 Richter Lane",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 203 Richter Lane\n\nHi Dwain,\n\n203 Richter Lane is a Yorktown rental at $3,100.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 203 Richter Lane\n\nHi Dwain,\n\n203 Richter Lane is a Yorktown rental at $3,100.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7bbfd746-0f35-490b-93e7-a8ad89aae5fa",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "7646 Duval Street",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 7646 Duval Street\n\nHi Shannon,\n\nOut in Navarre, 7646 Duval Street is for rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 7646 Duval Street\n\nHi Shannon,\n\nOut in Navarre, 7646 Duval Street is for rent.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b2940257-2562-4f92-9fe2-d8f424262c4a",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "18 N Meteor Ave",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 18 N Meteor Ave\n\nHi Joseph,\n\n18 N Meteor Ave has been up for rent in Clearwater since early September.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 18 N Meteor Ave\n\nHi Joseph,\n\n18 N Meteor Ave has been up for rent in Clearwater since early September.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "357d9814-88e6-4530-b418-4566efe085a9",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2719 Merrie Oaks Rd",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2719 Merrie Oaks Rd\n\nHi Tom,\n\n2719 Merrie Oaks Rd went from $3,045 to $2,295.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2719 Merrie Oaks Rd\n\nHi Tom,\n\n2719 Merrie Oaks Rd went from $3,045 to $2,295.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "eb17a4b6-a7a6-40a1-b25a-0bc831606942",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "5557 Estates Court",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 5557 Estates Court\n\nHi Andrei,\n\n5557 Estates Court is up for rent over in Norcross.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 5557 Estates Court\n\nHi Andrei,\n\n5557 Estates Court is up for rent over in Norcross.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

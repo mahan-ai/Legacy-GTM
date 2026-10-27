@@ -1,0 +1,10 @@
+2026-10-26 PROBE-0 log (coordinator)
+13:57:13 created 4241506 dev-e2e/sales/probe (3 steps, delays [0,0,0], sender luka.e@getnairon.com), 4241510 probe-paused-g + 4241519 probe-active-g (sender luka.e@naironsystems.com, Google via SMTP), 4241513 probe-paused-m + 4241523 probe-active-m (sender luka.e@naironflow.com, OUTLOOK)
+13:57:47 / 14:34:21 / 15:10:08 line 1 steps 1-3 SENT (one thread 1a17880c4cb77ae4 in lukaeric@naironapp.com)
+13:57:50 pp-g SENT, 13:57:52 pp-m SENT; ~14:00:09 pp-g/pp-m leads paused + 4241510/4241513 campaigns PAUSED
+14:29:27 4241519/4241523 restarted (leads sat STARTED 32 min); 14:32:14 lp-g SENT, 14:32:16 lp-m SENT; ~14:37 lp-g/lp-m leads paused (campaigns ACTIVE)
+~14:39 restarted again; 15:08:14 ctl-g SENT, 15:08:08 ctl-m SENT
+14:45-16:30 laptop slept (poll loop wall clock jumped); caffeinate -dimsu started ~16:40
+18:23:18 line 2 reply (InboxKit msg 1a17973dbece3316) to probe step 3
+18:23:29 pp-g reply 1a179740566cf578 · 18:23:32 lp-g reply 1a1797411e18a8f8 · 18:23:35 ctl-g reply 1a179741e5f96d53
+19:25:52 pp-m reply 1a179ad243bed7a4 · 19:25:56 lp-m reply 1a179ad35e7ea8b5 · 19:29:06 ctl-m reply 1a179b01a66d3472 (Microsoft window: REPLY row + 75 min, about 20:45 UTC)

@@ -1,0 +1,51 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21a-b4-openers-openers-prepare",
+ "label": "cursor-oct21a-b4-openers-openers-prepare",
+ "started": "2026-10-21T11:25:00Z",
+ "ended": "2026-10-21T11:25:00Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "3cb85413-ec53-4da1-ae70-88646d85285a",
+     "reason": "openers:held",
+     "detail": "row 2 (rpmmetroatl.com): pick is held"
+    },
+    {
+     "id": "d5d0d266-1817-4a1f-a123-ebd44aceca99",
+     "reason": "openers:held",
+     "detail": "row 4 (oceandevelopment.com): pick is held"
+    },
+    {
+     "id": "0274ef4f-97ea-4ea0-91c6-7f2524c91655",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (kmrealtygroup.net): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21a-b4-openers",
+  "today": "2026-10-21",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md"
+  ]
+ }
+}

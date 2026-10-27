@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "f3b608c6-a4a1-4534-aca7-927393afaaef",
+      "domain": "olyprop.com",
+      "name": "Olympus Properties",
+      "listing_model": "per-address",
+      "live_listings": 91,
+      "feed_url": "https://olympus.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "817 W 11th St",
+        "address_full": "817 W 11th St, Bloomington, IN 47404",
+        "days": 61,
+        "days_signal": "hotpads_listed_date",
+        "listed_date": "2026-08-23",
+        "source_url": "https://hotpads.com/eleventh-st-bloomington-in-47404-24n3my8/pad",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Olympus Properties' AppFolio feed lists 817 W 11th Street, Bloomington, IN 47404 as a 3-bed/2-bath house available now at $2,535, and the same house's HotPads page copies Olympus's listing text (building type House, bus stop at 11th and Maple, IU distances). Zumper names Olympus Properties on that address."
+      },
+      "evidence": "HotPads for 817 W 11th St, Bloomington, IN 47404 says 'Listed Aug 23' and shows a 3-bed, 2-bath, 2,595 sq ft rental at $2,580. HotPads prints no year; Aug 23 is read as 2026-08-23, and 2026-10-23 minus that date is 61 days. The house is on https://olympus.appfolio.com/listings today. Zillow for 426 W Northlane Dr had a latest Listed for rent of 2/6/2026 (259 days) and was not used.",
+      "unknowns": "HotPads does not print a year on 'Listed Aug 23' or on 'Available July 16'. HotPads and Zumper show $2,580 while the AppFolio card shows $2,535. Several other Available Now addresses did not resolve to a Zillow rental price history."
+    },
+    {
+      "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+      "domain": "micozzimanagement.com",
+      "name": "Micozzi Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 80,
+      "feed_url": "https://apartments.micozzicompanies.com/searchlisting.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 4106 at Bainbridge Apartments",
+        "address_full": "363 Simmonsville Ave, Johnston, RI 02919",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmentfinder.com/Rhode-Island/Johnston-Apartments/Bainbridge-Apartment-Homes-Apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "micozzimanagement.com redirects to micozzicompanies.com, whose Bainbridge Apartments page points at apartments.micozzicompanies.com. That RentCafe search lists Bainbridge Apartments at 363 Simmonsville Avenue, Johnston, RI 02919, 1- and 2-bedrooms from $1,795. Apartment Finder's matching floor plan shows unit 4106, a 1-bed, 815 sq ft, at $1,795, available now."
+      },
+      "evidence": "The firm's RentCafe search header reads '80 apartments' and the Johnston filter returns Bainbridge from $1,795 with 815-965 sq ft. Apartment Finder, last updated 2 weeks ago, lists unit 4106 available now on the One Bedroom plan.",
+      "unknowns": "No listed date for unit 4106. The '80 apartments' figure is the RentCafe search header, not a unit-by-unit count. Apartment Finder's leasing phone differs from the (401) 946-3010 on the RentCafe cards."
+    },
+    {
+      "account_id": "0206de46-e122-44b2-ac83-0b51e7a410ac",
+      "domain": "valleyincome.com",
+      "name": "Valley Income Properties",
+      "listing_model": "per-address",
+      "live_listings": 182,
+      "feed_url": "https://valleyincomeprop.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "unit 12 at 6802 N 17th Ave",
+        "address_full": "6802 N 17th Ave, Apt 12, Phoenix, AZ 85015",
+        "days": 39,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-14",
+        "source_url": "https://www.zillow.com/homes/6802-N-17th-Avenue-Phoenix,-AZ-85015_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "valleyincome.com links to valleyincomeprop.appfolio.com, which lists 6802 N 17th Ave, #12, Phoenix, AZ 85015 as a 1-bed available now at $995. Zillow's rental page for that unit, in Phoenix, shows the same $995."
+      },
+      "evidence": "Zillow price history for 6802 N 17th Ave, APT 12, Phoenix, AZ 85015 has a latest Listed for rent row on 9/14/2026 at $995. 2026-10-23 minus 2026-09-14 is 39 days. The same unit is on the AppFolio feed today. Dated comparisons that were newer: 6112 N 35th Ave unit 2 listed 10/7/2026 (16 days) and 6448 W Fawn Dr listed 10/8/2026 (15 days).",
+      "unknowns": "The Zillow page's management line does not print the firm name; attribution is the address, unit, and $995 match to the firm's feed. Other Available Now addresses resolved to the wrong city or to off-market pages, so an older in-window listing could have been missed."
+    },
+    {
+      "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+      "domain": "thecopleygroup.com",
+      "name": "The Copley Group",
+      "listing_model": "apartment-community",
+      "live_listings": 45,
+      "feed_url": "https://www.thecopleygroup.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 44A-02 at 44A Joy St",
+        "address_full": "44A Joy St, Boston, MA 02114",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://44a-joy-st-1-rentcafewebsite.securecafe.com/onlineleasing/44a-joy-st-1/availableunits.aspx?myOlePropertyId=1316342&floorPlans=4258043",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Copley Group's apartment search is fed by its apartments.json, which lists unit 44A-02 at 44a Joy St, Boston, MA 02114, a 1-bed at $2,350, and the 44-44A Joy Street property page is on thecopleygroup.com. The linked RentCafe floor plan shows apartment #44A-02 at $2,350."
+      },
+      "evidence": "apartments.json on thecopleygroup.com currently holds 45 residential units. RentCafe's 44A Joy St floor plan lists #44A-02 (379 sq ft, $2,350) and #44A-03 ($2,500). The JSON available date for 44A-02 is 08/01/2026, which is a move-in date, not a listed date.",
+      "unknowns": "No listed date or days on market for unit 44A-02. The property page itself does not print the unit number; the unit is in the JSON feed and on RentCafe."
+    },
+    {
+      "account_id": "027f8008-3183-4888-92b1-38f7b9a29658",
+      "domain": "jacobsonequities.com",
+      "name": "Jacobson Equities",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://vercantanewport.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 147 at Vercanta Newport Beach",
+        "address_full": "1561 Mesa Dr, Newport Beach, CA 92660",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/ca/newport-beach/palm-mesa-apartments/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Jacobson Equities' portfolio lists Vercanta Newport Beach, and vercantanewport.com publishes the 1-bed, 517 sq ft plan at 1561 Mesa Dr, Newport Beach, CA 92660. Zumper names Jacobson Equities on that address. RentCafe's Vercanta Newport Beach page shows unit 147 on the 1x1A plan (1 bed, 1 bath, 517 sq ft) available now."
+      },
+      "evidence": "RentCafe lists 8 units available at Vercanta Newport Beach, 1561 Mesa Drive, updated today, including unit 147 at a base rent from $2,513, available now, on the 517 sq ft 1x1A plan. The community floor-plan page lists that same 517 sq ft one-bedroom.",
+      "unknowns": "No listed date for unit 147. live_listings is the 8 units on this community's RentCafe page; the other 11 portfolio communities were not opened."
+    }
+  ]
+}

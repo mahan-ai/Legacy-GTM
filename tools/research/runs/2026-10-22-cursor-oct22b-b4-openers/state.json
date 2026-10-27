@@ -1,0 +1,1420 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-22-cursor-oct22b-b4-openers",
+ "label": "cursor-oct22b-b4-openers",
+ "started": "2026-10-22T13:27:09Z",
+ "today": "2026-10-22",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct22b-b4-final-plan.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-listings-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "174ac7e7-bbe0-4f68-9423-69ec76cf7170": {
+   "record_id": "174ac7e7-bbe0-4f68-9423-69ec76cf7170",
+   "account_id": "2f2f8e9c-1267-4ecf-928f-f5af3994000f",
+   "first_name": "Melissa",
+   "job_title": "Co-Owner & Broker Associate",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "priorityonesd.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "13151 Cayote Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f2f8e9c-1267-4ecf-928f-f5af3994000f",
+     "domain": "priorityonesd.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio showed 7 rentals on 2026-10-22, including 13151 Cayote Ave at $2,750. Zillow price history latest Listed for rent is 9/5/2026, which is 47 days before 2026-10-22. The next oldest dated listing, 401 4th Ave #B, was listed 9/17/2026 (35 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f2f8e9c-1267-4ecf-928f-f5af3994000f",
+     "domain": "priorityonesd.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "13151 Cayote Ave",
+     "source_url": "https://www.zillow.com/homes/13151-Cayote-Ave-San-Diego,-CA-92129_rb/",
+     "evidence": "The address, 2 bed / 1 bath, and $2,750 rent match Priority One's AppFolio feed at priorityonerec.appfolio.com, linked from priorityonesd.com. Zillow's latest Listed for rent row is 9/5/2026 at $3,000, with the current price $2,750 after 9/28/2026. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2f2f8e9c-1267-4ecf-928f-f5af3994000f",
+     "domain": "priorityonesd.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/13151-Cayote-Ave-San-Diego,-CA-92129_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-05"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "9",
+    "05",
+    "09",
+    "10",
+    "17",
+    "22",
+    "28",
+    "35",
+    "47",
+    "000",
+    "401",
+    "750",
+    "2026",
+    "13151"
+   ],
+   "body": ""
+  },
+  "f6bf082b-8df4-45f0-a066-bb17e3e1efb5": {
+   "record_id": "f6bf082b-8df4-45f0-a066-bb17e3e1efb5",
+   "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+   "first_name": "Harry",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "fathproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1008 at College Woods",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+     "domain": "fathproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; College Woods RentCafe (fetched 2026-10-22) says 4 units available and lists unit 1008 available now at a $1,031 monthly cost. Floor plans were marked updated today. Apartment community, so no per-unit days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+     "domain": "fathproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 1008 at College Woods",
+     "source_url": "https://www.rentcafe.com/apartments/oh/cincinnati/college-woods/default.aspx",
+     "evidence": "RentCafe's College Woods page says the property is managed by Fath Management Co. Unit 1008, a 1-bed, is available now. fathproperties.com is the firm's RentCafe site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "10",
+    "22",
+    "031",
+    "1008",
+    "2026"
+   ],
+   "body": ""
+  },
+  "08ecc3f6-51ee-48d0-ac83-b76e2a8e50d9": {
+   "record_id": "08ecc3f6-51ee-48d0-ac83-b76e2a8e50d9",
+   "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+   "first_name": "Rachel",
+   "job_title": "Senior Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "golubandcompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the renovated studio at Prairie Shores",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; liveprairieshores.com/floorplans/ (fetched 2026-10-22) lists renovated and classic studio, 1-bed, 2-bed, and 3-bed plans with starting rents and an apply link, none marked sold out. Twelve plans were priced on that page. Apartment-community floor plan, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the renovated studio at Prairie Shores",
+     "source_url": "https://liveprairieshores.com/floorplans/",
+     "evidence": "Golub's portfolio marks Prairie Shores current, multifamily, leasing, and management. The community site footer links to golubandcompany.com, and the floor-plans page lists a renovated studio starting at $1,228. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "22",
+    "228",
+    "2026"
+   ],
+   "body": ""
+  },
+  "8245f313-97a0-42da-a38f-30233598ca61": {
+   "record_id": "8245f313-97a0-42da-a38f-30233598ca61",
+   "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+   "first_name": "Yana",
+   "job_title": "Marketing and Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "lbcboston.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 519 at Nova Quincy",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+     "domain": "lbcboston.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Zillow's Nova Quincy page (fetched 2026-10-22) lists 10 units, including studios 519, 721, and 510 available now. LBC's site lists the same address as a residential property. No per-unit listed-for-rent date was used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+     "domain": "lbcboston.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 519 at Nova Quincy",
+     "source_url": "https://www.zillow.com/apartments/quincy-ma/nova-quincy/CkGLsB/",
+     "evidence": "LBC Boston's residential properties page lists Nova Quincy at 1500 Hancock Street, Quincy. Zillow's Nova Quincy building page shows unit 519, a studio, available now at $2,150."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "22",
+    "150",
+    "510",
+    "519",
+    "721",
+    "1500",
+    "2026"
+   ],
+   "body": ""
+  },
+  "15cd54a8-cb5c-4dd6-9b94-ff34ff5b5bec": {
+   "record_id": "15cd54a8-cb5c-4dd6-9b94-ff34ff5b5bec",
+   "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+   "first_name": "Brooklyn",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "ackermanngroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 340 at Altura Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+     "domain": "ackermanngroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com for Altura (fetched 2026-10-22) shows unit 340, a Milan studio, available now, and at least 18 units marked available now in the page excerpt. Ackermann's own portfolio does not list unit numbers."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+     "domain": "ackermanngroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 340 at Altura Apartments",
+     "source_url": "https://www.apartments.com/altura-apartments-cincinnati-oh/g7glkby/",
+     "evidence": "Ackermann Group's portfolio page lists Altura Apartments at 8650 Governors Hill Dr, Cincinnati, as a 201-unit redevelopment. Apartments.com shows Milan studio unit 340 at that address available now at $1,398."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "18",
+    "22",
+    "201",
+    "340",
+    "398",
+    "2026",
+    "8650"
+   ],
+   "body": ""
+  },
+  "4d2855a6-583a-45bd-995a-cb686d7afa3e": {
+   "record_id": "4d2855a6-583a-45bd-995a-cb686d7afa3e",
+   "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+   "first_name": "Jordan",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "golubandcompany.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the renovated studio at Prairie Shores",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; liveprairieshores.com/floorplans/ (fetched 2026-10-22) lists renovated and classic studio, 1-bed, 2-bed, and 3-bed plans with starting rents and an apply link, none marked sold out. Twelve plans were priced on that page. Apartment-community floor plan, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the renovated studio at Prairie Shores",
+     "source_url": "https://liveprairieshores.com/floorplans/",
+     "evidence": "Golub's portfolio marks Prairie Shores current, multifamily, leasing, and management. The community site footer links to golubandcompany.com, and the floor-plans page lists a renovated studio starting at $1,228. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "22",
+    "228",
+    "2026"
+   ],
+   "body": ""
+  },
+  "6c161fc2-58fc-49e4-9de4-8e72f9993346": {
+   "record_id": "6c161fc2-58fc-49e4-9de4-8e72f9993346",
+   "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+   "first_name": "Carter",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fathproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1008 at College Woods",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+     "domain": "fathproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; College Woods RentCafe (fetched 2026-10-22) says 4 units available and lists unit 1008 available now at a $1,031 monthly cost. Floor plans were marked updated today. Apartment community, so no per-unit days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+     "domain": "fathproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 1008 at College Woods",
+     "source_url": "https://www.rentcafe.com/apartments/oh/cincinnati/college-woods/default.aspx",
+     "evidence": "RentCafe's College Woods page says the property is managed by Fath Management Co. Unit 1008, a 1-bed, is available now. fathproperties.com is the firm's RentCafe site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "10",
+    "22",
+    "031",
+    "1008",
+    "2026"
+   ],
+   "body": ""
+  },
+  "6edd13c9-4d5d-4c54-9683-9c8e1b2d51ed": {
+   "record_id": "6edd13c9-4d5d-4c54-9683-9c8e1b2d51ed",
+   "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+   "first_name": "Delaney",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "spprop.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "San Marco Villas",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+     "domain": "spprop.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The portfolio JSON on spprop.com (2026-10-22) has six active multi-family lease properties. San Marco's floor-plans page is live with apply and tour links at 2000 Villa Drive. Individual unit rows did not render in the HTML, so the open thing named is the community."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+     "domain": "spprop.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "San Marco Villas",
+     "source_url": "https://www.smv-apts.com/floorplans/",
+     "evidence": "Sierra Pacific's property feed lists San Marco Villas Apartments as multi-family for lease, and the property page links smv-apts.com. That leasing site says professionally managed by Sierra Pacific Properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "10",
+    "22",
+    "2000",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ab8b4107-177e-4d3a-b873-506b4fc8ed1c": {
+   "record_id": "ab8b4107-177e-4d3a-b873-506b4fc8ed1c",
+   "account_id": "f7069dbc-f81c-4924-9e88-43c219fcc5af",
+   "first_name": "Britany",
+   "job_title": "Regional Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "saturdayproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Mill District City Club Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f7069dbc-f81c-4924-9e88-43c219fcc5af",
+     "domain": "saturdayproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Apartments.com company page fetched 2026-10-22 also shows rents at Revelry (Madison), Southsider (Minneapolis), and Esox House (Saint Paul). No unit number or listed date was on that page, so the open thing named is the 1-bed floor plan."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f7069dbc-f81c-4924-9e88-43c219fcc5af",
+     "domain": "saturdayproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Mill District City Club Apartments",
+     "source_url": "https://www.apartments.com/pmc/saturday-properties/pnpdswt/",
+     "evidence": "Apartments.com's Saturday Properties portfolio (11 communities) lists Mill District City Club Apartments at 225 Portland Ave, Minneapolis, as a 1-bed at $1,815. saturdayproperties.com is the firm's site; its properties page did not load over curl."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "11",
+    "22",
+    "225",
+    "815",
+    "2026"
+   ],
+   "body": ""
+  },
+  "882c1736-7c41-4ab9-909b-51ec604b4d40": {
+   "record_id": "882c1736-7c41-4ab9-909b-51ec604b4d40",
+   "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+   "first_name": "Greg",
+   "job_title": "Executive Vice President",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "ackermanngroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 340 at Altura Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+     "domain": "ackermanngroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com for Altura (fetched 2026-10-22) shows unit 340, a Milan studio, available now, and at least 18 units marked available now in the page excerpt. Ackermann's own portfolio does not list unit numbers."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+     "domain": "ackermanngroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 340 at Altura Apartments",
+     "source_url": "https://www.apartments.com/altura-apartments-cincinnati-oh/g7glkby/",
+     "evidence": "Ackermann Group's portfolio page lists Altura Apartments at 8650 Governors Hill Dr, Cincinnati, as a 201-unit redevelopment. Apartments.com shows Milan studio unit 340 at that address available now at $1,398."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "18",
+    "22",
+    "201",
+    "340",
+    "398",
+    "2026",
+    "8650"
+   ],
+   "body": ""
+  },
+  "c5946e55-dfde-4143-a783-1958b58b19f4": {
+   "record_id": "c5946e55-dfde-4143-a783-1958b58b19f4",
+   "account_id": "2f3e4a3e-2310-4436-a237-961c680406ae",
+   "first_name": "Rachel",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "flowpropertymgmt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3442 Congress St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f3e4a3e-2310-4436-a237-961c680406ae",
+     "domain": "flowpropertymgmt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rently returned 8 Flow rentals on 2026-10-22. Zillow price history for 3442 Congress St shows Listed for rent on 9/11/2026 and a price change to $1,395 on 10/5/2026. That listed date is 41 days before 2026-10-22. 1321 Hermes Ave has the same 9/11/2026 listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f3e4a3e-2310-4436-a237-961c680406ae",
+     "domain": "flowpropertymgmt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "3442 Congress St",
+     "source_url": "https://www.zillow.com/homes/3442-Congress-Street-Erlanger,-KY-41018_rb/",
+     "evidence": "Rently manager 20926, linked as Available Properties from flowpropertymgmt.com, lists 3442 Congress Street, Erlanger, at $1,395, 2 bed / 2 bath, 900 sq ft. Zillow's description says managed by Flow Property Management, and the latest Listed for rent is 9/11/2026. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2f3e4a3e-2310-4436-a237-961c680406ae",
+     "domain": "flowpropertymgmt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "41",
+     "source_url": "https://www.zillow.com/homes/3442-Congress-Street-Erlanger,-KY-41018_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-11"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "8",
+    "9",
+    "09",
+    "10",
+    "11",
+    "22",
+    "41",
+    "395",
+    "900",
+    "1321",
+    "2026",
+    "3442",
+    "20926"
+   ],
+   "body": ""
+  },
+  "6a24ba24-12f0-4fa3-b8ca-43086b109f50": {
+   "record_id": "6a24ba24-12f0-4fa3-b8ca-43086b109f50",
+   "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+   "first_name": "Patrick",
+   "job_title": "President & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "danielcorp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the S2 studio at The Palmer",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+     "domain": "danielcorp.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; thepalmerparkside.com/floorplans/ (fetched 2026-10-22) lists studio S2 as only 2 left. Daniel's commercial listings page is office and retail; this residential opening is the community floor plan, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+     "domain": "danielcorp.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the S2 studio at The Palmer",
+     "source_url": "https://thepalmerparkside.com/floorplans/",
+     "evidence": "Daniel Corporation's Palmer page gives leasing contact leasing@palmerparkside.com and links the community. The Palmer Parkside floor-plans page shows studio S2 starting at $1,549 with 'Only 2 left!' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "22",
+    "549",
+    "2026"
+   ],
+   "body": ""
+  },
+  "72ce3add-b27c-4246-a206-18de3985228c": {
+   "record_id": "72ce3add-b27c-4246-a206-18de3985228c",
+   "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+   "first_name": "Michael",
+   "job_title": "CEO/President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "golubandcompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the renovated studio at Prairie Shores",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; liveprairieshores.com/floorplans/ (fetched 2026-10-22) lists renovated and classic studio, 1-bed, 2-bed, and 3-bed plans with starting rents and an apply link, none marked sold out. Twelve plans were priced on that page. Apartment-community floor plan, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the renovated studio at Prairie Shores",
+     "source_url": "https://liveprairieshores.com/floorplans/",
+     "evidence": "Golub's portfolio marks Prairie Shores current, multifamily, leasing, and management. The community site footer links to golubandcompany.com, and the floor-plans page lists a renovated studio starting at $1,228. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "22",
+    "228",
+    "2026"
+   ],
+   "body": ""
+  },
+  "8dbc5e2d-f241-464d-a0fa-caff037f1eb6": {
+   "record_id": "8dbc5e2d-f241-464d-a0fa-caff037f1eb6",
+   "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+   "first_name": "Margarita",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "lbcboston.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 519 at Nova Quincy",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+     "domain": "lbcboston.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Zillow's Nova Quincy page (fetched 2026-10-22) lists 10 units, including studios 519, 721, and 510 available now. LBC's site lists the same address as a residential property. No per-unit listed-for-rent date was used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+     "domain": "lbcboston.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 519 at Nova Quincy",
+     "source_url": "https://www.zillow.com/apartments/quincy-ma/nova-quincy/CkGLsB/",
+     "evidence": "LBC Boston's residential properties page lists Nova Quincy at 1500 Hancock Street, Quincy. Zillow's Nova Quincy building page shows unit 519, a studio, available now at $2,150."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "22",
+    "150",
+    "510",
+    "519",
+    "721",
+    "1500",
+    "2026"
+   ],
+   "body": ""
+  },
+  "1464815b-8329-48de-99d4-b5d5d2b0b915": {
+   "record_id": "1464815b-8329-48de-99d4-b5d5d2b0b915",
+   "account_id": "a36fc8c9-4c38-42a5-b8f8-0fd0d8d33ce6",
+   "first_name": "Michael",
+   "job_title": "Vice President, Sales and Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "engelrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1F at Iron City Lofts",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a36fc8c9-4c38-42a5-b8f8-0fd0d8d33ce6",
+     "domain": "engelrealty.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; RentCafe for Iron City Lofts, updated today, shows unit 1F available now plus units 1C, 1E, and 1G available now. Engel's property page tags the same address as a managed multifamily asset. This is an apartment community, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a36fc8c9-4c38-42a5-b8f8-0fd0d8d33ce6",
+     "domain": "engelrealty.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 1F at Iron City Lofts",
+     "source_url": "https://www.rentcafe.com/apartments/al/birmingham/iron-city-lofts/default.aspx",
+     "evidence": "Engel Realty's Iron City Lofts page lists 2725 4th Avenue South, Birmingham, AL 35233 under Managed and Multi-family. RentCafe shows unit 1F (1 bed, plan B) available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "2725",
+    "35233"
+   ],
+   "body": ""
+  },
+  "4e2e72fc-6f22-49c6-93e5-ddcd0c570331": {
+   "record_id": "4e2e72fc-6f22-49c6-93e5-ddcd0c570331",
+   "account_id": "8775d344-b9aa-432b-b4ae-ff1be82ec036",
+   "first_name": "Francesca",
+   "job_title": "Vice President, Leasing Counsel",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "bldg.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Apt 39E at The Summit",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8775d344-b9aa-432b-b4ae-ff1be82ec036",
+     "domain": "bldg.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Dwellsy (fetched 2026-10-22) says 6 available units at The Summit, managed by BLDG, including Apt 39E (2 bed, about 1 week old), Apt 40L, and Apt 40H. Those ages are under 30 days and are not a Zillow listed-for-rent date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8775d344-b9aa-432b-b4ae-ff1be82ec036",
+     "domain": "bldg.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "Apt 39E at The Summit",
+     "source_url": "https://dwellsy.com/company/77203/bldg/1907369/summit",
+     "evidence": "Dwellsy lists The Summit at 222 E 44th St as managed by BLDG and shows Apt 39E for rent at $14,850. bldg.com describes BLDG Management Co. Inc. as a NYC residential and commercial owner-manager; the homepage itself is behind a Cloudflare challenge."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "10",
+    "14",
+    "22",
+    "30",
+    "39",
+    "40",
+    "44",
+    "222",
+    "850",
+    "2026"
+   ],
+   "body": ""
+  },
+  "bf658911-7c3f-4abf-bffa-ee43e6696794": {
+   "record_id": "bf658911-7c3f-4abf-bffa-ee43e6696794",
+   "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+   "first_name": "Stutts",
+   "job_title": "Vice President, Leasing and Brokerage",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "danielcorp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the S2 studio at The Palmer",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+     "domain": "danielcorp.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; thepalmerparkside.com/floorplans/ (fetched 2026-10-22) lists studio S2 as only 2 left. Daniel's commercial listings page is office and retail; this residential opening is the community floor plan, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+     "domain": "danielcorp.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the S2 studio at The Palmer",
+     "source_url": "https://thepalmerparkside.com/floorplans/",
+     "evidence": "Daniel Corporation's Palmer page gives leasing contact leasing@palmerparkside.com and links the community. The Palmer Parkside floor-plans page shows studio S2 starting at $1,549 with 'Only 2 left!' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "22",
+    "549",
+    "2026"
+   ],
+   "body": ""
+  },
+  "2cff1884-bce0-4985-acb4-98008996c086": {
+   "record_id": "2cff1884-bce0-4985-acb4-98008996c086",
+   "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+   "first_name": "Jordann",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "fathproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1008 at College Woods",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+     "domain": "fathproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; College Woods RentCafe (fetched 2026-10-22) says 4 units available and lists unit 1008 available now at a $1,031 monthly cost. Floor plans were marked updated today. Apartment community, so no per-unit days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+     "domain": "fathproperties.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 1008 at College Woods",
+     "source_url": "https://www.rentcafe.com/apartments/oh/cincinnati/college-woods/default.aspx",
+     "evidence": "RentCafe's College Woods page says the property is managed by Fath Management Co. Unit 1008, a 1-bed, is available now. fathproperties.com is the firm's RentCafe site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "10",
+    "22",
+    "031",
+    "1008",
+    "2026"
+   ],
+   "body": ""
+  },
+  "37aabe2e-7ef1-4c46-a4c8-97dff5e571d1": {
+   "record_id": "37aabe2e-7ef1-4c46-a4c8-97dff5e571d1",
+   "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+   "first_name": "Jayme",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "lvpmllc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1057-102 at Hawthorn Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+     "domain": "lvpmllc.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com (fetched 2026-10-22) shows unit 1057-102 available now, plus other Hawthorn units. Legacy Varin's property page describes the same community at 12th Street and Highway 31 in Somers. hawthornapartments.com returned 403."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+     "domain": "lvpmllc.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 1057-102 at Hawthorn Apartments",
+     "source_url": "https://www.apartments.com/hawthorn-apartments-kenosha-wi/xtdrj6q/",
+     "evidence": "Legacy Varin's communities page lists Hawthorn Luxury Apartments and says LV owns and manages the apartments. Apartments.com shows Hallberry unit 1057-102, a 1-bed, available now at $1,620 at that community."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "12",
+    "22",
+    "31",
+    "102",
+    "403",
+    "620",
+    "1057",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ab752a27-db3b-43ba-a726-e147e03845a9": {
+   "record_id": "ab752a27-db3b-43ba-a726-e147e03845a9",
+   "account_id": "a9671eca-c140-4a00-8187-d66b4fd46a10",
+   "first_name": "Evan",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "timeequities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "50 West Street, unit 42-C",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a9671eca-c140-4a00-8187-d66b4fd46a10",
+     "domain": "timeequities.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; tebllc.com/Search/Rentals (fetched 2026-10-22) lists 50 West Street 42-C and other residential rentals including 172 Spring Street unit 13 at $5,350. A Zillow URL for 50 West Street resolved to unit 55A and did not show a Listed for rent row for 42-C, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a9671eca-c140-4a00-8187-d66b4fd46a10",
+     "domain": "timeequities.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "50 West Street, unit 42-C",
+     "source_url": "https://www.tebllc.com/Search/Rentals",
+     "evidence": "Time Equities' site lists Time Equities Brokerage (TEB). TEB's rentals search shows 50 West Street, 42-C, Financial District, at $26,000. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "10",
+    "13",
+    "22",
+    "26",
+    "42",
+    "50",
+    "55",
+    "000",
+    "172",
+    "350",
+    "2026"
+   ],
+   "body": ""
+  },
+  "5aaf5972-0946-427d-963b-daab880e9ead": {
+   "record_id": "5aaf5972-0946-427d-963b-daab880e9ead",
+   "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+   "first_name": "David",
+   "job_title": "Managing Member",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "lvpmllc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1057-102 at Hawthorn Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+     "domain": "lvpmllc.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com (fetched 2026-10-22) shows unit 1057-102 available now, plus other Hawthorn units. Legacy Varin's property page describes the same community at 12th Street and Highway 31 in Somers. hawthornapartments.com returned 403."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+     "domain": "lvpmllc.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 1057-102 at Hawthorn Apartments",
+     "source_url": "https://www.apartments.com/hawthorn-apartments-kenosha-wi/xtdrj6q/",
+     "evidence": "Legacy Varin's communities page lists Hawthorn Luxury Apartments and says LV owns and manages the apartments. Apartments.com shows Hallberry unit 1057-102, a 1-bed, available now at $1,620 at that community."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "12",
+    "22",
+    "31",
+    "102",
+    "403",
+    "620",
+    "1057",
+    "2026"
+   ],
+   "body": ""
+  },
+  "46042863-10fc-47a8-80c1-376db0bf79e4": {
+   "record_id": "46042863-10fc-47a8-80c1-376db0bf79e4",
+   "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+   "first_name": "Gus",
+   "job_title": "Leasing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "golubandcompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the renovated studio at Prairie Shores",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; liveprairieshores.com/floorplans/ (fetched 2026-10-22) lists renovated and classic studio, 1-bed, 2-bed, and 3-bed plans with starting rents and an apply link, none marked sold out. Twelve plans were priced on that page. Apartment-community floor plan, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+     "domain": "golubandcompany.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the renovated studio at Prairie Shores",
+     "source_url": "https://liveprairieshores.com/floorplans/",
+     "evidence": "Golub's portfolio marks Prairie Shores current, multifamily, leasing, and management. The community site footer links to golubandcompany.com, and the floor-plans page lists a renovated studio starting at $1,228. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "22",
+    "228",
+    "2026"
+   ],
+   "body": ""
+  },
+  "e7492ad8-847b-4a34-a409-8cc7377516a5": {
+   "record_id": "e7492ad8-847b-4a34-a409-8cc7377516a5",
+   "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+   "first_name": "Lilia",
+   "job_title": "Director of Residential Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "spprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "San Marco Villas",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+     "domain": "spprop.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The portfolio JSON on spprop.com (2026-10-22) has six active multi-family lease properties. San Marco's floor-plans page is live with apply and tour links at 2000 Villa Drive. Individual unit rows did not render in the HTML, so the open thing named is the community."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c7681589-b2ad-4512-9cbd-1025ca2c46d8",
+     "domain": "spprop.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "San Marco Villas",
+     "source_url": "https://www.smv-apts.com/floorplans/",
+     "evidence": "Sierra Pacific's property feed lists San Marco Villas Apartments as multi-family for lease, and the property page links smv-apts.com. That leasing site says professionally managed by Sierra Pacific Properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "10",
+    "22",
+    "2000",
+    "2026"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "174ac7e7-bbe0-4f68-9423-69ec76cf7170",
+    "f6bf082b-8df4-45f0-a066-bb17e3e1efb5",
+    "08ecc3f6-51ee-48d0-ac83-b76e2a8e50d9",
+    "8245f313-97a0-42da-a38f-30233598ca61",
+    "15cd54a8-cb5c-4dd6-9b94-ff34ff5b5bec",
+    "4d2855a6-583a-45bd-995a-cb686d7afa3e",
+    "6c161fc2-58fc-49e4-9de4-8e72f9993346",
+    "6edd13c9-4d5d-4c54-9683-9c8e1b2d51ed",
+    "ab8b4107-177e-4d3a-b873-506b4fc8ed1c",
+    "882c1736-7c41-4ab9-909b-51ec604b4d40"
+   ],
+   [
+    "c5946e55-dfde-4143-a783-1958b58b19f4",
+    "6a24ba24-12f0-4fa3-b8ca-43086b109f50",
+    "72ce3add-b27c-4246-a206-18de3985228c",
+    "8dbc5e2d-f241-464d-a0fa-caff037f1eb6",
+    "1464815b-8329-48de-99d4-b5d5d2b0b915",
+    "4e2e72fc-6f22-49c6-93e5-ddcd0c570331",
+    "bf658911-7c3f-4abf-bffa-ee43e6696794",
+    "2cff1884-bce0-4985-acb4-98008996c086",
+    "37aabe2e-7ef1-4c46-a4c8-97dff5e571d1",
+    "ab752a27-db3b-43ba-a726-e147e03845a9"
+   ],
+   [
+    "5aaf5972-0946-427d-963b-daab880e9ead",
+    "46042863-10fc-47a8-80c1-376db0bf79e4",
+    "e7492ad8-847b-4a34-a409-8cc7377516a5"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "a80b39de-b8a8-4485-95a2-55c25d90eb40",
+   "reason": "openers:held",
+   "detail": "row 2 (saturdayproperties.com): pick is held"
+  },
+  {
+   "id": "ce7262f5-8add-4d75-9cb0-ea3919b2aa6c",
+   "reason": "openers:held",
+   "detail": "row 3 (beverlyhillspropertymanagementinc.com): pick is held"
+  },
+  {
+   "id": "306ff832-36be-4745-ba5a-17382d9d9f6e",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (bldg.com): lane content"
+  },
+  {
+   "id": "35e89a7d-3b9a-4ec9-ac5b-b5b5e1e9c23e",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (lvpmllc.com): lane content"
+  },
+  {
+   "id": "81654d2c-7941-4bb7-88f1-0f7207c8517c",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (bldg.com): lane content"
+  },
+  {
+   "id": "234cd109-4ee2-4ee5-8965-8a9adc1b9819",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (mshapirorealestate.com): lane content"
+  },
+  {
+   "id": "6bd70000-1dde-400c-bd87-b50ad94220d1",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (engelrealty.com): lane content"
+  },
+  {
+   "id": "96a26b6d-fb38-4c2c-9fb8-512db7a7db14",
+   "reason": "openers:held",
+   "detail": "row 21 (timeequities.com): pick is held"
+  },
+  {
+   "id": "3f0ea0e4-136e-4692-837c-f17eda298eec",
+   "reason": "openers:held",
+   "detail": "row 22 (ackermanngroup.com): pick is held"
+  },
+  {
+   "id": "02f6901d-8463-44db-8824-8e44cd6cdc52",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (rbrealtygrp.com): lane content"
+  },
+  {
+   "id": "11026ce8-6477-44dd-8da8-9ff8f53a4ff3",
+   "reason": "openers:held",
+   "detail": "row 25 (bldg.com): pick is held"
+  },
+  {
+   "id": "5c513fd8-9635-4bdd-95d5-025e4b5c3797",
+   "reason": "openers:not_sales",
+   "detail": "row 26 (mshapirorealestate.com): lane content"
+  },
+  {
+   "id": "8ec53f4b-5c38-4eac-ac41-c8cb6f762632",
+   "reason": "openers:held",
+   "detail": "row 27 (spprop.com): pick is held"
+  },
+  {
+   "id": "7b6b6732-8ced-4c5a-b44e-5f0277a78416",
+   "reason": "openers:held",
+   "detail": "row 34 (mshapirorealestate.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-22T13:58:02Z"
+}

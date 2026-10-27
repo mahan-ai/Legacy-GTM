@@ -284,6 +284,28 @@ def test_subagent_exa_spend():
             '(not tagged per batch).')
 
 
+def test_subagent_exa_per_round_file_and_jobs():
+    """2026-10-23: exa_cli on a round VM writes <D>-<L>-exa-calls.jsonl;
+    it is read alongside the daily files and split by `job`."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        per_round = f"tools/research/runs/{rs['plan_date']}-{L}-exa-calls.jsonl"
+        w(root, per_round, '\n'.join([
+            json.dumps({'ts': f'{T}T10:00:00Z', 'kind': 'search', 'job': 'identify', 'num_results': 3,
+                        'results': 3, 'costDollars': {'total': 0.007}, 'tags': {'ROUND_LABEL': L}}),
+            json.dumps({'ts': f'{T}T10:01:00Z', 'kind': 'search', 'job': 'identify', 'cached': True,
+                        'num_results': 3, 'results': 3, 'costDollars': {'total': 0.0}, 'tags': {'ROUND_LABEL': L}}),
+            json.dumps({'ts': f'{T}T10:02:00Z', 'kind': 'fetch', 'job': 'listings', 'num_results': 1,
+                        'results': 1, 'costDollars': {'total': 0.001}, 'tags': {'ROUND_LABEL': L}}),
+        ]) + '\n')
+        se = rr.subagent_exa(rs, root)
+        check('per-round file logged', se['logged'], True)
+        check('per-round calls', se['calls'], 3)
+        check('per-round total', round(se['total'], 3), 0.008)
+        check('by_job', {k: (round(v['total'], 3), v['calls']) for k, v in se['by_job'].items()},
+              {'identify': (0.007, 2), 'listings': (0.001, 1)})
+
+
 def test_exa_window_ends_with_the_round():
     """A re-draft the next day, or another round's calls the same day,
     never count: the window ends at the last batch in review, and a line
@@ -339,7 +361,7 @@ def test_exa_log_dates_no_created_is_empty():
     minimal rs) must not crash -- subagent_exa reports not-logged rather
     than guessing a window."""
     se = rr.subagent_exa({}, '/nonexistent')
-    check('no created -> not logged', se, {'total': 0.0, 'calls': 0, 'by_tag': {}, 'logged': False})
+    check('no created -> not logged', se, {'total': 0.0, 'calls': 0, 'by_tag': {}, 'by_job': {}, 'logged': False})
 
 
 def test_prepare_rerun_minutes():
@@ -1240,7 +1262,7 @@ def test_reject_rule_breakers():
             rd.attio_client = real
 
 
-TESTS = [test_report_fake_round, test_subagent_exa_spend, test_exa_window_ends_with_the_round,
+TESTS = [test_report_fake_round, test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
          test_approval_refusals, test_not_in_review_refusal, test_gate_stop_holds_later_batches,

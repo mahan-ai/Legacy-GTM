@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0a7635a6-920f-4b19-9903-f11042ff0420",
+      "domain": "urbansettlements.com",
+      "name": "Urban Settlements",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://urbansettlements.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3104 W Heroy Ave",
+        "address_full": "3104 W Heroy Ave, Spokane, WA 99205",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/3104-W-Heroy-Ave-Spokane,-WA-99205_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, 4 bd/2 ba, and $2,300 rent match the Urban Settlements AppFolio feed on 2026-10-21. Zillow shows a house for rent in Spokane, WA 99205; latest Listed for rent is 2026-09-02 at $2,400, with a price change to $2,300 on 2026-09-30."
+      },
+      "evidence": "AppFolio listed 3104 W Heroy Ave, Spokane, WA 99205 at $2,300 today, and Zillow's price history latest Listed for rent row is 2026-09-02, which is 49 days before 2026-10-21.",
+      "unknowns": "5517 E 14th Ave, Spokane Valley 99212 is on the feed at $2,175 (4 bd/2.5 ba) but two Zillow URLs resolved to the wrong city and Realtor.com showed no list date. The office at 417 W 1st Ave and the Post Falls garage condo were skipped as non-residential. The other dated residential listings were newer than 49 days."
+    },
+    {
+      "account_id": "0b4bea9d-ddd2-4848-9fcf-d66e0182b9cb",
+      "domain": "acurents.com",
+      "name": "Apartment Concepts Unlimited",
+      "listing_model": "apartment-community",
+      "live_listings": 57,
+      "feed_url": "https://acurents.com/rental-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 2416 at 24th Street Apartments",
+        "address_full": "2416 N. High Street, Denver, CO 80205",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://acurents.com/rental-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's rental-apartments page (Rent Manager, aptconcepts) lists 24th Street Apartments #2416 at 2416 N. High Street, Denver, CO 80205, 1 bed, $1,395, available 10/31/2026."
+      },
+      "evidence": "Apartment Concepts Unlimited's own rental page lists individual apartment units, including unit 2416 at 24th Street Apartments. Zillow listed Grosvenor Arms unit 608 for rent on 2026-07-28 (85 days), so that unit was not used.",
+      "unknowns": "Zillow URLs for 2406 N High St and 1010 N Corona St opened different apartments, so days were not established for unit 2416. A few cards on the page are parking spaces rather than homes."
+    },
+    {
+      "account_id": "0b6e9ae5-2cf3-4126-9c85-1473a7028a11",
+      "domain": "swann-realty.com",
+      "name": "Swann Realty Partners",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://swann.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "345 NW 44 Street",
+        "address_full": "345 NW 44 Street, Miami, FL 33127",
+        "days": 28,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-23",
+        "source_url": "https://www.zillow.com/homes/345-NW-44-Street-Miami,-FL-33127_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio feed linked from swann-realty.com/property-management lists 345 NW 44 Street, Miami, FL 33127, 3 bd/2 ba, 1,204 sq ft, $4,150. Zillow shows the same address, beds, baths, and square footage for rent in Miami; latest Listed for rent is 2026-09-23 (current asking about $4,125 after price changes)."
+      },
+      "evidence": "Zillow's latest Listed for rent for 345 NW 44 Street is 2026-09-23, 28 days before 2026-10-21, so it is named only. Older AppFolio listings that dated at 70 or more days, including 1040 92nd St APT 2 (listed 2026-07-08, 105 days), were not used.",
+      "unknowns": "1890 S Ocean Dr unit 702 did not open as that unit on Zillow. 1001 SE 16th St APT 1 shows rental price changes back to 2026-02-04 and no newer Listed-for-rent row, so it was treated as 70 or more days. 4111 S Ocean Dr #3302 latest Listed for rent is 2025-12-22."
+    },
+    {
+      "account_id": "0c9e8f35-07e6-4dea-9db3-7ee3d16684d8",
+      "domain": "18doors.com",
+      "name": "18 Doors",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://www.18doors.com/vacancies",
+      "category": "with_days",
+      "listing": {
+        "name": "11485 Spitfire Road",
+        "address_full": "11485 Spitfire Road, San Diego, CA 92126",
+        "days": 34,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-17",
+        "source_url": "https://www.zillow.com/homes/11485-Spitfire-Road-San-Diego,-CA-92126_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Tenant Turner widget (customer 2479) on 18doors.com/vacancies lists 11485 Spitfire Road, San Diego, CA 92126, 5 bd/3 ba, $4,695, with an apply link to 18doors.com. The Zillow rental description matches that listing, and the 2026-10-15 price change is $4,695."
+      },
+      "evidence": "Zillow price history for 11485 Spitfire Rd, San Diego, CA 92126 shows the latest Listed for rent on 2026-09-17, which is 34 days before 2026-10-21, and the home is still in the Tenant Turner feed today.",
+      "unknowns": "Tenant Turner dateActivated for Spitfire is 2026-08-07; the days used are from the latest Zillow Listed-for-rent row after a 2026-09-16 removal, not that activation date. The other three feed listings dated newer (2026-09-24, 2026-10-04, and 2026-10-20)."
+    },
+    {
+      "account_id": "0d6767eb-99c0-404c-80a1-ee390cf5796a",
+      "domain": "pmiterminus.com",
+      "name": "PMI Terminus",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://pmiterminus.com/smyrna-homes-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "2672 Moss Lane",
+        "address_full": "2672 Moss Lane, Marietta, GA 30067",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pmiterminus.com/smyrna-homes-for-rent/42/2672-moss-lane-marietta-ga-30067",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "PMI Terminus Rentvine public listings and the Smyrna homes-for-rent page show one active rental, 2672 Moss Lane, Marietta, GA 30067, $2,500, 4 bd/3 ba townhouse. Redfin's for-rent page uses the same description and names PMI Terminus as property management."
+      },
+      "evidence": "The only live residential rental on the PMI Terminus feed today is 2672 Moss Lane, Marietta, GA 30067 at $2,500. Redfin shows it for rent and says 53 days on Redfin, a counter rather than a list date, so no days figure was used.",
+      "unknowns": "Zillow's price history for 2672 Moss Ln SE has no 2026 Listed-for-rent row; the latest rental event shown is a 2024 removal, while the page text is the current rental. Rentvine advertisedDate 2026-08-25 and dateTimeCreated 2026-05-15 were not used. Zumper did not show a days-on-market figure."
+    }
+  ]
+}

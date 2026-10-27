@@ -1,0 +1,1232 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-22-cursor-oct22b-b3-openers",
+ "label": "cursor-oct22b-b3-openers",
+ "started": "2026-10-22T13:31:37Z",
+ "today": "2026-10-22",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-22-cursor-oct22b-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "20582565-9772-42dc-b6da-f8f6b30ededd": {
+   "record_id": "20582565-9772-42dc-b6da-f8f6b30ededd",
+   "account_id": "2ecfa53f-439d-49a7-86df-5c4bc6335eb8",
+   "first_name": "Vikki",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pmicitrusvalley.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "359 East 1st Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2ecfa53f-439d-49a7-86df-5c4bc6335eb8",
+     "domain": "pmicitrusvalley.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 359 E 1st St, San Jacinto, CA 92583 shows the latest Listed for rent on 9/18/2026 at $2,200, which is 34 days before 2026-10-22. The city matches. Rentvine shows the same home active, advertised 2026-09-18."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2ecfa53f-439d-49a7-86df-5c4bc6335eb8",
+     "domain": "pmicitrusvalley.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "359 East 1st Street",
+     "source_url": "https://www.zillow.com/homes/359-East-1st-Street-San-Jacinto,-CA-92583_rb/",
+     "evidence": "PMI Citrus Valley's Rentvine feed and homes page list this 2-bed at $2,200, and the listing contact is PMI Citrus Valley, info@pmicitrusvalley.com. The Zillow description matches that listing. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2ecfa53f-439d-49a7-86df-5c4bc6335eb8",
+     "domain": "pmicitrusvalley.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "34",
+     "source_url": "https://www.zillow.com/homes/359-East-1st-Street-San-Jacinto,-CA-92583_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-18"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "9",
+    "09",
+    "10",
+    "18",
+    "22",
+    "34",
+    "200",
+    "359",
+    "2026",
+    "92583"
+   ],
+   "body": ""
+  },
+  "514647f3-566e-4e90-b1fc-5298ed03921a": {
+   "record_id": "514647f3-566e-4e90-b1fc-5298ed03921a",
+   "account_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+   "first_name": "Jessica",
+   "job_title": "President & Co-Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "upholdings.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Westhaven",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+     "domain": "upholdings.net",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; UPholdings' AppFolio feed showed 27 residential units today, mostly affordable apartments, including the 2-bed at Westhaven. A waitlist-only Harbor Square row was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+     "domain": "upholdings.net",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 2-bed at Westhaven",
+     "source_url": "https://upholdings.appfolio.com/listings",
+     "evidence": "upholdings.net links upholdings.appfolio.com, and that feed lists 670 Hyatt Dr unit 205 as a 2-bed/1.5-bath at Westhaven, rent $1,375, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "27",
+    "205",
+    "375",
+    "670"
+   ],
+   "body": ""
+  },
+  "58cda1fb-9f97-4312-8e51-8bac3248eb19": {
+   "record_id": "58cda1fb-9f97-4312-8e51-8bac3248eb19",
+   "account_id": "2f122e7e-1b88-49aa-8b98-2133cbd0d493",
+   "first_name": "Kannon",
+   "job_title": "Owner, Property Manager",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pmioftreecity.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1974 Wood Duck Ln",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f122e7e-1b88-49aa-8b98-2133cbd0d493",
+     "domain": "pmioftreecity.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1974 Wood Duck Ln, Boise, ID 83706 shows the latest Listed for rent on 10/1/2026. That is 21 days before 2026-10-22, under 30, so the listing is named without a with_days claim. It is still the only active home on their Rentvine feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f122e7e-1b88-49aa-8b98-2133cbd0d493",
+     "domain": "pmioftreecity.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "1974 Wood Duck Ln",
+     "source_url": "https://www.zillow.com/homes/1974-Wood-Duck-Ln-Boise,-ID-83706_rb/",
+     "evidence": "PMI of Tree City's Rentvine feed lists 1974 Wood Duck Ln, Boise, ID 83706 at $3,295, contact info@pmioftreecity.com. The Zillow description says professionally managed by PMI of Tree City. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "10",
+    "21",
+    "22",
+    "30",
+    "295",
+    "1974",
+    "2026",
+    "83706"
+   ],
+   "body": ""
+  },
+  "e38ef611-0e13-4ad7-9732-871275c8189d": {
+   "record_id": "e38ef611-0e13-4ad7-9732-871275c8189d",
+   "account_id": "2e3a0554-ceb8-493a-8aff-454434bdcde2",
+   "first_name": "Hadi",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "keyrenterwestchester.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "119 Edgewood Road",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2e3a0554-ceb8-493a-8aff-454434bdcde2",
+     "domain": "keyrenterwestchester.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 119 Edgewood Rd, Ossining, NY 10562 shows the latest Listed for rent on 9/16/2026 at $6,500, which is 36 days before 2026-10-22. The same address is on Keyrenter Westchester's AppFolio today. 152 Rock Creek Ln was listed for rent 9/18/2026 (34 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2e3a0554-ceb8-493a-8aff-454434bdcde2",
+     "domain": "keyrenterwestchester.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "119 Edgewood Road",
+     "source_url": "https://www.zillow.com/homes/119-Edgewood-Road-Ossining,-NY-10562_rb/",
+     "evidence": "The AppFolio detail page for 119 Edgewood Road lists info@keyrenterwestchester.com, and the Zillow description uses Keyrenter's application criteria. Rent $6,500 matches the feed. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2e3a0554-ceb8-493a-8aff-454434bdcde2",
+     "domain": "keyrenterwestchester.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "36",
+     "source_url": "https://www.zillow.com/homes/119-Edgewood-Road-Ossining,-NY-10562_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-16"
+    }
+   },
+   "allowed_numbers": [
+    "6",
+    "9",
+    "09",
+    "10",
+    "16",
+    "18",
+    "22",
+    "34",
+    "36",
+    "119",
+    "152",
+    "500",
+    "2026",
+    "10562"
+   ],
+   "body": ""
+  },
+  "c5d8ee27-5055-466c-b872-1354ae4b2452": {
+   "record_id": "c5d8ee27-5055-466c-b872-1354ae4b2452",
+   "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+   "first_name": "Janie",
+   "job_title": "Senior Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "sandalwoodmgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Wilikina Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+     "domain": "sandalwoodmgt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Sandalwood USA search listing showed five priced apartment communities today, including the 1-bed at Wilikina Park. The company site says it owns and manages residential units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+     "domain": "sandalwoodmgt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Wilikina Park",
+     "source_url": "https://www.sandalwoodmgt-usa.com/searchlisting",
+     "evidence": "Sandalwood Management's USA RentCafe search, linked from sandalwoodmgt.com, lists Wilikina Park at 298 Wilikina Drive, Wahiawa, HI 96786, 1-beds from $900. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "298",
+    "900",
+    "96786"
+   ],
+   "body": ""
+  },
+  "870c0457-9b6d-42b1-be97-4f6b06b3b3f4": {
+   "record_id": "870c0457-9b6d-42b1-be97-4f6b06b3b3f4",
+   "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+   "first_name": "Bill",
+   "job_title": "Senior Commercial & Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "g-b.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at 206 Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+     "domain": "g-b.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; g-b.com/apartments/ showed 65 residential addresses today, including 206 Flats, whose page says studios and one-bedrooms are now leasing. Duplexes are also on the feed; none were dated."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+     "domain": "g-b.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at 206 Flats",
+     "source_url": "https://g-b.com/apartments/206-flats/",
+     "evidence": "Goodale & Barbieri's apartments search lists 206 Flats at 206 S Post St, and the community page says it is now leasing studios and one-bedrooms. Their QuickLease portal gives the ZIP 99201. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "65",
+    "206",
+    "99201"
+   ],
+   "body": ""
+  },
+  "0dd4f4a0-5977-47c1-8376-c330f2778f0d": {
+   "record_id": "0dd4f4a0-5977-47c1-8376-c330f2778f0d",
+   "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+   "first_name": "Kimberly",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "sandalwoodmgt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Wilikina Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+     "domain": "sandalwoodmgt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Sandalwood USA search listing showed five priced apartment communities today, including the 1-bed at Wilikina Park. The company site says it owns and manages residential units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+     "domain": "sandalwoodmgt.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Wilikina Park",
+     "source_url": "https://www.sandalwoodmgt-usa.com/searchlisting",
+     "evidence": "Sandalwood Management's USA RentCafe search, linked from sandalwoodmgt.com, lists Wilikina Park at 298 Wilikina Drive, Wahiawa, HI 96786, 1-beds from $900. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "298",
+    "900",
+    "96786"
+   ],
+   "body": ""
+  },
+  "8bede343-f36a-420d-b9e7-fdabbf8f3711": {
+   "record_id": "8bede343-f36a-420d-b9e7-fdabbf8f3711",
+   "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+   "first_name": "Maya",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "shapell.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Park Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+     "domain": "shapell.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Shapell apartments-for-rent page showed six communities with published rents today, including the 1-bed at Park Apartments. shapell.com's residential pages describe the same communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+     "domain": "shapell.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Park Apartments",
+     "source_url": "https://shapell.reslisting.com/",
+     "evidence": "Shapell Properties' RentCafe feed at shapell.reslisting.com lists Park Apartments, 15929 Gard Ave, Norwalk, CA 90650, 1-3 beds, from $2,163. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "163",
+    "15929",
+    "90650"
+   ],
+   "body": ""
+  },
+  "9626ca92-bc0d-4b53-b838-90b5e145a892": {
+   "record_id": "9626ca92-bc0d-4b53-b838-90b5e145a892",
+   "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+   "first_name": "Tanner",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "regency-multifamily.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Fountain Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+     "domain": "regency-multifamily.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Regency's Bloomington communities page markets six apartment communities and explicitly says newly renovated apartments are available at Fountain Park, including studios."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+     "domain": "regency-multifamily.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at Fountain Park",
+     "source_url": "https://www.apartmentsbloomington.com/communities",
+     "evidence": "apartmentsbloomington.com is branded Regency Multifamily and says newly renovated apartments are available at Fountain Park, studio through 2-bedroom, at 3209 East Tenth Street, Bloomington, IN 47408. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3209",
+    "47408"
+   ],
+   "body": ""
+  },
+  "2b37ac8d-b7fd-4052-a01d-7ecaec25d7e4": {
+   "record_id": "2b37ac8d-b7fd-4052-a01d-7ecaec25d7e4",
+   "account_id": "a474f844-184a-4cc8-8415-814d57586a51",
+   "first_name": "David",
+   "job_title": "Co-Founder and Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "elmgrovecompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Kearsarge Block",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a474f844-184a-4cc8-8415-814d57586a51",
+     "domain": "elmgrovecompanies.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Elm Grove's AppFolio feed showed 30 apartment units today across their communities, including the studio at Kearsarge Block. Page 2 returned no further vacancies."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a474f844-184a-4cc8-8415-814d57586a51",
+     "domain": "elmgrovecompanies.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at Kearsarge Block",
+     "source_url": "https://elmgrovecompanies.appfolio.com/listings",
+     "evidence": "elmgrovecompanies.com links elmgrovecompanies.appfolio.com, which lists Kearsarge Block, 5 S State unit 101, Concord, NH 03301, studio, rent $1,550, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "30",
+    "101",
+    "550",
+    "03301"
+   ],
+   "body": ""
+  },
+  "30b6841e-ee7c-4015-8514-d6ac69726755": {
+   "record_id": "30b6841e-ee7c-4015-8514-d6ac69726755",
+   "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+   "first_name": "Brandon",
+   "job_title": "Founder & Managing Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "oakstpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "4001 NE 21st Ave #203",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+     "domain": "oakstpm.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; oakstpm.com points Current Listings at https://bzginternational.appfolio.com/listings/listings, which on 2026-10-22 showed 13 residential rentals including 4001 NE 21st Ave #203, Fort Lauderdale, at $1,950, available now. Zillow's price history for that condo has a latest Listed for rent row on 2026-08-18 ($1,995, MIAMI #A12071333) and a 2026-10-06 price change to $1,950. Days are 2026-10-22 minus 2026-08-18 = 65."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+     "domain": "oakstpm.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "4001 NE 21st Ave #203",
+     "source_url": "https://www.zillow.com/homes/4001-NE-21st-Ave-APT-203-Fort-Lauderdale,-FL-33308_rb/",
+     "evidence": "On the AppFolio feed linked from oakstpm.com (bzginternational.appfolio.com). Zillow rental matches the unit, 2 bed/1 bath, 775 sqft, and the $1,950 rent after the 2026-10-06 price change. The Zillow description matches the AppFolio listing, and an earlier row on the same Zillow page names BZG International, LLC. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+     "domain": "oakstpm.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "65",
+     "source_url": "https://www.zillow.com/homes/4001-NE-21st-Ave-APT-203-Fort-Lauderdale,-FL-33308_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "06",
+    "08",
+    "10",
+    "13",
+    "18",
+    "21",
+    "22",
+    "65",
+    "203",
+    "775",
+    "950",
+    "995",
+    "2026",
+    "4001",
+    "12071333"
+   ],
+   "body": ""
+  },
+  "f3350b19-0f85-4b9b-bfb1-39b82ce574fa": {
+   "record_id": "f3350b19-0f85-4b9b-bfb1-39b82ce574fa",
+   "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+   "first_name": "Seth",
+   "job_title": "Executive Vice President, Multifamily Management",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "dietzpropertygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Apartments at Grand Prairie",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+     "domain": "dietzpropertygroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Dietz lists Apartments at Grand Prairie among the communities it manages, and the community site reports one available accommodation at $1,448-$2,128. The open floor plan was not named on the page, so the community is the listing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+     "domain": "dietzpropertygroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "Apartments at Grand Prairie",
+     "source_url": "https://www.apartmentsatgrandprairie.com/",
+     "evidence": "Dietz Property Group's multifamily page links apartmentsatgrandprairie.com. That community page's structured data names Apartments at Grand Prairie, 5400 West Sienna Lane, Peoria, IL 61615, price range $1,448-$2,128, and one available accommodation. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "128",
+    "448",
+    "5400",
+    "61615"
+   ],
+   "body": ""
+  },
+  "bf03e524-27a9-4f39-bd4c-797c4ecacb49": {
+   "record_id": "bf03e524-27a9-4f39-bd4c-797c4ecacb49",
+   "account_id": "a6dfec9e-1b68-4c3f-b552-90335eef4bea",
+   "first_name": "James",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "wasatchgroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Falls at Riverwoods",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a6dfec9e-1b68-4c3f-b552-90335eef4bea",
+     "domain": "wasatchgroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Wasatch Property Management's Logan search on isyourhome.com shows eight communities with bed ranges and rents, including the 1-bed at Falls at Riverwoods. Wasatch Group's site describes that division as managing apartment communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a6dfec9e-1b68-4c3f-b552-90335eef4bea",
+     "domain": "wasatchgroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Falls at Riverwoods",
+     "source_url": "https://www.isyourhome.com/ut/logan/apartments",
+     "evidence": "The page is titled Wasatch Property Management, the property-management division of Wasatch Group, and lists Falls at Riverwoods Apartments and Townhomes at 1-3 beds, $1,419-$1,896. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "419",
+    "896"
+   ],
+   "body": ""
+  },
+  "5871a9ca-d219-4eff-b7d0-cbd1f9452873": {
+   "record_id": "5871a9ca-d219-4eff-b7d0-cbd1f9452873",
+   "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+   "first_name": "Brittney",
+   "job_title": "President & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "regency-multifamily.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Fountain Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+     "domain": "regency-multifamily.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Regency's Bloomington communities page markets six apartment communities and explicitly says newly renovated apartments are available at Fountain Park, including studios."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+     "domain": "regency-multifamily.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at Fountain Park",
+     "source_url": "https://www.apartmentsbloomington.com/communities",
+     "evidence": "apartmentsbloomington.com is branded Regency Multifamily and says newly renovated apartments are available at Fountain Park, studio through 2-bedroom, at 3209 East Tenth Street, Bloomington, IN 47408. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3209",
+    "47408"
+   ],
+   "body": ""
+  },
+  "88fc0fb2-137b-4dd2-867d-b840c3755360": {
+   "record_id": "88fc0fb2-137b-4dd2-867d-b840c3755360",
+   "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+   "first_name": "Carly",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "dietzpropertygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Apartments at Grand Prairie",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+     "domain": "dietzpropertygroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Dietz lists Apartments at Grand Prairie among the communities it manages, and the community site reports one available accommodation at $1,448-$2,128. The open floor plan was not named on the page, so the community is the listing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+     "domain": "dietzpropertygroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "Apartments at Grand Prairie",
+     "source_url": "https://www.apartmentsatgrandprairie.com/",
+     "evidence": "Dietz Property Group's multifamily page links apartmentsatgrandprairie.com. That community page's structured data names Apartments at Grand Prairie, 5400 West Sienna Lane, Peoria, IL 61615, price range $1,448-$2,128, and one available accommodation. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "128",
+    "448",
+    "5400",
+    "61615"
+   ],
+   "body": ""
+  },
+  "e56f8806-194d-4156-9203-9383abef4d52": {
+   "record_id": "e56f8806-194d-4156-9203-9383abef4d52",
+   "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+   "first_name": "Beau",
+   "job_title": "Vice President, Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "shapell.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Park Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+     "domain": "shapell.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Shapell apartments-for-rent page showed six communities with published rents today, including the 1-bed at Park Apartments. shapell.com's residential pages describe the same communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+     "domain": "shapell.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Park Apartments",
+     "source_url": "https://shapell.reslisting.com/",
+     "evidence": "Shapell Properties' RentCafe feed at shapell.reslisting.com lists Park Apartments, 15929 Gard Ave, Norwalk, CA 90650, 1-3 beds, from $2,163. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "163",
+    "15929",
+    "90650"
+   ],
+   "body": ""
+  },
+  "a897fd67-60fa-41b5-9c94-ee42dc91f154": {
+   "record_id": "a897fd67-60fa-41b5-9c94-ee42dc91f154",
+   "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+   "first_name": "Kaci",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "regency-multifamily.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Fountain Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+     "domain": "regency-multifamily.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Regency's Bloomington communities page markets six apartment communities and explicitly says newly renovated apartments are available at Fountain Park, including studios."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a274c16d-3aac-4760-be90-f097b3b29307",
+     "domain": "regency-multifamily.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at Fountain Park",
+     "source_url": "https://www.apartmentsbloomington.com/communities",
+     "evidence": "apartmentsbloomington.com is branded Regency Multifamily and says newly renovated apartments are available at Fountain Park, studio through 2-bedroom, at 3209 East Tenth Street, Bloomington, IN 47408. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3209",
+    "47408"
+   ],
+   "body": ""
+  },
+  "a56aa3f5-1a8b-4ace-9439-3d2e8c9347a7": {
+   "record_id": "a56aa3f5-1a8b-4ace-9439-3d2e8c9347a7",
+   "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+   "first_name": "Ryan",
+   "job_title": "Commercial Sales & Leasing Broker",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "g-b.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at 206 Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+     "domain": "g-b.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; g-b.com/apartments/ showed 65 residential addresses today, including 206 Flats, whose page says studios and one-bedrooms are now leasing. Duplexes are also on the feed; none were dated."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+     "domain": "g-b.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at 206 Flats",
+     "source_url": "https://g-b.com/apartments/206-flats/",
+     "evidence": "Goodale & Barbieri's apartments search lists 206 Flats at 206 S Post St, and the community page says it is now leasing studios and one-bedrooms. Their QuickLease portal gives the ZIP 99201. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "65",
+    "206",
+    "99201"
+   ],
+   "body": ""
+  },
+  "8c90fef0-318d-40cf-b417-1fa54de0e617": {
+   "record_id": "8c90fef0-318d-40cf-b417-1fa54de0e617",
+   "account_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+   "first_name": "Kelly",
+   "job_title": "Director Of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "upholdings.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Westhaven",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+     "domain": "upholdings.net",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; UPholdings' AppFolio feed showed 27 residential units today, mostly affordable apartments, including the 2-bed at Westhaven. A waitlist-only Harbor Square row was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "afc6d0d6-ff78-4b2b-ae4a-db05787b7d9f",
+     "domain": "upholdings.net",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 2-bed at Westhaven",
+     "source_url": "https://upholdings.appfolio.com/listings",
+     "evidence": "upholdings.net links upholdings.appfolio.com, and that feed lists 670 Hyatt Dr unit 205 as a 2-bed/1.5-bath at Westhaven, rent $1,375, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "27",
+    "205",
+    "375",
+    "670"
+   ],
+   "body": ""
+  },
+  "ddec66cc-17fa-4681-9be4-8349c8581ab2": {
+   "record_id": "ddec66cc-17fa-4681-9be4-8349c8581ab2",
+   "account_id": "a6dfec9e-1b68-4c3f-b552-90335eef4bea",
+   "first_name": "Jeff",
+   "job_title": "Director of Wasatch Equipment Leasing and Finance",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "wasatchgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Falls at Riverwoods",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a6dfec9e-1b68-4c3f-b552-90335eef4bea",
+     "domain": "wasatchgroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Wasatch Property Management's Logan search on isyourhome.com shows eight communities with bed ranges and rents, including the 1-bed at Falls at Riverwoods. Wasatch Group's site describes that division as managing apartment communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a6dfec9e-1b68-4c3f-b552-90335eef4bea",
+     "domain": "wasatchgroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the 1-bed at Falls at Riverwoods",
+     "source_url": "https://www.isyourhome.com/ut/logan/apartments",
+     "evidence": "The page is titled Wasatch Property Management, the property-management division of Wasatch Group, and lists Falls at Riverwoods Apartments and Townhomes at 1-3 beds, $1,419-$1,896. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "419",
+    "896"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "20582565-9772-42dc-b6da-f8f6b30ededd",
+    "514647f3-566e-4e90-b1fc-5298ed03921a",
+    "58cda1fb-9f97-4312-8e51-8bac3248eb19",
+    "e38ef611-0e13-4ad7-9732-871275c8189d",
+    "c5d8ee27-5055-466c-b872-1354ae4b2452",
+    "870c0457-9b6d-42b1-be97-4f6b06b3b3f4",
+    "0dd4f4a0-5977-47c1-8376-c330f2778f0d",
+    "8bede343-f36a-420d-b9e7-fdabbf8f3711",
+    "9626ca92-bc0d-4b53-b838-90b5e145a892",
+    "2b37ac8d-b7fd-4052-a01d-7ecaec25d7e4"
+   ],
+   [
+    "30b6841e-ee7c-4015-8514-d6ac69726755",
+    "f3350b19-0f85-4b9b-bfb1-39b82ce574fa",
+    "bf03e524-27a9-4f39-bd4c-797c4ecacb49",
+    "5871a9ca-d219-4eff-b7d0-cbd1f9452873",
+    "88fc0fb2-137b-4dd2-867d-b840c3755360",
+    "e56f8806-194d-4156-9203-9383abef4d52",
+    "a897fd67-60fa-41b5-9c94-ee42dc91f154",
+    "a56aa3f5-1a8b-4ace-9439-3d2e8c9347a7",
+    "8c90fef0-318d-40cf-b417-1fa54de0e617",
+    "ddec66cc-17fa-4681-9be4-8349c8581ab2"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "2e8a539e-9240-446a-bb88-369fd0c00add",
+   "reason": "openers:held",
+   "detail": "row 2 (wtrm.com): pick is held"
+  },
+  {
+   "id": "35675c0b-1136-4ee4-b80a-57c09841dff2",
+   "reason": "openers:held",
+   "detail": "row 3 (theprimecompany.com): pick is held"
+  },
+  {
+   "id": "e163b215-0055-47c3-addc-e3ea7446c7f8",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (thekeytorentals.com): lane content"
+  },
+  {
+   "id": "ec086310-ed8b-4c42-af2c-fbe82a92a22d",
+   "reason": "openers:held",
+   "detail": "row 8 (focusedrpm.com): pick is held"
+  },
+  {
+   "id": "cbba18c5-1269-4f5e-89aa-764234180a71",
+   "reason": "openers:held",
+   "detail": "row 9 (seligenterprises.com): pick is held"
+  },
+  {
+   "id": "1165a601-4d65-49b6-a503-d75825bf615a",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (dietzpropertygroup.com): lane content"
+  },
+  {
+   "id": "06da5ed3-a6bb-4879-adc3-ac77878d0a49",
+   "reason": "openers:held",
+   "detail": "row 16 (ensemble.net): pick is held"
+  },
+  {
+   "id": "3c58cadf-b03f-4add-a0e8-bf71524b4b39",
+   "reason": "openers:held",
+   "detail": "row 19 (wasatchgroup.com): pick is held"
+  },
+  {
+   "id": "459cb797-58fd-493c-ac7d-190422a7611d",
+   "reason": "openers:held",
+   "detail": "row 20 (delcodevelopment.com): pick is held"
+  },
+  {
+   "id": "2759d122-bfd2-4c8f-ad55-b21db7d9851d",
+   "reason": "openers:held",
+   "detail": "row 21 (ensemble.net): pick is held"
+  },
+  {
+   "id": "39576d1c-1a42-4703-b1aa-9d822de1436b",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (seligenterprises.com): lane content"
+  },
+  {
+   "id": "1667a877-225b-4c5e-8555-adc386a45473",
+   "reason": "openers:not_sales",
+   "detail": "row 26 (shapell.com): lane content"
+  },
+  {
+   "id": "1b9d0c38-eace-4407-8f27-d3f80a6462a4",
+   "reason": "openers:held",
+   "detail": "row 28 (g-b.com): pick is held"
+  },
+  {
+   "id": "c3d99ae6-648e-4248-89fe-3f7f137dba46",
+   "reason": "openers:held",
+   "detail": "row 29 (sandalwoodmgt.com): pick is held"
+  },
+  {
+   "id": "73728bd9-8703-4a01-a9af-c10711205ea7",
+   "reason": "openers:not_sales",
+   "detail": "row 32 (seligenterprises.com): lane content"
+  },
+  {
+   "id": "d0aa937f-426c-450f-98eb-9d495a548d97",
+   "reason": "openers:not_sales",
+   "detail": "row 34 (ensemble.net): lane content"
+  },
+  {
+   "id": "bd28dea8-1685-4a34-a481-66c08a3424bb",
+   "reason": "openers:held",
+   "detail": "row 36 (delcodevelopment.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-22T13:58:00Z"
+}

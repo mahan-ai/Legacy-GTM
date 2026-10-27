@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-mitchellcompany-com",
+ "label": "cursor-oct23a-b1-find-mitchellcompany-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:01:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.212
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.178
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:mitchellcompany.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:mitchellcompany.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 21.66
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:mitchellcompany.com:ACwAAAGXhowBeV-oDcD1TfQNJLye6rgDf8cz5Qk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAABxi6AEBfm8Vqix37hqUzU28LbOqbyfZxJk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAACC_8IIB3QwyirbNaT8kqRfz0slCj6xGrRk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAACCx7wwB-lvwY3xfO1fwa-KdMJ4cB_z3DdA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAABsjCDsBJc0V2kizqgyWpuk8f8Pcp8TSLGA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAABE4Na0Btrbk8Er1OVvo0XWxKHt90C97AvY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAa7sQ8B8iE7dAVkqM_a31LIiwrBHCvbynw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAAKjVABQxLDkD22aP_vDok76HdgSKwsnDE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAsNKFUBJMjqUyEkQ1Mw-k-O-m3uL8g24rU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAOD6LUBOLEkCMpdHHVTHDRY52-prHGSNmA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAA-keEBgW8AnNkTpmaJkGpdrUcRMpFDKcs",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mitchellcompany.com:ACwAACC_8IIB3QwyirbNaT8kqRfz0slCj6xGrRk",
+     "reason": "label:company_mismatch",
+     "detail": "Mitchell Services and Company"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAACCx7wwB-lvwY3xfO1fwa-KdMJ4cB_z3DdA",
+     "reason": "label:company_mismatch",
+     "detail": "MItchell Services and Company LLC"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAABE4Na0Btrbk8Er1OVvo0XWxKHt90C97AvY",
+     "reason": "label:company_mismatch",
+     "detail": "MItchell Services  and Company"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAAKjVABQxLDkD22aP_vDok76HdgSKwsnDE",
+     "reason": "label:company_mismatch",
+     "detail": "The Four Hundred Year Project"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAsNKFUBJMjqUyEkQ1Mw-k-O-m3uL8g24rU",
+     "reason": "label:company_mismatch",
+     "detail": "Bristlecone Mountain Sports"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAOD6LUBOLEkCMpdHHVTHDRY52-prHGSNmA",
+     "reason": "label:company_mismatch",
+     "detail": "Mitchell and Company"
+    },
+    {
+     "id": "li:mitchellcompany.com:ACwAAAA-keEBgW8AnNkTpmaJkGpdrUcRMpFDKcs",
+     "reason": "label:company_mismatch",
+     "detail": "Mitchell and Company"
+    }
+   ],
+   "seconds": 21.249
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000631,
+  "total_usd": 0.0206,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0206,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 62.299,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.212,
+   "linkedin": 18.178,
+   "website": 21.66,
+   "extract": 0.0,
+   "label": 21.249,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-mitchellcompany-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-mitchellcompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0206,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000377,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mitchellcompany.com",
+    "record_id": "03ddf3eb-09dc-4e20-9ac2-46e4408f8466",
+    "identity": {
+     "attio_name": "The Mitchell Company",
+     "site_name": "Mitchell Company, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-mitchell-company-inc.",
+     "linkedin": "https://www.linkedin.com/company/the-mitchell-company-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-mitchellcompany-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

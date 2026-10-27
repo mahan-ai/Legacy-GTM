@@ -1,0 +1,66 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b4-openers-openers-prepare",
+ "label": "cursor-oct21b-b4-openers-openers-prepare",
+ "started": "2026-10-21T18:15:55Z",
+ "ended": "2026-10-21T18:15:55Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 9,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "7ad9edcf-d87d-4c96-b4d2-0fbbcb9b928b",
+     "reason": "openers:held",
+     "detail": "row 2 (pmisaccapital.com): pick is held"
+    },
+    {
+     "id": "a752233d-144c-45e5-ba11-d2b3cf4351d5",
+     "reason": "openers:held",
+     "detail": "row 3 (foothillsre.com): pick is held"
+    },
+    {
+     "id": "f6fcd14a-1a1a-4c08-a2f0-abd4f67138c4",
+     "reason": "openers:not_sales",
+     "detail": "row 5 (fredfloridalaw.com): lane content"
+    },
+    {
+     "id": "2742aef8-0e6c-4581-b38a-fe21aff10be6",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (prorealtyusa.com): lane content"
+    },
+    {
+     "id": "2f51ac49-75bf-431a-a2b0-1519ba793789",
+     "reason": "openers:held",
+     "detail": "row 8 (fx3management.com): pick is held"
+    },
+    {
+     "id": "00272750-96d3-4143-9925-b5b05e50fed0",
+     "reason": "openers:held",
+     "detail": "row 9 (ampmpropertymgmt.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b4-openers",
+  "today": "2026-10-21",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers/prompts/openers-01.md"
+  ]
+ }
+}

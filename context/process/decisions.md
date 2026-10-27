@@ -954,3 +954,5 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
   - Test combinations: "test some other, more compatible combinations". Read as: across the stages the loop rotates several different TEST hook x magnet combinations, each chosen so the hook and magnet naturally fit, with all 4 levels covered. Together they exercise the listing signal, the hiring signal, a no-signal direct hook and a who-I-am hook, plus a no-work magnet and a work-promising magnet. No more than 2 test hooks and 2 test magnets are Live at any one time. They are dedicated TEST rows (H90+, 90+); Luka's rows are never edited.
   - The dev test batch is 10 accounts, plus the pair exerciser so every Live pair runs at least once.
   - Subject lines never use the listing name (rule 11).
+
+- (Luka, 2026-10-27) Paused old-sales leads (PROBE-0 / F14.8): replies from paused leads on Google mailboxes reach the reply webhook about 1 hour late (Microsoft: ~20 s); none are lost. Ruling: "Accept the 1-hour delay on paused Google leads; change nothing." The 4 legacy campaigns and their 721 paused leads stay as they are.

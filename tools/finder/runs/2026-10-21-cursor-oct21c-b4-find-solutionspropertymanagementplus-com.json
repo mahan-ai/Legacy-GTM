@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-solutionspropertymanagementplus-com",
+ "label": "cursor-oct21c-b4-find-solutionspropertymanagementplus-com",
+ "started": "2026-10-21T19:09:00Z",
+ "ended": "2026-10-21T19:09:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.466
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:solutionspropertymanagementplus.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:solutionspropertymanagementplus.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 1.853
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.972
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:solutionspropertymanagementplus.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Becky / CEO"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "April / Manager"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Brandy / Property Manager"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Jordan / Team Member"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Taylor / Team Member"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Morgan / Agent"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Casey / Team Member"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Riley / Team Member"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Avery / Team Member"
+    },
+    {
+     "id": "xr:solutionspropertymanagementplus.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Quinn / Team Member"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000573,
+  "total_usd": 0.0076,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0076,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 36.294,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.466,
+   "linkedin": 1.853,
+   "website": 33.972,
+   "extract": 0.003,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-solutionspropertymanagementplus-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-solutionspropertymanagementplus-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0076,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "solutionspropertymanagementplus.com",
+    "record_id": "2086d6b4-4605-4ac6-a8cc-38c3bc3ef8f6",
+    "identity": {
+     "attio_name": "Solutions Property Management",
+     "site_name": "Solutions Property Management Group",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

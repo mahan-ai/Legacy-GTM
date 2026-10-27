@@ -1,0 +1,37 @@
+VERIFY F1.10 · verifier verify-ds1-zip (not worker W0) · at 2026-10-27T08:34:18Z to 08:34:57Z
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub-live && git fetch -q origin; git rev-parse origin/pre-loop-prod; git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/prod-0-sha.txt; git ls-remote origin refs/heads/pre-loop-prod
+exit: 0
+output:
+58e180d3fa64965d99a20671a988e7e576559ed3
+58e180d3fa64965d99a20671a988e7e576559ed3
+58e180d3fa64965d99a20671a988e7e576559ed3	refs/heads/pre-loop-prod
+(commit: 58e180d3 2026-10-26T17:40:55+04:00 'pre-loop-prod: the exact tree prod runs (10-24 deploy), for the hard rollback', parent d89255df = local main)
+
+cmd: git worktree add -q --detach $S/wt-prod0 58e180d3fa64965d99a20671a988e7e576559ed3 && cd $S/wt-prod0 && diff -rq $S/z/ingest tools/ingest -x '*.pyc' -x __pycache__ -x runs -x fixtures -x 'test_*'
+exit: 1 (diff found only the lines below)
+output:
+Only in tools/ingest: bench_models.py
+Only in tools/ingest: deploy
+Only in tools/ingest: docs
+
+zip-root diffs in the worktree:
+cmd: for f in lambda_handler.py reply_handler.py; do cmp $S/z/$f tools/ingest/deploy/$f && echo "$f equal"; done; cmp $S/z/observe.py tools/observe.py && echo "observe.py equal"; for f in $(ls $S/z/finder); do cmp $S/z/finder/$f tools/finder/$f && echo "finder/$f equal"; done; diff -rq $S/z/reply_context context/reply-agent; echo "reply_context diff exit: $?"
+exit: 0
+output:
+lambda_handler.py equal
+reply_handler.py equal
+observe.py equal
+finder/__init__.py equal
+finder/apify.py equal
+finder/budget.py equal
+finder/config.json equal
+finder/models.py equal
+finder/pulls.py equal
+finder/treg.py equal
+reply_context diff exit: 0
+(also research/__init__.py, research/exa.py, linkedin/__init__.py, linkedin/timezones.py equal; worktree git status clean)
+
+cleanup cmd: git worktree remove --force $S/wt-prod0 && rm -rf $S
+exit: 0
+
+note: Passes. The two shas match (origin/pre-loop-prod = prod-0-sha.txt = 58e180d3, and so does ls-remote). The F1.2a diff in a temp worktree of that sha shows only packaging-only lines (bench_models.py, deploy, docs). fleet_credentials.csv is missing because it is not in git. All zip-root files match. The prod zip is the same one I downloaded for F1.2a (sha256 equals the gtm-ingest CodeSha256 HM5Vbd..., LastModified 2026-10-24T16:23:56Z). I removed my temp worktree and scratch dir. A different session's worktree (.../77370f7d.../scratchpad/wt-prod0 on branch pre-loop-prod) still exists. It is not mine, and I left it alone. Nothing was written, applied, deployed or invoked.

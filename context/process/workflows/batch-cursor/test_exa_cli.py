@@ -196,8 +196,127 @@ def test_main_never_prints_the_key():
     with_root(body)
 
 
+# ------------------------------------------------------------------ 2026-10-23 cost trim
+
+def counting_post(doc):
+    calls = []
+    def _post(path, body):
+        calls.append((path, body))
+        return doc
+    return _post, calls
+
+
+def test_default_n_is_5_and_job_logged():
+    def body(root):
+        real_post = ec.post
+        ec.post, calls = counting_post({'results': [], 'costDollars': {'total': 0.004}})
+        try:
+            with redirect_stdout(io.StringIO()):
+                ec.main(['search', 'q', '--job', 'identify'])
+        finally:
+            ec.post = real_post
+        check('numResults sent', calls[0][1]['numResults'], 5)
+        row = log_lines(root)[0]
+        check('num_results logged', row['num_results'], 5)
+        check('job logged', row['job'], 'identify')
+    with_root(body)
+
+
+def test_failure_is_logged_and_exits_1():
+    def body(root):
+        real_post = ec.post
+        def boom(path, body):
+            raise ec.ExaCallError(402, 'exa_cli: /search -> HTTP 402: out of credits')
+        ec.post = boom
+        try:
+            with redirect_stdout(io.StringIO()):
+                import contextlib
+                with contextlib.redirect_stderr(io.StringIO()) as err:
+                    rc = ec.main(['search', 'q', '--job', 'listings'])
+        finally:
+            ec.post = real_post
+        check('exit 1 on failure', rc, 1)
+        has('error on stderr', err.getvalue(), 'HTTP 402')
+        row = log_lines(root)[0]
+        check('status logged', row['status'], 402)
+        has('error logged', row['error'], 'out of credits')
+        check('job logged on failure', row['job'], 'listings')
+        check('no cost on failure', row['costDollars'], None)
+    with_root(body)
+
+
+def test_repeat_call_served_from_cache():
+    def body(root):
+        real_post, real_env = ec.post, dict(os.environ)
+        os.environ.pop('EXA_CACHE', None)
+        ec.post, calls = counting_post({'results': [{'title': 't', 'url': 'u'}], 'costDollars': {'total': 0.007}})
+        try:
+            for _ in range(2):
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    ec.main(['search', 'same query'])
+            check('cached answer printed', json.loads(buf.getvalue())[0]['title'], 't')
+        finally:
+            ec.post = real_post
+            os.environ.clear()
+            os.environ.update(real_env)
+        check('Exa called once', len(calls), 1)
+        rows = log_lines(root)
+        check('two lines logged', len(rows), 2)
+        check('second is cached', rows[1].get('cached'), True)
+        check('cached costs 0', rows[1]['costDollars'], {'total': 0.0})
+        check('first is not cached', 'cached' in rows[0], False)
+    with_root(body)
+
+
+def test_cache_off_switches():
+    def body(root):
+        real_post, real_env = ec.post, dict(os.environ)
+        ec.post, calls = counting_post({'results': [], 'costDollars': {'total': 0.004}})
+        try:
+            with redirect_stdout(io.StringIO()):
+                ec.main(['search', 'q'])
+                ec.main(['search', 'q', '--no-cache'])
+                os.environ['EXA_CACHE'] = '0'
+                ec.main(['search', 'q'])
+        finally:
+            ec.post = real_post
+            os.environ.clear()
+            os.environ.update(real_env)
+        check('every call paid when the cache is off', len(calls), 3)
+    with_root(body)
+
+
+def test_round_vm_logs_per_round_file():
+    def body(root):
+        real_post, real_env = ec.post, dict(os.environ)
+        for k in ('ROUND_POINTER', 'ROUND_LABEL', 'BATCH_LABEL'):
+            os.environ.pop(k, None)
+        os.makedirs(os.path.join(root, '.cursor-round'))
+        os.makedirs(os.path.join(root, 'tools', 'planner', 'runs'))
+        state = 'tools/planner/runs/2026-10-06-cursor-oct23a-round.json'
+        json.dump({'plan_date': '2026-10-06', 'label': 'cursor-oct23a'}, open(os.path.join(root, state), 'w'))
+        json.dump({'state': state}, open(os.path.join(root, '.cursor-round', 'current.json'), 'w'))
+        ec.post = fake_post({'results': [], 'costDollars': {'total': 0.004}}, {})
+        try:
+            with redirect_stdout(io.StringIO()):
+                ec.main(['search', 'q'])
+        finally:
+            ec.post = real_post
+            os.environ.clear()
+            os.environ.update(real_env)
+        p = os.path.join(root, 'tools', 'research', 'runs', '2026-10-06-cursor-oct23a-exa-calls.jsonl')
+        check('per-round file written', os.path.exists(p), True)
+        row = json.loads(open(p).readline())
+        check('round label tagged', row['tags'], {'ROUND_LABEL': 'cursor-oct23a'})
+        check('no daily file', log_lines(root), [])
+    with_root(body)
+
+
 TESTS = [test_search_logs_without_network, test_fetch_logs_urls_truncated, test_tags_included_only_when_set,
-         test_no_tags_when_unset, test_unwritable_log_never_breaks_the_call, test_main_never_prints_the_key]
+         test_no_tags_when_unset, test_unwritable_log_never_breaks_the_call, test_main_never_prints_the_key,
+         test_default_n_is_5_and_job_logged, test_failure_is_logged_and_exits_1, test_repeat_call_served_from_cache,
+         test_cache_off_switches, test_round_vm_logs_per_round_file]
 
 
 def main() -> int:

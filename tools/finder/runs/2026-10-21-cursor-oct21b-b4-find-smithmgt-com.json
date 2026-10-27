@@ -1,0 +1,292 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b4-find-smithmgt-com",
+ "label": "cursor-oct21b-b4-find-smithmgt-com",
+ "started": "2026-10-21T17:27:19Z",
+ "ended": "2026-10-21T17:28:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.721
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:smithmgt.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:smithmgt.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/smith-management"
+    }
+   ],
+   "seconds": 14.595
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:smithmgt.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:smithmgt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 27.665
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:smithmgt.com:ACwAABPKIVcBUoMD4xbQJzM6TmXPl2b_V3xKxqk",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:smithmgt.com:ACwAAAfMwXsB0a2KxJ_4AeVUxQE4yTCNsj4zeIM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:smithmgt.com:ACwAABCUwX4BQI-M8o7yiEvM10Ip442ZRkpmFvE",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:smithmgt.com:ACwAAABHkzgBGrSZOuDLmT05oEMVCxK9zQemzQM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:smithmgt.com:david-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:smithmgt.com:ACwAAAfMwXsB0a2KxJ_4AeVUxQE4yTCNsj4zeIM",
+     "reason": "label:company_mismatch",
+     "detail": "Smith Consulting & Management"
+    },
+    {
+     "id": "li:smithmgt.com:ACwAAABHkzgBGrSZOuDLmT05oEMVCxK9zQemzQM",
+     "reason": "label:company_mismatch",
+     "detail": "Vineyard Manager"
+    }
+   ],
+   "seconds": 15.487
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000497,
+  "total_usd": 0.0595,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0595,
+  "usd_per_person": 0.0099
+ },
+ "timings": {
+  "total_seconds": 59.469,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.721,
+   "linkedin": 14.595,
+   "website": 27.665,
+   "extract": 0.001,
+   "label": 15.487,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-smithmgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-smithmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0595,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.045,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000256,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "smithmgt.com",
+    "record_id": "14486d44-9096-4e08-9852-4eae125dba09",
+    "identity": {
+     "attio_name": "Smith Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/smith-management",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/smith-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://smithmgt.com/about-us"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "smithmgt.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/smith-management",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-smithmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-thecopleygroup-com",
+ "label": "cursor-oct23a-b3-find-thecopleygroup-com",
+ "started": "2026-10-23T13:05:06Z",
+ "ended": "2026-10-23T13:06:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.291
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.085
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.493
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:thecopleygroup.com:ACwAAAF9mMEBNApDINbZuhjVGEshFwPMV_vqz4A",
+     "reason": "label:not_target",
+     "detail": "Director of Development & Facilities"
+    },
+    {
+     "id": "li:thecopleygroup.com:ACwAAACmVWQBACPCuYpqWluY0DALyu_annoOrcY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thecopleygroup.com:ACwAAALiGTABZ393Wd-fL6KPGQvL4dAV9ug0rXo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thecopleygroup.com:ACwAAAHaKXgBA9nTQ2OZixvw4lTwp7h9Z0ojA3U",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:thecopleygroup.com:ACwAAEMk4XMB6TmOS_64tlXtUG1M3K-8ihMOJL8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thecopleygroup.com:ellen-bruno",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:thecopleygroup.com:ryan-pittsley",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:thecopleygroup.com:bill-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Development & Facilities"
+    },
+    {
+     "id": "web:thecopleygroup.com:arielle-levensonfriedler",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:thecopleygroup.com:jill-hanna",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:thecopleygroup.com:sean-williamson",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:thecopleygroup.com:jesika-holmes",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thecopleygroup.com:ACwAAALiGTABZ393Wd-fL6KPGQvL4dAV9ug0rXo",
+     "reason": "label:company_mismatch",
+     "detail": "The Copley Institute"
+    }
+   ],
+   "seconds": 16.561
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:thecopleygroup.com:michael-phillips",
+     "reason": "merge:duplicate",
+     "detail": "li:thecopleygroup.com:ACwAAAnWdoEBNJC88TnTXxJ-5S2J8llmKDelmx4"
+    },
+    {
+     "id": "web:thecopleygroup.com:benjamin-levenson",
+     "reason": "merge:duplicate",
+     "detail": "li:thecopleygroup.com:ACwAAAQk-z0BtEvv4RtvRlJboXOCUYs30Bw1dfc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001008,
+  "total_usd": 0.046,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.046,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 79.451,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.291,
+   "linkedin": 13.085,
+   "website": 49.493,
+   "extract": 0.021,
+   "label": 16.561,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-thecopleygroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-thecopleygroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.046,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000245,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thecopleygroup.com",
+    "record_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+    "identity": {
+     "attio_name": "The Copley Group",
+     "site_name": "The Copley Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-copley-group",
+     "linkedin": "https://www.linkedin.com/company/the-copley-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.thecopleygroup.com/team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 3,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-thecopleygroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

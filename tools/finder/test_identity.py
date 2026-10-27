@@ -20,6 +20,7 @@ from __future__ import annotations
 import contextlib
 import csv
 import io
+import copy
 import json
 import os
 import sys
@@ -48,6 +49,23 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _FIX = os.path.join(_HERE, 'fixtures', 'identity')
 _ACCOUNTS_TXT = os.path.join(_FIX, 'accounts.txt')
 CONFIG = load_config()
+
+# 2026-10-23 Exa cost trim (context/process/19-exa-cost-trim.md): the tests
+# written before it pin the repair's old behaviour (every `exa_repair` switch
+# off); test_exa_repair_* turn each one on.
+LEGACY_REPAIR = {'own_domain_only': False, 'skip_without_homepage_link': False,
+                 'skip_when_site_found_people': False}
+_real_find_load = find_mod.load_config
+
+
+def _legacy_repair_load(*args, **kwargs):
+    cfg = _real_find_load(*args, **kwargs)
+    cfg['exa_repair'] = dict(LEGACY_REPAIR)
+    return cfg
+
+
+find_mod.load_config = _legacy_repair_load
+CONFIG['exa_repair'] = dict(LEGACY_REPAIR)
 # The pull rows `find` writes per account (`persona_pulls.active`: since
 # 2026-10-14 the one merged search, M).
 KEYS = find_mod.pulls_mod.active_keys(CONFIG)
@@ -477,6 +495,41 @@ def test_repair_unit() -> None:
     check('an Exa refusal: no repair, nothing charged, key never in the detail',
           (after.linkedin_action, usd, 'exa-SECRET' in after.detail,
            after.detail.endswith('repair: exa answered 402')), ('keep', 0.0, False, True))
+
+
+def test_exa_repair_switches() -> None:
+    """2026-10-23: own_domain_only asks for the firm's own site, 1 result;
+    skip_without_homepage_link sends no search when the homepage was read
+    and links no company page; an unread homepage still searches."""
+    on = copy.deepcopy(CONFIG)
+    on['exa_repair'] = {'own_domain_only': True, 'skip_without_homepage_link': False,
+                        'skip_when_site_found_people': False}
+    exa = FakeExa()
+    artisan = fixture_account('artisanproperties.com')
+    before = idm.site_identity(artisan, home('artisanproperties.com'))
+    after, usd = idm.repair_linkedin(artisan, before, home('artisanproperties.com'), transport=exa,
+                                     api_key='k', config=on)
+    check('own_domain_only: own site, 1 result, no category', exa.calls[0][2],
+          {'query': 'artisanproperties.com', 'includeDomains': ['artisanproperties.com'], 'numResults': 1,
+           'contents': {'text': {'maxCharacters': 1500}}})
+    check('own_domain_only: still finds the page', (after.linkedin, after.linkedin_source),
+          ('https://www.linkedin.com/company/artisan-properties', 'exa'))
+
+    on['exa_repair']['skip_without_homepage_link'] = True
+    exa = FakeExa()
+    after, usd = idm.repair_linkedin(artisan, before, home('artisanproperties.com'), transport=exa,
+                                     api_key='k', config=on)
+    check('skip_without_homepage_link: read homepage, no link -> no search, nothing spent',
+          (len(exa.calls), usd, after.detail.endswith('repair: homepage read, no company link (Exa skipped)')),
+          (0, 0.0, True))
+    oneshot = fixture_account('oneshot-pm.com')
+    after, usd = idm.repair_linkedin(oneshot, idm.site_identity(oneshot, home('oneshot-pm.com')),
+                                     home('oneshot-pm.com'), transport=exa, api_key='k', config=on)
+    check('skip_without_homepage_link: a homepage link still repairs, free',
+          (after.linkedin_source, usd, len(exa.calls)), ('homepage', 0.0, 0))
+    after, usd = idm.repair_linkedin(artisan, idm.site_identity(artisan, None), None,
+                                     transport=exa, api_key='k', config=on)
+    check('skip_without_homepage_link: an unread homepage still searches Exa', len(exa.calls), 1)
 
 
 def test_label_account_text() -> None:
@@ -1310,7 +1363,7 @@ def test_name_in_homepage_text() -> None:
 
 TESTS = (
     test_real_name_cases, test_verification, test_candidates, test_review_cases, test_linkedin_rules,
-    test_repair_unit, test_label_account_text, test_find_batch, test_no_budget_no_repair_search,
+    test_repair_unit, test_exa_repair_switches, test_label_account_text, test_find_batch, test_no_budget_no_repair_search,
     test_identity_command, test_binned_batch_cases, test_spelled_rules, test_page_rules,
     test_candidates_2026_10_08, test_retry_in_find, test_unread_history, test_retry_cap_in_find,
     test_retry_cap_in_identity_command, test_icp_unit, test_icp_prompt_commercial_and_reo,

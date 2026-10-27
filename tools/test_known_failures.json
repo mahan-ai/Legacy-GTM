@@ -1,0 +1,65 @@
+{
+  "base_sha": "a558717df5e2585431bb70237d4e0e11b777457d",
+  "made_at": "2026-10-26T14:10:00Z",
+  "mode": "full (env -i PATH HOME; vitest and finder included)",
+  "note": "BASE-0 suite pin (F21.5). Each entry is (suite, exact FAIL label as printed). kind=crash: the suite exits non-zero with no FAIL label; 'label' is the exception line with temp paths normalised to <tmp>. tools.linkedin.test_dry_day needs --selftest (it is not a failure). vitest at base: 30 files, 1328 passed, 0 failed.",
+  "known": [
+    {
+      "suite": "tools.planner.test_channels",
+      "label": "the row names are the approved copy sections, one to one"
+    },
+    {
+      "suite": "tools.planner.test_planner",
+      "label": "test_channels (email + LinkedIn split): reported failures above (its own FAILURES list)"
+    },
+    {
+      "suite": "tools.ingest.test_copy_doc",
+      "label": "12 LinkedIn campaigns"
+    },
+    {
+      "suite": "tools.ingest.test_copy_doc",
+      "label": "names are li/<lane>/L4/<sender>/<note|no-note>"
+    },
+    {
+      "suite": "tools.ingest.test_copy_doc",
+      "label": "exactly 6 no-note sections"
+    },
+    {
+      "suite": "tools.ingest.test_copy_doc",
+      "label": "12 sections"
+    },
+    {
+      "suite": "tools.ingest.test_fleet",
+      "label": "fleet_config.json: pool.platforms_allowed is exactly ['google']"
+    },
+    {
+      "suite": "tools.ingest.test_fleet",
+      "label": "active_pool with the real config: Microsoft excluded pool:platform_not_allowed"
+    },
+    {
+      "suite": "tools.ingest.test_render_linkedin",
+      "label": "12 real campaigns"
+    },
+    {
+      "suite": "tools.linkedin.deploy.test_evidence",
+      "label": "mirror: ACTIVITY_EVENT_TYPE_BY_STEP['invite'] = 'connection_request_sent', attio.ts's ACTIVITY_EVENT_TYPE['invited'] = 'Connection request sent'"
+    },
+    {
+      "suite": "tools.linkedin.deploy.test_evidence",
+      "label": "mirror: ACTIVITY_EVENT_TYPE_BY_STEP['m1'] = 'message_sent', attio.ts's ACTIVITY_EVENT_TYPE['message_sent'] = 'Message sent'"
+    },
+    {
+      "suite": "tools.linkedin.deploy.test_evidence",
+      "label": "mirror: ACTIVITY_EVENT_TYPE_BY_STEP['m2'] = 'message_sent', attio.ts's ACTIVITY_EVENT_TYPE['message_sent'] = 'Message sent'"
+    },
+    {
+      "suite": "tools.linkedin.deploy.test_evidence",
+      "label": "mirror: ACTIVITY_EVENT_TYPE_BY_STEP['m3'] = 'message_sent', attio.ts's ACTIVITY_EVENT_TYPE['message_sent'] = 'Message sent'"
+    },
+    {
+      "suite": "tools.linkedin.test_backup",
+      "kind": "crash",
+      "label": "FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/backups'"
+    }
+  ]
+}

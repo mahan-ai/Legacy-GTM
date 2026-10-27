@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+      "domain": "rpmoceanfront.com",
+      "name": "Real Property Management Oceanfront",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://rpmfl084.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2028 Americus #5",
+        "address_full": "2028 Americus #5, Perdido Key, FL 32507",
+        "days": 63,
+        "days_signal": "zumper_days_on_market",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zumper.com/address/2028-americus-ave-pensacola-fl-32507-usa",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zumper lists this $2,200 furnished townhome as Listed by RPM Oceanfront, and the same description is live on rpmfl084.appfolio.com, the listings widget on rpmoceanfront.com/houses-rent."
+      },
+      "evidence": "Zumper shows 2028 Americus #5 listed by RPM Oceanfront on 08/20/2026 (the days-on-market counter reads 57 and is stale; 2026-10-22 minus 2026-08-20 is 63). It is still on the AppFolio feed today. The other residential listing, 3111 Van Day Way, Crestview, was Listed for rent on Zillow on 8/24/2026 (59 days), so Americus is older. The third feed item, 4100 W Fairfield Dr Unit A, is commercial space and was not used.",
+      "unknowns": "No Zillow rental price history for 2028 Americus #5; the Zillow homedetails page is a for-sale listing (MLS #679376). Zumper also shows a duplicate row of the same description listed 08/19/2026."
+    },
+    {
+      "account_id": "25d0df9b-1adc-48d0-81be-390021dd938c",
+      "domain": "otherstreetcommunities.com",
+      "name": "Other Street Communities",
+      "listing_model": "mixed",
+      "live_listings": 10,
+      "feed_url": "https://otherstreetcommunities.com/available-homes/?_status=for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "2251 NE 19th Ave, Lot #60",
+        "address_full": "2251 NE 19th Ave, Lot #60, Ocala, FL 34470",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://otherstreetcommunities.com/home/charming-cozy-dream-home/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's for-rent feed lists this 2-bed mobile home at The Arbors of Ocala for $1,300/mo, and the same address is on their listing page."
+      },
+      "evidence": "The for-rent feed today shows three manufactured homes and seven vacant RV lots. 2251 NE 19th Ave, Lot #60 is the oldest home rental whose own page was published under 70 days (WordPress date 2026-08-20). 94 W Neptune St, Kissimmee, has been on that feed since 2026-02-23 and was not used. Zillow returned no rental price history for these park addresses (wrong city, or the off-market park record), and Zumper and HotPads had no days-on-market line for them.",
+      "unknowns": "No Zillow Listed-for-rent date, MLS list date, Zumper days on market, or HotPads listed date for the manufactured-home rentals. The WordPress publish date is not used as the days figure. Vacant RV lots were not treated as homes."
+    }
+  ]
+}

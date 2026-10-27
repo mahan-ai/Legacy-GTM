@@ -439,6 +439,10 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # the same, but neither the homepage nor the Exa company search named
         # a page other than the one already tried; detail says why.
         'linkedin:repair_none',
+        # the repair did not run: the firm's own website already gave people
+        # for the account (`exa_repair.skip_when_site_found_people`,
+        # context/process/19-exa-cost-trim.md). detail = how many.
+        'linkedin:repair_skipped',
         # the pull was answered from the pull cache (`*-pulls.jsonl`, 3 days):
         # an earlier find's own single run (the repeat-search cache,
         # 2026-10-14) or the batched prepull; charged nothing here, the

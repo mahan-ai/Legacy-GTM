@@ -1,0 +1,112 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b1-presence-presence",
+ "label": "cursor-oct21a-b1-presence-presence",
+ "started": "2026-10-21T11:09:00Z",
+ "ended": "2026-10-21T11:09:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "presence",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.615
+  }
+ ],
+ "cost": {
+  "cap_usd": 0.25,
+  "spent_usd": 0.0581,
+  "by_kind": {
+   "presence_profile": 0.048,
+   "presence_post": 0.008,
+   "presence_comment": 0.002
+  },
+  "total_usd": 0.0581
+ },
+ "timings": {
+  "total_seconds": 54.615,
+  "by_stage": {
+   "presence": 54.615
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "needed_file": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-p2-presence-needed.json",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-presence-presence-facts.json",
+  "verdicts": {
+   "strong": 4,
+   "weak": 8,
+   "left": 0
+  },
+  "cached": 0,
+  "read": 12,
+  "activity_read": 8,
+  "rows": [
+   {
+    "record_id": "b717dcb3-be40-46d2-8206-b4596bbad4db",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "02f868cf-6a54-40fd-b697-fa8fbcb0243c",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "8eb6ea8a-d23d-4593-bf10-d0aee0b9db00",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "0b79d114-3e31-4d62-bc0b-1ad06dd82e97",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "1dc33e69-e745-4f5d-a40d-83a8e9e2d630",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "b2940257-2562-4f92-9fe2-d8f424262c4a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "d4634e8b-0b47-4fa9-9518-2769c84949d1",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "7bbfd746-0f35-490b-93e7-a8ad89aae5fa",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "4d06f45b-72ad-4502-b6a6-41b5a1f5d929",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "357d9814-88e6-4530-b418-4566efe085a9",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "838d07ed-ad69-4b69-95c8-c37b952d0251",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "09896d8f-fd40-47d1-990f-c45df10bffda",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   }
+  ],
+  "failed_profile_run": false
+ }
+}

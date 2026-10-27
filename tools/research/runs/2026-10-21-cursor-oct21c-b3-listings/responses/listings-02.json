@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+      "domain": "kypmllc.com",
+      "name": "Kentuckiana Property Management",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://kypmllc.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "11812 Beacon Ct",
+        "address_full": "11812 Beacon Ct, Louisville, KY 40299",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/11812-Beacon-Ct-Louisville,-KY-40299_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address is on kypmllc.appfolio.com/listings (city spelled Louisvile on the feed). Zillow copy says Professionally managed by Kentuckiana Property Management."
+      },
+      "evidence": "Zillow price history for 11812 Beacon Ct, Louisville, KY 40299 shows Listed for rent on 2026-08-20 at $2,700 and a price change to $2,600 on 2026-09-28. 2026-10-21 minus 2026-08-20 is 62 days. Older feed listings that dated at 80 or more days were not used.",
+      "unknowns": "3301 Silverthorn Ln Apt 201 listed 2026-08-21 (61 days), one day newer. Habersham, Harlow, Trinity, Eminence, Franklin, Marengo, and Atwood listed in July 2026 (80-plus days). Trotters Pointe Dr #201 price history was truncated after a 2026-10-16 price change; the page's days-on-Zillow counter read 85 and was not used."
+    },
+    {
+      "account_id": "1d213f1f-430b-4633-9bde-e15fe0a3fdff",
+      "domain": "spmhouston.com",
+      "name": "Superior Property Management",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://spmhouston.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "1902 Church Street #9",
+        "address_full": "1902 Church Street #9, Galveston, TX 77550",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.zillow.com/homes/1902-Church-St-9-Galveston,-TX-77550_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium listing 59370 on spmhouston.managebuilding.com is 1902 Church Street - 9, Galveston, TX 77550, $1,000, available 8/27/2026. Zillow rent is $1,000 and the description matches the Buildium text."
+      },
+      "evidence": "Zillow price history for 1902 Church St APT 9, Galveston, TX 77550 shows the latest Listed for rent on 2026-08-28 at $1,000. 2026-10-21 minus 2026-08-28 is 54 days. The unit is one of 5 live Buildium rentals.",
+      "unknowns": "122 Pineview Drive listed 2026-06-19 (124 days) and was not used. 5218 Bernardo De Galvez Ave listed 2026-10-07 (14 days) and 8169 Garland St listed 2026-10-09 (12 days). 1902 Church Street #6 was not dated."
+    },
+    {
+      "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+      "domain": "fathompm.com",
+      "name": "Fathom Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 57,
+      "feed_url": "https://showmojo.com/d48a6470b6/l",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 219 at 2230 4th Avenue",
+        "address_full": "2230 4th Avenue #219, Seattle, WA 98121",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://showmojo.com/d48a6470b6/l",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo page is titled Fathom Property Management and lists 2230 4th Avenue 219, a studio at $1,305, available Dec 1. The same address is on fathompm.appfolio.com/listings."
+      },
+      "evidence": "Fathom Property Management publishes Seattle apartment communities and a ShowMojo availability page that said 57 results on 2026-10-21, including Unit 219 at 2230 4th Avenue. No per-unit days were taken because this is an apartment-community operator.",
+      "unknowns": "AppFolio alt text showed 52 unique addresses against ShowMojo's 57 results. Per-unit list dates were not collected."
+    },
+    {
+      "account_id": "1d932bc8-994f-4a6a-abcb-a6fae325cfff",
+      "domain": "sandiegodragonfly.com",
+      "name": "Dragonfly Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://showmojo.com/l/fea57c6083/3669-argonne-st-san-diego-ca-92117",
+      "category": "no_days",
+      "listing": {
+        "name": "3669 Argonne St",
+        "address_full": "3669 Argonne St, San Diego, CA 92117",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://showmojo.com/l/fea57c6083/3669-argonne-st-san-diego-ca-92117",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The ShowMojo page is titled Dragonfly Property Management and offers 3669 Argonne St at $2,895. The Zumper listing text says Dragonfly Property Management reviews applications."
+      },
+      "evidence": "ShowMojo listing fea57c6083 is live for the 2-bed house at 3669 Argonne St, San Diego, CA 92117, $2,895, available 2026-10-07. Zillow's page for that address is a for-sale estimate, and the Zumper page has no Days on market figure.",
+      "unknowns": "No full public inventory page was found on sandiegodragonfly.com. Older for-rent cards on a Peggy Walkush tour page were not confirmed live. No listed date was verified."
+    },
+    {
+      "account_id": "1d998289-403c-40d1-bacf-e18cbee0ed12",
+      "domain": "zealmgmt.com",
+      "name": "Zeal Property Management",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://zealpropertymanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "5740 Slick Rock Ct",
+        "address_full": "5740 Slick Rock Ct, Boulder, CO 80301",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/5740-Slick-Rock-Ct-Boulder,-CO-80301_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On zealpropertymanagement.appfolio.com/listings at $3,695, available now. Zillow description matches the AppFolio text and the current rent is $3,695 after the 2026-10-16 price change."
+      },
+      "evidence": "Zillow price history for 5740 Slick Rock Ct, Boulder, CO 80301 shows Listed for rent on 2026-08-14 at $4,200, then price changes on 2026-09-21 and 2026-10-16 to $3,695. 2026-10-21 minus 2026-08-14 is 68 days.",
+      "unknowns": "112 Ambrose St listed 2026-09-21 (30 days) and 3898 Beasley Dr listed 2026-10-12 (9 days). 84 Canon View Rd price history was truncated after a 2026-10-21 price change; the days-on-Zillow counter read 50 and was not used. 1421 Spruce Ave and 2938 Kalmia Ave Zillow URLs did not return the rental, and 805 29th Street resolved to a for-sale condo rather than unit 555."
+    }
+  ]
+}

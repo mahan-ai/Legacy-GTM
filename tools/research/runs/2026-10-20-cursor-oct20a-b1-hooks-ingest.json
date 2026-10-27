@@ -1,0 +1,92 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-20-cursor-oct20a-b1-hooks-ingest",
+ "label": "cursor-oct20a-b1-hooks-ingest",
+ "started": "2026-10-20T09:42:53Z",
+ "ended": "2026-10-20T09:42:53Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "identify",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "97b22263-35ae-4793-9ea1-3d382b472912",
+     "reason": "identify:no_match",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "1e133759-1e2e-4bf6-9f6e-aa01ffcd216b",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    },
+    {
+     "id": "63afa25f-f3e8-46b9-8b08-9c703786a61a",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    },
+    {
+     "id": "cd6a5327-b6db-4610-9553-60ae5f7b18c5",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    },
+    {
+     "id": "ff4fbf7e-e0d5-403a-985b-62dcde58340d",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "tier",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 32,
+  "exa_usd": 0.224,
+  "exa_usd_by_person": {
+   "1e133759-1e2e-4bf6-9f6e-aa01ffcd216b": 0.014,
+   "4a8a7b8c-a5db-4bbe-983d-21907a7fc09f": 0.021,
+   "69849143-404f-4be6-9945-e594ccdec3b3": 0.014,
+   "f8085d87-9980-48f1-b538-a68315c8889c": 0.014,
+   "e66cee0c-e196-4181-a339-23850b41cd1f": 0.014,
+   "9071653c-034c-42ba-8158-126bbc321a8a": 0.021,
+   "1bebbf9b-215d-440c-b398-a8bdec561f1f": 0.014,
+   "97b22263-35ae-4793-9ea1-3d382b472912": 0.014,
+   "ff4fbf7e-e0d5-403a-985b-62dcde58340d": 0.014,
+   "0b514583-5ca5-4d75-9436-d52f28141e81": 0.014,
+   "cd6a5327-b6db-4610-9553-60ae5f7b18c5": 0.014,
+   "e7c78e99-66b1-4b01-be78-93172412cf5d": 0.014,
+   "63afa25f-f3e8-46b9-8b08-9c703786a61a": 0.014,
+   "b14c2363-07f7-4095-8d3f-c2f3e9e11861": 0.014,
+   "409f4a55-5426-4bf3-9270-3c7894cc0476": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0149
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "identify": 0.0,
+   "tier": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "tiered": 14,
+   "stopped": 1
+  },
+  "dig_list": []
+ }
+}

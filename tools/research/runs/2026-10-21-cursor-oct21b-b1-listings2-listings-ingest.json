@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b1-listings2-listings-ingest",
+ "label": "cursor-oct21b-b1-listings2-listings-ingest",
+ "started": "2026-10-21T18:05:39Z",
+ "ended": "2026-10-21T18:05:39Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b1-listings2",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings2-facts.json",
+  "facts_written": 7,
+  "by_category": {
+   "with_days": 2,
+   "no_days": 0,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+    "domain": "houseinorderpm.com",
+    "name": "House in Order Property Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+    "domain": "keyrenterwestseattle.com",
+    "name": "Keyrenter West Seattle",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0ced5443-5fcf-41ff-888e-5ffbe75cb45c",
+    "domain": "algonquin-properties.com",
+    "name": "Algonquin Property Management",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "a474f844-184a-4cc8-8415-814d57586a51",
+      "domain": "elmgrovecompanies.com",
+      "name": "Elm Grove Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 30,
+      "feed_url": "https://elmgrovecompanies.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Kearsarge Block",
+        "address_full": "5 S State, Unit 101, Concord, NH 03301",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://elmgrovecompanies.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "elmgrovecompanies.com links elmgrovecompanies.appfolio.com, which lists Kearsarge Block, 5 S State unit 101, Concord, NH 03301, studio, rent $1,550, available now."
+      },
+      "evidence": "Elm Grove's AppFolio feed showed 30 apartment units today across their communities, including the studio at Kearsarge Block. Page 2 returned no further vacancies.",
+      "unknowns": "No per-unit listed date on the community feed."
+    },
+    {
+      "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+      "domain": "g-b.com",
+      "name": "Goodale & Barbieri",
+      "listing_model": "mixed",
+      "live_listings": 65,
+      "feed_url": "https://g-b.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at 206 Flats",
+        "address_full": "206 S Post St, Spokane, WA 99201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://g-b.com/apartments/206-flats/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Goodale & Barbieri's apartments search lists 206 Flats at 206 S Post St, and the community page says it is now leasing studios and one-bedrooms. Their QuickLease portal gives the ZIP 99201."
+      },
+      "evidence": "g-b.com/apartments/ showed 65 residential addresses today, including 206 Flats, whose page says studios and one-bedrooms are now leasing. Duplexes are also on the feed; none were dated.",
+      "unknowns": "Individual duplexes were not dated on Zillow, so an older per-address vacancy under 70 days could exist. The studio at 206 Flats is the open thing confirmed now leasing."
+    },
+    {
+      "account_id": "2e1666d7-ae7d-4c7e-9747-0d88683f7d2a",
+      "domain": "trillist.com",
+      "name": "Trillist Investment Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.trillist.com/our-portfolio/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Trillist's site is an investment portfolio (YOO on the Park, 1138 Peachtree, AQUA Midtown). AQUA is described as condominiums. There is no Trillist vacancy feed. A third-party RentDeals page shows priced units at YOO on the Park but does not name Trillist as the manager.",
+      "unknowns": "Could not confirm Trillist currently leases YOO on the Park rather than a third-party manager."
+    },
+    {
+      "account_id": "2e3a0554-ceb8-493a-8aff-454434bdcde2",
+      "domain": "keyrenterwestchester.com",
+      "name": "Keyrenter Westchester",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://keyrenter123.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "119 Edgewood Road",
+        "address_full": "119 Edgewood Road, Ossining, NY 10562",
+        "days": 36,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-16",
+        "source_url": "https://www.zillow.com/homes/119-Edgewood-Road-Ossining,-NY-10562_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio detail page for 119 Edgewood Road lists info@keyrenterwestchester.com, and the Zillow description uses Keyrenter's application criteria. Rent $6,500 matches the feed."
+      },
+      "evidence": "Zillow's price history for 119 Edgewood Rd, Ossining, NY 10562 shows the latest Listed for rent on 9/16/2026 at $6,500, which is 36 days before 2026-10-22. The same address is on Keyrenter Westchester's AppFolio today. 152 Rock Creek Ln was listed for rent 9/18/2026 (34 days).",
+      "unknowns": "208 Hudson St, Ithaca, HotPads says Listed Apr 13 with no year (192 days if 2026), so it was not used. 510 N Albany St, Ithaca, had no Zillow rental page in the right city. Both Ithaca listings use the same Keyrenter Westchester email and remain on the feed."
+    },
+    {
+      "account_id": "2ecfa53f-439d-49a7-86df-5c4bc6335eb8",
+      "domain": "pmicitrusvalley.com",
+      "name": "PMI Citrus Valley",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.pmicitrusvalley.com/menifee-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "359 East 1st Street",
+        "address_full": "359 East 1st Street, San Jacinto, CA 92583",
+        "days": 34,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-18",
+        "source_url": "https://www.zillow.com/homes/359-East-1st-Street-San-Jacinto,-CA-92583_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "PMI Citrus Valley's Rentvine feed and homes page list this 2-bed at $2,200, and the listing contact is PMI Citrus Valley, info@pmicitrusvalley.com. The Zillow description matches that listing."
+      },
+      "evidence": "Zillow price history for 359 E 1st St, San Jacinto, CA 92583 shows the latest Listed for rent on 9/18/2026 at $2,200, which is 34 days before 2026-10-22. The city matches. Rentvine shows the same home active, advertised 2026-09-18.",
+      "unknowns": "The Rentvine public listings API returned this one active home and no others."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1c05fedb-6c51-404f-84fc-374009b219fc",
+      "domain": "heartpm.com",
+      "name": "Heart Property Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://www.heartpm.com/dallas-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "4555 Altamesa Boulevard",
+        "address_full": "4555 Altamesa Boulevard, Fort Worth, TX 76133",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/4555-Altamesa-Boulevard-Fort-Worth,-TX-76133_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Heart Property Management's Rentvine feed (heartpm.rentvine.com) and dallas-homes-for-rent at $2,075; Zillow price history shows the same townhouse, latest Listed for rent 2026-09-03, current rent $2,075."
+      },
+      "evidence": "Zillow price history for 4555 Altamesa Blvd, Fort Worth, TX 76133 lists Listed for rent on 2026-09-03 ($2,125) and a price change to $2,075 on 2026-10-08. 2026-10-21 minus 2026-09-03 is 48 days. The address is one of 7 active Rentvine listings.",
+      "unknowns": "414 E Grenoble Drive (Rentvine advertised 2026-08-04) had no Zillow page after two attempts. 737 Snowden Dr price history shows price changes back through 2026-08-01 and hides Listed for rent behind Show more, so it is older than 70 days and was not used."
+    },
+    {
+      "account_id": "1c4bb442-371c-4892-a248-9d5b51e2d4f2",
+      "domain": "linebackerproperties.com",
+      "name": "Linebacker Equity Management",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.linebackerproperties.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Linebacker Equity Management's site lists six Houston and Pasadena communities. ResMan availability linked from those pages (Mapletree Gardens, Queens Lane, Glenview, Los Pinos, Colony Manor, Gatehouse) all showed 0 units available on 2026-10-21.",
+      "unknowns": "Community pages say Apply Today and Glenview says upgraded units are available, but the live ResMan portals returned no open units."
+    },
+    {
+      "account_id": "1cc16f80-4b6f-4f5a-997d-55f68930e455",
+      "domain": "ritzproperties.com",
+      "name": "Ritz Properties, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://ritzproperties.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "3906 Ridgemoor Dr #2",
+        "address_full": "3906 Ridgemoor Dr #2, Studio City, CA 91604",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ritzproperties.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed today on ritzproperties.appfolio.com/listings as a 1-bed at $2,495, and the detail page names Ritz Properties, Inc. (424) 254-9740."
+      },
+      "evidence": "AppFolio shows 8 live residential listings in Studio City, West Hollywood, and Los Angeles, including 3906 Ridgemoor Dr. #2, available now at $2,495. Zillow URLs for these addresses resolved to the wrong cities, and Zumper for the Hollywood house showed no Days on market figure.",
+      "unknowns": "No Zillow Listed for rent date, Zumper days-on-market count, or HotPads listed date was retrieved. A RentalSource page said 6544 DeLongpre Ave was advertised 2026-06-24 but was last checked 2026-07-28 and showed a stale $3,650 rent, so that date was not used."
+    },
+    {
+      "account_id": "1cd24023-0590-4745-bd89-c56e59e33cbe",
+      "domain": "pmiwillowglen.com",
+      "name": "PMI Willow Glen",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://www.sanjose-propertymanagementinc.com/san-jose-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "2713 Laughlin Court",
+        "address_full": "2713 Laughlin Court, Merced, CA 95341",
+        "days": 52,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-30",
+        "source_url": "https://www.zillow.com/homes/2713-Laughlin-Court-Merced,-CA-95341_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On pmiwillowglen.rentvine.com and the PMI Willow Glen homes page at $2,500, contact nwkhashan@pmiwillowglen.com and phone 669-312-4774. Zillow lists the same address for rent at $2,500."
+      },
+      "evidence": "Zillow price history for 2713 Laughlin Ct, Merced, CA 95341 shows Listed for rent on 2026-08-30 at $2,500. 2026-10-21 minus 2026-08-30 is 52 days. The other Rentvine listing, 7379 Tulare Hill Drive, was advertised 2026-10-20.",
+      "unknowns": "Zillow labels 2713 Laughlin an apartment; the firm's page calls it a single-family home. Both are residential. The Rentvine contact name is Nabeel Khashan at the firm's phone and email."
+    },
+    {
+      "account_id": "1cdb9164-6cff-47e3-a791-9ca9fd8d13ab",
+      "domain": "tridentmanager.com",
+      "name": "Trident Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "tridentmanager.com (St. Petersburg, FL, broker Kyle Launius) has services and a rental-analysis page and no vacancies feed. No AppFolio, Buildium, Rentvine, or ShowMojo listings page turned up for this firm.",
+      "unknowns": "Inventory that is not posted publicly would not show in this check."
+    }
+  ]
+}

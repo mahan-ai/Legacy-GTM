@@ -1,0 +1,315 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b2-find-ruddymgt-com",
+ "label": "cursor-oct21b-b2-find-ruddymgt-com",
+ "started": "2026-10-21T17:25:47Z",
+ "ended": "2026-10-21T17:26:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.207
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ruddymgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.629
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.496
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:ruddymgt.com:ACwAABlKZI4BkQruzL0xt0cr_7vBQWadvim4yQo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:ruddymgt.com:ACwAADigwkABdS2vUbnOkHUjDC51mtEJ8Cdqy38",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ruddymgt.com:ACwAACAfkboB5xF1z_WcmWzttSohfbo3IX2hN4c",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:ruddymgt.com:ACwAAGcXBf4BM8KK0F8WKWuDi0f8VZOtHUi4zEk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ruddymgt.com:michelle-perez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ruddymgt.com:eddy-alay",
+     "reason": "label:not_target",
+     "detail": "Director-Accounting"
+    },
+    {
+     "id": "web:ruddymgt.com:quasim-pugh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ruddymgt.com:ramon-perez",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:ruddymgt.com:alexa-gutierrez",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:ruddymgt.com:gabby-aguilar",
+     "reason": "label:not_target",
+     "detail": "Director-Maintenance & Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ruddymgt.com:ACwAAD7vYUkBu6ZQVo4wXMcRp2Y7ZJDM6EI6Ucs",
+     "reason": "label:company_mismatch",
+     "detail": "RUDDY."
+    },
+    {
+     "id": "li:ruddymgt.com:ACwAAD7vYUkBu6ZQVo4wXMcRp2Y7ZJDM6EI6Ucs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ruddymgt.com:ACwAAEZD8C4BNOo3ks4jyri10u878_sVKW9vXws",
+     "reason": "label:company_mismatch",
+     "detail": "RUDDY."
+    },
+    {
+     "id": "li:ruddymgt.com:ACwAAEZD8C4BNOo3ks4jyri10u878_sVKW9vXws",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ruddymgt.com:jennifer-green",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 25.029
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:ruddymgt.com:peter-ruddy",
+     "reason": "merge:duplicate",
+     "detail": "li:ruddymgt.com:ACwAAD7vYUkBu6ZQVo4wXMcRp2Y7ZJDM6EI6Ucs"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000809,
+  "total_usd": 0.0428,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0428,
+  "usd_per_person": 0.0107
+ },
+ "timings": {
+  "total_seconds": 67.38,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.207,
+   "linkedin": 14.629,
+   "website": 27.496,
+   "extract": 0.019,
+   "label": 25.029,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-ruddymgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-ruddymgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0428,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000409,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ruddymgt.com",
+    "record_id": "0ffbe56a-752a-4b53-8819-4c3c2de45222",
+    "identity": {
+     "attio_name": "Ruddy Management Co (CO)",
+     "site_name": "RUDDY",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/washington-rental-management",
+     "linkedin": "https://www.linkedin.com/company/washington-rental-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ruddymgt.com/team"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-ruddymgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

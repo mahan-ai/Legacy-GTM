@@ -1,0 +1,453 @@
+[2026-10-21T10:43:45Z] round initialised: b1,b2,b3,b4, linkedin b1
+[2026-10-21T10:43:45Z] b1: batch state initialised
+[2026-10-21T10:43:46Z] b2: batch state initialised
+[2026-10-21T10:43:46Z] b3: batch state initialised
+[2026-10-21T10:43:46Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct21a-round-state.json   [2026-10-21T10:43:55Z]
+[2026-10-21T10:43:55Z] launched the round prepare (pid 3310, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-21 --out tools/planner/runs/2026-10-06-cursor-oct21a-preflight.json --linkedin   [2026-10-21T10:43:55Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-21, Email: P 388 (Podcast 70, Mentorship 62, Sales 210, Content 46)
+plan day 2026-10-21, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 10 of 17 campaigns live; seats sending: filip-main, luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 2 red flag(s)
+  RED FLAG Findymail: 514 refusals in the last 7d (402 refused ×514)
+  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)
+  spend guard: ok (Apify $110.68 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-21T10:44:04Z]
+sweep  arrived 11812  passed 1  stopped 11811
+close  arrived 1  passed 1  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-21-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct21a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-21T10:45:03Z]
+fresh ranked: 51-250 1, 11-50 2318; pre-checking 129
+fresh pool before this pick (uncapped): In-ICP 3932, never picked 2319 (51-250 1, 11-50 2318)
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1346, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 1616, never picked 3; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+account  arrived 129  passed 128  stopped 1  BALANCED
+identity  arrived 128  passed 125  stopped 3  BALANCED
+icp  arrived 125  passed 125  stopped 0  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:homepage_unread  (1)  acct:fernwoodcommunities.com
+  identity:unverified  (2)  acct:nicherealtyassoc.com, acct:b-b.managebuilding.com
+[identity] names: {'keep': 120, 'write': 5, 'retry': 1, 'unverified': 2}; linkedin: {'keep': 47, 'none': 78, 'write': 3}
+[identity] name  milehighapts.com: '1500 S Albion St Apartments' -> 'MileHighAPTS.com Apartments' (title)
+[identity] name  augustrealestate.com: 'Expo Park | Lofts' -> 'August Real Estate Co.' (og_site_name)
+[identity] name  emerge-living.com: 'Disrupt Management' -> 'Emerge Living' (title)
+[identity] name  haleproperties.net: 'COTTONWOOD APARTMENTS 1' -> 'Hale Properties' (title)
+[identity] name  nuvo-properties.com: 'Marbella Apartments' -> 'Nuvo' (og_site_name)
+[identity] linkedin  wasatchpm.com: none -> https://www.linkedin.com/company/wasatch-property-managers
+[identity] linkedin  keyrenterwestseattle.com: none -> https://www.linkedin.com/company/keyrenter-property-management-west-seattle
+[identity] linkedin  pmiterminus.com: none -> https://www.linkedin.com/company/pmi-terminus
+[identity] retry  fernwoodcommunities.com: homepage not read (403); attio name shares no word with 'fernwoodcommunities'; searched again later, not binned (try 1 of 3)
+[identity] icp: {} asked 0, not asked {'icp_status set': 125}; $0.0000 of $0.50
+[identity] /workspace/tools/finder/runs/2026-10-21-cursor-oct21a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   128 accounts, 10 written: 5 company names, 3 company LinkedIn pages, 2 binned (icp_status Unreachable), 0 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                118  identity:nothing_to_write
+             name            0260aeae-f0fb-4087-9bfd-096a9fefbd64 1500 S Albion St Apartments -> MileHighAPTS.com Apartments
+             linkedin        02e65eb3-cc1f-43f0-965e-37878f418583 - -> https://www.linkedin.com/company/wasatch-property-managers
+             name            03c7ace9-2d95-437d-a62d-591881d9cc65 Expo Park | Lofts -> August Real Estate Co.
+             name            070c3352-0ae2-49da-8d3b-b5904699cefc Disrupt Management -> Emerge Living
+             name            0983b17a-7ab7-49b9-8962-0ab5105f3c9e COTTONWOOD APARTMENTS 1 -> Hale Properties
+             binned          0a51ba7f-6538-469e-b23a-1e02377114fc icp_status In ICP -> Unreachable
+             binned          0a69f1ff-6767-4340-ac08-56029852d7b7 icp_status In ICP -> Unreachable
+             linkedin        0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19 - -> https://www.linkedin.com/company/keyrenter-property-management-west-seattle
+             name            0c95c89f-23af-49b9-af73-8d41030667c9 Marbella Apartments -> Nuvo
+             linkedin        0d6767eb-99c0-404c-80a1-ee390cf5796a - -> https://www.linkedin.com/company/pmi-terminus
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21a-precheck.json
+ledger: balanced — 128 accounts in, 118 stopped with a reason
+passing pre-check: 51-250 0, 11-50 126
+b1: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b1-cohort.txt
+b2: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b2-cohort.txt
+b3: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b3-cohort.txt
+b4: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct21a-find.txt
+pool after this pick: In-ICP 3932, never picked 2219 (51-250 1, 11-50 2218) -> tools/planner/runs/2026-10-21-cursor-oct21a-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T10:53:59Z]
+[exit 0]
+[2026-10-21T10:54:00Z] pick done; commit: committed and pushed to main
+
+$ bash context/process/workflows/batch/find.sh /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-find-todo.txt   [2026-10-21T10:54:00Z]
+spend guard: ok (Apify $110.68 left, Findymail has capacity)
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 allsenusa.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 liveatfinley.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 sltproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 liveinlasvegasnow.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 mpmsd.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 willinproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 jmpropertymgmt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 jjcrealtygroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 walktostate.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 milehighapts.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 alliancela.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 allemeryville.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 sharpeproperties.managebuilding.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 rentintheheights.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 ampmanagementco.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 daveygoosmann.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 navarrerealestatesource.com exit 0
+cursor-oct21a-b1 capitalcaldwell.com exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 birdpm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 lukerandco.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 repassproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 milehighluxpm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 cascadesatnorthlakeapartments.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 nsmanagementco.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 elitelivingrealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 novelmanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 rpm-alliances.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 ladderoneproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 stintinomanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 hnnatlanta.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b1 wasatchpm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 vivapropertieschicago.com exit 0
+cursor-oct21a-b2 thesteadatfarmington.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 domahomemanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 primeramanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 chicagoapartmentplace.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 bluefamilydevelopment.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 kattrealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 mineralspringscommons.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 westpointproperty.com exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 struckpropertymanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 alvarengahomes.com exit 0
+cursor-oct21a-b2 nearurbanliving.com exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 augustrealestate.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 stragopm.com exit 0
+cursor-oct21a-b2 urbandwellproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 veritaspropertyco.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 4040enterprise.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 landmarkrealtyllclv.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 hickorywoods-apts.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 pmialliance.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 sterlingpropertiesandmanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 villagelibertyfarms.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 mainstreetchicagollc.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 sauerproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 iconicpm.com exit 0
+cursor-oct21a-b2 signaturealaska.net exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 standardmgmt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 soldbyheckerrealestate.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b2 charlottehomesandrentals.com exit 0
+cursor-oct21a-b3 cinointernationalinc.com exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 agapepropertymgmt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 ezhomes.org exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 blueviewrealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 santarosaapartmenthomes.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 southernskyrealtynashville.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 forterpm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 torreypinespm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 coxworthamrealestate.com exit 0
+cursor-oct21a-b4 pittsburghpropertymanagement.net exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 pointegrand.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 rpminstantequityaustin.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 titanre.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 neuseriverproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 fernwoodcommunities.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 missionpropertyservices.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 soholuxrentals.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 jrgpropertymanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 wjm.managebuilding.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 renthubbard.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 gpkassociates.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b3 dfwpropertymanagementinc.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 belwoodprop.com exit 0
+cursor-oct21a-b4 wongpropertiescolorado.com exit 0
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct21a-b4 ven-americanre.com exit 0
+cursor-oct21a-b4 apartment-insight.com exit 0
+cursor-oct21a-b4 themaevegroup.com exit 0
+cursor-oct21a-b4 alfanopropertymanagement.com exit 0
+cursor-oct21a-b4 haleproperties.net exit 0
+cursor-oct21a-b4 emeralddoor.com exit 0
+cursor-oct21a-b3 emerge-living.com exit 0
+cursor-oct21a-b4 brownstoneleasing.com exit 0
+cursor-oct21a-b4 cupropertymanagement.com exit 0
+cursor-oct21a-b4 andoverllc.com exit 0
+cursor-oct21a-b4 orlando-equity.com exit 0
+cursor-oct21a-b4 fresnomanagementcompany.com exit 0
+cursor-oct21a-b4 fisherteamsandiego.com exit 0
+cursor-oct21a-b4 oceandevelopment.com exit 0
+cursor-oct21a-b4 rpmmetroatl.com exit 0
+cursor-oct21a-b4 kmrealtygroup.net exit 0
+finder: 100 ok / 0 failed
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T10:59:08Z]
+[exit 0]
+[2026-10-21T10:59:09Z] find done; commit: committed and pushed to main
+
+$ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct21a-find.txt --apply   [2026-10-21T10:59:09Z]
+100 accounts, missing [], people 93, accounts rows 98, team-page facts 7, finder spend $1.86
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    93 rows -> 93 kept, 0 dropped
+           team-page emails: 7 matched of 7 facts (2026-10-21-cursor-oct21a-site-email-facts.json)
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  93 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    93 people -> 92 matched, 0 new, 1 review
+                  1  matched_linkedin
+
+3 ENRICH   93/93 person rows classified
+                 84  lookup table — no model call
+                  9  model tail (qwen/qwen3.7-flash), 9 sent
+
+4 SCREEN   93 eligible, 0 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+
+5 WRITE    companies  0 created, 0 updated, 49 unchanged, 44 rows at a company already saved this run
+           people     91 created, 0 updated, 1 unchanged, 1 skipped (review)
+           team-page emails banked Unknown: 7, skipped {}
+
+6 QUEUE    0 queued, 0 already there, 0 suppressed
+
+7 STAMP    98 accounts, 98 stamped people_found_at = 2026-10-21
+           in the same PUT: 0 company names, 13 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        00556bf3-add6-484e-81d5-f07497a56e81 https://www.linkedin.com/company/elite-living-realty -> https://www.linkedin.com/company/eliteliving-realty
+             linkedin        0105aee8-b6a0-4cbb-a7eb-3ea88d059deb - -> https://www.linkedin.com/company/merchant-property-management
+             linkedin        0208590e-6bb7-4594-9ac5-088d2bc0962a - -> https://www.linkedin.com/company/repass-properties-llc
+             linkedin        02a1cabc-ba10-41f6-a834-a12fb5685595 - -> https://www.linkedin.com/company/hnn-atlanta-inc
+             linkedin        0387ed82-bd39-458f-8a88-2529609cc428 https://www.linkedin.com/company/west-point-property-management-inc. -> https://www.linkedin.com/company/west-point-property-management-inc
+             linkedin        04673974-e5f6-4dab-8b12-6f0896f6ed3d - -> https://www.linkedin.com/company/primera-property-management-llc
+             linkedin        06d1aa1b-552f-4fad-af6c-f5832211095a https://www.linkedin.com/company/torrey-pines-properties-llc -> https://www.linkedin.com/company/torrey-pines-property-management
+             linkedin        07e309e2-0a3d-4378-ab84-2eb60fc50ff6 - -> https://www.linkedin.com/company/pointegrand
+             linkedin        0844c20f-3179-4a95-852f-cd7caf290f50 - -> https://www.linkedin.com/company/gpk-inc
+             linkedin        08693626-69de-48dc-b391-7750e93166c1 - -> https://www.linkedin.com/company/ocean-development
+             linkedin        08f0ba53-9d47-4043-90b0-4bdda371036e - -> https://www.linkedin.com/company/remax-town-square
+             linkedin        092e5e92-2af5-4761-87ae-e915704b2930 https://www.linkedin.com/company/andoverllc -> https://www.linkedin.com/company/27057386
+             linkedin        0a237cf7-4f50-4b0b-8c34-372feef2c173 - -> https://www.linkedin.com/company/orlando-equity
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21a-bank.json
+ledger: balanced — 93 rows in, 0 queued, 94 stopped with a reason
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:08:38Z]
+[exit 0]
+[2026-10-21T11:08:39Z] bank done; commit: committed and pushed to main
+round prepare done: {"check": {"preflight": "tools/planner/runs/2026-10-06-cursor-oct21a-preflight.json", "vendor_flags": 2, "status": "done", "started": "2026-10-21T10:43:55Z", "at": "2026-10-21T10:44:04Z", "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"}, "sweep": {"status": "done", "started": "2026-10-21T10:44:04Z", "at": "2026-10-21T10:45:03Z", "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"}, "pick": {"accounts": 100, "pull": "pulled", "commit": "nothing new to commit", "status": "done", "started": "2026-10-21T10:45:03Z", "at": "2026-10-21T10:53:58Z", "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcc
+[2026-10-21T11:08:47Z] b1: launched prepare (pid 12853, attempt 1)
+[2026-10-21T11:08:47Z] b2: launched prepare (pid 12854, attempt 1)
+[2026-10-21T11:08:47Z] b3: launched prepare (pid 12855, attempt 1)
+[2026-10-21T11:08:47Z] b4: launched prepare (pid 12856, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:08:47Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:09:07Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:09:17Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:09:27Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:09:37Z]
+[2026-10-21T11:09:37Z] wave 1: 6 jobs, 7 prompts
+[2026-10-21T11:19:52Z] b1: launched contact (pid 22442, attempt 1)
+[2026-10-21T11:19:52Z] b2: launched contact (pid 22443, attempt 1)
+[2026-10-21T11:19:52Z] b3: launched contact (pid 22444, attempt 1)
+[2026-10-21T11:19:52Z] b4: launched contact (pid 22445, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:24:42Z]
+[2026-10-21T11:24:42Z] wave 2: 1 jobs, 1 prompts
+[2026-10-21T11:33:03Z] b1: launched contact2 (pid 38958, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:33:03Z]
+batch_log: 74 rows (69 batches, 13 days, 2 kept from the tab) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:33:33Z]
+[2026-10-21T11:33:33Z] wave 3: 4 jobs, 4 prompts
+[2026-10-21T11:44:20Z] b1: launched finish (pid 42691, attempt 1)
+[2026-10-21T11:44:20Z] b2: launched finish (pid 42692, attempt 1)
+[2026-10-21T11:44:20Z] b3: launched contact2 (pid 42693, attempt 1)
+[2026-10-21T11:44:20Z] b4: launched finish (pid 42694, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:44:40Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:44:50Z]
+[2026-10-21T11:44:50Z] wave 4: 1 jobs, 1 prompts
+[2026-10-21T11:50:31Z] b3: launched finish (pid 49707, attempt 1)
+[2026-10-21T11:50:52Z] hard rule-breakers: 0 found, 0 drafts, status done
+[2026-10-21T11:50:52Z] every batch is in review or failed; report draft tools/planner/runs/2026-10-06-cursor-oct21a-round-report.md
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:50:54Z]
+[2026-10-21T11:54:48Z] report written: tools/planner/runs/2026-10-06-cursor-oct21a-round-report.md
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:54:50Z]
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:09:24Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:09:28Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:09:32Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:09:36Z]
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:09:41Z]
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:10:05Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:11:04Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:11:06Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:12:12Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:12:17Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:13:10Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:13:11Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:14:15Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:14:21Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:15:09Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:15:11Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:16:55Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:17:06Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:17:52Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:17:53Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T17:18:57Z]

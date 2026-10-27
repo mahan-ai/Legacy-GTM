@@ -1,0 +1,71 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "0defd3bf-06da-45b2-b7eb-274966928d85",
+      "domain": "adrproperties.com",
+      "name": "ADR Preferred Business Properties",
+      "listing_model": "mixed",
+      "live_listings": 25,
+      "feed_url": "https://adr.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "152 N Arnaz Dr Unit B",
+        "address_full": "152 N Arnaz Dr Unit B, Beverly Hills, CA 90211",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/152-North-Arnaz-Drive-Beverly-Hills,-CA-90211_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "adrproperties.com wires AppFolio database adr; that feed lists 152 North Arnaz Drive - Unit B, Beverly Hills, CA 90211 at $3,795, 2 bd / 1.5 ba, 1,500 sqft, and the Zillow rental page matches that address, rent, and size."
+      },
+      "evidence": "On 2026-10-23 the AppFolio feed still showed Unit B. Zillow price history's latest Listed for rent row is 8/17/2026 at $3,795, which is 67 days before 2026-10-23. Casa California unit 16's latest Listed for rent is 7/18/2026 (97 days) and was not used.",
+      "unknowns": "Zillow URLs for Sherman Way, Reseda Blvd, Cahuenga Blvd, and some Grismer Ave units resolved to the wrong city or an off-market unit, so those list dates were not read."
+    },
+    {
+      "account_id": "0e2efe2b-b417-4b16-b1d6-c23866c25efd",
+      "domain": "craiglandhousing.com",
+      "name": "Craigland BYU-Idaho Student Housing",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.craiglandhousing.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "a bed at Brooklyn",
+        "address_full": "345 S 2nd W, Rexburg, ID 83440",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.brooklynapts.net/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "craiglandhousing.com says Craigland operates Brooklyn and links to brooklynapts.net, which shows Fall 2026 with only 1 bed left."
+      },
+      "evidence": "Brooklyn's page lists Fall 2026 (09/09/2026–12/18/2026) as women's housing with availableBeds 1 and the text Only 1 left. No unit number or list date is published. Bunkhouse Fall 2026 also shows 1 bed left.",
+      "unknowns": "The open bed has no unit or floor-plan name. Later terms (winter through fall 2027) are pre-leasing whole inventories and were not used."
+    },
+    {
+      "account_id": "0fd225e6-a0a9-48ec-842f-6ad1900f48b1",
+      "domain": "velairmanagement.com",
+      "name": "Velair Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 49,
+      "feed_url": "https://velairmanagement.com/our-properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Lofts on Rose",
+        "address_full": "1180 Prosperity Ave, St. Paul, MN 55106",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://velairmanagement.com/property/lofts-on-rose-55/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Lofts on Rose property page uses LoftsonRose@VelairManagement.com, and Velair's property record flags one Two Bedroom available at 1180 Prosperity Ave."
+      },
+      "evidence": "The WordPress property feed (property id 6305) sets property_bedrooms_available to 1 on the Two Bedroom at $1,272–$1,281. The community page calls it an income-restricted 55+ apartment community with a vacancy, not a waitlist. No per-unit list date.",
+      "unknowns": "The property page HTML does not print the vacancy count; that count is on the WordPress record that powers Our Properties. Homepage copy still says a 2-bedroom from $1,170 only at Lofts on Rose, which does not match the $1,272 feed rent. 31 communities have 49 floor plans flagged available."
+    }
+  ]
+}

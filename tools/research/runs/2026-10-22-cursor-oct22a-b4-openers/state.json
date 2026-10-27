@@ -1,0 +1,492 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-22-cursor-oct22a-b4-openers",
+ "label": "cursor-oct22a-b4-openers",
+ "started": "2026-10-22T08:00:18Z",
+ "today": "2026-10-22",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct22a-b4-final-plan.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "b3b91ad5-b82b-4475-9e52-830b4e28030f": {
+   "record_id": "b3b91ad5-b82b-4475-9e52-830b4e28030f",
+   "account_id": "2aa31beb-74c9-4e51-b594-9e5c77d55780",
+   "first_name": "Jeff",
+   "job_title": "Owner, President & Real Estate Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pm-bydesign.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3204 Northwest Greenwood Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2aa31beb-74c9-4e51-b594-9e5c77d55780",
+     "domain": "pm-bydesign.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; 2026-10-22 minus 2026-08-31 is 52 days. 1967 South Warrior Lane was listed for rent 2026-09-17 (35 days). 720 Southeast Drumlin Drive was listed 2026-10-02 (20 days). 8580 Rock Drive was listed 2026-05-30 (145 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2aa31beb-74c9-4e51-b594-9e5c77d55780",
+     "domain": "pm-bydesign.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "3204 Northwest Greenwood Street",
+     "source_url": "https://www.zillow.com/homes/3204-NW-Greenwood-St-1-Ankeny,-IA-50023_rb/",
+     "evidence": "Buildium feed pm-bydesign.managebuilding.com lists 3204 Northwest Greenwood Street - 1, Ankeny, at $1,900, 3 bed / 2.5 bath. Zillow's rental page is that unit in Ankeny and the description matches the Buildium text; listed for rent 2026-08-31 at $1,900. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2aa31beb-74c9-4e51-b594-9e5c77d55780",
+     "domain": "pm-bydesign.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "52",
+     "source_url": "https://www.zillow.com/homes/3204-NW-Greenwood-St-1-Ankeny,-IA-50023_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-31"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "02",
+    "05",
+    "08",
+    "09",
+    "10",
+    "17",
+    "20",
+    "22",
+    "30",
+    "31",
+    "35",
+    "52",
+    "145",
+    "720",
+    "900",
+    "1967",
+    "2026",
+    "3204",
+    "8580"
+   ],
+   "body": ""
+  },
+  "c4a74fdc-e268-43f3-9a60-aaaf5608a42f": {
+   "record_id": "c4a74fdc-e268-43f3-9a60-aaaf5608a42f",
+   "account_id": "2b26c2a4-35db-4cdc-859e-4884c748d562",
+   "first_name": "Wendy",
+   "job_title": "Broker/Owner-Property Manager",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "integritypmlv.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "10406 Morning Drop Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2b26c2a4-35db-4cdc-859e-4884c748d562",
+     "domain": "integritypmlv.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 10406 Morning Drop Ave is 2026-09-24, which is 28 days before 2026-10-22, under the 30-day floor, so the home is named without a days figure. https://www.zillow.com/homes/10406-Morning-Drop-Ave-Las-Vegas,-NV-89129_rb/ 2003 High Mesa Dr listed 2026-08-02 (81 days), 11556 Kindle Corner Ave listed 2026-08-07 (76 days), 11073 Zampino St listed 2026-08-09 (74 days), and 8604 Splendid Leaf Ct listed 2026-07-21 (93 days) are 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2b26c2a4-35db-4cdc-859e-4884c748d562",
+     "domain": "integritypmlv.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "10406 Morning Drop Avenue",
+     "source_url": "https://integrityrealestateandpropertymanagement.managebuilding.com/Resident/public/rentals",
+     "evidence": "On the firm's Buildium rentals page today at $2,410, 4 bed / 3 bath, available September 25. The Zillow rental description and $2,410 rent match that card. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "02",
+    "07",
+    "08",
+    "09",
+    "10",
+    "21",
+    "22",
+    "24",
+    "25",
+    "28",
+    "30",
+    "70",
+    "74",
+    "76",
+    "81",
+    "93",
+    "410",
+    "2003",
+    "2026",
+    "8604",
+    "10406",
+    "11073",
+    "11556"
+   ],
+   "body": ""
+  },
+  "7842727b-e4b7-4870-a4a2-7d6af0af3820": {
+   "record_id": "7842727b-e4b7-4870-a4a2-7d6af0af3820",
+   "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+   "first_name": "Yulia",
+   "job_title": "Property & Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "rbmofca.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at RBM Westwood Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+     "domain": "rbmofca.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartment community: no per-unit listed-for-rent date on the firm's pages. The residential menu markets 10 multifamily buildings. HotPads says Listed Mar 1 with no year, so that date was not turned into a days count."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+     "domain": "rbmofca.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at RBM Westwood Apartments",
+     "source_url": "https://www.2121westwood.com/",
+     "evidence": "rbmofca.com/rbm2121westwood invites tours at 2121Westwood@RBMofCA.com. 2121westwood.com, using WestwoodLeasing@RBMofCA.com, lists a studio floor plan. HotPads titles the building RBM Westwood Apartments and shows studio unit 112. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "112",
+    "2121"
+   ],
+   "body": ""
+  },
+  "4a96407b-b41f-44cb-bcb7-70ae1eb86fb8": {
+   "record_id": "4a96407b-b41f-44cb-bcb7-70ae1eb86fb8",
+   "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+   "first_name": "Hiro",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rbmofca.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at RBM Westwood Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+     "domain": "rbmofca.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartment community: no per-unit listed-for-rent date on the firm's pages. The residential menu markets 10 multifamily buildings. HotPads says Listed Mar 1 with no year, so that date was not turned into a days count."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+     "domain": "rbmofca.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "the studio at RBM Westwood Apartments",
+     "source_url": "https://www.2121westwood.com/",
+     "evidence": "rbmofca.com/rbm2121westwood invites tours at 2121Westwood@RBMofCA.com. 2121westwood.com, using WestwoodLeasing@RBMofCA.com, lists a studio floor plan. HotPads titles the building RBM Westwood Apartments and shows studio unit 112. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "112",
+    "2121"
+   ],
+   "body": ""
+  },
+  "fa2eb896-4178-4609-b4cc-80a1e999d4ac": {
+   "record_id": "fa2eb896-4178-4609-b4cc-80a1e999d4ac",
+   "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+   "first_name": "Emma",
+   "job_title": "Leasing and Marketing Coordinator",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "llpmseattle.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "921 1st Avenue West",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+     "domain": "llpmseattle.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Latest Listed for rent row is 2026-08-26, which is 57 days before 2026-10-22. Younger dated units include 500 W Mercer St APT 306 listed 2026-09-04 (48 days) and APT 205 listed 2026-09-16 (36 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+     "domain": "llpmseattle.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "921 1st Avenue West",
+     "source_url": "https://www.zillow.com/homes/921-1st-Ave-W-APT-201-Seattle,-WA-98119_rb/",
+     "evidence": "On leschilakeside.appfolio.com/listings today as 921 1st Avenue West APT 201, Seattle, $1,745, 1 bed, available now. Zillow price history lists it for rent on 2026-08-26 at $1,745, and the copy matches their other units (utility fee by occupant, no pets). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+     "domain": "llpmseattle.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "57",
+     "source_url": "https://www.zillow.com/homes/921-1st-Ave-W-APT-201-Seattle,-WA-98119_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-26"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "04",
+    "08",
+    "09",
+    "10",
+    "16",
+    "22",
+    "26",
+    "36",
+    "48",
+    "57",
+    "201",
+    "205",
+    "306",
+    "500",
+    "745",
+    "921",
+    "2026"
+   ],
+   "body": ""
+  },
+  "dba65956-4236-4878-b167-bc4364ea8b27": {
+   "record_id": "dba65956-4236-4878-b167-bc4364ea8b27",
+   "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+   "first_name": "Cody",
+   "job_title": "General Manager",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "llpmseattle.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "921 1st Avenue West",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+     "domain": "llpmseattle.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Latest Listed for rent row is 2026-08-26, which is 57 days before 2026-10-22. Younger dated units include 500 W Mercer St APT 306 listed 2026-09-04 (48 days) and APT 205 listed 2026-09-16 (36 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+     "domain": "llpmseattle.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "921 1st Avenue West",
+     "source_url": "https://www.zillow.com/homes/921-1st-Ave-W-APT-201-Seattle,-WA-98119_rb/",
+     "evidence": "On leschilakeside.appfolio.com/listings today as 921 1st Avenue West APT 201, Seattle, $1,745, 1 bed, available now. Zillow price history lists it for rent on 2026-08-26 at $1,745, and the copy matches their other units (utility fee by occupant, no pets). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+     "domain": "llpmseattle.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "57",
+     "source_url": "https://www.zillow.com/homes/921-1st-Ave-W-APT-201-Seattle,-WA-98119_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-26"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "04",
+    "08",
+    "09",
+    "10",
+    "16",
+    "22",
+    "26",
+    "36",
+    "48",
+    "57",
+    "201",
+    "205",
+    "306",
+    "500",
+    "745",
+    "921",
+    "2026"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "b3b91ad5-b82b-4475-9e52-830b4e28030f",
+    "c4a74fdc-e268-43f3-9a60-aaaf5608a42f",
+    "7842727b-e4b7-4870-a4a2-7d6af0af3820",
+    "4a96407b-b41f-44cb-bcb7-70ae1eb86fb8",
+    "fa2eb896-4178-4609-b4cc-80a1e999d4ac",
+    "dba65956-4236-4878-b167-bc4364ea8b27"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "208a4489-6e39-4ff3-84f3-ec2ed55e9cb9",
+   "reason": "openers:not_sales",
+   "detail": "row 1 (braddockrealtycorp.com): lane content"
+  },
+  {
+   "id": "7cae7ca5-3998-4d62-a593-0765c9e0ce8e",
+   "reason": "openers:held",
+   "detail": "row 2 (orlandopmrealty.com): pick is held"
+  },
+  {
+   "id": "9efd7c5f-72d6-4f44-9c4b-1592a3b275b8",
+   "reason": "openers:held",
+   "detail": "row 3 (allcountycs.com): pick is held"
+  },
+  {
+   "id": "e05cb3ef-8e45-4251-a7f3-28156f8171a8",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (raiderrealtychicago.com): lane content"
+  },
+  {
+   "id": "01f5ada3-fe09-4b32-b542-81c76571795d",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (flcpg.com): lane content"
+  },
+  {
+   "id": "992b4d94-4796-49fe-ba26-4058e3e6f89e",
+   "reason": "openers:held",
+   "detail": "row 9 (truenestsarasota.com): pick is held"
+  },
+  {
+   "id": "e41fc5f5-502e-4519-af0c-85416e4a632f",
+   "reason": "openers:held",
+   "detail": "row 10 (boardwalkonline.com): pick is held"
+  },
+  {
+   "id": "9f2b0cec-b97a-40a1-8395-de28258559b9",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (evolutionpmgroup.com): lane content"
+  },
+  {
+   "id": "23d69288-86aa-45a2-bf3f-a5a4709fe05a",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (llpmseattle.com): lane content"
+  },
+  {
+   "id": "6c7450f8-d7a3-4e1a-816a-22bfe80cc2f2",
+   "reason": "openers:held",
+   "detail": "row 14 (peachblossomproperties.com): pick is held"
+  },
+  {
+   "id": "fdec61b1-e6d8-4d4e-b8c6-712022ba5567",
+   "reason": "openers:held",
+   "detail": "row 17 (llpmseattle.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-22T08:24:14Z"
+}

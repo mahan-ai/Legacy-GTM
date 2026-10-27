@@ -1,0 +1,809 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 154,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct21a-b3-cohort.txt",
+ "cohort_ids": [
+  "05964559-85cd-414f-88fb-ee8f834af38a",
+  "059ec9b8-00b0-413a-aeec-7f016c8980ed",
+  "05a73fa9-507b-4350-9d01-a788ed80787f",
+  "05d63a54-6c8a-4586-98a1-c98b25a1be78",
+  "05de1067-fc28-4f47-b600-bcd1aa0b36c9",
+  "061519b6-9ff6-46c1-ad7e-c1d82ff36ee2",
+  "061dad43-f447-4c2b-8481-80fa984d142d",
+  "0642719f-7cff-4323-bfec-3e900b1c6310",
+  "06656280-addd-43e5-a1ab-0ddc561c6c2c",
+  "066e3cf6-15fa-4393-99dd-a0c2f5929b3b",
+  "066fb4e7-1763-4f5c-9d39-9b10e8b073c3",
+  "0675f38c-231a-49ce-b146-d031dbfe7520",
+  "06ad7c99-fb7c-4642-b83c-1b420d67fadf",
+  "06b7ffe8-914f-4488-9ad3-f4562791978b",
+  "06d1aa1b-552f-4fad-af6c-f5832211095a",
+  "06d2cf64-e233-43f9-bab4-9a94983e8cf3",
+  "06da056a-f5a0-4cd5-b067-65ba008a3246",
+  "06e0558f-cbee-4f50-949b-bdfe9fe25314",
+  "06e714f7-337d-49be-86ff-0b34c325f968",
+  "070c3352-0ae2-49da-8d3b-b5904699cefc",
+  "0744244d-9961-4f05-8bc0-1d90e671190f",
+  "076f3f30-ac59-42d8-8540-c992358c6f17",
+  "07a0b6a4-4855-41c6-ac72-7a4bcefcd679",
+  "07cc5512-c0c3-4151-b30c-9526f628d8e6",
+  "07d4776c-7ecc-4ed9-b559-479c9c0e43e6"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "11-50": 8
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 388,
+   "executed": 0,
+   "remaining": 388,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 0,
+   "remaining": 12,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 7,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     11,
+     12
+    ],
+    "size": 2,
+    "rows": [
+     {
+      "row": 11,
+      "name": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 388,
+    "assigned_live": 9,
+    "kept": 9,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 12,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 0,
+   "no_row_fits": 0,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "sales/Leasing/L1/Agent/11-250/intro",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L1/Agent/11-250/advice",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 1
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 12,
+   "linkedin_rows_fit": 9,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 9
+   },
+   "chosen": {
+    "Email": 9,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 9,
+    "LinkedIn": 0
+   },
+   "presence_needed": 9
+  },
+  "l3_first_name": {
+   "059ec9b8-00b0-413a-aeec-7f016c8980ed": "whoever runs leasing",
+   "05d63a54-6c8a-4586-98a1-c98b25a1be78": "whoever runs leasing",
+   "061dad43-f447-4c2b-8481-80fa984d142d": "whoever runs leasing",
+   "06d1aa1b-552f-4fad-af6c-f5832211095a": "whoever runs leasing",
+   "06e714f7-337d-49be-86ff-0b34c325f968": "whoever runs leasing",
+   "070c3352-0ae2-49da-8d3b-b5904699cefc": "whoever runs leasing",
+   "0744244d-9961-4f05-8bc0-1d90e671190f": "whoever runs leasing",
+   "076f3f30-ac59-42d8-8540-c992358c6f17": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 70,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 62,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 210,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 46,
+   "executed": 0
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "059ec9b8-00b0-413a-aeec-7f016c8980ed",
+   "name": "PMI Alliance",
+   "domain": "pmialliance.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "05d63a54-6c8a-4586-98a1-c98b25a1be78",
+   "name": "BlueView Realty",
+   "domain": "blueviewrealty.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "061dad43-f447-4c2b-8481-80fa984d142d",
+   "name": "EZ Realty Property Management Inc.",
+   "domain": "ezhomes.org",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+   "name": "Torrey Pines Property Management | San Diego, CA",
+   "domain": "torreypinespm.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "06e714f7-337d-49be-86ff-0b34c325f968",
+   "name": "Titan Real Estate",
+   "domain": "titanre.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+   "name": "Emerge Living",
+   "domain": "emerge-living.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0744244d-9961-4f05-8bc0-1d90e671190f",
+   "name": "Southern Sky Realty, LLC",
+   "domain": "southernskyrealtynashville.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "076f3f30-ac59-42d8-8540-c992358c6f17",
+   "name": "PMI DFW Properties",
+   "domain": "dfwpropertymanagementinc.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "ef6a9e0a-e326-4d09-b8a3-312a1d7e2a7f",
+   "account_id": "076f3f30-ac59-42d8-8540-c992358c6f17",
+   "name": "Jeff Ringnald",
+   "email": "jeff@pmidfwproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jeffringnald",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "dfwpropertymanagementinc.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "2222 McMullin Dr"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f3e46e77-9987-4b9c-8a1b-97d029758d7e",
+   "account_id": "059ec9b8-00b0-413a-aeec-7f016c8980ed",
+   "name": "Christian Smith",
+   "email": "christian@pmialliance.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "pmialliance.com",
+   "job_title": "Owner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3810087e-46f5-4cc5-b325-0f68297e09e8",
+   "account_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+   "name": "Jesse Adams",
+   "email": "j.adams@emergeliving.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAGGe1dUBwXwiY-v6yiUM3Zc396U1gZY-To8",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "emerge-living.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "unit 244 at Cascade Apartments"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1108f908-0f00-43d3-a482-3839855c4537",
+   "account_id": "06e714f7-337d-49be-86ff-0b34c325f968",
+   "name": "Stephen Brown",
+   "email": "sbrown@titanre.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/steve-brown-5812422a",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "titanre.com",
+   "job_title": "Co-founder",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "929dfaeb-0595-4680-8aa4-53d2f564e0d4",
+   "account_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+   "name": "Eden Cortez",
+   "email": "ecortez@torreypinespm.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAC8O51UB0fFKox1vFJCm1DhYjf2ca6T245E",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "torreypinespm.com",
+   "job_title": "Leasing Agent",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3b8ed8f3-cc29-4e99-947d-c14c747d6108",
+   "account_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+   "name": "Cynthia McMillion",
+   "email": "cynthiam@emerge-living.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAFO8dfEBK8pQo4vrnVwEFKhW7fiL4QRP_MI",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "emerge-living.com",
+   "job_title": "President",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "unit 244 at Cascade Apartments"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "99d06ab5-297f-442c-a3d2-9328e31d41ac",
+   "account_id": "061dad43-f447-4c2b-8481-80fa984d142d",
+   "name": "Erum Balouch",
+   "email": "erum@ezhomes.org",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAASxWk0B2QYfdbwWn7oegE1bWebBvp8piIo",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "ezhomes.org",
+   "job_title": "President",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "30040 Cheveley Park St"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "875cd811-2e40-4ae8-bb43-65fb3976ee5c",
+   "account_id": "0744244d-9961-4f05-8bc0-1d90e671190f",
+   "name": "Jeff Irwin",
+   "email": "jeff@southernskyrealtynashville.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "southernskyrealtynashville.com",
+   "job_title": "Principal Broker",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "19 Jones Cir"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1e8b2e39-c2e8-413f-a61f-c72601a393c1",
+   "account_id": "05d63a54-6c8a-4586-98a1-c98b25a1be78",
+   "name": "Alessandra Czerveny",
+   "email": "ac@blueviewrealty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/alessandra-czerveny",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "blueviewrealty.com",
+   "job_title": "Broker-in-Charge",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Manager / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  }
+ ],
+ "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b3-final2-contact.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b3-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b3-listings2-facts.json"
+ ],
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b3-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b3-final2-presence-needed.json"
+}

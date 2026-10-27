@@ -1,0 +1,727 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-c2-contact",
+ "label": "cursor-oct22b-b2-c2-contact",
+ "started": "2026-10-22T13:17:44Z",
+ "ended": "2026-10-22T13:19:56Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "1895f5e7-32f3-41eb-aeb8-90ef5124fbd9",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "a9097116-e463-406c-a7be-c2d1de6a464d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "15030906-0901-43ec-bc4c-63583b4599e7",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "3a5a035a-2d95-4bb6-aa81-36cc785ec9cc",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "632223ab-4172-4432-bf99-7fefb63f0278",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "443ec07f-e172-4c23-bdc9-5a45a05baacb",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 28.114
+  },
+  {
+   "name": "finders",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "a9097116-e463-406c-a7be-c2d1de6a464d",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "15030906-0901-43ec-bc4c-63583b4599e7",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "632223ab-4172-4432-bf99-7fefb63f0278",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 36.46
+  },
+  {
+   "name": "verify",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.882
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "a9097116-e463-406c-a7be-c2d1de6a464d",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "15030906-0901-43ec-bc4c-63583b4599e7",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "632223ab-4172-4432-bf99-7fefb63f0278",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.363
+  },
+  {
+   "name": "write",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.372
+  },
+  {
+   "name": "queue",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.743
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1119,
+  "by_kind": {
+   "catch_all_probe": 0.0461,
+   "verify": 0.0161,
+   "findymail_find": 0.0498,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 7,
+  "usd_per_found": 0.016
+ },
+ "timings": {
+  "total_seconds": 98.934,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 28.114,
+   "finders": 36.46,
+   "verify": 7.882,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 9.363,
+   "write": 5.372,
+   "queue": 11.743
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct22b-b2-c2-input.json",
+  "today": "2026-10-22",
+  "rows": [
+   {
+    "record_id": "117b67fd-b797-439a-bf1b-604f66337635",
+    "account_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+    "domain": "sageventures.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "dclark@sageventures.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "dclark@sageventures.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "a9097116-e463-406c-a7be-c2d1de6a464d",
+    "account_id": "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648",
+    "domain": "galmangroup.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "15030906-0901-43ec-bc4c-63583b4599e7",
+    "account_id": "dbb26987-c287-48c2-971c-e7f3f8cee818",
+    "domain": "idmcompanies.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "3a5a035a-2d95-4bb6-aa81-36cc785ec9cc",
+    "account_id": "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+    "domain": "capodagli.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jonathan@capodagli.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "email_addresses": [
+      "jonathan@capodagli.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "632223ab-4172-4432-bf99-7fefb63f0278",
+    "account_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+    "domain": "lindyproperty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bb28f2a6-f76a-4a37-9cf5-ab22121793d3",
+    "account_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+    "domain": "fred-inc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "barpe@fred-inc.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "barpe@fred-inc.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "443ec07f-e172-4c23-bdc9-5a45a05baacb",
+    "account_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+    "domain": "sageventures.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "gil@sageventures.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "gil@sageventures.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1895f5e7-32f3-41eb-aeb8-90ef5124fbd9",
+    "account_id": "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70",
+    "domain": "suncastles.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "janetpursley@suncastles.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "janetpursley@suncastles.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1a85fb47-3530-4351-9840-2857ddc51920",
+    "account_id": "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648",
+    "domain": "galmangroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jeisenstein@galmangroup.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "jeisenstein@galmangroup.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "e58f8a2b-e10d-4bc5-8b2a-6f933a70e965",
+    "account_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+    "domain": "foreproperty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "cnew@foreproperty.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "cnew@foreproperty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 7,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "a9097116-e463-406c-a7be-c2d1de6a464d",
+   "15030906-0901-43ec-bc4c-63583b4599e7",
+   "632223ab-4172-4432-bf99-7fefb63f0278"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.1119,
+   "by_kind": {
+    "catch_all_probe": 0.0461,
+    "verify": 0.0161,
+    "findymail_find": 0.0498,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "sageventures.com": "No",
+   "galmangroup.com": "No",
+   "idmcompanies.com": "No",
+   "capodagli.com": "No",
+   "lindyproperty.com": "No",
+   "fred-inc.com": "No",
+   "suncastles.com": "No",
+   "foreproperty.com": "No"
+  },
+  "catch_all_control": {
+   "sageventures.com": {
+    "addresses": [
+     "jswtimzhikxm@sageventures.com",
+     "whnyjpbahkeh@sageventures.com",
+     "riwnaqdeksku@sageventures.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "galmangroup.com": {
+    "addresses": [
+     "ctqbjvmalzxk@galmangroup.com",
+     "lcpjxljgianx@galmangroup.com",
+     "dpzeigfxpxmw@galmangroup.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "idmcompanies.com": {
+    "addresses": [
+     "kuzugojahdpg@idmcompanies.com",
+     "wqucvvbrsreu@idmcompanies.com",
+     "gfjxxwzgtrgt@idmcompanies.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "capodagli.com": {
+    "addresses": [
+     "ohizjangywlg@capodagli.com",
+     "iwvvoeuawzao@capodagli.com",
+     "caeoysvsfnel@capodagli.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "lindyproperty.com": {
+    "addresses": [
+     "vazcnrszzkca@lindyproperty.com",
+     "prnebbwcdpdu@lindyproperty.com",
+     "ycrdyudrtffu@lindyproperty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "fred-inc.com": {
+    "addresses": [
+     "hvvrumalojxl@fred-inc.com",
+     "swthxlqpfhxy@fred-inc.com",
+     "csoiuqtsqutt@fred-inc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "suncastles.com": {
+    "addresses": [
+     "zjasrrynkwji@suncastles.com",
+     "txenaxjolicc@suncastles.com",
+     "jnrrevpqvumq@suncastles.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "foreproperty.com": {
+    "addresses": [
+     "goatnaukongp@foreproperty.com",
+     "ydttpghotzxu@foreproperty.com",
+     "usuowvvssabv@foreproperty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "suncastles.com",
+    "record_id": "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70",
+    "email_convention": "firstlast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "sageventures.com": "flast",
+   "galmangroup.com": "flast",
+   "idmcompanies.com": "first.last",
+   "capodagli.com": "first",
+   "lindyproperty.com": "flast",
+   "fred-inc.com": "flast",
+   "foreproperty.com": "flast",
+   "suncastles.com": "firstlast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 3,
+    "200 not_found": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

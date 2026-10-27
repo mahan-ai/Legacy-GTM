@@ -1,0 +1,85 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "182d4021-87cc-4a34-bdf1-07a3c8f4b2fa",
+      "domain": "strataequity.com",
+      "name": "Strata Equity Group",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://strataequity.com/portfolio/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Strata Equity Group's portfolio page says it manages multifamily communities, including Villas at Hannover in Stockbridge, GA. Homefinder and ApartmentSearch list that community's vacancies as managed by Cushman & Wakefield, so those units were not attributed to Strata. No Strata-branded vacancy feed was found.",
+      "unknowns": "Did not confirm the leasing manager for the other portfolio communities (Vaya on Axia, The Sage at 1240, The Jaunt, Candlestick Lane, and others). Vaya on Axia was announced as a Ryan Companies and Strata lease-up; the on-site manager was not verified."
+    },
+    {
+      "account_id": "5db478c5-5720-47eb-aab9-e80872d95b36",
+      "domain": "wogangroup.com",
+      "name": "Wogan Group",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://showmojo.com/161af440f5/listings/mapsearch",
+      "category": "no_days",
+      "listing": {
+        "name": "242 Cochran Ave, unit 101",
+        "address_full": "242 Cochran Ave, Unit 101, Memphis, TN 38105",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://showmojo.com/161af440f5/listings/mapsearch",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The ShowMojo page is titled Wogan Management and a listing on it uses monroeflats@wogangroup.com. Unit 101 at The Courtyard at Ironworks is listed at $1,295, available now."
+      },
+      "evidence": "On 2026-10-22 the Wogan Management ShowMojo feed showed three apartments: 242 Cochran Ave unit 101 (Memphis, TN 38105, $1,295), 1490 Monroe Ave unit 8, and 1490 Monroe unit 12 (both Memphis, TN 38104, $885). Zillow for 242 Cochran was off market with no Listed for rent row; the Monroe Zillow URL resolved to Austin, TX, so it was not used.",
+      "unknowns": "No listed date or days-on-market figure. ShowMojo offers a newest-on-market sort but does not print a date. wogangroup.com/communities/ returned 404 to a direct request."
+    },
+    {
+      "account_id": "865eabed-889c-4854-9fd7-060f7ce4423b",
+      "domain": "syncre.com",
+      "name": "SYNC Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://www.syncre.com/all-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 421 at SYNC CityCentre",
+        "address_full": "905 Town and Country Blvd, Houston, TX 77024",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/sync-citycentre-houston-tx/2qtt6c9/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "SYNC CityCentre is on syncre.com/all-apartments and links to synccitycentre.com, which identifies SYNC Residential. Apartments.com shows A2 unit 421 (1 bed, 688 sq ft, $1,662) available now."
+      },
+      "evidence": "https://www.syncre.com/all-apartments lists SYNC CityCentre at 905 Town & Country Blvd, Houston, TX 77024, and links to http://www.synccitycentre.com/. Apartments.com's SYNC Residential page says 17 communities, and the CityCentre page shows unit 421 available now plus other open units.",
+      "unknowns": "The unit number was on apartments.com, not on the synccitycentre.com homepage. Vacant units were not counted at the other communities. No per-unit days."
+    },
+    {
+      "account_id": "0375838f-65f8-4a60-8d43-d50dec47e786",
+      "domain": "pkhousing.com",
+      "name": "PK Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.pk-companies.com/housing-search",
+      "category": "none",
+      "listing": null,
+      "evidence": "pkhousing.com redirects to pk-companies.com. The housing search page describes PK communities but did not render a vacant unit. The Texas page names communities only. A third-party listing for Courtwood Apartments (courtwood@pkhousing.com, Eagle Lake, TX) is age-restricted with a rental-subsidy waiting list and was not used.",
+      "unknowns": "The housing-search map is client-rendered, so a current market-rate vacancy may exist that was not in the HTML. No open unit was verified on a PK page."
+    },
+    {
+      "account_id": "7c888d6b-3154-4248-895b-10f59f36d854",
+      "domain": "lnwa.com",
+      "name": "Leon N. Weiner & Associates",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.arbormanagement.com/arbor-management-properties-listing",
+      "category": "none",
+      "listing": null,
+      "evidence": "LNWA's management arm, Arbor Management, publishes a property list at arbormanagement.com. The types are Section 8, tax credit, USDA rural, and public housing. Sample property pages (Windsor, Burlington Manor, Seaford Meadows) say Accepting applications, not a vacant apartment for rent. The only row typed simply Family is the corporate headquarters.",
+      "unknowns": "Did not open every property page. No market-rate unit listing with a rent and availability date was found."
+    }
+  ]
+}

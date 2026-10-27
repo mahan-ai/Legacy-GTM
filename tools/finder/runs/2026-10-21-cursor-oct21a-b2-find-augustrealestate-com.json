@@ -1,0 +1,370 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b2-find-augustrealestate-com",
+ "label": "cursor-oct21a-b2-find-augustrealestate-com",
+ "started": "2026-10-21T10:54:49Z",
+ "ended": "2026-10-21T10:56:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.366
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.63
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.955
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "xr:augustrealestate.com:20",
+     "reason": "extract:incomplete_name",
+     "detail": "Flavia / Maintenance Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:augustrealestate.com:ACwAAEFJOOYBzDH4HkMWZoo7Cqj9fNg2MWcvJCw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:augustrealestate.com:tom-august",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:augustrealestate.com:josh-mckibben",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:augustrealestate.com:linda-alder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:augustrealestate.com:eric-leerssen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:augustrealestate.com:afton-putney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:augustrealestate.com:mark-mullens",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:augustrealestate.com:cassidy-dixon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:augustrealestate.com:kelsey-outram",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:augustrealestate.com:henry-adiletta",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:augustrealestate.com:anibal-aguallo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    },
+    {
+     "id": "web:augustrealestate.com:francisco-bonilla",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    },
+    {
+     "id": "web:augustrealestate.com:jorge-morales",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    },
+    {
+     "id": "web:augustrealestate.com:miguel-torres",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    },
+    {
+     "id": "web:augustrealestate.com:alexis-noyola",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    },
+    {
+     "id": "web:augustrealestate.com:arun-janardhanan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    },
+    {
+     "id": "web:augustrealestate.com:jose-veloz",
+     "reason": "label:not_target",
+     "detail": "Landscape Maintenance"
+    },
+    {
+     "id": "web:augustrealestate.com:erik-flores",
+     "reason": "label:not_target",
+     "detail": "Maintenance Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:augustrealestate.com:ACwAAC_IeR4BIh1MNGulGzSHmJopfwsBOqcnrqA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:augustrealestate.com:ACwAAEarK-gBHimxK39HlaNm5j_qD1Ak1EGUBIU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:augustrealestate.com:molly-hogan",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:augustrealestate.com:skylar-montgomery",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 23.265
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:augustrealestate.com:jordan-august",
+     "reason": "merge:duplicate",
+     "detail": "li:augustrealestate.com:ACwAAAM30TcBPP15jBa6m_6FyH4Iw-Wo9bUlpfU"
+    },
+    {
+     "id": "web:augustrealestate.com:skylar-montgomery",
+     "reason": "merge:duplicate",
+     "detail": "li:augustrealestate.com:ACwAAC_IeR4BIh1MNGulGzSHmJopfwsBOqcnrqA"
+    },
+    {
+     "id": "web:augustrealestate.com:molly-hogan",
+     "reason": "merge:duplicate",
+     "detail": "li:augustrealestate.com:ACwAAEarK-gBHimxK39HlaNm5j_qD1Ak1EGUBIU"
+    },
+    {
+     "id": "web:augustrealestate.com:evan-august",
+     "reason": "merge:duplicate",
+     "detail": "li:augustrealestate.com:ACwAABPkcMwBiam3kDfZsqPdlbRdZR9Ouyi4JjI"
+    },
+    {
+     "id": "web:augustrealestate.com:hannah-dickerson",
+     "reason": "merge:duplicate",
+     "detail": "li:augustrealestate.com:ACwAABM0PocBwDB5ygjSUwkhB9cx9eO0uVaKtyk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000753,
+  "total_usd": 0.0383,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0383,
+  "usd_per_person": 0.0064
+ },
+ "timings": {
+  "total_seconds": 78.227,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.366,
+   "linkedin": 15.63,
+   "website": 38.955,
+   "extract": 0.011,
+   "label": 23.265,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-augustrealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-augustrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0383,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.00028,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "augustrealestate.com",
+    "record_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+    "identity": {
+     "attio_name": "August Real Estate Co.",
+     "site_name": "August Real Estate Co.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/august-real-estate-co",
+     "linkedin": "https://www.linkedin.com/company/august-real-estate-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.augustrealestate.com/who-we-are"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-augustrealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

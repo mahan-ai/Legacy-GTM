@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+      "domain": "landcoapartments.com",
+      "name": "Land & Company Apartments",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://www.landcoapartments.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed, 585 sq ft at Peppercorn Apartments",
+        "address_full": "3475 Woodward Avenue SW, Wyoming, MI 49509",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.landcoapartments.com/apartments/peppercorn-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Peppercorn Apartments is on Land & Company's properties feed, and that page's floor-plan data shows the 1 Bed, 1 Bath, 585 sq ft plan with 3 units available from $1,040."
+      },
+      "evidence": "The properties page embeds 17 RentCafe communities, all marked active with available units (367 units across the feed). Peppercorn at 3475 Woodward Avenue SW, Wyoming, MI 49509 lists floor plan '1 Bed, 1 Bath - 585 sq ft' as available with 3 units.",
+      "unknowns": "No per-unit days on market; RentCafe unit records on that page use floor-plan ids and waitlist codes rather than a public apartment number."
+    },
+    {
+      "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+      "domain": "barvin.com",
+      "name": "Barvin",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.barvin.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "the A5 1-bed at Revl Heights",
+        "address_full": "825 Usener St, Houston, TX 77009",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.barvin.com/apartments/tx/houston/heights-at-woodland-park/default",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Revl Heights page is on barvin.com and is titled as a Barvin property; its availability section lists the A5 1-bed, 844 sq ft, as only 1 left from $1,829."
+      },
+      "evidence": "barvin.com describes Barvin as a multifamily manager and its RentCafe search lists communities with rents, including Revl Heights at 825 Usener St, Houston, TX 77009, where the 1-bed A5 plan shows 'Only 1 Left!'.",
+      "unknowns": "The search page total did not render (a template count), so more than the 8 named communities may be live. No unit number or listed date was on the floor-plan availability block."
+    },
+    {
+      "account_id": "1d4b0e9a-2de7-43b7-a03a-1d37c8742bdd",
+      "domain": "pihc.com",
+      "name": "Philips International",
+      "listing_model": "mixed",
+      "live_listings": 22,
+      "feed_url": "https://www.pihc.com/listings/?_type=residential",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 207 at 670 Bedford Street",
+        "address_full": "670 Bedford Street, Whitman, MA 02382",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.pihc.com/listing/whitman/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Philips International's own listing page for 670 Bedford Street, Whitman, MA 02382 shows unit 207, 2 bed / 2 bath, at $2,300/mo in the Units Available table."
+      },
+      "evidence": "A scan of the 52 listing URLs in the site sitemap found priced Units Available rows on the firm's pages, including unit 207 at 670 Bedford Street. Zillow for that exact unit (Whitman, MA 02382) had no Listed for rent row.",
+      "unknowns": "No sourced list date in the 30-69 day window. Zillow for Belle Isle (Revere) and Polo Gardens (Wellington) resolved to the wrong city. 16 New St #3C in Hewlett shows 1053 days on Beycome, so it was not used. Five Humphrey Street pages repeat an identical unit 50 row and were not counted."
+    },
+    {
+      "account_id": "1de67bba-aa7d-42f6-b6c6-af9b20df123d",
+      "domain": "cwres.com",
+      "name": "Commonwealth Real Estate Services",
+      "listing_model": "apartment-community",
+      "live_listings": 60,
+      "feed_url": "https://cwres.com/collections/apartment-complexes",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Hi Lan Apartments",
+        "address_full": "12628 Northup Way, Bellevue, WA 98005",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://cwres.com/collections/apartment-complexes/products/hi-lan-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Hi Lan Apartments is on Commonwealth's apartment-complexes collection, managed at a @cwres.com address, and the listing says a 2 bedroom / 1 bathroom is available from $1,750."
+      },
+      "evidence": "The Shopify apartment collection has five communities; Hi Lan at 12628 Northup Way, Bellevue, WA 98005 states a 2 bedroom / 1 bathroom is available, while Bridge Creek says no units are available. The Sites Available collection lists 59 manufactured-home communities with monthly site rent.",
+      "unknowns": "No unit number or listed date for the Hi Lan 2-bed. Homes for Sale on the same site are sales, not rentals, and were not used. Single-family rentals are described as a service but were not on a public rental feed."
+    },
+    {
+      "account_id": "1fad7104-d000-4324-9bc3-05e083ace5fd",
+      "domain": "eaglepointco.com",
+      "name": "The Eagle Point Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 41,
+      "feed_url": "https://www.eaglepointco.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1-109 at Forest Glen",
+        "address_full": "14401 Woodmere Court, Centreville, VA 20120",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.forestglenseniorapartments.com/ajax/availabilityv2/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Forest Glen is one of The Eagle Point Companies' Virginia communities, and the community site's availability feed lists apartment 1-109 (1BR-1/1BA, 535 sq ft, $1,560) as available."
+      },
+      "evidence": "eaglepointco.com/virginia lists Forest Glen in Centreville and links the community site. That site's availability feed shows 16 open units, including 1-109 available 10/24/2026 at $1,560, plus a lease special to sign by November 30.",
+      "unknowns": "No days-on-market date. Availability was opened only for Forest Glen (16), City Hall Place (17), Ashton Ridge (6), and Ironwood Village (2); Franklin Manor had none. Other communities on the state pages were not checked unit by unit."
+    }
+  ]
+}

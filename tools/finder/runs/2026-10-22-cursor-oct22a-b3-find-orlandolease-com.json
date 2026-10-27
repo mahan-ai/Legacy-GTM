@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b3-find-orlandolease-com",
+ "label": "cursor-oct22a-b3-find-orlandolease-com",
+ "started": "2026-10-22T07:27:11Z",
+ "ended": "2026-10-22T07:28:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.244
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:orlandolease.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:orlandolease.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:orlandolease.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/premier-management-group-inc"
+    }
+   ],
+   "seconds": 14.735
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.392
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:orlandolease.com:1",
+     "reason": "extract:site_email",
+     "detail": "kwarren@orlandolease.com"
+    },
+    {
+     "id": "xr:orlandolease.com:2",
+     "reason": "extract:site_email",
+     "detail": "kbaptiste@orlandolease.com"
+    },
+    {
+     "id": "xr:orlandolease.com:3",
+     "reason": "extract:site_email",
+     "detail": "onavarro@orlandolease.com"
+    },
+    {
+     "id": "xr:orlandolease.com:4",
+     "reason": "extract:site_email",
+     "detail": "ssanchez@orlandolease.com"
+    },
+    {
+     "id": "xr:orlandolease.com:5",
+     "reason": "extract:site_email",
+     "detail": "sspeas@orlandolease.com"
+    }
+   ],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:orlandolease.com:kenneth-warrenpa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:orlandolease.com:ken-warren",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:orlandolease.com:kellyann-baptiste",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:orlandolease.com:olga-navarro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:orlandolease.com:saxana-sanchez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:orlandolease.com:susan-speas",
+     "reason": "label:not_target",
+     "detail": "Office Manager, Accounting"
+    }
+   ],
+   "flags": [],
+   "seconds": 13.566
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000782,
+  "total_usd": 0.0103,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0103,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 58.945,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.244,
+   "linkedin": 14.735,
+   "website": 30.392,
+   "extract": 0.008,
+   "label": 13.566,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-orlandolease-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-orlandolease-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0103,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000232,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "orlandolease.com",
+    "record_id": "27bda637-b497-4680-9aea-ce1beaa6b7d3",
+    "identity": {
+     "attio_name": "Premier Management Group Inc",
+     "site_name": "Premier Management Group, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/premier-management-group-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'orlandolease'; the site's title carries it; repair: exa none -> https://www.linkedin.com/company/premier-management-group-inc",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.orlandolease.com/about-us",
+     "https://www.orlandolease.com/contact-us"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "orlandolease.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/premier-management-group-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

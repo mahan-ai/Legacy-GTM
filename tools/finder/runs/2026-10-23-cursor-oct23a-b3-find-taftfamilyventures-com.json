@@ -1,0 +1,343 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-taftfamilyventures-com",
+ "label": "cursor-oct23a-b3-find-taftfamilyventures-com",
+ "started": "2026-10-23T13:04:36Z",
+ "ended": "2026-10-23T13:05:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.186
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.654
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.035
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "xr:taftfamilyventures.com:1",
+     "reason": "extract:duplicate",
+     "detail": "Thomas F. Taft, Jr. / Principal"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:taftfamilyventures.com:ACwAADVHs6IBiAOQ3VAHl05CqnjRniEBy5KKw4w",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAEQrVu4Bo4Y5ZGqjtw-r58qOc5_zx6bnqXU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAERaHDwBHWwPE-nAw1N8NjKbTpaTpQMKdVQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President Finance"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAEJMLtUBzu5mHDDQKQgWOkuqmfYNWaYEZPM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAADna76oBvrTmC2wUfYbtWgi4zWY1Yteipss",
+     "reason": "label:not_target",
+     "detail": "Luxury Lease-Up Property Manager"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAE_w0UYBUAK5NfCC88649WhEm7vGYStpFfU",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Operations"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAAwoUc8BeTuVL9Q_VyPJDz3NHcIYP8l5OIQ",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the Chairman and CEO"
+    },
+    {
+     "id": "web:taftfamilyventures.com:thomas-taft",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:taftfamilyventures.com:ACwAAA_uEnIBPHBCtgBvpCzA6sK-Y3KS7f0pOYM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAACH1dSoBpb_rZn70NYqxus_nhVOlGT2GVMM",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAACmvJwBxTayETqbYgVzHbunyjfxCXLt-Co",
+     "reason": "label:company_mismatch",
+     "detail": "Taft-Mills Group"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAACmvJwBxTayETqbYgVzHbunyjfxCXLt-Co",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAAcyQRcBjSakC5N8Dlr2dj0V1Nism0duOe0",
+     "reason": "label:company_mismatch",
+     "detail": "Taft-Mills Group"
+    },
+    {
+     "id": "li:taftfamilyventures.com:ACwAAAcyQRcBjSakC5N8Dlr2dj0V1Nism0duOe0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:taftfamilyventures.com:frankie-cashlangley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:taftfamilyventures.com:cindy-donley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:taftfamilyventures.com:dustin-mills",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.237
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:taftfamilyventures.com:kevin-johnston",
+     "reason": "merge:duplicate",
+     "detail": "li:taftfamilyventures.com:ACwAAAIJQEgBw1hIqhteXioGh-G7E6XVFj8-Ews"
+    },
+    {
+     "id": "web:taftfamilyventures.com:drew-baricko",
+     "reason": "merge:duplicate",
+     "detail": "li:taftfamilyventures.com:ACwAAAFPC10BKZ0FFj0QpsPT9T3MAhAohKdN8do"
+    },
+    {
+     "id": "web:taftfamilyventures.com:dustin-mills",
+     "reason": "merge:duplicate",
+     "detail": "li:taftfamilyventures.com:ACwAAACmvJwBxTayETqbYgVzHbunyjfxCXLt-Co"
+    },
+    {
+     "id": "web:taftfamilyventures.com:frankie-cashlangley",
+     "reason": "merge:duplicate",
+     "detail": "li:taftfamilyventures.com:ACwAAAxjn44BGcZRyjXBddfScUk-1QTQuXiQiFk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000862,
+  "total_usd": 0.0684,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0684,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 64.129,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.186,
+   "linkedin": 15.654,
+   "website": 28.035,
+   "extract": 0.016,
+   "label": 20.237,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-taftfamilyventures-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-taftfamilyventures-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0684,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000375,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "taftfamilyventures.com",
+    "record_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+    "identity": {
+     "attio_name": "Taft Family Ventures",
+     "site_name": "Taft Family Ventures",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/taftfamilyventures",
+     "linkedin": "https://www.linkedin.com/company/taftfamilyventures",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.taftfamilyventures.com/about"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 8,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-taftfamilyventures-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,324 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b1-c2-contact",
+ "label": "cursor-oct21a-b1-c2-contact",
+ "started": "2026-10-21T11:23:06Z",
+ "ended": "2026-10-21T11:23:55Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "b2940257-2562-4f92-9fe2-d8f424262c4a",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f7b1089b-abf1-406d-8cd5-7b366b458546",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "f7b1089b-abf1-406d-8cd5-7b366b458546",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.898
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.019
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "f7b1089b-abf1-406d-8cd5-7b366b458546",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.581
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.812
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.965
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0267,
+  "by_kind": {
+   "catch_all_probe": 0.01,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "verify": 0.0001
+  },
+  "found": 1,
+  "usd_per_found": 0.0267
+ },
+ "timings": {
+  "total_seconds": 30.275,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 10.898,
+   "verify": 8.019,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.581,
+   "write": 0.812,
+   "queue": 8.965
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-c2-input.json",
+  "today": "2026-10-21",
+  "rows": [
+   {
+    "record_id": "b2940257-2562-4f92-9fe2-d8f424262c4a",
+    "account_id": "007005a2-e222-4f3f-89d4-6a72f9f575ca",
+    "domain": "capitalcaldwell.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "joseph@capitalcaldwell.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "joseph@capitalcaldwell.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "f7b1089b-abf1-406d-8cd5-7b366b458546",
+    "account_id": "00649993-83ef-41f5-8de7-0574081423a1",
+    "domain": "daveygoosmann.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "f7b1089b-abf1-406d-8cd5-7b366b458546"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0267,
+   "by_kind": {
+    "catch_all_probe": 0.01,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "capitalcaldwell.com": "No",
+   "daveygoosmann.com": "No"
+  },
+  "catch_all_control": {
+   "capitalcaldwell.com": {
+    "addresses": [
+     "rudhdlpfpbzf@capitalcaldwell.com",
+     "spormzzzwway@capitalcaldwell.com",
+     "pksqpbnwtvsb@capitalcaldwell.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "daveygoosmann.com": {
+    "addresses": [
+     "wdxbikvlanic@daveygoosmann.com",
+     "izdlrnnviayj@daveygoosmann.com",
+     "bfuwarlrguuf@daveygoosmann.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "capitalcaldwell.com",
+    "record_id": "007005a2-e222-4f3f-89d4-6a72f9f575ca",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "capitalcaldwell.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 1,
+    "200 not_found": 1
+   },
+   "prospeo": {
+    "400 not_found": 1
+   },
+   "anymailfinder": {
+    "200 not_found": 1
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

@@ -1,0 +1,553 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b2-c2-contact",
+ "label": "cursor-oct22a-b2-c2-contact",
+ "started": "2026-10-22T07:58:03Z",
+ "ended": "2026-10-22T07:58:43Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "185d68f4-b42a-4773-b744-8b7f61feb731",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "437d4dc6-92b4-4fef-92df-5551edb83a32",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e224a877-482c-43af-9804-711e356b39ee",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e38425f9-0382-4d09-ba0a-cf494c98c998",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "a79a89a1-d54c-4269-90ca-789215d6d2fd",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "185d68f4-b42a-4773-b744-8b7f61feb731",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "437d4dc6-92b4-4fef-92df-5551edb83a32",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e224a877-482c-43af-9804-711e356b39ee",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e38425f9-0382-4d09-ba0a-cf494c98c998",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "a79a89a1-d54c-4269-90ca-789215d6d2fd",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "e224a877-482c-43af-9804-711e356b39ee",
+     "reason": "finder:rejected_find",
+     "detail": "findymail orpm@407rentals.com: no trace of the name in orpm@"
+    }
+   ],
+   "seconds": 25.419
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "185d68f4-b42a-4773-b744-8b7f61feb731",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "437d4dc6-92b4-4fef-92df-5551edb83a32",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "e224a877-482c-43af-9804-711e356b39ee",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "e38425f9-0382-4d09-ba0a-cf494c98c998",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a79a89a1-d54c-4269-90ca-789215d6d2fd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.503
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0167,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 27.922,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 25.419,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 2.503,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-c2-input.json",
+  "today": "2026-10-22",
+  "rows": [
+   {
+    "record_id": "185d68f4-b42a-4773-b744-8b7f61feb731",
+    "account_id": "255f66c2-6f70-49f4-8a46-d0be15565b5c",
+    "domain": "integritypropertymgt.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "437d4dc6-92b4-4fef-92df-5551edb83a32",
+    "account_id": "25930731-9f74-48b8-86f7-7eefff9246cd",
+    "domain": "sandiegopropertymanagementinc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "e224a877-482c-43af-9804-711e356b39ee",
+    "account_id": "24d3e2f0-e879-4bae-a019-2eb037cd854e",
+    "domain": "407rentals.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected orpm@407rentals.com: no trace of the name in orpm@"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "e38425f9-0382-4d09-ba0a-cf494c98c998",
+    "account_id": "25dee1b0-2ad1-49d5-bea1-343bac4ac43f",
+    "domain": "101realty.biz",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "a79a89a1-d54c-4269-90ca-789215d6d2fd",
+    "account_id": "264c6b60-b4bd-4bab-8c0e-3f7db96ee487",
+    "domain": "docmanagellc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 5,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "185d68f4-b42a-4773-b744-8b7f61feb731",
+   "437d4dc6-92b4-4fef-92df-5551edb83a32",
+   "e224a877-482c-43af-9804-711e356b39ee",
+   "e38425f9-0382-4d09-ba0a-cf494c98c998",
+   "a79a89a1-d54c-4269-90ca-789215d6d2fd"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0167,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "integritypropertymgt.com": "No",
+   "sandiegopropertymanagementinc.com": "No",
+   "407rentals.com": "No",
+   "101realty.biz": "No",
+   "docmanagellc.com": "No"
+  },
+  "catch_all_control": {
+   "integritypropertymgt.com": {
+    "addresses": [
+     "rzndxqweownv@integritypropertymgt.com",
+     "suhukdwchkwz@integritypropertymgt.com",
+     "mfkgucfbsydl@integritypropertymgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "sandiegopropertymanagementinc.com": {
+    "addresses": [
+     "zcsymjorzcrg@sandiegopropertymanagementinc.com",
+     "dmqckirdhvrj@sandiegopropertymanagementinc.com",
+     "avjpgtcqhnve@sandiegopropertymanagementinc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "407rentals.com": {
+    "addresses": [
+     "zranpcoecdmv@407rentals.com",
+     "pquoelkmzphe@407rentals.com",
+     "pqcrfqxniego@407rentals.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "101realty.biz": {
+    "addresses": [
+     "vmvykzmvuwxq@101realty.biz",
+     "hpasnjeymjgm@101realty.biz",
+     "wqvopjuilkuy@101realty.biz"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "docmanagellc.com": {
+    "addresses": [
+     "ztbqsdsguyqj@docmanagellc.com",
+     "rdlnfddylpjt@docmanagellc.com",
+     "ctcfwdbzkfjj@docmanagellc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {},
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 1,
+    "200 not_found": 4
+   },
+   "prospeo": {
+    "400 not_found": 5
+   },
+   "anymailfinder": {
+    "200 not_found": 5
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

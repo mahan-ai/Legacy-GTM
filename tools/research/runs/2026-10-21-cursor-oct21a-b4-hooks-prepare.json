@@ -1,0 +1,68 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21a-b4-hooks-prepare",
+ "label": "cursor-oct21a-b4-hooks-prepare",
+ "started": "2026-10-21T11:25:00Z",
+ "ended": "2026-10-21T11:25:02Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "3cb85413-ec53-4da1-ae70-88646d85285a",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "d5d0d266-1817-4a1f-a123-ebd44aceca99",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "3cb85413-ec53-4da1-ae70-88646d85285a",
+     "reason": "discover:credits_exhausted",
+     "detail": "{\"requestId\":\"ed432987a9506600b76177e63e24ca40\",\"error\":\"You have exceeded your credits limit. Please top up to keep using Exa at dashboard.exa.ai\",\"tag\":\"NO_MORE_CREDITS\"}"
+    },
+    {
+     "id": "d5d0d266-1817-4a1f-a123-ebd44aceca99",
+     "reason": "discover:credits_exhausted",
+     "detail": "{\"requestId\":\"c2586bc203465763d153aa20a2fceee1\",\"error\":\"You have exceeded your credits limit. Please top up to keep using Exa at dashboard.exa.ai\",\"tag\":\"NO_MORE_CREDITS\"}"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.597
+  }
+ ],
+ "cost": {
+  "exa_searches": 0,
+  "exa_usd": 0.0,
+  "exa_adapted": false
+ },
+ "timings": {
+  "total_seconds": 0.597,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 0.597
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "stopped": 2
+  },
+  "dig_list": []
+ }
+}

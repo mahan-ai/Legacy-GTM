@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1155effe-a5c7-47a7-96a4-347b2db50b5d",
+      "domain": "richland.net",
+      "name": "Richland Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://liveatarcadian.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Arcadian",
+        "address_full": "880 Arcadian Dr, Grand Ledge, MI 48837",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://liveatarcadian.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Arcadian floor-plan page footer reads Richland Residential, and The Arcadian is on richland.net/portfolio as a current community (not marked sold)."
+      },
+      "evidence": "On 2026-10-23, https://liveatarcadian.com/floorplans/ showed a Limited Availability banner and three floor plans with Apply: 1 bed / 1 bath, 762 sq ft, starting at $1,449; 2 bed / 2 bath, 1,082 sq ft, starting at $1,699; 2 bed / 2 bath deluxe, 1,143 sq ft, starting at $1,729. The page address is 880 Arcadian Dr, Grand Ledge, MI 48837. richland.net/portfolio also lists The Reserve (Edwardsville), French Mills, and The Enclave; The 401 Lofts is marked sold in 2022.",
+      "unknowns": "No per-unit listed date. Did not open French Mills or Enclave availability. The Reserve homepage said Sold Out Fall 2026; its floor-plan page did not render plan-level inventory."
+    },
+    {
+      "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+      "domain": "hometeamproperties.net",
+      "name": "Hometeam Properties",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://www.hometeamproperties.net/for-rent/available-now/all-unit-listings",
+      "category": "no_days",
+      "listing": {
+        "name": "53 W 8th Ave #F",
+        "address_full": "53 W 8th Ave #F, Columbus, OH 43201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.hometeamproperties.net/unit-listings/53-w-8th-ave-f",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on Hometeam Properties' available-now feed, and the unit page says it is managed by Hometeam at 222 E 11th Ave, Columbus, OH 43201, (614) 291-2600."
+      },
+      "evidence": "On 2026-10-23 the available-now page listed 20 unit links, including 53 W 8th Ave #F (4 bed / 2 bath, immediate move-in, $2,150 per month on the unit page). Zillow for 53 W 8th Ave, Columbus, OH 43201, and for unit F, was an off-market building page with no Listed for rent row. Unit-style Zillow URLs for 43 W 8th Ave and 1444 N High St resolved to the wrong city. Zumper and HotPads did not return a days-on-market figure.",
+      "unknowns": "No sourced days figure. hometeam.appfolio.com/listings is a San Diego-area feed (Escondido, Chula Vista) and was not used. An Ohio State off-campus card for 53 W 8th Ave unit A named Hometeam but showed a move-in of 2026-01-12 and a lease end of 2026-07-31, which is not a list date."
+    },
+    {
+      "account_id": "36efc4b2-a987-4fdf-8993-684b674f0329",
+      "domain": "bookandladderpm.com",
+      "name": "Book & Ladder",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://bookandladderpm.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt 309 at APEX South Creek",
+        "address_full": "Apt 309, 3060 Southcreek Blvd, Orlando, FL 32824",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://sightmap.com/embed/yzvgol3owln",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "APEX at Southcreek is on Book & Ladder's portfolio with the same phone as apexsouthcreek.com, (321) 371-7100. That community's floor-plans page embeds this SightMap, which lists Apt 309 in stock."
+      },
+      "evidence": "On 2026-10-23 the SightMap embed for APEX at South Creek (3060 Southcreek Blvd, Orlando, FL 32824) listed 7 in-stock apartments, including Apt 309 (1 bed, 1 bath, 790 sq ft, $1,706, availability starts 2026-11-09). The floor-plans page at apexsouthcreek.com/floor-plans/ embeds that map. The portfolio page says the firm is managing these communities.",
+      "unknowns": "Availability starts is a move-in date, not a listed date. Did not count vacancies at the other portfolio communities. The community site footer says Design by Book & Ladder; management is taken from the portfolio page, not from a manager line on the unit."
+    },
+    {
+      "account_id": "42ba4b23-abff-4b45-a4c4-d316154dbd1e",
+      "domain": "ironstate.com",
+      "name": "Ironstate Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://ironstate.com/property-search/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 413 sq ft studio at 330 Angelo Cifelli",
+        "address_full": "330 Angelo Cifelli Drive, Harrison, NJ 07029",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ironstate.com/property/330-angelo-cifelli/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "330 Angelo Cifelli is on Ironstate Properties' for-rent search, and the property page lists this studio under Available Residences with Ironstate's info@ironstate.com contact."
+      },
+      "evidence": "On 2026-10-23 https://ironstate.com/property/330-angelo-cifelli/ showed Available Residences including a studio at $2,145, 413 sq ft, available 11/13/2026, marked 3 Available, and a 417 sq ft studio marked 1 Available, plus four 1-bed plans with available dates. The street is 330 Angelo Cifelli Drive; Zillow's building page gives Harrison, NJ 07029. The property-search HTML lists 23 communities; its '3 Properties Found' line is the page's default counter.",
+      "unknowns": "No per-unit listed date on Ironstate's page. Did not total vacancies across the other communities. Rent.com labels the building Managed By URL Management LLC; that third-party line was not used to drop the listing because Ironstate's own page is marketing the available residences."
+    },
+    {
+      "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+      "domain": "dasmenresidential.com",
+      "name": "Dasmen Residential LLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://dasmenresidential.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-23 dasmenresidential.com was an investor and team site with press and an investor portal, and no rental listings. No AppFolio listings subdomain resolved. liveluxford.com, the site of the affiliate manager named in a June 26, 2026 BINJE article, showed a marketing homepage with no communities or units. The apartments.com PMC page for Dasmen Residential LLC returned an Akamai block.",
+      "unknowns": "Luxford Living is described as Dasmen's affiliate manager of about 25 communities, but no community page with an open unit naming Dasmen or Luxford was found."
+    }
+  ]
+}

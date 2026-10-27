@@ -1,0 +1,85 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1dfb29f1-69ee-4bcd-81a2-ec710f2beb94",
+      "domain": "atlantaproperty.management",
+      "name": "Vision Realty & Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://www.atlantaproperty.management/atlanta-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "2084 Manhattan Pkwy",
+        "address_full": "2084 Manhattan Pkwy, Decatur, GA 30035",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.zillow.com/homes/2084-Manhattan-Pkwy-Decatur,-GA-30035_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Vision Realty & Management's Atlanta homes-for-rent page today as a single-family home at $1,595, matching Zillow's current rent."
+      },
+      "evidence": "Zillow price history for 2084 Manhattan Pkwy, Decatur, GA 30035 shows the latest Listed for rent row on 8/28/2026. 2026-10-21 minus that date is 54 days. The firm's page lists the same address at $1,595.",
+      "unknowns": "2706 Deerwood Ln SW resolved on Zillow to unit #72 with no rental price history on two URL attempts. Other dated homes were younger: 241 Maple St and 5200 Afton Way both 9/11/2026 (40 days)."
+    },
+    {
+      "account_id": "1ef9193b-4c24-47e0-a88e-24a412d3c28e",
+      "domain": "integratedpropertiesinc.com",
+      "name": "Integrated Properties, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://111.managebuilding.com/Resident/PublicPages/ApartmentSearch.aspx",
+      "category": "none",
+      "listing": null,
+      "evidence": "Integrated Properties, Inc. of Sherman Oaks links Our Listings for Lease to 111.managebuilding.com. The server-rendered search has Listings null and says there are no rentals available. Web search did not turn up a live rental address attributed to this firm.",
+      "unknowns": "Buildium fills results in the browser after load. The initial viewmodel was already empty, and no second feed was found."
+    },
+    {
+      "account_id": "1f12a13e-ad96-451b-806b-71af9f533535",
+      "domain": "realtywerxpm.com",
+      "name": "RealtyWerx Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://realtywerx.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "232 Epps Bridge Rd #4A",
+        "address_full": "232 Epps Bridge Road #4A, Athens, GA 30606",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://realtywerx.managebuilding.com/Resident/public/rentals/19335",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium listing shows unit 4A at $1,375 with contact info@realtywerxpm.com and (706) 817-0642, the phone on realtywerxpm.com."
+      },
+      "evidence": "RealtyWerx's Buildium rentals page shows one home, 232 Epps Bridge Road unit 4A, Athens, GA 30606, 2 bed / 2.5 bath, $1,375, available 9/1/2026. Zillow's unit 4A page is off market and has no Listed for rent row.",
+      "unknowns": "No Realtor.com, Zumper, or HotPads list date came back for unit 4A. The September 1 available date is not a list date. A HotPads hit for Apt A4 is a different unit."
+    },
+    {
+      "account_id": "1f4d9039-f188-4632-86f2-536239ce4541",
+      "domain": "ftlpropertymanagement.com",
+      "name": "Fort Lauderdale Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.fortlauderdalepropertymanagement.com/fort-lauderdale-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "ftlpropertymanagement.com redirects to fortlauderdalepropertymanagement.com. The homes-for-rent page's Rentvine widget rendered No Listings Found on 2026-10-21.",
+      "unknowns": "The Rentvine public app is a JavaScript shell, so the widget's empty state is the listing signal."
+    },
+    {
+      "account_id": "1f76196b-1d8c-4ba0-afec-100e8a219586",
+      "domain": "finemanmanagement.com",
+      "name": "Fineman Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://finemanmanagement.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Fineman Management (1808 Rittenhouse Square, Philadelphia, 215-985-1611) describes condominium association management. The services and resident-resources pages have no rental feed, and searches did not find an AppFolio or Buildium listings page for this firm.",
+      "unknowns": "No public vacancy list was found. Philly Living Management listings that appeared in search are a different company."
+    }
+  ]
+}

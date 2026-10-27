@@ -1,0 +1,115 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+      "domain": "sterlingland.com",
+      "name": "Sterling Land Company",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://sterlingland.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3955 Bigelow Blvd Apt 415",
+        "address_full": "3955 Bigelow Blvd Apt 415, Pittsburgh, PA 15213",
+        "days": 31,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-22",
+        "source_url": "https://www.zillow.com/homes/3955-Bigelow-Blvd-APT-415-Pittsburgh,-PA-15213_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "sterlingland.com vacancies widget is AppFolio database sterlingland. The feed lists 3955 Bigelow Boulevard apt. 415, studio, 567 sqft, $1,425, available 12/15/26. Zillow shows the same unit, rent, size, and Dec 15 2026 availability, and the description says all Sterling Land buildings use Comcast Xfinity."
+      },
+      "evidence": "Zillow price history for 3955 Bigelow Blvd APT 415, Pittsburgh, PA 15213 has latest Listed for rent on 9/22/2026 at $1,425; 2026-10-23 minus that date is 31 days. Same-building apt 303 (listed 7/28/2026, 87 days) and apt 916 (listed 6/25/2026, 120 days) are 70+ days and were not used. Apt 102 and apt 309 were listed 10/2/2026 and 10/1/2026 (22 days).",
+      "unknowns": "225 Melwood Avenue apts 23 and 32 did not resolve to a Pittsburgh Zillow rental page (wrong-city results), so those two units have no days."
+    },
+    {
+      "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+      "domain": "atwoodmanagement.com",
+      "name": "Atwood Management",
+      "listing_model": "mixed",
+      "live_listings": 89,
+      "feed_url": "https://atwood.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1132 7th Ave S",
+        "address_full": "1132 7th Ave S, South St. Paul, MN 55075",
+        "days": 44,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-09",
+        "source_url": "https://www.zillow.com/homes/1132-7th-Ave-S-South-Saint-Paul,-MN-55075_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "atwoodmanagement.com (Mankato office) uses AppFolio database atwood. The feed lists 1132 7th Ave S, South St. Paul, at $2,649, available now, and the description is a rambler with 4 bedrooms, three on the main floor. Zillow's house-for-rent copy matches that description and the $2,649 rent."
+      },
+      "evidence": "Zillow price history's latest Listed for rent is 9/9/2026 at $2,649 (same-day listing-removed row sits under it; the page is a live house for rent). 2026-10-23 minus 9/9/2026 is 44 days. A cleaner unit match, 318 E Walnut St #2 in Mankato at $824, was listed 10/14/2026 (9 days), so this house is the older one under 70 days.",
+      "unknowns": "Feed bed/bath field says 3 bd / 1,895 sqft while the description and Zillow say 4 bedrooms and Zillow shows 2,006 sqft. Most of the other 70 residential listings were not opened on Zillow; several house URLs resolved to the wrong city. The feed also has office, retail, industrial, and storage units, which were not used."
+    },
+    {
+      "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+      "domain": "busboomgroup.com",
+      "name": "Busboom Group",
+      "listing_model": "apartment-community",
+      "live_listings": 69,
+      "feed_url": "https://www.busboomgroup.com/search",
+      "category": "no_days",
+      "listing": {
+        "name": "the B3 2-bed at The Drake on Summit Apartments",
+        "address_full": "1424 Summit Ave, Fort Worth, TX 76102",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.busboomgroup.com/apartments/Texas/Fort%20Worth/the-drake-on-summit-apartments/b3",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Busboom Group's own RentVision search lists six Texas communities. The Drake on Summit Apartments (community 3923) floor plan B3 is a 2-bed/2-bath marked Available, rent $1,635."
+      },
+      "evidence": "Search at busboomgroup.com returned six communities with availability (69 bedroom-type matches). The Drake community API lists floor plan B3, slug b3, 2 bedrooms, availability 'Available'. The floor-plan page returns HTTP 200. No per-unit list date is published.",
+      "unknowns": "Unit-level availability is turned off on the floor-plan record (showUnitAvailability false), so no apartment number or days on market. Other open floor plans at the same community include A3, A4, A5, and several 'only N left' plans; B3 is one open 2-bed, not proven to be the oldest."
+    },
+    {
+      "account_id": "59c5134c-d1e7-4b53-8634-bc3ef25351b1",
+      "domain": "kingston-mg.com",
+      "name": "Kingston Management Group",
+      "listing_model": "per-address",
+      "live_listings": 162,
+      "feed_url": "https://kingstonmanagementgroup.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1931 W 39th Pl",
+        "address_full": "1931 W 39th Pl, Los Angeles, CA 90062",
+        "days": 52,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/1931-W-39th-Pl-Los-Angeles,-CA-90062_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "kingston-mg.com vacancies widget is AppFolio database kingstonmanagementgroup. The feed lists 1931 W. 39th Place, Los Angeles, CA 90062, 4 bd / 2 ba, $3,668, available now. Zillow shows that address as a 4-bed/2-bath apartment for rent at $3,668 with the same LA voucher wording used on the firm's other listings."
+      },
+      "evidence": "Zillow price history's latest Listed for rent is 9/1/2026 at $3,668. 2026-10-23 minus 9/1/2026 is 52 days. Among other dated feed matches, 6125 10th Ave was listed 9/4/2026 (49 days) and 233 W 81st St was listed 9/23/2026 (30 days), both newer than this one.",
+      "unknowns": "Only a sample of the 162 available-now listings was opened on Zillow. 6125 10th Ave's Zillow listed price was $3,500 versus $2,995 on the feed, so it was not treated as the same listing. 716 E 81st St and 241 W 80th St rents also did not match the feed."
+    },
+    {
+      "account_id": "5a702a76-3705-457c-91c7-1e9ab188e77f",
+      "domain": "fmgrealestate.com",
+      "name": "Fusilier Management Group",
+      "listing_model": "per-address",
+      "live_listings": 33,
+      "feed_url": "https://fusilier.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1200 Pensacola Ct",
+        "address_full": "1200 Pensacola Ct, Kissimmee, FL 34744",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/1200-Pensacola-Ct-Kissimmee,-FL-34744_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "fmgrealestate.com links to fusilier.appfolio.com and the vacancies widget database is fusilier. The feed lists 1200 Pensacola Ct., Kissimmee, FL 34744, 4 bd / 2.5 ba, 1,969 sqft, $2,300, available now. Zillow shows that bed, bath, and sqft count, with a 10/9/2026 price change to $2,300."
+      },
+      "evidence": "Zillow price history's latest Listed for rent is 8/27/2026 at $2,500, then a price change on 10/9/2026 to $2,300. 2026-10-23 minus 8/27/2026 is 57 days. 5667 Anders Way was listed 9/9/2026 (44 days). 2980 Scarlett Dr (7/22/2026), 5554 Palm Lake Cir (7/28/2026), 9421 Dugard Ct (5/30/2026), 1555 Reflection Cove (5/14/2026), and 402 Bridgewater Ct (4/30/2026) are 70+ days and were not used.",
+      "unknowns": "2645 River Ridge Dr did not return a Zillow page in the fetch. 13270 Panama Beach Court and 2510 Hamlet Lane came back as for-sale listings, not the rentals on the feed. Condo units on the feed (Millenia Park, Sandy Ridge, and others) were not dated."
+    }
+  ]
+}

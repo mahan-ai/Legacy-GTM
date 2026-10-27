@@ -1,0 +1,420 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b2-find-signaturealaska-net",
+ "label": "cursor-oct21a-b2-find-signaturealaska-net",
+ "started": "2026-10-21T10:55:11Z",
+ "ended": "2026-10-21T10:56:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.214
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:signaturealaska.net:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:signaturealaska.net:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 1.403
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:signaturealaska.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 55.262
+  },
+  {
+   "name": "extract",
+   "arrived": 37,
+   "passed": 37,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:signaturealaska.net:amy-neuharth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:andre-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:angela-harbour",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:bonnie-leonard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:carolyn-deyoung",
+     "reason": "label:not_target",
+     "detail": "Licensed Salesperson, Property Manager"
+    },
+    {
+     "id": "web:signaturealaska.net:cheyenne-gilmanburke",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:christina-brown",
+     "reason": "label:not_target",
+     "detail": "Licensed Salesperson, Property Manager"
+    },
+    {
+     "id": "web:signaturealaska.net:cole-whitaker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:daniel-nowak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:david-bowman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:debbie-martin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:devon-doran",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:domonic-harper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:emily-clark",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:esther-sanderlin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:ginger-hartman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:hailee-rahm",
+     "reason": "label:not_target",
+     "detail": "Licensed Salesperson, Property Manager"
+    },
+    {
+     "id": "web:signaturealaska.net:hondo-vizzerra",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:jamie-kennedy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:jennifer-boykin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:jeremiah-benson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:kaitlin-hotchkiss",
+     "reason": "label:not_target",
+     "detail": "Licensed Salesperson, Property Manager"
+    },
+    {
+     "id": "web:signaturealaska.net:kaitlyn-espada",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:katherine-dehoop",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:katherine-stanberry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:kelley-mills",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:lauri-siegmann",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:mckenzie-labuda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:mckenzie-zipperian",
+     "reason": "label:not_target",
+     "detail": "Licensed Salesperson, Property Manager"
+    },
+    {
+     "id": "web:signaturealaska.net:michael-rasmussen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:miranda-stanberry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:olivia-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:renee-morgan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:sarah-palenske",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:shameus-ostermiller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:shi-haire",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturealaska.net:skye-sherbahn",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 24.641
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001143,
+  "total_usd": 0.0151,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0151,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 81.534,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.214,
+   "linkedin": 1.403,
+   "website": 55.262,
+   "extract": 0.014,
+   "label": 24.641,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-signaturealaska-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-signaturealaska-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0151,
+   "by_kind": {
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000279,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "signaturealaska.net",
+    "record_id": "04413b7d-b6e6-4ae6-bb4e-7c2bef1f661a",
+    "identity": {
+     "attio_name": "Christina Brown - Signature Real Estate Alaska",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.signaturealaska.net/signature-agents"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

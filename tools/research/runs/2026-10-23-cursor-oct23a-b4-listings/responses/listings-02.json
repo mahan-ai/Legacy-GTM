@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "2fbf835f-c01c-4631-95e7-1f7487055a13",
+      "domain": "titancorpus.com",
+      "name": "Titan Corp",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://titancorpus.com/properties-2/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at Rosemont Brook Hollow",
+        "address_full": "100 Chase Common Dr, Norcross, GA 30071",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rosemontbrookhollow.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Titan Corp's properties page lists Rosemont Brook Hollow and links rosemontbrookhollow.com. That community site is hosted on titancorpsites.com, the same host as Titan's other community sites."
+      },
+      "evidence": "titancorpus.com/properties-2/ lists 14 apartment communities. Rosemont Brook Hollow's floor-plans page, checked 2026-10-23, advertises 1-beds from $999, 2-beds from $1,249, and 3-beds from $1,649 with limited availability. Ybor Lofts and Rosemont Grayson floor-plan pages were also leasing (two months free, and one month free on select apartments).",
+      "unknowns": "No vacant unit number or listed date on the floor-plans pages. The other 11 community sites were not opened. Pricing-guide links on Ybor and Grayson were marked under maintenance."
+    },
+    {
+      "account_id": "3007634b-da49-49b3-9f6b-54b140056f29",
+      "domain": "renumgt.com",
+      "name": "RENU Property Management",
+      "listing_model": "per-address",
+      "live_listings": 209,
+      "feed_url": "https://renumgt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2392 E 18th Street Place",
+        "address_full": "2392 E 18th Street Place, Chattanooga, TN 37404",
+        "days": 45,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/2392-E-18th-Street-Place-Chattanooga,-TN-37404_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "renumgt.appfolio.com/listings shows this house at $1,495, available now. The Zillow rental page names RENU Property Management in the inquiry consent, and the 10/14/2026 rent is $1,495, matching the feed. Detail pages on the same feed are branded RENU Property Mgt Texas LLC."
+      },
+      "evidence": "The AppFolio feed had 209 residential listings on 2026-10-23. Zillow price history for 2392 E 18th Street Pl, Chattanooga, TN 37404 shows the latest Listed for rent on 9/8/2026, which is 45 days before 2026-10-23. Of 12 older-looking feed homes checked, that is the oldest listed date still under 70 days. 5713 Sofias Cir was listed 9/11/2026 (42 days) and 5661 Sofias Cir on 9/18/2026 (35 days). 2329 E 18th St, 2356 E 18th Street Pl, and 5777 Sofias Cir were listed 8/14/2026 (70 days) and were not used.",
+      "unknowns": "renumgt.com and renupropmgt.com returned empty 202 responses, so the brand name is from the AppFolio listings, which say RENU Property Management. 13714 Lunar Light's latest Listed for rent sits behind Zillow's Show more (price changes go back to 9/2/2026). HotPads said listed 3 months ago with no year and also said the pad was removed 03/25/25, so that date was not used."
+    },
+    {
+      "account_id": "322c5b41-8b6d-412d-88b5-b45bf91035e3",
+      "domain": "manorcommunities.com",
+      "name": "Manor Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.manorcommunities.com/manor-house-apartments/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Manor House Apartments",
+        "address_full": "1415 Spencer Ave, Lancaster, PA 17603",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/lancaster-pa/manor-house-apartments/5Xqsdn/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Manor Communities' own Manor House page and floor-plans page give 1415 Spencer Ave, Lancaster, PA 17603 and offer 1-, 2-, and 3-bedroom apartments. Zillow lists five available floor plans at that address, including a 1-bed available now from $1,530."
+      },
+      "evidence": "manorcommunities.com describes ten apartment communities and a Manor House floor-plans page for 1-, 2-, and 3-bedroom homes. Zillow's Manor House page, fetched 2026-10-23, shows 5 floor plans available now: 1-bed from $1,530, 2-bed from $1,730, 3-bed from $2,096, plus furnished 1-bed and 2-bed plans. The current-listings page did not render individual units.",
+      "unknowns": "The floor-plans unit grid did not render in the page fetch, so the available 1-bed was read on Zillow rather than as a unit row on manorcommunities.com. Unit grids for the other nine communities were not opened. No listed date."
+    },
+    {
+      "account_id": "32313f3b-cc14-4f76-adc2-816aaa004e40",
+      "domain": "theapartmentcompany.com",
+      "name": "The Apartment Company",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://www.hiddenhillsapartments.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 281-05 at Hidden Hills",
+        "address_full": "311 Weston Cir, Vista, CA 92083",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rent.com/r/hidden-hills-vista-ca-469842",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "theapartmentcompany.com/properties lists Hidden Hills. hiddenhillsapartments.com uses hiddenhills@theapartmentcompany.com and phone (760) 724-9800. Rent.com shows unit 281-05, a 1-bed at $2,150, at 311 Weston Cir with that same phone."
+      },
+      "evidence": "The Apartment Company's properties page lists 16 San Diego-area communities, including Hidden Hills in Vista. The Hidden Hills availability page lists 1-bedroom through 3-bedroom unit types, and the unit grid is loaded by script. Rent.com currently shows three units at 311 Weston Cir: 281-05 (1-bed, $2,150, Jun 13), 201-21 (2-bed, $2,650, Jun 20), and 291-23 (2-bed, $2,650, Jul 25). A Somerville firm at theapartmentco.com is a different company and was not used.",
+      "unknowns": "The Jun 13, Jun 20, and Jul 25 dates on Rent.com have no year and were not treated as listed dates. The AppFolio widget on the Hidden Hills availability page did not render unit rows, so unit 281-05 was not seen on the firm's own HTML. Vacancies at the other 15 communities were not counted. An Oceana detail page was waitlist-only and was not used."
+    },
+    {
+      "account_id": "3232036b-95d5-4731-85dc-715782f7ada0",
+      "domain": "wshmgmt.com",
+      "name": "WSH Management",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.wshmgmt.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Emerald",
+        "address_full": "215 W. 14th St., Los Angeles, CA 90015",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/ca/los-angeles/emerald3/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "WSH Management's RentCafe search at wshmgmt.com lists Emerald at 215 W. 14th St., Los Angeles, with studios through 3-beds from $2,200. The RentCafe community page for that address shows studio floor plan S1 from $2,200 and says new units are available."
+      },
+      "evidence": "wshmgmt.com is a RentCafe site for WSH Management in Irvine. The searchlisting excerpt showed seven communities, including Emerald on the Los Angeles page at 215 W. 14th St. from $2,200 to $3,840. The Emerald RentCafe page, marked updated today, lists studios from $2,200 and says new units are available. Apartments.com also shows studio units at Emerald available now, including unit 215 (S5, $2,100); that page was not used as the source because it did not name WSH in the fetched text.",
+      "unknowns": "The searchlisting total count did not render, and the site's claim of 90-plus communities was not inventoried. No unit number or listed date was on the WSH or RentCafe page used. Direct wshmgmt.com/apartments URLs for Emerald returned an empty property shell."
+    }
+  ]
+}

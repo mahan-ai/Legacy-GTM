@@ -1,0 +1,193 @@
+{
+ "run_id": "2026-10-21-cursor-oct21c-b2-listings",
+ "generated_at": "2026-10-21T19:35:28Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "1984b1d5-2ec6-47b1-846b-8e8ff871cc99",
+   "domain": "foursquarenc.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 10410 Rosegate Ct #201 is 2026-10-07, 14 days before 2026-10-21, so the listing is named only. It is the oldest dated Foursquare rental still under 70 days whose current rent matches the AppFolio feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "1984b1d5-2ec6-47b1-846b-8e8ff871cc99",
+   "domain": "foursquarenc.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "10410 Rosegate Ct",
+   "source_url": "https://www.zillow.com/homes/10410-Rosegate-Ct-APT-201-Raleigh,-NC-27617_rb/",
+   "evidence": "Foursquare's AppFolio feed on 2026-10-21 lists 10410 Rosegate Ct Unit 201, Raleigh, NC 27617, 2 bd/2 ba, $1,997, available now. Zillow's page for that Raleigh unit shows the latest Listed for rent on 2026-10-07 at $1,997. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "19d8827c-92f9-444b-8ef8-06d49e1575c1",
+   "domain": "mcgarr.net",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; On 2026-10-21 https://mcgarr.appfolio.com/listings said there are no available properties for rent, and https://www.mcgarr.net/properties/ had no listing cards. The Cottages at Williams Bend page names 141 homes and a contact, not an open rental."
+  },
+  {
+   "scope": "account",
+   "account_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+   "domain": "infanteproperty.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Infante's AppFolio feed had five residential listings on 2026-10-21, all marked available now, including the studio at 40 Cochituate Road. Zillow did not return a Listed for rent date for any of the five."
+  },
+  {
+   "scope": "account",
+   "account_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+   "domain": "infanteproperty.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "40 Cochituate Road",
+   "source_url": "https://infanteproperty.appfolio.com/listings",
+   "evidence": "infanteproperty.com/apply links to infanteproperty.appfolio.com. On 2026-10-21 that feed listed 40 Cochituate Road 4, Framingham, MA 01701, studio, $1,600, available now. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1a38a431-858b-4d90-a6d1-1ef679102dc7",
+   "domain": "phoenixpropertymanagement.biz",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 942 S Ash Ave Unit 108, Tempe, AZ 85281 is 2026-08-13, which is 69 days before 2026-10-21. The same unit is on SGI's rentals page today at $3,395."
+  },
+  {
+   "scope": "account",
+   "account_id": "1a38a431-858b-4d90-a6d1-1ef679102dc7",
+   "domain": "phoenixpropertymanagement.biz",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "942 S Ash Ave",
+   "source_url": "https://www.zillow.com/homes/942-S-Ash-Ave-108-Tempe,-AZ-85281_rb/",
+   "evidence": "The firm's Phoenix homes-for-rent page lists 942 S Ash Ave, 108, Tempe, AZ 85281 at $3,395, available immediately. Zillow's Tempe page for unit 108 shows Listed for rent on 2026-08-13 at $3,495 and a 2026-09-09 price change to $3,395. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1a38a431-858b-4d90-a6d1-1ef679102dc7",
+   "domain": "phoenixpropertymanagement.biz",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "69",
+   "source_url": "https://www.zillow.com/homes/942-S-Ash-Ave-108-Tempe,-AZ-85281_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-13"
+  },
+  {
+   "scope": "account",
+   "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+   "domain": "8zrentals.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 12448 E Kansas Pl, Aurora, CO 80012 is 2026-08-25, 57 days before 2026-10-21, and the $1,900 rent matches the Noble PMG / 8z AppFolio feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+   "domain": "8zrentals.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "12448 E Kansas Pl",
+   "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+   "evidence": "8zrentals.com redirects to noblepmg.com, and that site's owner portal is flrentals.appfolio.com, which brands Noble PMG and 8z. On 2026-10-21 the feed listed 12448 E Kansas Pl, Aurora, CO 80012, 3 bd/2 ba, $1,900, available now. Zillow's Aurora page lists it for rent on 2026-08-25 at $1,900. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+   "domain": "8zrentals.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "57",
+   "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-25"
+  },
+  {
+   "scope": "account",
+   "account_id": "1ac9891b-5d16-411f-9dee-f5cc44d365f0",
+   "domain": "stoneroseresidential.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Stone Rose Property Management's site describes multifamily management in the Oklahoma City metro and has no available-rentals page. AppFolio subdomains stonerose and stoneroseresidential return AppFolio's not-found page."
+  },
+  {
+   "scope": "account",
+   "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+   "domain": "lasvegas-rentals.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 5783 Queenstown Way, Las Vegas, NV 89110 is 2026-09-02, 49 days before 2026-10-21. The address and $3,300 rent are on lasvegas-rentals.com today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+   "domain": "lasvegas-rentals.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "5783 Queenstown Way",
+   "source_url": "https://www.zillow.com/homes/5783-Queenstown-Way-Las-Vegas,-NV-89110_rb/",
+   "evidence": "The firm's Las Vegas homes-for-rent page lists 5783 Queenstown Way, Las Vegas, 89110 at $3,300. Zillow's Las Vegas page for that address shows Listed for rent on 2026-09-02 at $3,300 and the page text names Sin City. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+   "domain": "lasvegas-rentals.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "49",
+   "source_url": "https://www.zillow.com/homes/5783-Queenstown-Way-Las-Vegas,-NV-89110_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-02"
+  },
+  {
+   "scope": "account",
+   "account_id": "1ae6216e-cb47-46c4-be94-dc6193365fc3",
+   "domain": "oceanapm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Oceana Property Management's site (North Haven, CT, 203-234-6320) describes association and investor management and has no available-rentals page. oceana.appfolio.com and oceanapm.appfolio.com are not found."
+  },
+  {
+   "scope": "account",
+   "account_id": "1ae9e64b-1731-436b-97ea-3b9bfd54ad49",
+   "domain": "pmirhodeisland.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; pmirhodeisland.com redirects to middletownpropertymanagementinc.com. On 2026-10-21 the homes-for-rent page had its Propertyware listing widget commented out and showed no rental addresses."
+  }
+ ]
+}

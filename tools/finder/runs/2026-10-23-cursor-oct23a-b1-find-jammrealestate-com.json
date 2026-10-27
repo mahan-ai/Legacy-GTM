@@ -1,0 +1,413 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-jammrealestate-com",
+ "label": "cursor-oct23a-b1-find-jammrealestate-com",
+ "started": "2026-10-23T13:01:51Z",
+ "ended": "2026-10-23T13:03:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.774
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.583
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:jammrealestate.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 52.43
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:jammrealestate.com:5",
+     "reason": "extract:site_email",
+     "detail": "francesco@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:7",
+     "reason": "extract:site_email",
+     "detail": "tylarmcdowell@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:9",
+     "reason": "extract:site_email",
+     "detail": "forrestdorsey@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:12",
+     "reason": "extract:site_email",
+     "detail": "nolan@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:14",
+     "reason": "extract:site_email",
+     "detail": "brandonkapley@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:15",
+     "reason": "extract:site_email",
+     "detail": "dliccardi@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:16",
+     "reason": "extract:site_email",
+     "detail": "jordan@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:18",
+     "reason": "extract:site_email",
+     "detail": "brittneybeck@jammrealestate.com"
+    },
+    {
+     "id": "xr:jammrealestate.com:19",
+     "reason": "extract:site_email",
+     "detail": "lindsey@jammrealestate.com"
+    }
+   ],
+   "seconds": 0.343
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:jammrealestate.com:ACwAABL6gtUBezfUZaFsH_q4fm60ejQUCC_M29I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jammrealestate.com:ACwAAAjXUwwBshCsiDysdKnjEKC4mUie9NHhPHs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jammrealestate.com:ACwAAAJiJpMBT6U7OXu0xUgoIZP7rJhsc4JYn8A",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:michael-anter",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:cristina-mcneeley",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:louie-biasiotta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jammrealestate.com:tony-biasiotta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jammrealestate.com:michael-bovenzi",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:francesco-caringi",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:nicolas-carucci",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:tylar-mcdowell",
+     "reason": "label:not_target",
+     "detail": "Assist. Property Manager"
+    },
+    {
+     "id": "web:jammrealestate.com:mike-coljohn",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:forrest-dorsey",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:tony-deusanio",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:anthony-colagiovanni",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:nolan-hamilton",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:amanda-ibold",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:brandon-kapley",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:dominic-liccardi",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:jordan-marra",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:brian-yurik",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:jammrealestate.com:brittney-beck",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jammrealestate.com:lindsey-dumbauld",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jammrealestate.com:sharon-konopka",
+     "reason": "label:not_target",
+     "detail": "Property Management Administrator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jammrealestate.com:ACwAAAEniPYBWEv6SJGsZ20m-ZuMY276MBxiBH0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jammrealestate.com:ACwAAAnA-aAB4i-8m_ALCreG-4S5-A1_HNYhgGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.905
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:jammrealestate.com:ACwAAFBmpaABptLfDz2pRmk-_ee05SydRaukVwk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFBmpaABptLfDz2pRmk-_ee05SydRaukVwk -> https://www.linkedin.com/in/sharon-konopka-b408b3317"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001179,
+  "total_usd": 0.0362,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0362,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 94.036,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.774,
+   "linkedin": 20.583,
+   "website": 52.43,
+   "extract": 0.343,
+   "label": 18.905,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-jammrealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-jammrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0362,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.00035,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jammrealestate.com",
+    "record_id": "5eba1b48-6b5e-45ee-b9ea-7ae485f39dc7",
+    "identity": {
+     "attio_name": "Jamm Real Estate",
+     "site_name": "JAMM Real Estate Co.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jamm-real-estate-co",
+     "linkedin": "https://www.linkedin.com/company/jamm-real-estate-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jammrealestate.com/cleveland-real-estate-agents/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-jammrealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

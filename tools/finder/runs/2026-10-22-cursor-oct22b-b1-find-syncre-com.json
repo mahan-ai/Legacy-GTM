@@ -1,0 +1,496 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-syncre-com",
+ "label": "cursor-oct22b-b1-find-syncre-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:27:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.138
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:syncre.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.058
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.512
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "xr:syncre.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "LauraAgar / Regional Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:syncre.com:ACwAABV5cT0BncKAf9-DILs2etzQLJ7IH3HIE1w",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    },
+    {
+     "id": "li:syncre.com:ACwAACLegVEBg9jHUlQeCc7j8KxqGwZaKkT7k8E",
+     "reason": "label:not_target",
+     "detail": "Director, Maintenance Operations"
+    },
+    {
+     "id": "li:syncre.com:ACwAAE3rfUUB5cLMpliBl_H5XPG8ztruOZwhu2A",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:syncre.com:ACwAAAxcZpIBy0N-KLUKNg3qkDFHwT_CqI-J51A",
+     "reason": "label:not_target",
+     "detail": "Operations Support Coordinator"
+    },
+    {
+     "id": "li:syncre.com:ACwAAAr0hrIB3Yu2PAa71LEOBVWy8er1FFr6GSw",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:syncre.com:ACwAABiSdfkBZBPXsGmiKcfYuEc-_YG2V4C6WMc",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:syncre.com:kendra-roberts",
+     "reason": "label:not_target",
+     "detail": "Director of\nProperty Management"
+    },
+    {
+     "id": "web:syncre.com:jennifer-vromant",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:syncre.com:jeff-levey",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions & Asset Management"
+    },
+    {
+     "id": "web:syncre.com:leslie-thaxton",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:syncre.com:chris-mcwilliams",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:syncre.com:jaida-laduke",
+     "reason": "label:not_target",
+     "detail": "Director of Talent Development"
+    },
+    {
+     "id": "web:syncre.com:christopher-woodcock",
+     "reason": "label:not_target",
+     "detail": "Director of\nMaintenance Operations"
+    },
+    {
+     "id": "web:syncre.com:danasha-richard",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:syncre.com:tarek-askari",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:syncre.com:leya-nguyen",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:syncre.com:nancy-lee",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:syncre.com:james-gregory",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:syncre.com:melodie-figueroa",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:syncre.com:jennifer-burton",
+     "reason": "label:not_target",
+     "detail": "Operations Support Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:syncre.com:ACwAADYM7W8ByWG-bXw573moxTJfQ79JXBfKbzU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:syncre.com:ACwAADv72xIBx8wlItoqWoAC0naUtsASN3E3oxM",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAADv72xIBx8wlItoqWoAC0naUtsASN3E3oxM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAABAdw_YBCXsKlPXiiUJUgpDWetgUP7ARLPo",
+     "reason": "label:company_mismatch",
+     "detail": "SY"
+    },
+    {
+     "id": "li:syncre.com:ACwAABAdw_YBCXsKlPXiiUJUgpDWetgUP7ARLPo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAABXfjOQBBYviVvJLUR1U1gXjonoJi0l2X4U",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAABXfjOQBBYviVvJLUR1U1gXjonoJi0l2X4U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAACygCo8B5qCrXHuDBmiruKBPkcA0WOfkCnk",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAACygCo8B5qCrXHuDBmiruKBPkcA0WOfkCnk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAAACorN4B2YgBGenl8qaDsOPVUKJQJ6DNdjw",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAACorN4B2YgBGenl8qaDsOPVUKJQJ6DNdjw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAACxM_RABV1Gx3FDi4uo47YTsfBMJ_rpU3vE",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAACxM_RABV1Gx3FDi4uo47YTsfBMJ_rpU3vE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAAERHX-gB3qqRuvRVUdmMYCXiVKV-tG8w0e0",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAERHX-gB3qqRuvRVUdmMYCXiVKV-tG8w0e0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAACeMrr0BEV2xv76bMMfbiHuoOYO08njZ93k",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAACeMrr0BEV2xv76bMMfbiHuoOYO08njZ93k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAAFlU1y8BFmfEIlNxuPKqik-FIDF-I-JvjU4",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAFlU1y8BFmfEIlNxuPKqik-FIDF-I-JvjU4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAABiSdfkBZBPXsGmiKcfYuEc-_YG2V4C6WMc",
+     "reason": "label:company_mismatch",
+     "detail": "Stinky Dawg - Self-Serve & Professional Grooming"
+    },
+    {
+     "id": "li:syncre.com:ACwAAEDqHwcBLb-lXicDs6gqbIC1kfjXNuVi6jg",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAEDqHwcBLb-lXicDs6gqbIC1kfjXNuVi6jg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAAFn6crMBdqoMlGwFHTJhepPNKHwE21e7-hg",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAFn6crMBdqoMlGwFHTJhepPNKHwE21e7-hg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAACN1SK4Bq1CBh3gjr1eVNLkgjv_hmb8AoxE",
+     "reason": "label:company_mismatch",
+     "detail": "Elysian Living"
+    },
+    {
+     "id": "li:syncre.com:ACwAACN1SK4Bq1CBh3gjr1eVNLkgjv_hmb8AoxE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAAFaVwvMBnmfqEIcff-xVOtTTq-xHfEu3Exk",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAFaVwvMBnmfqEIcff-xVOtTTq-xHfEu3Exk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:syncre.com:ACwAAANEfcMBHLLaT8lIrA5w0Np_5cBvZELjULI",
+     "reason": "label:company_mismatch",
+     "detail": "SYNC Residential"
+    },
+    {
+     "id": "li:syncre.com:ACwAAANEfcMBHLLaT8lIrA5w0Np_5cBvZELjULI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.557
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:syncre.com:oren-blatt",
+     "reason": "merge:duplicate",
+     "detail": "li:syncre.com:ACwAAACorN4B2YgBGenl8qaDsOPVUKJQJ6DNdjw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001048,
+  "total_usd": 0.0805,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0805,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 80.299,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.138,
+   "linkedin": 15.058,
+   "website": 42.512,
+   "extract": 0.034,
+   "label": 22.557,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-syncre-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-syncre-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0805,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000345,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "syncre.com",
+    "record_id": "865eabed-889c-4854-9fd7-060f7ce4423b",
+    "identity": {
+     "attio_name": "SYNC",
+     "site_name": "SYNC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sync-residential",
+     "linkedin": "https://www.linkedin.com/company/sync-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.syncre.com/leadership"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 1,
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-syncre-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

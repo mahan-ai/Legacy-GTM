@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b2-find-ironcladpm-com",
+ "label": "cursor-oct22a-b2-find-ironcladpm-com",
+ "started": "2026-10-22T07:26:00Z",
+ "ended": "2026-10-22T07:26:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.23
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.097
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ironcladpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 23.206
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.05
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:ironcladpm.com:ACwAADO9bhkBtZFxyDlnlepeiLACqErwzUutwNs",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:ironcladpm.com:sam-eddinger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ironcladpm.com:carlos-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ironcladpm.com:mike-bernard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ironcladpm.com:valeria-ammons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ironcladpm.com:ariana-carmen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ironcladpm.com:moustafa-mahmoud",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:ironcladpm.com:marcelo-rivas",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:ironcladpm.com:olivia-jaime",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:ironcladpm.com:matt-williams",
+     "reason": "label:not_target",
+     "detail": "Field Inspector"
+    }
+   ],
+   "flags": [],
+   "seconds": 7.286
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000653,
+  "total_usd": 0.0257,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0257,
+  "usd_per_person": 0.0129
+ },
+ "timings": {
+  "total_seconds": 43.869,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.23,
+   "linkedin": 13.097,
+   "website": 23.206,
+   "extract": 0.05,
+   "label": 7.286,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b2-find-ironcladpm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b2-find-ironcladpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0257,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000147,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ironcladpm.com",
+    "record_id": "255bab28-060c-495d-b0ae-b525a7267708",
+    "identity": {
+     "attio_name": "Ironclad Property Management",
+     "site_name": "Ironclad Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ironclad-property-management",
+     "linkedin": "https://www.linkedin.com/company/ironclad-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/87714815",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ironcladpm.com/about-us"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b2-find-ironcladpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

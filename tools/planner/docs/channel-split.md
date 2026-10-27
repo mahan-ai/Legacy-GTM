@@ -127,7 +127,14 @@ optional; default 50 while the row is missing, as it is today). A band
 with too few eligible accounts is filled from the other, best-ranked
 first, and each fill-in flags `accounts:size_band_short` (detail `51-250
 short (5 of 12); filled from 11-50`). The picked keep rank order, never
-size-first; `accounts:over_batch`'s detail is the account's size. The plan
+size-first; `accounts:over_batch`'s detail is the account's size.
+**2026-10-21, the band is `accounts.size_band`** (Rule 10, vendor headcount
+is ~3x wrong for PM firms and the September mapping size-checked every In
+ICP account): 51-250 is the big band; 11-50, 1-10 and blank are the 11-50
+side for an In ICP account; In ICP at 251-1K or above, and an unverified
+account not sized 11-50/51-250, stop `accounts:out_of_size`. A pick's
+`employee_range` is that band, so routing matches an In ICP 1-10 account
+to an 11-250 row. The plan
 doc and run report carry `size_split` (`targets`, `picked` per size,
 `short`, `share_51_250`, `share_source`) and the CLI prints `accounts by
 size: ...`. `--cohort` keeps its exact list (`targets: null`), so in the

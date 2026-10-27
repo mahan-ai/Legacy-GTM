@@ -1,0 +1,116 @@
+{
+ "run_id": "2026-10-21-cursor-oct21a-b2-listings",
+ "generated_at": "2026-10-21T11:20:00Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "03c14ec8-de93-40fd-806d-38057c126f68",
+   "domain": "nearurbanliving.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model per-address; The current-listings page on nearurbanliving.com embeds Propertyware (sid 589627392). The listings endpoint on 2026-10-21 returned unitCount 0 and an empty buildings array, with search cities San Antonio, San Marcos, Converse, Parma, and South Euclid."
+  },
+  {
+   "scope": "account",
+   "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+   "domain": "augustrealestate.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; August Real Estate Co. is a Dallas developer and manager. Lakewood Tower on its site is an office building. The only residential availability on the Expo Park RentCafe feed was unit 3809-106; that community feed has no per-unit listed date."
+  },
+  {
+   "scope": "account",
+   "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+   "domain": "augustrealestate.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "unit 3809-106 at Expo Park",
+   "source_url": "https://expopark.securecafe.com/onlineleasing/expo-park-llc/floorplans/all-units",
+   "evidence": "Expo Park is on August Real Estate Co.'s properties page and expo-park page. expopark.com links to this RentCafe feed, which on 2026-10-21 showed one apartment, unit 3809-106, a 1-bed/2-bath starting at $3,500. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "04333d6c-a6e8-46f8-bf9a-00935f75c1e7",
+   "domain": "domahomemanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; D\u014dma's site describes private residence care (preventive maintenance, vendors, travel readiness) in Dallas and Dallas Lake Country, with Charlotte on a 2027 waitlist. Checked the homepage, Dallas, Dallas Lake Country, Charlotte, and concierge pages; none is a rental listings feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "04377b88-f214-4883-a4be-6924fad67d99",
+   "domain": "stintinomanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Stintino Management's own site is an apartment operator (our-properties). The Pine Ridge homepage, checked 2026-10-21, offers 1-bedrooms (only 2 units) and 2-bedroom townhomes starting at $1,045. Community sites do not publish a per-unit listed date."
+  },
+  {
+   "scope": "account",
+   "account_id": "04377b88-f214-4883-a4be-6924fad67d99",
+   "domain": "stintinomanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "the 1-bedroom at Pine Ridge at Reynolda",
+   "source_url": "https://www.pineridgeatreynolda.com/",
+   "evidence": "Pine Ridge at Reynolda is a Stintino Management community site: the page uses the same G5 client id as stintinomanagement.com (g5-c-67q3v1civ-stintino-management-llc). The homepage advertises 1-bedrooms starting at $735, only 2 units. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "04673974-e5f6-4dab-8b12-6f0896f6ed3d",
+   "domain": "primeramanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; AppFolio showed 9 Chicago rentals on 2026-10-21. Zillow's latest Listed for rent row for 6848 S Keeler Ave is 9/18/2026 ($2,300, then $2,200 on 10/8/2026), which is 33 days before 2026-10-21. 4117 S Albany Ave #3F was listed for rent the same day; 3128 W 54th St #2F was listed 10/9/2026 (12 days) and 4446 S Hermitage Ave #1F on 10/8/2026 (13 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "04673974-e5f6-4dab-8b12-6f0896f6ed3d",
+   "domain": "primeramanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "6848 S Keeler Ave",
+   "source_url": "https://www.zillow.com/homes/6848-S-Keeler-Ave-Chicago,-IL-60629_rb/",
+   "evidence": "primeramgmt.appfolio.com/listings shows 6848 S. Keeler, Chicago, IL 60629 at $2,200, and the detail page names Primera Property Management LLC. The Zillow rental description matches that AppFolio text, and the latest rent is $2,200 after a 10/8/2026 price change. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "04673974-e5f6-4dab-8b12-6f0896f6ed3d",
+   "domain": "primeramanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "33",
+   "source_url": "https://www.zillow.com/homes/6848-S-Keeler-Ave-Chicago,-IL-60629_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-18"
+  },
+  {
+   "scope": "account",
+   "account_id": "04efa237-30c3-485b-bab1-c35f47d62e7b",
+   "domain": "alvarengahomes.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; On 2026-10-21 Alvarenga Realty LLC's rent page is a Stellar MLS search of other brokerages; paging Orlando (552), Kissimmee (332), Lake Nona (72), and 32827 (42) active leases found none whose brokerage or description named Alvarenga, and AppFolio plus Buildium subdomains were not accounts. Nelson Alvarenga's Zillow profile (https://www.zillow.com/profile/c21nelson9), same office at 12290 Pasha Ln, Orlando, FL 32827, shows six sold homes and one house for sale (844 Klondike St) and no for-rent listing."
+  }
+ ]
+}

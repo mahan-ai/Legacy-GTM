@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "dbf7d39b-e251-432e-bdc4-92a77e0cdd78",
+      "domain": "hdcweb.org",
+      "name": "HDC MidAtlantic",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://hdcweb.org/apartments/",
+      "category": "none",
+      "listing": null,
+      "evidence": "hdcweb.org/apartments is HDC MidAtlantic's community index and marks multiple communities WAITING LIST IS CLOSED. Saint Stanislaus Apartments (143 Old Newport Road, Newport Township, PA 18634) says it is accepting applications for a 1-bedroom 60% apartment at $780 a month, with income limits and Section 8, and that HDC MidAtlantic is the manager. That is an income-restricted application list, not a conventional open rental.",
+      "unknowns": "The apartments index has an Only show available apartments filter that was not executed, so a vacant unit could exist that was not seen. The old waiting-list URL https://hdcweb.org/apartments/waiting-list/ returned page not found."
+    },
+    {
+      "account_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+      "domain": "foreproperty.com",
+      "name": "Fore Property",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://foreproperty.com/listings/lura",
+      "category": "no_days",
+      "listing": {
+        "name": "the A7 one-bedroom at Lura",
+        "address_full": "3240 W Harmon Ave, Las Vegas, NV",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.luravegas.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "foreproperty.com/listings/lura lists Lura as Now Leasing, opened August 2024, at 3240 W Harmon Ave, Las Vegas, and points to the Lura property website, whose floor-plan page shows the A7 plan."
+      },
+      "evidence": "luravegas.com/floorplans shows the A7 one-bedroom, 727 sq ft, available from 10/17/2026, total monthly leasing price starting at $2,120 (base rent $1,920 on a 12-month term). The same page offers 2 months free on every unit for a move-in by 10/31. Fore's Lura page gives 3240 W Harmon Ave, Las Vegas, Nevada, and does not print a ZIP. No listed-for-rent date.",
+      "unknowns": "ZIP was not on Fore's Lura page. The Lura floor-plan extract does not print the words Fore Property. Other communities marked Now Leasing on foreproperty.com (Montage, Stillwater Lakes, Panorama, Parkway Crossings, The Mill on Maple, The Haven at Lake Britt) were not opened unit by unit; some Las Vegas rows on the properties page had no name in the extract."
+    },
+    {
+      "account_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+      "domain": "fred-inc.com",
+      "name": "Fiduciary Real Estate Development, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://fredinc.prospectportal.com/seasonsmtpleasant/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 209 in building F at Seasons at Mount Pleasant",
+        "address_full": "4301 Yates Drive, Mount Pleasant, WI 53403",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fredinc.prospectportal.com/seasonsmtpleasant/floorplans/mount-pleasant-WI/seasons-at-mount-pleasant/1e-1167445-1/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The availability page is on fredinc.prospectportal.com, FRED's leasing portal, for Seasons at Mount Pleasant, and FRED's site says it manages the communities it develops, including the Seasons brand."
+      },
+      "evidence": "The 1E floor plan (1 bed, 1 bath, 886 sq ft) shows 4 available units. Unit 209 in building F 4410 is Available Now at $1,605–$2,269 with a $500 deposit. Unit 209 in building O 4431 is also Available Now. The community contact page gives 4301 Yates Drive, Mount Pleasant, WI 53403. No listed-for-rent date.",
+      "unknowns": "fred-inc.com/communities was blocked on a direct fetch, and the Exa extract of that page was truncated before the name Mount Pleasant, so the corporate index line for this community was not read. Other FRED communities were not counted."
+    },
+    {
+      "account_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+      "domain": "lindyproperty.com",
+      "name": "Lindy Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.lindyproperty.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at The Park at Westminster",
+        "address_full": "600 Valley Rd, Warrington, PA 18976",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lindyproperty.com/properties/the-park-at-westminster/the-park-at-westminster-availability/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The availability page is on lindyproperty.com and the site footer is Lindy Communities."
+      },
+      "evidence": "The Park at Westminster availability page lists a 1-bedroom, 875 sq ft, at $1,645–$2,717 with View Availability, plus a 2-bedroom at $2,000–$3,189 and a 3-bedroom at $2,440–$3,730, at 600 Valley Rd, Warrington, PA 18976. The apartments index shows starting rents for at least 10 named communities before the extract cuts off. No list date.",
+      "unknowns": "Unit numbers behind View Availability were not opened. The homepage says 50 properties; the apartments index extract was truncated, so 10 is only the communities with a From price in the portion that was read."
+    },
+    {
+      "account_id": "70fad3a2-6c34-4dba-82bf-06b414dc5a8c",
+      "domain": "ingerman.com",
+      "name": "Ingerman",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://ingerman.com/find-a-home/",
+      "category": "none",
+      "listing": null,
+      "evidence": "ingerman.com's homepage banner says Ingerman's development and property management teams are now part of MRK. The May 13, 2026 news post is titled MRK Expands Its Affordable Housing Platform Across the Mid-Atlantic with Integration of Ingerman Development and Ingerman Management Company. Communities still linked from Find a Home are no longer Ingerman-managed.",
+      "unknowns": "Whether any single community is still leased under the Ingerman name rather than MRK was not checked property by property. The Willows at Bailey Corner page on livewillows.com says it is now leasing 2-bedrooms at $1,475 and was not used because management has moved to MRK."
+    }
+  ]
+}

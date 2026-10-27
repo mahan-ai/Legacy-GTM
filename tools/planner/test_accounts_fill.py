@@ -27,8 +27,8 @@ from tools.ingest.ledger import Ledger, LedgerError
 
 from . import fill as fill_mod
 from .accounts import (
-    benched_emailable, flag_unqueued, pick_accounts, pick_cohort, read_cohort, size_split,
-    size_targets,
+    benched_emailable, flag_unqueued, load_universe, pick_accounts, pick_cohort, read_cohort,
+    size_band, size_split, size_targets,
 )
 from .fill import (
     FillResult, bank_candidates, fill, has_replied, last_contacted, load_persona_fn,
@@ -643,6 +643,128 @@ def test_pick_accounts_short_band_fills_from_other() -> None:
     check('both short: everything picked, nobody to fill from',
           (len(picked), _size_flags(stage),
            size_split(picked, size_targets(25))['short']), (6, {}, ['51-250', '11-50']))
+
+
+def _co_size(rid: str, size: str | None, icp: str | None) -> dict:
+    """A never-searched account; `size=None` leaves employee_range unset."""
+    c = _company(rid, f'{rid}.example.com', found_at=None, size=size or '11-50', icp_status=icp)
+    if size is None:
+        del c['values']['employee_range']
+    return c
+
+
+def test_size_rule_10() -> None:
+    """Luka, 2026-10-21 (Rule 10): In ICP is in size at any vendor range
+    below 251-1K, its band the 11-50 side unless the vendor says 51-250; an
+    unverified account (blank icp_status) still needs 11-50 or 51-250."""
+    cos = [_co_size('in-blank', None, 'In ICP'), _co_size('in-1-10', '1-10', 'In ICP'),
+           _co_size('in-251', '251-1K', 'In ICP'), _co_size('in-1k', '1K-5K', 'In ICP'),
+           _co_size('in-big', '51-250', 'In ICP'), _co_size('nil-nil', None, None),
+           _co_size('nil-1-10', '1-10', None), _co_size('nil-small', '11-50', None),
+           _co_size('uncl-1-10', '1-10', 'Unclassified')]
+    check('size_band per account', {Attio.record_id(c): size_band(c) for c in cos},
+          {'in-blank': '11-50', 'in-1-10': '11-50', 'in-251': None, 'in-1k': None,
+           'in-big': '51-250', 'nil-nil': None, 'nil-1-10': None, 'nil-small': '11-50',
+           'uncl-1-10': None})
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
+                              universe=_grouped(cos, [], []), rows=live_rows())
+    stage.balance()
+    check('In ICP blank/1-10 picked on the 11-50 side, 51-250 big',
+          sorted((p.record_id, p.employee_range) for p in picked),
+          [('in-1-10', '11-50'), ('in-big', '51-250'), ('in-blank', '11-50'), ('nil-small', '11-50')])
+    check('251-1K+ and unverified off-band accounts stop accounts:out_of_size',
+          sorted((s.id, s.reason, s.detail) for s in stage._stopped),
+          [('in-1k', 'accounts:out_of_size', 'employee_range 1K-5K, icp_status In ICP'),
+           ('in-251', 'accounts:out_of_size', 'employee_range 251-1K, icp_status In ICP'),
+           ('nil-1-10', 'accounts:out_of_size', 'employee_range 1-10, icp_status blank'),
+           ('nil-nil', 'accounts:out_of_size', 'employee_range blank, icp_status blank'),
+           ('uncl-1-10', 'accounts:out_of_size', 'employee_range 1-10, icp_status Unclassified')])
+
+    # 51-250 short: In ICP small-side accounts (blank, 1-10) fill the batch to 25.
+    big = _sized('a-big', '51-250', 4)
+    small = ([_co_size(f'b-blank-{i:02d}', None, 'In ICP') for i in range(12)]
+             + [_co_size(f'c-tiny-{i:02d}', '1-10', 'In ICP') for i in range(12)])
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
+                              universe=_grouped(big + small, [], []), rows=live_rows())
+    stage.balance()
+    check('51-250 short (4): the small side fills the batch to 25',
+          (len(picked), [p.employee_range for p in picked].count('51-250')), (25, 4))
+    check('... the 8 fill-ins flagged, named 11-50', set(_size_flags(stage).values()),
+          {'51-250 short (4 of 12); filled from 11-50'})
+
+    class Q:
+        def __init__(self):
+            self.filters = []
+
+        def query(self, obj, filter=None, limit=500):
+            self.filters.append(filter)
+            return list(cos)
+
+        def referencing(self, obj, attribute, ids, target_object='people'):
+            return []
+    q = Q()
+    companies, _p, _e = load_universe(q)
+    check('load_universe reads 11-50, 51-250 or In ICP, then drops off-band accounts',
+          (q.filters[0]['$and'][1], sorted(Attio.record_id(c) for c in companies)),
+          ({'$or': [{'employee_range': '11-50'}, {'employee_range': '51-250'}, {'icp_status': 'In ICP'}]},
+           ['in-1-10', 'in-big', 'in-blank', 'nil-small']))
+
+
+def test_size_rule_10_reaches_allocate_and_route() -> None:
+    """Bug hunt 2026-10-21: `allocate.row_matches` and `route._row_applies`
+    compare the pick's `employee_range` against a row's '11-250', and a raw
+    vendor '1-10' never fits that. They never see the raw range: the pick
+    stamps `size_band`'s band (11-50 for In ICP 1-10/blank), for both
+    `pick_accounts` and `pick_cohort`, so an In ICP 1-10 CEO is allotted a
+    row and routes. In ICP 251-1K and unverified 1-10 never reach fill."""
+    from . import allocate, route as route_mod
+    cos = [_company('r10-tiny', 'tiny.example.com', size='1-10', icp_status='In ICP'),
+           _co_size('r10-blank', None, 'In ICP'),
+           _company('r10-251', 'big.example.com', size='251-1K', icp_status='In ICP'),
+           _company('r10-nil', 'nil.example.com', size='1-10', icp_status=None)]
+    people = [_person(f'p-{Attio.record_id(c)}', Attio.record_id(c), persona='C-suite', title='CEO',
+                      level='L4', role='Executive / Owner', email=f'ceo@{Attio.record_id(c)}.example.com',
+                      verification='Verified', verified_on='2026-10-01') for c in cos]
+    rows = [r for r in live_rows() if r.row == 2]     # the one L4 Email row, 11-250
+    for how in ('pick_accounts', 'pick_cohort'):
+        ledger = _ledger('planner_test')
+        acc_stage, fill_stage = ledger.stage('accounts'), ledger.stage('fill')
+        uni = _grouped(cos, people, [])
+        if how == 'pick_accounts':
+            picked, _ = pick_accounts(None, 25, today=TODAY, stage=acc_stage, universe=uni,
+                                      rows=rows, persona_fn=fake_persona_fn)
+        else:
+            picked, _ = pick_cohort(None, [Attio.record_id(c) for c in cos], today=TODAY,
+                                    stage=acc_stage, universe=uni, rows=rows,
+                                    persona_fn=fake_persona_fn)
+        # pick_cohort keeps its exact list (10088378): the off-size two are
+        # picked with their raw range and their people stop fill:no_row.
+        check(f'{how}: In ICP 1-10/blank picked as 11-50',
+              sorted((p.record_id, p.employee_range) for p in picked),
+              [('r10-blank', '11-50'), ('r10-tiny', '11-50')] if how == 'pick_accounts' else
+              [('r10-251', '251-1K'), ('r10-blank', '11-50'), ('r10-nil', '1-10'), ('r10-tiny', '11-50')])
+        result = fill(picked, fill_stage, today=TODAY, rows=rows, max_per_level=1,
+                      remaining=dict(REMAINING), rank_fn=PRIORITY, persona_fn=fake_persona_fn)
+        stops = {s.id: s.reason for s in fill_stage._stopped}
+        check(f'{how}: the In ICP 1-10 and blank CEOs are never fill:no_row',
+              (stops.get('p-r10-tiny'), stops.get('p-r10-blank')), (None, None))
+        got = sorted(pp.person_id if hasattr(pp, 'person_id') else Attio.record_id(pp.person)
+                     for pp in result.picks)
+        check(f'{how}: both CEOs picked', got, ['p-r10-blank', 'p-r10-tiny'])
+        row2 = rows[0]
+        for pp in result.picks:
+            check(f'{how}: {Attio.record_id(pp.person)} carries the 11-50 band and routes to the 11-250 row',
+                  (pp.employee_range, route_mod._row_applies(row2, route_mod.slice_key(pp))),
+                  ('11-50', True))
+    # The raw vendor range is what would fail: proof the band stamp is the fix.
+    raw = allocate.Candidate(record_id='x', account_id='a', persona='C-suite', level='L4',
+                             role_type='Executive / Owner', rank_key=(0,), employee_range='1-10')
+    check('a raw 1-10 would not fit the 11-250 row (why the pick stamps the band)',
+          (allocate.row_matches(raw, rows[0]),
+           allocate.row_matches(dataclasses.replace(raw, employee_range='11-50'), rows[0])),
+          (False, True))
 
 
 def test_pick_cohort_has_no_size_split() -> None:
@@ -1511,6 +1633,8 @@ TESTS = [
     test_pick_accounts_over_batch,
     test_pick_accounts_size_split_12_13,
     test_pick_accounts_short_band_fills_from_other,
+    test_size_rule_10,
+    test_size_rule_10_reaches_allocate_and_route,
     test_pick_cohort_has_no_size_split,
     test_read_cohort_parses_first_column_in_file_order,
     test_pick_cohort_arrives_only_the_cohort_ids,

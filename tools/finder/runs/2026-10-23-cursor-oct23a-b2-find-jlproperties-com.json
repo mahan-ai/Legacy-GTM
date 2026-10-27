@@ -1,0 +1,300 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-jlproperties-com",
+ "label": "cursor-oct23a-b2-find-jlproperties-com",
+ "started": "2026-10-23T13:02:26Z",
+ "ended": "2026-10-23T13:03:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.377
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.078
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:jlproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 33.636
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:jlproperties.com:ACwAAAf-rOABuyAFS6_AHGygRk8h7XBpjK4TX9U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAEB_mB8BEvj8qSsowH4KMlB6kqPxNZeVTjI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAAZcxz8BTb3KvaGyuf3qKpaQAolbI1zxMII",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAAoC4BUBxqs_L2o_q7Fu5vAtFEYlrv92zXU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAAPg5bkBfL6u7pX0a3rVKU7r0c5twblQEiw",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to CEO"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAAIIwp8B0JroQPsAh-v4wyzwNrSVsPjfofs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAC9AgwgBy-ebDZjmwodAL15AL2hb8qJWl1s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAEnfHYUBBzY5pj6Ctu1GNHlKPthK27Aqz5c",
+     "reason": "label:not_target",
+     "detail": "Warehouse Operations Manager"
+    },
+    {
+     "id": "li:jlproperties.com:ACwAAAZ5u4kBVq1ho-2dhDFV0i1FCFaD1YsGKcw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:jlproperties.com:mark-kroloff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jlproperties.com:jason-vanderhoof",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jlproperties.com:dan-perpich",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jlproperties.com:ACwAAAZ5u4kBVq1ho-2dhDFV0i1FCFaD1YsGKcw",
+     "reason": "label:company_mismatch",
+     "detail": "JL Development Properties INC"
+    }
+   ],
+   "seconds": 25.016
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000895,
+  "total_usd": 0.0754,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0754,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 87.11,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.377,
+   "linkedin": 28.078,
+   "website": 33.636,
+   "extract": 0.002,
+   "label": 25.016,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-jlproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-jlproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0754,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000458,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jlproperties.com",
+    "record_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+    "identity": {
+     "attio_name": "Jl Properties",
+     "site_name": "JL Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jl-properties",
+     "linkedin": "https://www.linkedin.com/company/jl-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.jlproperties.com/about/management-team"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-jlproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

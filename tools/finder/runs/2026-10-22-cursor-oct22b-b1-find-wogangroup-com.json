@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-wogangroup-com",
+ "label": "cursor-oct22b-b1-find-wogangroup-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:27:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.38
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.547
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.63
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:wogangroup.com:0",
+     "reason": "extract:site_email",
+     "detail": "jwogan@wogangroup.com"
+    },
+    {
+     "id": "xr:wogangroup.com:1",
+     "reason": "extract:site_email",
+     "detail": "bmehler@wogangroup.com"
+    },
+    {
+     "id": "xr:wogangroup.com:2",
+     "reason": "extract:site_email",
+     "detail": "sbrakha@wogangroup.com"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:wogangroup.com:ACwAABBxwNQBlghJaNg06_vhQHp1ea-fIiG1kw8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:wogangroup.com:ACwAABhb7q4BdfrZ2eb3QXsPEGVxMWflYlQtZWw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:wogangroup.com:sarah-brakha",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wogangroup.com:ACwAABUym2wB_A43W5Cj-vEN7Dl3OTPNfVOxXs0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wogangroup.com:ACwAABhb7q4BdfrZ2eb3QXsPEGVxMWflYlQtZWw",
+     "reason": "label:company_mismatch",
+     "detail": "Lennox Companies"
+    },
+    {
+     "id": "web:wogangroup.com:benjamin-mehler",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.183
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:wogangroup.com:benjamin-mehler",
+     "reason": "merge:duplicate",
+     "detail": "li:wogangroup.com:ACwAABUym2wB_A43W5Cj-vEN7Dl3OTPNfVOxXs0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:wogangroup.com:jonathan-wogan",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/jonathanwogan"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000721,
+  "total_usd": 0.0382,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0382,
+  "usd_per_person": 0.0064
+ },
+ "timings": {
+  "total_seconds": 69.743,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.38,
+   "linkedin": 20.547,
+   "website": 26.63,
+   "extract": 0.003,
+   "label": 22.183,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-wogangroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-wogangroup-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-wogangroup-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0382,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000336,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wogangroup.com",
+    "record_id": "5db478c5-5720-47eb-aab9-e80872d95b36",
+    "identity": {
+     "attio_name": "WOGAN GROUP",
+     "site_name": "WOGAN GROUP",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wogangroup",
+     "linkedin": "https://www.linkedin.com/company/wogangroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.wogangroup.com/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-wogangroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

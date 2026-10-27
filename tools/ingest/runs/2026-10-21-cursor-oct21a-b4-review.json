@@ -1,0 +1,101 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21a-b4-review",
+ "label": "cursor-oct21a-b4-review",
+ "started": "2026-10-21T11:44:30Z",
+ "ended": "2026-10-21T11:44:38Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "3cb85413-ec53-4da1-ae70-88646d85285a",
+     "reason": "review:missing_variable",
+     "detail": "3cb85413-ec53-4da1-ae70-88646d85285a outreach_hook"
+    },
+    {
+     "id": "d5d0d266-1817-4a1f-a123-ebd44aceca99",
+     "reason": "review:missing_variable",
+     "detail": "d5d0d266-1817-4a1f-a123-ebd44aceca99 outreach_hook"
+    },
+    {
+     "id": "0274ef4f-97ea-4ea0-91c6-7f2524c91655",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.775
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 8.775,
+  "by_stage": {
+   "review": 8.775
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 6,
+   "rendered": 3,
+   "written": 3,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:missing_variable": 2,
+    "review:not_personalized": 1
+   },
+   "renders": [
+    {
+     "record_id": "08c5c941-870c-4b95-9f14-c0bcf8f47174",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "145 N Pearl Causeway #204",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 145 N Pearl Causeway #204\n\nHi Dominic,\n\n145 N Pearl Causeway #204 is at $1,525, down from $1,595.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 145 N Pearl Causeway #204\n\nHi Dominic,\n\n145 N Pearl Causeway #204 is at $1,525, down from $1,595.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7c187340-ea4d-42a3-b86c-9e0c6111de66",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1560 28th Ave West",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1560 28th Ave West\n\nHi Ryan,\n\nOctober 24 is when 1560 28th Ave West is available.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1560 28th Ave West\n\nHi Ryan,\n\nOctober 24 is when 1560 28th Ave West is available.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "2ee5832f-09cd-4b32-84a8-0a3fe3511128",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "618 Dogwood Drive",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 618 Dogwood Drive\n\nHi Bella,\n\n618 Dogwood Drive is up for rent over in Champaign.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 618 Dogwood Drive\n\nHi Bella,\n\n618 Dogwood Drive is up for rent over in Champaign.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

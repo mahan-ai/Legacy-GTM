@@ -1,0 +1,452 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-cityhabitatchicago-com",
+ "label": "cursor-oct23a-b3-find-cityhabitatchicago-com",
+ "started": "2026-10-23T13:04:43Z",
+ "ended": "2026-10-23T13:06:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.792
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cityhabitatchicago.com:M",
+     "reason": "linkedin:repair_skipped",
+     "detail": "website gave 32 people"
+    }
+   ],
+   "seconds": 65.845
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 52.772
+  },
+  {
+   "name": "extract",
+   "arrived": 32,
+   "passed": 32,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:cityhabitatchicago.com:4",
+     "reason": "extract:site_email",
+     "detail": "armando@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:7",
+     "reason": "extract:site_email",
+     "detail": "bbohinjac@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:9",
+     "reason": "extract:site_email",
+     "detail": "cristian@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:10",
+     "reason": "extract:site_email",
+     "detail": "dan@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:17",
+     "reason": "extract:site_email",
+     "detail": "horatiu@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:18",
+     "reason": "extract:site_email",
+     "detail": "lavinia@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:20",
+     "reason": "extract:site_email",
+     "detail": "mihaela@cityhabitatchicago.com"
+    },
+    {
+     "id": "xr:cityhabitatchicago.com:28",
+     "reason": "extract:site_email",
+     "detail": "tanya@cityhabitatchicago.com"
+    }
+   ],
+   "seconds": 0.104
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:cityhabitatchicago.com:adriana-deaconu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:ahmed-almanaseer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:anca-miclea",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:anca-mutul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:armando-mahaffey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:beatriz-guaman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:bogdan-boboshevsky",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:bojana-bohinjac",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:christopher-miller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:cristian-merdariu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:dan-patrascan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:dinela-rus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:edward-touma",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:elena-muntean",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:florin-covrig",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:giulia-mutul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:hasib-zabih",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:horatiu-suciu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:mariana-dragomir",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:mihaela-anghelache",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:modesto-guloy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:nabiha-salim",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:nicole-filip",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:octavia-handabut",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:raza-hussain",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:richard-cohen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:stephanie-biedron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:tanya-basmajian",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:toan-tong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:uliana-tokar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cityhabitatchicago.com:yasemin-dinc",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cityhabitatchicago.com:ACwAAAJB950Bz8GbWjMs58Ct4ccDh0Z5uRvsUhc",
+     "reason": "label:company_mismatch",
+     "detail": "City Habitat Realty,LLC"
+    },
+    {
+     "id": "li:cityhabitatchicago.com:ACwAAAJB950Bz8GbWjMs58Ct4ccDh0Z5uRvsUhc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cityhabitatchicago.com:ACwAAAGg1dABED2hJWhkWRD2hG9AcZCDNddz-lc",
+     "reason": "label:company_mismatch",
+     "detail": "City Habitat Realty, LLC"
+    },
+    {
+     "id": "li:cityhabitatchicago.com:ACwAAAGg1dABED2hJWhkWRD2hG9AcZCDNddz-lc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.032
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:cityhabitatchicago.com:lavinia-shimkus",
+     "reason": "merge:duplicate",
+     "detail": "li:cityhabitatchicago.com:ACwAAAJB950Bz8GbWjMs58Ct4ccDh0Z5uRvsUhc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000993,
+  "total_usd": 0.026,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.026,
+  "usd_per_person": 0.013
+ },
+ "timings": {
+  "total_seconds": 133.545,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.792,
+   "linkedin": 65.845,
+   "website": 52.772,
+   "extract": 0.104,
+   "label": 13.032,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cityhabitatchicago-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cityhabitatchicago-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cityhabitatchicago-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.026,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cityhabitatchicago.com",
+    "record_id": "00a98d3e-56e3-4518-8c2f-37894cbc658f",
+    "identity": {
+     "attio_name": "City Habitat",
+     "site_name": "City Habitat Chicago",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/city-habitat",
+     "linkedin": "https://www.linkedin.com/company/city-habitat",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cityhabitatchicago.com/our-agents/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cityhabitatchicago-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

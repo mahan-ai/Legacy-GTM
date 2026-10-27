@@ -1,0 +1,411 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-alexandercompany-com",
+ "label": "cursor-oct22b-b1-find-alexandercompany-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:28:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.739
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.051
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.186
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "xr:alexandercompany.com:22",
+     "reason": "extract:duplicate",
+     "detail": "Kendra Bishop / Director of Business Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:alexandercompany.com:4",
+     "reason": "extract:site_email",
+     "detail": "kbishop@alexandercompany.com"
+    }
+   ],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:alexandercompany.com:ACwAAAAk9G0BnKaN_F8pBiIxIkA79STRUyvUpME",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAAASLkI0Bl2hFfsl0-S7tqW5e8kb6_0PHClE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAAC6bc3gBwjoIy5AOOur2CBlddy4Tvb7B59o",
+     "reason": "label:not_target",
+     "detail": "Vice president of Property Management"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAAAI9SU0BcqvOONkBIPwnXM27oqKzm8QHiQI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAABUpk_UBr5ubQhsM_I8PjhLAbiGAgfZmoak",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAAAFwtB8BmoZ4FiN-yGBJCPZWGHFnTIwbMew",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAACEn4ukBVXFr3WVYs9BxI1GhdTEzDkKj9Pk",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAADrZrnEBGbyZPdbvOjGwQYyRpY6fWscRLn0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAAC61ahcBa308qYaTexsT66h8PjItAagUmXM",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAAF9hKMMBArnXb5BSNBtA3TPRpEMd_ZVhbTQ",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Maintenance Assistant"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAADSrPnsBJ-SyRuN1U0wSW08gjX5ATnHLMxY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAABGx7YsBuKCx65GJBCJs95UrmDIsqo-DB4Q",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:alexandercompany.com:david-vos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:nic-alexander",
+     "reason": "label:not_target",
+     "detail": "Vice President and Director of Commercial Portfolio Management"
+    },
+    {
+     "id": "web:alexandercompany.com:jonathan-beck",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:kendra-bishop",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:alexandercompany.com:colin-cassady",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:chris-day",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:jennifer-derr",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:alexandercompany.com:jake-fleischman",
+     "reason": "label:not_target",
+     "detail": "Real Estate Development Analyst"
+    },
+    {
+     "id": "web:alexandercompany.com:jake-jones",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:alexandercompany.com:charley-kuesel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:jeremiah-leigh",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "web:alexandercompany.com:heather-mcnamara",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:morgan-moll",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    },
+    {
+     "id": "web:alexandercompany.com:chris-qualle",
+     "reason": "label:not_target",
+     "detail": "Director of Design and Construction"
+    },
+    {
+     "id": "web:alexandercompany.com:marlie-russell",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    },
+    {
+     "id": "web:alexandercompany.com:rebecca-schultz",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:alexandercompany.com:alex-sterling",
+     "reason": "label:not_target",
+     "detail": "Vice President for Facilities Planning"
+    },
+    {
+     "id": "web:alexandercompany.com:dave-vos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:adam-winkler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alexandercompany.com:selia-yang",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alexandercompany.com:ACwAAAAk9G0BnKaN_F8pBiIxIkA79STRUyvUpME",
+     "reason": "label:company_mismatch",
+     "detail": "Muhdohub Australasia"
+    },
+    {
+     "id": "li:alexandercompany.com:ACwAADSrPnsBJ-SyRuN1U0wSW08gjX5ATnHLMxY",
+     "reason": "label:company_mismatch",
+     "detail": "The Alexander Shearin Company"
+    }
+   ],
+   "seconds": 21.475
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001095,
+  "total_usd": 0.0711,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0711,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 91.483,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.739,
+   "linkedin": 18.051,
+   "website": 51.186,
+   "extract": 0.032,
+   "label": 21.475,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-alexandercompany-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-alexandercompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0711,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000378,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "alexandercompany.com",
+    "record_id": "2f1ecf72-ac1a-4137-83cb-c8baef3bde55",
+    "identity": {
+     "attio_name": "The Alexander Company",
+     "site_name": "The Alexander Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-alexander-company",
+     "linkedin": "https://www.linkedin.com/company/the-alexander-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/994212",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://alexandercompany.com/company/",
+     "https://alexandercompany.com/team-picked-redevelop-prince-georges-countys-shuttered-glenn-dale-hospital/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-alexandercompany-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

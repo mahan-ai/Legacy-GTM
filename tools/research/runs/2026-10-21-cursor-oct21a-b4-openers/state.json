@@ -1,0 +1,252 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-21-cursor-oct21a-b4-openers",
+ "label": "cursor-oct21a-b4-openers",
+ "started": "2026-10-21T11:25:00Z",
+ "today": "2026-10-21",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-plan.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "08c5c941-870c-4b95-9f14-c0bcf8f47174": {
+   "record_id": "08c5c941-870c-4b95-9f14-c0bcf8f47174",
+   "account_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+   "first_name": "Dominic",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "alfanopropertymanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "145 N Pearl Causeway #204",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+     "domain": "alfanopropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 145 N Pearl Lake Cswy Unit 204, Altamonte Springs, FL 32714 shows the latest Listed for rent on 2026-09-08 ($1,595), which is 43 days before 2026-10-21. The same unit is on https://alfanopm.appfolio.com/listings. 2031 Dixie Belle Dr APT I has price changes back through 2026-07-27 with the Listed for rent row older than that, so it is over 70 days and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+     "domain": "alfanopropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "145 N Pearl Causeway #204",
+     "source_url": "https://www.zillow.com/homes/145-N-Pearl-Causeway-204-Altamonte-Springs,-FL-32714_rb/",
+     "evidence": "On Alfano's AppFolio feed today at $1,525, matching the Zillow rent after the 2026-10-16 price change, and the listing copy matches the AppFolio description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+     "domain": "alfanopropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "43",
+     "source_url": "https://www.zillow.com/homes/145-N-Pearl-Causeway-204-Altamonte-Springs,-FL-32714_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-08"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "07",
+    "08",
+    "09",
+    "10",
+    "16",
+    "21",
+    "27",
+    "43",
+    "70",
+    "145",
+    "204",
+    "525",
+    "595",
+    "2026",
+    "2031",
+    "32714"
+   ],
+   "body": ""
+  },
+  "7c187340-ea4d-42a3-b86c-9e0c6111de66": {
+   "record_id": "7c187340-ea4d-42a3-b86c-9e0c6111de66",
+   "account_id": "09b0c5d1-2803-4862-9ad9-fe509c8be75a",
+   "first_name": "Ryan",
+   "job_title": "Owner/Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "emeralddoor.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1560 28th Ave West",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "09b0c5d1-2803-4862-9ad9-fe509c8be75a",
+     "domain": "emeralddoor.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio shows one residential listing, 1560 28th Ave West, Seattle, WA 98199, 4 bed / 3 bath at $5,800, available 10/24/26. The Zillow homes URL for that address is a for-sale listing by Real Broker LLC, and the Zumper rental page has no Days on market count."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "09b0c5d1-2803-4862-9ad9-fe509c8be75a",
+     "domain": "emeralddoor.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "1560 28th Ave West",
+     "source_url": "https://emeralddoor.appfolio.com/listings/detail/b2098b4f-0b76-4181-98fe-76c36536e935",
+     "evidence": "The only listing on Emerald Door's AppFolio, which is embedded on emeralddoor.com/rental-search/. Zumper lists the same house at $5,800 and names Emerald Door Property Management LLC at the site phone 206-457-2475. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "4",
+    "5",
+    "10",
+    "24",
+    "26",
+    "28",
+    "206",
+    "457",
+    "800",
+    "1560",
+    "2475",
+    "98199"
+   ],
+   "body": ""
+  },
+  "2ee5832f-09cd-4b32-84a8-0a3fe3511128": {
+   "record_id": "2ee5832f-09cd-4b32-84a8-0a3fe3511128",
+   "account_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+   "first_name": "Bella",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "cupropertymanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "618 Dogwood Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+     "domain": "cupropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 618 Dogwood Dr, Champaign, IL 61821 is 2026-08-18 at $1,650, which is 64 days before 2026-10-21, and the page is still a house for rent. Older Buildium homes were past 70 days and were not used: 415 N Neil St #2 listed 2026-06-24 and 610 English Creek Ct APT A listed 2026-02-27."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+     "domain": "cupropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "618 Dogwood Drive",
+     "source_url": "https://www.zillow.com/homes/618-Dogwood-Dr-Champaign,-IL-61821_rb/",
+     "evidence": "Buildium listing at cupm.managebuilding.com shows 618 Dogwood Drive, Champaign, IL 61821 at $1,650, and the Zillow rental description repeats the same Obligo and furnished-home copy. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+     "domain": "cupropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.zillow.com/homes/618-Dogwood-Dr-Champaign,-IL-61821_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "02",
+    "06",
+    "08",
+    "10",
+    "18",
+    "21",
+    "24",
+    "27",
+    "64",
+    "70",
+    "415",
+    "610",
+    "618",
+    "650",
+    "2026",
+    "61821"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "08c5c941-870c-4b95-9f14-c0bcf8f47174",
+    "7c187340-ea4d-42a3-b86c-9e0c6111de66",
+    "2ee5832f-09cd-4b32-84a8-0a3fe3511128"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "3cb85413-ec53-4da1-ae70-88646d85285a",
+   "reason": "openers:held",
+   "detail": "row 2 (rpmmetroatl.com): pick is held"
+  },
+  {
+   "id": "d5d0d266-1817-4a1f-a123-ebd44aceca99",
+   "reason": "openers:held",
+   "detail": "row 4 (oceandevelopment.com): pick is held"
+  },
+  {
+   "id": "0274ef4f-97ea-4ea0-91c6-7f2524c91655",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (kmrealtygroup.net): lane content"
+  }
+ ],
+ "ingested_at": "2026-10-21T11:44:28Z"
+}

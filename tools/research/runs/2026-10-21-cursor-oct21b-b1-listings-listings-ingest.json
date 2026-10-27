@@ -1,0 +1,124 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b1-listings-listings-ingest",
+ "label": "cursor-oct21b-b1-listings-listings-ingest",
+ "started": "2026-10-21T17:52:51Z",
+ "ended": "2026-10-21T17:52:51Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b1-listings",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings-facts.json",
+  "facts_written": 20,
+  "by_category": {
+   "with_days": 4,
+   "no_days": 3,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "0a7635a6-920f-4b19-9903-f11042ff0420",
+    "domain": "urbansettlements.com",
+    "name": "Urban Settlements",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0b4bea9d-ddd2-4848-9fcf-d66e0182b9cb",
+    "domain": "acurents.com",
+    "name": "Apartment Concepts Unlimited",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "0b6e9ae5-2cf3-4126-9c85-1473a7028a11",
+    "domain": "swann-realty.com",
+    "name": "Swann Realty Partners",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "0c9e8f35-07e6-4dea-9db3-7ee3d16684d8",
+    "domain": "18doors.com",
+    "name": "18 Doors",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0d6767eb-99c0-404c-80a1-ee390cf5796a",
+    "domain": "pmiterminus.com",
+    "name": "PMI Terminus",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+    "domain": "rootsrealtypm.com",
+    "name": "Roots Realty",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0dad61da-a8d1-4cf0-83a6-ed2c6829ab13",
+    "domain": "tackservice.com",
+    "name": "Tack Properties",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "0e2347eb-8323-4e7b-9c70-2441ad653e5d",
+    "domain": "prvhome.com",
+    "name": "Pacific Realty Ventures",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+    "domain": "andcomanagement.com",
+    "name": "Andco Management, Ltd.",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b2-find-infanteproperty-com",
+ "label": "cursor-oct21c-b2-find-infanteproperty-com",
+ "started": "2026-10-21T19:06:03Z",
+ "ended": "2026-10-21T19:07:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.629
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:infanteproperty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/infante-property-management)"
+    }
+   ],
+   "seconds": 17.275
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.462
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:infanteproperty.com:ACwAAA_80HcBKvGFcrC4oAQujLeGyzXgbhT9u8s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:infanteproperty.com:frank-schiappa",
+     "reason": "label:not_target",
+     "detail": "CPA, Accounting, MSA"
+    },
+    {
+     "id": "web:infanteproperty.com:ben-gladden",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:infanteproperty.com:kristen-hafford",
+     "reason": "label:not_target",
+     "detail": "Marketing & Web Manager"
+    },
+    {
+     "id": "web:infanteproperty.com:tim-mccabe",
+     "reason": "label:not_target",
+     "detail": "Repairs & Maintenance Manager"
+    },
+    {
+     "id": "web:infanteproperty.com:wyatt-dale",
+     "reason": "label:not_target",
+     "detail": "Business Development Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:infanteproperty.com:ACwAACjJ1l4BhTwM_1uqBTs6LdyEjnOYhju_16U",
+     "reason": "label:company_mismatch",
+     "detail": "Infante Property Management"
+    },
+    {
+     "id": "li:infanteproperty.com:ACwAACjJ1l4BhTwM_1uqBTs6LdyEjnOYhju_16U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:infanteproperty.com:ACwAAAFvRlYBODWtCu6vY5reWwllq_pTGvhfuFM",
+     "reason": "label:company_mismatch",
+     "detail": "Infante Property Management, LLC"
+    },
+    {
+     "id": "li:infanteproperty.com:ACwAAAFvRlYBODWtCu6vY5reWwllq_pTGvhfuFM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:infanteproperty.com:ACwAACv2WSEBCLFARZ7t0NGFwg2aKIMX7eCqmRE",
+     "reason": "label:company_mismatch",
+     "detail": "Infante Property Management"
+    },
+    {
+     "id": "li:infanteproperty.com:ACwAACv2WSEBCLFARZ7t0NGFwg2aKIMX7eCqmRE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.765
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:infanteproperty.com:dan-schiappa",
+     "reason": "merge:duplicate",
+     "detail": "li:infanteproperty.com:ACwAAAFvRlYBODWtCu6vY5reWwllq_pTGvhfuFM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000532,
+  "total_usd": 0.0375,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0375,
+  "usd_per_person": 0.0125
+ },
+ "timings": {
+  "total_seconds": 64.139,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.629,
+   "linkedin": 17.275,
+   "website": 37.462,
+   "extract": 0.008,
+   "label": 7.765,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-infanteproperty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-infanteproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0375,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000134,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "infanteproperty.com",
+    "record_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+    "identity": {
+     "attio_name": "Infante Property Management, LLC - Worcester",
+     "site_name": "Infante Property Management, LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/infante-property-management",
+     "linkedin": "https://www.linkedin.com/company/infante-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/infante-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://infanteproperty.com/about-us/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-infanteproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

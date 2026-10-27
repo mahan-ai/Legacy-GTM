@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "123c48a1-25f1-4fb1-a8f9-47f94a56220c",
+      "domain": "flatironproperties.com",
+      "name": "Flatiron Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://www.flatironproperties.com/property/bel-air-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Bel-Air Apartments",
+        "address_full": "807 3rd Ave N, Seattle, WA 98109",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.flatironproperties.com/property/bel-air-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Flatiron's own Bel-Air Apartments page shows a unit record titled Bel Air 2-br (2 beds, 900 sq ft, $1,995) marked available, with a schedule-viewing link."
+      },
+      "evidence": "On 2026-10-21 the Bel-Air page lists that 2-bed at $1,995, Twin Birches Apartments lists a 1-bed at $1,350 (800 2nd Ave N), and The Park Villa Apartments lists a 1-bed at $1,495 (2028 43rd Ave E). The site's Available Units index says no properties are currently available.",
+      "unknowns": "No list date on the community pages, so these three open units could not be ranked by age. The Available Units index disagrees with the community pages."
+    },
+    {
+      "account_id": "124392aa-e16b-4410-8be3-51521f47154c",
+      "domain": "beyondpropertymanagement.com",
+      "name": "Beyond Property Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://beyondpm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2704 Highland Ave",
+        "address_full": "2704 Highland Ave, San Diego, CA 92105",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/2704-Highland-Ave-San-Diego,-CA-92106_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Beyond's AppFolio feed today at $2,588, 3 bed / 1 bath. Zillow's rental page uses the same rent, beds, and Beyond Property Management lease template."
+      },
+      "evidence": "Zillow's latest Listed for rent row is 8/19/2026 ($2,688, then a 9/18/2026 price change to $2,588), which is 63 days before 2026-10-21. 1465 C St #3615 (listed 6/30/2026, 113 days) and 2153 Drescher St (listed 7/23/2026, 90 days) are past 70 days.",
+      "unknowns": "The AppFolio card prints ZIP 92106; the Zillow page and the listing text say 92105 City Heights. 1775 Diamond St #103 is on the feed but Zillow has no rental price history for that unit."
+    },
+    {
+      "account_id": "12619b64-0276-498a-9748-da02981e0f6d",
+      "domain": "woodmansylvan.com",
+      "name": "Woodman Sylvan Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://woodmansylvan.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Their AppFolio listings page says no vacancies, and the rental_listings page on woodmansylvan.com embeds that same AppFolio feed. Dwellsy lists the company as managing 6 buildings with 0 active listings.",
+      "unknowns": "The website widget is loaded in the browser from an AppFolio collection; the public AppFolio page itself was empty."
+    },
+    {
+      "account_id": "126c39bb-a4c8-4018-a1d4-d963be172f72",
+      "domain": "rpmphoenixvalley.com",
+      "name": "Real Property Management Phoenix Valley",
+      "listing_model": "mixed",
+      "live_listings": 15,
+      "feed_url": "https://www.rpmphoenixvalley.com/phoenix-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "Unit 221 at 825 S River Dr",
+        "address_full": "825 S River Dr, Unit 221, Tempe, AZ 85281",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/825-S-River-Drive-APT-221-Tempe,-AZ-85281_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on the firm's phoenix-homes-for-rent page and on rpmaz001.appfolio.com, which the site uses for owner and tenant login. The AppFolio description matches Zillow, including the half-off first month special and $895 rent."
+      },
+      "evidence": "Zillow's only price-history row for Unit 221 is Listed for rent on 8/20/2026 at $895, which is 62 days before 2026-10-21. Units 123 and 223 at the same building (7/27 and 7/30/2026) and 17402 N 19th Ave Unit 23 (7/24/2026) are past 70 days.",
+      "unknowns": "16504 W Moreland St, Goodyear, is on the firm page but Zillow has no rental price history and Zumper shows no days-on-market figure. 6527 N 67th Ave Unit 107 is on the feed and off-market on Zillow with no list date."
+    },
+    {
+      "account_id": "12a1d882-fc39-45a3-86c0-4f912dfe30ba",
+      "domain": "tidalpm.com",
+      "name": "Tidal Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "tidalpm.com and its apartment-complexes page describe Houston management services and give no addresses for rent. No AppFolio, Buildium, or other vacancy feed is linked.",
+      "unknowns": "HAR.com shows for-sale listings for Tidal Realty Services LLC in Missouri City, a different office from 2417 Truxillo St. Those sales were not treated as this firm's rentals."
+    }
+  ]
+}

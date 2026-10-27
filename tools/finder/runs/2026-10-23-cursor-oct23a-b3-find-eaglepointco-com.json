@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-eaglepointco-com",
+ "label": "cursor-oct23a-b3-find-eaglepointco-com",
+ "started": "2026-10-23T13:04:20Z",
+ "ended": "2026-10-23T13:05:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.214
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.615
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.358
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:eaglepointco.com:ACwAACdH3eEBFNjhqXxr-XxJBDdi2zpt_1D3spg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Corporate Finance"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAFOo8NgB6mYjBrUyAumsdJcg0A0ifyhfdb8",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAYM6z4B35V5r1jvMKj1Pafc-0aFP0qfvzw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAALLABkBBvb_t_jz-4FGvav3b9qmhxEIBeQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAVUS1YBk_AVaZy8rle-fik3BLmXVhV_k64",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:eaglepointco.com:sue-hackett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:eaglepointco.com:joan-pelletier",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:eaglepointco.com:ACwAAAZj8OoB5jAY_ADIZ-gsOPuVz5igXdxGnYs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAYM6z4B35V5r1jvMKj1Pafc-0aFP0qfvzw",
+     "reason": "label:company_mismatch",
+     "detail": "Monks O'Neil Development"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAABlvsYABfD0KWuvDK6Ua0hBa9IdHJiXy1B8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAG5wC4BxTTFhTlt8mciDh2kMnj-gE-93-s",
+     "reason": "label:company_mismatch",
+     "detail": "Eagle Point Management"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAG5wC4BxTTFhTlt8mciDh2kMnj-gE-93-s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAEsMcIBtT1mL2X8Z-ywOg_7FM_W3FRNMcQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:eaglepointco.com:neil-martelle",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.519
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:eaglepointco.com:santiago-deangulo",
+     "reason": "merge:duplicate",
+     "detail": "li:eaglepointco.com:ACwAAAZj8OoB5jAY_ADIZ-gsOPuVz5igXdxGnYs"
+    },
+    {
+     "id": "li:eaglepointco.com:ACwAAAFW3ioBsTfqZUi2k0NBf5s8IVDMGn9f2Uk",
+     "reason": "merge:duplicate",
+     "detail": "li:eaglepointco.com:ACwAABlu_PMBo6UHRlgDJbd345Pw9PdwCp24aBY"
+    },
+    {
+     "id": "web:eaglepointco.com:laura-burns",
+     "reason": "merge:duplicate",
+     "detail": "li:eaglepointco.com:ACwAABlu_PMBo6UHRlgDJbd345Pw9PdwCp24aBY"
+    },
+    {
+     "id": "web:eaglepointco.com:dj-nelson",
+     "reason": "merge:duplicate",
+     "detail": "li:eaglepointco.com:ACwAAAEsMcIBtT1mL2X8Z-ywOg_7FM_W3FRNMcQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:eaglepointco.com:ACwAAAFW3ioBsTfqZUi2k0NBf5s8IVDMGn9f2Uk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:eaglepointco.com:ACwAABlu_PMBo6UHRlgDJbd345Pw9PdwCp24aBY"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000774,
+  "total_usd": 0.0608,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0608,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 76.72,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.214,
+   "linkedin": 30.615,
+   "website": 23.358,
+   "extract": 0.013,
+   "label": 22.519,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-eaglepointco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-eaglepointco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0608,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000374,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "eaglepointco.com",
+    "record_id": "1fad7104-d000-4324-9bc3-05e083ace5fd",
+    "identity": {
+     "attio_name": "The Eagle Point Companies",
+     "site_name": "The Eagle Point Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-eagle-point-companies",
+     "linkedin": "https://www.linkedin.com/company/the-eagle-point-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/3243074",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.eaglepointco.com/leadership"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 7,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-eaglepointco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

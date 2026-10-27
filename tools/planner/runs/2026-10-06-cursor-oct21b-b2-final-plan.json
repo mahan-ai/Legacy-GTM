@@ -1,0 +1,870 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 146,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct21b-b2-cohort.txt",
+ "cohort_ids": [
+  "0e712c0f-6110-4262-8403-3fcf035f8463",
+  "0e762f1a-66b1-4432-b97f-7709c50b2534",
+  "0e818cca-24cd-4023-877b-468f07d6e7ee",
+  "0eba8cf4-5261-4423-a92a-f244f723a41a",
+  "0f00d388-8894-4e25-a185-41b774edf602",
+  "0f07bd1c-6477-43a6-a52c-8ab87f4418da",
+  "0f66b749-10d3-43a5-82f5-124474277cf0",
+  "0f6e3611-8ae3-4d35-acf0-fde2746ff93f",
+  "0f6ee153-b96d-4f90-9ab3-7b660108accf",
+  "0f881c9a-b5ac-439d-9f29-d3c52b00c72d",
+  "0fad0711-a9d0-4468-ae59-2b8af5ee0acb",
+  "0ffbe56a-752a-4b53-8819-4c3c2de45222",
+  "10026c1e-790b-4f11-bf90-a0d8e8288613",
+  "10137ec3-c742-45f6-ba60-706e62e4aa4f",
+  "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+  "1096e80a-4fbb-43c7-a75d-93d87dccac08",
+  "109d2aee-9526-41cb-991b-52095a36dd6c",
+  "10e21974-3178-48c4-b0b4-eea88a03b837",
+  "10f71ff8-928d-443c-8ecc-df00e4402cfe",
+  "11309cae-c4be-4d14-98ea-7bbf746665bb",
+  "1156ea32-0432-4159-b751-e2e3c8392edb",
+  "1157807c-49cc-4623-9b59-018c67b68ce9",
+  "11815037-d9d7-4b50-89a3-3f6c81a154ef",
+  "11a89cb7-ce98-4224-86e1-c4fdce3f35a8",
+  "11bae0e4-8c50-43ee-afbc-edad514efe4e"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "11-50": 11
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 388,
+   "executed": 22,
+   "remaining": 366,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 0,
+   "remaining": 12,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 8,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Head of operations",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 1,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 366,
+    "assigned_live": 9,
+    "kept": 9,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 12,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 1,
+   "no_row_fits": 0,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 3
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status": "Live",
+     "count": 1
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 12,
+   "linkedin_rows_fit": 11,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 11
+   },
+   "chosen": {
+    "Email": 9,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 9,
+    "LinkedIn": 0
+   },
+   "presence_needed": 11
+  },
+  "l3_first_name": {
+   "0e762f1a-66b1-4432-b97f-7709c50b2534": "Mike",
+   "0eba8cf4-5261-4423-a92a-f244f723a41a": "whoever runs leasing",
+   "0f07bd1c-6477-43a6-a52c-8ab87f4418da": "whoever runs leasing",
+   "0f881c9a-b5ac-439d-9f29-d3c52b00c72d": "whoever runs leasing",
+   "0fad0711-a9d0-4468-ae59-2b8af5ee0acb": "whoever runs leasing",
+   "0ffbe56a-752a-4b53-8819-4c3c2de45222": "ALexus",
+   "10936cf3-e2e0-49a6-9758-bc97f763edb7": "whoever runs leasing",
+   "109d2aee-9526-41cb-991b-52095a36dd6c": "whoever runs leasing",
+   "10f71ff8-928d-443c-8ecc-df00e4402cfe": "whoever runs leasing",
+   "11309cae-c4be-4d14-98ea-7bbf746665bb": "whoever runs leasing",
+   "11bae0e4-8c50-43ee-afbc-edad514efe4e": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 70,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 62,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 210,
+   "executed": 16
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 46,
+   "executed": 6
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+   "name": "Estia Properties",
+   "domain": "estia.properties",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0eba8cf4-5261-4423-a92a-f244f723a41a",
+   "name": "Yancey Management",
+   "domain": "yanceymanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0f07bd1c-6477-43a6-a52c-8ab87f4418da",
+   "name": "ELDA Management Services, Inc.",
+   "domain": "houstonpropertymanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0f881c9a-b5ac-439d-9f29-d3c52b00c72d",
+   "name": "PCS Home Group",
+   "domain": "pcshomegroup.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0fad0711-a9d0-4468-ae59-2b8af5ee0acb",
+   "name": "D W Realty Group & Project",
+   "domain": "dwrealtygroup.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0ffbe56a-752a-4b53-8819-4c3c2de45222",
+   "name": "Ruddy Management Co (CO)",
+   "domain": "ruddymgt.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+   "name": "Invested Escapes",
+   "domain": "investedescapes.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+   "name": "Havenhurst Realty & Property Management",
+   "domain": "havenhurstrpm.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "10f71ff8-928d-443c-8ecc-df00e4402cfe",
+   "name": "First Hawaiian Realty",
+   "domain": "fhrealty.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+   "name": "Western Vistas Property Management",
+   "domain": "westernvistasproperties.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "11bae0e4-8c50-43ee-afbc-edad514efe4e",
+   "name": "Property Management Inc. Elite",
+   "domain": "pmielite.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "03ec561e-dcb5-4e86-98e7-e839e7313ce2",
+   "account_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+   "name": "Kelly Hurst",
+   "email": "kelly@havenhurstrpm.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "havenhurstrpm.com",
+   "job_title": "Owner/Broker",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "7904 Esterbrook Way"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1f23c307-5cbb-4385-bfb3-e45857b773e0",
+   "account_id": "11bae0e4-8c50-43ee-afbc-edad514efe4e",
+   "name": "Rene Enriquez",
+   "email": "rene@pmielite.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "pmielite.com",
+   "job_title": "Owner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "24322c73-6071-4e67-a94d-c870ba6f763a",
+   "account_id": "0f07bd1c-6477-43a6-a52c-8ab87f4418da",
+   "name": "Elias Camhi",
+   "email": "eliasc@eldams.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAR6jHsBuP8xtKjGI7uSr-U05Gyfi6mvzEE",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "houstonpropertymanagement.com",
+   "job_title": "Broker Owner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b5d17dc6-583e-4587-b02a-b5124696c598",
+   "account_id": "0eba8cf4-5261-4423-a92a-f244f723a41a",
+   "name": "Franklin Yancey",
+   "email": "franklin@yanceymanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "yanceymanagement.com",
+   "job_title": "Owner, Broker, Realtor NC/SC",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "609f1ddf-7561-486b-93fa-3f16366dbaed",
+   "account_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+   "name": "Celine Kanya",
+   "email": "celine@investedescapes.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "investedescapes.com",
+   "job_title": "Co-Founder & COO",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "3032 Brook Drive"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / no-size / C-suite / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "8befd49e-56f3-4459-a439-3073871d5f45",
+   "account_id": "0ffbe56a-752a-4b53-8819-4c3c2de45222",
+   "name": "Peter Ruddy",
+   "email": "peter@ruddymgt.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAD7vYUkBu6ZQVo4wXMcRp2Y7ZJDM6EI6Ucs",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "ruddymgt.com",
+   "job_title": "Founder & President",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f4b8aaa3-f705-4809-9306-2604231adc58",
+   "account_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+   "name": "Mike Galanopulos",
+   "email": "mike@estia.properties",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAACVH8IBU9tQmq2ppov272QA6wtRCFs1Jhw",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "estia.properties",
+   "job_title": "Director of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the 3-bed at 53rd & Blackstone"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / no-size / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2c0d3eac-3ac5-48c7-9c12-7c668bccd13e",
+   "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+   "name": "Darin Fisher",
+   "email": "darin@westernvistas.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAK9UPUBUFYyUB3eGJJeeg3zRWpiJBOPNRc",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "westernvistasproperties.com",
+   "job_title": "Managing Member",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "1402 E Guadalupe Rd #132"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "7db6d44b-4639-47af-ac45-02286f9df435",
+   "account_id": "0f881c9a-b5ac-439d-9f29-d3c52b00c72d",
+   "name": "Ashleigh Camberg",
+   "email": "acamberg@pcshomegroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACz96ZgBlOrezMnUJCQ-BPFGwMJwdbsrzTE",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "pcshomegroup.com",
+   "job_title": "Managing Broker, REALTOR\u00ae",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  }
+ ],
+ "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b2-final2-contact.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-listings2-facts.json"
+ ],
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b2-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b2-final2-presence-needed.json"
+}

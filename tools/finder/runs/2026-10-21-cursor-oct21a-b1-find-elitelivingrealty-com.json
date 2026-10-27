@@ -1,0 +1,287 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b1-find-elitelivingrealty-com",
+ "label": "cursor-oct21a-b1-find-elitelivingrealty-com",
+ "started": "2026-10-21T10:54:02Z",
+ "ended": "2026-10-21T10:55:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.449
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:elitelivingrealty.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:elitelivingrealty.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/elite-living-realty -> https://www.linkedin.com/company/eliteliving-realty"
+    }
+   ],
+   "seconds": 21.415
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.147
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:elitelivingrealty.com:ACwAABOoJiMBN0VZ4vRJNH6bKoiSbqvhFDpt8ao",
+     "reason": "label:board_or_advisor",
+     "detail": "New Home Advisor"
+    },
+    {
+     "id": "li:elitelivingrealty.com:ACwAAF9X0X0BaYnuAmZWYtyoGfo6lFEeUm98U7I",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:elitelivingrealty.com:ACwAACyX3zwBMKtkXPnOC0djaOrQhARBo55JeGc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elitelivingrealty.com:ACwAADertu4BGSuow_Yb1YQTBJ7Yt2K7m-QmC1M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:elitelivingrealty.com:ACwAAAirgPQBVGavy_veJ2j28j-wvGc-padVFdE",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:elitelivingrealty.com:ACwAADhnGHIBd7Mlz3zGiSaf-YTyY6xvmW-ZXcM",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:elitelivingrealty.com:ACwAAAVqBF4BnS-78rXIIO10lwjFGdBOJ8Ss-7g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elitelivingrealty.com:cliff-graham",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:elitelivingrealty.com:ACwAACyX3zwBMKtkXPnOC0djaOrQhARBo55JeGc",
+     "reason": "label:company_mismatch",
+     "detail": "DFW Elite Solutions"
+    }
+   ],
+   "seconds": 21.713
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000766,
+  "total_usd": 0.0408,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0408,
+  "usd_per_person": 0.0408
+ },
+ "timings": {
+  "total_seconds": 75.733,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.449,
+   "linkedin": 21.415,
+   "website": 32.147,
+   "extract": 0.009,
+   "label": 21.713,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-elitelivingrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-elitelivingrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0408,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "elitelivingrealty.com",
+    "record_id": "00556bf3-add6-484e-81d5-f07497a56e81",
+    "identity": {
+     "attio_name": "Elite Living Realty",
+     "site_name": "Elite Living Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/elite-living-realty",
+     "linkedin": "https://www.linkedin.com/company/eliteliving-realty",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/eliteliving-realty; repair: homepage https://www.linkedin.com/company/elite-living-realty -> https://www.linkedin.com/company/eliteliving-realty",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.elitelivingrealty.com/about"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "elitelivingrealty.com",
+     "old": "https://www.linkedin.com/company/elite-living-realty",
+     "new": "https://www.linkedin.com/company/eliteliving-realty",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-elitelivingrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

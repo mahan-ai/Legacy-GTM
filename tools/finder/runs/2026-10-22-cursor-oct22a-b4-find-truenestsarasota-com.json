@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b4-find-truenestsarasota-com",
+ "label": "cursor-oct22a-b4-find-truenestsarasota-com",
+ "started": "2026-10-22T07:28:16Z",
+ "ended": "2026-10-22T07:28:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.402
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:truenestsarasota.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:truenestsarasota.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/truenest-sarasota-property-management"
+    }
+   ],
+   "seconds": 11.643
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.45
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:truenestsarasota.com:amanda-lyons",
+     "reason": "label:not_target",
+     "detail": "Director of Sales and Accounts"
+    },
+    {
+     "id": "web:truenestsarasota.com:paul-tigner",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:truenestsarasota.com:ACwAAF60WDsBwe-eCIBXW6-srGbbjohpMX7s4DE",
+     "reason": "label:company_mismatch",
+     "detail": "TrueNest Sarasota Property Management"
+    },
+    {
+     "id": "li:truenestsarasota.com:ACwAAF60WDsBwe-eCIBXW6-srGbbjohpMX7s4DE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.656
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:truenestsarasota.com:blake-tigner",
+     "reason": "merge:duplicate",
+     "detail": "li:truenestsarasota.com:ACwAAF60WDsBwe-eCIBXW6-srGbbjohpMX7s4DE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:truenestsarasota.com:ACwAAF60WDsBwe-eCIBXW6-srGbbjohpMX7s4DE",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000487,
+  "total_usd": 0.03,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.03,
+  "usd_per_person": 0.03
+ },
+ "timings": {
+  "total_seconds": 38.158,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.402,
+   "linkedin": 11.643,
+   "website": 21.45,
+   "extract": 0.007,
+   "label": 4.656,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-truenestsarasota-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-truenestsarasota-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.03,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 7.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "truenestsarasota.com",
+    "record_id": "2a1edb23-30e5-43cc-a9e9-dba4b9c89a27",
+    "identity": {
+     "attio_name": "TrueNest Sarasota",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/truenest-sarasota-property-management",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/truenest-sarasota-property-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://truenestsarasota.com/about-us"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "truenestsarasota.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/truenest-sarasota-property-management",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-truenestsarasota-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-benchmarkgrp-com",
+ "label": "cursor-oct23a-b2-find-benchmarkgrp-com",
+ "started": "2026-10-23T13:02:07Z",
+ "ended": "2026-10-23T13:03:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.08
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:benchmarkgrp.com:M",
+     "reason": "linkedin:repair_skipped",
+     "detail": "website gave 6 people"
+    }
+   ],
+   "seconds": 56.647
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:benchmarkgrp.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:benchmarkgrp.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.049
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:benchmarkgrp.com:ACwAAEn9V14BeHO3n0du4w2T1U9nBlF6lKWhvmc",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAZeYfoBXJVJ1rvcaDDnH8N9cx3RaufVUw4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAD9aFkBzRi5HnrA9ucSq_khhZl3aCQtGvM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAET9swB2K6C-msYgucFTvzA6G_x5i98rQw",
+     "reason": "label:not_target",
+     "detail": "Director of Sales & Marketing"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAJGNh8BFBfPTyCVXdCRy451B0lGpbhHRwU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAEa2gL8B65DNiu1ZoV3v9NQ3fVJoSTl0UZg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAM5A_cBRipJ44i8ESt5IgKmoCDYhHvhrU4",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator - Affordable Housing "
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAABGVt70BJjMSyFf9WG6miRCtbeFhxPiggk4",
+     "reason": "label:not_target",
+     "detail": "Residential Operations Coordinator"
+    },
+    {
+     "id": "web:benchmarkgrp.com:john-rehak",
+     "reason": "label:not_target",
+     "detail": "Director \u2013 Acquisitions & Development"
+    },
+    {
+     "id": "web:benchmarkgrp.com:jared-lemankiewicz",
+     "reason": "label:not_target",
+     "detail": "Sr Vice President of Benchmark Construction Services"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAs1oE8B63i7ST4lDUqURPtf3NGKnIzgLBI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAABpbJWUBu1hG4M0_NiY25rmL4j979rLpki8",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAABpWtWgBCp3amgPntXHxhqTSU_Db1K6gM3w",
+     "reason": "label:company_mismatch",
+     "detail": "Benchmark Management Corporation"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAABpWtWgBCp3amgPntXHxhqTSU_Db1K6gM3w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAA3An20BL_vYqE9n58oWZG6TYG8jAE0QM8g",
+     "reason": "label:company_mismatch",
+     "detail": "Benchmark Management Corporation"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAA3An20BL_vYqE9n58oWZG6TYG8jAE0QM8g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAJGNh8BFBfPTyCVXdCRy451B0lGpbhHRwU",
+     "reason": "label:company_mismatch",
+     "detail": "Benchmark Development"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAGabRuEBACcKWm_99ZF86tZNCOqTQsjW07I",
+     "reason": "label:company_mismatch",
+     "detail": "Benchmark Management Corporation"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAGabRuEBACcKWm_99ZF86tZNCOqTQsjW07I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAF3oqnUBKDJktJDAzrGWt_isV0k315tyRJE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAyohL4Bqwr4xZBpEdFf6cI22ibng2NmVwo",
+     "reason": "label:company_mismatch",
+     "detail": "Benchmark Management Corporation"
+    },
+    {
+     "id": "li:benchmarkgrp.com:ACwAAAyohL4Bqwr4xZBpEdFf6cI22ibng2NmVwo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:benchmarkgrp.com:martin-dellebovi",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:benchmarkgrp.com:eric-kager",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 30.525
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:benchmarkgrp.com:eric-kager",
+     "reason": "merge:duplicate",
+     "detail": "li:benchmarkgrp.com:ACwAAAs1oE8B63i7ST4lDUqURPtf3NGKnIzgLBI"
+    },
+    {
+     "id": "web:benchmarkgrp.com:jeffrey-withee",
+     "reason": "merge:duplicate",
+     "detail": "li:benchmarkgrp.com:ACwAABpWtWgBCp3amgPntXHxhqTSU_Db1K6gM3w"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001001,
+  "total_usd": 0.0655,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0655,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 113.314,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.08,
+   "linkedin": 56.647,
+   "website": 26.049,
+   "extract": 0.012,
+   "label": 30.525,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-benchmarkgrp-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-benchmarkgrp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0655,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000512,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "benchmarkgrp.com",
+    "record_id": "0c57126b-e61f-40d8-9479-44b1fc5ab090",
+    "identity": {
+     "attio_name": "Benchmark Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/benchmark-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/benchmark-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.benchmarkgrp.com/about-us/leadership/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-benchmarkgrp-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,611 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-c2-contact",
+ "label": "cursor-oct22b-b3-c2-contact",
+ "started": "2026-10-22T13:18:12Z",
+ "ended": "2026-10-22T13:20:06Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "88fc0fb2-137b-4dd2-867d-b840c3755360",
+     "reason": "contact:pending_on_file",
+     "detail": "cdietz@dietzpropertygroup.com (no grade)"
+    },
+    {
+     "id": "a56aa3f5-1a8b-4ace-9439-3d2e8c9347a7",
+     "reason": "contact:pending_on_file",
+     "detail": "ryan.oberg@g-b.com (Unknown)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.445
+  },
+  {
+   "name": "convention",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "33945f90-8057-413e-9fca-af00f5c16c3e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "e886eaed-4853-41fb-a9e6-211568318a88",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "459cb797-58fd-493c-ac7d-190422a7611d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "59604996-d841-4ec2-bb89-b50e7f40874b",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.023
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "33945f90-8057-413e-9fca-af00f5c16c3e",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e886eaed-4853-41fb-a9e6-211568318a88",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "59604996-d841-4ec2-bb89-b50e7f40874b",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.138
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.917
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "33945f90-8057-413e-9fca-af00f5c16c3e",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "e886eaed-4853-41fb-a9e6-211568318a88",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "59604996-d841-4ec2-bb89-b50e7f40874b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.861
+  },
+  {
+   "name": "write",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.535
+  },
+  {
+   "name": "queue",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.526
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0688,
+  "by_kind": {
+   "catch_all_probe": 0.036,
+   "verify": 0.0162,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 3,
+  "usd_per_found": 0.0229
+ },
+ "timings": {
+  "total_seconds": 81.445,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 15.445,
+   "convention": 23.023,
+   "finders": 15.138,
+   "verify": 7.917,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 3.861,
+   "write": 5.535,
+   "queue": 10.526
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct22b-b3-c2-input.json",
+  "today": "2026-10-22",
+  "rows": [
+   {
+    "record_id": "33945f90-8057-413e-9fca-af00f5c16c3e",
+    "account_id": "5c143734-8da3-4b99-8183-ffab0611e197",
+    "domain": "theprimecompany.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "8bede343-f36a-420d-b9e7-fdabbf8f3711",
+    "account_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+    "domain": "shapell.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mdailey@shapell.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "mdailey@shapell.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "e886eaed-4853-41fb-a9e6-211568318a88",
+    "account_id": "5c143734-8da3-4b99-8183-ffab0611e197",
+    "domain": "theprimecompany.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "459cb797-58fd-493c-ac7d-190422a7611d",
+    "account_id": "87b62f4d-aeae-416f-9944-8ff62a8c84c8",
+    "domain": "delcodevelopment.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "wtjuliano@delcodevelopment.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "email_addresses": [
+      "wtjuliano@delcodevelopment.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "88fc0fb2-137b-4dd2-867d-b840c3755360",
+    "account_id": "df2f9ae0-f990-426a-9705-fee4f5da28a2",
+    "domain": "dietzpropertygroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "cdietz@dietzpropertygroup.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "c3d99ae6-648e-4248-89fe-3f7f137dba46",
+    "account_id": "306c4ced-b694-435c-9473-19d2c84a53e3",
+    "domain": "sandalwoodmgt.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "joel.ospovat@sandalwoodmgt.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "joel.ospovat@sandalwoodmgt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "59604996-d841-4ec2-bb89-b50e7f40874b",
+    "account_id": "87b62f4d-aeae-416f-9944-8ff62a8c84c8",
+    "domain": "delcodevelopment.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "a56aa3f5-1a8b-4ace-9439-3d2e8c9347a7",
+    "account_id": "31a9b976-36d9-44be-86be-192339d5647f",
+    "domain": "g-b.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ryan.oberg@g-b.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 5,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "33945f90-8057-413e-9fca-af00f5c16c3e",
+   "e886eaed-4853-41fb-a9e6-211568318a88",
+   "59604996-d841-4ec2-bb89-b50e7f40874b"
+  ],
+  "rechecked": {
+   "picks": 2,
+   "still_sendable": 2,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 2,
+   "used": 2,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.8,
+   "spent_usd": 0.0688,
+   "by_kind": {
+    "catch_all_probe": 0.036,
+    "verify": 0.0162,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "theprimecompany.com": "No",
+   "shapell.com": "No",
+   "delcodevelopment.com": "No",
+   "dietzpropertygroup.com": "No",
+   "sandalwoodmgt.com": "No",
+   "g-b.com": "No"
+  },
+  "catch_all_control": {
+   "theprimecompany.com": {
+    "addresses": [
+     "kfxajlgxxksk@theprimecompany.com",
+     "buwcaiagobbd@theprimecompany.com",
+     "ftebcapbetwp@theprimecompany.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "shapell.com": {
+    "addresses": [
+     "pobvvbimrjqi@shapell.com",
+     "vudbnaxxvgdw@shapell.com",
+     "vqecwhihekan@shapell.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "delcodevelopment.com": {
+    "addresses": [
+     "qsjwpqxgygah@delcodevelopment.com",
+     "opvwnummvfag@delcodevelopment.com",
+     "fmorambaycky@delcodevelopment.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "dietzpropertygroup.com": {
+    "addresses": [
+     "fgfivqcghfyf@dietzpropertygroup.com",
+     "vrlqgzcgfxgk@dietzpropertygroup.com",
+     "zmlddbqaoirx@dietzpropertygroup.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "sandalwoodmgt.com": {
+    "addresses": [
+     "tuwuktoifunq@sandalwoodmgt.com",
+     "drvezkqtnemg@sandalwoodmgt.com",
+     "hmvjuufqixen@sandalwoodmgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "g-b.com": {
+    "addresses": [
+     "xfqawemsgqhx@g-b.com",
+     "olpqvfsxgpdz@g-b.com",
+     "ywtyaupakzey@g-b.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "theprimecompany.com": "first",
+   "shapell.com": "flast",
+   "delcodevelopment.com": "flast",
+   "dietzpropertygroup.com": "flast",
+   "sandalwoodmgt.com": "first.last",
+   "g-b.com": "first.last"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 1,
+    "200 not_found": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

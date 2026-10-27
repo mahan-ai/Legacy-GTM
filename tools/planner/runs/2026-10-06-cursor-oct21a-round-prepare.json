@@ -1,0 +1,60 @@
+{
+ "steps": {
+  "check": {
+   "preflight": "tools/planner/runs/2026-10-06-cursor-oct21a-preflight.json",
+   "vendor_flags": 2,
+   "status": "done",
+   "started": "2026-10-21T10:43:55Z",
+   "at": "2026-10-21T10:44:04Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"
+  },
+  "sweep": {
+   "status": "done",
+   "started": "2026-10-21T10:44:04Z",
+   "at": "2026-10-21T10:45:03Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"
+  },
+  "pick": {
+   "accounts": 100,
+   "pull": "pulled",
+   "commit": "nothing new to commit",
+   "status": "done",
+   "started": "2026-10-21T10:45:03Z",
+   "at": "2026-10-21T10:53:58Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"
+  },
+  "find": {
+   "accounts": 100,
+   "searched": 100,
+   "retried": [],
+   "failed": [],
+   "source_failed": [
+    "cursor-oct21a-b1 willinproperties.com (website:unreadable)"
+   ],
+   "status": "done",
+   "started": "2026-10-21T10:54:00Z",
+   "at": "2026-10-21T10:59:03Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"
+  },
+  "bank": {
+   "tail": "ledger: balanced \u2014 93 rows in, 0 queued, 94 stopped with a reason\nbatch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75\nbatch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2",
+   "status": "done",
+   "started": "2026-10-21T10:59:09Z",
+   "at": "2026-10-21T11:08:36Z",
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e"
+  },
+  "commit": {
+   "result": "committed and pushed to main",
+   "status": "done",
+   "started": "2026-10-21T11:08:39Z",
+   "at": "2026-10-21T11:08:40Z"
+  }
+ },
+ "status": "done",
+ "pid": 3310,
+ "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+ "started": "2026-10-21T10:43:55Z",
+ "ended": "2026-10-21T11:08:40Z",
+ "error": null,
+ "step": null
+}

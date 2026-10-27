@@ -1,0 +1,321 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-21-cursor-oct21b-b2-openers",
+ "label": "cursor-oct21b-b2-openers",
+ "started": "2026-10-21T18:15:32Z",
+ "today": "2026-10-21",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct21b-b2-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-21-cursor-oct21b-b2-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "03ec561e-dcb5-4e86-98e7-e839e7313ce2": {
+   "record_id": "03ec561e-dcb5-4e86-98e7-e839e7313ce2",
+   "account_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+   "first_name": "Kelly",
+   "job_title": "Owner/Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "havenhurstrpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "7904 Esterbrook Way",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+     "domain": "havenhurstrpm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; BHHS shows 7904 Esterbrook Way #201, Las Vegas, NV 89128, as an active rental, list date 09/23/2026, $1,700, courtesy of Havenhurst Realty & Prop Mgmt. Zillow for that Las Vegas address has a latest Listed for rent row on 9/23/2026. 2026-10-21 minus 2026-09-23 is 28 days, under the 30-day floor. The firm's site has no rentals page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+     "domain": "havenhurstrpm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "7904 Esterbrook Way",
+     "source_url": "https://www.bhhsnv.com/rental/glv/2820145/7904-esterbrook-way-201-las-vegas-nv-89128",
+     "evidence": "BHHS Nevada Properties lists MLS 2820145 as Active and says Listing Courtesy of Havenhurst Realty & Prop Mgmt, matching the contact-page name on havenhurstrpm.com."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "09",
+    "10",
+    "21",
+    "23",
+    "28",
+    "30",
+    "201",
+    "700",
+    "2026",
+    "7904",
+    "89128",
+    "2820145"
+   ],
+   "body": ""
+  },
+  "609f1ddf-7561-486b-93fa-3f16366dbaed": {
+   "record_id": "609f1ddf-7561-486b-93fa-3f16366dbaed",
+   "account_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+   "first_name": "Celine",
+   "job_title": "Co-Founder & COO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "investedescapes.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "3032 Brook Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+     "domain": "investedescapes.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 3032 Brook Dr, Decatur, GA 30033 shows the latest Listed for rent row on 10/7/2026, 14 days before 2026-10-21, so it is under the 30-day floor. The other dated homes on the same feed are past 70 days: 3044 Belvedere Ln listed 6/29/2026 (114 days), 515 Lynhurst Dr SW listed 6/18/2026 (125 days), 3488 Toll House Ln SW listed 11/15/2025 (340 days), and 3118 Gay Dr listed 9/2/2025 (414 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+     "domain": "investedescapes.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "3032 Brook Drive",
+     "source_url": "https://www.zillow.com/homes/3032-Brook-Dr-Decatur,-GA-30033_rb/",
+     "evidence": "Invested Escapes' own listings page shows 3032 Brook Drive, Decatur, 3 bed/2 bath, utilities included. The Zillow rental page is that address in Decatur and describes utilities included plus a monthly professional cleaning. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "14",
+    "15",
+    "18",
+    "21",
+    "29",
+    "30",
+    "70",
+    "114",
+    "125",
+    "340",
+    "414",
+    "515",
+    "2025",
+    "2026",
+    "3032",
+    "3044",
+    "3118",
+    "3488",
+    "30033"
+   ],
+   "body": ""
+  },
+  "f4b8aaa3-f705-4809-9306-2604231adc58": {
+   "record_id": "f4b8aaa3-f705-4809-9306-2604231adc58",
+   "account_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+   "first_name": "Mike",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "estia.properties",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 3-bed at 53rd & Blackstone",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+     "domain": "estia.properties",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-21 the residences page (https://estia.properties/residences/) shows Unit(s) Available only for 53rd & Blackstone, 5300-5312 S Blackstone Ave, Chicago, IL 60615. HotPads, which says the manager updated the listing about an hour earlier, states there is 1 three-bedroom available for $3,200 and names Estia Management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+     "domain": "estia.properties",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "the 3-bed at 53rd & Blackstone",
+     "source_url": "https://hotpads.com/53rd-blackstone-chicago-il-60615-24c5eub/pad",
+     "evidence": "Estia Properties' residences page marks 53rd & Blackstone as Unit(s) Available, and HotPads names the manager Estia Management with the same building description as estia.properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "10",
+    "21",
+    "53",
+    "200",
+    "2026",
+    "5300",
+    "5312",
+    "60615"
+   ],
+   "body": ""
+  },
+  "2c0d3eac-3ac5-48c7-9c12-7c668bccd13e": {
+   "record_id": "2c0d3eac-3ac5-48c7-9c12-7c668bccd13e",
+   "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+   "first_name": "Darin",
+   "job_title": "Managing Member",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "westernvistasproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1402 E Guadalupe Rd #132",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+     "domain": "westernvistasproperties.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1402 E Guadalupe Rd Unit 132, Tempe, AZ 85283 shows Listed for rent on 2026-08-28 at $1,695 (54 days before 2026-10-21). That is the oldest of the dated live rentals still under 70 days; 11343 W Townley Ave was listed 2026-09-10 (41 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+     "domain": "westernvistasproperties.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "1402 E Guadalupe Rd #132",
+     "source_url": "https://www.zillow.com/homes/1402-E-Guadalupe-Rd-132-Tempe,-AZ-85283_rb/",
+     "evidence": "On westernvistas.appfolio.com today at $1,695, 2 bed/2 bath, 1,100 sqft, Tempe; Zillow's rental for Unit 132 matches that rent, beds, baths, and sqft. The AppFolio contact is (623) 877-9400, the Phoenix number on westernvistasproperties.com. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+     "domain": "westernvistasproperties.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/1402-E-Guadalupe-Rd-132-Tempe,-AZ-85283_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "08",
+    "09",
+    "10",
+    "21",
+    "28",
+    "41",
+    "54",
+    "70",
+    "100",
+    "132",
+    "623",
+    "695",
+    "877",
+    "1402",
+    "2026",
+    "9400",
+    "11343",
+    "85283"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "03ec561e-dcb5-4e86-98e7-e839e7313ce2",
+    "609f1ddf-7561-486b-93fa-3f16366dbaed",
+    "f4b8aaa3-f705-4809-9306-2604231adc58",
+    "2c0d3eac-3ac5-48c7-9c12-7c668bccd13e"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "1f23c307-5cbb-4385-bfb3-e45857b773e0",
+   "reason": "openers:held",
+   "detail": "row 2 (pmielite.com): pick is held"
+  },
+  {
+   "id": "24322c73-6071-4e67-a94d-c870ba6f763a",
+   "reason": "openers:held",
+   "detail": "row 3 (houstonpropertymanagement.com): pick is held"
+  },
+  {
+   "id": "b5d17dc6-583e-4587-b02a-b5124696c598",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (yanceymanagement.com): lane content"
+  },
+  {
+   "id": "8befd49e-56f3-4459-a439-3073871d5f45",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (ruddymgt.com): lane content"
+  },
+  {
+   "id": "7db6d44b-4639-47af-ac45-02286f9df435",
+   "reason": "openers:held",
+   "detail": "row 9 (pcshomegroup.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-21T18:32:08Z"
+}

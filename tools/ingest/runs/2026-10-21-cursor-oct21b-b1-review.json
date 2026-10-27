@@ -1,0 +1,137 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21b-b1-review",
+ "label": "cursor-oct21b-b1-review",
+ "started": "2026-10-21T18:32:15Z",
+ "ended": "2026-10-21T18:32:25Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 12,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "233a33ea-a3e1-4404-872f-c61f0de776b1",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "f53fd163-7154-4ff5-ac46-f6567d7d30c1",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "f5041663-2811-401a-99ad-0e81053aa56c",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "16cb76bd-7a4a-4f02-a9e9-ebb3f93928f6",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-mahan-no-note"
+    },
+    {
+     "id": "66014bb2-3ee2-4368-b289-4255c4ee811e",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "f9df4a05-8807-4b54-a68a-9285fb915f3d",
+     "reason": "review:missing_variable",
+     "detail": "f9df4a05-8807-4b54-a68a-9285fb915f3d outreach_hook"
+    },
+    {
+     "id": "471891b8-9e80-4149-8609-c95a23acc53f",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "bd815061-f871-4539-b113-b10e802ba6cb",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.776
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 9.776,
+  "by_stage": {
+   "review": 9.776
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 12,
+   "rendered": 4,
+   "written": 4,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 5,
+    "review:missing_variable": 1,
+    "review:not_personalized": 2
+   },
+   "renders": [
+    {
+     "record_id": "23f4d92a-9f63-4f93-ab15-d7d344b387f0",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "305 8th Ave E Unit 201",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 305 8th Ave E Unit 201\n\nHi Aaron,\n\n305 8th Ave E Unit 201 went from $1,145 to $1,075.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 305 8th Ave E Unit 201\n\nHi Aaron,\n\n305 8th Ave E Unit 201 went from $1,145 to $1,075.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5bf855a6-64b2-4697-837a-16a56cbef09c",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Jonathan, a nexthome release came up when i googled brokerage owners around ewing. You left a manager seat to open your own shop. Would love to have you on my podcast to talk about making that jump.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Jonathan, a nexthome release came up when i googled brokerage owners around ewing. You left a manager seat to open your own shop. Would love to have you on my podcast to talk about making that jump.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ebe0e146-2701-496a-8fa0-42a91fb04743",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "924 S 226th Pl",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 924 S 226th Pl\n\nHi Gabby,\n\n924 S 226th Pl is up for rent over in Des Moines.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 924 S 226th Pl\n\nHi Gabby,\n\n924 S 226th Pl is up for rent over in Des Moines.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "9503371d-ff4d-41ad-8f92-4f6b6a7b065b",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2612 N Halsted St #2RS",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2612 N Halsted St #2RS\n\nHi Mari,\n\n2612 N Halsted St #2RS has been up for rent in Lincoln Park since mid August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2612 N Halsted St #2RS\n\nHi Mari,\n\n2612 N Halsted St #2RS has been up for rent in Lincoln Park since mid August.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1f57b5fd-c278-4c28-b0b2-29d7e8a2dba8",
+      "domain": "onenessmgmt.com",
+      "name": "ONENESS MANAGEMENT",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://onenessmgmt.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "66 W 13th St #6",
+        "address_full": "66 W 13th St #6, Hialeah, FL 33010",
+        "days": 24,
+        "days_signal": "other",
+        "listed_date": "2026-09-27",
+        "source_url": "https://theruccogroup.com/66-W-13th-Street-6-Hialeah-FL-33010/listing/MLS-A12096368/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "MLS A12096368 is Active and listed by Kelly Pacheco of Oneness Real Estate, LLC (305-495-5072). Kelly Pacheco is Managing Partner of ONENESS MANAGEMENT at onenessmgmt.com, and that same phone is on the firm's LinkedIn company page."
+      },
+      "evidence": "The Rucco Group MLS mirror shows 66 W 13th St #6, Hialeah, FL 33010, status Active, with the Days on Market field set to 2026-09-27. Homefront shows the same MLS as Active with Date Added September 27, 2026. 2026-10-21 minus that date is 24 days. Zillow's unit page had no Listed for rent row.",
+      "unknowns": "Buildium public rentals at onenessmgmt.managebuilding.com redirect to the resident portal, and onenessmgmt.com has no listings page, so the unit was not seen on a firm feed. Unit 3 at the same building (MLS A12030758) is still Active with an on-market date of 2026-06-05, which is 138 days, so it was not used. Realtor.com shows 66 W 13th St Apt 4 off market. Echo Fine Properties' days-on-market counter of 14 and Homefront's 'listed 17 days ago' were not used."
+    },
+    {
+      "account_id": "1f87d55d-8fe9-4afc-b994-590cf81b00ed",
+      "domain": "rpmbaystatewest.com",
+      "name": "Real Property Management Bay State West",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://rpmma010.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "13 Mill St #6",
+        "address_full": "13 Mill St #6, Warren, MA 01083",
+        "days": 27,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-24",
+        "source_url": "https://www.zillow.com/homes/13-Mill-Street-Unit-6-Warren,-MA-01083_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the firm's AppFolio feed rpmma010 today as 13 Mill St, Unit 6, Warren, MA 01083 at $1,900, available 11/5/26. The Zillow rental description matches that listing, including the ShowMojo screening text."
+      },
+      "evidence": "Zillow price history for 13 Mill St #6, Warren, MA 01083 shows the latest Listed for rent row on 9/24/2026 at $1,900. 2026-10-21 minus that date is 27 days. The same unit is on https://rpmma010.appfolio.com/listings today, and the firm's houses-for-rent page embeds this ShowMojo account.",
+      "unknowns": "61A Main St, Amherst was listed for rent on 7/27/2026 (86 days) and was not used. 180 Pine St #1F was listed 10/2/2026 (19 days) and 130 Valley View Ave #A was listed 10/11/2026 (10 days). AppFolio date-posted order puts 2718 Main St Unit 1L, 986 South East St Unit B, and 50 Acushnet Ave 3rd Floor between those, but two Zillow URL attempts each missed the rental page and Zumper and Realtor.com had no list date. 66 Knollwood St resolved to off-market unit 3E, not unit 3D. Two Connecticut ShowMojo listings apply through rpmct007 and were not counted."
+    }
+  ]
+}

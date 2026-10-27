@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-hunterscapital-com",
+ "label": "cursor-oct23a-b4-find-hunterscapital-com",
+ "started": "2026-10-23T13:06:37Z",
+ "ended": "2026-10-23T13:07:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.563
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.064
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.557
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:hunterscapital.com:ACwAAC6Ct4kBId2mV7HLZsn8zEYBNGK5wMBOTuw",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:hunterscapital.com:jack-walsh",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:hunterscapital.com:jacob-catrain",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hunterscapital.com:wenwen-li",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:hunterscapital.com:leo-mccabe",
+     "reason": "label:not_target",
+     "detail": "Office Manager & Commercial Property Manager"
+    },
+    {
+     "id": "web:hunterscapital.com:brigitt-harmon",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "web:hunterscapital.com:brittany-peterson",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:hunterscapital.com:melissa-barajas",
+     "reason": "label:not_target",
+     "detail": "Lease-Up Community Manager"
+    },
+    {
+     "id": "web:hunterscapital.com:skylar-tomasetti",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "web:hunterscapital.com:jos-rosiles",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:hunterscapital.com:chris-hearne",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:hunterscapital.com:michael-oaksmith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.679
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:hunterscapital.com:jill-cronauer",
+     "reason": "merge:duplicate",
+     "detail": "li:hunterscapital.com:ACwAAABc4WQBXwjQvXcUJApSc3q-cUqmgXqXx40"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000791,
+  "total_usd": 0.0283,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0283,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 76.881,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.563,
+   "linkedin": 23.064,
+   "website": 44.557,
+   "extract": 0.018,
+   "label": 8.679,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-hunterscapital-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-hunterscapital-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0283,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000122,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hunterscapital.com",
+    "record_id": "06bbaf03-0920-4db5-b537-6f9ae91d84ad",
+    "identity": {
+     "attio_name": "Hunters Capital",
+     "site_name": "Hunters Capital",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hunters-capital",
+     "linkedin": "https://www.linkedin.com/company/hunters-capital",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hunterscapital.com/our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-hunterscapital-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

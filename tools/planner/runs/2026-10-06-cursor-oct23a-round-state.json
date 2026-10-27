@@ -1,0 +1,947 @@
+{
+ "label": "cursor-oct23a",
+ "batches": [
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "linkedin_batch": "b1",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-23",
+ "plan_today": "2026-10-23",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "max_jobs": 6,
+ "sheet_snapshot": null,
+ "no_push": false,
+ "created": "2026-10-23T12:46:43Z",
+ "updated": "2026-10-24T17:40:46Z",
+ "state_paths": {
+  "b1": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-cursor-state.json",
+  "b2": "tools/planner/runs/2026-10-06-cursor-oct23a-b2-cursor-state.json",
+  "b3": "tools/planner/runs/2026-10-06-cursor-oct23a-b3-cursor-state.json",
+  "b4": "tools/planner/runs/2026-10-06-cursor-oct23a-b4-cursor-state.json"
+ },
+ "prepare_path": "tools/planner/runs/2026-10-06-cursor-oct23a-round-prepare.json",
+ "prepare_run": {
+  "pid": 4443,
+  "host": "cursor:8e0f10d7-8177-4ed7-8ed6-11b0e4f5c9f0",
+  "started": "2026-10-23T12:47:08Z",
+  "attempts": 1
+ },
+ "runs": {
+  "b1": {
+   "stage": "finish",
+   "pid": 73490,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-24T17:19:57Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "finish",
+   "pid": 64974,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-24T17:08:20Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b3": {
+   "stage": "finish",
+   "pid": 82156,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-24T17:34:44Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b4": {
+   "stage": "finish",
+   "pid": 78525,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-24T17:27:23Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  }
+ },
+ "prompt_attempts": {
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-01.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-02.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-03.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-04.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-05.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-01.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-02.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-03.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-04.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-05.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-01.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-02.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-03.md": 2,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md": 2,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-03.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-03.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/judge-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-03.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/judge-01.md": 1
+ },
+ "prompt_issued": {
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md": 1792858117.624623,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md": 1792858117.62463,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md": 1792858117.6246347,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md": 1792858117.6246383,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md": 1792858117.624641,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-01.md": 1792858117.6246464,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-02.md": 1792858117.6246493,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-03.md": 1792858117.6246517,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-04.md": 1792858117.6246543,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-05.md": 1792858117.6246572,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-01.md": 1792858117.6246634,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-02.md": 1792858117.6246662,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-03.md": 1792859023.2472796,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-04.md": 1792859023.247287,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-05.md": 1792859023.2472916,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-01.md": 1792859023.2472997,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-02.md": 1792859023.247303,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-03.md": 1792859023.2473054,
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md": 1792859023.2473085,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-listings2/prompts/listings-01.md": 1792859826.1968732,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2/prompts/listings-01.md": 1792860142.4302497,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-01.md": 1792860142.4302592,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-02.md": 1792860142.4302654,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-03.md": 1792860142.430269,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-01.md": 1792860142.4302723,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-02.md": 1792860142.4302723,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-03.md": 1792860142.4302723,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-listings2/prompts/listings-01.md": 1792860669.093531,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-01.md": 1792860669.09354,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-02.md": 1792860669.093545,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-03.md": 1792860669.0935485,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-01.md": 1792860669.093552,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-02.md": 1792860669.093552,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-03.md": 1792860669.093552,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-01.md": 1792860669.0935578,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-02.md": 1792860669.0935578,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-listings2/prompts/listings-01.md": 1792861222.0990078,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/identify-01.md": 1792861222.099017,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/identify-02.md": 1792861222.0990212,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-openers/prompts/openers-01.md": 1792861222.0990252,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-openers/prompts/openers-02.md": 1792861222.0990252,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-01.md": 1792861222.0990303,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-02.md": 1792861222.0990303,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/judge-01.md": 1792861222.0990365,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/judge-02.md": 1792861222.0990365,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-01.md": 1792861830.9885917,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-02.md": 1792861830.9885988,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-01.md": 1792861830.9886034,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-02.md": 1792861830.9886034,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-03.md": 1792861830.9886034,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/write-01.md": 1792861830.9886093,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-01.md": 1792861830.9886131,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md": 1792861830.9886131,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/write-01.md": 1792862407.75291,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/judge-01.md": 1792862407.752918,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/judge-01.md": 1792862853.2516043
+ },
+ "gave_up": [],
+ "waves": [
+  {
+   "at": "2026-10-23T13:28:43Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-04.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-04.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md"
+     ]
+    }
+   ],
+   "held_s": 30
+  },
+  {
+   "at": "2026-10-24T16:08:37Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 7,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-02.md"
+     ]
+    },
+    {
+     "n": 8,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 9,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 10,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b2-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 11,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 12,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-02.md"
+     ]
+    }
+   ],
+   "held_s": 0
+  },
+  {
+   "at": "2026-10-24T16:23:43Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-02.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 7,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md"
+     ]
+    }
+   ],
+   "held_s": 0
+  },
+  {
+   "at": "2026-10-24T16:37:06Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-listings2/prompts/listings-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
+  },
+  {
+   "at": "2026-10-24T16:42:22Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct23a-b2",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-02.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-03.md"
+     ]
+    }
+   ],
+   "held_s": 50
+  },
+  {
+   "at": "2026-10-24T16:51:09Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct23a-b1",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-02.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-03.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct23a-b2",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-02.md"
+     ]
+    }
+   ],
+   "held_s": 110
+  },
+  {
+   "at": "2026-10-24T17:00:22Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct23a-b4",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-openers/prompts/openers-02.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct23a-b1",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/write-02.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct23a-b2",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/judge-02.md"
+     ]
+    }
+   ],
+   "held_s": 100
+  },
+  {
+   "at": "2026-10-24T17:10:30Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b3",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct23a-b3",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct23a-b3",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-02.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-03.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct23a-b4",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/write-01.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct23a-b1",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md"
+     ]
+    }
+   ],
+   "held_s": 120
+  },
+  {
+   "at": "2026-10-24T17:20:07Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct23a-b3",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/write-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct23a-b4",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b4-hooks/prompts/judge-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
+  },
+  {
+   "at": "2026-10-24T17:27:33Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct23a-b3",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/judge-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
+  }
+ ],
+ "report": {
+  "status": "written",
+  "path": "tools/planner/runs/2026-10-06-cursor-oct23a-round-report.md",
+  "drafted": "2026-10-24T17:35:50Z",
+  "written": "2026-10-24T17:40:46Z"
+ },
+ "approval": null,
+ "dispatch": {},
+ "writeback": null,
+ "updated_by": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+ "batch_log": {
+  "sig": [
+   [
+    "b1",
+    "finish",
+    null,
+    [
+     [
+      "contact",
+      "done",
+      "2026-10-24T16:23:43Z"
+     ],
+     [
+      "contact2",
+      "done",
+      "2026-10-24T16:49:19Z"
+     ],
+     [
+      "finish",
+      "done",
+      "2026-10-24T17:19:57Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-24T17:08:21Z"
+     ],
+     [
+      "hooks-write",
+      "done",
+      "2026-10-24T16:58:42Z"
+     ],
+     [
+      "prepare",
+      "done",
+      "2026-10-23T13:27:53Z"
+     ]
+    ],
+    8,
+    8
+   ],
+   [
+    "b2",
+    "finish",
+    null,
+    [
+     [
+      "contact",
+      "done",
+      "2026-10-24T16:23:43Z"
+     ],
+     [
+      "contact2",
+      "done",
+      "2026-10-24T16:41:32Z"
+     ],
+     [
+      "finish",
+      "done",
+      "2026-10-24T17:08:21Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-24T16:58:42Z"
+     ],
+     [
+      "hooks-write",
+      "done",
+      "2026-10-24T16:49:19Z"
+     ],
+     [
+      "prepare",
+      "done",
+      "2026-10-23T13:27:53Z"
+     ]
+    ],
+    5,
+    5
+   ],
+   [
+    "b3",
+    "finish",
+    null,
+    [
+     [
+      "contact",
+      "done",
+      "2026-10-24T16:35:26Z"
+     ],
+     [
+      "contact2",
+      "done",
+      "2026-10-24T17:08:21Z"
+     ],
+     [
+      "finish",
+      "done",
+      "2026-10-24T17:34:44Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-24T17:27:23Z"
+     ],
+     [
+      "hooks-write",
+      "done",
+      "2026-10-24T17:19:57Z"
+     ],
+     [
+      "prepare",
+      "done",
+      "2026-10-23T13:27:53Z"
+     ]
+    ],
+    8,
+    8
+   ],
+   [
+    "b4",
+    "finish",
+    null,
+    [
+     [
+      "contact",
+      "done",
+      "2026-10-24T16:35:26Z"
+     ],
+     [
+      "contact2",
+      "done",
+      "2026-10-24T16:58:42Z"
+     ],
+     [
+      "finish",
+      "done",
+      "2026-10-24T17:27:23Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-24T17:19:57Z"
+     ],
+     [
+      "hooks-write",
+      "done",
+      "2026-10-24T17:08:21Z"
+     ],
+     [
+      "prepare",
+      "done",
+      "2026-10-23T13:27:53Z"
+     ]
+    ],
+    8,
+    8
+   ]
+  ],
+  "changes": 40,
+  "at": "2026-10-24T17:35:44Z",
+  "stages_done": 24
+ },
+ "rule_rejects": {
+  "status": "done",
+  "at": "2026-10-24T17:35:44Z",
+  "applied": true,
+  "hits": 7,
+  "drafts": 2,
+  "by_id": {
+   "3b7295c6-8515-44d5-8099-04a753994d8c": "rejected in Attio (hook_status draft -> rejected)",
+   "117f77d2-df02-436a-878b-6a87daf509d9": "rejected in Attio (hook_status draft -> rejected)"
+  },
+  "log": "tools/ingest/runs/2026-10-24-cursor-oct23a-rule-rejects.json",
+  "error": null
+ }
+}

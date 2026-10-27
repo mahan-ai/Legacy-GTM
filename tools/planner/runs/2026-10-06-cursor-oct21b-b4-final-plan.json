@@ -1,0 +1,834 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 146,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct21b-b4-cohort.txt",
+ "cohort_ids": [
+  "14231236-a172-48da-a9fd-f82f12bba910",
+  "1440b781-3b58-411a-8e97-384988869cf1",
+  "14486d44-9096-4e08-9852-4eae125dba09",
+  "1454d617-e3f6-4700-9688-4b044e30d427",
+  "1486591c-090b-45e6-a0e8-0a86a3452756",
+  "149ebf2e-ecbe-49cb-b9d4-ca759d1b795f",
+  "14a5f571-5e48-4ab1-a1ba-76fec308df9d",
+  "14d6f8a2-9d2f-4639-acd3-26957e3afc8e",
+  "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+  "14ede57c-e3b1-449b-9069-3a7422e71445",
+  "1512b19f-b4bc-47ea-a14b-9d5b5dd39071",
+  "151f1c68-ae60-4cbe-9108-89a921af19a0",
+  "1533b906-9b54-413c-ae31-a5153de6a111",
+  "15514e43-841d-4f12-8cb1-977b1e43bdcf",
+  "15aff647-5f41-43bf-b34d-683b883c1237",
+  "15bcdc01-e2e9-485f-8c81-a4e15c668808",
+  "15cd1b88-c5f0-4ec4-bd24-85f5917e50f1",
+  "15d59caf-5388-483b-8a80-fce21afab1af",
+  "15de1efb-f9a0-4457-908c-91133229c2fc",
+  "15e2b70b-d4aa-407a-bb32-edbc4920b663",
+  "15e63701-bcff-4c07-832c-c869e96cb8d6",
+  "16198d4c-1c5d-4428-a986-a0164333dffd",
+  "1621c5fb-a69c-4c17-851a-8bf801273ca3",
+  "168beb38-166e-4063-a5f3-51386a723248",
+  "16ae6590-bb1e-43e6-8005-3317b3359cfa"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "11-50": 11
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 388,
+   "executed": 22,
+   "remaining": 366,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 0,
+   "remaining": 12,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 9,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 366,
+    "assigned_live": 9,
+    "kept": 9,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 12,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 1,
+   "no_row_fits": 0,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 3
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 12,
+   "linkedin_rows_fit": 17,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 17
+   },
+   "chosen": {
+    "Email": 9,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 9,
+    "LinkedIn": 0
+   },
+   "presence_needed": 17
+  },
+  "l3_first_name": {
+   "1440b781-3b58-411a-8e97-384988869cf1": "whoever runs leasing",
+   "14486d44-9096-4e08-9852-4eae125dba09": "Taylor",
+   "1486591c-090b-45e6-a0e8-0a86a3452756": "whoever runs leasing",
+   "14a5f571-5e48-4ab1-a1ba-76fec308df9d": "whoever runs leasing",
+   "14d6f8a2-9d2f-4639-acd3-26957e3afc8e": "whoever runs leasing",
+   "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd": "whoever runs leasing",
+   "151f1c68-ae60-4cbe-9108-89a921af19a0": "whoever runs leasing",
+   "1533b906-9b54-413c-ae31-a5153de6a111": "whoever runs leasing",
+   "15514e43-841d-4f12-8cb1-977b1e43bdcf": "whoever runs leasing",
+   "15aff647-5f41-43bf-b34d-683b883c1237": "whoever runs leasing",
+   "15cd1b88-c5f0-4ec4-bd24-85f5917e50f1": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 70,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 62,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 210,
+   "executed": 16
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 46,
+   "executed": 6
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "1440b781-3b58-411a-8e97-384988869cf1",
+   "name": "PMI Sac Capital",
+   "domain": "pmisaccapital.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "14486d44-9096-4e08-9852-4eae125dba09",
+   "name": "Smith Management",
+   "domain": "smithmgt.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "1486591c-090b-45e6-a0e8-0a86a3452756",
+   "name": "ProRealty",
+   "domain": "prorealtyusa.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "14a5f571-5e48-4ab1-a1ba-76fec308df9d",
+   "name": "Westside Investments",
+   "domain": "westsideinvestments.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "14d6f8a2-9d2f-4639-acd3-26957e3afc8e",
+   "name": "Foothills Realty & Property Management",
+   "domain": "foothillsre.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+   "name": "Elita Living Real Estate LLC",
+   "domain": "elitaliving.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+   "name": "The Wilson Agency",
+   "domain": "thewilsonagencytn.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "1533b906-9b54-413c-ae31-a5153de6a111",
+   "name": "am/pm Property Management llc",
+   "domain": "ampmpropertymgmt.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "15514e43-841d-4f12-8cb1-977b1e43bdcf",
+   "name": "Law Office of Frederic Waczewski, P.A.",
+   "domain": "fredfloridalaw.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "15aff647-5f41-43bf-b34d-683b883c1237",
+   "name": "Fx3 Management - Vail",
+   "domain": "fx3management.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "15cd1b88-c5f0-4ec4-bd24-85f5917e50f1",
+   "name": "Triplett Property Management",
+   "domain": "triplettre.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "45809fb1-d1e4-49ca-ade8-fbfcc9f2515b",
+   "account_id": "14486d44-9096-4e08-9852-4eae125dba09",
+   "name": "Otis A smith",
+   "email": "otis@wisc.edu",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAMPHQEBHPxgZcb8qfROOePQm1AbXi9_O8w",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "smithmgt.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "328 Kedzie St #15"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "7ad9edcf-d87d-4c96-b4d2-0fbbcb9b928b",
+   "account_id": "1440b781-3b58-411a-8e97-384988869cf1",
+   "name": "Eric Lee",
+   "email": "eric@pmisaccapital.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADMwX8AByMzflzsra5XE0BZGjeLk8qdxWBI",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "pmisaccapital.com",
+   "job_title": "Broker/Owner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "a752233d-144c-45e5-ba11-d2b3cf4351d5",
+   "account_id": "14d6f8a2-9d2f-4639-acd3-26957e3afc8e",
+   "name": "Kevin Levy",
+   "email": "kevinl@foothillsre.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/kevin-levy-b500897",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "foothillsre.com",
+   "job_title": "Designated Broker and Principal Owner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / VP/Director / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b280d06e-8802-40d9-b6f1-4d9d5e91b64b",
+   "account_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+   "name": "Leigh Ann Moore",
+   "email": "leighann@thewilsonagencytn.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thewilsonagencytn.com",
+   "job_title": "Co-Owner and President",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "1429 Stratford Road #8"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f6fcd14a-1a1a-4c08-a2f0-abd4f67138c4",
+   "account_id": "15514e43-841d-4f12-8cb1-977b1e43bdcf",
+   "name": "Frederic Waczewski",
+   "email": "fredw@fredfloridalaw.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAT_9f8BpnbxwmC0hKx35IalUQWCrllh2ok",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "fredfloridalaw.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2742aef8-0e6c-4581-b38a-fe21aff10be6",
+   "account_id": "1486591c-090b-45e6-a0e8-0a86a3452756",
+   "name": "David Berk",
+   "email": "david@prorealtyusa.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAF8joUYBRPnLSdpLc5I4_qrbvw7ypQCrhH8",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "prorealtyusa.com",
+   "job_title": "Founder & CEO",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b11a289d-3e0f-459b-b82a-dd83b659490d",
+   "account_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+   "name": "Erica Vincent",
+   "email": "erica@elitaliving.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/erica-vincent-2a4aa035",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "elitaliving.com",
+   "job_title": "Founder",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "19821 Whitman Place N"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2f51ac49-75bf-431a-a2b0-1519ba793789",
+   "account_id": "15aff647-5f41-43bf-b34d-683b883c1237",
+   "name": "Ellis Fowler",
+   "email": "ellis@fx3management.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABJEy00BXb8r2Kayu7amJ6mvE4nHy7U9mmI",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "fx3management.com",
+   "job_title": "CEO",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "00272750-96d3-4143-9925-b5b05e50fed0",
+   "account_id": "1533b906-9b54-413c-ae31-a5153de6a111",
+   "name": "Kimberly Clarfield",
+   "email": "kim@ampmpropertymgmt.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "ampmpropertymgmt.com",
+   "job_title": "Designated Broker",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  }
+ ],
+ "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b4-final2-contact.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-listings2-facts.json"
+ ],
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b4-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b4-final2-presence-needed.json"
+}

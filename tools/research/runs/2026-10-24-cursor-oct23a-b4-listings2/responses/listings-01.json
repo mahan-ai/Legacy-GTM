@@ -1,0 +1,83 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2b81d37a-725c-42bc-bf18-7c3fcdab5920",
+      "domain": "summitmanagementliving.com",
+      "name": "Summit Management Services, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://summitmanagementliving.com/properties/smsi-properties-in-colorado/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Bittersweet 2-bed at Ten West Apartments",
+        "address_full": "6600 8th St, Greeley, CO 80634",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ten-west-apartments-rentcafewebsite.securecafe.com/onlineleasing/ten-west-apartments/floorplans.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Summit Management Services lists Ten West Apartments on its Colorado properties page with the site livetenwest.com, and that site links to this RentCafe floor-plan page. The Bittersweet plan is 2 bed / 2 bath, 1,139 sq ft, $1,663 to $2,045, marked 1 Available."
+      },
+      "evidence": "The Ten West RentCafe floor-plan page shows Promontory, Monfort, and Sanborn at 3 Available each and Bittersweet at 1 Available. Azure Apartments, also on Summit's Missouri properties page, shows A1, A2, and A4 at 3 Available and A3 at 1 Available on its RentCafe page. No per-unit listed date is published.",
+      "unknowns": "The 20 count is only the floor plans that printed an available number on those two RentCafe pages. Incline 45 A2 is marked Available with no count. Stonegate and Elements floor plans were not opened. The North Carolina and Ohio property pages returned an anti-bot block. Self-storage was ignored."
+    },
+    {
+      "account_id": "06bbaf03-0920-4db5-b537-6f9ae91d84ad",
+      "domain": "hunterscapital.com",
+      "name": "Hunters Capital",
+      "listing_model": "mixed",
+      "live_listings": 7,
+      "feed_url": "https://hunters.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "Apt 212 at Capitol Hilltop Apartments",
+        "address_full": "555 15th Ave E #212, Seattle, WA 98112",
+        "days": 40,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-14",
+        "source_url": "https://www.zillow.com/homes/555-15th-Ave-E-212-Seattle,-WA-98112_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Hunters Capital's AppFolio feed lists 555 15th Ave E #212, Seattle, WA 98112 at $4,295, 2 bd / 2 ba, available now. Zillow's rental for that unit is Capitol Hilltop Apartments and says it is locally owned and managed by Hunters Capital. The latest rent on Zillow is $4,295."
+      },
+      "evidence": "Zillow price history for 555 15th Ave E #212, Seattle, WA 98112 shows the latest Listed for rent row on 9/14/2026 at $4,350, then a price change to $4,295 on 10/22/2026. From 2026-10-24 that is 40 days. The unit is on https://hunters.appfolio.com/listings/listings today.",
+      "unknowns": "AppFolio lists 1,027 sq ft and Zillow lists 1,057 sq ft for unit 212. Unit 511 at the same building was listed for rent on 8/7/2026 (78 days) and was not used. Units 4C and P17 at 1641 Nagle Pl were listed 9/25/2026 (29 days); units 512 and 323 were listed 10/15/2026 (9 days). 1430 Summit Ave #805 is on the feed at $2,695 but two Zillow URLs had no rental price history, and Zumper and ShowMeTheRent had no list date for that unit. Five commercial spaces on the feed were excluded."
+    },
+    {
+      "account_id": "0d08e245-69b0-4c38-ba44-5c9ca3ece093",
+      "domain": "onicx.com",
+      "name": "Onicx Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://onicx.com/project/east-park-village-apartments/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Onicx Group's site and onicxrealestate.com/portfolio describe development and healthcare real estate. The only multifamily project page, East Park Village Apartments, is a 2012 development. Nova at East Park Village at 10403 Via Parco Orienta, Orlando, FL 32832 is advertised for rent and Highrises says it is managed by ZRS Management LLC. onicx.appfolio.com/listings returns AppFolio's page-not-found.",
+      "unknowns": "No Onicx-branded residential rental feed, RentCafe page, or available unit was found. Whether Onicx still owns a stake in East Park Village was not checked, because ZRS is the manager on the live rental."
+    },
+    {
+      "account_id": "0f871db7-87ce-461f-ab6a-0cc51549458a",
+      "domain": "ftipm.com",
+      "name": "FTI Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://ftipm.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Rustic Cove",
+        "address_full": "Site 1003, 3107 S Myers Rd, Geneva, OH 44041",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fti.ua.rentmanager.com/search_result?command=search_result&locations=default,fund%20one&mode=javaScript&template=Default&maxperpage=9999&headerfooter=false&unittypeideq=Apartment",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "FTI's Rent Manager apartment search lists Site 1003, 1 bed / 1 bath, terms STRAIGHT RENTAL APARTMENT, apply link propertyid=470. Property 470 on the same Rent Manager feed is Rustic Cove, 3107 S Myers Rd, Geneva, OH 44041, rusticcove@ftipm.com, and Rustic Cove is on https://ftipm.com/communities/."
+      },
+      "evidence": "The apartment-type search returns one unit, Site 1003, with a special of $565 off the second month's rent. The communities feed lists 28 manufactured-home communities and no listed date for Site 1003. The $895 figure on that unit is labeled Sale Price and Down Payment on a home-sales template.",
+      "unknowns": "No listed date for Site 1003. The same Rent Manager search has about 170 other homes with sale prices and cash, finance, or rent-to-own terms; those were not used. The $895 field is not labeled as monthly rent. fti.twa.rentmanager.com is a resident login, not a public listing feed."
+    }
+  ]
+}

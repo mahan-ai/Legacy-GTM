@@ -1,0 +1,539 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-ingerman-com",
+ "label": "cursor-oct22b-b2-find-ingerman-com",
+ "started": "2026-10-22T12:28:25Z",
+ "ended": "2026-10-22T12:32:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.724
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.619
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ingerman.com",
+     "reason": "website:fetch_errors",
+     "detail": "2"
+    }
+   ],
+   "seconds": 165.856
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.046
+  },
+  {
+   "name": "label",
+   "arrived": 52,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:ingerman.com:ACwAAAGPLVoB-jJP8TFAu47TQ5vvnDAfq1RxxCI",
+     "reason": "label:not_target",
+     "detail": "Head of People Operations"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAA50X3kBnmAjUe-i60R7rmva8OQaTgvzl-g",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAyjJhgBezyYCX_LGJG151eU5YZmwGi2V8A",
+     "reason": "label:not_target",
+     "detail": "Vice President of IT"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAErR3IB74HvCtKV11lJsvWkfPsmDWk_9x8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAD3Z3kkBdOyK6bDdrDSanh1kNueZu6iXvc8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAQs9toBhw9yA87QJP0-hDdC_JsGE7aACD0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAGZLrQBSl5Kggyi3liJcFGG4dXJ_HCbNjI",
+     "reason": "label:title_noise",
+     "detail": "COO, Development Partner"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAMBC34B6ylq56OGuxkpgoxWplA14DNcG54",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAET_Hb4BhBpFsxq5z7fcGTeIsVbNI6Fomkk",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAACAgGgB8SxSnQLkF-0RYCIoTKTB5Uul38U",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAELVWMBv5pYkHYK2OIttpVXpMBfyJR-y64",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAA-PtJMByWS9JjCfHE9FpSabpW8wVyBDuzk",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAheCicBkRdo-pIaXay2rEhboVvkviGm8gg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:ingerman.com:christine-ramsay",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "web:ingerman.com:kevin-myers",
+     "reason": "label:not_target",
+     "detail": "Vice President of Information Technology"
+    },
+    {
+     "id": "web:ingerman.com:natalie-defilippo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "web:ingerman.com:edward-coupe",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:ingerman.com:tania-brown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ingerman.com:katie-mccarthy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ingerman.com:brandon-jackmuff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ingerman.com:angela-biggs",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:ingerman.com:stephanie-eaves",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:ingerman.com:mike-hubble",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance & Capital Improvements"
+    },
+    {
+     "id": "web:ingerman.com:tim-tencer",
+     "reason": "label:not_target",
+     "detail": "Director of Pre-Construction Services"
+    },
+    {
+     "id": "web:ingerman.com:lorne-cragle",
+     "reason": "label:not_target",
+     "detail": "Property Controller"
+    },
+    {
+     "id": "web:ingerman.com:mary-alicegross",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ingerman.com:aaron-waltzer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ingerman.com:maureen-strong",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ingerman.com:kim-kumontishall",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ingerman.com:christina-stevenson",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ingerman.com:dorothy-hester",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ingerman.com:erica-boylan",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ingerman.com:ronen-ronniemitra",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ingerman.com:ACwAAAL_F5sB3LIgTnf5ChO8YL8UA3QFPhZhEGA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAA5h6gBWNF73P9HTGPOhGgo-ame5UbUnsw",
+     "reason": "label:company_mismatch",
+     "detail": "Ingerman Consulting, LLC"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAA5h6gBWNF73P9HTGPOhGgo-ame5UbUnsw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAABCZ1JYBeSIeEOEqZ0iLKJXZsDKZmn4hNEQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAErR3IB74HvCtKV11lJsvWkfPsmDWk_9x8",
+     "reason": "label:company_mismatch",
+     "detail": "VANOTECH"
+    },
+    {
+     "id": "li:ingerman.com:ACwAABc9wf4ByAk0Xh_JXIAsrd-XfzTbL0QlscM",
+     "reason": "label:company_mismatch",
+     "detail": "The Ingerman Group"
+    },
+    {
+     "id": "li:ingerman.com:ACwAABc9wf4ByAk0Xh_JXIAsrd-XfzTbL0QlscM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAIsa1kBOUSdh1NEmEhnEwStmTYgA3Fzv4A",
+     "reason": "label:company_mismatch",
+     "detail": "The Ingerman Group"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAIsa1kBOUSdh1NEmEhnEwStmTYgA3Fzv4A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAA7eQ-YBzeUv4iXFSfMIyKbrYYMV8pV_PJI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAA7prpMBv-LzBSM5-zRze2gPy69-MHWe61o",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAPFB1UBAHTvK7SAe-YCeZhZ7UKzHzkdWXE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAjxlNcBG-Yaf9KdLJykthX1a2J79nFFzm4",
+     "reason": "label:company_mismatch",
+     "detail": "The Ingerman Group"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAjxlNcBG-Yaf9KdLJykthX1a2J79nFFzm4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAABrt6kgB2Ip2EOjUw-YZBwHKeA8TKBh26eg",
+     "reason": "label:company_mismatch",
+     "detail": "Ingerman management co."
+    },
+    {
+     "id": "li:ingerman.com:ACwAABrt6kgB2Ip2EOjUw-YZBwHKeA8TKBh26eg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAEhDuqgBpqayj24Gsgjsbi3ucnHVW2Mw8dc",
+     "reason": "label:company_mismatch",
+     "detail": "Ingerman Management"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAEhDuqgBpqayj24Gsgjsbi3ucnHVW2Mw8dc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ingerman.com:ACwAAAheCicBkRdo-pIaXay2rEhboVvkviGm8gg",
+     "reason": "label:company_mismatch",
+     "detail": "fredi construction"
+    },
+    {
+     "id": "web:ingerman.com:joe-disalvo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ingerman.com:mary-french",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 37.804
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:ingerman.com:joe-disalvo",
+     "reason": "merge:duplicate",
+     "detail": "li:ingerman.com:ACwAAAL_F5sB3LIgTnf5ChO8YL8UA3QFPhZhEGA"
+    },
+    {
+     "id": "web:ingerman.com:brad-ingerman",
+     "reason": "merge:duplicate",
+     "detail": "li:ingerman.com:ACwAAAA5h6gBWNF73P9HTGPOhGgo-ame5UbUnsw"
+    },
+    {
+     "id": "web:ingerman.com:geoffrey-long",
+     "reason": "merge:duplicate",
+     "detail": "li:ingerman.com:ACwAAADBpZwBTtC_T0diBOTJIRxGbLYqGArj5mc"
+    },
+    {
+     "id": "web:ingerman.com:mark-blannard",
+     "reason": "merge:duplicate",
+     "detail": "li:ingerman.com:ACwAABc9wf4ByAk0Xh_JXIAsrd-XfzTbL0QlscM"
+    },
+    {
+     "id": "web:ingerman.com:david-holden",
+     "reason": "merge:duplicate",
+     "detail": "li:ingerman.com:ACwAAAIsa1kBOUSdh1NEmEhnEwStmTYgA3Fzv4A"
+    },
+    {
+     "id": "web:ingerman.com:mary-french",
+     "reason": "merge:duplicate",
+     "detail": "li:ingerman.com:ACwAAAnJyzwB_1gdiKHUm3-8u8s7n4Wx78tI8Cs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ingerman.com:ACwAAAA5h6gBWNF73P9HTGPOhGgo-ame5UbUnsw",
+     "reason": "merge:name_variant",
+     "detail": "Brad Ingerman (web:ingerman.com:brad-ingerman)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.085,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001369,
+  "total_usd": 0.0864,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0864,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 245.05,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.724,
+   "linkedin": 40.619,
+   "website": 165.856,
+   "extract": 0.046,
+   "label": 37.804,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-ingerman-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-ingerman-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0864,
+   "by_kind": {
+    "persona_profile": 0.085,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 23,
+    "distinct_rows": 23,
+    "batches": 1,
+    "answered": 23,
+    "retried": 0,
+    "usd": 0.00062,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ingerman.com",
+    "record_id": "70fad3a2-6c34-4dba-82bf-06b414dc5a8c",
+    "identity": {
+     "attio_name": "Ingerman",
+     "site_name": "Ingerman",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-ingerman-group",
+     "linkedin": "https://www.linkedin.com/company/the-ingerman-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/mrkpartners",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ingerman.com/about/team/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 12,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-ingerman-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

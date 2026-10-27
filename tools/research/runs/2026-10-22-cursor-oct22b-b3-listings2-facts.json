@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-22-cursor-oct22b-b3-listings2",
+ "generated_at": "2026-10-22T13:31:11Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+   "domain": "oakstpm.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; oakstpm.com points Current Listings at https://bzginternational.appfolio.com/listings/listings, which on 2026-10-22 showed 13 residential rentals including 4001 NE 21st Ave #203, Fort Lauderdale, at $1,950, available now. Zillow's price history for that condo has a latest Listed for rent row on 2026-08-18 ($1,995, MIAMI #A12071333) and a 2026-10-06 price change to $1,950. Days are 2026-10-22 minus 2026-08-18 = 65."
+  },
+  {
+   "scope": "account",
+   "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+   "domain": "oakstpm.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "4001 NE 21st Ave #203",
+   "source_url": "https://www.zillow.com/homes/4001-NE-21st-Ave-APT-203-Fort-Lauderdale,-FL-33308_rb/",
+   "evidence": "On the AppFolio feed linked from oakstpm.com (bzginternational.appfolio.com). Zillow rental matches the unit, 2 bed/1 bath, 775 sqft, and the $1,950 rent after the 2026-10-06 price change. The Zillow description matches the AppFolio listing, and an earlier row on the same Zillow page names BZG International, LLC. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2efd15d3-77f0-4425-bb1a-587b4e02c735",
+   "domain": "oakstpm.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "65",
+   "source_url": "https://www.zillow.com/homes/4001-NE-21st-Ave-APT-203-Fort-Lauderdale,-FL-33308_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-18"
+  }
+ ]
+}

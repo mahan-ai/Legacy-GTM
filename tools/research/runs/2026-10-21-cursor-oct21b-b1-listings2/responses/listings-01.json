@@ -1,0 +1,61 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+      "domain": "houseinorderpm.com",
+      "name": "House in Order Property Management",
+      "listing_model": "per-address",
+      "live_listings": 28,
+      "feed_url": "https://houseinorderpm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "305 8th Ave E Unit 201",
+        "address_full": "305 8th Ave E, Unit 201, Hendersonville, NC 28792",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/305-8th-Ave-E-201-Hendersonville,-NC-28792_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Live on the House in Order AppFolio feed as a studio at $1,075 titled Move In Ready Studio Apartment. Zillow's rental page for Unit 201 in Hendersonville is the same studio, now $1,075 after an 8/19/2026 Listed for rent at $1,145."
+      },
+      "evidence": "The AppFolio feed had 28 residential listings on 2026-10-21 (7 office spaces at 802 Fairview Rd and 2009 Asheville Highway excluded). Zillow price history for 305 8th Ave E Unit 201 shows the latest Listed for rent on 2026-08-19; 2026-10-21 minus that date is 63 days, and the $1,075 price matches the feed.",
+      "unknowns": "No Zillow rental price history for 1037 Riverside Dr, Woodfin; 187A Weston Rd, Arden; or 200 Cowan St Unit 116, Rutherfordton. Zillow did not print the firm name on the Unit 201 page."
+    },
+    {
+      "account_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+      "domain": "keyrenterwestseattle.com",
+      "name": "Keyrenter West Seattle",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://keyrenter094.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "924 S 226th Pl",
+        "address_full": "924 S 226th Pl, Des Moines, WA 98198",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-24",
+        "source_url": "https://www.zillow.com/homes/924-S-226th-Pl-Des-Moines,-WA-98198_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Keyrenter West Seattle AppFolio feed at $3,495, and the Zillow rental page for that Des Moines address names Keyrenter and shows the same $3,495 after the 10/9/2026 price change."
+      },
+      "evidence": "Keyrenter094 AppFolio showed 20 residential listings on 2026-10-21. Zillow price history for 924 S 226th Pl, Des Moines, WA 98198 has the latest Listed for rent on 2026-08-24; 2026-10-21 minus that date is 58 days.",
+      "unknowns": "No Zillow rental price history for 931 N 104th St units, 10343 Midvale Ave Unit 1, or 10201 and 10203 17th Ave SW. Not used because they are 70 or more days: 4011 48th Ave SW latest Listed for rent 2026-07-31 (82 days), 10405 47th Ave SW listed 2026-07-08 (105 days), and 1410 E Pine St Unit W208 listed 2026-06-19 (124 days)."
+    },
+    {
+      "account_id": "0ced5443-5fcf-41ff-888e-5ffbe75cb45c",
+      "domain": "algonquin-properties.com",
+      "name": "Algonquin Property Management",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://www.har.com/algonquin-properties/office_listings_NTREIS-ALGQ01C",
+      "category": "none",
+      "listing": null,
+      "evidence": "algonquin-properties.com redirects to algonquin-pm.com, which has no rentals page. The firm's HAR office (NTREIS-ALGQ01C, Allen, TX) showed 4 active for-lease homes on 2026-10-21. MLS list dates put three of them past 70 days: 828 W Gandy St listed 2026-06-06 (137 days), 7812 Pleasant Valley Trl listed 2026-06-13 (130 days), and 9524 Military Pkwy #8002 listed 2026-06-22 (121 days).",
+      "unknowns": "No MLS list date for 916 Hawthorne Dr, Allen, TX 75002, which HAR still shows active at $1,950, brokered by Algonquin Properties. Homefinder's availability date is 2026-06-19 and a REMAX page is timestamped 2026-06-22; those were not used as a list date, and the home was not named because it was not shown to be under 70 days. Zillow had no rental price history for these addresses. Compass shows 7812 Pleasant Valley Trl as Pending since 2026-07-06."
+    }
+  ]
+}

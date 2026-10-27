@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "4511de4a-4e99-4cc1-bfae-e7ef3e50c6f1",
+      "domain": "ackermanngroup.com",
+      "name": "Ackermann Group",
+      "listing_model": "apartment-community",
+      "live_listings": 18,
+      "feed_url": "https://ackermanngroup.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 340 at Altura Apartments",
+        "address_full": "8650 Governors Hill Dr, Cincinnati, OH 45249",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/altura-apartments-cincinnati-oh/g7glkby/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Ackermann Group's portfolio page lists Altura Apartments at 8650 Governors Hill Dr, Cincinnati, as a 201-unit redevelopment. Apartments.com shows Milan studio unit 340 at that address available now at $1,398."
+      },
+      "evidence": "Apartments.com for Altura (fetched 2026-10-22) shows unit 340, a Milan studio, available now, and at least 18 units marked available now in the page excerpt. Ackermann's own portfolio does not list unit numbers.",
+      "unknowns": "Apartments.com does not name Ackermann as the manager. No Zillow listed-for-rent date was pulled; this is an apartment-community floor plan, so days are not used."
+    },
+    {
+      "account_id": "8775d344-b9aa-432b-b4ae-ff1be82ec036",
+      "domain": "bldg.com",
+      "name": "BLDG Management Co. Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://bldg.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt 39E at The Summit",
+        "address_full": "222 E 44th St Apt 39E, New York, NY 10017",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://dwellsy.com/company/77203/bldg/1907369/summit",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Dwellsy lists The Summit at 222 E 44th St as managed by BLDG and shows Apt 39E for rent at $14,850. bldg.com describes BLDG Management Co. Inc. as a NYC residential and commercial owner-manager; the homepage itself is behind a Cloudflare challenge."
+      },
+      "evidence": "Dwellsy (fetched 2026-10-22) says 6 available units at The Summit, managed by BLDG, including Apt 39E (2 bed, about 1 week old), Apt 40L, and Apt 40H. Those ages are under 30 days and are not a Zillow listed-for-rent date.",
+      "unknowns": "bldg.com could not be read (Cloudflare 403), so the unit was not confirmed on the firm's own site. The firm also owns retail, industrial, and office; the open residential inventory found is apartments in buildings. Dwellsy's '1 week old' label was not used as a days figure."
+    },
+    {
+      "account_id": "a36fc8c9-4c38-42a5-b8f8-0fd0d8d33ce6",
+      "domain": "engelrealty.com",
+      "name": "Engel Realty Company, LLC",
+      "listing_model": "mixed",
+      "live_listings": 4,
+      "feed_url": "https://www.engelrealty.com/property/iron-city-lofts/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1F at Iron City Lofts",
+        "address_full": "2725 4th Avenue South, Birmingham, AL 35233",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/al/birmingham/iron-city-lofts/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Engel Realty's Iron City Lofts page lists 2725 4th Avenue South, Birmingham, AL 35233 under Managed and Multi-family. RentCafe shows unit 1F (1 bed, plan B) available now."
+      },
+      "evidence": "RentCafe for Iron City Lofts, updated today, shows unit 1F available now plus units 1C, 1E, and 1G available now. Engel's property page tags the same address as a managed multifamily asset. This is an apartment community, so no per-unit days were used.",
+      "unknowns": "RentCafe's fetched text does not print the Engel name. ironcitylofts.com returned 403. Other Engel communities (Arlo, Collins Mill) were not unit-counted."
+    },
+    {
+      "account_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+      "domain": "lbcboston.com",
+      "name": "LBC Boston",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.lbcboston.com/properties_type/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 519 at Nova Quincy",
+        "address_full": "1500 Hancock St, Quincy, MA 02169",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/quincy-ma/nova-quincy/CkGLsB/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "LBC Boston's residential properties page lists Nova Quincy at 1500 Hancock Street, Quincy. Zillow's Nova Quincy building page shows unit 519, a studio, available now at $2,150."
+      },
+      "evidence": "Zillow's Nova Quincy page (fetched 2026-10-22) lists 10 units, including studios 519, 721, and 510 available now. LBC's site lists the same address as a residential property. No per-unit listed-for-rent date was used.",
+      "unknowns": "Neither novaquincy.com nor the Zillow building page names LBC Boston as the manager. A third-party manager was not ruled out."
+    },
+    {
+      "account_id": "f7069dbc-f81c-4924-9e88-43c219fcc5af",
+      "domain": "saturdayproperties.com",
+      "name": "Saturday Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://saturdayproperties.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Mill District City Club Apartments",
+        "address_full": "225 Portland Ave, Minneapolis, MN 55401",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/saturday-properties/pnpdswt/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Apartments.com's Saturday Properties portfolio (11 communities) lists Mill District City Club Apartments at 225 Portland Ave, Minneapolis, as a 1-bed at $1,815. saturdayproperties.com is the firm's site; its properties page did not load over curl."
+      },
+      "evidence": "The Apartments.com company page fetched 2026-10-22 also shows rents at Revelry (Madison), Southsider (Minneapolis), and Esox House (Saint Paul). No unit number or listed date was on that page, so the open thing named is the 1-bed floor plan.",
+      "unknowns": "saturdayproperties.com returned no HTML from this environment, so the 1-bed was not rechecked on the firm's own domain. No Zillow listed-for-rent date."
+    }
+  ]
+}

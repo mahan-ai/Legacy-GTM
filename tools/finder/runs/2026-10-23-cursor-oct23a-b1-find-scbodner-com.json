@@ -1,0 +1,293 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-scbodner-com",
+ "label": "cursor-oct23a-b1-find-scbodner-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:01:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.151
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.429
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:scbodner.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 33.806
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:scbodner.com:ACwAABY9zqsB_sqJovJ40gnxKGSOc9ObvO31GXU",
+     "reason": "label:title_noise",
+     "detail": "Senior Talent Acquisition Partner & HR Generalist "
+    },
+    {
+     "id": "web:scbodner.com:austin-bodner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:scbodner.com:brenda-wagoner",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:scbodner.com:eve-branigan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:scbodner.com:maddie-bloss",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing and Communication"
+    },
+    {
+     "id": "web:scbodner.com:michelle-pendley",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Property Management"
+    },
+    {
+     "id": "web:scbodner.com:molly-marra",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scbodner.com:ACwAACdnEfcBs0xfZkYD2SGjZP99cVM3go65xY8",
+     "reason": "label:company_mismatch",
+     "detail": "SCBodner company"
+    },
+    {
+     "id": "li:scbodner.com:ACwAACdnEfcBs0xfZkYD2SGjZP99cVM3go65xY8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.83
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:scbodner.com:michael-garvey",
+     "reason": "merge:duplicate",
+     "detail": "li:scbodner.com:ACwAAAOqwToBsrDHefrHtwp3HsFkE177qtWNzuA"
+    },
+    {
+     "id": "web:scbodner.com:steven-bodner",
+     "reason": "merge:duplicate",
+     "detail": "li:scbodner.com:ACwAAANpI7ABCVhKIgEaxbnYa_WJgab7Tsf3oe4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scbodner.com:ACwAAANpI7ABCVhKIgEaxbnYa_WJgab7Tsf3oe4",
+     "reason": "merge:name_variant",
+     "detail": "Steven Bodner (web:scbodner.com:steven-bodner)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000767,
+  "total_usd": 0.0378,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0378,
+  "usd_per_person": 0.0126
+ },
+ "timings": {
+  "total_seconds": 68.23,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.151,
+   "linkedin": 23.429,
+   "website": 33.806,
+   "extract": 0.014,
+   "label": 10.83,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-scbodner-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-scbodner-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0378,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000183,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "scbodner.com",
+    "record_id": "0cbac2f8-ef3e-413d-870f-f9553f50d2e1",
+    "identity": {
+     "attio_name": "Sc Bodner Company",
+     "site_name": "SC Bodner Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sc-bodner-company",
+     "linkedin": "https://www.linkedin.com/company/sc-bodner-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.scbodner.com/about-us.aspx"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-scbodner-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

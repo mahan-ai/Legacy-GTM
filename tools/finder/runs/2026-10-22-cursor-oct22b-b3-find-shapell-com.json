@@ -1,0 +1,442 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-find-shapell-com",
+ "label": "cursor-oct22b-b3-find-shapell-com",
+ "started": "2026-10-22T12:30:00Z",
+ "ended": "2026-10-22T12:31:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.156
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 48.215
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:shapell.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 34.571
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.081
+  },
+  {
+   "name": "label",
+   "arrived": 51,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:shapell.com:ACwAAACTahEBVoU5CoLlVSICWMpPJdcQDFw3XT8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Commercial"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAThMaABEY2eLZK_wjjbvwH1IBKT2RhZsPI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:shapell.com:ACwAAB0M6s8BkpDu9Iy875wkDjdKp8p1L1Qcgk8",
+     "reason": "label:not_target",
+     "detail": "Vice President, Corporate Controller"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAFJ-vIBymeZeYCH1vKSuj7qCICMAmPH4bo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager / Northern California"
+    },
+    {
+     "id": "li:shapell.com:ACwAAABKUgwB-UyHV8MLiX1penOenMDYNaAoZNI",
+     "reason": "label:not_target",
+     "detail": "VP of Technology"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAGha_wBXsA5J1bZur2RfqvgaEgcBw9zp1Y",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAS8x3gBS4WO3C1lm8Hmdtf6P9e24lzGFYY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development and Acquisitions"
+    },
+    {
+     "id": "li:shapell.com:ACwAAALk70oBQme8bTXwRiHzBW91N7ydkCbs6Kg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Commercial"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAFAbAQBlXvbAIfuvejz1hXxyQDtYm-UkaQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "li:shapell.com:ACwAADalPEMBx_I0u6DVjcP8tynXZBGuK1q5jLo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAHd_ucBFZdS_TW83sou1tXls9Wp81wGlS0",
+     "reason": "label:not_target",
+     "detail": "VP; Director of Construction"
+    },
+    {
+     "id": "li:shapell.com:ACwAAFGkp_0BYnPR8jywfJzKOhDjidnYfqW8b74",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:shapell.com:ACwAAC8yRNQBSUdxhhHoGzvT-_iqe6FkLjAQea0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAFsEN8BeX8mCvKtXptBoAbjo39F7msjdjk",
+     "reason": "label:not_target",
+     "detail": "Vice President Sales & Marketing"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAtWadQBqu9WBOnRXKN4kFSSOeOhh5PZFz0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:shapell.com:ACwAAAi6GSkBDN9vAFy4wEGKALkCOYH46YCeVdQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:shapell.com:ACwAAA_0gh4BIjh5p33Xgi2JB9A5m6x3e4BhVFc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:shapell.com:ACwAAA8v3FwBV1uKh_QVRBoQKLjuq2a8DaPxTnk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:benjamin-gemperle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:eileen-chang",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "web:shapell.com:konstantin-glater",
+     "reason": "label:not_target",
+     "detail": "Vice President, Corporate Controller"
+    },
+    {
+     "id": "web:shapell.com:randall-mckillop",
+     "reason": "label:not_target",
+     "detail": "Vice President, Technology"
+    },
+    {
+     "id": "web:shapell.com:peter-houck",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Commercial"
+    },
+    {
+     "id": "web:shapell.com:callie-paranick",
+     "reason": "label:not_target",
+     "detail": "Vice President, Portfolio Manager"
+    },
+    {
+     "id": "web:shapell.com:john-love",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development and Acquisitions"
+    },
+    {
+     "id": "web:shapell.com:adrian-taghdiri",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Development and Acquistions"
+    },
+    {
+     "id": "web:shapell.com:michael-pynn",
+     "reason": "label:not_target",
+     "detail": "Director, Property Management"
+    },
+    {
+     "id": "web:shapell.com:racheal-tracy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:sid-paul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:jody-piccinino",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:shapell.com:taylor-glieden",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development and Acquistions"
+    },
+    {
+     "id": "web:shapell.com:andrew-persons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:debbie-blaine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:johnpaul-loseto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shapell.com:walter-huertas",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:shapell.com:ACwAAAi6GSkBDN9vAFy4wEGKALkCOYH46YCeVdQ",
+     "reason": "label:company_mismatch",
+     "detail": "Shapell Industries, Inc."
+    },
+    {
+     "id": "li:shapell.com:ACwAAA_0gh4BIjh5p33Xgi2JB9A5m6x3e4BhVFc",
+     "reason": "label:company_mismatch",
+     "detail": "Shapell Industries, Inc."
+    },
+    {
+     "id": "li:shapell.com:ACwAAA8v3FwBV1uKh_QVRBoQKLjuq2a8DaPxTnk",
+     "reason": "label:company_mismatch",
+     "detail": "Shapell Industries, Inc."
+    }
+   ],
+   "seconds": 31.816
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:shapell.com:jon-sasaki",
+     "reason": "merge:duplicate",
+     "detail": "li:shapell.com:ACwAAADt-dMBQK5yd5FbeoEqctnNR3Zuvlh1cCc"
+    },
+    {
+     "id": "web:shapell.com:beau-may",
+     "reason": "merge:duplicate",
+     "detail": "li:shapell.com:ACwAAAGQO40BFk-W-6YlCGAvfDWl8KYHJQhIcCI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:shapell.com:ACwAAADt-dMBQK5yd5FbeoEqctnNR3Zuvlh1cCc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADt-dMBQK5yd5FbeoEqctnNR3Zuvlh1cCc -> https://www.linkedin.com/in/jonsasaki"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0975,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001174,
+  "total_usd": 0.0987,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0987,
+  "usd_per_person": 0.007
+ },
+ "timings": {
+  "total_seconds": 114.84,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.156,
+   "linkedin": 48.215,
+   "website": 34.571,
+   "extract": 0.081,
+   "label": 31.816,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-shapell-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-shapell-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0987,
+   "by_kind": {
+    "persona_profile": 0.0975,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.0005,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "shapell.com",
+    "record_id": "55c69f65-3ea6-4dd2-b637-c5ef9ae5b2fd",
+    "identity": {
+     "attio_name": "Shapell Properties, Inc",
+     "site_name": "Shapell Properties, Inc",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/shapell-industries-inc.",
+     "linkedin": "https://www.linkedin.com/company/shapell-industries-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/shapell-properties-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 31
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://shapell.com/who-we-are/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 11,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-shapell-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

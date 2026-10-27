@@ -72,7 +72,8 @@ flowchart TD
    - run `round.py next`, which advances everything it can, waits up to 9 minutes, and
      prints the pending tasks
    - launch one Cursor subagent per task, in parallel (`.cursor/agents/batch-*.md`,
-     `model: inherit`, so it stays in the Grok pool)
+     pinned to `model: grok-4.7[fast=false]`: standard-tier Grok in the Grok pool, half
+     the Fast rate that `inherit` billed; 2026-10-24 cost research)
    - run `round.py next` again, and repeat until it prints DONE
 
    It never decides what comes next. `round.py` checks every response file and re-issues
@@ -310,3 +311,18 @@ no credit alarms.
 - Luka's 6 lookup rounds + final
 - the model
 - the per-person research steps
+
+## v3.2 cost cut (2026-10-24)
+
+**Why.** A full round cost about $80 of Cursor usage ($0.81 per person sent), and the
+weekly pool ran out. Evidence: `context/research/cursor-cost-research-2026-10-24.md`;
+plan: `context/research/cursor-cost-plan-2026-10-24.md`. Each change is its own commit:
+
+| Change | Where | Off switch (old value) |
+|---|---|---|
+| F1: the 5 batch subagents pinned to standard-tier Grok 4.7 (`inherit` ran them on Fast, 2x). Speed risk: standard is slower than Fast | `.cursor/agents/batch-*.md` `model: grok-4.7[fast=false]` | `sed -i '' 's/^model: grok-4.7\[fast=false\]$/model: inherit/' .cursor/agents/batch-*.md` (or `git revert` the F1 commit) |
+| F2: listings page text cut, not calls: search highlights first, fetch only feed + listing pages, at most 6,000 characters per URL, never the same URL twice; call allowance 12 per firm (above the measured 1.8-8.7) | `tools/research/listings.py` `EXA_BUDGET`, `PAGE_CHARS`, `LEAN`; `.cursor/agents/batch-listings.md` | `LISTINGS_LEAN=0` (and `LISTINGS_EXA_BUDGET=6`, the 10-23 prompt) |
+| F2: at most 5 firms (one prompt) per listings subagent; a listings wave may run up to 12 subagents so a 4-batch round stays at 1-2 listings waves | `round.py` `LISTINGS_FIRMS_PER_JOB`, `LISTINGS_MAX_JOBS` | `LISTINGS_FIRMS_PER_JOB=0` (one job per batch at `--max-jobs`) |
+| F3: the first listings task also covers every account on the p2 contact list, so the straggler second listings wave (1-4 firms per batch, every round 10-14..10-22) goes; the final coverage check and `listings2` stay as the safety net | `batch.py` `first_listings_accounts`, `LISTINGS_COVER_CONTACT` | `LISTINGS_COVER_CONTACT=0` |
+| F4: Grok's round status routine stops at `WAITING FOR APPROVAL` / `DISPATCHED` / `STOPPED` and never posts "nothing changed"; Luka's message rules (decision or finished/failed step only, one plain sentence + recommended answer, 3-line finished round, approval package in full) | `prompt-for-grok-round.md` §0, §3, §6, §7 | `git revert` the F4 commit |
+| F5: `cursor_cost.py`: the round scorecard (cost per phase and per person sent, speed, output) and `--baseline` with Luka's bar | `cursor_cost.py`, `test_cursor_cost.py`, README "Measuring a round's Cursor cost" | read-only; nothing to switch |

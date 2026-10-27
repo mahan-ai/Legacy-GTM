@@ -1,0 +1,108 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22b-b4-openers-openers-prepare",
+ "label": "cursor-oct22b-b4-openers-openers-prepare",
+ "started": "2026-10-22T13:27:09Z",
+ "ended": "2026-10-22T13:27:09Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 37,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "a80b39de-b8a8-4485-95a2-55c25d90eb40",
+     "reason": "openers:held",
+     "detail": "row 2 (saturdayproperties.com): pick is held"
+    },
+    {
+     "id": "ce7262f5-8add-4d75-9cb0-ea3919b2aa6c",
+     "reason": "openers:held",
+     "detail": "row 3 (beverlyhillspropertymanagementinc.com): pick is held"
+    },
+    {
+     "id": "306ff832-36be-4745-ba5a-17382d9d9f6e",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (bldg.com): lane content"
+    },
+    {
+     "id": "35e89a7d-3b9a-4ec9-ac5b-b5b5e1e9c23e",
+     "reason": "openers:not_sales",
+     "detail": "row 9 (lvpmllc.com): lane content"
+    },
+    {
+     "id": "81654d2c-7941-4bb7-88f1-0f7207c8517c",
+     "reason": "openers:not_sales",
+     "detail": "row 13 (bldg.com): lane content"
+    },
+    {
+     "id": "234cd109-4ee2-4ee5-8965-8a9adc1b9819",
+     "reason": "openers:not_sales",
+     "detail": "row 17 (mshapirorealestate.com): lane content"
+    },
+    {
+     "id": "6bd70000-1dde-400c-bd87-b50ad94220d1",
+     "reason": "openers:not_sales",
+     "detail": "row 19 (engelrealty.com): lane content"
+    },
+    {
+     "id": "96a26b6d-fb38-4c2c-9fb8-512db7a7db14",
+     "reason": "openers:held",
+     "detail": "row 21 (timeequities.com): pick is held"
+    },
+    {
+     "id": "3f0ea0e4-136e-4692-837c-f17eda298eec",
+     "reason": "openers:held",
+     "detail": "row 22 (ackermanngroup.com): pick is held"
+    },
+    {
+     "id": "02f6901d-8463-44db-8824-8e44cd6cdc52",
+     "reason": "openers:not_sales",
+     "detail": "row 24 (rbrealtygrp.com): lane content"
+    },
+    {
+     "id": "11026ce8-6477-44dd-8da8-9ff8f53a4ff3",
+     "reason": "openers:held",
+     "detail": "row 25 (bldg.com): pick is held"
+    },
+    {
+     "id": "5c513fd8-9635-4bdd-95d5-025e4b5c3797",
+     "reason": "openers:not_sales",
+     "detail": "row 26 (mshapirorealestate.com): lane content"
+    },
+    {
+     "id": "8ec53f4b-5c38-4eac-ac41-c8cb6f762632",
+     "reason": "openers:held",
+     "detail": "row 27 (spprop.com): pick is held"
+    },
+    {
+     "id": "7b6b6732-8ced-4c5a-b44e-5f0277a78416",
+     "reason": "openers:held",
+     "detail": "row 34 (mshapirorealestate.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.004,
+  "by_stage": {
+   "openers": 0.004
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-22-cursor-oct22b-b4-openers",
+  "today": "2026-10-22",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct22b-b4-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-openers/prompts/openers-01.md",
+   "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-openers/prompts/openers-02.md",
+   "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-openers/prompts/openers-03.md"
+  ]
+ }
+}

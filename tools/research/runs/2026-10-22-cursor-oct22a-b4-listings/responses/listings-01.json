@@ -1,0 +1,85 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "295b60a2-39ac-4a97-a767-3cd4953eec0c",
+      "domain": "flcpg.com",
+      "name": "Coastal Property Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "flcpg.com is Coastal Property Group, a Naples community-association manager. The site and sitemap cover about, management services, financial services, insights, and contact only; no rental feed or available homes.",
+      "unknowns": "No AppFolio, Buildium, or other public rental portal tied to this domain."
+    },
+    {
+      "account_id": "29bbe5db-1abd-48bf-b70a-64148919bde1",
+      "domain": "boardwalkonline.com",
+      "name": "Boardwalk Investment Group, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Boardwalk Investment Group, Inc. (317 Lennon Lane, Walnut Creek, CA, 925-937-4378) describes management and leasing on boardwalkonline.com and has no available-rentals page. boardwalk.appfolio.com is a Utah firm (801-748-1044); boardwalkinvestments.appfolio.com is leasing@boardwalkrents.com in San Bruno.",
+      "unknowns": "boardwalkig.appfolio.com/listings returned no vacancies and showed no Walnut Creek phone or address, so it was not attributed."
+    },
+    {
+      "account_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+      "domain": "llpmseattle.com",
+      "name": "Leschi Lakeside Property Management",
+      "listing_model": "mixed",
+      "live_listings": 9,
+      "feed_url": "https://leschilakeside.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "921 1st Avenue West",
+        "address_full": "921 1st Avenue West #201, Seattle, WA 98119",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/921-1st-Ave-W-APT-201-Seattle,-WA-98119_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On leschilakeside.appfolio.com/listings today as 921 1st Avenue West APT 201, Seattle, $1,745, 1 bed, available now. Zillow price history lists it for rent on 2026-08-26 at $1,745, and the copy matches their other units (utility fee by occupant, no pets)."
+      },
+      "evidence": "Latest Listed for rent row is 2026-08-26, which is 57 days before 2026-10-22. Younger dated units include 500 W Mercer St APT 306 listed 2026-09-04 (48 days) and APT 205 listed 2026-09-16 (36 days).",
+      "unknowns": "1732 18th Ave unit M and 3300 Union St unit 110 had no matching Zillow rental page. 607 W Galer APT 9, 18 Galer APT 301, and 705 N 50th APT 106 were listed in October 2026."
+    },
+    {
+      "account_id": "2a6b8c26-3570-4768-a3db-19e4b169e42c",
+      "domain": "braddockrealtycorp.com",
+      "name": "Braddock Realty Corp.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://search.braddockrealtycorp.com/i/newest-listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Braddock Realty Corp. (301 S Church St, Rocky Mount, NC) markets commercial property management. Newest listings are 17 active sale-priced properties (for example 2440 N Church Street at $1,650,000), not residential rentals. braddock.twa.rentmanager.com is a tenant login.",
+      "unknowns": "No residential rental feed found on the site or Rent Manager portal."
+    },
+    {
+      "account_id": "2aa31beb-74c9-4e51-b594-9e5c77d55780",
+      "domain": "pm-bydesign.com",
+      "name": "Property Management by Design",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://pm-bydesign.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "3204 Northwest Greenwood Street",
+        "address_full": "3204 Northwest Greenwood Street #1, Ankeny, IA 50023",
+        "days": 52,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-31",
+        "source_url": "https://www.zillow.com/homes/3204-NW-Greenwood-St-1-Ankeny,-IA-50023_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium feed pm-bydesign.managebuilding.com lists 3204 Northwest Greenwood Street - 1, Ankeny, at $1,900, 3 bed / 2.5 bath. Zillow's rental page is that unit in Ankeny and the description matches the Buildium text; listed for rent 2026-08-31 at $1,900."
+      },
+      "evidence": "2026-10-22 minus 2026-08-31 is 52 days. 1967 South Warrior Lane was listed for rent 2026-09-17 (35 days). 720 Southeast Drumlin Drive was listed 2026-10-02 (20 days). 8580 Rock Drive was listed 2026-05-30 (145 days) and was not used.",
+      "unknowns": "None on the four live Buildium rentals."
+    }
+  ]
+}

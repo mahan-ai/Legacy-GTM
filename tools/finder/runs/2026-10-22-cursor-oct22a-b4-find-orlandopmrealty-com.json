@@ -1,0 +1,270 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b4-find-orlandopmrealty-com",
+ "label": "cursor-oct22a-b4-find-orlandopmrealty-com",
+ "started": "2026-10-22T07:29:00Z",
+ "ended": "2026-10-22T07:29:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.315
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:orlandopmrealty.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:orlandopmrealty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 11.641
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.289
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "xr:orlandopmrealty.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Leo / Broker / Owner"
+    },
+    {
+     "id": "xr:orlandopmrealty.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Ricardo / Property Manager / Realtor\u00ae"
+    },
+    {
+     "id": "xr:orlandopmrealty.com:5",
+     "reason": "extract:duplicate",
+     "detail": "Fred Mansfield / Property Manager / Realtor\u00ae"
+    },
+    {
+     "id": "xr:orlandopmrealty.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Brian / Maintenance"
+    },
+    {
+     "id": "xr:orlandopmrealty.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Megan / Bookkeeper"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:orlandopmrealty.com:fred-mansfield",
+     "reason": "label:not_target",
+     "detail": "Property Manager/Realtor\u00ae"
+    },
+    {
+     "id": "web:orlandopmrealty.com:liz-diaz",
+     "reason": "label:not_target",
+     "detail": "Property Manager / Lic Real Estate Agent"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000633,
+  "total_usd": 0.0101,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0101,
+  "usd_per_person": 0.0101
+ },
+ "timings": {
+  "total_seconds": 50.253,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.315,
+   "linkedin": 11.641,
+   "website": 38.289,
+   "extract": 0.005,
+   "label": 0.003,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-orlandopmrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-orlandopmrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0101,
+   "by_kind": {
+    "persona_profile": 0.0025,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "orlandopmrealty.com",
+    "record_id": "2ada0e15-2cf4-4422-893d-59505d9ba0d8",
+    "identity": {
+     "attio_name": "Orlando Property Management Realty",
+     "site_name": "Orlando PM Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/orlando-property-management-realty",
+     "linkedin": "https://www.linkedin.com/company/orlando-property-management-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.orlandopmrealty.com/team/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

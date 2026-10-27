@@ -1,0 +1,726 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-20-cursor-oct20a-b1-openers",
+ "label": "cursor-oct20a-b1-openers",
+ "started": "2026-10-20T09:33:00Z",
+ "today": "2026-10-20",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct20a-b1-final-plan.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-20-cursor-oct20a-b1-listings-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "0f22027b-0dff-4a0f-bff4-b7a02725785b": {
+   "record_id": "0f22027b-0dff-4a0f-bff4-b7a02725785b",
+   "account_id": "882623c6-4c29-462c-833a-50c60e35b4fc",
+   "first_name": "Brent",
+   "job_title": "Owner / Project Manager",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sagedoor.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1206 W Maple Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "882623c6-4c29-462c-833a-50c60e35b4fc",
+     "domain": "sagedoor.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1206 W Maple Ave, Independence, MO 64050 shows the latest Listed for rent on 9/3/2026; today 2026-10-20 minus that date is 47 days. 205 NE Dogwood Street Unit D is tied at 9/3/2026. 630 N Pleasant Street Unit 2 was listed 8/4/2026 (77 days) and 11513 Richmond Ave was listed 5/27/2026, so both are past 70 days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "882623c6-4c29-462c-833a-50c60e35b4fc",
+     "domain": "sagedoor.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "1206 W Maple Ave",
+     "source_url": "https://www.zillow.com/homes/1206-W-Maple-Ave-Independence,-MO-64050_rb/",
+     "evidence": "sagedoor.appfolio.com lists Kansas City-metro homes for Sage Door (Blue Springs, 816-609-7000). The live card is 1206 W Maple Ave Unit 2, Independence, MO 64050 at $749. The Zillow rental page for that address names Sage Door Property Management and shows the same unit and the $749 rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "882623c6-4c29-462c-833a-50c60e35b4fc",
+     "domain": "sagedoor.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/1206-W-Maple-Ave-Independence,-MO-64050_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-20 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "8",
+    "9",
+    "03",
+    "09",
+    "10",
+    "20",
+    "27",
+    "47",
+    "70",
+    "77",
+    "205",
+    "609",
+    "630",
+    "749",
+    "816",
+    "1206",
+    "2026",
+    "7000",
+    "11513",
+    "64050"
+   ],
+   "body": ""
+  },
+  "13e63c47-905a-4e3e-afb9-156926cad0ee": {
+   "record_id": "13e63c47-905a-4e3e-afb9-156926cad0ee",
+   "account_id": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e",
+   "first_name": "Kelly",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "ultimateproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "10814 W Saratoga Cir",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e",
+     "domain": "ultimateproperties.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rentvine feed at ultimateproperties.com/peoria-homes-for-rent showed 49 single-family rentals on 2026-10-20, including 10814 West Saratoga Circle, Sun City, AZ 85351 at $1,595. Zillow's latest Listed for rent row is 8/18/2026 at $1,825, then price changes on 10/1, 10/2, and 10/13/2026 down to $1,595. 2026-10-20 minus 2026-08-18 is 63 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e",
+     "domain": "ultimateproperties.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "10814 W Saratoga Cir",
+     "source_url": "https://www.zillow.com/homes/10814-W-Saratoga-Cir-Sun-City,-AZ-85351_rb/",
+     "evidence": "On the Ultimate Properties Rentvine feed today at $1,595; Zillow price history shows the latest Listed for rent on 8/18/2026 and the current rent is $1,595. City on the Zillow page is Sun City, ZIP 85351. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e",
+     "domain": "ultimateproperties.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/10814-W-Saratoga-Cir-Sun-City,-AZ-85351_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-20 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "08",
+    "10",
+    "13",
+    "18",
+    "20",
+    "49",
+    "63",
+    "595",
+    "825",
+    "2026",
+    "10814",
+    "85351"
+   ],
+   "body": ""
+  },
+  "d9f70ee6-ae91-452a-87bb-03a5db219ca7": {
+   "record_id": "d9f70ee6-ae91-452a-87bb-03a5db219ca7",
+   "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+   "first_name": "Kevin",
+   "job_title": "Marketing & Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "newmanprops.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "346 Union Street #7",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+     "domain": "newmanprops.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; newmanprops.appfolio.com/listings had 16 residential units on 2026-10-20, including 346 Union Street #7, Rockland, MA 02370 at $1,795. Zillow's latest Listed for rent is 10/1/2026 at $1,795. 2026-10-20 minus 2026-10-01 is 19 days, under the 30-day floor. 6 S Water St #1, Onset, was listed the same day at $1,675."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+     "domain": "newmanprops.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "346 Union Street #7",
+     "source_url": "https://www.zillow.com/homes/346-Union-St-APT-7-Rockland,-MA-02370_rb/",
+     "evidence": "AppFolio listing text matches the Zillow description (studio, Rice Building, $1,795, available December 1). City on the Zillow page is Rockland, ZIP 02370. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "7",
+    "01",
+    "10",
+    "16",
+    "19",
+    "20",
+    "30",
+    "346",
+    "675",
+    "795",
+    "2026",
+    "02370"
+   ],
+   "body": ""
+  },
+  "1853f619-f6b9-42ae-974e-c5ea7f184a02": {
+   "record_id": "1853f619-f6b9-42ae-974e-c5ea7f184a02",
+   "account_id": "8fe5a107-ed9a-4f76-8ed3-b1c38db859e7",
+   "first_name": "Joni",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "rylanrealtygroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "25 E Pearl St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8fe5a107-ed9a-4f76-8ed3-b1c38db859e7",
+     "domain": "rylanrealtygroup.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Buildium showed 14 Toledo-area residential rentals on 2026-10-20, including 25 E Pearl St at $1,025. Zillow's latest Listed for rent is 9/1/2026 at $1,025. 2026-10-20 minus 2026-09-01 is 49 days. Older feed homes were past 70 days: 1408 Roosevelt Ave listed 8/4/2026 (77 days), 2465 Lawton Ave listed 7/30/2026, 2104 N 14th St listed 7/6/2026, and 1122 Pinewood Ave listed 5/12/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8fe5a107-ed9a-4f76-8ed3-b1c38db859e7",
+     "domain": "rylanrealtygroup.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "25 E Pearl St",
+     "source_url": "https://www.zillow.com/homes/25-E-Pearl-St-Toledo,-OH-43608_rb/",
+     "evidence": "Buildium card and Zillow description match (2 bed, 1 bath, $1,025, attic room, North End). City on the Zillow page is Toledo, ZIP 43608. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8fe5a107-ed9a-4f76-8ed3-b1c38db859e7",
+     "domain": "rylanrealtygroup.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_days",
+     "value": "49",
+     "source_url": "https://www.zillow.com/homes/25-E-Pearl-St-Toledo,-OH-43608_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-20 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "01",
+    "09",
+    "10",
+    "12",
+    "14",
+    "20",
+    "25",
+    "30",
+    "49",
+    "70",
+    "77",
+    "025",
+    "1122",
+    "1408",
+    "2026",
+    "2104",
+    "2465",
+    "43608"
+   ],
+   "body": ""
+  },
+  "3081efa1-7b96-4895-b59f-ddf6c70f2773": {
+   "record_id": "3081efa1-7b96-4895-b59f-ddf6c70f2773",
+   "account_id": "e345d514-f609-411a-a671-9c9667ca5fd8",
+   "first_name": "Cyrus",
+   "job_title": "LEASING AGENT",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "rentseattle.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "8821 Stone Ave N #C",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e345d514-f609-411a-a671-9c9667ca5fd8",
+     "domain": "rentseattle.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; rpa.appfolio.com/listings showed 170 residential rentals on 2026-10-20, including 8821 Stone Ave N #C, Seattle, WA 98103 at $2,495. Zillow's latest Listed for rent is 8/19/2026 at $2,695, then a price change to $2,495 on 10/9/2026. 2026-10-20 minus 2026-08-19 is 62 days. Older dated feed units were past 70 days: 817 NE 64th St Unit 7 listed 7/7/2026 (105 days) and 16002 E Shore Dr, Lynnwood listed 7/10/2026 (102 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e345d514-f609-411a-a671-9c9667ca5fd8",
+     "domain": "rentseattle.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "8821 Stone Ave N #C",
+     "source_url": "https://www.zillow.com/homes/8821-Stone-Ave-N-Seattle,-WA-98103_rb/",
+     "evidence": "AppFolio rent $2,495 matches Zillow, and the Zillow description says Professionally Managed by Real Property Associates. City on the page is Seattle, ZIP 98103. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "e345d514-f609-411a-a671-9c9667ca5fd8",
+     "domain": "rentseattle.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/8821-Stone-Ave-N-Seattle,-WA-98103_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-20 minus listed 2026-08-19"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "7",
+    "8",
+    "9",
+    "08",
+    "10",
+    "19",
+    "20",
+    "62",
+    "64",
+    "70",
+    "102",
+    "105",
+    "170",
+    "495",
+    "695",
+    "817",
+    "2026",
+    "8821",
+    "16002",
+    "98103"
+   ],
+   "body": ""
+  },
+  "3d273abe-cf2d-4250-854c-8abf4f464dd6": {
+   "record_id": "3d273abe-cf2d-4250-854c-8abf4f464dd6",
+   "account_id": "513b91e8-fd29-4cc9-a85e-bbc7653f0aef",
+   "first_name": "Chris",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "longstreetpropertymanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "332 NE Carmen Pl",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "513b91e8-fd29-4cc9-a85e-bbc7653f0aef",
+     "domain": "longstreetpropertymanagement.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The rental-search page's Tenant Turner feed had 83 residential rentals on 2026-10-20. The oldest activation still under 70 days is 332 NE Carmen Pl, activated 8/14/2026. Zillow's latest Listed for rent row is 8/14/2026 at $3,150, with later price cuts to $2,795. 2026-10-20 minus 2026-08-14 is 67 days. The next older feed home, 7675 N Westanna Ave, was activated 8/11/2026 (70 days) and was not used. longstreet.appfolio.com/listings shows the same 83 addresses."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "513b91e8-fd29-4cc9-a85e-bbc7653f0aef",
+     "domain": "longstreetpropertymanagement.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "332 NE Carmen Pl",
+     "source_url": "https://www.zillow.com/homes/332-NE-Carmen-Pl-Adair-Village,-OR-97330_rb/",
+     "evidence": "Tenant Turner customer 10366 is the widget on the firm's rental-search page. That feed lists 332 NE Carmen Pl, Adair Village, OR 97330, 4 bed, $2,795. Zillow shows the same street, ZIP 97330, $2,795, and the same 4-bed description. Zillow labels the city Corvallis. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "513b91e8-fd29-4cc9-a85e-bbc7653f0aef",
+     "domain": "longstreetpropertymanagement.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_days",
+     "value": "67",
+     "source_url": "https://www.zillow.com/homes/332-NE-Carmen-Pl-Adair-Village,-OR-97330_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-20 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "8",
+    "08",
+    "10",
+    "11",
+    "14",
+    "20",
+    "67",
+    "70",
+    "83",
+    "150",
+    "332",
+    "795",
+    "2026",
+    "7675",
+    "10366",
+    "97330"
+   ],
+   "body": ""
+  },
+  "0d3accb4-f41f-46b6-9320-6b3987ad165c": {
+   "record_id": "0d3accb4-f41f-46b6-9320-6b3987ad165c",
+   "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+   "first_name": "Bill",
+   "job_title": "Property Management and Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "newmanprops.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "346 Union Street #7",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+     "domain": "newmanprops.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; newmanprops.appfolio.com/listings had 16 residential units on 2026-10-20, including 346 Union Street #7, Rockland, MA 02370 at $1,795. Zillow's latest Listed for rent is 10/1/2026 at $1,795. 2026-10-20 minus 2026-10-01 is 19 days, under the 30-day floor. 6 S Water St #1, Onset, was listed the same day at $1,675."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+     "domain": "newmanprops.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "346 Union Street #7",
+     "source_url": "https://www.zillow.com/homes/346-Union-St-APT-7-Rockland,-MA-02370_rb/",
+     "evidence": "AppFolio listing text matches the Zillow description (studio, Rice Building, $1,795, available December 1). City on the Zillow page is Rockland, ZIP 02370. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "7",
+    "01",
+    "10",
+    "16",
+    "19",
+    "20",
+    "30",
+    "346",
+    "675",
+    "795",
+    "2026",
+    "02370"
+   ],
+   "body": ""
+  },
+  "311558b3-7bca-4b2d-a8e4-4a44ae3e1383": {
+   "record_id": "311558b3-7bca-4b2d-a8e4-4a44ae3e1383",
+   "account_id": "b7da3e58-832c-4610-a8ef-244e0514d596",
+   "first_name": "Christy",
+   "job_title": "Property Manager, Managing Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "windermere-pm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "8040 16th Ave NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7da3e58-832c-4610-a8ef-244e0514d596",
+     "domain": "windermere-pm.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 8040 16th Ave NE, Seattle, WA 98115 shows the latest Listed for rent on 8/18/2026 at $3,650, with a price change to $3,200 on 9/28/2026; today 2026-10-20 minus 8/18/2026 is 63 days. The next older residential cards on the same feed, including 417 E Pine St (activated 8/11/2026), are 70 or more days and were not used. windermerepm.appfolio.com is a different firm in Oak Harbor and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7da3e58-832c-4610-a8ef-244e0514d596",
+     "domain": "windermere-pm.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_name",
+     "value": "8040 16th Ave NE",
+     "source_url": "https://www.zillow.com/homes/8040-16th-Ave-NE-Seattle,-WA-98115_rb/",
+     "evidence": "windermere-pm.com/rentals embeds the Tenant Turner widget for customer 2233. That feed's 8040 16th Ave NE, Seattle, WA 98115 card (dateActivated 8/18/2026, rent $3,200, Mapleleaf 2-bedroom) matches the Zillow rental page for that address and city, including the same opening description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b7da3e58-832c-4610-a8ef-244e0514d596",
+     "domain": "windermere-pm.com",
+     "found_at": "2026-10-20",
+     "expires_at": "2026-10-22",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/8040-16th-Ave-NE-Seattle,-WA-98115_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-20 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "8",
+    "9",
+    "08",
+    "10",
+    "11",
+    "16",
+    "18",
+    "20",
+    "28",
+    "63",
+    "70",
+    "200",
+    "417",
+    "650",
+    "2026",
+    "2233",
+    "8040",
+    "98115"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "0f22027b-0dff-4a0f-bff4-b7a02725785b",
+    "13e63c47-905a-4e3e-afb9-156926cad0ee",
+    "d9f70ee6-ae91-452a-87bb-03a5db219ca7",
+    "1853f619-f6b9-42ae-974e-c5ea7f184a02",
+    "3081efa1-7b96-4895-b59f-ddf6c70f2773",
+    "3d273abe-cf2d-4250-854c-8abf4f464dd6",
+    "0d3accb4-f41f-46b6-9320-6b3987ad165c",
+    "311558b3-7bca-4b2d-a8e4-4a44ae3e1383"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "1e133759-1e2e-4bf6-9f6e-aa01ffcd216b",
+   "reason": "openers:held",
+   "detail": "row 2 (msmsavannah.com): pick is held"
+  },
+  {
+   "id": "4a8a7b8c-a5db-4bbe-983d-21907a7fc09f",
+   "reason": "openers:held",
+   "detail": "row 3 (rylanrealtygroup.com): pick is held"
+  },
+  {
+   "id": "3b7baf6b-d5c1-4831-9f31-f6ad8481e82c",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (rentseattle.com): lane content"
+  },
+  {
+   "id": "69849143-404f-4be6-9945-e594ccdec3b3",
+   "reason": "openers:not_email",
+   "detail": "row 7 (rentseattle.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "f8085d87-9980-48f1-b538-a68315c8889c",
+   "reason": "openers:not_email",
+   "detail": "row 8 (southerndreamsrealty.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "2f5d0d02-99c6-4e91-ae4f-eb0d7af3c609",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (windermere-pm.com): lane content"
+  },
+  {
+   "id": "e66cee0c-e196-4181-a339-23850b41cd1f",
+   "reason": "openers:held",
+   "detail": "row 13 (blankfamilycommunities.com): pick is held"
+  },
+  {
+   "id": "5d460f14-4b5c-4ac8-b32f-664d0fc44b84",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (sagedoor.com): lane content"
+  },
+  {
+   "id": "d1d3e4cc-a0d2-439d-a49d-cc9b8f51e124",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (justuspropertymanagement.com): lane content"
+  },
+  {
+   "id": "9071653c-034c-42ba-8158-126bbc321a8a",
+   "reason": "openers:held",
+   "detail": "row 17 (newmanprops.com): pick is held"
+  },
+  {
+   "id": "1bebbf9b-215d-440c-b398-a8bdec561f1f",
+   "reason": "openers:not_email",
+   "detail": "row 18 (jdpropmgmt.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "97b22263-35ae-4793-9ea1-3d382b472912",
+   "reason": "openers:not_email",
+   "detail": "row 19 (mapleleafmgt.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "ff4fbf7e-e0d5-403a-985b-62dcde58340d",
+   "reason": "openers:not_email",
+   "detail": "row 20 (ultimateproperties.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "0b514583-5ca5-4d75-9436-d52f28141e81",
+   "reason": "openers:not_email",
+   "detail": "row 21 (incityinc.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "cd6a5327-b6db-4610-9553-60ae5f7b18c5",
+   "reason": "openers:not_email",
+   "detail": "row 22 (rentseattle.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "e7c78e99-66b1-4b01-be78-93172412cf5d",
+   "reason": "openers:held",
+   "detail": "row 23 (justuspropertymanagement.com): pick is held"
+  },
+  {
+   "id": "63afa25f-f3e8-46b9-8b08-9c703786a61a",
+   "reason": "openers:held",
+   "detail": "row 24 (blankfamilycommunities.com): pick is held"
+  },
+  {
+   "id": "b14c2363-07f7-4095-8d3f-c2f3e9e11861",
+   "reason": "openers:held",
+   "detail": "row 25 (solsticeus.com): pick is held"
+  },
+  {
+   "id": "409f4a55-5426-4bf3-9270-3c7894cc0476",
+   "reason": "openers:held",
+   "detail": "row 27 (solsticeus.com): pick is held"
+  },
+  {
+   "id": "42c64221-e165-4106-a4de-cf18097304f0",
+   "reason": "openers:not_sales",
+   "detail": "row 28 (incityinc.com): lane content"
+  }
+ ],
+ "ingested_at": "2026-10-20T09:56:12Z"
+}

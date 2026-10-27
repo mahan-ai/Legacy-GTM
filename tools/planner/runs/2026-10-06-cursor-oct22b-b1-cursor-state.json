@@ -1,0 +1,263 @@
+{
+ "label": "cursor-oct22b",
+ "batch": "b1",
+ "B": "cursor-oct22b-b1",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-22",
+ "plan_today": "2026-10-22",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": true,
+ "sheet_snapshot": null,
+ "no_push": false,
+ "push_main": true,
+ "round": true,
+ "linkedin": true,
+ "presence": {
+  "pid": 18392,
+  "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+  "label": "cursor-oct22b-b1-presence",
+  "started": "2026-10-22T12:55:41Z",
+  "log": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-presence.log",
+  "exit": 0,
+  "ok": true
+ },
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "done",
+   "started": "2026-10-22T12:55:06Z",
+   "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+   "pid": 15868,
+   "ended": "2026-10-22T12:55:41Z"
+  },
+  "contact": {
+   "status": "done",
+   "started": "2026-10-22T13:11:06Z",
+   "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+   "pid": 27997,
+   "ended": "2026-10-22T13:25:16Z"
+  },
+  "contact2": {
+   "status": "done",
+   "started": "2026-10-22T13:41:48Z",
+   "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+   "pid": 61132,
+   "ended": "2026-10-22T13:42:35Z"
+  },
+  "hooks-write": {
+   "status": "done",
+   "started": "2026-10-22T13:50:02Z",
+   "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+   "pid": 70552,
+   "ended": "2026-10-22T13:50:05Z"
+  },
+  "hooks-judge": {
+   "status": "done",
+   "started": "2026-10-22T13:57:55Z",
+   "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+   "pid": 77267,
+   "ended": "2026-10-22T13:58:04Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-22T14:04:50Z",
+   "host": "cursor:10fddbc2-c722-4409-ac4d-ce5104ffb8e1",
+   "pid": 83822,
+   "ended": "2026-10-22T14:06:16Z"
+  }
+ },
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings2-facts.json"
+ ],
+ "listings": [
+  {
+   "run_id": "2026-10-22-cursor-oct22b-b1-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings/prompts/listings-04.md"
+   ],
+   "ingested": true
+  },
+  {
+   "run_id": "2026-10-22-cursor-oct22b-b1-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings2/prompts/listings-01.md"
+   ],
+   "ingested": true
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
+ "current": "finish",
+ "contact": {
+  "rounds": 7,
+  "rounds_attempted": 6,
+  "spend": 0.5351,
+  "found": 30,
+  "failed": 37,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 45,
+    "cap": 2.0,
+    "spend": 0.4144,
+    "outcomes": {
+     "found_verified": 25,
+     "found_catch_all": 0,
+     "not_found": 20,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 2,
+    "picks": 11,
+    "cap": 1.1,
+    "spend": 0.0662,
+    "outcomes": {
+     "found_verified": 4,
+     "found_catch_all": 0,
+     "not_found": 7,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 3,
+    "picks": 3,
+    "cap": 0.3,
+    "spend": 0.0101,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 3,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 4,
+    "picks": 3,
+    "cap": 0.3,
+    "spend": 0.0181,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 3,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 5,
+    "picks": 3,
+    "cap": 0.3,
+    "spend": 0.0202,
+    "outcomes": {
+     "found_verified": 1,
+     "found_catch_all": 0,
+     "not_found": 2,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 6,
+    "picks": 1,
+    "cap": 0.1,
+    "spend": 0.006,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 7,
+    "picks": 1,
+    "cap": 0.1,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
+  "notes": [],
+  "replanned": 6,
+  "f1_done": true,
+  "round_started": 7,
+  "round_started_at": "2026-10-22T13:24:36Z",
+  "rounds_closed": true,
+  "final_picks": 33,
+  "with_email": 31
+ },
+ "summary": {
+  "final_picks": 33,
+  "with_email": 31,
+  "contact_spend_usd": 0.5351,
+  "contact_rounds": 7,
+  "review_render_tail": "REVIEW   33 picks, 21 personalized rendered, 21 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              8  review:not_personalized\n              3  review:not_email\n              1  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-22-cursor-oct22b-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "skip JC Davis | stamped False | hook False | name 'JC' 'Davis'\napproved+queued Mike Kaeding sales li-sales-l4-mahan-no-note queued\napproved+queued John Fabirkiewicz podcast li-podcast-l4-mahan-no-note queued\ncursor-oct22b-b1: 2 of 3 LinkedIn picks approved and queued"
+ },
+ "created": "2026-10-22T12:15:11Z",
+ "updated": "2026-10-22T14:06:16Z",
+ "p2_picks": 48,
+ "presence_facts": "tools/finder/runs/2026-10-22-cursor-oct22b-b1-presence-presence-facts.json",
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct22b-b1-uncovered-facts-needed.json",
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-22-cursor-oct22b-b1-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers/prompts/openers-02.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-22-cursor-oct22b-b1-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/prompts/identify-02.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/prompts/write-01.md"
+   ],
+   "judge": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/prompts/judge-01.md"
+   ]
+  }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "skip JC Davis | stamped False | hook False | name 'JC' 'Davis'\napproved+queued Mike Kaeding sales li-sales-l4-mahan-no-note queued\napproved+queued John Fabirkiewicz podcast li-podcast-l4-mahan-no-note queued\ncursor-oct22b-b1: 2 of 3 LinkedIn picks approved and queued"
+}

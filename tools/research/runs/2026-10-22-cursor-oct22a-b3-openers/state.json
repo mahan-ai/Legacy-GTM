@@ -1,0 +1,533 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-22-cursor-oct22a-b3-openers",
+ "label": "cursor-oct22a-b3-openers",
+ "started": "2026-10-22T08:11:00Z",
+ "today": "2026-10-22",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct22a-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-22-cursor-oct22a-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "4d36f8d9-91f2-4c23-b468-3f0802348604": {
+   "record_id": "4d36f8d9-91f2-4c23-b468-3f0802348604",
+   "account_id": "29116f9b-547b-49ee-8aaa-a66a1b61afa2",
+   "first_name": "John",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "veracityhomegroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1769 North Saint Francis Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "29116f9b-547b-49ee-8aaa-a66a1b61afa2",
+     "domain": "veracityhomegroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent for 1769 N Saint Francis Pl, Casa Grande, AZ 85122 is 9/23/2026, which is 29 days before 2026-10-22, under the 30-day floor, so the home is named without a days figure. The other feed listing, 16033 N 25th St APT 201, Phoenix, was listed 10/5/2026 (17 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "29116f9b-547b-49ee-8aaa-a66a1b61afa2",
+     "domain": "veracityhomegroup.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "1769 North Saint Francis Place",
+     "source_url": "https://listingsbyveracity.managebuilding.com/Resident/public/rentals/33214",
+     "evidence": "Live today on Listings by Veracity LLC's Buildium feed, which veracityhomegroup.com links for resident login, at this address and $1,950. Zillow's 10/15/2026 rent was $1,950 before a 10/19 drop to $1,900. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "9",
+    "10",
+    "15",
+    "17",
+    "19",
+    "22",
+    "23",
+    "25",
+    "29",
+    "30",
+    "201",
+    "900",
+    "950",
+    "1769",
+    "2026",
+    "16033",
+    "85122"
+   ],
+   "body": ""
+  },
+  "8be265f0-6716-4bfd-902a-a48fa9a3aea8": {
+   "record_id": "8be265f0-6716-4bfd-902a-a48fa9a3aea8",
+   "account_id": "27074c04-600e-4fcf-bbc4-eca1f167b2fa",
+   "first_name": "Steve",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "firm.vip",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "11816 Basking Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27074c04-600e-4fcf-bbc4-eca1f167b2fa",
+     "domain": "firm.vip",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 11816 Basking Dr, Charlotte, NC 28214 shows the latest Listed for rent on 8/18/2026 at $2,200, then a price change to $2,150 on 9/23/2026. Today 2026-10-22 minus 2026-08-18 is 65 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27074c04-600e-4fcf-bbc4-eca1f167b2fa",
+     "domain": "firm.vip",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "11816 Basking Dr",
+     "source_url": "https://www.zillow.com/homes/11816-Basking-Dr-Charlotte,-NC-28214_rb/",
+     "evidence": "The only AVAILABLE card on firm.vip/rentals today is this address at $2,150, and the Zillow description matches that card word for word, including the First Investor Realty & Management screening notes. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "27074c04-600e-4fcf-bbc4-eca1f167b2fa",
+     "domain": "firm.vip",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "65",
+     "source_url": "https://www.zillow.com/homes/11816-Basking-Dr-Charlotte,-NC-28214_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "8",
+    "9",
+    "08",
+    "10",
+    "18",
+    "22",
+    "23",
+    "65",
+    "150",
+    "200",
+    "2026",
+    "11816",
+    "28214"
+   ],
+   "body": ""
+  },
+  "916aa837-f75b-4ec7-9aa5-a164d1e3e479": {
+   "record_id": "916aa837-f75b-4ec7-9aa5-a164d1e3e479",
+   "account_id": "27cd36c2-f86e-4824-8975-f1a37123d0d9",
+   "first_name": "Elodie",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "keyrenternaples.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "529 Saint Andrews Blvd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27cd36c2-f86e-4824-8975-f1a37123d0d9",
+     "domain": "keyrenternaples.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history shows the latest Listed for rent on 8/20/2026 at $3,095 and a price change to $2,995 on 10/13/2026. Today 2026-10-22 minus 2026-08-20 is 63 days. Dated feed-mates were either 70+ days or newer than this one."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27cd36c2-f86e-4824-8975-f1a37123d0d9",
+     "domain": "keyrenternaples.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "529 Saint Andrews Blvd",
+     "source_url": "https://www.zillow.com/homes/529-Saint-Andrews-Blvd-Naples,-FL-34113_rb/",
+     "evidence": "On Keyrenter Naples AppFolio (keyrenter099), linked from keyrenternaples.com/rentals, at $2,995. The Zillow description names Keyrenter Naples and the current rent matches the 10/13/2026 price change to $2,995. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "27cd36c2-f86e-4824-8975-f1a37123d0d9",
+     "domain": "keyrenternaples.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/529-Saint-Andrews-Blvd-Naples,-FL-34113_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "8",
+    "08",
+    "10",
+    "13",
+    "20",
+    "22",
+    "63",
+    "70",
+    "095",
+    "099",
+    "529",
+    "995",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ed0944ac-686b-4748-b48a-38244c532db9": {
+   "record_id": "ed0944ac-686b-4748-b48a-38244c532db9",
+   "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+   "first_name": "Edd",
+   "job_title": "Owner, Keyrenter Atlanta",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "keyrenteratlanta.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "12 Crown Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+     "domain": "keyrenteratlanta.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 12 Crown Dr, Dallas, GA 30132 shows the latest Listed for rent on 9/3/2026 at $2,250, matching the live ShowMeTheRent rent. 2026-10-22 minus 2026-09-03 is 49 days. The other two live listings are older: 1155 United Ave SE was listed for rent 6/2/2026 (142 days) and 1596 Line Circle shows HotPads Listed Apr 13."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+     "domain": "keyrenteratlanta.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "12 Crown Dr",
+     "source_url": "https://www.zillow.com/homes/12-Crown-Dr-Dallas,-GA-30132_rb/",
+     "evidence": "ShowMeTheRent's Keyrenter Atlanta page (AppFolio) lists 12 Crown Dr at $2,250, and the listing text names Keyrenter Atlanta Property Management, LLC, phone 404-490-1111, and www.KeyrenterAtlanta.com. Zillow's rental description uses the same text and rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+     "domain": "keyrenteratlanta.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "49",
+     "source_url": "https://www.zillow.com/homes/12-Crown-Dr-Dallas,-GA-30132_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "6",
+    "9",
+    "03",
+    "09",
+    "10",
+    "12",
+    "13",
+    "22",
+    "49",
+    "142",
+    "250",
+    "404",
+    "490",
+    "1111",
+    "1155",
+    "1596",
+    "2026",
+    "30132"
+   ],
+   "body": ""
+  },
+  "159229dc-7866-4823-91c1-ca3667ec371c": {
+   "record_id": "159229dc-7866-4823-91c1-ca3667ec371c",
+   "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+   "first_name": "Alexis",
+   "job_title": "Chief Operating Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "foundationgroupre.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "745 Summit Ave E Apt 204",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+     "domain": "foundationgroupre.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 745 Summit Ave E APT 204, Seattle, WA 98102 shows the latest Listed for rent on 8/14/2026 at $2,695, then a 10/7/2026 price change to $2,595, which matches the AppFolio rent. 2026-10-22 minus 2026-08-14 is 69 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+     "domain": "foundationgroupre.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "745 Summit Ave E Apt 204",
+     "source_url": "https://www.zillow.com/homes/745-Summit-Ave-E-204-Seattle,-WA-98102_rb/",
+     "evidence": "On Foundation Group's AppFolio feed today at $2,595 for 745 Summit Ave E unit 204, Seattle, WA 98102, and the Zillow rental description says Property Managed by The Foundation Group LLC. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+     "domain": "foundationgroupre.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "69",
+     "source_url": "https://www.zillow.com/homes/745-Summit-Ave-E-204-Seattle,-WA-98102_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "7",
+    "8",
+    "08",
+    "10",
+    "14",
+    "22",
+    "69",
+    "204",
+    "595",
+    "695",
+    "745",
+    "2026",
+    "98102"
+   ],
+   "body": ""
+  },
+  "9fa3318e-c847-40ea-8717-a7a7b3cf23e9": {
+   "record_id": "9fa3318e-c847-40ea-8717-a7a7b3cf23e9",
+   "account_id": "27d87c4c-02f7-4db1-9f5c-e0fe64c595f6",
+   "first_name": "Teresa",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "coresrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 01-1208 at Azul Baldwin Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27d87c4c-02f7-4db1-9f5c-e0fe64c595f6",
+     "domain": "coresrealestate.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Cores is an in-house multifamily operator (RentCafe resident login at coresmgt.securecafe.com). Apartments.com lists five available A2 units at Azul Baldwin Park, including unit 01-1208 available now. No per-unit listed date was used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27d87c4c-02f7-4db1-9f5c-e0fe64c595f6",
+     "domain": "coresrealestate.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 01-1208 at Azul Baldwin Park",
+     "source_url": "https://www.apartments.com/azul-baldwin-park-orlando-fl/5l0v7nq/",
+     "evidence": "Cores Real Estate's properties page lists Azul Baldwin Park and links to azulbaldwinpark.com. Zumper names Cores Real Estate as the manager at 4460 Lower Park Rd. Apartments.com shows A2 unit 01-1208, a 1-bed, available now at $1,791. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "01",
+    "791",
+    "1208",
+    "4460"
+   ],
+   "body": ""
+  },
+  "17e7d909-768b-413e-add1-b7902509f230": {
+   "record_id": "17e7d909-768b-413e-add1-b7902509f230",
+   "account_id": "28dd808b-ed8c-4ea1-95b2-cbf8a8efe172",
+   "first_name": "Steve",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "lipeproperty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 317 at Nevele 22",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "28dd808b-ed8c-4ea1-95b2-cbf8a8efe172",
+     "domain": "lipeproperty.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Three residential units are live on Lipe's AppFolio, all at Nevele 22 (1122 W Chicago Ave). Zillow shows unit 317 available Oct 26 at $2,082, unit 315 on Nov 10 at $2,105, and unit 612 later. No per-unit Listed for rent date was found, so this is named without a days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "28dd808b-ed8c-4ea1-95b2-cbf8a8efe172",
+     "domain": "lipeproperty.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "unit 317 at Nevele 22",
+     "source_url": "https://www.zillow.com/apartments/chicago-il/nevele-22/CkBbk3/",
+     "evidence": "lipeproperty.appfolio.com/listings shows 1122 W. Chicago Avenue unit 317, 1 bed, 499 sqft, $2,082, available now. Zillow's Nevele 22 building page lists the same three units, and Realtor.com says the building is managed by Lipe Property Company. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "22",
+    "26",
+    "082",
+    "105",
+    "315",
+    "317",
+    "499",
+    "612",
+    "1122"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "4d36f8d9-91f2-4c23-b468-3f0802348604",
+    "8be265f0-6716-4bfd-902a-a48fa9a3aea8",
+    "916aa837-f75b-4ec7-9aa5-a164d1e3e479",
+    "ed0944ac-686b-4748-b48a-38244c532db9",
+    "159229dc-7866-4823-91c1-ca3667ec371c",
+    "9fa3318e-c847-40ea-8717-a7a7b3cf23e9",
+    "17e7d909-768b-413e-add1-b7902509f230"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "6149992d-4f36-4616-8013-f131839e046a",
+   "reason": "openers:held",
+   "detail": "row 2 (ballardrealtylv.com): pick is held"
+  },
+  {
+   "id": "81ed091c-43d9-4c51-80c6-1b63b620adf7",
+   "reason": "openers:held",
+   "detail": "row 3 (pmimountaingateway.com): pick is held"
+  },
+  {
+   "id": "e0d9d53a-cebd-419c-85aa-d091d23b25db",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (lasvegaspropertymanagementinc.net): lane content"
+  },
+  {
+   "id": "5aa4da41-9743-48d3-8586-6fe57acf78f8",
+   "reason": "openers:held",
+   "detail": "row 8 (lrmmiami.com): pick is held"
+  },
+  {
+   "id": "aedc5b7e-c753-46af-9a55-64bee14b3746",
+   "reason": "openers:held",
+   "detail": "row 9 (glaserpropertymanagementinc.com): pick is held"
+  },
+  {
+   "id": "c4afa0bb-fe80-4c69-ae82-89e7b5613ffb",
+   "reason": "openers:held",
+   "detail": "row 13 (coresrealestate.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-22T08:28:13Z"
+}

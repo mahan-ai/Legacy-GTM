@@ -1283,7 +1283,53 @@ def test_check_runs_the_spend_guard():
             urllib.request.urlopen = real_open
 
 
-TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rounds,
+def test_first_listings_cover_the_contact_list():
+    """F3 (cost research 2026-10-24): every round had a second listings wave of
+    1-4 firms per batch, each an account p2 did not plan facts for but whose
+    person (podcast/mentorship/content at p2) moved to sales once a lookup found
+    an email. The first listings task now also covers the p2 contact list."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, round=True)
+        round_outputs(root)
+        D, B = s['plan_date'], s['B']
+        need = [{'account_id': 'acc1', 'domain': 'a.com', 'names': ['listing_name']}]
+        contact = [{'record_id': 'p1', 'account_id': 'acc1', 'company_domain': 'a.com', 'lane': 'sales'},
+                   {'record_id': 'p2', 'account_id': 'acc9', 'company_domain': 'late.com', 'lane': 'mentorship'},
+                   {'record_id': 'p3', 'account_id': 'acc9', 'company_domain': 'late.com', 'lane': 'content'},
+                   {'record_id': 'p4'}]
+
+        class LateSim(Sim):
+            def __call__(self, s, cmd):
+                out = super().__call__(s, cmd)
+                if ' tools.planner plan ' in f" {' '.join(cmd)} ":
+                    write(root, f'tools/planner/runs/{D}-{B}-p2-facts-needed.json', json.dumps(need))
+                    write(root, f'tools/planner/runs/{D}-{B}-p2-contact.json', json.dumps(contact))
+                return out
+        sim = LateSim(root, s)
+        batch.sh_code = sim
+        batch.stage_prepare(s)
+        lp = [x for x in sim.calls if 'listings prepare' in x]
+        acc_file = f'tools/planner/runs/{D}-{B}-p2-listings-accounts.json'
+        check('F3 listings prepare reads the widened accounts file', bool(lp) and f'--accounts {acc_file}' in lp[0], True)
+        rows = json.load(open(os.path.join(root, acc_file)))
+        check('F3 p2 rows kept, each contact-list account once, no names (every fact wanted)', rows,
+              need + [{'account_id': 'acc9', 'domain': 'late.com'}])
+        check('F3 the count is recorded', s.get('listings_cover_contact'), 1)
+        # nothing to add -> the p2 file itself; the switch off -> the p2 file itself
+        write(root, f'tools/planner/runs/{D}-{B}-p2-contact.json', json.dumps(contact[:1]))
+        check('F3 nothing extra: p2 facts-needed as before', batch.first_listings_accounts(s),
+              f'tools/planner/runs/{D}-{B}-p2-facts-needed.json')
+        write(root, f'tools/planner/runs/{D}-{B}-p2-contact.json', json.dumps(contact))
+        with patched(LISTINGS_COVER_CONTACT=False):
+            check('F3 off switch (LISTINGS_COVER_CONTACT=0): p2 facts-needed only', batch.first_listings_accounts(s),
+                  f'tools/planner/runs/{D}-{B}-p2-facts-needed.json')
+        # the safety net stays: an account still uncovered at the final plan gets listings2
+        check('F3 the final coverage check is unchanged', batch.uncovered(
+            [{'account_id': 'acc9'}, {'account_id': 'accX'}], [{'account_id': 'acc9', 'name': 'listing_category'}]),
+            [{'account_id': 'accX'}])
+
+
+TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rounds_freeze_last_round, test_budget_stops_rounds,
          test_resume_after_vm_loss_between_round_and_replan, test_resume_after_vm_loss_mid_round,
          test_batch_files_never_touch_other_files,
          test_prepare_exit_rules,

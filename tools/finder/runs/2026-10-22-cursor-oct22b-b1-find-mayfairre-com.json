@@ -1,0 +1,315 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-mayfairre-com",
+ "label": "cursor-oct22b-b1-find-mayfairre-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:28:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.052
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mayfairre.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/mayfair-real-estate-property-management -> https://www.linkedin.com/company/mayfairpropertymanagement"
+    },
+    {
+     "id": "pull:mayfairre.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "8 already returned by the first pull"
+    }
+   ],
+   "seconds": 34.874
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:mayfairre.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 33.273
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:mayfairre.com:ACwAABmjnqUB_l9nb4gXoaX3iinK_indN-xpoms",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAADC-8zYBdwb5e_6UxzYdY2_UodxZOnlRCDA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAACr9q9YBUcnNjhL64X4TLniGcyH9JGJHpNs",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAAB9-eTIBZtorIYDElCzYwnG5dPJg4A5Wavc",
+     "reason": "label:title_noise",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mayfairre.com:ACwAABmjnqUB_l9nb4gXoaX3iinK_indN-xpoms",
+     "reason": "label:company_mismatch",
+     "detail": "Mayfair Real Estate Australia"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAABoBimYBDVQNeYbZ5gngxWHMltv6bvc70Ss",
+     "reason": "label:company_mismatch",
+     "detail": "Mayfair Real Estate-Investments & Management"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAABoBimYBDVQNeYbZ5gngxWHMltv6bvc70Ss",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAACJwXx0BwVA28lgf10zPXiuznLP4s1NyHZc",
+     "reason": "label:company_mismatch",
+     "detail": "Mayfair Real Estate LLC, Investments & Management"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAACJwXx0BwVA28lgf10zPXiuznLP4s1NyHZc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAACrxu04B5XSDZHQW03obAsdmYcPlnrWmlak",
+     "reason": "label:company_mismatch",
+     "detail": "Mayfair Real Estate Investors"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAACrxu04B5XSDZHQW03obAsdmYcPlnrWmlak",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAAAkovt8B46SDQBcSmilc07fVzyPGzHuyNrs",
+     "reason": "label:company_mismatch",
+     "detail": "Mayfair Real Estate Investments & Management"
+    },
+    {
+     "id": "li:mayfairre.com:ACwAAAkovt8B46SDQBcSmilc07fVzyPGzHuyNrs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.721
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000698,
+  "total_usd": 0.0727,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0727,
+  "usd_per_person": 0.0182
+ },
+ "timings": {
+  "total_seconds": 90.92,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.052,
+   "linkedin": 34.874,
+   "website": 33.273,
+   "extract": 0.0,
+   "label": 21.721,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-mayfairre-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-mayfairre-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0727,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000358,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mayfairre.com",
+    "record_id": "cecfc0c7-153b-4672-8ce5-edd93d5fdd18",
+    "identity": {
+     "attio_name": "Mayfair Real Estate LLC",
+     "site_name": "Mayfair Real Estate LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mayfair-real-estate-property-management",
+     "linkedin": "https://www.linkedin.com/company/mayfairpropertymanagement",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/mayfair-real-estate-property-management -> https://www.linkedin.com/company/mayfairpropertymanagement",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "mayfairre.com",
+     "old": "https://www.linkedin.com/company/mayfair-real-estate-property-management",
+     "new": "https://www.linkedin.com/company/mayfairpropertymanagement",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-mayfairre-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1bb4f1f7-0226-4e60-84c5-019c17223c7b",
+      "domain": "fourwindsnorth.com",
+      "name": "4 Winds North",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "fourwindsnorth.com currently redirects to Nicole DeWaele Frieman's Compass agent page (https://www.compass.com/agents/nicole-dewaele-frieman/), which shows past sales and no for-rent homes. The indexed brochure at https://www.fourwindsnorth.com/ describes luxury estate management in La Jolla, Del Mar, and Coronado and has no rental inventory. AppFolio subdomains fourwindsnorth, 4windsnorth, and nicoledewaele are page-not-found; fourwindsnorth and 4windsnorth Buildium accounts are invalid. fourwinds.managebuilding.com is Four Winds Homeowners Association, LLC, a different company, and it shows no rentals.",
+      "unknowns": "No public rental feed under this firm's name. Compass prices on the agent page are past sales, not rentals. A Duluth, MN directory also uses the fourwindsnorth.com name and was excluded."
+    },
+    {
+      "account_id": "1c65b100-2ced-4dc8-b95a-6d97eb5797c3",
+      "domain": "pumpkinproperties.com",
+      "name": "Pumpkin Properties",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://pumpkinproperties.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "239 Craddock Ave Unit B",
+        "address_full": "239 Craddock Avenue Unit B, San Marcos, TX 78666",
+        "days": 30,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-21",
+        "source_url": "https://www.zillow.com/homes/239-Craddock-Avenue-Unit-B-San-Marcos,-TX-78666_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the firm's Buildium feed today as 239 Craddock Avenue Unit B, San Marcos, TX 78666, 2 bed / 1 bath / 1004 sqft, contact bruno@pumpkinproperties.com. The Zillow rental page is that same unit and repeats the fourplex description (tile floors, newly painted, large backyard)."
+      },
+      "evidence": "Buildium feed lists four residential units today. Zillow price history for 239 Craddock Ave APT B, San Marcos, TX 78666 has a latest Listed for rent row on 9/21/2026; 2026-10-21 minus that date is 30 days. 9709 Sugar Hill Dr Unit A was listed for rent 8/12/2026 (70 days) and was not used. 7000 Guadalupe St #207 was listed 9/24/2026 (27 days) and 106 Highland Dr #A was listed 10/20/2026 (1 day).",
+      "unknowns": "Zillow's latest listed rent for Unit B is $1,200 on 9/21/2026; the Buildium page today shows $1,100 and a November 1 concession. The Zillow '29 days on Zillow' counter was not used."
+    }
+  ]
+}

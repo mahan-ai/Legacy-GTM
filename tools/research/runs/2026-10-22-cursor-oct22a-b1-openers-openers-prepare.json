@@ -1,0 +1,81 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22a-b1-openers-openers-prepare",
+ "label": "cursor-oct22a-b1-openers-openers-prepare",
+ "started": "2026-10-22T08:02:46Z",
+ "ended": "2026-10-22T08:02:46Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 13,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "9386cf45-2412-417f-bf61-5a1c520191a6",
+     "reason": "openers:held",
+     "detail": "row 2 (gameplanpropertymanagement.com): pick is held"
+    },
+    {
+     "id": "274d6a82-c016-46b4-8ec0-0ef4a213cdc5",
+     "reason": "openers:not_email",
+     "detail": "row 3 (dobsonpropertymanagement.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "ff841c9d-d4aa-4c3a-9678-e1638ea971b1",
+     "reason": "openers:not_email",
+     "detail": "row 4 (hpwrentals.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "63072c7f-724b-4c9c-be5e-bcfd50fce330",
+     "reason": "openers:held",
+     "detail": "row 6 (briarmanagement.com): pick is held"
+    },
+    {
+     "id": "1ce808a4-3252-4bae-b4d1-1b1edc3394c0",
+     "reason": "openers:held",
+     "detail": "row 7 (webcityproperties.com): pick is held"
+    },
+    {
+     "id": "cb59ce81-2a1f-4092-8cd0-a9305c54b1a6",
+     "reason": "openers:held",
+     "detail": "row 8 (elevatesdproperties.com): pick is held"
+    },
+    {
+     "id": "e1bea4cd-34d0-4bd4-9149-a5c6b7d1e267",
+     "reason": "openers:not_sales",
+     "detail": "row 10 (dobsonpropertymanagement.com): lane content"
+    },
+    {
+     "id": "59c5ef3c-c388-4ef9-9adb-97800c80a640",
+     "reason": "openers:not_email",
+     "detail": "row 12 (huntcommercialhousing.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "825fb0e1-ff39-4b51-8f27-7a1dbef1e26d",
+     "reason": "openers:not_email",
+     "detail": "row 13 (mpghousing.com): LinkedIn pick, its copy uses only the hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-22-cursor-oct22a-b1-openers",
+  "today": "2026-10-22",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-openers/prompts/openers-01.md"
+  ]
+ }
+}

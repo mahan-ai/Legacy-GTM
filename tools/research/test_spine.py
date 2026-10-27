@@ -394,6 +394,29 @@ def test_discover_helpers() -> None:
     check('build_pack: shapes_with_hits records both shapes that answered',
           pack['shapes_with_hits'], ['name_company', 'interview'])
 
+    check('build_pack: searched lists only the shapes that actually ran (2026-10-23)',
+          [shape for shape, _ in pack['searched']], ['name_company', 'interview'])
+
+    # identify prompt shows the searched queries and the Exa budget (19-exa-cost-trim.md)
+    from . import identify as identify_mod
+    with tempfile.TemporaryDirectory() as tmp:
+        run = RunDir(run_id='t', label='t', root=tmp)
+        run.ensure()
+        with open(run.pack_path('q-3'), 'w') as f:
+            json.dump(pack, f)
+        st = {'people': {'q-3': {'status': 'researched', 'person': {'name': 'Q Three', 'company': 'Example'}}}}
+        prompt = open(identify_mod.prepare(run, st)[0]).read()
+        check('identify prompt: lists already-searched queries',
+              "Already searched (don't run these again):" in prompt and pack['searched'][0][1] in prompt, True)
+        check('identify prompt: carries the 4-call budget', 'At most 4 Exa calls per person' in prompt, True)
+        legacy = dict(pack)
+        legacy.pop('searched')
+        with open(run.pack_path('q-3'), 'w') as f:
+            json.dump(legacy, f)
+        prompt = open(identify_mod.prepare(run, st)[0]).read()
+        check('identify prompt: a pre-2026-10-23 pack lists no searched queries',
+              "Already searched (don't run these again):" in prompt, False)
+
     tight = discover_mod.build_pack(p3, hits, budget_chars=1, per_hit_chars=10)
     check('build_pack: an impossible budget empties the pack rather than crash',
           tight['hits'], [])

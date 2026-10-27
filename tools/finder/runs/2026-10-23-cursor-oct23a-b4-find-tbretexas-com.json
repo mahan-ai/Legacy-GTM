@@ -1,0 +1,343 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-tbretexas-com",
+ "label": "cursor-oct23a-b4-find-tbretexas-com",
+ "started": "2026-10-23T13:07:00Z",
+ "ended": "2026-10-23T13:08:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.108
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.513
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.061
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:tbretexas.com:ACwAAB6MOh4Bi5syV94I6lt8pdALCfwJbx7Dado",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAABZB4SgBYQ5WEDn4gwpxD96MdKODXGEbzLM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAAD6TIhUBpYWhb3TLFJNZyydi3OfcG8a-sss",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:tbretexas.com:hyla-ruiz",
+     "reason": "label:not_target",
+     "detail": "MANAGING DIRECTOR / REALTOR\u00ae"
+    },
+    {
+     "id": "web:tbretexas.com:jonathan-garza",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF DEVELOPMENT"
+    },
+    {
+     "id": "web:tbretexas.com:lisa-corey",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:tbretexas.com:paul-nardell",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE MANAGER"
+    },
+    {
+     "id": "web:tbretexas.com:blake-koeritz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tbretexas.com:daniela-rodriguez",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:tbretexas.com:casey-turner",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:tbretexas.com:clayton-felton",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:tbretexas.com:jesse-lee",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales and Leasing"
+    },
+    {
+     "id": "web:tbretexas.com:jennifer-barter",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTING MANAGER"
+    },
+    {
+     "id": "web:tbretexas.com:cheri-hicks",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTING MANAGER"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tbretexas.com:ACwAAAKjij8BR98OcGG2a0I9xL9Q4ibTtKTgafk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAAB6MOh4Bi5syV94I6lt8pdALCfwJbx7Dado",
+     "reason": "label:company_mismatch",
+     "detail": "Scally\u2019s Tree Service LLC"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAABZB4SgBYQ5WEDn4gwpxD96MdKODXGEbzLM",
+     "reason": "label:company_mismatch",
+     "detail": "Turner brothers lubrication"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAAAKTCkEBBMGpSG0iLhEqEMrPRRQtWPb5RoI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAADmLxFIBagedBrkYKxRDVNvq01yis-DKunw",
+     "reason": "label:company_mismatch",
+     "detail": "Turner brothers real estate"
+    },
+    {
+     "id": "li:tbretexas.com:ACwAADmLxFIBagedBrkYKxRDVNvq01yis-DKunw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tbretexas.com:shane-turner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tbretexas.com:cody-turner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.698
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:tbretexas.com:shane-turner",
+     "reason": "merge:duplicate",
+     "detail": "li:tbretexas.com:ACwAAAKTCkEBBMGpSG0iLhEqEMrPRRQtWPb5RoI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000708,
+  "total_usd": 0.0407,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0407,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 71.389,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.108,
+   "linkedin": 20.513,
+   "website": 33.061,
+   "extract": 0.009,
+   "label": 17.698,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-tbretexas-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-tbretexas-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0407,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000291,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tbretexas.com",
+    "record_id": "0a5e07a1-b476-4e43-a854-d8165d572331",
+    "identity": {
+     "attio_name": "Turner Brothers",
+     "site_name": "Turner Brothers Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/turnerbrothers",
+     "linkedin": "https://www.linkedin.com/company/turnerbrothers",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tbretexas'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tbretexas.com/meet-our-team/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-tbretexas-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

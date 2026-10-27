@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-22-cursor-oct22a-b1-listings2",
+ "generated_at": "2026-10-22T08:02:08Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+   "domain": "pmibmoremetro.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; The firm's homes-for-rent page (Rentvine widget, pmibmoremetro.rentvine.com) listed 37 S Ellwood Ave live on 2026-10-22 at $2,500. Zillow price history for that Baltimore, MD 21224 townhouse shows the latest Listed for rent row on 8/16/2026 ($2,975), which is 67 days before 2026-10-22."
+  },
+  {
+   "scope": "account",
+   "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+   "domain": "pmibmoremetro.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "37 S Ellwood Ave",
+   "source_url": "https://www.zillow.com/homes/37-S-Ellwood-Ave-Baltimore,-MD-21224_rb/",
+   "evidence": "On PMI Bmore Metro's Rentvine feed today at $2,500/mo, 3 beds, 3 full and 1 half baths, 1,875 sqft townhouse, matching the Zillow rental after the 10/16/2026 price change to $2,500. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "20da8ad3-d2b5-4b21-9b9a-bd5036815a6d",
+   "domain": "pmibmoremetro.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "67",
+   "source_url": "https://www.zillow.com/homes/37-S-Ellwood-Ave-Baltimore,-MD-21224_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-16"
+  }
+ ]
+}

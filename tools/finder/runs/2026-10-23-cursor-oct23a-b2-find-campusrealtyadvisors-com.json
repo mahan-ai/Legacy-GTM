@@ -1,0 +1,303 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-campusrealtyadvisors-com",
+ "label": "cursor-oct23a-b2-find-campusrealtyadvisors-com",
+ "started": "2026-10-23T13:03:04Z",
+ "ended": "2026-10-23T13:04:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.264
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.012
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:campusrealtyadvisors.com",
+     "reason": "website:redirected",
+     "detail": "crm-living.com"
+    }
+   ],
+   "seconds": 43.099
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:campusrealtyadvisors.com:ACwAAAF75EsBfhX81GtHNNkMlcqmicqm8iqb8Mw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development & Construction"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:justin-pellegrino",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:kelly-reilly",
+     "reason": "label:not_target",
+     "detail": "Vice President Development & Construction"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:john-herron",
+     "reason": "label:not_target",
+     "detail": "Vice President Acquisitions & Asset Management"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:steve-daniel",
+     "reason": "label:not_target",
+     "detail": "Director Controller"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:sam-heran",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:mckenzie-logan",
+     "reason": "label:not_target",
+     "detail": "Travel Operations Manager"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:zach-kladis",
+     "reason": "label:not_target",
+     "detail": "Director Construction Management"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:eddice-russell",
+     "reason": "label:not_target",
+     "detail": "Manager Property Accounting"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:sonya-lewis",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:campusrealtyadvisors.com:ACwAAAtnXzMBF0Gli5vZ6iEWo2yBheCE2JMaEFc",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 13.587
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:campusrealtyadvisors.com:alex-lacher",
+     "reason": "merge:duplicate",
+     "detail": "li:campusrealtyadvisors.com:ACwAAALJHhMBhxkZaXbq7q__fu3Tc2z2M_uu9tE"
+    },
+    {
+     "id": "web:campusrealtyadvisors.com:randy-herron",
+     "reason": "merge:duplicate",
+     "detail": "li:campusrealtyadvisors.com:ACwAAAG4qYkBjlwK1UNe6MZL_0FnU94Yggqzs5I"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000836,
+  "total_usd": 0.0333,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0333,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 80.986,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.264,
+   "linkedin": 23.012,
+   "website": 43.099,
+   "extract": 0.023,
+   "label": 13.587,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-campusrealtyadvisors-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-campusrealtyadvisors-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000197,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "campusrealtyadvisors.com",
+    "record_id": "a62950c6-07bc-4a70-b280-04a7e84fcef2",
+    "identity": {
+     "attio_name": "Campus Realty Advisors",
+     "site_name": "Campus Realty",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/campus-realty-advisors-llc",
+     "linkedin": "https://www.linkedin.com/company/campus-realty-advisors-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.crm-living.com/our-team/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-campusrealtyadvisors-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

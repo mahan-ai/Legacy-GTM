@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-dasmenresidential-com",
+ "label": "cursor-oct23a-b1-find-dasmenresidential-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:02:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.354
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.87
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.194
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:dasmenresidential.com:3",
+     "reason": "extract:duplicate",
+     "detail": "Michael Katz / Chairman"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:dasmenresidential.com:ACwAAENTfKoBDJEkOBmmBpLrLPvdMls_QEpmAkc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:dasmenresidential.com:ACwAAAx8mFoBKYsSdRg_or-MqVnVRIzLW-hGo4o",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:dasmenresidential.com:ACwAACzWQbsBSBcG8qU7aG-JdJ0DODfOEeD1IwY",
+     "reason": "label:not_target",
+     "detail": "Sales Leasing"
+    },
+    {
+     "id": "web:dasmenresidential.com:estee-kagan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dasmenresidential.com:jeremy-baum",
+     "reason": "label:not_target",
+     "detail": "SVP of Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dasmenresidential.com:ACwAABlTB58BFiFw2cUQ2OgkVyS0Dd48PYCLS88",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:dasmenresidential.com:ACwAADMaMAUBan7oLqqQ14KxMvTuGHXhdrrlEcI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 18.173
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "web:dasmenresidential.com:jacob-schoenfeld",
+     "reason": "merge:duplicate",
+     "detail": "li:dasmenresidential.com:ACwAAB4YFdwB6OD6pCK0j1qrB717Rr2PSx002-I"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dasmenresidential.com:ACwAAC9F9qcBR7g9lW7_V8bJolURMlgNUaxEOig",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAC9F9qcBR7g9lW7_V8bJolURMlgNUaxEOig -> https://www.linkedin.com/in/tiana-sanchez-2077421a1"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0825,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001007,
+  "total_usd": 0.0835,
+  "accounts_searched": 1,
+  "people": 29,
+  "usd_per_account": 0.0835,
+  "usd_per_person": 0.0029
+ },
+ "timings": {
+  "total_seconds": 104.597,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.354,
+   "linkedin": 43.87,
+   "website": 42.194,
+   "extract": 0.005,
+   "label": 18.173,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-dasmenresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-dasmenresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0835,
+   "by_kind": {
+    "persona_profile": 0.0825,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000311,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dasmenresidential.com",
+    "record_id": "68a923af-76af-4b03-90ef-dff92c618457",
+    "identity": {
+     "attio_name": "Dasmen Residential",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dasmen-residential",
+     "linkedin": "https://www.linkedin.com/company/dasmen-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 31
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dasmenresidential.com/"
+    ],
+    "people_found": 29,
+    "people_banked": 29,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 10,
+     "Leasing agent": 16
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 29,
+   "banked": 29,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 10,
+   "Leasing agent": 16
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 27
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-dasmenresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

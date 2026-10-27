@@ -1,0 +1,762 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-fred-inc-com",
+ "label": "cursor-oct22b-b2-find-fred-inc-com",
+ "started": "2026-10-22T12:28:11Z",
+ "ended": "2026-10-22T12:30:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.285
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:fred-inc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/fiduciary-real-estate-development)"
+    }
+   ],
+   "seconds": 43.239
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 52.06
+  },
+  {
+   "name": "extract",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 73,
+   "passed": 38,
+   "stopped": [
+    {
+     "id": "li:fred-inc.com:ACwAAAJxlmAB_nuwBNZ87etiiO8C1K1MY3ONYPw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABkpp9QB3vyPnDYutHl68Hy6wRk0_5PdPns",
+     "reason": "label:not_target",
+     "detail": "Property Manager - The 85 at Maple Grove Apartments"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAB_d34BZyQvs8ON8PJUuzPuLWL7NdybacE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAHRIu4BNGXJ8fQokKhobwOzz_ODGflJMsE",
+     "reason": "label:board_or_advisor",
+     "detail": "Executive Chairman"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAACqqMX4BWC_uUisrm-d-ZzPY_YLp1ZSqyO0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAJUUYABwabkvtTzVxpchmDsmi1eY4rcMTI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAP7h-8BlpuIf9C__Hga71pmZo2NOkvETFA",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAABGsb0BBoaeh4KErb_9pA3l3jdg3eDJyag",
+     "reason": "label:not_target",
+     "detail": "Marketing and Training Department Manager"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAJUq_MB3KA_TIVf1kCbPHJJ_4zunM9CbHk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADp3or0BaTATWWlznviq319oj4dXGCHaaCM",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAATwud0BZEkM8HOUAhMnwfopaGlPJZhNAMI",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAF1qcj4BtQ6SUbAMXWYyJ0sYwTUQqUgRvWg",
+     "reason": "label:not_target",
+     "detail": "Assistant Superintendent"
+    },
+    {
+     "id": "web:fred-inc.com:ryan-schultz",
+     "reason": "label:board_or_advisor",
+     "detail": "Executive Chairman, Shareholder"
+    },
+    {
+     "id": "web:fred-inc.com:ted-kellner",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman and Majority Shareholder"
+    },
+    {
+     "id": "web:fred-inc.com:kristi-peirce",
+     "reason": "label:not_target",
+     "detail": "Vice President of Corporate Finance"
+    },
+    {
+     "id": "web:fred-inc.com:peter-todd",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:fred-inc.com:michael-bingham",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:fred-inc.com:casey-malek",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:fred-inc.com:jackie-forecki",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:fred-inc.com:tom-witzel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fred-inc.com:andy-mcdonald",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fred-inc.com:danielle-dahl",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:fred-inc.com:greg-thelen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fred-inc.com:tim-wittkopp",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Construction"
+    },
+    {
+     "id": "web:fred-inc.com:jacob-kuzdas",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:fred-inc.com:david-ferrell",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:fred-inc.com:paul-schmitter",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:fred-inc.com:jason-streit",
+     "reason": "label:not_target",
+     "detail": "Director of Technology"
+    },
+    {
+     "id": "web:fred-inc.com:erin-ball",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Enablement"
+    },
+    {
+     "id": "web:fred-inc.com:kristin-janowski",
+     "reason": "label:not_target",
+     "detail": "Director of Organizational Development"
+    },
+    {
+     "id": "web:fred-inc.com:andy-kiener",
+     "reason": "label:not_target",
+     "detail": "Senior Director of New Development"
+    },
+    {
+     "id": "web:fred-inc.com:rachel-wagabaza",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:fred-inc.com:tyler-giese",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:fred-inc.com:shauna-tisdall",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:fred-inc.com:jeff-leamy",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fred-inc.com:ACwAAAGwxgsB2b94bPPkowL4Hxf49c1vGsWkJYQ",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAGwxgsB2b94bPPkowL4Hxf49c1vGsWkJYQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABPaqdQBiKen1TplmsoWXWIYVwsgXJhQIWI",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABPaqdQBiKen1TplmsoWXWIYVwsgXJhQIWI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAD55RXcBBDisVT1rBFRDB6Jee6G4WFaEoFk",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAD55RXcBBDisVT1rBFRDB6Jee6G4WFaEoFk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAEwcxmMB_oLueel4XAN7N1arrjtflJ6-Vy8",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAEwcxmMB_oLueel4XAN7N1arrjtflJ6-Vy8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABUuFnIBgDAAgPp4RN97fsQzXSevGOs0uTk",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABUuFnIBgDAAgPp4RN97fsQzXSevGOs0uTk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAKdN6cBOMQI4zDs1UMrWiKq-S_y26uIvIk",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAKdN6cBOMQI4zDs1UMrWiKq-S_y26uIvIk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAMW-HABsswvsOxUHp8JsNjIoOZUSiWM_wQ",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development, Inc."
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAMW-HABsswvsOxUHp8JsNjIoOZUSiWM_wQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAJE5v4BZO0GyXXlG8g7-fLpNq93-D8yWE8",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAJE5v4BZO0GyXXlG8g7-fLpNq93-D8yWE8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAT545EBVMflAThooMcpvygdTRCr6PO2C3g",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAT545EBVMflAThooMcpvygdTRCr6PO2C3g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABJezLUBYMpxewXBmZ-PXsxLzSALQnWS_34",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABJezLUBYMpxewXBmZ-PXsxLzSALQnWS_34",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAGAqnpQBDW6UhPVZtgoXAUGdfAYk9TcDq6Y",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAGAqnpQBDW6UhPVZtgoXAUGdfAYk9TcDq6Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADnwTfIB5v4oF88Lx2rRi1MAOgTjfNU1wCg",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADnwTfIB5v4oF88Lx2rRi1MAOgTjfNU1wCg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABWYeQwBLdZTp5B1DOFQFG64YNi05P0gRdA",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABWYeQwBLdZTp5B1DOFQFG64YNi05P0gRdA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAFeqvnUBPnTnGPrSfHSn8wPUjh2dL4YpT34",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAFeqvnUBPnTnGPrSfHSn8wPUjh2dL4YpT34",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAACBhpb0B4sCbrdavAXpBMQI2euGYnLa-TQM",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAACBhpb0B4sCbrdavAXpBMQI2euGYnLa-TQM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAC9gMeQB6KoWM1-pB3JjN7pASmiaSCuX0zg",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAC9gMeQB6KoWM1-pB3JjN7pASmiaSCuX0zg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAADr9v8BuApRBEBLaH78TSZcTyq__mWpl4I",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAADr9v8BuApRBEBLaH78TSZcTyq__mWpl4I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAC9wTMBNvIcq0uX1MFfsqeaddsSC86k4fM",
+     "reason": "label:company_mismatch",
+     "detail": "fiduciary real estate development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAC9wTMBNvIcq0uX1MFfsqeaddsSC86k4fM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAFUzE5UBEbLlQmivH3Gw__gb_4-SFOk3_BU",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAFUzE5UBEbLlQmivH3Gw__gb_4-SFOk3_BU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADp9fdwBdsB9TGNijIXfNmOYGdRrLAlZzBE",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADp9fdwBdsB9TGNijIXfNmOYGdRrLAlZzBE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADq5bXsBcEs_gfEvUYVR7OBTZ8zofKbvsgI",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADq5bXsBcEs_gfEvUYVR7OBTZ8zofKbvsgI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAXtc20BLyWyaEltSwP-JgmBpAoipuOTEl0",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAXtc20BLyWyaEltSwP-JgmBpAoipuOTEl0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAACnUGb4B81PMxgwBqM09mlAAeJHJGOKf0lc",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAACnUGb4B81PMxgwBqM09mlAAeJHJGOKf0lc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAPVKlABNznTQtxaZ9_XgUgMnO8G5kKwWsg",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAPVKlABNznTQtxaZ9_XgUgMnO8G5kKwWsg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAF2x0BwBKpDXTjf0UsUnGTQ1p6ixJQINQg0",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAF2x0BwBKpDXTjf0UsUnGTQ1p6ixJQINQg0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAFCSp_8BqYMy6QeiQENfbSpfydPr3md3Oks",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAFCSp_8BqYMy6QeiQENfbSpfydPr3md3Oks",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAhyeD4BIR_7xiK3eMHjPBQfEZwyoMpbfKc",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAAhyeD4BIR_7xiK3eMHjPBQfEZwyoMpbfKc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABaBve8BobS8DIBXJgdJklFNhxs4zTqss-M",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABaBve8BobS8DIBXJgdJklFNhxs4zTqss-M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAEq8ZhIBG2uCFBPZBL0w9uUprOhuCOri-Fo",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAEq8ZhIBG2uCFBPZBL0w9uUprOhuCOri-Fo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADEvI2IBKTDeZ_z6h3s1NjWztIVbTthby9I",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAADEvI2IBKTDeZ_z6h3s1NjWztIVbTthby9I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABPG8dIB8sT08zuL_Opu6Ps8Mp2oZcWpAEQ",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real State Development Inc"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAABPG8dIB8sT08zuL_Opu6Ps8Mp2oZcWpAEQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAGp333cBgiO3fslqjKX8UpiaOZu4RDHm_fg",
+     "reason": "label:company_mismatch",
+     "detail": "Fiduciary Real Estate Development"
+    },
+    {
+     "id": "li:fred-inc.com:ACwAAGp333cBgiO3fslqjKX8UpiaOZu4RDHm_fg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:fred-inc.com:craig-raddatz",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 30.91
+  },
+  {
+   "name": "merge",
+   "arrived": 38,
+   "passed": 33,
+   "stopped": [
+    {
+     "id": "web:fred-inc.com:steve-bersell",
+     "reason": "merge:duplicate",
+     "detail": "li:fred-inc.com:ACwAAAGwxgsB2b94bPPkowL4Hxf49c1vGsWkJYQ"
+    },
+    {
+     "id": "web:fred-inc.com:craig-raddatz",
+     "reason": "merge:duplicate",
+     "detail": "li:fred-inc.com:ACwAAAKdN6cBOMQI4zDs1UMrWiKq-S_y26uIvIk"
+    },
+    {
+     "id": "web:fred-inc.com:tony-derosa",
+     "reason": "merge:duplicate",
+     "detail": "li:fred-inc.com:ACwAAAMW-HABsswvsOxUHp8JsNjIoOZUSiWM_wQ"
+    },
+    {
+     "id": "web:fred-inc.com:austin-mautz",
+     "reason": "merge:duplicate",
+     "detail": "li:fred-inc.com:ACwAAAJE5v4BZO0GyXXlG8g7-fLpNq93-D8yWE8"
+    },
+    {
+     "id": "web:fred-inc.com:brett-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:fred-inc.com:ACwAAAT545EBVMflAThooMcpvygdTRCr6PO2C3g"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.13,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001344,
+  "total_usd": 0.1383,
+  "accounts_searched": 1,
+  "people": 33,
+  "usd_per_account": 0.1383,
+  "usd_per_person": 0.0042
+ },
+ "timings": {
+  "total_seconds": 127.504,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.285,
+   "linkedin": 43.239,
+   "website": 52.06,
+   "extract": 0.009,
+   "label": 30.91,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-fred-inc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-fred-inc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1383,
+   "by_kind": {
+    "persona_profile": 0.13,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 20,
+    "distinct_rows": 20,
+    "batches": 1,
+    "answered": 20,
+    "retried": 0,
+    "usd": 0.000641,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fred-inc.com",
+    "record_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+    "identity": {
+     "attio_name": null,
+     "site_name": "FRED Corporate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fiduciary-real-estate-development",
+     "linkedin": "https://www.linkedin.com/company/fiduciary-real-estate-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'fredinc'; the company page fiduciary-real-estate-development does; repair: exa names the page already tried (https://www.linkedin.com/company/fiduciary-real-estate-development)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 44
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fred-inc.com/our-team/"
+    ],
+    "people_found": 33,
+    "people_banked": 33,
+    "by_persona": {
+     "C-suite": 8,
+     "Leasing manager": 1,
+     "Leasing agent": 24
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 33,
+   "banked": 33,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Leasing manager": 1,
+   "Leasing agent": 24
+  },
+  "found_via_counts": {
+   "linkedin": 27,
+   "website": 1,
+   "linkedin, website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-fred-inc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

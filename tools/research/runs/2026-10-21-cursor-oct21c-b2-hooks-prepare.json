@@ -1,0 +1,95 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21c-b2-hooks-prepare",
+ "label": "cursor-oct21c-b2-hooks-prepare",
+ "started": "2026-10-21T19:43:36Z",
+ "ended": "2026-10-21T19:43:47Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "e51c4126-8a0d-4388-be83-c087d4528011",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "7b475bd1-c366-4680-ba1a-6be1d1f06209",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "da8bfb3f-f95f-45ca-a100-9e4502a1ce7d",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "918e95f9-6f19-4e44-b5f0-df531a5ab4e7",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "e51c4126-8a0d-4388-be83-c087d4528011",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "7b475bd1-c366-4680-ba1a-6be1d1f06209",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "da8bfb3f-f95f-45ca-a100-9e4502a1ce7d",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "918e95f9-6f19-4e44-b5f0-df531a5ab4e7",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 6.588
+  }
+ ],
+ "cost": {
+  "exa_searches": 8,
+  "exa_usd": 0.056,
+  "exa_usd_by_person": {
+   "e51c4126-8a0d-4388-be83-c087d4528011": 0.014,
+   "7b475bd1-c366-4680-ba1a-6be1d1f06209": 0.014,
+   "da8bfb3f-f95f-45ca-a100-9e4502a1ce7d": 0.014,
+   "918e95f9-6f19-4e44-b5f0-df531a5ab4e7": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 6.588,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 6.588
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 4
+  },
+  "dig_list": []
+ }
+}

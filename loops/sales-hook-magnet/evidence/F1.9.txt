@@ -1,0 +1,34 @@
+VERIFY F1.9 · verifier verify-ds1-git (not worker W0) · at 2026-10-27T08:32:53Z
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub-live && git fetch -q origin; git log origin/main -1 --format='%h %cI %s' -- tools/linkedin/convex/send.ts
+exit: 0
+output:
+3a43e75b 2026-10-26T17:39:58+04:00 LinkedIn engine: commit the 10-23 fixes as-is (no Convex deploy)
+
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub && git diff 3a43e75b -- tools/linkedin/convex/alerts.ts tools/linkedin/convex/alerts.test.ts tools/linkedin/convex/control.ts tools/linkedin/convex/errors.ts tools/linkedin/convex/livefix.test.ts tools/linkedin/convex/send.ts tools/linkedin/docs/known-fixes.md
+exit: 0
+output:
+(empty; git diff --stat also empty)
+
+cmd (byte-compare, shared checkout): for p in <the 7 paths>; do git show 3a43e75b:$p | cmp - $p && echo "equal $p"; done
+exit: 0
+output:
+equal tools/linkedin/convex/alerts.ts
+equal tools/linkedin/convex/alerts.test.ts
+equal tools/linkedin/convex/control.ts
+equal tools/linkedin/convex/errors.ts
+equal tools/linkedin/convex/livefix.test.ts
+equal tools/linkedin/convex/send.ts
+equal tools/linkedin/docs/known-fixes.md
+
+cmd: B=$(git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/base-sha.txt); git merge-base --is-ancestor 3a43e75b $B && echo below-base
+exit: 0
+output:
+below-base
+
+cmd (supporting): git log -1 --format='%h %s' a558717d^ ; git show --stat 3a43e75b
+exit: 0
+output:
+3a43e75b LinkedIn engine: commit the 10-23 fixes as-is (no Convex deploy)
+ 7 files changed, 112 insertions(+), 4 deletions(-)  [exactly the 7 paths, nothing else]
+
+note: The commit line, the empty diff in the shared checkout, and below-base all show. The byte-compare agrees. 3a43e75b is the direct parent of the base commit a558717d and holds only the 7 paths. In the shared checkout, git status shows those 7 files as ' M', but only because the checkout's local main is behind origin/main. Their contents equal 3a43e75b. I could not check the clause 'no convex deploy anywhere in the loop's transcript', because I have no access to that transcript. The only proxy I had: on origin/main, the loop folder's evidence/ledger text mentions Convex deploy only as 'no Convex deploy'. The evaluator must confirm the transcript clause.

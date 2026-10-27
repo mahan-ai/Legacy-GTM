@@ -1,0 +1,581 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-fathproperties-com",
+ "label": "cursor-oct22b-b4-find-fathproperties-com",
+ "started": "2026-10-22T12:32:34Z",
+ "ended": "2026-10-22T12:34:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.19
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:fathproperties.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/fath-properties)"
+    }
+   ],
+   "seconds": 34.144
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fathproperties.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:fathproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 35.156
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:fathproperties.com:0",
+     "reason": "extract:site_email",
+     "detail": "becky@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:1",
+     "reason": "extract:site_email",
+     "detail": "bob.williams@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:3",
+     "reason": "extract:site_email",
+     "detail": "jordann.morgan@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:4",
+     "reason": "extract:site_email",
+     "detail": "jen.johnson@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:5",
+     "reason": "extract:site_email",
+     "detail": "brent.neiger@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:6",
+     "reason": "extract:site_email",
+     "detail": "tammy.trace@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:7",
+     "reason": "extract:site_email",
+     "detail": "afua.nantwi@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:8",
+     "reason": "extract:site_email",
+     "detail": "corey.peterson@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:9",
+     "reason": "extract:site_email",
+     "detail": "susan.white@fathproperties.com"
+    },
+    {
+     "id": "xr:fathproperties.com:10",
+     "reason": "extract:site_email",
+     "detail": "lucia.porta@fathproperties.com"
+    }
+   ],
+   "seconds": 0.022
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:fathproperties.com:ACwAAAJtu2IBUNfSvsJ0X0M7HpGr0ZV9UvqDFXg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAaIkP0BkpQZiYoVA4JIEI80Zg2smS1Zhtk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAChVz1IBGnc-SaoCzqlUhy5O71Gfpmgth8g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAABpklSABRw_QU2qxjYVONGLNkh3LAxcetPU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACw8OpYBmVqJEMXOd_jhgkuu7Z2ndYWi34Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAe43DAB7A8Zq1ide79cZFbTtX2Ts1g0pOM",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADI6A-YB5YWB3-kFceWnvxGIS0fK-pzsxGg",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAEH1zSUB5peGP8HjbUPc3VWBTVsmgpYJyzI",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "web:fathproperties.com:bob-winkler",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:fathproperties.com:jen-johnson",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Training"
+    },
+    {
+     "id": "web:fathproperties.com:brent-neiger",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:fathproperties.com:tammy-trace",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:fathproperties.com:afua-nantwi",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:fathproperties.com:corey-peterson",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:fathproperties.com:susan-white",
+     "reason": "label:not_target",
+     "detail": "Sr. Regional Property Manager"
+    },
+    {
+     "id": "web:fathproperties.com:lucia-porta",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fathproperties.com:ACwAADpffwwBHg7SJsWNdc-beSlKKzYUjABXWQM",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADpffwwBHg7SJsWNdc-beSlKKzYUjABXWQM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADisQ40B0VyDdpe_v038Hh0B6RoKbA7hiLA",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADisQ40B0VyDdpe_v038Hh0B6RoKbA7hiLA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAFdwIUBurlr9gUck3GLC2_y5ok-hH9idNo",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAFdwIUBurlr9gUck3GLC2_y5ok-hH9idNo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAFE0vsoB772dvVe5k04JNaIUrnWrSfOcS-U",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAFE0vsoB772dvVe5k04JNaIUrnWrSfOcS-U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAffb2kB006dcXjJlAaTD3J4X3-_8KpXp6k",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAffb2kB006dcXjJlAaTD3J4X3-_8KpXp6k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACTrKFkBHHz7RYWTRcKr55U2y_grV9G-zCI",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACTrKFkBHHz7RYWTRcKr55U2y_grV9G-zCI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADZa6n8BbaT_t75cHV0-8ei1W8JQsfUVFpM",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADZa6n8BbaT_t75cHV0-8ei1W8JQsfUVFpM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADimHnoBdemEEWC_rHNkT9prl2rYK8f13_w",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADimHnoBdemEEWC_rHNkT9prl2rYK8f13_w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAGEx_xABp-PE3glxcBurGFwZ8bbo3Aj0bOQ",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAGEx_xABp-PE3glxcBurGFwZ8bbo3Aj0bOQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACR0LhUBreT08EiSaninn3TTwPas-BPLwSQ",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACR0LhUBreT08EiSaninn3TTwPas-BPLwSQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADHoND4B0ucr7JLGwDOLcNaMUZbEWZ5AOMU",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAADHoND4B0ucr7JLGwDOLcNaMUZbEWZ5AOMU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAABvLDqgBGgykd_Q1hMNO-UenUTrRca2vGg0",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAABvLDqgBGgykd_Q1hMNO-UenUTrRca2vGg0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACM6LIwBK_qkd5vTVyNlHJdb3DT_x7uIKNI",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACM6LIwBK_qkd5vTVyNlHJdb3DT_x7uIKNI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAABpklSABRw_QU2qxjYVONGLNkh3LAxcetPU",
+     "reason": "label:company_mismatch",
+     "detail": "University of North Texas"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAZJ9usByBvJIxBIWHn15iG2_j0GvfG3nkE",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAAZJ9usByBvJIxBIWHn15iG2_j0GvfG3nkE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAEidnocBLcuzUY4MxsnlSpwWn362P6mpvmw",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAEidnocBLcuzUY4MxsnlSpwWn362P6mpvmw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAFH6sn8B2fInzePancMR5xynfAvxhFHSD9s",
+     "reason": "label:company_mismatch",
+     "detail": "Fath Properties"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAFH6sn8B2fInzePancMR5xynfAvxhFHSD9s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.693
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:fathproperties.com:ACwAADimHnoBdemEEWC_rHNkT9prl2rYK8f13_w",
+     "reason": "merge:duplicate",
+     "detail": "li:fathproperties.com:ACwAADisQ40B0VyDdpe_v038Hh0B6RoKbA7hiLA"
+    },
+    {
+     "id": "web:fathproperties.com:becky-alejandrino",
+     "reason": "merge:duplicate",
+     "detail": "li:fathproperties.com:ACwAADisQ40B0VyDdpe_v038Hh0B6RoKbA7hiLA"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAFH6sn8B2fInzePancMR5xynfAvxhFHSD9s",
+     "reason": "merge:duplicate",
+     "detail": "li:fathproperties.com:ACwAAGEx_xABp-PE3glxcBurGFwZ8bbo3Aj0bOQ"
+    },
+    {
+     "id": "web:fathproperties.com:bob-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:fathproperties.com:ACwAACM6LIwBK_qkd5vTVyNlHJdb3DT_x7uIKNI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fathproperties.com:ACwAADimHnoBdemEEWC_rHNkT9prl2rYK8f13_w",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:fathproperties.com:ACwAADisQ40B0VyDdpe_v038Hh0B6RoKbA7hiLA"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAAFH6sn8B2fInzePancMR5xynfAvxhFHSD9s",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:fathproperties.com:ACwAAGEx_xABp-PE3glxcBurGFwZ8bbo3Aj0bOQ"
+    },
+    {
+     "id": "li:fathproperties.com:ACwAACM6LIwBK_qkd5vTVyNlHJdb3DT_x7uIKNI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACM6LIwBK_qkd5vTVyNlHJdb3DT_x7uIKNI -> https://www.linkedin.com/in/bob-williams-724b1a145"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.014,
+  "llm_usd": 0.00097,
+  "total_usd": 0.0725,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0725,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 87.206,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.19,
+   "linkedin": 34.144,
+   "website": 35.156,
+   "extract": 0.022,
+   "label": 17.693,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-fathproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-fathproperties-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-fathproperties-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0725,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000307,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fathproperties.com",
+    "record_id": "8dbe992a-8974-4205-843c-73c8efe8b89c",
+    "identity": {
+     "attio_name": "Fath Management Co.",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fath-properties",
+     "linkedin": "https://www.linkedin.com/company/fath-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/fath-properties)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 24
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fathproperties.com/contactus"
+    ],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-fathproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

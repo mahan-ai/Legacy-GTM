@@ -1,0 +1,93 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "0208590e-6bb7-4594-9ac5-088d2bc0962a",
+      "domain": "repassproperties.com",
+      "name": "Repass Properties",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://repassproperties.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "700 Canebrake Dr",
+        "address_full": "700 Canebrake Dr, Nashville, TN 37209",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/700-Canebrake-Dr-Nashville,-TN-37209_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Repass Properties AppFolio feed today at $2,400, and the AppFolio detail copy matches the Zillow rental description (West Nashville 3-bed, hardwood floors, $350 pet fee)."
+      },
+      "evidence": "Zillow price history for 700 Canebrake Dr, Nashville, TN 37209 shows Listed for rent on 8/14/2026 at $2,400; 2026-10-21 minus that date is 68 days. The same address and rent are on https://repassproperties.appfolio.com/listings today. Older feed listings (2409 Alameda St listed 8/7/2026, 1421 Janie Ave and 171 McCall St listed 7/14/2026, 3105 Dudley Ave listed 6/23/2026, 1014 17th Ave S listed 6/12/2026) are 70+ days and were not used.",
+      "unknowns": "No Zillow rental price history for 6105-A New York Ave, 1501 Clayton Ave B, 1017 12th Ave S units A and B, 1507 Porter Rd #203, 3304 B Trevor St, or 1714 Ashwood Ave units B and C. repassproperties.com/rental_listings showed 0 results; the live inventory is the AppFolio feed."
+    },
+    {
+      "account_id": "0230654d-fabf-4737-9614-bcfa7ccec4e5",
+      "domain": "novelmanagement.com",
+      "name": "Novel Management",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://novelmanagementllc.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "10257 NW 9th Street Cir #10-206",
+        "address_full": "10257 NW 9th Street Cir #10-206, Miami, FL 33172",
+        "days": 29,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-22",
+        "source_url": "https://www.zillow.com/homes/10257-NW-9th-St-Cir-Miami,-FL-33172_rb/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Zillow lists it for rent, source MIAMI #A12091345, and the description matches the London Foster page that says listing courtesy of Novel Management, LLC (Maria Alejandra Gonzalez)."
+      },
+      "evidence": "Zillow price history shows Listed for rent on 9/22/2026 at $2,450 for 10257 NW 9th Street Cir #10-206; 2026-10-21 minus that date is 29 days, under the 30-day line, so the listing is named without a days claim. Buildium (novelmanagementllc.managebuilding.com) said there are no available rentals. CondoIntelligence showed six active Novel Management, LLC rental rows.",
+      "unknowns": "Buildium has no vacancies, so this MLS rental was not re-checked on a firm portal. 1652 SE 28th St #200 (MLS A12067414, Novel Management, LLC) is Pending with a site 'Days On Site: 66' that was not used. 335 S Biscayne Blvd #1601 (listed 9/18/2026 on one mirror) was Pending on London Foster as of 10/5/2026. 500 Brickell Ave #2610 was received 7/15/2026 (98 days) and was not used. List dates for MLS A12092593 and A12099074 were not found."
+    },
+    {
+      "account_id": "02a1cabc-ba10-41f6-a834-a12fb5685595",
+      "domain": "hnnatlanta.com",
+      "name": "HNN Atlanta",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://hnnatlanta.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "5557 Estates Court",
+        "address_full": "5557 Estates Court, Norcross, GA 30093",
+        "days": 20,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-01",
+        "source_url": "https://www.zillow.com/homes/5557-Estates-Ct-Norcross,-GA-30093_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the HNN Atlanta AppFolio feed today at $1,395, and the Zillow description says exclusively marketed by HNN Atlanta Inc., P.O. Box 906, Scottdale, GA 30079."
+      },
+      "evidence": "Zillow price history for 5557 Estates Court, Norcross, GA 30093 shows Listed for rent on 10/1/2026 at $1,395; 2026-10-21 minus that date is 20 days. It is one of nine residential listings on https://hnnatlanta.appfolio.com/listings today (the $1 test listing at z1234 Application Street was ignored). 1171 Woodland Ave NE unit 2 was listed for rent on 10/13/2026 (8 days).",
+      "unknowns": "No Listed-for-rent date, Zumper days-on-market, or HotPads listed date for the other live AppFolio units: 2157 Lenox Rd NE B2, C2, and C7; 2151 Lenox Rd NE C7; 2065 Nettie Ct; 887 Myrtle St NE unit 8; and 8667 Anna Way. One of those could be older than 20 days."
+    },
+    {
+      "account_id": "02e65eb3-cc1f-43f0-965e-37878f418583",
+      "domain": "wasatchpm.com",
+      "name": "Wasatch Property Managers",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "",
+      "category": "with_days",
+      "listing": {
+        "name": "19 Payday Dr",
+        "address_full": "19 Payday Dr, Park City, UT 84060",
+        "days": 53,
+        "days_signal": "other",
+        "listed_date": "2026-08-29",
+        "source_url": "https://www.rentalsource.com/details/19-payday-dr-park-city-ut-84285471/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "The rental description names Wasatch Property Managers and (435) 776-5468, the phone on wasatchpropertymanagers.com (wasatchpm.com redirects there). RentalSource lists them as the manager."
+      },
+      "evidence": "RentalSource says 19 Payday Dr was advertised on August 29, 2026; 2026-10-21 minus that date is 53 days. Zillow still shows the house for rent (current ask $4,000 after price changes on 9/11, 9/19, 9/23, 9/29, and 10/13/2026) and Realtor.com shows it for rent today. A second live rental, 6424 S Westridge St, Murray, UT 84107, was Listed for rent on 9/9/2026 (42 days) and is newer. No public AppFolio listings subdomain was found.",
+      "unknowns": "Zillow's extracted price history for 19 Payday Dr started at the 9/11/2026 price change; the Listed for rent row was behind Show more and was not read. ShowMeTheRent also listed 533 S 450 E, 1119 N Nayon St, and 125 Parkview Ter; those were not current Zillow rentals. A separate June 22, 2026 MLS rental at 19 Payday Dr is Windermere, not this firm."
+    }
+  ]
+}

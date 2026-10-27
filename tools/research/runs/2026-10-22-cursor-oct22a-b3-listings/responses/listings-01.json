@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "27074c04-600e-4fcf-bbc4-eca1f167b2fa",
+      "domain": "firm.vip",
+      "name": "First Investor Realty & Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.firm.vip/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "11816 Basking Dr",
+        "address_full": "11816 Basking Dr, Charlotte, NC 28214",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/11816-Basking-Dr-Charlotte,-NC-28214_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The only AVAILABLE card on firm.vip/rentals today is this address at $2,150, and the Zillow description matches that card word for word, including the First Investor Realty & Management screening notes."
+      },
+      "evidence": "Zillow price history for 11816 Basking Dr, Charlotte, NC 28214 shows the latest Listed for rent on 8/18/2026 at $2,200, then a price change to $2,150 on 9/23/2026. Today 2026-10-22 minus 2026-08-18 is 65 days.",
+      "unknowns": "The firm's page states 2,150 sqft; Zillow states 1,762 sqft. Other cards on the rentals page are marked RENTED and were not counted."
+    },
+    {
+      "account_id": "27cd36c2-f86e-4824-8975-f1a37123d0d9",
+      "domain": "keyrenternaples.com",
+      "name": "Keyrenter Naples",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://keyrenter099.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "529 Saint Andrews Blvd",
+        "address_full": "529 Saint Andrews Blvd, Naples, FL 34113",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/529-Saint-Andrews-Blvd-Naples,-FL-34113_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Keyrenter Naples AppFolio (keyrenter099), linked from keyrenternaples.com/rentals, at $2,995. The Zillow description names Keyrenter Naples and the current rent matches the 10/13/2026 price change to $2,995."
+      },
+      "evidence": "Zillow price history shows the latest Listed for rent on 8/20/2026 at $3,095 and a price change to $2,995 on 10/13/2026. Today 2026-10-22 minus 2026-08-20 is 63 days. Dated feed-mates were either 70+ days or newer than this one.",
+      "unknowns": "8174 Lucello Ter S is on the AppFolio feed at $7,500, but Zillow shows it for sale and other sites show a $10,000 rental listed by Dalton Wade, not Keyrenter. 3132 Francis Ave units A and C show $0 rent. Zillow resolved 5807 Double Eagle Cir to unit 4613 rather than 4617, and 1950 W Crown Pointe Blvd B207 to a for-sale page."
+    },
+    {
+      "account_id": "27d87c4c-02f7-4db1-9f5c-e0fe64c595f6",
+      "domain": "coresrealestate.com",
+      "name": "Cores Real Estate",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://coresrealestate.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 01-1208 at Azul Baldwin Park",
+        "address_full": "4460 Lower Park Rd, Orlando, FL 32814",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/azul-baldwin-park-orlando-fl/5l0v7nq/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Cores Real Estate's properties page lists Azul Baldwin Park and links to azulbaldwinpark.com. Zumper names Cores Real Estate as the manager at 4460 Lower Park Rd. Apartments.com shows A2 unit 01-1208, a 1-bed, available now at $1,791."
+      },
+      "evidence": "Cores is an in-house multifamily operator (RentCafe resident login at coresmgt.securecafe.com). Apartments.com lists five available A2 units at Azul Baldwin Park, including unit 01-1208 available now. No per-unit listed date was used.",
+      "unknowns": "Did not count open units at the other operating communities (The Verandas, Legends at Rancho Belago, Rose Heights, Linden on the GreeneWay, Ashford Place, West Oak). Community sites returned 403 to a direct fetch; availability is from apartments.com and the community homepage."
+    },
+    {
+      "account_id": "28aa2f27-259b-4954-acd6-6b9229d478d6",
+      "domain": "recob.net",
+      "name": "Recob Real Estate Services",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://recobrealestate.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "5256 Adams Ave #6",
+        "address_full": "5256 Adams Ave #6, San Diego, CA 92115",
+        "days": 40,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-12",
+        "source_url": "https://www.zillow.com/homes/5256-Adams-Ave-San-Diego,-CA-92115_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On recobrealestate.appfolio.com/listings today, linked from recob.net/available-for-rent, at $2,795, 2 bed/1 bath, 750 sqft. Zillow's 10/10/2026 price is $2,795 and the description matches Recob's other AppFolio copy (solar, $1,000 deposit OAC)."
+      },
+      "evidence": "Zillow's latest Listed for rent for 5256 Adams Ave #6 is 9/12/2026 at $2,845, then a price change to $2,795 on 10/10/2026. Today 2026-10-22 minus 2026-09-12 is 40 days. 5148 Manchester Rd #8 was listed the same day; 716 Broadway units 20 and 23 were listed 7/17/2026 (97 days) and were not used.",
+      "unknowns": "8305 Finley Ave studio ($1,495, available now) has no Zillow rental page; the street resolves to an off-market 4-bedroom house. 5106 69th St unit 5106 was off market on Zillow."
+    },
+    {
+      "account_id": "28aadf18-c39c-40c3-b2fe-a9a8460da7d6",
+      "domain": "lasvegaspropertymanagementinc.net",
+      "name": "PMI Vegas Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.lasvegaspropertymanagementinc.net/las-vegas-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Homes for Rent page embeds Rentvine, and both https://pmivegasproperties.rentvine.com/api/public/listings and the site widget API /_system/plugins/rentvine/api/listings returned an empty list. The public properties API returned 15 properties, all isActive 0.",
+      "unknowns": "No separate long-term rental feed was found. The vacation-rentals path returned 404."
+    }
+  ]
+}

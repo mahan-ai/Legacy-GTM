@@ -1,0 +1,551 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-cwres-com",
+ "label": "cursor-oct23a-b3-find-cwres-com",
+ "started": "2026-10-23T13:04:19Z",
+ "ended": "2026-10-23T13:06:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.211
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.128
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.591
+  },
+  {
+   "name": "extract",
+   "arrived": 54,
+   "passed": 49,
+   "stopped": [
+    {
+     "id": "xr:cwres.com:1",
+     "reason": "extract:duplicate",
+     "detail": "Adam Cook / President"
+    },
+    {
+     "id": "xr:cwres.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Heather / Human Resources Manager"
+    },
+    {
+     "id": "xr:cwres.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Kathleen / Controller"
+    },
+    {
+     "id": "xr:cwres.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Thomas / Vice President of Oregon"
+    },
+    {
+     "id": "xr:cwres.com:5",
+     "reason": "extract:duplicate",
+     "detail": "Adam Cook / President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.083
+  },
+  {
+   "name": "label",
+   "arrived": 59,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:cwres.com:ACwAAABet5QBeoKMz3G1tDzAxVs4ArCfLBRjGts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwres.com:ACwAAC9W1c0BLqZoNVmZ-pfdxGesKL0iceIxzqc",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Portfolio Manager"
+    },
+    {
+     "id": "li:cwres.com:ACwAAAJu2AwBP9XkdYcNcNuJRGOqRYpHp-aKm2Q",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwres.com:ACwAAAPQvwMBYPwWpQVFktBE-rFFUFREzSinZls",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwres.com:ACwAABGyXC4B5EPu1W_HlI1g0Y4KCdWirb_6krk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwres.com:ACwAAD5qb-YBYYggrk8ZxEwze2J6NOeRaTz8U4c",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:cwres.com:ACwAABeP7dEBS5oBPObRuaRiEec6Xf1defosaVw",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "web:cwres.com:heather-mcduffie",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:cwres.com:kathleen-landau",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:cwres.com:sean-kelly",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:cwres.com:jeremiah-tilse",
+     "reason": "label:not_target",
+     "detail": "IT Coordinator"
+    },
+    {
+     "id": "web:cwres.com:brian-hoag",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:jim-ryan",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:marcus-vance",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:amy-jaques",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:michelle-shipman",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:cory-dettrich",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:sara-kelsay",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:david-carr",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:sarah-hall",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:jimmy-wassem",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:gian-carlodelossantos",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:christian-schmitt",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:cwres.com:nathan-eddings",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwres.com:jennifer-gonzalez",
+     "reason": "label:title_noise",
+     "detail": "Washington Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:sierra-russo",
+     "reason": "label:title_noise",
+     "detail": "Washington Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:andrew-medenhall",
+     "reason": "label:title_noise",
+     "detail": "Washington Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:jake-shin",
+     "reason": "label:title_noise",
+     "detail": "Washington Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:dayana-saenzrodriguez",
+     "reason": "label:title_noise",
+     "detail": "Oregon Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:natali-barrera",
+     "reason": "label:title_noise",
+     "detail": "Oregon Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:amber-karjalainen",
+     "reason": "label:title_noise",
+     "detail": "Oregon Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:audra-orsolini",
+     "reason": "label:title_noise",
+     "detail": "Oregon Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:sarah-hoerr",
+     "reason": "label:not_target",
+     "detail": "Oregon Receptionist/Office Coordinator"
+    },
+    {
+     "id": "web:cwres.com:tyler-landau",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:cwres.com:azalea-falk",
+     "reason": "label:not_target",
+     "detail": "Senior Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:crystal-heath",
+     "reason": "label:not_target",
+     "detail": "Senior Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:irvin-alvarez",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:teresa-garrett",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:ken-foote",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:dominique-barrera",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:stephanie-fisher",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:chelsea-keller",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:abdiel-morales",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:cwres.com:chris-guernsey",
+     "reason": "label:not_target",
+     "detail": "Oregon Sales Manager Commonwealth Homeowner Services"
+    },
+    {
+     "id": "web:cwres.com:brandon-judy",
+     "reason": "label:not_target",
+     "detail": "Washington Sales Assistant Manager Commonwealth Homeowner Services"
+    },
+    {
+     "id": "web:cwres.com:melisa-cook",
+     "reason": "label:not_target",
+     "detail": "CHS Operations Manager"
+    },
+    {
+     "id": "web:cwres.com:madianna-horn",
+     "reason": "label:title_noise",
+     "detail": "CAMI / CHS Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:lisa-molini",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwres.com:kraig-mascola",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwres.com:angela-ware",
+     "reason": "label:not_target",
+     "detail": "CAMI Accounting Specialist"
+    },
+    {
+     "id": "web:cwres.com:sheri-struthers",
+     "reason": "label:title_noise",
+     "detail": "CAMI Administrative Assistant"
+    },
+    {
+     "id": "web:cwres.com:brett-case",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cwres.com:ACwAAAJu2AwBP9XkdYcNcNuJRGOqRYpHp-aKm2Q",
+     "reason": "label:company_mismatch",
+     "detail": "Commonwealth Commercial Brokerage Company"
+    },
+    {
+     "id": "web:cwres.com:adam-cook",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cwres.com:thomas-petitt",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:cwres.com:melissa-gerard",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 24.858
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:cwres.com:ACwAAAn-0eMBmio3n5Tx55_v6OtGV6cPZkxtNM8",
+     "reason": "merge:duplicate",
+     "detail": "li:cwres.com:ACwAAAY4NcwBeDKMIh9neniAfH6mAo_jQGgjRPM"
+    },
+    {
+     "id": "web:cwres.com:adam-cook",
+     "reason": "merge:duplicate",
+     "detail": "li:cwres.com:ACwAAAE-ddwBGAwurklvk0XfG6DvigR88o38xTc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cwres.com:ACwAAAn-0eMBmio3n5Tx55_v6OtGV6cPZkxtNM8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cwres.com:ACwAAAY4NcwBeDKMIh9neniAfH6mAo_jQGgjRPM"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001194,
+  "total_usd": 0.0462,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0462,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 95.872,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.211,
+   "linkedin": 28.128,
+   "website": 42.591,
+   "extract": 0.083,
+   "label": 24.858,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cwres-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cwres-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0462,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000413,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cwres.com",
+    "record_id": "1de67bba-aa7d-42f6-b6c6-af9b20df123d",
+    "identity": {
+     "attio_name": "Commonwealth Real Estate Services",
+     "site_name": "Commonwealth Real Estate Services",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/commonwealth-real-estate-services",
+     "linkedin": "https://www.linkedin.com/company/commonwealth-real-estate-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'cwres'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cwres.com/",
+     "https://cwres.com/pages/team-members"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-cwres-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

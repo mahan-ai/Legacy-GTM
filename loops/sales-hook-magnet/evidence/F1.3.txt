@@ -1,0 +1,11 @@
+VERIFY F1.3 · verifier verify-ds1-state (not worker W0) · at 2026-10-27T08:32:22Z
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub-live && set -a && . ./.env && set +a && B=gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text) && ls -l $HOME/gtm-hub-rollback/BASE-0/*.zip; aws s3 ls s3://$B/rollback/BASE-0/; git ls-tree -r --name-only origin/main loops/sales-hook-magnet | grep -c '\.zip$'
+exit: 0 (ls) / 0 (s3 ls) / 1 (grep -c, which exits 1 on a count of 0)
+output:
+-rw-r--r--@ 1 lukaeric  staff  1475402 Oct 26 17:39 /Users/lukaeric/gtm-hub-rollback/BASE-0/gtm-ingest.zip
+-rw-r--r--@ 1 lukaeric  staff  1475402 Oct 26 17:39 /Users/lukaeric/gtm-hub-rollback/BASE-0/gtm-reply-agent.zip
+2026-10-26 17:39:33    1475402 gtm-ingest.zip
+2026-10-26 17:39:35    1475402 gtm-reply-agent.zip
+0
+
+note: Evidence met: 2 zips locally, 2 in S3 (gtm-ingest and gtm-reply-agent), 0 zips in git under loops/sales-hook-magnet. The two zips have the same bytes (sha256 1cce556dd65cabd5... for both). That is expected: deploy.sh lines 25 and 312-313 ship the same /tmp/gtm-ingest.zip to both functions.

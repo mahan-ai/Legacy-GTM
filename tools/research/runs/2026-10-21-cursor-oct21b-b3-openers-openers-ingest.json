@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b3-openers-openers-ingest",
+ "label": "cursor-oct21b-b3-openers-openers-ingest",
+ "started": "2026-10-21T18:32:06Z",
+ "ended": "2026-10-21T18:32:06Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "71acc61e-55fc-403f-a943-b8fe5d2bda49",
+     "reason": "openers:held",
+     "detail": "row 2 (pmivirginia.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "ca1d78d2-b6c5-4aae-918d-b6fd957e3edc",
+     "reason": "openers:held",
+     "detail": "row 3 (bear-pm.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "8a5557c8-da2c-4245-af15-45c0ab96fa0c",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (releasemiami.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "490f92f8-6215-4eec-9dff-6d68d96addd9",
+     "reason": "openers:held",
+     "detail": "row 10 (hrwrealty.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "5f5e1742-e549-41b7-a35d-4a3143fd9332",
+     "reason": "openers:held",
+     "detail": "row 11 (rpmphoenixvalley.com): pick is held (carried from prepare)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "openers": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b3-openers",
+  "today": "2026-10-21",
+  "openers_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-openers-openers.json",
+  "openers_written": 6,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

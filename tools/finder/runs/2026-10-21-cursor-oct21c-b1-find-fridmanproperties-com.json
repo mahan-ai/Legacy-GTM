@@ -1,0 +1,321 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b1-find-fridmanproperties-com",
+ "label": "cursor-oct21c-b1-find-fridmanproperties-com",
+ "started": "2026-10-21T19:05:08Z",
+ "ended": "2026-10-21T19:05:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.2
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.605
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fridmanproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 28.757
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "xr:fridmanproperties.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Elise / Chief Accountant"
+    },
+    {
+     "id": "xr:fridmanproperties.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Justin / Real Estate Photographer"
+    },
+    {
+     "id": "xr:fridmanproperties.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Harvey / Property Manager"
+    },
+    {
+     "id": "xr:fridmanproperties.com:10",
+     "reason": "extract:incomplete_name",
+     "detail": "Gary / Mortgage Advisor"
+    },
+    {
+     "id": "xr:fridmanproperties.com:15",
+     "reason": "extract:incomplete_name",
+     "detail": "Alexander / Plumber"
+    },
+    {
+     "id": "xr:fridmanproperties.com:16",
+     "reason": "extract:incomplete_name",
+     "detail": "Valentin / Maintenance Manager in Chicago, IL"
+    },
+    {
+     "id": "xr:fridmanproperties.com:17",
+     "reason": "extract:incomplete_name",
+     "detail": "Alex / Electrician"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.061
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:fridmanproperties.com:ana-fridman",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent & Accounting Manager"
+    },
+    {
+     "id": "web:fridmanproperties.com:sarah-fridman",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:fridmanproperties.com:eugene-fridman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fridmanproperties.com:yossi-fridman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fridmanproperties.com:oz-rubinstein",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent & Property Manager in WI"
+    },
+    {
+     "id": "web:fridmanproperties.com:christina-steele",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent in Indiana"
+    },
+    {
+     "id": "web:fridmanproperties.com:jiane-reyes",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:fridmanproperties.com:roma-havrylovych",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fridmanproperties.com:sam-goulden",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager in IN State"
+    },
+    {
+     "id": "web:fridmanproperties.com:ashley-fear",
+     "reason": "label:not_target",
+     "detail": "Housekeeping Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.625
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:fridmanproperties.com:ran-fridman",
+     "reason": "merge:duplicate",
+     "detail": "li:fridmanproperties.com:ACwAAAHBLfIB-O6BscPGIZvfEhPrQXKaJIAKtHQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000729,
+  "total_usd": 0.0257,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0257,
+  "usd_per_person": 0.0129
+ },
+ "timings": {
+  "total_seconds": 46.248,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.2,
+   "linkedin": 10.605,
+   "website": 28.757,
+   "extract": 0.061,
+   "label": 6.625,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-find-fridmanproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-find-fridmanproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0257,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000113,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fridmanproperties.com",
+    "record_id": "16dee421-b983-4e47-8b4c-f7654ab82cea",
+    "identity": {
+     "attio_name": "Fridman Properties Family",
+     "site_name": "Fridman Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/98502830",
+     "linkedin": "https://www.linkedin.com/company/98502830",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/fridman-properties-family",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fridmanproperties.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b1-find-fridmanproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

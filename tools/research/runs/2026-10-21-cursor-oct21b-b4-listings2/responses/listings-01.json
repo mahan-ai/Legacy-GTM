@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+      "domain": "elitaliving.com",
+      "name": "Elita Living Real Estate, LLC",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://elita.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "19821 Whitman Place N",
+        "address_full": "19821 Whitman Place N #1, Seattle, WA 98133",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/19821-Whitman-Place-N-Seattle,-WA-98133_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio card is 19821 Whitman Place N #1, Seattle, WA 98133, a townhome at $2,495. The Zillow page for that address is a Seattle 98133 townhouse for rent whose description names Elita Living, and the 10/12/2026 price change brings the ask to $2,495, matching the feed."
+      },
+      "evidence": "Zillow price history for 19821 Whitman Pl N, Seattle, WA 98133 shows the latest Listed for rent row on 9/2/2026 (later rows are price changes only); 2026-10-21 minus 2026-09-02 is 49 days. The same address is on https://elita.appfolio.com/listings today as unit #1 at $2,495.",
+      "unknowns": "No Listed-for-rent date for 4427 51st Ave S unit A, 1117 E Howell St, 18518 Wallingford Ave N, or 3016 12th Ave S (Zillow returned a sale or off-market page, or the wrong city). 3911 14th Ave S and 723 W Dravus St also have no Zillow rental history; a rent tracker first shows their feed rents on 2026-10-13. 6517 38th Ave NE (HotPads Listed Jun 23, page published 2026-06-23, $7,995) and 5028 Puget Blvd SW (HotPads Listed Jun 5, page published 2026-06-07) are past 70 days. 4520 51st Ave SW is still on the AppFolio feed, but HotPads says it was taken off the market on 04/25/26. 7044 8th Ave NW is on the feed titled RENTED."
+    },
+    {
+      "account_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+      "domain": "thewilsonagencytn.com",
+      "name": "The Wilson Agency",
+      "listing_model": "per-address",
+      "live_listings": 16,
+      "feed_url": "https://thewilsonagencytn.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "1429 Stratford Road #8",
+        "address_full": "1429 Stratford Road #8, Kingsport, TN 37664",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/1429-Stratford-Road-Kingsport,-TN-37664_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium unit 8 at 1429 Stratford Road, Kingsport, TN 37664 is $1,100, 2 bed / 1 bath / 1,000 sqft, and the description opens with the same Stratford Road welcome as the Zillow page, which resolved to #8 in Kingsport and shows the ask cut to $1,100 on 9/11/2026."
+      },
+      "evidence": "Zillow price history for 1429 Stratford Rd #8, Kingsport, TN 37664 has the latest Listed for rent row on 9/2/2026, then price changes only; 2026-10-21 minus 2026-09-02 is 49 days. That unit is on The Wilson Agency Buildium rentals page today at $1,100. The next-oldest dated rental still under 70 days is 116 Tipton Street #401, listed 9/4/2026 (47 days).",
+      "unknowns": "No Listed-for-rent date for 537 Jena Beth Drive unit 6, 407 S Roan Street unit 106, or 141 Renfro Road (the Zillow rental page had no price-history table). 244 E Main Street unit 302 has only a building-level HotPads line, Listed May 1 with no year. 2114 Broad Street was listed 5/4/2026 (170 days) and was not used. 2908 Bloomingdale Road unit 4 is commercial space."
+    }
+  ]
+}

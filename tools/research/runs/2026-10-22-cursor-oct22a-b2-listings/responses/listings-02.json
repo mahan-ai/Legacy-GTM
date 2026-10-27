@@ -1,0 +1,71 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "25dee1b0-2ad1-49d5-bea1-343bac4ac43f",
+      "domain": "101realty.biz",
+      "name": "101 Realty & Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://101realty.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "9424 W Eaton Rd",
+        "address_full": "9424 W Eaton Rd, Phoenix, AZ 85037",
+        "days": 13,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-09",
+        "source_url": "https://www.zillow.com/homes/9424-W-Eaton-Phoenix,-AZ-85037_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "101 Realty's Buildium feed on 2026-10-22 lists 9424 W Eaton, Phoenix, 4 bed, $2,125, available 10/16/2026, with the same Sheely Farms carpet-and-paint description. Zillow's Phoenix page for 9424 W Eaton Rd, AZ 85037 shows Listed for rent on 2026-10-09 at $2,125 and the same description."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 9424 W Eaton Rd, Phoenix, AZ 85037 is 2026-10-09, 13 days before 2026-10-22, so the listing is named only. It is the oldest dated 101 Realty rental still under 70 days. 1920 E Bell Rd #1006 was received on the MLS on 2026-08-04 (79 days) and 2245 W Clearview Trail was Listed for rent on 2026-08-13 (70 days); both are past the window and were not used.",
+      "unknowns": "The Buildium card prints ZIP 98037 for 9424 W Eaton; Zillow's matching Phoenix page is 85037. 18250 N Cave Creek Rd #143 is on the feed but the Zillow rental page had an empty price-history table. 15240 N 142nd Ave #1133 resolved to an off-market sale page, not a rental. 9108 W Hubbell St and 15344 W Corrine Dr were Listed for rent on 2026-10-17 (5 days)."
+    },
+    {
+      "account_id": "2629d9bd-669e-4d9e-a221-1a0522c8829b",
+      "domain": "kispropertymanagement.com",
+      "name": "KIS Property Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://kispropertymanagement.com/directory/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "7993 Montara Ave",
+        "address_full": "7993 Montara Ave, San Diego, CA 92126",
+        "days": 32,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-20",
+        "source_url": "https://www.zillow.com/homedetails/7993-Montara-Ave-San-Diego-CA-92126/465455352_zpid/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The KIS rental directory on 2026-10-22 lists 7993 Montara Ave, San Diego, 2 bed, $2,500, available now, with the Mira Mesa garage-conversion description. Zillow's San Diego page for that address shows Listed for rent on 2026-09-20 at $2,500 and the same description. Zumper lists the contact as KIS Property Management, (858) 888-6786."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 7993 Montara Ave, San Diego, CA 92126 is 2026-09-20, 32 days before 2026-10-22. The same unit is on the KIS directory today at $2,500. 7997 Montara Ave unit 1 was also Listed for rent on 2026-09-20, but that Zillow rent is $1,950 against $1,825 on the feed.",
+      "unknowns": "10066 Maya Linda Rd unit 2207 was Listed for rent on 2026-09-23 (29 days). Zumper lists 7997 Montara Ave unit 2 on 2026-10-15 (7 days). Zillow for unit 4 returned the unit 1 room page, and 7995 Montara Ave unit 6 and 10220 Keoki St unit 3 opened as off-market or for-sale house pages, so those three rooms have no list date."
+    },
+    {
+      "account_id": "2666c645-c959-4783-9cbf-75b6ba7fff9b",
+      "domain": "southerntouchpm.com",
+      "name": "Southern Touch Property Management",
+      "listing_model": "per-address",
+      "live_listings": 29,
+      "feed_url": "https://www.southerntouchpm.com/sumter-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "219 Haynsworth Street",
+        "address_full": "219 Haynsworth Street, Sumter, SC 29150",
+        "days": 60,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-23",
+        "source_url": "https://www.zillow.com/homes/219-Haynsworth-St-Sumter,-SC-29150_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Southern Touch's rentals page and the listing at /sumter-homes-for-rent/987/219-haynsworth-street-sumter-sc-29150 name 219 Haynsworth Street, Sumter, SC 29150, a 5-bed single-family home at $2,400, available immediately. Zillow's Sumter page shows Listed for rent on 2026-08-23 at $2,400 for that address."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 219 Haynsworth St, Sumter, SC 29150 is 2026-08-23, 60 days before 2026-10-22. The home is on Southern Touch's rentals feed today at $2,400. 4428 Dorsey Dr Lot 20 was Listed for rent on 2026-08-13 (70 days) and was not used; 7 Franklin St and 26 Bedford Ct were Listed for rent on 2026-08-03 (80 days).",
+      "unknowns": "Zillow extracts for 186 Wall St and 2187 Stillpointe Dr were cut off before a Listed for rent row. 2331 Spring Valley Dr resolved to Toledo, OH. 218 Oswego Highway, 3150 Matthews Dr, 640 Shipwatch Dr, 776 Bay Springs Dr, and 2258 Allan Crest Rd were on the feed and not opened on Zillow. Next-oldest dated homes still under 70 days are 19 W Charlotte Ave and 315 E Clark St Unit A, both Listed for rent on 2026-08-25 (58 days)."
+    }
+  ]
+}

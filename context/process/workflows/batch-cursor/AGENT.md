@@ -1,4 +1,6 @@
 > **HOLD (Luka, 2026-10-25): do not run any rounds until the sales relaunch.** Sales email is being redesigned (`context/process/decisions.md`, 2026-10-25). A round now would park sales picks and mark their firms used for good. Lift this only when Luka says sales is relaunched.
+>
+> Exception: a test round Luka launches himself ("Luka launches round <label>"), quoted in the chat that runs it.
 
 # Cursor batch agent: one 25-account batch to Luka's Attio review (EXPERIMENTAL)
 
@@ -32,8 +34,8 @@ through the subagents in `.cursor/agents/batch-*.md`, and you write the final re
    (a missing secret, a network blip) and rerun the same stage. Never improvise around a
    failing step or skip one. If you can't fix it, stop and report the error verbatim.
 5. Keep your turn alive while anything runs. Long waits only through `batch.py wait`.
-6. Every subagent you start uses the parent model (`model: inherit`). Never pick another
-   model for any subagent, and never use the built-in subagents (explore, browser) for
+6. Every subagent you start uses the model its file pins (`model: grok-4.7[fast=false]`,
+   standard-tier Grok). Never pick another model for any subagent, and never use the built-in subagents (explore, browser) for
    batch work: other models bill outside the plan's Grok pool.
 
 ## The loop
@@ -79,7 +81,10 @@ names the exact response path to write; every response must be valid JSON.
 | report | you | below |
 
 Web research in subagents: the Exa MCP tools when they are available, otherwise the
-terminal: `python3 $X/exa_cli.py search "<query>" --n 5` and `python3 $X/exa_cli.py fetch <url>`.
+terminal: `python3 $X/exa_cli.py search "<query>" --job <job>` (5 results by default) and
+`python3 $X/exa_cli.py fetch <url> --job <job>`, where `<job>` is the subagent's job: listings,
+identify, openers or judge. It's logged so a round's Exa spend splits by job
+(context/process/19-exa-cost-trim.md).
 A prompt that says to load `mcp__exa__web_search_exa` / `web_fetch_exa` through ToolSearch
 means these.
 

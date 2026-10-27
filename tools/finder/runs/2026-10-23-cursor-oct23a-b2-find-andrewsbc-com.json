@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-andrewsbc-com",
+ "label": "cursor-oct23a-b2-find-andrewsbc-com",
+ "started": "2026-10-23T13:01:59Z",
+ "ended": "2026-10-23T13:03:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.059
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.076
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:andrewsbc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.573
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:andrewsbc.com:0",
+     "reason": "extract:site_email",
+     "detail": "drashad@andrewsbc.com"
+    },
+    {
+     "id": "xr:andrewsbc.com:1",
+     "reason": "extract:site_email",
+     "detail": "elew@andrewsbc.com"
+    },
+    {
+     "id": "xr:andrewsbc.com:2",
+     "reason": "extract:site_email",
+     "detail": "chowe@andrewsbc.com"
+    },
+    {
+     "id": "xr:andrewsbc.com:4",
+     "reason": "extract:site_email",
+     "detail": "rmiller@andrewsbc.com"
+    },
+    {
+     "id": "xr:andrewsbc.com:6",
+     "reason": "extract:site_email",
+     "detail": "dangelico@andrewsbc.com"
+    }
+   ],
+   "seconds": 0.049
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:andrewsbc.com:ACwAABM_uyEB2bH_dKbWbcUm2WCN0hoMJpE2E0w",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:andrewsbc.com:ACwAAAMfhvwB9079QVqo1Qd5h1A6MLr589AZ_cs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:andrewsbc.com:ACwAAA1fAjIB1IhcWKk0ScorcZAC0rDBQN09TYA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:andrewsbc.com:ACwAAAL33EwBgxqGOss7zz49EpKdsPBKhYXbjSs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:andrewsbc.com:ACwAAC117bsBByOKvYA2a_M-aj3wcMVVohttBvg",
+     "reason": "label:not_target",
+     "detail": "Superintendent, foreman "
+    },
+    {
+     "id": "li:andrewsbc.com:ACwAACak_lYBwcEHL6ug4KsXDle5Eg4TnyJQ92U",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:andrewsbc.com:edmund-lew",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:andrewsbc.com:chris-howe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:andrewsbc.com:robin-miller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:andrewsbc.com:helen-mayers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:andrewsbc.com:debora-angelico",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 20.046
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:andrewsbc.com:elizabeth-campbell",
+     "reason": "merge:duplicate",
+     "detail": "li:andrewsbc.com:ACwAAB3tHhgBHpS81zW6HY-y5vLGxFgmm7cgwOs"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000859,
+  "total_usd": 0.0384,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0384,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 73.803,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.059,
+   "linkedin": 13.076,
+   "website": 39.573,
+   "extract": 0.049,
+   "label": 20.046,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-andrewsbc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-andrewsbc-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-andrewsbc-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0384,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000316,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "andrewsbc.com",
+    "record_id": "07da63ff-60d3-4c5a-974d-48492c07c752",
+    "identity": {
+     "attio_name": "Andrews Organization",
+     "site_name": "Andrews Organization",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-andrews-organization-inc-",
+     "linkedin": "https://www.linkedin.com/company/the-andrews-organization-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://andrewsbc.com/about/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 3
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-andrewsbc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

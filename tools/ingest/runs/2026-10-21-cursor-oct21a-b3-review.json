@@ -1,0 +1,134 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21a-b3-review",
+ "label": "cursor-oct21a-b3-review",
+ "started": "2026-10-21T11:50:39Z",
+ "ended": "2026-10-21T11:50:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "f3e46e77-9987-4b9c-8a1b-97d029758d7e",
+     "reason": "review:missing_variable",
+     "detail": "f3e46e77-9987-4b9c-8a1b-97d029758d7e outreach_hook"
+    },
+    {
+     "id": "1108f908-0f00-43d3-a482-3839855c4537",
+     "reason": "review:missing_variable",
+     "detail": "1108f908-0f00-43d3-a482-3839855c4537 outreach_hook"
+    },
+    {
+     "id": "929dfaeb-0595-4680-8aa4-53d2f564e0d4",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "1e8b2e39-c2e8-413f-a61f-c72601a393c1",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.278
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 10.278,
+  "by_stage": {
+   "review": 10.278
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 9,
+   "rendered": 5,
+   "written": 5,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:missing_variable": 2,
+    "review:not_personalized": 2
+   },
+   "renders": [
+    {
+     "record_id": "ef6a9e0a-e326-4d09-b8a3-312a1d7e2a7f",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2222 McMullin Dr",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2222 McMullin Dr\n\nHi Jeff,\n\n2222 McMullin Dr is a $6,000 rental in Euless.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2222 McMullin Dr\n\nHi Jeff,\n\n2222 McMullin Dr is a $6,000 rental in Euless.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3810087e-46f5-4cc5-b325-0f68297e09e8",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 244 at Cascade Apartments",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: unit 244 at Cascade Apartments\n\nHi Jesse,\n\nUnit 244 at Cascade Apartments is up for rent over in Austin.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: unit 244 at Cascade Apartments\n\nHi Jesse,\n\nUnit 244 at Cascade Apartments is up for rent over in Austin.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3b8ed8f3-cc29-4e99-947d-c14c747d6108",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 244 at Cascade Apartments",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: unit 244 at Cascade Apartments\n\nHi Cynthia,\n\nRent on unit 244 at Cascade Apartments is $970.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: unit 244 at Cascade Apartments\n\nHi Cynthia,\n\nRent on unit 244 at Cascade Apartments is $970.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "99d06ab5-297f-442c-a3d2-9328e31d41ac",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "30040 Cheveley Park St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 30040 Cheveley Park St\n\nHi Erum,\n\n30040 Cheveley Park St has been up for rent in Menifee since early September.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 30040 Cheveley Park St\n\nHi Erum,\n\n30040 Cheveley Park St has been up for rent in Menifee since early September.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "875cd811-2e40-4ae8-bb43-65fb3976ee5c",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "19 Jones Cir",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 19 Jones Cir\n\nHi Jeff,\n\nEarly September is when 19 Jones Cir was listed for rent in Old Hickory.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 19 Jones Cir\n\nHi Jeff,\n\nEarly September is when 19 Jones Cir was listed for rent in Old Hickory.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

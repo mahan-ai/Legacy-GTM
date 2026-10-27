@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-solanopm-com",
+ "label": "cursor-oct23a-b3-find-solanopm-com",
+ "started": "2026-10-23T13:05:43Z",
+ "ended": "2026-10-23T13:06:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.29
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.472
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.213
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:solanopm.com:0",
+     "reason": "extract:site_email",
+     "detail": "kelly@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:1",
+     "reason": "extract:site_email",
+     "detail": "michele@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:2",
+     "reason": "extract:site_email",
+     "detail": "jenniferb@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:3",
+     "reason": "extract:site_email",
+     "detail": "tamara@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:4",
+     "reason": "extract:site_email",
+     "detail": "evelina@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:5",
+     "reason": "extract:site_email",
+     "detail": "jenniferf@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:6",
+     "reason": "extract:site_email",
+     "detail": "gemma@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:7",
+     "reason": "extract:site_email",
+     "detail": "patti@solanopm.com"
+    },
+    {
+     "id": "xr:solanopm.com:8",
+     "reason": "extract:site_email",
+     "detail": "jodi@solanopm.com"
+    }
+   ],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:solanopm.com:ACwAAEJqtEgBI8AVTr0wihMk0H_XtDoBrvTrEOA",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:solanopm.com:kelly-mccauley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:solanopm.com:michele-williams",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:solanopm.com:jennifer-blunt",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:solanopm.com:tamara-zaragoza",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:solanopm.com:evelina-romo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:solanopm.com:jennifer-fernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:solanopm.com:gemma-williams",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:solanopm.com:patti-simon",
+     "reason": "label:not_target",
+     "detail": "Admin Supervisor and Accounting Assistant"
+    },
+    {
+     "id": "web:solanopm.com:jodi-ashoftehfard",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.3
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000542,
+  "total_usd": 0.0255,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0255,
+  "usd_per_person": 0.0255
+ },
+ "timings": {
+  "total_seconds": 48.287,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.29,
+   "linkedin": 15.472,
+   "website": 21.213,
+   "extract": 0.012,
+   "label": 11.3,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-solanopm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-solanopm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0255,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00019,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "solanopm.com",
+    "record_id": "05ff7233-f31e-4c07-be0c-81c2bd8c7d58",
+    "identity": {
+     "attio_name": "Solano Property Management",
+     "site_name": "Solano Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/solano-property-management",
+     "linkedin": "https://www.linkedin.com/company/solano-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.solanopm.com/our-team"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-solanopm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
