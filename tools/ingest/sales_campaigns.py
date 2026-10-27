@@ -3968,6 +3968,37 @@ def selftest() -> list[str]:
     finally:
         globals()["_s3_get_json"], globals()["_s3_put_json"] = real_s3_get, real_s3_put
 
+    # ---- tools/ingest/fixtures/sales_render.json (render-test --fixture,
+    # F15.11's dev readback-check leg): loaded here directly rather than
+    # only ever by a live `render-test --fixture` run, so a change to the
+    # file is caught the moment --selftest runs, not the next time someone
+    # happens to invoke render-test by hand.
+    from .attio import Attio
+    fixture_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "fixtures", "sales_render.json")
+    fx_person, fx_company, fx_review_email, fx_send_vars = _render_test_source(
+        argparse.Namespace(fixture=fixture_path, person=None), attio=None)
+    check("fixtures/sales_render.json: 4 custom keys, embedded (review_email/send_vars on "
+         "the person record) and top-level copies equal",
+          (set(fx_send_vars) >= {"email_1", "email_2", "email_3", "subject_1"},
+           Attio.value(fx_person, "review_email"), fx_review_email,
+           json.loads(Attio.value(fx_person, "send_vars")), fx_send_vars),
+          (True, fx_review_email, fx_review_email, fx_send_vars, fx_send_vars))
+    from . import dispatch as _dispatch_mod_fx
+    fx_first_name, _ = _dispatch_mod_fx._names(fx_person)
+    check("fixtures/sales_render.json: the body greets the fixture person BY their own "
+         "first name (was 'Hi Alex' for a person named 'Fixture Render')",
+          all(f"Hi {fx_first_name}," in fx_send_vars[k] for k in ("email_1", "email_2", "email_3")),
+          True)
+    from . import sales_send as _real_sales_send_fx
+    fx_hold = _real_sales_send_fx.per_lead_hold(
+        fx_person, fx_send_vars, fx_send_vars["_campaign"],
+        sent_magnets=frozenset(), batch=fx_send_vars["_batch"],
+        rendered_ids={Attio.record_id(fx_person)})
+    check("fixtures/sales_render.json: per_lead_hold -> None (a fully-approved draft with no "
+         "remaining {{ }} tokens, exactly what render-test --fixture needs to proceed)",
+          fx_hold, None)
+
     # ---- readback
     fake_provider = _FakeProvider()
     expected = {"subject_1": "leasing at Atrium", "email_1": "Hi Bob,\n\nhook. magnet.\n\nBest,\nLuka",
