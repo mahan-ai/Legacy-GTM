@@ -19,3 +19,10 @@ Wave 1 W5 smartlead/core | FAIL, retried | 876b5e7b | readback reads bodies from
 Wave 1 W6 reply turn | FAIL, retried | d08a2e49 | F16.13 test does not catch the >= floor guard; bank_referral magnet_ref seam with W5
 Wave 1 W7 plumbing/deploy | FAIL, retried | 74dc47fe | deploy-clean guards fail open on AWS read errors (rollback zips, post-check), deploy-dev REPLY_AUTOSEND hard-coded
 Wave 1b fix round (wf_a7e2ef5d-579, shm-wave-v3: graded findings) W1 W2 W5 W6 W7 W0d | running | - | -
+Wave 1b (wf_c8bf27c2-da7) W1 config | PASS | 2bfdb065, merged into sales-magnet e6a2a3fc | -
+Wave 1b W2 planner | PASS | e7aa651d | - (merge waits for W5a, W4, W5 per §7.3)
+Wave 1b W6 reply turn | PASS | 50cbefca | - (merge waits per §7.3)
+Wave 1b W7 plumbing/deploy | PASS | ae2ef499 | - (merge waits per §7.3)
+Wave 1b W0d digest.sh | PASS | a796d6f5, merged to main 7880139f | -
+Wave 1b W5 smartlead/core | FAIL, retried | 1187b47a | 2 MEDIUM left: render-test e2e refusal untested; dev legs read Attio not the dev overlay -> wave 1c (wf_8c5626af-250)
+Note: a first 1b launch (wf_a7e2ef5d-579) was stopped: Luka's mid-turn status question was relayed into the workers, two answered it instead of fixing code; relaunched with a guard line
