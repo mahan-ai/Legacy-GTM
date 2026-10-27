@@ -1,0 +1,13 @@
+VERIFY DS5a · fresh read-only verifier agent (did not do the work) · 2026-10-27 ~19:45-19:52Z · verdict PASS
+1 LAMBDA gtm-ingest-dev / gtm-reply-agent-dev: commit e7915c32ab09e278672d25d61f9a2d966ead37b3, magnet on, autosend on (e7915c32 = C c2a6e78f + deploy-clean.sh/test only; shipped paths equal)
+2 dev zip root: ingest.qualify, ingest.size_rule, observe import; size_band 1-10 None, 11-50 '11-50', 51-250 '51-250', 251-1K None (spec's "300 in" is stale: icp.json size_bands [11-50, 51-250], Luka 2026-10-23 ICP 11-250 only); observe.report no-op None
+3 webhook replay: statusCode 200, ignored CAMPAIGN_STATUS_CHANGED; 'webhook result' in gtm-ingest-dev log 19:27:19Z; a real reply_received hit e7915c32 at 19:33:27Z
+4 gates (--dry): unmerged bcfd7b21 -> REFUSED not on origin/main exit 2; e654cb25 -> REFUSED has not run in dev exit 2; e7915c32 -> both 'runs e7915c32: ok', DRY: no AWS write made; CloudTrail 18:40-19:46Z: zero Update* on prod functions
+5 F21.10 PASS (off kept, REFUSED without --switch-on exit 2, restored); F21.9 PASS: magnet_yes 19:33:43, magnet_drafted c81b255f50764e62 19:34:47, magnet_supersede drafts 1 19:36:05, rollback to P0 58e180d3 (CodeSha256 MwifC... = saved zip), Send 19:38:10 -> {"ok": true, "action": "noop", "status": "superseded"}, zip vs P0 packaging-only, restore 19:39:33 magnet on autosend on; zips saved before every deploy, 0 in git
+6 S3 rollback/: BASE-0 zips only
+7 F15.11 dev leg PASS: readback-check ACTIVE, rb2 PAUSED 0 sends while rb sent seq1 18:52, seq2 19:26, on-it 19:36
+Coordinator readout captured in-session at 19:37Z right after the rollback (the verifier could not re-read it later):
+  gtm-ingest-dev {"mod":"2026-10-27T19:37:11.000+0000","sha":"MwifC+njxCcW+q4VdihULCUa4DJe2uGaokFOMfxPPBo=","magnet":"off","autosend":"off","commit":"58e180d3fa64965d99a20671a988e7e576559ed3"}
+  gtm-reply-agent-dev {"mod":"2026-10-27T19:37:19.000+0000","sha":"MwifC+njxCcW+q4VdihULCUa4DJe2uGaokFOMfxPPBo=","magnet":"off","autosend":"off","commit":"58e180d3fa64965d99a20671a988e7e576559ed3"}
+  and the supersede CLI line: "superseded 1 delivery drafts"
+Notes: the dev rollback zip lacks finder/treg.py and research/ (P0's deploy-dev.sh doesn't package them; prod deploy.sh does). Prod functions were redeployed 16:54Z by another session outside deploy-clean (no GTM_COMMIT) -> DS5b decision for Luka.

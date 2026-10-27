@@ -1,0 +1,26 @@
+deploy-clean: e7915c32ab09e278672d25d61f9a2d966ead37b3 -> dev  
+NOT SHIPPING:
+   M tools/ingest/chase.py
+   M tools/ingest/deploy/reply_handler.py
+   M tools/ingest/events.py
+   M tools/ingest/jev.py
+   M tools/ingest/lead_lists.py
+   M tools/ingest/reply_agent.py
+MAGNET_REPLY on (set on the command line)
+REPLY_AUTOSEND on (set on the command line)
+Preparing worktree (detached HEAD e7915c32)
+saved gtm-ingest-dev's current code to /Users/lukaeric/gtm-hub-rollback/20261027T193849Z/gtm-ingest-dev.zip
+saved gtm-reply-agent-dev's current code to /Users/lukaeric/gtm-hub-rollback/20261027T193849Z/gtm-reply-agent-dev.zip
+package 1.7M
+import smoke: boto3 stubbed (runtime-provided)
+import smoke: placeholder env for INGEST_BUCKET (deploy.sh sets them on the Lambda)
+import smoke: ok
+account 751127636682 · region us-east-1 · bucket gtm-hub-ingest-751127636682 (dev/ prefix only)
+package 1.7M
+updating gtm-ingest-dev
+updating gtm-reply-agent-dev
+lambdas ready: gtm-ingest-dev, gtm-reply-agent-dev (async retries 0)
+skipping Vercel (--no-vercel)
+gtm-ingest-dev: GTM_COMMIT=e7915c32ab09e278672d25d61f9a2d966ead37b3, CodeSha256=8MlaaRljjTA7sN+UZrZsC10dZ6IeX3KonL+pYxUJ0Lk=
+gtm-reply-agent-dev: GTM_COMMIT=e7915c32ab09e278672d25d61f9a2d966ead37b3, CodeSha256=8MlaaRljjTA7sN+UZrZsC10dZ6IeX3KonL+pYxUJ0Lk=
+deploy-clean: e7915c32ab09e278672d25d61f9a2d966ead37b3 is live on dev

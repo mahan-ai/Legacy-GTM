@@ -1,0 +1,24 @@
+deploy-clean: 58e180d3fa64965d99a20671a988e7e576559ed3 -> dev  (rollback)
+NOT SHIPPING:
+   M tools/ingest/chase.py
+   M tools/ingest/deploy/reply_handler.py
+   M tools/ingest/events.py
+   M tools/ingest/jev.py
+   M tools/ingest/lead_lists.py
+   M tools/ingest/reply_agent.py
+MAGNET_REPLY on (kept: live value)
+REPLY_AUTOSEND off (set on the command line)
+MAGNET_REPLY off (forced: --rollback)
+Preparing worktree (detached HEAD 58e180d3)
+saved gtm-ingest-dev's current code to /Users/lukaeric/gtm-hub-rollback/20261027T193625Z/gtm-ingest-dev.zip
+saved gtm-reply-agent-dev's current code to /Users/lukaeric/gtm-hub-rollback/20261027T193625Z/gtm-reply-agent-dev.zip
+account 751127636682 · region us-east-1 · bucket gtm-hub-ingest-751127636682 (dev/ prefix only)
+package 1.4M
+updating gtm-ingest-dev
+updating gtm-reply-agent-dev
+lambdas ready: gtm-ingest-dev, gtm-reply-agent-dev (async retries 0)
+skipping Vercel (--no-vercel)
+rollback: GTM_COMMIT, MAGNET_REPLY and REPLY_AUTOSEND merged into both functions' env (values not printed)
+gtm-ingest-dev: GTM_COMMIT=58e180d3fa64965d99a20671a988e7e576559ed3, CodeSha256=MwifC+njxCcW+q4VdihULCUa4DJe2uGaokFOMfxPPBo=
+gtm-reply-agent-dev: GTM_COMMIT=58e180d3fa64965d99a20671a988e7e576559ed3, CodeSha256=MwifC+njxCcW+q4VdihULCUa4DJe2uGaokFOMfxPPBo=
+deploy-clean: 58e180d3fa64965d99a20671a988e7e576559ed3 is live on dev

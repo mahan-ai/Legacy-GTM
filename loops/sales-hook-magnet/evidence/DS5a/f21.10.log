@@ -1,0 +1,36 @@
+== 1 MAGNET_REPLY=off deploy
+MAGNET_REPLY off (set on the command line)
+REPLY_AUTOSEND on (kept: live value)
+deploy-clean: e7915c32ab09e278672d25d61f9a2d966ead37b3 is live on dev
+exit=0
+{
+    "magnet": "off",
+    "autosend": "on",
+    "commit": "e7915c32ab09e278672d25d61f9a2d966ead37b3"
+}
+== 2 dry, no switch set
+MAGNET_REPLY off (kept: live value)
+REPLY_AUTOSEND on (kept: live value)
+== 3 MAGNET_REPLY=on without --switch-on
+exit=2
+REFUSED: MAGNET_REPLY is off live: pass --switch-on to turn it on
+{
+    "magnet": "off",
+    "autosend": "on",
+    "commit": "e7915c32ab09e278672d25d61f9a2d966ead37b3"
+}
+== 4 restore with --switch-on
+MAGNET_REPLY on (set on the command line)
+REPLY_AUTOSEND on (kept: live value)
+deploy-clean: e7915c32ab09e278672d25d61f9a2d966ead37b3 is live on dev
+{
+    "magnet": "on",
+    "autosend": "on",
+    "commit": "e7915c32ab09e278672d25d61f9a2d966ead37b3"
+}
+{
+    "magnet": "on",
+    "autosend": "on",
+    "commit": "e7915c32ab09e278672d25d61f9a2d966ead37b3"
+}
+DONE
