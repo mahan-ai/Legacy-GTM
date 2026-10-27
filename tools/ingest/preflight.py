@@ -35,6 +35,7 @@ from datetime import date, datetime
 
 from . import account_state
 from . import instantly as instantly_mod
+from . import sales_send
 from . import provider as sending_provider
 from . import render_linkedin
 from .attio import Attio, AttioError
@@ -257,6 +258,10 @@ def _blank(cid: str) -> dict:
     return {"name": None, "exists": False, "status": None, "status_name": None,
             "token": None, "has_bcc": False, "delays": [], "senders": 0,
             "uses_hook": False, "copy_required_vars": [],
+            # Sales hook x magnet: the copy carries the per-lead variables
+            # ({{subject_1}}, {{email_1}}, ...), so dispatch sends the
+            # approved review_email (`dispatch.lead_payload(per_lead=True)`).
+            "per_lead_copy": False,
             "checks": {k: False for k in CHECKS},
             "failures": [], "flags": [], "ok": False,
             "channel": "Email", "blocking_codes": [],
@@ -498,6 +503,8 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
     # so `dispatch.execute` can union it against the routing table's
     # `require` without re-deriving it or re-fetching the campaign.
     out["copy_required_vars"] = sorted(copy_required_vars(campaign, channel=channel))
+    out["per_lead_copy"] = (not is_linkedin
+                            and sales_send.uses_per_lead_copy(out["copy_required_vars"]))
     for k in CHECKS:
         if k != "exists":
             out["checks"][k] = not failures[k]
@@ -751,6 +758,21 @@ class Lead:
         return self.email
 
 
+def is_canary_lead(lead: Lead) -> bool:
+    """A canary (F22, `canary.is_canary`: an e2e address AND the company
+    `Nairon E2E Canary`). Lazy import; a missing helper means no canary
+    (fail closed: no exemption)."""
+    try:
+        from .canary import is_canary
+    except ImportError:
+        return False
+    company_name = Attio.value(lead.company, "name") if lead.company is not None else None
+    try:
+        return bool(is_canary(lead.email, company_name))
+    except Exception:       # noqa: BLE001 - a broken helper exempts nobody
+        return False
+
+
 def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
                gates: Gates | None = None
                ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
@@ -961,12 +983,16 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
     if gates and gates.account_views is not None and lead.company is not None:
         company_id = Attio.record_id(lead.company)
         view = gates.account_views.get(company_id)
+        # F22.8: a canary skips only the account-level rules (account_state,
+        # slice_active, account_cap here; slice_collision and
+        # batch_account_cap in judge_batch). Every person rule stays.
+        canary = is_canary_lead(lead)
         if view is None:
             flags.append(("account_unknown",
                          f"account {company_id} was not in the fetched account views "
                          f"for this batch"))
         else:
-            gate_code = ACCOUNT_STATE_TO_GATE_CODE.get(view.state)
+            gate_code = None if canary else ACCOUNT_STATE_TO_GATE_CODE.get(view.state)
             if gate_code:
                 # 'In sequence', 'Exhausted' and 'Available' pass — the lead
                 # in hand IS the emailable person an Exhausted account lacks.
@@ -986,11 +1012,11 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
                 # already-fixed logic so the two gates cannot disagree about
                 # what "room at this account" means.
                 candidate_slice = Attio.value(person, "slice")
-                if candidate_slice and view.slice_is_active(candidate_slice):
+                if not canary and candidate_slice and view.slice_is_active(candidate_slice):
                     failures.append(("slice_active",
                                      f"slice {candidate_slice} already active at account "
                                      f"{company_id}"))
-                elif view.at_cap:
+                elif not canary and view.at_cap:
                     failures.append(("account_cap",
                                      f"{len(view.active_person_ids)} already active at "
                                      f"account {company_id} (cap {account_state.ACCOUNT_CAP})"))
@@ -1133,6 +1159,10 @@ def judge_batch(leads: list[Lead], *, icp: dict,
                 if view is not None:
                     active_here = len(view.active_person_ids)
             room = cap - active_here - len(same_channel_admitted)
+            if is_canary_lead(lead):
+                # F22.8: a canary is never held by the batch's own account
+                # bookkeeping (slice_collision, batch_account_cap).
+                colliding, room = None, 1
             if colliding is not None:
                 failures.append(("slice_collision",
                                  f"slice {candidate_slice!r} already kept at {company_name} "

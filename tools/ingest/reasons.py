@@ -283,6 +283,31 @@ REASONS: dict[str, frozenset[str]] = {
         # (`review_rejected`). Only the approved text is pushed.
         'push:review_pending',
         'push:review_rejected',
+        # Sales hook x magnet (loops/sales-hook-magnet, 2026-10-26): the
+        # per-lead path (`sales_send.per_lead_hold`, dispatch's push loop).
+        #   per_lead_invalid   approved, but the email is structurally broken:
+        #                      a blank hook/magnet/config id, a review_email
+        #                      with no Subject line, an empty subject or body,
+        #                      or an email 2/3 that is empty, holds a brace or
+        #                      a dash. Never a content check on Luka's edit.
+        #   magnet_already_sent  this magnet id is on one of the person's
+        #                      enrollments (outcome Never sent excepted):
+        #                      never the same magnet twice (Luka 2026-10-25).
+        #   per_lead_stale     send_vars `_batch` is not this dispatch's
+        #                      --batch, or the person is not in the batch's
+        #                      newest review report (F15, F23.5).
+        #   campaign_retired   an Email push into one of the 5 legacy sales
+        #                      campaigns (sales_send.RETIRED_SALES_CAMPAIGNS),
+        #                      approved or not (F15.12). Read-only fence.
+        #   readback_paused    pushed, then the read-back right after the push
+        #                      found Smartlead's text differs from the approved
+        #                      text: the lead was paused before its send and
+        #                      the enrollment set to Paused (ruled 2026-10-26).
+        'push:per_lead_invalid',
+        'push:magnet_already_sent',
+        'push:per_lead_stale',
+        'push:campaign_retired',
+        'push:readback_paused',
     }),
 }
 
@@ -606,12 +631,16 @@ REVIEW_REASONS = {'review': frozenset({
     'review:not_personalized',    # the copy uses no per-pick variable and no {{outreach_hook}}: nothing to approve
     'review:missing_variable',    # a {{variable}} the payload cannot fill (no listing researched, no opener stamped): held, nothing written, never shown half-filled
     'review:failed',              # the Attio read or the write raised
+    # Review render v2 (sales hook x magnet, F13): a per-lead campaign pick.
+    'review:no_email1',           # no row for the person in the --vars verified file(s): the writer or verifier stopped them, or --vars was not given
+    'review:campaign_mismatch',   # the verified row's campaign id or name is not the routed campaign's (the provider's name)
 })}
 REVIEW_FLAGS = {'review': frozenset({
     'review:unchanged',           # Attio already holds this exact text; its hook_status (approved/rejected/draft) is kept
     'review:approval_kept',       # newer facts render differently, but the approved email Attio holds is still sendable (same campaign, unexpired): kept, nothing written
     'review:reset_to_draft',      # the text changed, so an earlier approved/rejected hook_status went back to draft
     'review:unfilled_variable',   # a {{variable}} the payload cannot fill is left visible in the text
+    'review:luka_edit_kept',      # per-lead: Luka edited this batch's draft (subject or body differs from send_vars); kept byte for byte, nothing written, still rendered
 })}
 
 # ---------------------------------------------------------------- smoke
