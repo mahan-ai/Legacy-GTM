@@ -1,0 +1,424 @@
+"""Lead magnet reply tests (RA-2; F16 and F19, the reply turn).
+
+No network: Slack, Smartlead, OpenRouter and Cal.com are `reply_agent._Fakes`;
+S3 and Attio are fakes; the lead magnet modules built in parallel
+(magnet_context, magnet_list, chase.magnet_dates, sales_send) are fakes of
+their CONTEXT §3.14 contracts, installed through `reply_agent.MAGNET_MODULES`.
+Byte-identity checks compare with the BASE-0 reply_agent read from git
+(`git show <base sha>:tools/ingest/reply_agent.py`).
+
+    python3 -m tools.ingest.test_magnet_reply
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import types
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from types import SimpleNamespace as NS
+
+from . import attio as attio_mod
+from . import cal as cal_mod
+from . import dev_fixtures
+from . import reply_agent as ra
+
+FAILURES: list[str] = []
+PASSED = [0]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+
+def check(label: str, cond) -> None:
+    if cond:
+        PASSED[0] += 1
+        print(f"  PASS  {label}")
+    else:
+        FAILURES.append(label)
+        print(f"  FAIL  {label}")
+
+
+# ──────────────────────────────────────────────────────────── fixtures
+
+NOW = datetime(2026, 10, 8, 7, 40, tzinfo=timezone.utc)      # Thu Oct 8, 03:40 ET
+REPLY_AT = NOW - timedelta(seconds=40)
+SALES_LINK = "https://cal.com/team/nairon-ai/nairon-demo-call"
+VIDEO = "https://nairon.ai/dev-test-video"
+DEMO = "https://naironai.com/demo"
+ASSETS = {"tour_video_url": VIDEO, "calendars": {
+    "sales": {"team": "nairon-ai", "event": "nairon-demo-call", "link": SALES_LINK},
+    "podcast": {"user": "luka-eric-vuqogn", "event": "podcast-guest-call",
+                "link": "https://cal.com/nairon-dev-test/25min"},
+    "mentorship": {"user": "luka-eric-vuqogn", "event": "mentor-call",
+                   "link": "https://cal.com/luka-eric-vuqogn/mentor-call"},
+    "content": {"user": "luka-eric-vuqogn", "event": "content-advice-call",
+                "link": "https://cal.com/luka-eric-vuqogn/content-advice-call"}}}
+L4 = "lukaeric+e2e-ra-l4@naironapp.com"      # fixture: ids on the enrollment (H90 x 90)
+L2 = "lukaeric+e2e-ra-l2@naironapp.com"      # fixture: ids in send_vars only (H91 x 91)
+SAM = "luka.eric@naironapp.com"              # old sales (no ids)
+DANA = "lukaeric@naironapp.com"              # podcast
+MORGAN = "lukaeric@naironteam.com"           # mentorship (advice)
+MAGNET_CID, OLD_CID, POD_CID, ADV_CID, CON_CID, REF_CID = (
+    "4200901", "4102459", "4102456", "4102460", "4102461", "4104577")
+CAMPAIGNS = {MAGNET_CID: "dev-e2e/sales/magnet", OLD_CID: "dev-fastreply/sales/slow-listing",
+             POD_CID: "dev-fastreply/podcast/guest-invite", ADV_CID: "dev-fastreply/mentorship/advice",
+             CON_CID: "dev-fastreply/content/advice", REF_CID: "dev-referral/L2"}
+NAMES = {L4: "Quinn Testcase", L2: "Riley Testcase", SAM: "Sam Sales", DANA: "Dana Podcast",
+         MORGAN: "Morgan Mentor"}
+COPY_KEY = "dev/outreach-copy/latest.yaml"
+COPY_TEXT = '# GENERATED (test)\nschema: 1\nversion: "oc-test000001"\n'
+DELIVER_BY, DRAFT_DUE = "2026-10-13", "2026-10-09"   # chase.magnet_dates(Thu Oct 8)
+HOOK_NOTES = {"H1": "Not their listing: apologise in one line and ask who handles leasing.",
+              "H90": "Who are you: Luka runs a small family property company and Nairon.",
+              "H91": "Not our listing: apologise, never argue, ask nothing else."}
+
+
+def _hook(hid: str, name: str, signal: str = "none"):
+    return NS(id=hid, name=name, approach="sales", status="live", subject="leasing calls",
+              signal=signal, signal_text="", levels=("L4", "L3", "L2", "L1"), criteria={},
+              criteria_text="", how_to_write="", example="", reply_notes=HOOK_NOTES.get(hid, ""))
+
+
+def _magnet(mid: str, name: str, context: str, assets=()):
+    return NS(id=mid, name=name, approach="sales", status="live", what_they_get="a link",
+              copy="Want it? Just say yes and I'll send it.", email_2="One more thing, it's ready when you are.",
+              email_3="Last note on this, happy to send it whenever.", reply_context=context,
+              levels=("L4", "L3", "L2", "L1"), criteria={}, criteria_text="",
+              placeholders=("first_name", "company"), assets=tuple(assets))
+
+
+class FakeCopy:
+    """`outreach_copy.OutreachCopy` by its §3.4 shape (only what the reply
+    agent reads)."""
+
+    def __init__(self, version: str = "oc-test000001") -> None:
+        self.version = version
+        self.hooks = {h.id: h for h in (_hook("H1", "Slow listing", "listing"),
+                                        _hook("H90", "TEST · Direct"),
+                                        _hook("H91", "TEST · Slow listing", "listing"))}
+        rule = "Offer call times from the deliver-by date on."
+        self.magnets = {m.id: m for m in (
+            _magnet("24", "Get your listings leased quicker", f"Deliver it within 5 days. {rule}"),
+            _magnet("90", "TEST · Walkthrough link", f"They get [asset 90] once they say yes. {rule}", ("90",)),
+            _magnet("91", "TEST · Custom after-hours check", f"We send the check as a link within 5 days. {rule}"),
+            _magnet("92", "TEST · No context", ""))}
+        self.assets = {"90": NS(id="90", name="TEST · Demo walkthrough", approach="sales", status="live",
+                                what="a demo walkthrough", when="after a yes", who="all", link=DEMO)}
+
+    def hook(self, ident):
+        return self.hooks.get(str(ident))
+
+    def magnet(self, ident):
+        return self.magnets.get(str(ident))
+
+    def live_pairs(self, level=None):
+        return [NS(key=k) for k in ("H90x90", "H90x91", "H91x90", "H91x91")]
+
+
+def _raw_value(record, slug: str) -> str:
+    for entry in ((record or {}).get("values") or {}).get(slug) or []:
+        if isinstance(entry, dict) and isinstance(entry.get("value"), str) and entry["value"].strip():
+            return entry["value"]
+    return ""
+
+
+def _ids(hook, magnet, version, source) -> dict | None:
+    if hook and magnet:
+        return {"hook_id": str(hook), "magnet_id": str(magnet), "config_version": str(version or ""),
+                "source": source}
+    return None
+
+
+class FakeMagnetContext:
+    """magnet_context by its contract: load(store, key) through get_text,
+    ref_from_records (RAW records), ref_from_fixture, block, MAGNET_EXTRA."""
+
+    MAGNET_EXTRA = "LEAD MAGNET FIELDS (test): magnet_yes, magnet_promised_by, times_from."
+
+    def __init__(self) -> None:
+        self.keys: list[str] = []
+        self.calls: list[str] = []
+        self.configs = {COPY_TEXT: FakeCopy()}
+
+    def load(self, store, key):
+        self.keys.append(key)
+        try:
+            text = store.get_text(key)
+        except Exception as e:
+            return None, f"{type(e).__name__}: {e}"
+        if text is None:
+            return None, "missing key"
+        cfg = self.configs.get(text)
+        return (cfg, None) if cfg is not None else (None, "config:unparseable")
+
+    def ref_from_records(self, person_raw, enrollment_raw, campaign_name):
+        self.calls.append("ref_from_records")
+        got = _ids(_raw_value(enrollment_raw, "hook_id"), _raw_value(enrollment_raw, "magnet_id"),
+                   _raw_value(enrollment_raw, "config_version"), "enrollment")
+        if got:
+            return got
+        try:
+            sv = json.loads(_raw_value(person_raw, "send_vars") or "null")
+        except ValueError:
+            sv = None
+        if isinstance(sv, dict) and str(sv.get("_campaign") or "") == str(campaign_name or ""):
+            return _ids(sv.get("_hook_id"), sv.get("_magnet_id"), sv.get("_config_version"), "send_vars")
+        return None
+
+    def ref_from_fixture(self, lead, campaign_name):
+        self.calls.append("ref_from_fixture")
+        enr = (lead or {}).get("enrollment") or {}
+        got = _ids(enr.get("hook_id"), enr.get("magnet_id"), enr.get("config_version"), "enrollment")
+        if got:
+            return got
+        sv = (lead or {}).get("send_vars")
+        if isinstance(sv, dict) and str(sv.get("_campaign") or "") == str(campaign_name or ""):
+            return _ids(sv.get("_hook_id"), sv.get("_magnet_id"), sv.get("_config_version"), "send_vars")
+        return None
+
+    def block(self, ref, magnet, hook, *, level, deliver_by, status_line, assets):
+        self.calls.append("block")
+
+        def fill(m):
+            a = (assets or {}).get(m.group(1))
+            return f"{a.name} ({a.link})" if a is not None else ""
+        context = re.sub(r"(?i)\[asset\s+(\d+)\]", fill, magnet.reply_context or "")
+        return "\n".join([
+            f"LEAD MAGNET CAMPAIGN (Outreach Copy, config {ref.get('config_version') or '?'}).",
+            f"Hook {hook.id} · {hook.name}: why we wrote. Reply notes: {hook.reply_notes or '(none)'}",
+            f"Lead magnet {magnet.id} · {magnet.name}.",
+            f"Reply context: {context or '(empty: draft only)'}",
+            f"Their level: {level}. Magnet status: {status_line}. "
+            f"Deliver by, if they say yes now: {deliver_by or '(not set)'}."])
+
+
+def _prev_workday(day: date) -> date:
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day
+
+
+def _next_workday(day: date) -> date:
+    day += timedelta(days=1)
+    while day.weekday() >= 5:
+        day += timedelta(days=1)
+    return day
+
+
+FAKE_CHASE = NS(magnet_dates=lambda d: {
+    "draft_due": max(_prev_workday(d + timedelta(days=3)), _next_workday(d)).isoformat(),
+    "deliver_by": (d + timedelta(days=5)).isoformat()})
+
+
+class FakeMagnetList:
+    """magnet_list by its contract: entry_values(...) and sync(attio, ...)."""
+
+    def __init__(self) -> None:
+        self.synced: list[tuple] = []
+        self.fail: str | None = None
+
+    def entry_values(self, ref, magnet, hook, *, said_yes_at, draft_due, deliver_by, stage="Needed",
+                     campaign, slack_thread):
+        values = {"magnet": f"{magnet.id} · {magnet.name}" if magnet is not None else ref.get("magnet_id"),
+                  "hook": f"{hook.id} · {hook.name}" if hook is not None else ref.get("hook_id"),
+                  "said_yes_at": said_yes_at, "draft_due": draft_due, "deliver_by": deliver_by,
+                  "stage": stage, "campaign": campaign, "slack_thread": slack_thread}
+        return {k: v for k, v in values.items() if v}
+
+    def sync(self, attio, *, person_id, values):
+        if self.fail:
+            raise RuntimeError(self.fail)
+        self.synced.append((person_id, dict(values)))
+        return "created"
+
+
+_E2E = re.compile(r"^[a-z.]+\+e2e-[a-z0-9-]{1,48}@(naironapp|naironteam|naironworks|getnairon)\.com$")
+FAKE_SALES_SEND = NS(
+    is_magnet_campaign=lambda name: str(name or "").split("/")[-1].strip().lower() == "magnet",
+    is_e2e=lambda email: bool(_E2E.match(str(email or "").strip().lower())))
+
+
+# ──────────────────────────────────────────────────────────── harness
+
+class Mods:
+    """The fake magnet modules for one test, installed into reply_agent."""
+
+    def __init__(self) -> None:
+        self.mc, self.ml = FakeMagnetContext(), FakeMagnetList()
+
+    def install(self) -> "Mods":
+        ra.MAGNET_MODULES.clear()
+        ra.MAGNET_MODULES.update(magnet_context=self.mc, magnet_list=self.ml, chase=FAKE_CHASE,
+                                 sales_send=FAKE_SALES_SEND)
+        return self
+
+
+_BASE: list = []
+
+
+def base_module():
+    """The BASE-0 reply_agent (git), loaded beside this tree's modules so
+    its relative imports resolve here. None when git can't give it."""
+    if _BASE:
+        return _BASE[0]
+    mod = None
+    try:
+        with open(os.path.join(ROOT, "loops", "sales-hook-magnet", "evidence", "BASE-0", "base-sha.txt")) as f:
+            ref = f.read().strip() or "origin/main"
+    except OSError:
+        ref = "origin/main"
+    try:
+        src = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:tools/ingest/reply_agent.py"],
+                             capture_output=True, text=True, timeout=30, check=True).stdout
+        name = "tools.ingest._reply_agent_base"
+        mod = types.ModuleType(name)
+        mod.__package__ = "tools.ingest"
+        mod.__file__ = ra.__file__
+        sys.modules[name] = mod
+        exec(compile(src, f"<{ref}:tools/ingest/reply_agent.py>", "exec"), mod.__dict__)
+    except Exception as e:
+        print(f"  (base reply_agent unavailable: {type(e).__name__}; byte checks compare MAGNET_REPLY=off)")
+        mod = None
+    _BASE.append(mod)
+    return mod
+
+
+def make(mod=None, *, mods: Mods | None = None, copy: bool = True, crm=None, **overrides) -> NS:
+    """An agent of `mod` (this tree's reply_agent by default) on the shared
+    fakes, now = NOW, dev fixtures on."""
+    mod = mod or ra
+    cfg = mod.Config(bucket="b", prefix="dev/", channel="C-TEST", slack_token="xoxb-test-SECRET",
+                     smartlead_key="sl-test-SECRET", openrouter_key="or-test-SECRET", autosend=True,
+                     send_delay_seconds=180, max_auto_sends=2, assets=ASSETS, dev_fixtures=True,
+                     context_dir=mod.context_dir(), reply_cc="luka-cc@naironai.com")
+    cfg.cal_key = "cal-test-SECRET"
+    for k, v in overrides.items():
+        setattr(cfg, k, v)
+    fakes = ra._Fakes()
+    fakes.campaigns.update(CAMPAIGNS)
+    fakes.lead_cats.update({c: None for c in CAMPAIGNS})
+    store = mod.MemoryStore()
+    if copy and hasattr(store, "texts"):
+        store.texts[COPY_KEY] = COPY_TEXT
+    logs: list[str] = []
+    agent = mod.Agent(cfg, store, opener=fakes.opener, crm=crm, now=lambda: NOW,
+                      sleep=lambda s: None, log=logs.append)
+    if not cfg.dev_fixtures:
+        agent._attio_read_factory = lambda: None
+    (mods or Mods()).install()
+    return NS(agent=agent, fakes=fakes, store=store, logs=logs, mods=mods, mod=mod)
+
+
+def history(mid: str = "<r1@mail.com>", text: str = "Yes please, send it over.",
+            reply_at: datetime = REPLY_AT, before: list | None = None) -> list[dict]:
+    rows = [{"type": "SENT", "time": "2026-10-06T14:33:36.027Z", "stats_id": "st-1",
+             "message_id": "<s1@naironscale.com>", "subject": "leasing calls",
+             "email_body": "<p>Hi there,</p><p>A short note.</p><p>Best,<br>Luka</p>"}]
+    rows += list(before or [])
+    rows.append({"type": "REPLY", "time": ra._iso(reply_at), "stats_id": "st-1", "message_id": mid,
+                 "subject": "Re: leasing calls", "email_body": f"<div>{text}</div>"})
+    return rows
+
+
+def event(email: str, cid: str, *, mid: str = "<r1@mail.com>", text: str = "Yes please, send it over.",
+          reply_at: datetime = REPLY_AT, positive: bool = True, question: bool = False, **extra) -> dict:
+    ev = {"lead_email": email, "lead_name": NAMES.get(email, "Pat Testcase"), "job_title": None,
+          "person_id": "dev-person-0", "company_id": "dev-company-0", "company_name": "Nairon E2E Canary",
+          "enrollment_id": "dev-enrollment-0", "campaign_id": cid, "campaign_name": CAMPAIGNS[cid],
+          "reply_text": text, "reply_raw": f"<p>{text}</p>", "reply_time": ra._iso(reply_at),
+          "smartlead": {"stats_id": "st-1", "message_id": mid, "lead_id": "4713616226",
+                        "app_url": "https://app.smartlead.ai/app/master-inbox?x=1"},
+          "reply_class": {"type": "question" if question else "interested", "confidence": 0.9},
+          "is_positive": positive, "is_question": question, "is_auto_reply": False,
+          "needs_reply": positive}
+    ev.update(extra)
+    return ev
+
+
+ON_IT = "Thanks Quinn, on it. It'll be with you in the next few days.\nWould a short call to walk through it help?"
+
+
+def mout(intent: str = "yes", ok: bool = True, text: str = ON_IT, *, magnet_yes=True,
+         promised=None, times_from=DELIVER_BY, offer: bool = True, booking: dict | None = None,
+         reason: str = "clean yes to the magnet") -> dict:
+    out = {"intent": intent, "auto_send_ok": ok, "reason": reason, "reply_text": text,
+           "follow_up_date": None, "offer_times": offer, "booking": booking or {"kind": "none"}}
+    if magnet_yes is not None:
+        out["magnet_yes"] = magnet_yes
+    out["magnet_promised_by"] = promised
+    out["times_from"] = times_from
+    return out
+
+
+def old_out(text: str, *, intent: str = "yes", ok: bool = True, offer: bool = False) -> dict:
+    return {"intent": intent, "auto_send_ok": ok, "reason": "a yes", "reply_text": text,
+            "follow_up_date": None, "offer_times": offer, "booking": {"kind": "none"}}
+
+
+def run(t: NS, email: str, cid: str, outs, **kw) -> dict:
+    """One reply turn: the history holds their reply, the model answers `outs`."""
+    hist_kw = {k: kw.pop(k) for k in ("before",) if k in kw}
+    t.fakes.history = history(kw.get("mid", "<r1@mail.com>"), kw.get("text", "Yes please, send it over."),
+                              kw.get("reply_at", REPLY_AT), **hist_kw)
+    t.fakes.model_outputs = list(outs) if isinstance(outs, list) else [outs]
+    with contextlib.redirect_stdout(io.StringIO()):
+        return t.agent.handle_reply(event(email, cid, **kw))
+
+
+def logged(t: NS, kind: str | None = None) -> list[dict]:
+    out = []
+    for line in t.logs:
+        if line.startswith("fastreply "):
+            try:
+                rec = json.loads(line.split(" ", 1)[1])
+            except ValueError:
+                continue
+            if kind is None or rec.get("kind") == kind:
+                out.append(rec)
+    return out
+
+
+def state(t: NS, email: str) -> dict:
+    return t.store.data.get(t.agent.thread_key(email)) or {}
+
+
+def posts(t: NS) -> list[dict]:
+    """Every chat.postMessage body as a Slack message ({ts, thread_ts, blocks, text})."""
+    out = []
+    for i, call in enumerate(t.fakes.slack("chat.postMessage")):
+        body = call["body"] or {}
+        ts = f"1760000000.{i + 1:06d}"
+        out.append({"ts": ts, "thread_ts": body.get("thread_ts"), "blocks": body.get("blocks") or [],
+                    "text": body.get("text") or ""})
+    return out
+
+
+def model_bodies(t: NS) -> list[dict]:
+    return [c["body"] or {} for c in t.fakes.model_calls()]
+
+
+def prompt(t: NS, n: int = -1) -> str:
+    bodies = model_bodies(t)
+    return json.dumps(bodies[n]["messages"]) if bodies else ""
+
+
+def send_bodies(t: NS) -> list[dict]:
+    return [c["body"] or {} for c in t.fakes.sends()]
+
+
+def sent_text(t: NS) -> str:
+    bodies = send_bodies(t)
+    return ra.html_to_text(bodies[-1].get("email_body") or "") if bodies else ""
+
+
+def draft(t: NS, result: dict) -> dict:
+    return t.store.data.get(t.agent.draft_key(result.get("draft_id") or "x")) or {}
+
+
+def section_texts(blocks: list) -> list[str]:
+    return [str((b.get("text") or {}).get("text") or "") for b in blocks or [] if b.get("type") == "section"]
