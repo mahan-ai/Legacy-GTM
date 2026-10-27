@@ -1,5 +1,5 @@
 {
-  "_doc": "Dev-only CRM stand-in for fast reply (DEV_FIXTURES=1). The test leads are our own InboxKit mailboxes, never in Attio. Matching: an exact address first, else the base address (case-insensitive, a Gmail-style +tag ignored, so lukaeric+t2@naironapp.com is Dana). The lane always comes from the Smartlead campaign name, never from here. To add a lead: copy one entry, change the email and the persona. Every value here is fake, except the three named pointer ask personas (luka.eric+wp1/+l1a/+wp2, 2026-10-12): their own names are fake, but their company names and company.colleagues are real people copied read-only from Attio, so the agent's research runs on real data. Dev only, never emailed.",
+  "_doc": "Dev-only CRM stand-in for fast reply (DEV_FIXTURES=1). The test leads are our own InboxKit mailboxes, never in Attio. Matching: an exact address first, else the base address (case-insensitive, a Gmail-style +tag ignored, so lukaeric+t2@naironapp.com is Dana). The lane always comes from the Smartlead campaign name, never from here. To add a lead: copy one entry, change the email and the persona. Every value here is fake, except the three named pointer ask personas (luka.eric+wp1/+l1a/+wp2, 2026-10-12): their own names are fake, but their company names and company.colleagues are real people copied read-only from Attio, so the agent's research runs on real data. Dev only, never emailed. Lead magnet personas (2026-10-26): lukaeric+e2e-ra-l4 (L4) carries its hook and magnet on the enrollment, lukaeric+e2e-ra-l2 (L2) only in send_vars (its enrollment has no ids), both in dev-e2e/sales/magnet; the reply agent reads the names from the latest exported copy (config_version is informational).",
   "leads": [
     {
       "email": "lukaeric@naironapp.com",
@@ -340,6 +340,64 @@
         "campaign_name": "dev-fastreply/sales/slow-listing",
         "lane": "sales",
         "outcome": "Active"
+      }
+    },
+    {
+      "email": "lukaeric+e2e-ra-l4@naironapp.com",
+      "name": "Quinn Testcase",
+      "first_name": "Quinn",
+      "last_name": "Testcase",
+      "job_title": "CEO",
+      "target_level": "L4",
+      "company": {
+        "name": "Nairon E2E Canary",
+        "domain": "e2e-canary.naironai.com",
+        "location": "Columbus, OH",
+        "niche": "Property Management",
+        "sub_niche": "Third-party PM",
+        "units": "about 600 units",
+        "description": "Synthetic dev test company for the lead magnet reply tests. Never emailed."
+      },
+      "enrollment": {
+        "campaign_name": "dev-e2e/sales/magnet",
+        "lane": "sales",
+        "outcome": "Active",
+        "hook_id": "H90",
+        "magnet_id": "90",
+        "config_version": "oc-0000000000"
+      }
+    },
+    {
+      "email": "lukaeric+e2e-ra-l2@naironapp.com",
+      "name": "Riley Testcase",
+      "first_name": "Riley",
+      "last_name": "Testcase",
+      "job_title": "Leasing Manager",
+      "target_level": "L2",
+      "company": {
+        "name": "Nairon E2E Canary",
+        "domain": "e2e-canary.naironai.com",
+        "location": "Columbus, OH",
+        "niche": "Property Management",
+        "sub_niche": "Third-party PM",
+        "units": "about 600 units",
+        "description": "Synthetic dev test company for the lead magnet reply tests. Never emailed."
+      },
+      "enrollment": {
+        "campaign_name": "dev-e2e/sales/magnet",
+        "lane": "sales",
+        "outcome": "Active"
+      },
+      "send_vars": {
+        "_campaign": "dev-e2e/sales/magnet",
+        "_hook_id": "H91",
+        "_magnet_id": "91",
+        "_config_version": "oc-0000000000",
+        "_batch": "e2e-ra",
+        "subject_1": "leasing at Nairon E2E",
+        "email_1": "Hi {{first_name}},\n\nDev test email 1 for the reply agent.\n\nBest,\nLuka",
+        "email_2": "Riley, a dev test follow up for the reply agent tests.",
+        "email_3": "Riley, the last dev test follow up for the reply agent tests."
       }
     }
   ]
