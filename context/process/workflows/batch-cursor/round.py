@@ -900,7 +900,8 @@ def cmd_init(a) -> int:
                 return 1
             write_pointers(rs)
             print(f'resumed round {L}' + (' (takeover)' if busy else ''))
-            asked = {'batches': batches, 'today': a.today, 'linkedin_batch': lb}
+            asked = dict({'batches': batches, 'today': a.today, 'linkedin_batch': lb},
+                         **({'accounts': a.accounts} if a.accounts is not None else {}))
             diff = [k for k, val in asked.items() if rs.get(k) != val]
             if diff:
                 print(f"note: kept the saved round's {', '.join(diff)} (a resume never changes a round)")
@@ -926,7 +927,7 @@ def cmd_init(a) -> int:
                 return 1
         rs = {'label': L, 'batches': batches, 'linkedin_batch': lb, 'plan_date': D, 'today': a.today,
               'plan_today': a.plan_today or a.today, 'max_rounds': a.max_rounds, 'budget': a.budget,
-              'max_jobs': a.max_jobs, 'sheet_snapshot': a.sheet_snapshot, 'no_push': a.no_push,
+              'max_jobs': a.max_jobs, 'accounts': a.accounts, 'sheet_snapshot': a.sheet_snapshot, 'no_push': a.no_push,
               'created': now(), 'updated': now(),
               'state_paths': {b: f'{RUNS}/{D}-{L}-{b}-cursor-state.json' for b in batches},
               'prepare_path': f'{RUNS}/{D}-{L}-round-prepare.json', 'prepare_run': {},
@@ -1134,6 +1135,7 @@ def step_check(rs: dict) -> dict:
     sheet, P for email (and LinkedIn with a LinkedIn batch) on the plan day,
     the LinkedIn engine, Apify, Exa, vendor health, the spend guard (Apify
     under $10 left this cycle stops the round here), git push."""
+    pulled = git_pull()
     cmd = py(BATCH_PY, 'check', '--plan-today', rs.get('plan_today') or rs['today'], '--out', preflight_rel(rs)) \
         + (['--linkedin'] if rs.get('linkedin_batch') else []) \
         + (['--sheet-snapshot', rs['sheet_snapshot']] if rs.get('sheet_snapshot') else [])
@@ -1144,7 +1146,7 @@ def step_check(rs: dict) -> dict:
         pre = readj(preflight_rel(rs)) or {}
     except ValueError:
         pre = {}
-    return {'preflight': preflight_rel(rs) if pre else None,
+    return {'pull': pulled, 'preflight': preflight_rel(rs) if pre else None,
             'vendor_flags': len((pre.get('vendor_health') or {}).get('flags') or [])}
 
 
@@ -1177,8 +1179,10 @@ def step_pick(rs: dict) -> dict:
         # a prepare that died right after the pick never pushed them: push now
         return {'skipped': 'every cohort file exists', 'commit': commit(rs, 'accounts picked', pick_files(rs))}
     pulled = git_pull()
-    out = prep_sh(rs, py(f'{W}/pick.py', '--label', L, '--batches', ','.join(bs), '--plan-date', D, '--apply'),
-                  'pick.py')
+    cmd = [f'{W}/pick.py', '--label', L, '--batches', ','.join(bs), '--plan-date', D, '--today', rs['today']]
+    if rs.get('accounts'):
+        cmd += ['--accounts', str(rs['accounts'])]
+    out = prep_sh(rs, py(*cmd, '--apply'), 'pick.py')
     missing = [c for c in cohorts + [find_rel(rs)] if not exists(c)]
     if missing:
         raise PrepError(f'pick.py exited 0 but wrote no {missing[0]}:\n{tail(out)}')
@@ -1459,6 +1463,7 @@ def main(argv=None) -> int:
     i.add_argument('--max-rounds', type=int, default=6)
     i.add_argument('--budget', type=float, default=2.00)
     i.add_argument('--max-jobs', type=int, default=6)
+    i.add_argument('--accounts', type=int, help='accounts per batch for pick.py (default: its own 25)')
     i.add_argument('--sheet-snapshot')
     i.add_argument('--no-push', action='store_true')
     i.add_argument('--force', action='store_true', help='skip the label guard (a resume never needs it)')

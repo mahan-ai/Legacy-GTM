@@ -236,6 +236,7 @@ FAKE_PICK = COMMON + r'''
 import argparse
 ap = argparse.ArgumentParser()
 ap.add_argument('--label'); ap.add_argument('--batches'); ap.add_argument('--plan-date'); ap.add_argument('--apply', action='store_true')
+ap.add_argument('--today'); ap.add_argument('--accounts', type=int)
 a = ap.parse_args()
 log('pick')
 if SC.get('pick_exit'):
@@ -807,6 +808,27 @@ def test_prepare_skips_what_exists():
         del rs
 
 
+def test_pick_gets_today_and_accounts_check_pulls_first():
+    """ORC-CUR, F1.8b: step_pick passes --today (PLN-3's real-day ranking)
+    and --accounts when the round asked for one; step_check's own return
+    records a pull attempt (it pulls before anything is paid, same as
+    step_pick already did)."""
+    with repo() as (root, rp):
+        init(rp, 'b1,b2', '--accounts', '10')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        for b in ('b1', 'b2'):
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc0-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc1-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc2-com.json'), 'w'))
+        call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        log_text = open(os.path.join(root, RUNS, f'{D}-{L}-round.log')).read()
+        pick_line = next(x for x in log_text.splitlines() if x.startswith('$') and 'pick.py' in x)
+        check('pick.py got --today', f'--today {T}' in pick_line, True)
+        check('pick.py got --accounts 10', '--accounts 10' in pick_line, True)
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check("check's own step recorded a pull attempt", 'pull' in pf['steps']['check'], True)
+
+
 def test_source_failed_counts_as_a_failed_search():
     with repo({}) as (root, rp):
         d = os.path.join(root, 'tools/finder/runs')
@@ -1166,7 +1188,8 @@ def test_contract_note():
 
 TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle_merges_close_finishers,
          test_wave_holders, test_lookups_never_hold_a_wave, test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
-         test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_source_failed_counts_as_a_failed_search,
+         test_init_resume_regenerates_pointers, test_prepare_skips_what_exists,
+         test_pick_gets_today_and_accounts_check_pulls_first, test_source_failed_counts_as_a_failed_search,
          test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
          test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced,
