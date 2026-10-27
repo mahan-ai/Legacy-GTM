@@ -230,7 +230,10 @@ def _handle(event: dict, context) -> dict:
             # Lambda only (DEV_FIXTURES=1); anywhere else it is refused.
             if os.environ.get("DEV_FIXTURES") != "1":
                 return {"ok": False, "action": "chase", "error": "as_of is honoured only in dev (DEV_FIXTURES=1)"}
-            moment = datetime.fromisoformat(str(event["as_of"])[:10]).replace(hour=13, tzinfo=timezone.utc)
+            try:
+                moment = datetime.fromisoformat(str(event["as_of"])[:10]).replace(hour=13, tzinfo=timezone.utc)
+            except ValueError:
+                return {"ok": False, "action": "chase", "error": "as_of is not a date (YYYY-MM-DD)"}
             agent.now = lambda: moment
         return agent.chase(apply=bool(event.get("apply")))
     if kind == "add_followup":

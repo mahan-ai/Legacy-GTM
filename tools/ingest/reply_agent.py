@@ -3830,6 +3830,19 @@ class LeadMagnets:
         email, state, why = self._magnet_thread(lead)
         if state is None:
             return {"ok": False, "lead": email, "error": why}
+        if state["magnet"].get("status") == "drafted":
+            # Square it with what went out first: a delivery draft already
+            # `sent` (its thread re-read failed) is delivered via send.
+            work = state if apply else _json_copy(state)
+            got = self._magnet_reconcile(work, apply=apply)
+            if got and work["magnet"].get("status") == "delivered":
+                if apply:
+                    self.store.put(self.thread_key(email), work)
+                    self._chase_refresh(work, force=True)
+                return {"ok": True, "lead": email, "apply": apply,
+                        "line": f"{magnet_line(work['magnet'])} · {got}",
+                        "magnet": work["magnet"] if apply else None}
+            state = work
         rec = state["magnet"]
         if rec.get("status") not in ("needed", "drafted"):
             return {"ok": False, "lead": email, "error": f"the magnet is {rec.get('status')}",

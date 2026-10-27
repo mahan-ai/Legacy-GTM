@@ -1452,6 +1452,34 @@ def test_ra4b_draft_refuse_deliver() -> None:
           and str(item_for(later, L4).get("magnet") or "").startswith("magnet: 90 delivered 2026-10-09 via send"))
 
 
+def test_f18_4_refusal_switch_off() -> None:
+    print("F18.4 / F16.7 off · the [MAGNET LINK] Send refusal stays on with MAGNET_REPLY=off")
+    t = magnet_yes()
+    did = drafted_id(chase_run(t, DUE_RUN, [dout()]), L4)
+    st = state(t, L4)
+    off = make(magnet_reply=False, dev_fixtures=False, crm=t.agent.crm)
+    off.agent = t.mod.Agent(off.agent.config, t.store, opener=t.fakes.opener, crm=t.agent.crm,
+                            now=lambda: DUE_RUN + timedelta(hours=1), sleep=lambda s: None,
+                            log=t.logs.append)
+    off.agent._attio_read_factory = lambda: None
+    off.agent._attio_factory = lambda: object()
+    off.fakes, off.store, off.logs = t.fakes, t.store, t.logs
+    n_posts, n_sends = len(posts(t)), len(send_bodies(t))
+    refused = click_send(off, did)
+    warn = posts(t)[n_posts:]
+    check("a slot-holding delivery draft exists, and this agent runs with MAGNET_REPLY=off",
+          bool(did) and off.agent.config.magnet_reply is False and SLOT in t.store.data[t.agent.draft_key(did)]["reply_text"])
+    check("MAGNET_REPLY=off: Send still refused: status magnet_link_missing, no new send",
+          refused.get("status") == "magnet_link_missing" and refused.get("action") == "noop"
+          and len(send_bodies(t)) == n_sends)
+    check("MAGNET_REPLY=off: one in-thread warning, the draft stays pending and still in the digest",
+          len(warn) == 1 and warn[0]["thread_ts"] == st.get("thread_ts")
+          and t.store.data[t.agent.draft_key(did)].get("status") == "pending"
+          and any(i.get("ref") == f"draft:{did}" for i in off.agent.digest_items()))
+    check("MAGNET_REPLY=off: the magnet stays drafted (nothing delivered)",
+          (state(t, L4).get("magnet") or {}).get("status") == "drafted")
+
+
 def test_f18_5_placeholder_rule() -> None:
     print("F18.5 · the placeholder check is the delivery draft's own: a normal draft with a [ sends")
     base = {"created_at": "2026-10-09T13:00:00.000Z"}
@@ -1792,6 +1820,21 @@ def test_magnet_draft_and_delivered() -> None:
           and d.get("status") == "superseded" and d.get("superseded_header") == ra.ANSWERED_IN_SMARTLEAD
           and r["draft_id"] not in (st.get("open_drafts") or []) and t.mods.ml.removed == [(PERSON, "magnet_needed")]
           and st.get("chase_answer_at") == rec.get("delivered_at"))
+    t2 = magnet_yes()
+    t2.fakes.model_outputs = [dout()]
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2 = t2.agent.magnet_draft(L4, apply=True)
+    key2 = t2.agent.draft_key(r2.get("draft_id") or "x")
+    t2.store.data[key2] = {**t2.store.data[key2], "status": "sent", "sent_by": "luka",
+                           "sent_at": "2026-10-09T15:00:00.000Z"}
+    dry2 = t2.agent.magnet_mark_delivered(L4, by="manual", apply=False)
+    m2 = t2.agent.magnet_mark_delivered(L4, by="manual", apply=True)
+    rec2 = state(t2, L4).get("magnet") or {}
+    check("magnet-delivered on a drafted magnet whose draft was already sent: reconciled first, via send at its sent_at",
+          dry2.get("ok") and "its delivery draft was sent" in str(dry2.get("line"))
+          and m2.get("ok") and rec2.get("status") == "delivered" and rec2.get("delivered_via") == "send"
+          and rec2.get("delivered_by") == "luka" and rec2.get("delivered_at") == "2026-10-09T15:00:00.000Z"
+          and t2.store.data[key2].get("status") == "sent")
     check("a lead with no magnet: refused",
           t.agent.magnet_draft(SAM, apply=True).get("ok") is False
           and t.agent.magnet_mark_delivered("nobody@x.com", apply=True).get("ok") is False)
@@ -1817,6 +1860,7 @@ def test_reply_handler_kinds() -> None:
         os.environ["DEV_FIXTURES"] = "1"
         with contextlib.redirect_stdout(io.StringIO()):
             dev = mod._handle({"kind": "chase", "apply": False, "as_of": "2026-10-09"}, None)
+            malformed = mod._handle({"kind": "chase", "apply": False, "as_of": "next friday"}, None)
             draft = mod._handle({"kind": "magnet_draft", "lead": L4, "apply": False}, None)
             sup = mod._handle({"kind": "magnet_draft", "op": "supersede", "apply": False}, None)
             bad = mod._handle({"kind": "magnet_draft", "op": "nope"}, None)
@@ -1829,6 +1873,8 @@ def test_reply_handler_kinds() -> None:
     check("chase with as_of outside dev: refused, the run never starts",
           prod.get("ok") is False and "dev" in str(prod.get("error")) and "threads" not in prod)
     check("chase with as_of in dev: the run as of that day", dev.get("ok") and dev.get("today") == "2026-10-09")
+    check("chase with a malformed as_of in dev: a clean error, no crash, the run never starts",
+          malformed.get("ok") is False and "not a date" in str(malformed.get("error")) and "threads" not in malformed)
     check("magnet_draft routes to the agent (no thread here: refused by the agent, not an unknown kind)",
           draft.get("ok") is False and "unknown kind" not in str(draft.get("error"))
           and sup.get("ok") is True and sup.get("would_supersede") == 0
@@ -1840,7 +1886,8 @@ TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
          test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag, test_f16_16_card,
          test_f16_17_stores, test_f16_19_replay, test_f19_5_no_new_posts, test_dev_overlay,
-         test_probe0_send_body, test_ra4b_draft_refuse_deliver, test_f18_5_placeholder_rule,
+         test_probe0_send_body, test_ra4b_draft_refuse_deliver, test_f18_4_refusal_switch_off,
+         test_f18_5_placeholder_rule,
          test_f18_10_open_draft, test_f18_11_reconcile, test_f18_8_edges, test_f18_9_plans_unchanged,
          test_f21_9_rollback_supersede, test_f19_5_delivery_posts, test_magnet_check,
          test_magnet_draft_and_delivered, test_reply_handler_kinds]
