@@ -773,10 +773,13 @@ METHOD_SHA_BEFORE_F94 = '941323c02590e7bd'
 WINDOW_WORDS = ('UNDER 70', '70+', '30-69', '30 to 69')
 
 
-def _config(tmp: str, spans: list[str], name: str = 'oc.yaml') -> str:
+def _config(tmp: str, spans: list[str], name: str = 'oc.yaml',
+            others: tuple = ()) -> str:
     """An outreach copy YAML (builder -> build -> dumps, never hand-written)
     with one Live listing hook per `listing_days` span, plus one Live
-    no-signal hook so a no-listing config still exports."""
+    no-signal hook so a no-listing config still exports. `others` adds
+    (span, status) listing hooks that are not Live (Idea, Dropped): the
+    window must ignore them."""
     from ..ingest import outreach_copy as oc
     from ..ingest.fixtures.outreach_copy.builder import SheetBuilder
     b = SheetBuilder()
@@ -792,6 +795,11 @@ def _config(tmp: str, spans: list[str], name: str = 'oc.yaml') -> str:
                how_to_write='Name the listing.', example='Your listing has been up a while.',
                signal='listing', reply_notes='Apologize if it is not theirs.')
         hooks.append(hid)
+    for i, (span, status) in enumerate(others, start=1):
+        b.hook('sales', f'H8{i}', f'TEST {status} listing {i}', subject='leasing calls', status=status,
+               signal_text='a slow listing', levels='L4, L3', criteria=f'listing_days: {span}',
+               how_to_write='Name the listing.', example='Your listing has been up a while.',
+               signal='listing', reply_notes='Apologize if it is not theirs.')
     b.magnet('sales', '90', 'TEST walkthrough', status='Live', what_they_get='A link to a demo.',
              copy='I can send you a short walkthrough of how it works.',
              email_2='{{first_name}}, still happy to send that walkthrough over whenever you want it.',
@@ -855,6 +863,17 @@ def test_window_from_config() -> None:
 
         none = _config(tmp, [], 'none.yaml')
         check('LST-14 no Live listing hook -> 30/70', listings.window(none)[:2], (30, 70))
+        from ..ingest import outreach_copy as oc
+        idea = _config(tmp, [], 'idea.yaml', others=(('14-120', 'Idea'), ('10-200', 'Dropped')))
+        check('LST-14 the Idea and Dropped listing hooks are in the config',
+              sorted((h.status, tuple(h.criteria['listing_days'])) for h in oc.load(idea).hooks.values()
+                     if h.signal == 'listing'), [('dropped', (10, 200)), ('idea', (14, 120))])
+        check('LST-14 only Idea/Dropped listing hooks (14-120, 10-200) -> 30/70',
+              listings.window(idea)[:2], (30, 70))
+        res_idea = listings.prepare(fixture('accounts.csv'), 'idea', TODAY, root=tmp, config_path=idea)
+        mixed = _config(tmp, ['30-69'], 'mixed.yaml', others=(('14-120', 'Idea'), ('10-200', 'Dropped')))
+        check('LST-14 Live 30-69 plus Idea 14-120 and Dropped 10-200 -> 30/70',
+              listings.window(mixed)[:2], (30, 70))
         check('LST-14 missing config -> 30/70',
               listings.window(os.path.join(tmp, 'absent.yaml'))[:2], (30, 70))
         res3 = listings.prepare(fixture('accounts.csv'), 'none', TODAY, root=tmp, config_path=none)
@@ -862,6 +881,8 @@ def test_window_from_config() -> None:
                                 config_path=os.path.join(tmp, 'absent.yaml'))
         check('LST-14 no Live listing hook: prompt byte for byte the default one',
               _prompt(res3), _prompt(res4))
+        check('LST-14 only Idea/Dropped listing hooks: prompt byte for byte the default one',
+              _prompt(res_idea), _prompt(res4))
         check('LST-14 the CLI prints the sheet window', listings.render(res, 'prepare')[0].split('\n')[1],
               f"window 14 to 120 days ({res['window']['source']})")
         check('LST-14 no Live listing hook: printed, no warning',
