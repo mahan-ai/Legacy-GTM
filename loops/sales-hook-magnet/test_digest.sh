@@ -194,6 +194,10 @@ T1.12	DS1	repeat	-	echo "1 ok but exiting nonzero"; exit 1	\b(pass|ok|passed)\b
 T1.13	DS1	repeat	-	echo "1 ok"; exit 0	\b(pass|ok|passed)\b
 T1.14	DS1	withdrawn	-	-	-
 T1.15	DS1	repeat	-	echo '"hello"'	"hello"
+T1.16	DS1	repeat	-	echo 0.0122	^0$|^0\.0*$|^0\.0[0-4]\d*$|^0\.05(0*)?$
+T1.17	DS1	repeat	-	echo 0.09	^0$|^0\.0*$|^0\.0[0-4]\d*$|^0\.05(0*)?$
+T1.18	DS1	repeat	-	echo "checked=6 canary_indeed=ok canary_linkedin=ok"	^checked=\d+ canary_indeed=(ok|failed|skipped) canary_linkedin=(ok|failed|skipped)$
+T1.19	DS1	repeat	-	echo "checked=6 canary_indeed=weird canary_linkedin=ok"	^checked=\d+ canary_indeed=(ok|failed|skipped) canary_linkedin=(ok|failed|skipped)$
 TSV
 
 cat > "$CRIT/evidence/T1.1.txt" <<'EOF'
@@ -237,7 +241,7 @@ cat > "$CRIT/evidence/vars.env" <<'EOF'
 MYVAR=zzz42
 EOF
 
-for c in T1.6 T1.7 T1.8 T1.9 T1.10 T1.11 T1.12 T1.13 T1.15; do
+for c in T1.6 T1.7 T1.8 T1.9 T1.10 T1.11 T1.12 T1.13 T1.15 T1.16 T1.17 T1.18 T1.19; do
   cat > "$CRIT/evidence/$c.txt" <<EOF
 VERIFY $c · verifier test-agent (not worker W0) · at 2026-01-01T00:10:00Z
 cmd: (scratch fixture row)
@@ -311,11 +315,30 @@ echo "$OUT" | grep -q 'T1\.14' \
 echo "$OUT" | grep -qE '^PASS T1\.15 "hello"$' \
   || fail "T1.15 (expect starting with a literal '\"', read_tsv QUOTE_NONE fix) did not read PASS with the leading quote intact"
 
+# T1.16-T1.19 mirror the two new expect forms introduced for F10.2 and
+# F10.3 (W3 verifier findings): a bounded-number regex (several anchored
+# alternatives, no numeric comparison the regex engine can't do) and a
+# multi-field "key=value key=value" regex with an enum alternation per
+# field. Each gets one PASS case and one FAIL case so a future edit that
+# loosens either pattern (e.g. drops the 0.05 bound or the enum) is
+# actually caught, not just "prints a number" / "prints two fields".
+echo "$OUT" | grep -qE '^PASS T1\.16 0\.0122$' \
+  || fail "T1.16 (F10.2-style bounded-number expect, value under the 0.05 cap) did not read PASS"
+
+echo "$OUT" | grep -qE '^FAIL T1\.17 0\.09$' \
+  || fail "T1.17 (F10.2-style bounded-number expect, value OVER the 0.05 cap) did not read FAIL -- the regex must bound the value, not just check it looks numeric"
+
+echo "$OUT" | grep -qE '^PASS T1\.18 checked=6 canary_indeed=ok canary_linkedin=ok$' \
+  || fail "T1.18 (F10.3-style checked+canary expect, valid enum values) did not read PASS"
+
+echo "$OUT" | grep -qE '^FAIL T1\.19 checked=6 canary_indeed=weird canary_linkedin=ok$' \
+  || fail "T1.19 (F10.3-style checked+canary expect, invalid canary value) did not read FAIL -- the regex must enforce the ok/failed/skipped enum"
+
 echo "$OUT" | grep -qE '^deploy-drift PASS' \
   || fail "deploy-drift (normal path, local fixture) was not PASS"
 
-echo "$OUT" | grep -qE 'PASS 6 .* FAIL 5 .* GATED 1 .* WAITING 1 .* RECORDED 1' \
-  || fail "summary line did not read PASS 6 / FAIL 5 / GATED 1 / WAITING 1 / RECORDED 1 (T1.14 withdrawn must not be counted)"
+echo "$OUT" | grep -qE 'PASS 8 .* FAIL 7 .* GATED 1 .* WAITING 1 .* RECORDED 1' \
+  || fail "summary line did not read PASS 8 / FAIL 7 / GATED 1 / WAITING 1 / RECORDED 1 (T1.14 withdrawn must not be counted)"
 
 n=$(echo "$OUT" | grep -c -E -- "$P" || true)
 [ "$n" = "0" ] || fail "digest.py's own output carries a forbidden string"
