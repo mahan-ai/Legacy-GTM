@@ -186,6 +186,16 @@ class Sim:
             return 1, 'prepare listings: 0 prompts written\n'
         if ' openers prepare ' in f' {joined} ' or ' prepare identify ' in f' {joined} ':
             return 1, 'prepare: 0 prompts written\n'
+        if ' prepare write ' in f' {joined} ' or ' prepare judge ' in f' {joined} ' or \
+                ' email1 verify-prepare ' in f' {joined} ':
+            # A real .md path, so prompt_paths/run_id see a genuine prompt (ORC-CUR
+            # email1/write/judge branch tests need a non-empty task to come back).
+            kind = 'write' if 'prepare write' in joined else 'judge' if 'prepare judge' in joined else 'verify1'
+            rid = cmd[cmd.index('--run') + 1]
+            p = self.path(f'tools/research/runs/{rid}/prompts/{kind}-01.md')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, 'w').close()
+            return 0, f'run {rid}\n{os.path.relpath(p, self.root)}\n'
         if ' tools.planner hookable ' in f' {joined} ':
             json.dump([], open(self.path(cmd[cmd.index('--out') + 1]), 'w'))
             return 0, ''
@@ -899,6 +909,166 @@ def test_given_up_tasks_run_with_what_exists():
                 s, 'l1', [os.path.join(root, 'tools/research/runs/l1/prompts/listings-01.md')]), None)
 
 
+# ------------------------------------------------------------------ email1 / verify1 stage branches
+#
+# MEDIUM (verifier): every email1/verify1 branch needs its own test so the
+# verifier is never skipped (CONTEXT SS8). Spec cases: {email1, identify} ->
+# {write, verify1} -> {judge}; email1-only (no identify at all); email1
+# given up; verify1 given up; finish's order (judge, stamp, render --vars).
+
+def e1_state(root, prompts=1):
+    pr = os.path.join(root, 'tools/research/runs/e1/prompts/email1-01.md')
+    os.makedirs(os.path.dirname(pr), exist_ok=True)
+    open(pr, 'w').close()
+    return {'run_id': 'e1', 'prompts': [pr] if prompts else [], 'verify': [], 'ingested': False,
+           'verified': False, 'skipped': None}
+
+
+def test_email1_given_up_is_a_note_not_a_failure():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        pr = os.path.join(root, 'tools/research/runs/e1/prompts/email1-01.md')
+        s['writes'] = {'hooks': {'run_id': None, 'identify': []}, 'email1': e1_state(root)}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        with environ(BATCH_GAVE_UP=None):
+            try:
+                batch.stage_hooks_write(batch.load())
+                check('missing email1 response fails without a give-up', 'no raise', 'StageError')
+            except batch.StageError:
+                pass
+        with environ(BATCH_GAVE_UP=json.dumps([os.path.relpath(pr, root)])):
+            s = batch.load()
+            batch.stage_hooks_write(s)
+            batch.save(s)
+        check('no identify and email1 given up -> finish, nothing to verify',
+              (s['next'], s['tasks']), ('finish', []))
+        check('email1 marked skipped, never ingested', (s['writes']['email1']['skipped'], s['writes']['email1']['ingested']),
+              ('every email1 prompt given up', False))
+        check('noted for the summary', any('email1' in n for n in s.get('gave_up_notes', [])), True)
+        check('email1 ingest never ran', any('email1 ingest' in x for x in sim.calls), False)
+
+
+def test_verify1_given_up_is_a_note_not_a_failure():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        e1 = e1_state(root)
+        pv = os.path.join(root, 'tools/research/runs/e1/prompts/verify1-01.md')
+        os.makedirs(os.path.dirname(pv), exist_ok=True)
+        open(pv, 'w').close()
+        e1['verify'] = [pv]
+        s['writes'] = {'hooks': {'run_id': None, 'identify': [], 'write': []}, 'email1': e1}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        with environ(BATCH_GAVE_UP=None):
+            try:
+                batch.stage_hooks_judge(batch.load())
+                check('missing verify1 response fails without a give-up', 'no raise', 'StageError')
+            except batch.StageError:
+                pass
+        with environ(BATCH_GAVE_UP=json.dumps([os.path.relpath(pv, root)])):
+            s = batch.load()
+            batch.stage_hooks_judge(s)
+            batch.save(s)
+        check('next is always finish after hooks-judge', s['next'], 'finish')
+        check('verified stays False, never ingested', s['writes']['email1']['verified'], False)
+        check('noted for the summary', any('verify1' in n for n in s.get('gave_up_notes', [])), True)
+        check('verify-ingest never ran', any('verify-ingest' in x for x in sim.calls), False)
+
+
+def test_email1_only_no_identify_still_reaches_hooks_judge():
+    """Spec case: email1 alone can reach hooks-judge (no identify prompts at
+    all this batch); only the verify1 task comes back, never a write task."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        s['writes'] = {'hooks': {'run_id': None, 'identify': []}, 'email1': e1_state(root)}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        pr = s['writes']['email1']['prompts'][0]
+        write(root, 'tools/research/runs/e1/responses/email1-01.json', '{"prompt_n": 1, "people": []}')
+        s = batch.load()
+        batch.stage_hooks_write(s)
+        batch.save(s)
+        check('email1-only: one verify1 task, no write task', [t['kind'] for t in s['tasks']], ['verify1'])
+        check('next is hooks-judge, not finish', s['next'], 'hooks-judge')
+        check('email1 ingest ran, write/identify never did',
+              (any('email1 ingest' in x for x in sim.calls), any('ingest identify' in x for x in sim.calls)),
+              (True, False))
+
+
+def test_email1_and_identify_together_then_judge_and_verify_ingest():
+    """Spec case: {email1, identify} -> {write, verify1} -> {judge}. Both
+    kinds run side by side in stage_hooks_write, then stage_hooks_judge
+    ingests write's judge responses AND email1's verify1 responses."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        pid_ = os.path.join(root, 'tools/research/runs/h1/prompts/identify-01.md')
+        os.makedirs(os.path.dirname(pid_), exist_ok=True)
+        open(pid_, 'w').close()
+        s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pid_]}, 'email1': e1_state(root)}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        write(root, 'tools/research/runs/h1/responses/identify-01.json', '{}')
+        write(root, 'tools/research/runs/e1/responses/email1-01.json', '{"prompt_n": 1, "people": []}')
+        s = batch.load()
+        batch.stage_hooks_write(s)
+        batch.save(s)
+        check('both tasks come back', sorted(t['kind'] for t in s['tasks']), ['verify1', 'write'])
+        check('next is hooks-judge', s['next'], 'hooks-judge')
+        write_prompt = s['writes']['hooks']['write'][0]
+        verify_prompt = s['writes']['email1']['verify'][0]
+        write(root, 'tools/research/runs/h1/responses/write-01.json', '{}')
+        write(root, 'tools/research/runs/e1/responses/verify1-01.json', '{"stage": "verify1", "people": []}')
+        s = batch.load()
+        batch.stage_hooks_judge(s)
+        batch.save(s)
+        check('judge task comes back (write -> judge)', [t['kind'] for t in s['tasks']], ['judge'])
+        check('next is finish', s['next'], 'finish')
+        check('verify1 ingested, no further task', s['writes']['email1']['verified'], True)
+        check('both ingests ran', (any('ingest write' in x for x in sim.calls),
+                                   any('verify-ingest' in x for x in sim.calls)), (True, True))
+
+
+def test_finish_order_judge_then_stamp_then_render_with_vars_when_verified_exists():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        pj = os.path.join(root, 'tools/research/runs/h1/prompts/judge-01.md')
+        os.makedirs(os.path.dirname(pj), exist_ok=True)
+        open(pj, 'w').close()
+        e1 = e1_state(root)
+        e1['ingested'] = True
+        s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pj], 'write': [pj], 'judge': [pj]}, 'email1': e1}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        write(root, 'tools/research/runs/h1/responses/judge-01.json', '{}')
+        # no verified file on disk yet: render must carry no --vars
+        s = batch.load()
+        batch.stage_finish(s)
+        render_cmd = next(x for x in sim.calls if 'review render' in x)
+        check('no verified file yet: render has no --vars', '--vars' in render_cmd, False)
+        j, st, rv = (next(i for i, x in enumerate(sim.calls) if n in x)
+                    for n in ('ingest judge', 'tools.research stamp', 'review render'))
+        check('order is judge, then stamp, then render', j < st < rv, True)
+        # now with a verified file on disk: a fresh finish carries --vars
+        verified = f"tools/research/runs/{e1['run_id']}-email1-verified.json"
+        write(root, verified, '{"run_id": "e1", "people": {}}')
+        s2 = fresh_state(root, batch='b2')
+        s2['writes'] = {'hooks': {'run_id': None, 'identify': []}, 'email1': dict(e1)}
+        batch.save(s2)
+        sim2 = Sim(root, s2)
+        batch.sh_code = sim2
+        batch.stage_finish(batch.load())
+        render_cmd2 = next(x for x in sim2.calls if 'review render' in x)
+        has_ = lambda needle: needle in render_cmd2
+        check('a verified file on disk: render carries --vars pointing at it',
+              (has_('--vars'), has_(verified)), (True, True))
+
+
 # ------------------------------------------------------------------ LinkedIn queue
 
 def test_linkedin_queue_runs_once():
@@ -1540,6 +1710,10 @@ TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rou
          test_email1_prepare_gets_batch_flag_and_hiring_and_merged_listing_facts, test_presence_fallbacks,
          test_linkedin_queue_runs_once, test_sheet_source, test_presence_wait_ends_on_exit_line_and_zombies_are_dead,
          test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
+         test_email1_given_up_is_a_note_not_a_failure, test_verify1_given_up_is_a_note_not_a_failure,
+         test_email1_only_no_identify_still_reaches_hooks_judge,
+         test_email1_and_identify_together_then_judge_and_verify_ingest,
+         test_finish_order_judge_then_stamp_then_render_with_vars_when_verified_exists,
          test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
          test_log_sync_runs_in_the_background, test_apify_concurrency_field, test_demand_check, test_engine_verdict,
          test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard,
