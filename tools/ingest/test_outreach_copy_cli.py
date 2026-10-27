@@ -3,16 +3,22 @@ Tests for `tools.ingest.outreach_copy_cli` (CFG-3). Every external effect
 (`git`, `aws`) goes through the swappable `Deps.run` seam — `FakeRun` below
 is the one fake, and nothing in this file ever shells out, hits the
 network, or touches the real `context/strategy/outreach-copy.yaml`,
-S3 or Sheets. A handful of tests that exercise `--apply`'s write path
-temporarily point `outreach_copy.YAML_PATH` at a scratch file outside the
-repo (`_scratch_yaml_path`, restored in a `finally`), so even a bug in the
-guard could never touch the real committed file.
+S3 or Sheets. Every test that exports, checks or reads "the committed
+YAML" points `outreach_copy.YAML_PATH` at a scratch file outside the repo
+(`_scratch_yaml_path`, restored in a `finally`), and every run report goes
+to a temp dir (`_report` swaps `outreach_copy_cli.RUNS_DIR`), so the suite
+passes the same whether the real YAML is committed or not, and never
+leaves a file in the real `tools/ingest/runs/` (where `test_ingest`, run
+side by side by `test_all`, would flag it). `main()` adds a suite-wide
+net (`_suite_isolation`) and fails on any test that still resolved the
+real YAML path, changed its bytes, or left a file in the real runs dir.
 
     python3 -m tools.ingest.test_outreach_copy_cli
 """
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -30,6 +36,11 @@ from .fixtures.outreach_copy import builder
 FAILURES: list[str] = []
 
 BAD_AI_FIXTURE = os.path.join(cli.ROOT, 'tools', 'ingest', 'fixtures', 'outreach_copy', 'bad-ai.json')
+
+# Captured at import time, before any test patches anything: the REAL
+# committed YAML and the REAL runs dir, the two places no test may reach.
+REAL_YAML_ABS = os.path.realpath(os.path.join(cli.ROOT, oc.YAML_PATH))
+REAL_RUNS_DIR = os.path.realpath(cli.RUNS_DIR)
 
 
 def check(label: str, got, want) -> None:
@@ -184,28 +195,35 @@ def _scratch_yaml_path():
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
+@contextlib.contextmanager
+def _tmpdir(prefix: str = 'oc-cli-test-'):
+    """A fresh private temp dir per test, never a fixed name in /tmp:
+    several worktrees run this suite at the same time on one machine."""
+    d = tempfile.mkdtemp(prefix=prefix)
+    try:
+        yield d
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 # -------------------------------------------------------------- run reports
-
-def _report_path(label: str) -> str:
-    date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    return os.path.join(cli.ROOT, 'tools', 'ingest', 'runs', f'{date}-outreach-copy-{label}.json')
-
 
 @contextlib.contextmanager
 def _report(label: str):
-    """Deletes any stale file at the predicted report path before the
-    test, yields that path, then deletes whatever the test wrote — a run
-    report is a real, intentional side effect of every `export`/`check`
-    call (CONTEXT.md §3.4), never something to fake, but a test suite
-    should still leave no residue in `tools/ingest/runs/`."""
-    path = _report_path(label)
-    if os.path.exists(path):
-        os.remove(path)
-    try:
-        yield path
-    finally:
-        if os.path.exists(path):
-            os.remove(path)
+    """Points `outreach_copy_cli.RUNS_DIR` at a fresh temp dir for the
+    block and yields the exact path this label's report will land at. A
+    run report is a real, intentional side effect of every `export` call
+    (CONTEXT.md §3.4), never something to fake, but a test run must never
+    write it into the real `tools/ingest/runs/` (committed evidence, and
+    `test_ingest`'s leak guard sees it when suites run side by side)."""
+    old = cli.RUNS_DIR
+    with _tmpdir('oc-cli-test-runs-') as d:
+        cli.RUNS_DIR = d
+        try:
+            date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+            yield os.path.join(d, f'{date}-outreach-copy-{label}.json')
+        finally:
+            cli.RUNS_DIR = old
 
 
 def _read_report(path: str) -> dict:
@@ -218,7 +236,7 @@ def _read_report(path: str) -> dict:
 def test_dry_run_writes_nothing_and_calls_no_git_or_aws():
     run = FakeRun()
     b = builder.test_set_stage_1_2()
-    with _report('cfgtest-dry') as report_path:
+    with _scratch_yaml_path(), _report('cfgtest-dry') as report_path:
         rc = cli.main(['export', '--label', 'cfgtest-dry'], deps=_deps(run=run, raw=b.raw()))
         check('dry run exit code', rc, 0)
         check('dry run never shells out', run.calls, [])
@@ -226,10 +244,10 @@ def test_dry_run_writes_nothing_and_calls_no_git_or_aws():
                    not os.path.isfile(oc.YAML_PATH))
         check_true('dry run report exists', os.path.isfile(report_path))
         report = _read_report(report_path)
-        check('dry report applied', report['applied'], False)
-        check('dry report ok', report['ok'], True)
-        check('dry report state', report['state'], 'new')
-        check_true('dry report has a version', report['version'].startswith('oc-'))
+        check('dry report applied', report.get('applied'), False)
+        check('dry report ok', report.get('ok'), True)
+        check('dry report state', report.get('state'), 'new')
+        check_true('dry report has a version', str(report.get('version')).startswith('oc-'))
 
 
 # --------------------------------------------------------- 2. apply, in order
@@ -359,10 +377,8 @@ def test_s3_upload_failure_exits_4():
 # --------------------------------------------------- 5. a Live error (F3.2)
 
 def test_live_row_error_exits_1_and_writes_no_file():
-    out_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-bad-ai.yaml')
-    if os.path.exists(out_path):
-        os.remove(out_path)
-    with _report('cfgtest-badai') as report_path:
+    with _tmpdir() as tmp, _scratch_yaml_path(), _report('cfgtest-badai') as report_path:
+        out_path = os.path.join(tmp, 'bad-ai.yaml')
         rc = cli.main(['export', '--fixtures', BAD_AI_FIXTURE, '--out', out_path, '--label', 'cfgtest-badai'],
                        deps=_deps())
         check('bad-ai export exit code', rc, 1)
@@ -381,7 +397,8 @@ def test_fixtures_and_apply_together_is_refused():
     canonical place to write (CONTEXT.md §3.4: "a fixture export never
     reaches S3 or git")."""
     run = FakeRun()
-    rc = cli.main(['export', '--apply', '--fixtures', BAD_AI_FIXTURE], deps=_deps(run=run))
+    with _scratch_yaml_path(), _report('cfgtest-fixrefused'):
+        rc = cli.main(['export', '--apply', '--fixtures', BAD_AI_FIXTURE], deps=_deps(run=run))
     check('fixtures+apply exit code', rc, 2)
     check('fixtures+apply never shells out', run.calls, [])
 
@@ -402,17 +419,13 @@ def test_fixtures_apply_with_out_writes_only_to_out_and_never_shells_out():
     cfg, errors = oc.build(raw, oc.now_iso())
     check_true('the fixture used here builds clean', cfg is not None and not any(p.severity == 'error' for p in errors))
 
-    fixture_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-good-fixture.json')
-    out_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-fixture-apply-out.yaml')
-    for p in (fixture_path, out_path):
-        if os.path.exists(p):
-            os.remove(p)
-    _write_fixture_file(raw, fixture_path)
-
     run = FakeRun()
     spy = _CommitSpy()
-    try:
-        with _report('cfgtest-fixapply') as report_path:
+    with _tmpdir() as tmp:
+        fixture_path = os.path.join(tmp, 'good-fixture.json')
+        out_path = os.path.join(tmp, 'fixture-apply-out.yaml')
+        _write_fixture_file(raw, fixture_path)
+        with _scratch_yaml_path(), _report('cfgtest-fixapply') as report_path:
             rc = cli.main(['export', '--fixtures', fixture_path, '--apply', '--out', out_path,
                            '--label', 'cfgtest-fixapply'], deps=_deps(run=run, commit=spy))
             check('fixtures+apply+out exit code', rc, 0)
@@ -422,21 +435,22 @@ def test_fixtures_apply_with_out_writes_only_to_out_and_never_shells_out():
             check('written fixture-copy version matches the build', written.version, cfg.version)
             check('fixtures+apply+out never shells out (no S3, no git)', run.calls, [])
             check('fixtures+apply+out never commits', len(spy.calls), 0)
-            check_true('the real canonical file is untouched', not os.path.isfile(oc.YAML_PATH))
+            check_true('the canonical file is never written', not os.path.isfile(oc.YAML_PATH))
 
             report = _read_report(report_path)
             check('fixture-apply report applied', report['applied'], True)
             check('fixture-apply report ok', report['ok'], True)
             check('fixture-apply report names the --out path', report['fixture_out'], out_path)
-    finally:
-        for p in (fixture_path, out_path):
-            if os.path.exists(p):
-                os.remove(p)
 
 
 # ------------------------------------------------- 7. the --apply guard (F3.6)
 
 def test_apply_guard_refuses_behind_ahead_and_dirty():
+    with _scratch_yaml_path() as yaml_path:
+        _apply_guard_cases(yaml_path)
+
+
+def _apply_guard_cases(yaml_path: str) -> None:
     # behind: local HEAD is an older commit than origin/main
     run = FakeRun()
     run.head, run.origin_main = 'local' + '0' * 35, 'origin' + '1' * 34
@@ -454,7 +468,7 @@ def test_apply_guard_refuses_behind_ahead_and_dirty():
     # dirty: HEAD == origin/main, but the guarded paths have uncommitted changes
     run3 = FakeRun()
     run3.head = run3.origin_main = 'clean' + '4' * 35
-    run3.dirty = ' M context/strategy/outreach-copy.yaml\n'
+    run3.dirty = f' M {yaml_path}\n'
     guard3 = cli._apply_guard(_deps(run=run3))
     check_true('dirty: refused', guard3 is not None and guard3.startswith('REFUSED:'))
     check_true('dirty: names the paths', 'dirty' in guard3)
@@ -529,10 +543,10 @@ def test_check_fresh_stale_error_and_tampered():
     b = builder.test_set_stage_1_2()
     raw = b.raw()
     cfg, _ = oc.build(raw, oc.now_iso())
-    tmp_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-check-fresh.yaml')
-    with open(tmp_path, 'w', encoding='utf-8') as f:
-        f.write(oc.dumps(cfg))
-    try:
+    with _tmpdir() as tmp, _scratch_yaml_path():
+        tmp_path = os.path.join(tmp, 'check-fresh.yaml')
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg))
         # FRESH: the live sheet (fake client) is exactly what was exported.
         rc = cli.main(['check', '--path', tmp_path], deps=_deps(run=FakeRun(), raw=raw))
         check('check fresh exit code', rc, 0)
@@ -547,7 +561,8 @@ def test_check_fresh_stale_error_and_tampered():
         check('check stale exit code', rc2, 2)
 
         # ERROR: a path that doesn't exist.
-        rc3 = cli.main(['check', '--path', '/tmp/does-not-exist-oc.yaml'], deps=_deps(run=FakeRun(), raw=raw))
+        rc3 = cli.main(['check', '--path', os.path.join(tmp, 'does-not-exist.yaml')],
+                       deps=_deps(run=FakeRun(), raw=raw))
         check('check missing-file exit code', rc3, 1)
 
         # F3.5, via the CLI: a hand edit of the committed file is tampered.
@@ -558,7 +573,6 @@ def test_check_fresh_stale_error_and_tampered():
             f.write(text.replace('Best,', 'Best.', 1))
         rc4 = cli.main(['check', '--path', tampered_path], deps=_deps(run=FakeRun(), raw=raw))
         check('check tampered exit code', rc4, 1)
-        os.remove(tampered_path)
 
         # --s3: match on both, then a miss on prod.
         run_match = FakeRun()
@@ -573,19 +587,17 @@ def test_check_fresh_stale_error_and_tampered():
         run_missing.missing_keys = {f'prod/{oc.S3_LATEST}'}
         rc6 = cli.main(['check', '--path', tmp_path, '--s3'], deps=_deps(run=run_missing, raw=raw))
         check('check --s3 missing-prod exit code', rc6, 2)
-    finally:
-        os.remove(tmp_path)
 
 
 def test_check_json_output_shape():
     b = builder.test_set_stage_1_2()
     raw = b.raw()
     cfg, _ = oc.build(raw, oc.now_iso())
-    tmp_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-check-json.yaml')
-    json_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-check.json')
-    with open(tmp_path, 'w', encoding='utf-8') as f:
-        f.write(oc.dumps(cfg))
-    try:
+    with _tmpdir() as tmp, _scratch_yaml_path():
+        tmp_path = os.path.join(tmp, 'check-json.yaml')
+        json_path = os.path.join(tmp, 'check.json')
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg))
         rc = cli.main(['check', '--path', tmp_path, '--json', json_path], deps=_deps(run=FakeRun(), raw=raw))
         check('json-mode exit code', rc, 0)
         with open(json_path, encoding='utf-8') as f:
@@ -596,10 +608,6 @@ def test_check_json_output_shape():
         check('json status', payload['status'], 'fresh')
         check('json version', payload['version'], cfg.version)
         check_true('json live_hooks has signal field', all('signal' in h for h in payload['live_hooks']))
-    finally:
-        os.remove(tmp_path)
-        if os.path.exists(json_path):
-            os.remove(json_path)
 
 
 # ---------------------------------------------------- 10. behind-origin (F5.6)
@@ -652,18 +660,16 @@ def test_behind_origin_hint_never_crashes_when_local_canonical_file_is_missing()
 def test_show_is_offline_and_respects_level_and_version_only():
     b = builder.test_set_stage_1_2()
     cfg, _ = oc.build(b.raw(), oc.now_iso())
-    tmp_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-show.yaml')
-    with open(tmp_path, 'w', encoding='utf-8') as f:
-        f.write(oc.dumps(cfg))
-    try:
+    with _tmpdir() as tmp:
+        tmp_path = os.path.join(tmp, 'show.yaml')
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg))
         rc = cli.main(['show', '--path', tmp_path, '--version-only'])
         check('show --version-only exit code', rc, 0)
         rc2 = cli.main(['show', '--path', tmp_path, '--level', 'L1'])
         check('show --level L1 exit code', rc2, 0)
-        rc3 = cli.main(['show', '--path', '/tmp/does-not-exist-oc-show.yaml'])
+        rc3 = cli.main(['show', '--path', os.path.join(tmp, 'does-not-exist.yaml')])
         check('show missing-file exit code', rc3, 1)
-    finally:
-        os.remove(tmp_path)
 
 
 # ------------------------------------------ 13. commit failure exits 3 (A.4)
@@ -700,7 +706,8 @@ def test_cli_honors_outreach_copy_path_env_var():
     b = builder.test_set_stage_1_2()
     raw = b.raw()
     cfg, _ = oc.build(raw, oc.now_iso())
-    tmp_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-envpath.yaml')
+    tmp = tempfile.mkdtemp(prefix='oc-cli-test-')
+    tmp_path = os.path.join(tmp, 'envpath.yaml')
     with open(tmp_path, 'w', encoding='utf-8') as f:
         f.write(oc.dumps(cfg))
     old_env = os.environ.get('OUTREACH_COPY_PATH')
@@ -716,7 +723,7 @@ def test_cli_honors_outreach_copy_path_env_var():
             os.environ.pop('OUTREACH_COPY_PATH', None)
         else:
             os.environ['OUTREACH_COPY_PATH'] = old_env
-        os.remove(tmp_path)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 # -------------------------------- 15. diff by field + dry-run wording (A.1/A.2)
@@ -897,9 +904,87 @@ FAILURE_TESTS = (
 )
 
 
+# ------------------------------------------------------ suite-wide isolation
+
+def _is_real_yaml(p: str | None) -> bool:
+    if not p:
+        return False
+    return REAL_YAML_ABS in (os.path.realpath(p), os.path.realpath(os.path.join(cli.ROOT, p)))
+
+
+def _sha(path: str) -> str | None:
+    try:
+        with open(path, 'rb') as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def _real_runs_files() -> set:
+    """Only this suite's own report names: another suite's leak is that
+    suite's failure, never this one's."""
+    try:
+        return {n for n in os.listdir(REAL_RUNS_DIR) if '-outreach-copy-' in n}
+    except OSError:
+        return set()
+
+
+@contextlib.contextmanager
+def _suite_isolation(current: list):
+    """The net under every test's own `_scratch_yaml_path` / `_report`.
+    Spies on the two places the CLI resolves the committed YAML
+    (`cli._canonical_path`, `oc.load`) and records any test that still
+    resolves the REAL repo file, whether or not that file exists today (a
+    test that forgets `_scratch_yaml_path` fails here on every checkout,
+    not only once a real export lands). Points `cli.RUNS_DIR` at a suite
+    temp dir, so a test that forgets `_report` still never writes the real
+    runs dir. Yields a list that holds every leak once the block exits."""
+    leaks: list = []
+    real_canonical, real_load = cli._canonical_path, oc.load
+    old_runs = cli.RUNS_DIR
+    yaml_sha = _sha(REAL_YAML_ABS)
+    runs_before = _real_runs_files()
+
+    def spy_canonical():
+        p = real_canonical()
+        if _is_real_yaml(p):
+            leaks.append(f'{current[0]}: resolved the REAL committed YAML via _canonical_path() ({p}); '
+                         f'wrap the test in _scratch_yaml_path()')
+        return p
+
+    def spy_load(path=None):
+        p = path or os.environ.get('OUTREACH_COPY_PATH') or oc.YAML_PATH
+        if _is_real_yaml(p):
+            leaks.append(f'{current[0]}: read the REAL committed YAML via oc.load() ({p}); '
+                         f'wrap the test in _scratch_yaml_path()')
+        return real_load(path)
+
+    with _tmpdir('oc-cli-test-suite-runs-') as suite_runs:
+        cli._canonical_path, oc.load, cli.RUNS_DIR = spy_canonical, spy_load, suite_runs
+        try:
+            yield leaks
+        finally:
+            cli._canonical_path, oc.load, cli.RUNS_DIR = real_canonical, real_load, old_runs
+            stray = sorted(os.listdir(suite_runs))
+            if stray:
+                leaks.append(f'a test wrote a run report outside its own _report() block: {stray}')
+    if _sha(REAL_YAML_ABS) != yaml_sha:
+        leaks.append(f'the REAL committed YAML changed during the suite: {REAL_YAML_ABS}')
+    new_runs = sorted(_real_runs_files() - runs_before)
+    if new_runs:
+        leaks.append(f'a test wrote to the REAL tools/ingest/runs/: {new_runs}')
+
+
 def main() -> int:
-    for fn in FAILURE_TESTS:
-        fn()
+    current = ['(suite)']
+    with _suite_isolation(current) as leaks:
+        for fn in FAILURE_TESTS:
+            current[0] = fn.__name__
+            try:
+                fn()
+            except Exception as e:   # one crash is a labeled FAIL, never a suite crash
+                FAILURES.append(f'{fn.__name__}: crashed: {type(e).__name__}: {e}')
+    FAILURES.extend(leaks)
     if FAILURES:
         print(f'{len(FAILURES)} FAILED\n')
         for f in FAILURES:
