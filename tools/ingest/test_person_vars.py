@@ -309,17 +309,47 @@ def test_routing_person_vars_never_ride_the_send() -> None:
           (sent["listing_name"], sent["listing_days"]), ("221 Lime St", "75"))
 
 
-def test_expired_send_vars_hold_before_any_write() -> None:
+def test_approved_past_expiry_pushes() -> None:
+    """DS-6 (Luka 2026-10-25: "Approved emails dispatch as they are even if
+    a week late... the 48h listing-fact expiry must not hold an email Luka
+    has approved"): approved + past `_expires_at` -> pushed, with the
+    approved facts."""
     people, companies = _people(1, sv=send_vars(expires=PAST))
     fresh, fresh_co = _people(1, prefix="f", sv=send_vars())
     people, companies = people + fresh, companies + fresh_co
     report, attio, inst = _run(people, companies, _routing(people, companies))
     push = _push(report)
     check("balanced", (report["balanced"], report["unbalanced"]), (True, []))
-    check("p0 held push:fact_expired, f0 pushed",
-          (_stops(push), push["passed"]), ({"p0": "push:fact_expired"}, 1))
+    check("approved + past: p0 pushed like f0, nothing held",
+          (_stops(push), push["passed"]), ({}, 2))
+    check("held_fact_expired stays 0", report["held_fact_expired"], 0)
+    check("p0 enrolled and dequeued",
+          (("create", "p0") in attio.log, ("delete", "e-p0") in attio.log), (True, True))
+    check("p0's push carries the approved facts",
+          {k: inst.payloads["p0@x.example"][1]["custom_variables"].get(k) for k in LISTING}, LISTING)
+
+
+def test_draft_past_expiry_holds_before_any_write() -> None:
+    """DS-6: a draft (never approved) whose facts expired is held
+    push:fact_expired before any write; the not-yet-expired draft waits as
+    pending. Unapproved emails never change at push time."""
+    people, companies = _people(1, sv=send_vars(expires=PAST))
+    for p in people:
+        p["values"]["hook_status"] = [{"option": {"title": "draft"}}]
+    pending, pending_co = _people(1, prefix="d", sv=send_vars())
+    for p in pending:
+        p["values"]["hook_status"] = [{"option": {"title": "draft"}}]
+    fresh, fresh_co = _people(1, prefix="f", sv=send_vars())
+    people, companies = people + pending + fresh, companies + pending_co + fresh_co
+    report, attio, inst = _run(people, companies, _routing(people, companies))
+    push = _push(report)
+    check("balanced", (report["balanced"], report["unbalanced"]), (True, []))
+    check("draft + past: p0 held push:fact_expired; draft + future: d0 pending; f0 pushed",
+          (_stops(push), push["passed"]),
+          ({"p0": "push:fact_expired", "d0": "push:review_pending"}, 1))
     check("held_fact_expired counted", report["held_fact_expired"], 1)
-    check("no enrollment written for p0", ("create", "p0") in attio.log, False)
+    check("no enrollment written for p0 or d0",
+          (("create", "p0") in attio.log, ("create", "d0") in attio.log), (False, False))
     check("p0 never pushed", "p0@x.example" in inst.payloads, False)
     check("p0's queue entry stays for the next run", ("delete", "e-p0") in attio.log, False)
     check("f0 enrolled and dequeued as usual",
@@ -367,7 +397,8 @@ def main() -> int:
         test_execute_pushes_send_vars_and_holds_the_rest,
         test_pinned_person_routes_after_segment_drift,
     test_routing_person_vars_never_ride_the_send,
-        test_expired_send_vars_hold_before_any_write,
+        test_approved_past_expiry_pushes,
+        test_draft_past_expiry_holds_before_any_write,
         test_send_vars_for_another_campaign_hold,
         test_routing_without_the_keys_behaves_as_today,
     ):

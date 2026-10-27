@@ -4,6 +4,7 @@ R4/R7: the personalized email Luka approves, and the variables it is sent with.
     python3 -m tools.ingest.review render ROUTING.json             # dry run
     python3 -m tools.ingest.review render ROUTING.json --apply     # writes Attio
     python3 -m tools.ingest.review render ROUTING.json --label L
+    python3 -m tools.ingest.review render ROUTING.json --vars RUN-email1-verified.json --apply
 
 `context/process/16-research-driven-allocation.md` R4/R7, as Luka confirmed
 them (decisions.md 2026-10-05, "Send-time variables live on the person as
@@ -29,6 +30,17 @@ For every person in the routing file's `person_campaign`:
 - **Hook-only** (the copy uses {{outreach_hook}} and no per-pick variable):
   today's rule. `review_email` is written for Luka to read; `hook_status`
   is never touched, so a render never resets a hook approval.
+- **Per-lead** (sales hook x magnet, 2026-10-26; the copy carries
+  {{subject_1}}/{{email_1}}/{{email_2}}/{{email_3}},
+  `sales_send.uses_per_lead_copy`): the person's verified email 1 comes
+  from the `--vars` file(s) (`email1 verify-ingest`), first name filled,
+  emails 2-3 filled from the magnet's templates with the short company
+  name. Attio gets `send_vars` (hidden ids, `_batch`, the 4 texts),
+  `review_email` (Campaign / Pair / Verifier headers, Subject, body) and
+  `hook_status = draft`. An approval from this batch is kept; a draft
+  Luka edited in this batch is kept byte for byte (`luka_edit_kept`).
+  Checked BEFORE the research branch below, or a per-lead pick would stop
+  `review:not_personalized`.
 - Anything else stops `review:not_personalized`; a LinkedIn pick
   `review:not_email`.
 
@@ -40,7 +52,11 @@ the same way from the judged campaign's `steps`. The send never uses the
 review text.
 
 One ledger stage, `review` (`reasons.REVIEW_REASONS`). Every run writes
-`tools/ingest/runs/<date>-<label>.json`, renders included. Dry by default.
+`tools/ingest/runs/<date>-<label>.json`, renders included (each with its
+`outcome`), in a `finally` block: a render that crashes after some Attio
+writes still leaves its report, `partial: true`, and every reader refuses
+that batch (F23.11). Dry by default. With `--vars` the default label is
+`<batch>-review`, the label `report.newest('review', batch)` finds.
 """
 from __future__ import annotations
 
@@ -51,11 +67,12 @@ import re
 import sys
 from datetime import datetime, timezone
 
-from . import dispatch, preflight
+from . import dispatch, preflight, sales_send
 from . import provider as sending_provider
 from .attio import Attio, AttioError
 from .ledger import Ledger, LedgerError
 from .reasons import REVIEW_FLAGS, REVIEW_REASONS
+from .reply_text import short_company_name
 from .report import now_iso, write_report
 
 PEOPLE = "people"
@@ -131,20 +148,24 @@ def push_hold(person: dict, send_vars: dict, campaign_name: str,
               now: datetime) -> tuple[str, str] | None:
     """R7's gate for a research-personalized pick, shared by dispatch (at
     push) and the render (does an approval still stand). None when the
-    email may go; else (push code, why). It goes only when `send_vars` were
-    written for this campaign (`dispatch.send_vars_for`) and have not
-    expired, `hook_status` is approved, and the email rendered from
-    `payload` (built with those `send_vars`) equals the stored
-    `review_email`: approved means approved for this exact text."""
+    email may go; else (push code, why). In order: no `send_vars` for this
+    campaign (`dispatch.send_vars_for`) is pending; rejected is rejected;
+    not approved is `push:fact_expired` once its facts expired, else
+    pending; approved goes when the email rendered from `payload` (built
+    with those `send_vars`) equals the stored `review_email`: approved
+    means approved for this exact text. An approved email never expires
+    (DS-6, Luka 2026-10-25: "Approved emails dispatch as they are even if a
+    week late... the 48h listing-fact expiry must not hold an email Luka
+    has approved")."""
     if not send_vars:
         return "push:review_pending", f"no send_vars written for {campaign_name}"
-    expires = send_vars.get(dispatch.SV_EXPIRES)
-    if expires is not None and dispatch.fact_expired(expires, now):
-        return "push:fact_expired", f"send_vars expired at {expires}"
     status = Attio.value(person, dispatch.HOOK_STATUS)
     if status == dispatch.REJECTED:
         return "push:review_rejected", "hook_status is 'rejected'"
     if status != dispatch.APPROVED:
+        expires = send_vars.get(dispatch.SV_EXPIRES)
+        if expires is not None and dispatch.fact_expired(expires, now):
+            return "push:fact_expired", f"send_vars expired at {expires}"
         return "push:review_pending", f"hook_status is {status!r}"
     text, _ = render_email(campaign_name, variants, payload)
     if text != _norm(Attio.value(person, dispatch.REVIEW_EMAIL)):
@@ -156,14 +177,65 @@ def _dump(send_vars: dict) -> str:
     return json.dumps(send_vars, sort_keys=True, ensure_ascii=False)
 
 
-def render(routing: dict, attio, provider, ledger, *, now: datetime | None = None) -> dict:
+def fill_values(person: dict, company: dict | None, row_values: dict | None = None) -> dict:
+    """The one `values` dict all four per-lead texts are filled from
+    (F13): the verified row's `values` (listing_name), the greeting first
+    name (`dispatch._names`: "C David Barton" is David) and the SHORT
+    company name (`reply_text.short_company_name`; the full Attio name,
+    `company_name`, is never a fill source). `set-magnet` refills emails
+    2-3 through the same dict."""
+    company_full = Attio.value(company, "name") if company else None
+    return {**dict(row_values or {}), "first_name": dispatch._names(person)[0],
+            "company": short_company_name(company_full)}
+
+
+def luka_edited(review_email, send_vars: dict) -> bool:
+    """Luka edited the draft Attio holds: its parsed subject or body
+    differs from send_vars `subject_1` / `email_1` after `_norm` (the
+    header lines are never compared; a changed verifier note is never an
+    edit). A review_email he broke (no Subject line) counts as edited: it
+    is kept, and dispatch holds it push:per_lead_invalid. Nothing stored,
+    nothing edited."""
+    if not str(review_email or "").strip() or not send_vars:
+        return False
+    parsed = sales_send.parse_review_email(review_email)
+    if parsed is None:
+        return True
+    return (_norm(parsed[0]) != _norm(send_vars.get("subject_1"))
+            or _norm(parsed[1]) != _norm(send_vars.get("email_1")))
+
+
+def load_email_vars(paths) -> tuple[dict, str | None]:
+    """({record_id: verified row}, batch) from the `--vars` file(s)
+    (`tools/research/runs/<run>-email1-verified.json`). The batch is the
+    files' top-level `batch` (set by `email1 prepare --batch`); files that
+    name different batches raise ValueError."""
+    rows: dict = {}
+    batches: set[str] = set()
+    for path in paths or ():
+        with open(path) as f:
+            doc = json.load(f)
+        batches.add(str(doc.get("batch") or ""))
+        for rid, row in (doc.get("people") or {}).items():
+            rows[rid] = row
+    if len(batches) > 1:
+        raise ValueError(f"the --vars files name different batches: {sorted(batches)}")
+    batch = next(iter(batches), "") or None
+    return rows, batch
+
+
+def render(routing: dict, attio, provider, ledger, *, now: datetime | None = None,
+           email_vars: dict | None = None, batch: str | None = None,
+           renders: list | None = None) -> dict:
     """Stage `review`: one row per person in `routing["person_campaign"]`,
     in that map's order. A pass is a person whose render Attio holds after
     this run (or would, dry). Every other row stops with a code from
     `REVIEW_REASONS`. Two reads of Attio (the people, their companies) and
     one campaign read per distinct campaign id; one write per person whose
     fields must change, a no-op in a dry run. `now` judges expiry (default:
-    the clock)."""
+    the clock). `email_vars` ({record_id: verified row}) and `batch` feed
+    the per-lead branch; `renders`, when given, is filled as the run goes
+    (the caller's report keeps what was written before a crash)."""
     now = now or datetime.now(timezone.utc)
     stage = ledger.stage("review")
     picks = dispatch.routing_person_campaigns(routing)
@@ -174,8 +246,9 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
     stage.arrive(list(picks))
 
     by_reason: dict[str, int] = {}
-    renders: list[dict] = []
-    counts = {"written": 0, "unchanged": 0, "approval_kept": 0, "reset_to_draft": 0}
+    renders = renders if renders is not None else []
+    counts = {"written": 0, "rendered": 0, "unchanged": 0, "approval_kept": 0,
+              "reset_to_draft": 0, "luka_edit_kept": 0}
 
     def stop(rid: str, code: str, detail: str) -> None:
         stage.stop(rid, code, detail=detail)
@@ -243,6 +316,27 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             stop(rid, "review:no_campaign_copy", why)
             continue
         copy_vars = preflight.copy_required_vars(campaign)
+        if sales_send.uses_per_lead_copy(copy_vars):
+            ref = (person.get("values") or {}).get("company") or []
+            company = companies.get(ref[0].get("target_record_id")) if ref else None
+            row = per_lead_render(rid, cid, person, company, campaign, variants,
+                                  (email_vars or {}).get(rid), batch, stop)
+            if row is None:
+                continue
+            outcome, writes, flag = row["outcome"], row.pop("writes"), row.pop("flag")
+            if writes:
+                try:
+                    attio.merge(PEOPLE, rid, writes)
+                except Exception as e:      # noqa: BLE001
+                    stop(rid, "review:failed", f"{rid}: {e}"[:160])
+                    continue
+                counts["written"] += 1
+            counts[outcome] += 1
+            if flag:
+                stage.flag(rid, *flag)
+            stage.pass_on(rid)
+            renders.append(row)
+            continue
         researched = dispatch.uses_pick_vars(copy_vars)
         if not researched and "outreach_hook" not in copy_vars:
             stop(rid, "review:not_personalized", cid)
@@ -253,7 +347,7 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         name = campaign.name or cid
         status_before = Attio.value(person, dispatch.HOOK_STATUS)
         stored_text = _norm(Attio.value(person, dispatch.REVIEW_EMAIL))
-        status_after, sv, outcome, flag = status_before, None, None, None
+        status_after, sv, outcome, flag = status_before, None, "rendered", None
 
         if researched:
             sv = {**person_vars.get(rid, {}), dispatch.SV_CAMPAIGN: name}
@@ -272,11 +366,10 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
                            dispatch.lead_payload(person, company, send_vars=stored_sv),
                            now) is None:
                 # Luka approved the email Attio holds and dispatch would
-                # still send it: keep it until its facts expire.
+                # still send it: keep it. An approval never expires (DS-6).
                 writes, sv, text, unfilled = {}, stored_sv, stored_text, []
                 outcome = "approval_kept"
-                flag = ("review:approval_kept", f"{rid} approved text kept until "
-                                                f"{stored_sv.get(dispatch.SV_EXPIRES)}")
+                flag = ("review:approval_kept", f"{rid} approved text kept")
             else:
                 writes = {dispatch.SEND_VARS: _dump(sv), dispatch.REVIEW_EMAIL: text,
                           dispatch.HOOK_STATUS: dispatch.DRAFT}
@@ -314,8 +407,7 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
                 stop(rid, "review:failed", f"{rid}: {e}"[:160])
                 continue
             counts["written"] += 1
-        if outcome:
-            counts[outcome] += 1
+        counts[outcome] += 1
         if flag:
             stage.flag(rid, *flag)
         if unfilled:
@@ -323,27 +415,115 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         stage.pass_on(rid)
         renders.append({"record_id": rid, "campaign_id": cid, "campaign_name": name,
                         "status_before": status_before, "status_after": status_after,
-                        "send_vars": sv, "unfilled": unfilled, "text": text})
+                        "send_vars": sv, "unfilled": unfilled, "text": text,
+                        "outcome": outcome})
 
     done_key = "would_write" if attio.dry_run else "written"
     return {"picks": len(picks), "rendered": len(renders), done_key: counts["written"],
             "unchanged": counts["unchanged"], "approval_kept": counts["approval_kept"],
             "reset_to_draft": counts["reset_to_draft"],
+            "luka_edit_kept": counts["luka_edit_kept"], "batch": batch,
             "by_reason": by_reason, "renders": renders}
 
 
-def run(routing: dict, attio, provider, *, label: str, apply: bool) -> dict:
+def per_lead_render(rid: str, cid: str, person: dict, company: dict | None, campaign,
+                    variants: list, row: dict | None, batch: str | None, stop) -> dict | None:
+    """RV-1, one per-lead pick: the render row (plus `writes` and `flag`,
+    popped by the caller), or None after `stop(...)`. Never calls
+    `dispatch.lead_payload` for these texts and never writes
+    `_expires_at`. The decision, first match wins:
+
+      approved, stored `_hook_id`, stored `_batch` == batch   approval_kept
+      stored `_batch` == batch and Luka edited the draft      luka_edit_kept
+      stored == new send_vars and (same text, or rejected)    unchanged
+      otherwise: write send_vars, review_email, draft         rendered
+                 (reset_to_draft when it was approved or rejected)
+    """
+    if len(variants) != 1:
+        stop(rid, "review:no_campaign_copy",
+             f"{cid}: {len(variants)} enabled step-1 variants; a per-lead campaign has one")
+        return None
+    if not row:
+        stop(rid, "review:no_email1", f"{rid}: no verified email 1 for this person")
+        return None
+    name = campaign.name or cid
+    if str(row.get("campaign_id") or "") != str(cid) or (row.get("campaign_name") or "") != (campaign.name or ""):
+        stop(rid, "review:campaign_mismatch",
+             f"{rid}: verified for {row.get('campaign_id')} {row.get('campaign_name')!r}, "
+             f"routed to {cid} {campaign.name!r}")
+        return None
+    sv, unfilled = sales_send.build_send_vars(
+        campaign_name=name, hook_id=row.get("hook_id"), magnet_id=row.get("magnet_id"),
+        config_version=row.get("config_version"), batch=batch,
+        subject_1=row.get("subject_1"), email_1=row.get("email_1"),
+        email_2_template=row.get("email_2_template"), email_3_template=row.get("email_3_template"),
+        values=fill_values(person, company, row.get("values")))
+    if unfilled:
+        stop(rid, "review:missing_variable", f"{rid} {', '.join(unfilled)}")
+        return None
+    text = sales_send.format_review_email(name, row.get("pair_label"), row.get("verifier_note"),
+                                          sv["subject_1"], sv["email_1"])
+    status_before = Attio.value(person, dispatch.HOOK_STATUS)
+    stored_sv = dispatch.send_vars_for(person, name)
+    stored_raw = Attio.value(person, dispatch.REVIEW_EMAIL)
+    same_batch = bool(batch) and bool(stored_sv) and \
+        str(stored_sv.get(sales_send.SV_BATCH) or "") == str(batch)
+    writes: dict = {}
+    flag = None
+    status_after = status_before
+    if status_before == dispatch.APPROVED and stored_sv.get(sales_send.SV_HOOK) and same_batch:
+        outcome, sv, text = "approval_kept", stored_sv, _norm(stored_raw)
+        flag = ("review:approval_kept", f"{rid} approved in {batch}: kept, nothing written")
+    elif same_batch and luka_edited(stored_raw, stored_sv):
+        outcome, sv, text = "luka_edit_kept", stored_sv, str(stored_raw)
+        flag = ("review:luka_edit_kept", f"{rid} edited by Luka in {batch}: kept as he wrote it")
+    elif stored_sv == sv and (_norm(stored_raw) == _norm(text) or status_before == dispatch.REJECTED):
+        outcome = "unchanged"
+        flag = ("review:unchanged", f"{rid} kept {status_before}")
+    else:
+        writes = {dispatch.SEND_VARS: _dump(sv), dispatch.REVIEW_EMAIL: text,
+                  dispatch.HOOK_STATUS: dispatch.DRAFT}
+        status_after = dispatch.DRAFT
+        outcome = "rendered"
+        if status_before in (dispatch.APPROVED, dispatch.REJECTED):
+            outcome = "reset_to_draft"
+            flag = ("review:reset_to_draft", f"{rid} was {status_before}, render changed")
+    return {"record_id": rid, "campaign_id": cid, "campaign_name": name,
+            "status_before": status_before, "status_after": status_after,
+            "send_vars": sv, "unfilled": [], "text": text, "outcome": outcome,
+            "hook_id": sv.get(sales_send.SV_HOOK), "magnet_id": sv.get(sales_send.SV_MAGNET),
+            "writes": writes, "flag": flag}
+
+
+def run(routing: dict, attio, provider, *, label: str, apply: bool,
+        email_vars: dict | None = None, batch: str | None = None) -> dict:
     """Render, print a summary, persist the run report. Returns the report
     (`run_report` holds its path); the caller exits 1 when it is not
-    balanced."""
+    balanced. The report is written in a `finally` block: a render that
+    raises after some Attio writes still leaves an applied report, marked
+    `partial: true`, holding the renders written so far (F13, F23.11); the
+    error is then raised on."""
     started = now_iso()
     led = Ledger("ingest", REVIEW_REASONS, REVIEW_FLAGS)
     ledger_errors: list[str] = []
     result = None
+    renders: list[dict] = []
+    path = report = None
     try:
-        result = render(routing, attio, provider, led)
+        result = render(routing, attio, provider, led, email_vars=email_vars, batch=batch,
+                        renders=renders)
     except LedgerError as e:
         ledger_errors.append(str(e))
+    finally:
+        partial = result is None
+        review_out = result if result is not None else {"batch": batch, "renders": renders}
+        path, report = write_report(tool="ingest", label=label, ledger=led, started=started,
+                                    ended=now_iso(), applied=apply, ledger_errors=ledger_errors,
+                                    extra={"review": review_out}, partial=partial)
+        report["run_report"] = path
+        if partial:
+            print(f"PARTIAL review render: {len(renders)} rendered before it stopped; "
+                  f"report {path} (partial: true)", file=sys.stderr)
 
     if result is not None:
         done = result.get("written", result.get("would_write", 0))
@@ -351,17 +531,13 @@ def run(routing: dict, attio, provider, *, label: str, apply: bool) -> dict:
         print(f"REVIEW   {result['picks']} picks, {result['rendered']} personalized "
               f"rendered, {done} {verb}; {result['unchanged']} unchanged (status kept), "
               f"{result['approval_kept']} approval kept, "
-              f"{result['reset_to_draft']} reset to draft")
+              f"{result['reset_to_draft']} reset to draft, "
+              f"{result['luka_edit_kept']} Luka edit kept")
         for code, n in sorted(result["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"         {n:6}  {code}")
     if not apply:
         print(f"\nDRY RUN — {attio.writes_skipped} Attio writes suppressed. "
               f"Re-run with --apply to commit.")
-
-    path, report = write_report(tool="ingest", label=label, ledger=led, started=started,
-                                ended=now_iso(), applied=apply,
-                                ledger_errors=ledger_errors, extra={"review": result})
-    report["run_report"] = path
     print(f"\nrun report: {path}")
     if not report["balanced"]:
         print(led.render(), file=sys.stderr)
@@ -380,11 +556,20 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--apply", action="store_true",
                    help="write send_vars / review_email / hook_status (default: dry run)")
     r.add_argument("--label", default=None,
-                   help="run report label (default: review-<routing file name>)")
+                   help="run report label (default: <batch>-review with --vars, "
+                        "else review-<routing file name>)")
+    r.add_argument("--vars", action="append", default=[], metavar="FILE",
+                   help="a verified email 1 file (tools/research/runs/<run>-email1-verified.json) "
+                        "for the per-lead picks; repeatable, one batch")
     args = p.parse_args(argv)
 
     with open(args.routing) as f:
         routing = json.load(f)
+    try:
+        email_vars, batch = load_email_vars(args.vars)
+    except (OSError, ValueError) as e:
+        print(f"\nSTOP: --vars: {e}")
+        return 1
     try:
         attio = Attio(dry_run=not args.apply)
     except AttioError as e:
@@ -392,8 +577,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     # Review only ever reads campaigns, so the provider is always dry.
     provider = sending_provider.get(dry_run=True)
-    label = args.label or "review-" + os.path.splitext(os.path.basename(args.routing))[0]
-    report = run(routing, attio, provider, label=label, apply=args.apply)
+    label = args.label or (f"{batch}-review" if batch else
+                           "review-" + os.path.splitext(os.path.basename(args.routing))[0])
+    report = run(routing, attio, provider, label=label, apply=args.apply,
+                 email_vars=email_vars if args.vars else None, batch=batch)
     return 0 if report["balanced"] else 1
 
 

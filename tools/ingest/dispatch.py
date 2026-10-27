@@ -69,11 +69,14 @@ import collections
 import json
 import os
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 
 from .attio import Attio, AttioCreateUnconfirmed, AttioError
 from . import events as _events
+from . import sales_send
+from .account_state import NEVER_SENT_OUTCOME
 from .ledger import Ledger, LedgerError
 from .normalize import greeting_first_name
 from .qualify import load_icp
@@ -604,7 +607,7 @@ LINKEDIN_CUSTOM_VARS = ("outreach_hook",)
 def lead_payload(person: dict, company: dict | None,
                  variables: dict[str, str] | None = None, *,
                  channel: str = "Email", engine: dict | None = None,
-                 send_vars: dict | None = None) -> dict:
+                 send_vars: dict | None = None, per_lead: bool = False) -> dict:
     """The exact body the provider's `add_lead` posts for this person, in
     OUR vocabulary (see this module's own docstring, "PROVIDER CONTRACT").
 
@@ -651,6 +654,13 @@ def lead_payload(person: dict, company: dict | None,
     the email Luka approved was rendered with. `resolve_required` reads them
     from here like any other custom variable. None or `{}` leaves the
     payload exactly as before.
+
+    `per_lead` (sales hook x magnet, 2026-10-26; Email only): the 4 lead
+    variables and nothing else, `sales_send.per_lead_vars(review_email,
+    send_vars)` exactly: the subject and body Luka approved, split from the
+    person's `review_email`, plus emails 2-3 from `send_vars`. Plain text,
+    no `flatten()` set, no `_` keys; HTML is added only at the Smartlead
+    boundary (`smartlead.lead_body`). Every other call is unchanged.
     """
     first, last = _names(person)
     company_name = (Attio.value(company, "name") if company else None) or ""
@@ -660,6 +670,10 @@ def lead_payload(person: dict, company: dict | None,
         "last_name": last,
         "company_name": company_name,
     }
+    if per_lead and channel != "LinkedIn":
+        payload["custom_variables"] = sales_send.per_lead_vars(
+            Attio.value(person, REVIEW_EMAIL), send_vars)
+        return payload
     if channel == "LinkedIn":
         payload["profile_url"] = Attio.value(person, "linkedin") or ""
         payload["channel"] = "LinkedIn"
@@ -839,7 +853,12 @@ def use_case_token(campaign_name: str | None) -> str | None:
         token = parts[1].strip().lower() or None
     else:
         token = parts[-1].strip().lower() or None
-    return LEGACY_USE_CASE.get(token, token) if token else None
+    token = LEGACY_USE_CASE.get(token, token) if token else None
+    # Sales hook x magnet (2026-10-25): the 4 per-level `.../magnet`
+    # campaigns are one lane carrying many offers; the re-touch memory keys
+    # on the magnet id (`_history`'s `magnets`), never on this token, or
+    # every magnet would read as one offer already tried.
+    return None if token == sales_send.MAGNET_TOKEN else token
 
 
 def required_for(entry: dict, cid: str, campaigns: dict) -> list[str]:
@@ -989,6 +1008,49 @@ class PushHeld(RuntimeError):
         self.order_key = order_key
 
 
+class ReadbackPaused(RuntimeError):
+    """Raised by `_enroll_and_push` after a per-lead push whose read-back
+    (`sales_send.readback_lead`, right after `add_lead`) found Smartlead's
+    text differs from the approved text: the lead WAS pushed and enrolled,
+    and is now paused before its send, its enrollment outcome `Paused`
+    (ruled 2026-10-26). `field` names the first field that differs
+    ('unreadable' when the lead could not be read twice: fail closed)."""
+
+    def __init__(self, field: str, note: str = "") -> None:
+        super().__init__(f"read-back mismatch on {field}{': ' + note if note else ''}")
+        self.field = field
+        self.note = note
+
+
+class ReadbackPauseFailed(RuntimeError):
+    """The read-back found a mismatch and the pause could not be made (the
+    fence refused the campaign, or `pause_lead` failed). The lead is live in
+    Smartlead with text Luka did not approve: dispatch prints a `!!!` line,
+    pushes no further per-lead lead and exits non-zero."""
+
+    def __init__(self, field: str, why: str) -> None:
+        super().__init__(f"read-back mismatch on {field} and the pause failed: {why}")
+        self.field = field
+        self.why = why
+
+
+# reply_agent.lane_of's rule (the first `/` segment of the campaign name
+# that is a lane), copied: dispatch never imports the reply agent. Used only
+# for the report's `pushed_by_lane` (F23.6).
+LANES = ("sales", "podcast", "mentorship", "content")
+LANE_ALIASES = {"referral": "sales", "dev-referral": "sales"}
+
+
+def _lane_of(campaign_name) -> str | None:
+    for part in str(campaign_name or "").split("/"):
+        token = part.strip().lower()
+        if token in LANES:
+            return token
+        if token in LANE_ALIASES:
+            return LANE_ALIASES[token]
+    return None
+
+
 # ──────────────────────────────────────────────────────────────────── the work
 
 def _report_silent_failures(report: dict) -> None:
@@ -1060,6 +1122,9 @@ class Dispatcher:
         # `unipile_provider._attach_copy`'s docstring), so this parsed copy
         # doc is where its step bodies come from.
         self._li_copy_specs: dict | None = None
+        # The per-push read-back's one retry waits here (a test seam: the
+        # tests swap in a no-op so a lead "not yet visible" costs no time).
+        self.sleep = time.sleep
 
     # ---------------------------------------------------------------- reading
 
@@ -1225,7 +1290,7 @@ class Dispatcher:
         tokens tried and the exact campaign ids entered. This is the re-touch
         memory — the CRM already holds it, so the agent doesn't have to."""
         say = progress or (lambda m: None)
-        out: dict[str, dict] = {pid: {"tokens": set(), "campaign_ids": set()}
+        out: dict[str, dict] = {pid: {"tokens": set(), "campaign_ids": set(), "magnets": set()}
                                 for pid in wanted}
         if not wanted:
             # Nobody to annotate, nothing to read: the empty case returns
@@ -1253,6 +1318,16 @@ class Dispatcher:
             pid = ref[0].get("target_record_id") if ref else None
             if pid not in out:
                 continue
+            if Attio.value(row, "outcome") == NEVER_SENT_OUTCOME:
+                # Sales hook x magnet (F15.14): a row closed as never sent
+                # (a rolled-back push, an unpush) claims no send. It blocks
+                # no campaign, no use case and no magnet, the rule fill and
+                # account_state already apply; Smartlead's own duplicate
+                # refusal stays the safety net for an ambiguous push.
+                continue
+            magnet = sales_send.enrollment_magnet(row)
+            if magnet:
+                out[pid]["magnets"].add(magnet)
             token = use_case_token(Attio.value(row, "campaign_name"))
             if token:
                 out[pid]["tokens"].add(token)
@@ -1326,7 +1401,9 @@ class Dispatcher:
                 report_dir: str | None = None,
                 planner_run: str | None = None,
                 max_push: int | None = None,
-                scope: str = "batch") -> dict:
+                scope: str = "batch",
+                batch: str | None = None,
+                rendered_ids=None) -> dict:
         """Take the agent's routing table and make it real.
 
         Order per person is load-bearing: enrollment row FIRST, then the
@@ -1422,12 +1499,32 @@ class Dispatcher:
         `push:review_rejected` or `push:fact_expired`, before the enrollment
         write. Copy without a per-pick variable (hook copy included) pushes
         exactly as before.
+
+        **The per-lead path** (sales hook x magnet, 2026-10-26). A campaign
+        whose copy carries the per-lead variables (`preflight` judges
+        `per_lead_copy`) is sent the approved `review_email`, split into
+        subject and body, plus emails 2-3 from `send_vars`: exactly 4 lead
+        variables (`lead_payload(..., per_lead=True)`). `batch` is the
+        dispatch's batch label; `rendered_ids` (default: read once from
+        `report.newest('review', batch)`) is everyone that batch's review
+        render passed. The gate is `sales_send.per_lead_hold`, never
+        `review.push_hold`: approved emails never expire, a stale draft
+        never sends, a held colleague never blocks an approved one, the
+        same magnet never goes to a person twice. The enrollment carries
+        `hook_id`, `magnet_id` and `config_version`. Each push is read back
+        at once and a mismatch pauses only that lead (`ReadbackPaused`); a
+        failed pause halts further per-lead pushes (`ReadbackPauseFailed`).
+        Any Email push into one of the 5 retired sales campaigns is held
+        `push:campaign_retired`, approved or not.
         """
         from . import preflight          # preflight imports this module; no cycle at load
         from . import review             # review imports this module too
         say = progress or (lambda m: None)
         if scope not in SCOPES:
             raise ValueError(f"scope must be one of {', '.join(SCOPES)}, got {scope!r}")
+        # The batch LABEL, kept apart: `batch` is reused below for the
+        # (segment, person) list this run judges.
+        batch_label = batch
         started = now_iso()
         led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
         dispatch_stage = led.stage("dispatch")
@@ -1532,6 +1629,16 @@ class Dispatcher:
                 "held_preflight": rep.get("held_preflight", 0),
                 "held_fact_expired": rep.get("held_fact_expired", 0),
                 "held_review": rep.get("held_review", 0),
+                # Sales hook x magnet (F23.10): the per-lead facts every
+                # reader (readback, approve_drafts, open_ids, the activate
+                # and canary guards, the Cursor gate) reads under `report`.
+                "batch": rep.get("batch"),
+                "held_per_lead_invalid": rep.get("held_per_lead_invalid", 0),
+                "held_magnet_repeat": rep.get("held_magnet_repeat", 0),
+                "held_per_lead_stale": rep.get("held_per_lead_stale", 0),
+                "held_campaign_retired": rep.get("held_campaign_retired", 0),
+                "per_lead": rep.get("per_lead"),
+                "pushed_by_lane": rep.get("pushed_by_lane", {}),
                 "already_in_instantly": rep.get("already_in_instantly", 0),
                 "already_in_campaign": rep.get("already_in_campaign", 0),
                 # The 25-account rule's three numbers, on disk for the same
@@ -1751,6 +1858,17 @@ class Dispatcher:
             # personalized email is not approved as rendered
             # (`push:review_pending` / `push:review_rejected`).
             "held_fact_expired": 0, "held_review": 0,
+            # Sales hook x magnet (2026-10-26): the per-lead path. `per_lead`
+            # carries every per-lead send (with the ids the reply agent and
+            # READBACK join on), every per-lead hold by code, the leads the
+            # read-back paused and any pause that failed; `pushed_by_lane`
+            # counts the routed pushes per lane (`li/<lane>` for LinkedIn).
+            "batch": batch_label,
+            "held_per_lead_invalid": 0, "held_magnet_repeat": 0,
+            "held_per_lead_stale": 0, "held_campaign_retired": 0,
+            "per_lead": {"campaigns": [], "review_report": None, "sends": [], "held": {},
+                         "paused": [], "pause_failed": []},
+            "pushed_by_lane": {},
             # The batch allowlist's two numbers. `batch_people` is None when
             # the routing carried no `people` key (unbounded, legacy);
             # `not_in_batch` counts the queue entries left for a later batch;
@@ -1805,6 +1923,26 @@ class Dispatcher:
             "invitations_sent": 0,
             "suppression_push": None,
         }
+        # The per-lead campaigns this run, and who this batch's newest
+        # applied review render passed (`rendered_ids`, read once). A
+        # missing or partial report leaves nobody rendered: every per-lead
+        # pick then holds push:per_lead_stale (dispatch.sh and main() refuse
+        # that case before a dry run, F23.11).
+        per_lead_cids = sorted(cid for cid, c in campaigns.items() if c.get("per_lead_copy"))
+        report["per_lead"]["campaigns"] = per_lead_cids
+        # (Not `rendered`: the LinkedIn push below reuses that name.)
+        per_lead_rendered: set[str] = set()
+        if per_lead_cids:
+            if rendered_ids is not None:
+                per_lead_rendered = set(rendered_ids)
+            elif batch_label:
+                rpath, rdoc, problem = sales_send.review_report(batch_label)
+                report["per_lead"]["review_report"] = rpath
+                if problem:
+                    say(f"per-lead: {batch_label} review report {problem}; every per-lead pick is stale")
+                else:
+                    per_lead_rendered = sales_send.rendered_ids(rdoc)
+
         if not any(live_plan.values()):
             # Nothing can receive, so the QUEUE is not worth reading — the
             # size-aware read this module is built around. That read is what
@@ -1993,6 +2131,22 @@ class Dispatcher:
             # LinkedIn, or when the segment's even split leaves several ids).
             sv = (send_vars_for(q.person, campaigns[cids[0]]["name"] or cids[0])
                   if ch == "Email" and len(cids) == 1 else {})
+            # Sales hook x magnet: a per-lead pick is judged by the push's own
+            # gate (`per_lead_hold`) in place of `cannot_go`, so an unapproved,
+            # stale or invalid person never takes a company slot from an
+            # approved colleague; a pick into a retired campaign never goes.
+            if ch == "Email" and cids and all(str(c) in sales_send.RETIRED_SALES_CAMPAIGNS
+                                              for c in cids):
+                blocked = "campaign_retired"
+            elif ch == "Email" and len(cids) == 1 and campaigns[cids[0]].get("per_lead_copy"):
+                hold = sales_send.per_lead_hold(
+                    q.person, sv, campaigns[cids[0]]["name"] or cids[0],
+                    sent_magnets=history[q.record_id]["magnets"], batch=batch_label,
+                    rendered_ids=per_lead_rendered)
+                blocked = hold[0] if hold else None
+            else:
+                blocked = cannot_go(q.person, q.company, history[q.record_id]["tokens"],
+                                    options, req, send_vars=sv)
             # `Lead.campaign_codes`: the bare blocking codes EVERY live
             # option for this lead shares — `no_seat`/`sequence_missing`
             # from `judge_campaign`'s own `blocking_codes` — the same "only
@@ -2037,8 +2191,7 @@ class Dispatcher:
                 # in `require`.
                 needs_hook=any(campaigns[c]["uses_hook"] or "outreach_hook" in req.get(c, [])
                               for c in cids),
-                blocked=cannot_go(q.person, q.company, history[q.record_id]["tokens"],
-                                  options, req, send_vars=sv),
+                blocked=blocked,
                 channel=ch,
                 campaign_codes=campaign_codes,
                 render_candidates=render_candidates))
@@ -2198,6 +2351,122 @@ class Dispatcher:
             capped_ids = {q.record_id for q in push_candidates[max_push:]}
             if capped_ids:
                 say(f"pilot cap: {max_push} proceed to push, {len(capped_ids)} held for the next run")
+
+        # ---- the per-lead push (sales hook x magnet, 2026-10-26). One
+        # closure so the push loop below keeps its shape for every other
+        # pick. Order: no send_vars -> per_lead_hold -> the 4-variable
+        # payload -> missing_required -> already_enrolled -> magnet repeat
+        # -> enroll and push, read back at once. `push_hold` and
+        # `fact_expired` are never called: approved emails never expire.
+        per_lead = report["per_lead"]
+        per_lead_halted: list[str] = []
+        hold_counter = {"push:review_pending": "held_review", "push:review_rejected": "held_review",
+                        "push:per_lead_invalid": "held_per_lead_invalid",
+                        "push:per_lead_stale": "held_per_lead_stale",
+                        "push:magnet_already_sent": "held_magnet_repeat",
+                        "push:campaign_retired": "held_campaign_retired"}
+
+        def per_lead_stop(rid: str, code: str, detail: str = "") -> None:
+            if code in hold_counter:
+                report[hold_counter[code]] += 1
+            per_lead["held"][code] = per_lead["held"].get(code, 0) + 1
+            _ledger_safe(push_stage.stop, rid, code, detail)
+
+        def push_per_lead(q: Queued, pick: str, pick_name: str, provider,
+                          required_by_cid: dict) -> None:
+            rid = q.record_id
+            if per_lead_halted:
+                report["failures"].append(f"{rid}: not pushed, per-lead pushes halted")
+                per_lead_stop(rid, "push:failed",
+                              f"not pushed: per-lead pushes halted after a failed read-back "
+                              f"pause ({per_lead_halted[0]})")
+                return
+            sv = send_vars_for(q.person, pick_name)
+            if not sv:
+                per_lead_stop(rid, "push:review_pending",
+                              f"no send_vars written for {pick_name} (review render)")
+                return
+            hold = sales_send.per_lead_hold(q.person, sv, pick_name, batch=batch_label,
+                                            rendered_ids=per_lead_rendered)
+            if hold:
+                per_lead_stop(rid, *hold)
+                return
+            payload = lead_payload(q.person, q.company, channel="Email", send_vars=sv,
+                                   per_lead=True)
+            missing = missing_required(payload, required_by_cid.get(pick, []))
+            if missing:
+                report["held_missing_variables"] += 1
+                for v in missing:
+                    report["missing_variables"][v] = report["missing_variables"].get(v, 0) + 1
+                per_lead_stop(rid, "push:missing_variable", ", ".join(missing))
+                return
+            if pick in history[rid]["campaign_ids"]:
+                report["already_enrolled"] += 1
+                self._remove_entry(q)
+                per_lead_stop(rid, "push:already_enrolled")
+                return
+            magnet = str(sv.get(sales_send.SV_MAGNET) or "").strip()
+            if magnet in history[rid]["magnets"]:
+                per_lead_stop(rid, "push:magnet_already_sent",
+                              f"magnet {magnet} was already sent to {rid}")
+                return
+            company_id = Attio.record_id(q.company) if q.company else None
+            if company_id is not None and company_id not in company_prior_state:
+                company_prior_state[company_id] = Attio.value(q.company, "sweep_state")
+            try:
+                self._enroll_and_push(q, pick, campaigns[pick]["name"], payload,
+                                      provider=provider, channel="Email",
+                                      extra_values=sales_send.enrollment_values(sv),
+                                      readback=True)
+            except ReadbackPaused as e:
+                # Pushed and enrolled, now paused before its send: the
+                # account is legitimately busy, nothing is rolled back.
+                per_lead["paused"].append({"email": payload["email"], "field": e.field})
+                if company_id is not None:
+                    company_succeeded.add(company_id)
+                per_lead_stop(rid, "push:readback_paused", str(e)[:300])
+                return
+            except ReadbackPauseFailed as e:
+                per_lead_halted.append(payload["email"])
+                per_lead["pause_failed"].append({"email": payload["email"], "campaign": pick_name,
+                                                 "field": e.field, "why": e.why})
+                report["failures"].append(f"{rid}: {e}"[:300])
+                if company_id is not None:
+                    company_succeeded.add(company_id)
+                say(f"!!! {payload['email']}: {e}")
+                per_lead_stop(rid, "push:failed", f"!!! {e}"[:300])
+                return
+            except PushHeld as e:
+                detail = str(e.original)[:160]
+                report["failures"].append(f"{rid}: {detail}")
+                per_lead_stop(rid, "push:held_unknown", detail)
+                _ledger_safe(push_stage.flag, rid, "push:held_no_rollback",
+                            f"enrollment {e.enrollment_id} left as-is; order_key={e.order_key}")
+                return
+            except PushFailed as e:
+                detail = str(e.original)[:160]
+                report["failures"].append(f"{rid}: {detail}")
+                per_lead_stop(rid, "push:failed", detail)
+                pending_rollbacks.append({"person_id": rid, "enrollment_id": e.enrollment_id,
+                                          "company_id": e.company_id or company_id})
+                return
+            except Exception as e:      # noqa: BLE001
+                detail = str(e)[:160]
+                report["failures"].append(f"{rid}: {detail}")
+                per_lead_stop(rid, "push:failed", detail)
+                return
+            report["routed"] += 1
+            stats = report["by_campaign"].setdefault(pick, {"name": campaigns[pick]["name"], "routed": 0})
+            stats["routed"] += 1
+            if company_id is not None:
+                company_succeeded.add(company_id)
+            _ledger_safe(push_stage.pass_on, rid)
+            ids = sales_send.enrollment_values(sv)
+            per_lead["sends"].append({
+                "record_id": rid, "email": payload["email"], "campaign_id": pick,
+                "campaign": pick_name, "hook_id": ids["hook_id"], "magnet_id": ids["magnet_id"],
+                "config_version": ids["config_version"],
+                "subject_1": payload["custom_variables"]["subject_1"]})
 
         for key, seg in sorted(segments.items(), key=lambda kv: -kv[1].size):
             entry = plan.get(key) or {"campaigns": [], "require": []}
@@ -2364,6 +2633,15 @@ class Dispatcher:
                     # `push:review_pending` before the guard would call its
                     # listing facts missing.
                     pick_name = campaigns[pick]["name"] or pick
+                    if ch == "Email" and str(pick) in sales_send.RETIRED_SALES_CAMPAIGNS:
+                        # F15.12: never a push into a retired sales campaign,
+                        # approved or not, whatever queue entry led here.
+                        per_lead_stop(q.record_id, "push:campaign_retired",
+                                      f"{pick_name} ({pick}) is a retired sales campaign")
+                        continue
+                    if ch == "Email" and campaigns[pick].get("per_lead_copy"):
+                        push_per_lead(q, pick, pick_name, provider, required_by_cid)
+                        continue
                     sv = send_vars_for(q.person, pick_name) if ch == "Email" else {}
                     gated = ch == "Email" and uses_pick_vars(campaigns[pick].get("copy_required_vars"))
                     if gated and not sv:
@@ -2597,13 +2875,22 @@ class Dispatcher:
             for cid, stats in report["by_campaign"].items()
             if campaigns.get(cid, {}).get("status") == 'draft' and stats["routed"] > 0
         ]
+        pushed_by_lane: dict[str, int] = {}
+        for cid, stats in report["by_campaign"].items():
+            lane = _lane_of(stats.get("name")) or "other"
+            if self.channel_for(cid) == "LinkedIn":
+                lane = f"li/{lane}"
+            pushed_by_lane[lane] = pushed_by_lane.get(lane, 0) + stats["routed"]
+        report["pushed_by_lane"] = pushed_by_lane
         _report_silent_failures(report)
         return _finish(report)
 
     def _enroll_and_push(self, q: Queued, campaign_id: str,
                          campaign_name: str | None,
                          payload: dict | None = None, *,
-                         provider=None, channel: str = "Email") -> None:
+                         provider=None, channel: str = "Email",
+                         extra_values: dict | None = None,
+                         readback: bool = False) -> None:
         # `provider` defaults to the email provider — every call site before
         # WPL2 omitted it, and every one of those must keep behaving exactly
         # as before. `execute`'s per-channel push loop passes the campaign's
@@ -2639,6 +2926,9 @@ class Dispatcher:
             "enrolled_date": date.today().isoformat(),
             "outcome": "Active",
             "channel": channel,
+            # Sales hook x magnet: hook_id, magnet_id, config_version on the
+            # per-lead enrollment (create-only text fields, schema DS-2).
+            **(extra_values or {}),
         }
         try:
             created = self.attio.create(ENROLLMENTS, values)
@@ -2690,7 +2980,51 @@ class Dispatcher:
             if engine_client is not None and isinstance(e, engine_client.EngineUnknown):
                 raise PushHeld(e, enrollment_id, company_id, e.order_key) from e
             raise PushFailed(e, enrollment_id, company_id) from e
+        outcome = None
+        if readback and not getattr(provider, "dry_run", True) and getattr(provider, "api_key", None):
+            # A dry run (or no key) pushed nothing, so there is nothing to
+            # read back. The lead is enrolled either way: its queue entry
+            # goes, then a mismatch raises.
+            outcome = self._read_back(provider, campaign_id, campaign_name, payload,
+                                      enrollment_id)
         self._remove_entry(q)
+        if outcome is not None:
+            raise outcome
+
+    def _read_back(self, provider, campaign_id: str, campaign_name: str | None,
+                   payload: dict, enrollment_id: str | None) -> Exception | None:
+        """The per-push read-back (ruled 2026-10-26): right after `add_lead`,
+        compare Smartlead's 4 fields with the approved text. Equal: None. A
+        mismatch (or a lead that cannot be read twice: fail closed): pause
+        that one lead, fenced to the 4 magnet campaigns and `dev-e2e/`, set
+        the enrollment outcome `Paused`, and return `ReadbackPaused`. A
+        pause the fence refuses, or that fails, returns
+        `ReadbackPauseFailed`."""
+        email = payload["email"]
+        try:
+            res = sales_send.readback_lead(provider, email, payload["custom_variables"],
+                                           sleep=self.sleep)
+        except Exception as e:      # noqa: BLE001: a read-back that cannot run fails closed
+            res = {"ok": False, "field": "unreadable", "error": str(e)[:160]}
+        if res.get("ok"):
+            return None
+        field = res.get("field") or "unreadable"
+        if not sales_send.pause_allowed(campaign_name):
+            return ReadbackPauseFailed(field, f"the pause fence refused {campaign_name!r} "
+                                              f"(only the 4 magnet campaigns and dev-e2e/)")
+        try:
+            paused = provider.pause_lead(campaign_id, email)
+        except Exception as e:      # noqa: BLE001
+            return ReadbackPauseFailed(field, f"pause_lead raised: {e}"[:200])
+        if not paused:
+            return ReadbackPauseFailed(field, "pause_lead returned False")
+        note = ""
+        if enrollment_id is not None:
+            try:
+                self.attio.merge(ENROLLMENTS, enrollment_id, {"outcome": sales_send.PAUSED})
+            except Exception as e:      # noqa: BLE001: the lead is paused; the row is a report line
+                note = f"lead paused, enrollment {enrollment_id} outcome write failed: {e}"[:200]
+        return ReadbackPaused(field, note)
 
     def _enrollment_made(self, q: Queued, values: dict) -> dict | None:
         """The enrollment an unconfirmed create (`AttioCreateUnconfirmed`)
@@ -2848,6 +3182,12 @@ def verdict(report: dict) -> tuple[int, list[str]]:
     def _detail(cid: str, c: dict) -> str:
         return f"  - {c.get('name') or cid} ({cid}): " + "; ".join(c.get("failures") or [])
 
+    # Sales hook x magnet (F15.11): a read-back pause that failed leaves a
+    # lead live with text Luka did not approve. Always a non-zero exit.
+    pause_failed = (report.get("per_lead") or {}).get("pause_failed") or []
+    for f in pause_failed:
+        lines.append(f"!!! PER-LEAD pause FAILED for {f.get('email')}: {f.get('why')}")
+
     if hard_stop:
         lines.append(f"PRE-FLIGHT FAILED: {n_campaign} campaign problem(s), "
                      f"{len(lead_failures)} lead failure(s); see report.preflight")
@@ -2860,7 +3200,37 @@ def verdict(report: dict) -> tuple[int, list[str]]:
         if lead_failures:
             lines.append(f"PRE-FLIGHT: {len(lead_failures)} lead(s) held, "
                          f"{moved} routed; see report.preflight")
-    return (1 if unbalanced or hard_stop else 0), lines
+    return (1 if unbalanced or hard_stop or pause_failed else 0), lines
+
+
+def per_lead_lines(report: dict, *, apply: bool) -> list[str]:
+    """The per-lead summary main() prints last, so a DRY_ONLY gate's tail
+    shows it (F15.1, F15.11): the push summary, the gate line and the
+    paused count, then one `!!!` line per failed pause. Nothing when the
+    run had no per-lead campaign and no per-lead hold."""
+    pl = report.get("per_lead") or {}
+    held = pl.get("held") or {}
+    sends = pl.get("sends") or []
+    if not (pl.get("campaigns") or held or sends or pl.get("paused") or pl.get("pause_failed")):
+        return []
+    verb = "pushed" if apply else "would push"
+    n = len(sends)
+    h = lambda code: held.get(code, 0)      # noqa: E731
+    lines = [
+        f"PER-LEAD {n} {verb} · held review {h('push:review_pending')} · "
+        f"invalid {h('push:per_lead_invalid')} · magnet repeat {h('push:magnet_already_sent')}",
+        f"PER-LEAD {n} {verb} · rejected {h('push:review_rejected')} · "
+        f"invalid {h('push:per_lead_invalid')} · magnet repeat {h('push:magnet_already_sent')} · "
+        f"stale {h('push:per_lead_stale')} · campaign_retired {h('push:campaign_retired')}",
+        f"PER-LEAD paused {len(pl.get('paused') or [])}",
+    ]
+    for p in pl.get("paused") or []:
+        lines.append(f"  paused {p.get('email')} · {p.get('field')}")
+    for f in pl.get("pause_failed") or []:
+        lines.append(f"!!! PER-LEAD read-back mismatch on {f.get('field')} for {f.get('email')} "
+                     f"in {f.get('campaign')} and the pause FAILED ({f.get('why')}): the lead may "
+                     f"send unapproved text; no further per-lead lead was pushed")
+    return lines
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -2871,6 +3241,14 @@ def main(argv: list[str] | None = None) -> int:
         python3 -m tools.ingest.dispatch execute routing.json --apply
         python3 -m tools.ingest.dispatch execute routing.json --apply --max-push 10
         python3 -m tools.ingest.dispatch execute routing.json --scope queue   # whole-queue read
+        python3 -m tools.ingest.dispatch execute routing.json --batch B --label B-dispatch --apply
+
+    `--batch B` names the batch (dispatch.sh, round_dispatch and the canary
+    command always pass it). Before Attio is built: an archived batch is
+    refused (`REFUSED: <B> is archived (<reason>); nothing read or sent`,
+    exit 2); a routing with per-lead picks needs `--batch` (`REFUSED:
+    routing has per-lead picks: pass --batch`) and a complete applied review
+    report for it (F23.11), else exit 2.
     """
     import argparse
     p = argparse.ArgumentParser(prog="dispatch", description=main.__doc__)
@@ -2891,6 +3269,9 @@ def main(argv: list[str] | None = None) -> int:
     # The default comes from DISPATCH_SCOPE when set, so the off switch
     # reaches the shared scripts (dispatch.sh, round_dispatch.py) that call
     # this without the flag.
+    ex.add_argument("--batch", default=None,
+                    help="the batch label (archive refusal, the per-lead stale rule, the "
+                         "review report the per-lead path reads)")
     ex.add_argument("--scope", choices=SCOPES,
                     default=os.environ.get("DISPATCH_SCOPE") or "batch",
                     help="batch (default): load only the routing's `people` from the queue; "
@@ -2899,6 +3280,26 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     apply = getattr(args, "apply", False)
+    routing = None
+    batch = getattr(args, "batch", None)
+    if args.cmd == "execute":
+        # Sales hook x magnet (F15, F23.11, F24.1): every refusal here runs
+        # before Attio is built or Smartlead is read.
+        with open(args.routing) as f:
+            routing = json.load(f)
+        if batch:
+            refusal = sales_send.archive_refusal([batch])
+            if refusal:
+                print(refusal)
+                return 2
+        if sales_send.routing_has_per_lead(routing):
+            if not batch:
+                print("REFUSED: routing has per-lead picks: pass --batch")
+                return 2
+            _, _, problem = sales_send.review_report(batch)
+            if problem:
+                print(sales_send.REVIEW_REFUSAL.format(batch=batch))
+                return 2
     # `SENDING_PROVIDER` has to reach this, the real entry point the
     # planner's nightly loop and the documented CLI command both drive, the
     # same way it reaches the Lambda's `sending_provider.get()` call — a
@@ -2918,8 +3319,6 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(d.prepare(progress=lambda m: print(f"  [{m}]", flush=True)),
                          indent=1))
     else:
-        with open(args.routing) as f:
-            routing = json.load(f)
         execute_kwargs = {"progress": lambda m: print(f"  [{m}]", flush=True),
                           "label": getattr(args, "label", "dispatch")}
         # Omitted entirely, not passed as None, when --planner-run wasn't
@@ -2936,6 +3335,8 @@ def main(argv: list[str] | None = None) -> int:
         scope = getattr(args, "scope", "batch")
         if scope != "batch":
             execute_kwargs["scope"] = scope
+        if batch:
+            execute_kwargs["batch"] = batch
         report = d.execute(routing, **execute_kwargs)
         print(json.dumps(report, indent=1))
         if not apply:
@@ -2943,6 +3344,8 @@ def main(argv: list[str] | None = None) -> int:
                   f"{d.instantly.pushes_skipped} "
                   f"{getattr(d.instantly, 'name', 'instantly').capitalize()} pushes suppressed. "
                   f"Re-run with --apply to commit.")
+        for line in per_lead_lines(report, apply=apply):
+            print(line)
         code, lines = verdict(report)
         for line in lines:
             print(line, file=sys.stderr)

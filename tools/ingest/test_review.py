@@ -19,7 +19,7 @@ from .dispatch import (PEOPLE_KEY, PERSON_CAMPAIGN_KEY, PERSON_CHANNEL_KEY, PERS
                        PERSON_VARS_KEY, Dispatcher, read_send_vars, segment_key, verdict)
 from .ledger import Ledger
 from .reasons import REVIEW_FLAGS, REVIEW_REASONS
-from .test_ingest import _ICP, _FakeAttio, _FakeInstantly, _company, _person
+from .test_ingest import _ICP, _FakeAttio, _FakeInstantly, _campaign, _company, _person
 from .test_person_vars import (FUTURE, LISTING, PAST, SLOW, SLOW_NAME, _Capturing, _camp,
                                approve, send_vars)
 from .test_run_isolation import isolated_runs, real_runs_snapshot
@@ -205,13 +205,13 @@ def test_an_approval_stands_while_it_is_sendable() -> None:
           (result["renders"][0]["text"], result["renders"][0]["send_vars"]["listing_days"]),
           (SLOW_TEXT, "75"))
 
-    # Once its facts expire the approval no longer stands: re-render as draft.
+    # DS-6: an approval never expires. Past its facts' expiry the approved
+    # email still stands (Luka 2026-10-25: "Approved emails dispatch as
+    # they are even if a week late").
     _, attio, led = _render([mia_approved(send_vars(expires="2026-10-06"))],
                             _routing(next_day, "2026-10-08"), dry_run=False)
-    check("expired: rewritten as draft with the new facts",
-          (attio.merges[0][2]["hook_status"], json.loads(attio.merges[0][2]["send_vars"])),
-          ("draft", send_vars(next_day, expires="2026-10-08")))
-    check("flagged reset_to_draft", _flags(led), ["review:reset_to_draft"])
+    check("approved + past expiry: nothing written, the approval stands", attio.merges, [])
+    check("approved + past expiry: flagged approval_kept", _flags(led), ["review:approval_kept"])
 
     # Approved for another campaign (the chain fell back): a new email.
     other = send_vars(campaign="sales/Leasing/L4/C-suite/11-250/listing-named")
@@ -382,7 +382,8 @@ def test_failed_render_never_sends_unseen_text() -> None:
         return approve(_mia(), _company("co-1"), send_vars(expires=expires))
 
     day2 = {"listing_name": "9 Oak Ave", "listing_days": "12", "l3_first_name": "Dana"}
-    for expires, want in ((FUTURE, "221 Lime St"), (PAST, None)):
+    # DS-6: approved never expires, so a past expiry pushes the approved text too.
+    for expires, want in ((FUTURE, "221 Lime St"), (PAST, "221 Lime St")):
         mia = mia_approved(expires)
         _render([mia], _routing(day2, FUTURE), dry_run=False, fail_merge_ids={"p1"})
         check(f"{expires}: the render did not change Attio", read_send_vars(mia)["listing_name"],
@@ -457,6 +458,318 @@ def test_email_pick_with_no_address_is_never_rendered() -> None:
     check("no address: balanced", led.balanced(), True)
 
 
+# ------------------------------------------------- review render v2 (RV-1)
+#
+# Sales hook x magnet (F13, F11.9, F13.8, F13.10, F13.11, F23.11): a pick
+# routed to a per-lead campaign ({{subject_1}}/{{email_1}}/{{email_2}}/
+# {{email_3}}) is rendered from the verified email 1 file, never from
+# `dispatch.lead_payload`.
+
+MAG_NAME = "sales/Leasing/L4/C-suite/11-250/magnet"
+MAG = _campaign(id="cid-mag", name=MAG_NAME, sequences=[{"steps": [
+    {"type": "email", "delay": 3, "delay_unit": "days",
+     "variants": [{"subject": "{{subject_1}}", "body": "{{email_1}}"}]},
+    {"delay": 5, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_2}}"}]},
+    {"delay": 0, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_3}}"}]},
+]}])
+MAG2 = _campaign(id="cid-mag2", name=MAG_NAME, sequences=[{"steps": [
+    {"type": "email", "delay": 3, "delay_unit": "days",
+     "variants": [{"subject": "{{subject_1}}", "body": "{{email_1}}"},
+                  {"subject": "{{subject_1}}", "body": "{{email_1}} b"}]},
+    {"delay": 5, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_2}}"}]},
+    {"delay": 0, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_3}}"}]},
+]}])
+PL_CAMPAIGNS = {**CAMPAIGNS, "cid-mag": MAG, "cid-mag2": MAG2}
+BATCH = "loop-oct26-b1"
+HOOK_LINE = "I run a small property management company for my family's units."
+MAGNET_LINE = "I recorded a short walkthrough of how we answer leasing calls, just say yes and I'll send it."
+EMAIL_1 = f"Hi {{{{first_name}}}},\n\n{HOOK_LINE} {MAGNET_LINE}\n\nBest,\nLuka"
+EMAIL_2 = "{{first_name}}, one more thing on leasing calls at {{company}}: most go unanswered after 6pm."
+EMAIL_3 = "Last note from me, {{first_name}}. Happy to send the walkthrough whenever it suits."
+SV_KEYS = ['_batch', '_campaign', '_config_version', '_hook_id', '_magnet_id',
+           'email_1', 'email_2', 'email_3', 'subject_1']
+
+
+def _vrow(**kw) -> dict:
+    row = {"campaign_id": "cid-mag", "campaign_name": MAG_NAME, "subject_1": "leasing calls",
+           "email_1": EMAIL_1, "email_2_template": EMAIL_2, "email_3_template": EMAIL_3,
+           "values": {}, "hook_id": "H93", "magnet_id": "90", "config_version": "oc-3f9a1c2e7d",
+           "pair_label": "H93 Who I am x 90 Walkthrough link", "verifier_note": "pass; reads well"}
+    row.update(kw)
+    return row
+
+
+def _pl_person(rid="m1", first="Mia", last="Ruiz", company="co-m1", **kw) -> dict:
+    return _status(_person(rid, first, last, f"{rid}@x.example", company=company, hook=None,
+                           hook_status=None), **kw)
+
+
+def _pl_render(people, rows, *, batch=BATCH, dry_run=False, company_name="Atrium Management Company",
+               routing=None, fail_merge_ids=(), attio=None):
+    companies = [_company(f"co-{p['id']['record_id']}", name=company_name) for p in people]
+    routing = routing or {PERSON_CAMPAIGN_KEY: {p["id"]["record_id"]: "cid-mag" for p in people}}
+    attio = attio or _FakeAttio(people, companies, [], dry_run=dry_run, fail_merge_ids=fail_merge_ids)
+    led = Ledger("ingest", REVIEW_REASONS, REVIEW_FLAGS)
+    result = review.render(routing, attio, _Provider(PL_CAMPAIGNS), led, now=NOW,
+                           email_vars=rows, batch=batch)
+    return result, attio, led
+
+
+def test_v2_writes_the_three_fields() -> None:
+    result, attio, led = _pl_render([_pl_person()], {"m1": _vrow()})
+    check("v2: balanced, one pass", (led.balanced(), _stage(led)["passed"]), (True, 1))
+    check("v2: one write of the three fields",
+          [sorted(w[2]) for w in attio.merges], [["hook_status", "review_email", "send_vars"]])
+    w = attio.merges[0][2]
+    sv = json.loads(w["send_vars"])
+    check("v2: send_vars carries exactly the frozen keys (no _expires_at)", sorted(sv), SV_KEYS)
+    check("v2: hidden ids and the batch from the verified file",
+          (sv["_campaign"], sv["_hook_id"], sv["_magnet_id"], sv["_config_version"], sv["_batch"]),
+          (MAG_NAME, "H93", "90", "oc-3f9a1c2e7d", BATCH))
+    check("v2: hook_status draft", w["hook_status"], "draft")
+    lines = w["review_email"].split("\n")
+    check("v2: review_email is the 3 headers, a blank, Subject, a blank, then Hi <First>,",
+          lines[:7], [f"Campaign: {MAG_NAME}", "Pair: H93 Who I am x 90 Walkthrough link",
+                      "Verifier: pass; reads well", "", "Subject: leasing calls", "", "Hi Mia,"])
+    check("v2: the body after the greeting is the verified line, word for word",
+          lines[8], f"{HOOK_LINE} {MAGNET_LINE}")
+    check("v2: render row carries outcome rendered", result["renders"][0]["outcome"], "rendered")
+    check("v2: email_1 in send_vars is the review body", sv["email_1"],
+          f"Hi Mia,\n\n{HOOK_LINE} {MAGNET_LINE}\n\nBest,\nLuka")
+
+
+def test_v2_first_name_and_short_company() -> None:
+    barton = _pl_person("m1", "C", "Barton")
+    barton["values"]["name"][0]["full_name"] = "C David Barton"
+    row = _vrow(subject_1="{{first_name}}, quick one",
+                email_1="Hi {{first_name}},\n\n" + HOOK_LINE + " {{first_name}}, just say yes.\n\nBest,\nLuka")
+    result, attio, _ = _pl_render([barton], {"m1": row})
+    sv = json.loads(attio.merges[0][2]["send_vars"])
+    check("F13.11: C David Barton is David in the subject, greeting and magnet line",
+          (sv["subject_1"], sv["email_1"].split("\n")[0], "David, just say yes." in sv["email_1"]),
+          ("David, quick one", "Hi David,", True))
+    check("F13.10: email_2 fills the SHORT company and the first name",
+          sv["email_2"], "David, one more thing on leasing calls at Atrium: most go unanswered after 6pm.")
+    check("F13.10: the full company name is never rendered",
+          "Atrium Management Company" in json.dumps(sv), False)
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(email_2_template="Hi {{company_name}} team, a note.")})
+    check("F13.10: a template naming {{company_name}} stops review:missing_variable",
+          ([(r["reason"], r["detail"]) for r in _stage(led)["stopped"]], attio.merges),
+          ([("review:missing_variable", "m1 company_name")], []))
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(email_3_template="Bye {{favorite_color}}.")})
+    check("F13.11: an unknown placeholder left stops review:missing_variable",
+          [r["reason"] for r in _stage(led)["stopped"]], ["review:missing_variable"])
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(subject_1="leasing at {{company}}")})
+    check("F13.11: subject_1 gets only {{first_name}}; a {{company}} left (prepare's job) stops",
+          [r["reason"] for r in _stage(led)["stopped"]], ["review:missing_variable"])
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(values={"listing_name": "234 Happy Day Rd"},
+                                                            email_2_template="About {{listing_name}}, {{first_name}}.")})
+    check("emails 2-3 fill {{listing_name}} from the row's values",
+          json.loads(attio.merges[0][2]["send_vars"])["email_2"], "About 234 Happy Day Rd, Mia.")
+
+
+def test_v2_never_calls_lead_payload() -> None:
+    def boom(*a, **k):
+        raise AssertionError("lead_payload called for a magnet campaign render")
+    saved = review.dispatch.lead_payload
+    review.dispatch.lead_payload = boom
+    try:
+        result, attio, led = _pl_render([_pl_person()], {"m1": _vrow()})
+    finally:
+        review.dispatch.lead_payload = saved
+    check("F13.11: a magnet campaign render never calls lead_payload (and passes)",
+          (_stage(led)["passed"], len(attio.merges)), (1, 1))
+
+
+def test_v2_stops() -> None:
+    _, attio, led = _pl_render([_pl_person()], {})
+    check("no verified row: review:no_email1, nothing written",
+          ([r["reason"] for r in _stage(led)["stopped"]], attio.merges), (["review:no_email1"], []))
+    routing = {PERSON_CAMPAIGN_KEY: {"m1": "cid-mag2"}}
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(campaign_id="cid-mag2")}, routing=routing)
+    check("2 step-1 variants: review:no_campaign_copy",
+          [r["reason"] for r in _stage(led)["stopped"]], ["review:no_campaign_copy"])
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(campaign_name="sales/Leasing/L3/Head/11-250/magnet")})
+    check("F11.9: campaign_name differs from the provider's name: review:campaign_mismatch",
+          [r["reason"] for r in _stage(led)["stopped"]], ["review:campaign_mismatch"])
+    _, attio, led = _pl_render([_pl_person()], {"m1": _vrow(campaign_id="4123456")})
+    check("row.campaign_id differs from the routed id: review:campaign_mismatch",
+          ([r["reason"] for r in _stage(led)["stopped"]], attio.merges), (["review:campaign_mismatch"], []))
+
+
+def _rendered_once(rid="m1", **row_kw):
+    """The person as Attio holds them after one apply render of this batch."""
+    person = _pl_person(rid)
+    _, attio, _ = _pl_render([person], {rid: _vrow(**row_kw)})
+    w = attio.merges[0][2]
+    return _status(person, status=w["hook_status"], text=w["review_email"], sv=json.loads(w["send_vars"]))
+
+
+def test_v2_approval_kept_and_reset() -> None:
+    person = _rendered_once()
+    _status(person, status="approved")
+    result, attio, led = _pl_render([person], {"m1": _vrow(email_1=EMAIL_1.replace("small", "tiny"))})
+    check("approved, same _batch: approval_kept, nothing written",
+          (attio.merges, _flags(led), result["renders"][0]["outcome"]),
+          ([], ["review:approval_kept"], "approval_kept"))
+    result, attio, led = _pl_render([person], {"m1": _vrow()}, batch="loop-oct27-b1")
+    check("approved, another batch: re-drafted, flagged reset_to_draft",
+          (attio.merges[0][2]["hook_status"], json.loads(attio.merges[0][2]["send_vars"])["_batch"],
+           _flags(led), result["renders"][0]["outcome"]),
+          ("draft", "loop-oct27-b1", ["review:reset_to_draft"], "reset_to_draft"))
+    person = _rendered_once()
+    result, attio, led = _pl_render([person], {"m1": _vrow()})
+    check("a draft re-run with the same row: unchanged, nothing written",
+          (attio.merges, _flags(led), result["renders"][0]["outcome"]),
+          ([], ["review:unchanged"], "unchanged"))
+    _status(person, status="rejected")
+    result, attio, led = _pl_render([person], {"m1": _vrow(verifier_note="pass; new note")})
+    check("rejected, same email, only a new note: unchanged (his verdict stands)",
+          (attio.merges, result["renders"][0]["outcome"]), ([], "unchanged"))
+
+
+def test_v2_luka_edit_kept() -> None:
+    person = _rendered_once()
+    edited = person["values"]["review_email"][0]["value"].replace(
+        HOOK_LINE, "My family runs a few buildings too? Anyway, I spend my days on leasing calls for PMs like you.")
+    _status(person, text=edited.replace("\n", "\r\n"))
+    stored_before = json.loads(json.dumps(person["values"]))
+    result, attio, led = _pl_render([person], {"m1": _vrow(email_1=EMAIL_1.replace("small", "tiny"))})
+    check("F13.8a: a Luka-edited draft re-run with a new hook line is kept byte for byte",
+          (attio.merges, person["values"] == stored_before), ([], True))
+    check("F13.8a: outcome luka_edit_kept, flag review:luka_edit_kept, still in renders",
+          (result["renders"][0]["outcome"], _flags(led), [r["record_id"] for r in result["renders"]],
+           result["luka_edit_kept"]),
+          ("luka_edit_kept", ["review:luka_edit_kept"], ["m1"], 1))
+
+    person = _rendered_once()
+    result, attio, led = _pl_render([person], {"m1": _vrow(verifier_note="pass; second look, reads well")})
+    check("F13.8b: an untouched draft re-run with only a new verifier note is re-drafted, not flagged",
+          ("Verifier: pass; second look, reads well" in attio.merges[0][2]["review_email"],
+           attio.merges[0][2]["hook_status"], _flags(led), result["renders"][0]["outcome"]),
+          (True, "draft", [], "rendered"))
+
+    person = _rendered_once()
+    _status(person, text=person["values"]["review_email"][0]["value"].replace(
+        "Subject: leasing calls", "Subject: your leasing calls"))
+    result, attio, led = _pl_render([person], {"m1": _vrow()})
+    check("F13.8c: a Subject-only edit counts as an edit",
+          (attio.merges, result["renders"][0]["outcome"]), ([], "luka_edit_kept"))
+
+    person = _rendered_once()
+    _status(person, text=person["values"]["review_email"][0]["value"].replace("Subject: leasing calls\n", ""))
+    result, attio, _ = _pl_render([person], {"m1": _vrow()})
+    check("a deleted Subject line is Luka's edit too: kept (dispatch holds it per_lead_invalid)",
+          (attio.merges, result["renders"][0]["outcome"]), ([], "luka_edit_kept"))
+
+    person = _rendered_once()
+    _status(person, text=person["values"]["review_email"][0]["value"].replace(HOOK_LINE, "Edited."))
+    result, attio, _ = _pl_render([person], {"m1": _vrow()}, batch="loop-oct27-b1")
+    check("an edit from ANOTHER batch is not kept: re-drafted for this batch",
+          (len(attio.merges), result["renders"][0]["outcome"]), (1, "rendered"))
+
+
+def test_v2_podcast_pick_in_the_same_routing_is_unchanged() -> None:
+    eve = _person("p5", "Eve", "Ng", "eve@x.example", company="co-5", hook="loved your episode")
+    routing = {PERSON_CAMPAIGN_KEY: {"p5": "cid-hook"}}
+    alone, attio_alone, _ = _render([json.loads(json.dumps(eve))], routing, dry_run=False)
+    mixed_routing = {PERSON_CAMPAIGN_KEY: {"p5": "cid-hook", "m1": "cid-mag"}}
+    people = [json.loads(json.dumps(eve)), _pl_person()]
+    companies = [_company("co-5"), _company("co-m1", name="Atrium Management Company")]
+    attio = _FakeAttio(people, companies, [], dry_run=False)
+    led = Ledger("ingest", REVIEW_REASONS, REVIEW_FLAGS)
+    mixed = review.render(mixed_routing, attio, _Provider(PL_CAMPAIGNS), led, now=NOW,
+                          email_vars={"m1": _vrow()}, batch=BATCH)
+    check("a podcast pick next to a per-lead pick renders byte-identical to today",
+          ([r for r in mixed["renders"] if r["record_id"] == "p5"], [m for m in attio.merges if m[1] == "p5"]),
+          (alone["renders"], attio_alone.merges))
+    check("every render row carries an outcome (the podcast pick's first render resets its old approval)",
+          sorted(r["outcome"] for r in mixed["renders"]), ["rendered", "reset_to_draft"])
+
+
+class _Boom(BaseException):
+    """Stands in for a crash no handler expects (a killed process)."""
+
+
+class _CrashingAttio(_FakeAttio):
+    def merge(self, obj, record_id, values):
+        if len(self.merges) >= 2:
+            raise _Boom("render crashed after 2 writes")
+        return super().merge(obj, record_id, values)
+
+
+def test_v2_partial_report_on_a_crash() -> None:
+    people = [_pl_person(f"m{i}", company=f"co-m{i}") for i in range(1, 5)]
+    companies = [_company(f"co-m{i}", name="Atrium Management Company") for i in range(1, 5)]
+    routing = {PERSON_CAMPAIGN_KEY: {p["id"]["record_id"]: "cid-mag" for p in people}}
+    rows = {p["id"]["record_id"]: _vrow() for p in people}
+    attio = _CrashingAttio(people, companies, [], dry_run=False)
+    before = real_runs_snapshot()
+    raised = False
+    with isolated_runs() as tmp:
+        import os as _os
+        import contextlib as _cl
+        import io as _io
+        try:
+            with _cl.redirect_stdout(_io.StringIO()), _cl.redirect_stderr(_io.StringIO()):
+                review.run(routing, attio, _Provider(PL_CAMPAIGNS), label=f"{BATCH}-review",
+                           apply=True, email_vars=rows, batch=BATCH)
+        except _Boom:
+            raised = True
+        from . import report as report_mod
+        path = report_mod.newest("review", BATCH)
+        on_disk = json.load(open(path)) if path else {}
+        check("F23.11: the crash is raised on, after the report is written", raised, True)
+        check("F23.11: an applied report with partial: true and the 2 renders written",
+              (on_disk.get("applied"), on_disk.get("partial"),
+               [r["record_id"] for r in on_disk["report"]["review"]["renders"]]),
+              (True, True, ["m1", "m2"]))
+        _, _, problem = review.sales_send.review_report(BATCH)
+        check("F23.11: readers see it as partial", problem, "partial")
+        ok_attio = _FakeAttio(people, companies, [], dry_run=False)
+        with _cl.redirect_stdout(_io.StringIO()):
+            rep = review.run(routing, ok_attio, _Provider(PL_CAMPAIGNS), label=f"{BATCH}-review",
+                             apply=True, email_vars=rows, batch=BATCH)
+        check("a complete re-run writes partial: false", (rep["partial"], rep["report"]["review"]["rendered"]),
+              (False, 4))
+        check("the complete re-run is the newest review report",
+              review.sales_send.review_report(BATCH)[2], None)
+    check("never touched the real runs directory", real_runs_snapshot(), before)
+
+
+def test_v2_cli_vars_and_label() -> None:
+    import contextlib as _cl
+    import io as _io
+    import os as _os
+    import tempfile as _tf
+    from .test_ingest import _attio_class, _swap
+    people = [_pl_person()]
+    attio = _FakeAttio(people, [_company("co-m1", name="Atrium Management Company")], [], dry_run=True)
+
+    class _SP:
+        @staticmethod
+        def get(**kw):
+            return _Provider(PL_CAMPAIGNS)
+    with _tf.TemporaryDirectory() as d, isolated_runs():
+        rpath = _os.path.join(d, "routing.json")
+        json.dump({PERSON_CAMPAIGN_KEY: {"m1": "cid-mag"}}, open(rpath, "w"))
+        v1 = _os.path.join(d, "a-email1-verified.json")
+        json.dump({"run_id": "a", "batch": BATCH, "config_version": "oc-1", "people": {"m1": _vrow()}},
+                  open(v1, "w"))
+        v2 = _os.path.join(d, "b-email1-verified.json")
+        json.dump({"run_id": "b", "batch": "other-b2", "people": {}}, open(v2, "w"))
+        out = _io.StringIO()
+        with _swap(review, Attio=_attio_class(attio), sending_provider=_SP), _cl.redirect_stdout(out):
+            code = review.main(["render", rpath, "--vars", v1])
+        check("CLI --vars: exit 0", code, 0)
+        check("CLI --vars: the default label is <batch>-review",
+              f"-{BATCH}-review.json" in out.getvalue(), True)
+        out = _io.StringIO()
+        with _swap(review, Attio=_attio_class(attio), sending_provider=_SP), _cl.redirect_stdout(out):
+            code = review.main(["render", rpath, "--vars", v1, "--vars", v2])
+        check("CLI: --vars files of two batches stop", (code, "different batches" in out.getvalue()), (1, True))
+
+
 def main() -> int:
     for fn in (
         test_render_dry_writes_nothing_and_accounts_for_everyone,
@@ -474,6 +787,15 @@ def main() -> int:
         test_review_and_expiry_holds_are_not_a_failed_batch,
         test_render_greets_by_greeting_first_name,
         test_email_pick_with_no_address_is_never_rendered,
+        test_v2_writes_the_three_fields,
+        test_v2_first_name_and_short_company,
+        test_v2_never_calls_lead_payload,
+        test_v2_stops,
+        test_v2_approval_kept_and_reset,
+        test_v2_luka_edit_kept,
+        test_v2_podcast_pick_in_the_same_routing_is_unchanged,
+        test_v2_partial_report_on_a_crash,
+        test_v2_cli_vars_and_label,
     ):
         fn()
     if FAILURES:

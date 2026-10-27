@@ -4427,9 +4427,15 @@ def test_ledger_dispatch_stations() -> None:
     # `test_dispatch_max_push`. The R4/R7 holds (2026-10-05) need a routing
     # that carries `person_vars`, which this legacy-shaped fixture never
     # does; their dedicated fixtures are `test_person_vars` and `test_review`.
+    # The per-lead codes (sales hook x magnet, 2026-10-26) need a per-lead
+    # campaign, a review report and a read-back: their dedicated fixtures
+    # are in `test_sales_dispatch`.
     check("push: every reachable reason has a fixture", set(pu),
           set(REASONS["push"]) - {"dispatch:pilot_cap", "push:fact_expired",
-                                  "push:review_pending", "push:review_rejected"})
+                                  "push:review_pending", "push:review_rejected",
+                                  "push:per_lead_invalid", "push:magnet_already_sent",
+                                  "push:per_lead_stale", "push:campaign_retired",
+                                  "push:readback_paused"})
     for reason, ids in pu.items():
         check(f"push: {reason} lands once", len(ids), 1)
     # 5 original + 1 WPU9 row (p-heldunknown, the only one of the six new
