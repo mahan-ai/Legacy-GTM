@@ -13,6 +13,7 @@ guard could never touch the real committed file.
 from __future__ import annotations
 
 import contextlib
+import io
 import json
 import os
 import re
@@ -84,7 +85,15 @@ class FakeRun:
         if args[:3] == ['git', 'rev-parse', 'origin/main']:
             return _FakeResult(0, stdout=self.origin_main + '\n')
         if args[:3] == ['git', 'status', '--porcelain']:
-            return _FakeResult(0, stdout=self.dirty)
+            # A real `git status --porcelain -- p1 p2 ...` only ever reports
+            # entries under those pathspecs — so the fake filters `self.dirty`
+            # (a blob of porcelain lines) down to lines naming one of the
+            # given paths, proving the guard's scoping, not just its wiring.
+            paths = args[args.index('--') + 1:] if '--' in args else []
+            lines = [ln for ln in self.dirty.splitlines() if ln.strip()]
+            if paths:
+                lines = [ln for ln in lines if any(p in ln for p in paths)]
+            return _FakeResult(0, stdout=('\n'.join(lines) + '\n') if lines else '')
         if args[:2] == ['git', 'show']:
             spec = args[2]
             path = spec.split(':', 1)[1] if ':' in spec else spec
@@ -94,15 +103,31 @@ class FakeRun:
             return _FakeResult(0, stdout=text)
         if args[:3] == ['aws', 's3api', 'put-object']:
             key = _arg_after(args, '--key')
-            self.bucket_state[key] = input_text or ''
+            body_path = _arg_after(args, '--body')
+            # The real AWS CLI refuses `--body -` with piped stdin — `--body`
+            # is always a real file path now, so the fake reads it from disk,
+            # exactly like the real `aws` binary would.
+            check_true(f'put-object --body is a real file path, never "-" ({body_path!r})',
+                       body_path is not None and body_path != '-' and os.path.isfile(body_path))
+            with open(body_path, encoding='utf-8') as f:
+                self.bucket_state[key] = f.read()
             return _FakeResult(0)
         if args[:3] == ['aws', 's3api', 'get-object']:
             key = _arg_after(args, '--key')
+            dest_path = args[-1]
+            # The real CLI writes the object body to the destination FILE
+            # argument, never to stdout ("-" as that argument would just
+            # create a file literally named "-") — so the fake writes there.
+            check_true(f'get-object destination is a real file path, never "-" ({dest_path!r})',
+                       dest_path != '-' and not dest_path.startswith('--'))
             if key in self.missing_keys:
                 return _FakeResult(1, stderr='NoSuchKey')
+            body = self.bucket_state.get(key, '')
             if key in self.mismatch_keys:
-                return _FakeResult(0, stdout=self.bucket_state.get(key, '') + ' TAMPERED')
-            return _FakeResult(0, stdout=self.bucket_state.get(key, ''))
+                body += ' TAMPERED'
+            with open(dest_path, 'w', encoding='utf-8') as f:
+                f.write(body)
+            return _FakeResult(0, stdout='{"ContentType": "application/yaml"}')
         raise AssertionError(f'FakeRun: unexpected call {args}')
 
 
@@ -215,6 +240,11 @@ def test_apply_order_s3_before_write_before_commit():
         check('call 2 target', run.calls[1][2], 'HEAD')
         check('call 3: rev-parse origin/main', run.calls[2][2], 'origin/main')
         check('call 4: git status', kinds[3], ('git', 'status'))
+        guard_paths = run.calls[3][run.calls[3].index('--') + 1:]
+        check('guard scopes to exactly 2 target paths', len(guard_paths), 2)
+        check('guard target 1 is the YAML', guard_paths[0], oc.YAML_PATH)
+        check_true("guard target 2 is THIS run's own report path, never the whole runs/ dir",
+                   guard_paths[1] != 'tools/ingest/runs' and guard_paths[1].endswith('.json'))
         s3_kinds = kinds[4:]
         check('4 S3 calls (put/get x dev/prod)', len(s3_kinds), 4)
         check_true('put before get for dev', s3_kinds[0] == ('aws', 's3api', 'put-object')
@@ -322,10 +352,61 @@ def test_live_row_error_exits_1_and_writes_no_file():
 # --------------------------------------------- 6. fixtures + apply refused
 
 def test_fixtures_and_apply_together_is_refused():
+    """--fixtures --apply WITHOUT --out is refused: a fixture export has no
+    canonical place to write (CONTEXT.md §3.4: "a fixture export never
+    reaches S3 or git")."""
     run = FakeRun()
     rc = cli.main(['export', '--apply', '--fixtures', BAD_AI_FIXTURE], deps=_deps(run=run))
     check('fixtures+apply exit code', rc, 2)
     check('fixtures+apply never shells out', run.calls, [])
+
+
+def _write_fixture_file(raw: dict, path: str) -> None:
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump({a1: raw[name] for name, a1 in oc.RANGES.items()}, f)
+
+
+def test_fixtures_apply_with_out_writes_only_to_out_and_never_shells_out():
+    """--fixtures --apply --out PATH IS allowed: it writes the fixture's
+    built YAML to --out and nothing else ever touches S3 or git (the
+    "fixture copy never reaches prod" rule) — without this, no mode ever
+    actually wrote --out, so F3.2's "writes no file on error" test was
+    vacuous (it would have passed even if --out were wired up to nothing)."""
+    b = builder.test_set_stage_1_2()
+    raw = b.raw()
+    cfg, errors = oc.build(raw, oc.now_iso())
+    check_true('the fixture used here builds clean', cfg is not None and not any(p.severity == 'error' for p in errors))
+
+    fixture_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-good-fixture.json')
+    out_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-fixture-apply-out.yaml')
+    for p in (fixture_path, out_path):
+        if os.path.exists(p):
+            os.remove(p)
+    _write_fixture_file(raw, fixture_path)
+
+    run = FakeRun()
+    spy = _CommitSpy()
+    try:
+        with _report('cfgtest-fixapply') as report_path:
+            rc = cli.main(['export', '--fixtures', fixture_path, '--apply', '--out', out_path,
+                           '--label', 'cfgtest-fixapply'], deps=_deps(run=run, commit=spy))
+            check('fixtures+apply+out exit code', rc, 0)
+            check_true('the --out file now exists', os.path.isfile(out_path))
+            with open(out_path, encoding='utf-8') as f:
+                written = oc.loads(f.read())
+            check('written fixture-copy version matches the build', written.version, cfg.version)
+            check('fixtures+apply+out never shells out (no S3, no git)', run.calls, [])
+            check('fixtures+apply+out never commits', len(spy.calls), 0)
+            check_true('the real canonical file is untouched', not os.path.isfile(oc.YAML_PATH))
+
+            report = _read_report(report_path)
+            check('fixture-apply report applied', report['applied'], True)
+            check('fixture-apply report ok', report['ok'], True)
+            check('fixture-apply report names the --out path', report['fixture_out'], out_path)
+    finally:
+        for p in (fixture_path, out_path):
+            if os.path.exists(p):
+                os.remove(p)
 
 
 # ------------------------------------------------- 7. the --apply guard (F3.6)
@@ -363,6 +444,29 @@ def test_apply_guard_refuses_behind_ahead_and_dirty():
     run5.fetch_fails = True
     guard5 = cli._apply_guard(_deps(run=run5))
     check_true('fetch failure: refused', guard5 is not None and guard5.startswith('REFUSED:'))
+
+
+def test_apply_guard_scopes_dirty_check_to_its_2_target_paths_only():
+    """CONTEXT.md §3.4: "the 2 target paths clean" means the YAML and THIS
+    export's own report, never the whole tools/ingest/runs/ directory —
+    every OTHER export (dry run included) leaves its own untracked report
+    there, and none of those may ever block this one."""
+    run = FakeRun()
+    run.head = run.origin_main = 'clean' + '6' * 35
+    run.dirty = ('?? tools/ingest/runs/2026-10-26-outreach-copy-other-run.json\n'
+                 ' M tools/planner/sheet.py\n')
+    guard = cli._apply_guard(_deps(run=run),
+                              ['context/strategy/outreach-copy.yaml',
+                               'tools/ingest/runs/2026-10-27-outreach-copy-thisrun.json'])
+    check('an unrelated dirty file elsewhere never blocks the guard', guard, None)
+
+    run2 = FakeRun()
+    run2.head = run2.origin_main = 'clean' + '7' * 35
+    run2.dirty = ' M context/strategy/outreach-copy.yaml\n'
+    guard2 = cli._apply_guard(_deps(run=run2),
+                               ['context/strategy/outreach-copy.yaml',
+                                'tools/ingest/runs/2026-10-27-outreach-copy-thisrun.json'])
+    check_true('the YAML itself being dirty still refuses', guard2 is not None and guard2.startswith('REFUSED:'))
 
 
 # ------------------------------------------------------- 8. row_removed (F3.10)
@@ -537,6 +641,93 @@ def test_show_is_offline_and_respects_level_and_version_only():
         os.remove(tmp_path)
 
 
+# ------------------------------------------ 13. commit failure exits 3 (A.4)
+
+def test_commit_failure_without_the_word_push_still_exits_3():
+    """`batch.commit_and_push` returns 'commit failed: ...' when the COMMIT
+    itself fails (a pre-commit hook, say) — that string never contains the
+    word 'push'. The old check (`'failed' in result and 'push' in result`)
+    missed it and exited 0 with the YAML written locally but never on
+    GitHub. A push failure ('committed, push to main failed: ...') still
+    exits 3 too, since it also just needs 'failed' anywhere in the result."""
+    b = builder.test_set_stage_1_2()
+
+    def _failing_commit(files, title):
+        return 'commit failed: pre-commit hook rejected a file'
+
+    run = FakeRun()
+    with _scratch_yaml_path(), _report('cfgtest-commitfail') as report_path:
+        rc = cli.main(['export', '--apply', '--label', 'cfgtest-commitfail'],
+                       deps=_deps(run=run, raw=b.raw(), commit=_failing_commit))
+        check('commit-failure exit code', rc, 3)
+        check_true('the YAML was still written locally (S3 and the write already succeeded)',
+                   os.path.isfile(oc.YAML_PATH))
+        _read_report(report_path)   # just proves the report exists and parses
+
+
+# --------------------------------------- 14. OUTREACH_COPY_PATH env var (A.6)
+
+def test_cli_honors_outreach_copy_path_env_var():
+    """`check`/`show` with no `--path`, and `export`'s own previous-version
+    / row_removed lookup, must all resolve to `OUTREACH_COPY_PATH` exactly
+    the way `outreach_copy.load()` itself does — the CLI must never read
+    `oc.YAML_PATH` directly and skip the env var."""
+    b = builder.test_set_stage_1_2()
+    raw = b.raw()
+    cfg, _ = oc.build(raw, oc.now_iso())
+    tmp_path = os.path.join(tempfile.gettempdir(), 'oc-cli-test-envpath.yaml')
+    with open(tmp_path, 'w', encoding='utf-8') as f:
+        f.write(oc.dumps(cfg))
+    old_env = os.environ.get('OUTREACH_COPY_PATH')
+    os.environ['OUTREACH_COPY_PATH'] = tmp_path
+    try:
+        rc = cli.main(['show', '--version-only'])
+        check('show --version-only via env var (no --path) exit code', rc, 0)
+
+        rc2 = cli.main(['check'], deps=_deps(run=FakeRun(), raw=raw))
+        check('check via env var (no --path) exit code', rc2, 0)
+    finally:
+        if old_env is None:
+            os.environ.pop('OUTREACH_COPY_PATH', None)
+        else:
+            os.environ['OUTREACH_COPY_PATH'] = old_env
+        os.remove(tmp_path)
+
+
+# -------------------------------- 15. diff by field + dry-run wording (A.1/A.2)
+
+def test_dry_run_wording_and_diff_names_the_changed_field():
+    """Two of the "smaller deviations": the dry-run line says 'upload
+    s3://...', never 'upload to s3://...' (CONTEXT.md §3.4's exact text);
+    and the diff names the changed FIELD, not only '~ hook H90' with no
+    way to tell what moved."""
+    b_prev = builder.test_set_stage_1_2()
+    raw_prev = b_prev.raw()
+    cfg_prev, _ = oc.build(raw_prev, oc.now_iso())
+
+    raw_new = {k: [list(r) for r in v] for k, v in raw_prev.items()}
+    for row in raw_new['hooks']:
+        if row and str(row[0]).strip() == 'H90':
+            row[8] = 'A brand new how-to-write text for H90, long enough to matter.'
+    cfg_new, _ = oc.build(raw_new, oc.now_iso())
+    check_true('the two fixtures really do differ', cfg_prev.version != cfg_new.version)
+
+    with _scratch_yaml_path() as yaml_path, _report('cfgtest-diffwording') as report_path:
+        with open(os.path.join(cli.ROOT, yaml_path), 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg_prev))
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(['export', '--label', 'cfgtest-diffwording'], deps=_deps(run=FakeRun(), raw=raw_new))
+        out = buf.getvalue()
+        check('dry run exit code', rc, 0)
+        check_true('says "upload s3://", never "upload to s3://"',
+                   'upload s3://' in out and 'upload to s3://' not in out)
+        check_true('diff names the changed field (how_to_write), not just "~ hook H90"',
+                   'how_to_write changed' in out)
+        _read_report(report_path)
+
+
 # ------------------------------------------- 12. the deploy.sh IAM grep (CFG-3)
 
 def test_deploy_sh_names_outreach_copy_once_ra6_merges():
@@ -572,13 +763,18 @@ FAILURE_TESTS = (
     test_s3_upload_failure_exits_4,
     test_live_row_error_exits_1_and_writes_no_file,
     test_fixtures_and_apply_together_is_refused,
+    test_fixtures_apply_with_out_writes_only_to_out_and_never_shells_out,
     test_apply_guard_refuses_behind_ahead_and_dirty,
+    test_apply_guard_scopes_dirty_check_to_its_2_target_paths_only,
     test_row_removed_detected_at_cli_level,
     test_check_fresh_stale_error_and_tampered,
     test_check_json_output_shape,
     test_behind_origin_hint_suppresses_stale,
     test_behind_origin_hint_never_crashes_when_local_canonical_file_is_missing,
     test_show_is_offline_and_respects_level_and_version_only,
+    test_commit_failure_without_the_word_push_still_exits_3,
+    test_cli_honors_outreach_copy_path_env_var,
+    test_dry_run_wording_and_diff_names_the_changed_field,
     test_deploy_sh_names_outreach_copy_once_ra6_merges,
 )
 

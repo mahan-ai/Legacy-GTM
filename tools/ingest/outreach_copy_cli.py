@@ -22,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 
 from . import outreach_copy as oc
@@ -31,10 +32,14 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 CURSOR_BATCH_PY = os.path.join(ROOT, 'context', 'process', 'workflows', 'batch-cursor', 'batch.py')
 GSHEETS_BIN = os.environ.get('GSHEETS_BIN') or os.path.expanduser('~/bin/gsheets')
 
-# The 2 paths `--apply`'s guard requires clean before it writes anything
-# (CONTEXT.md §3.4 F3/F5.6; A28): the committed YAML itself, and the run
-# report directory the export's own report lands in.
-GUARD_PATHS = (oc.YAML_PATH, 'tools/ingest/runs')
+
+def _canonical_path() -> str:
+    """The committed YAML's real path: `--path`-independent, the same
+    precedence `outreach_copy.load()` itself uses (CONTEXT.md §3.1 "env
+    OUTREACH_COPY_PATH overrides"). Every place in this file that used to
+    read `oc.YAML_PATH` directly goes through this instead, so the CLI
+    and the module it wraps always agree on which file is canonical."""
+    return os.environ.get('OUTREACH_COPY_PATH') or oc.YAML_PATH
 
 
 # ------------------------------------------------------------------- deps
@@ -43,9 +48,7 @@ GUARD_PATHS = (oc.YAML_PATH, 'tools/ingest/runs')
 class Deps:
     """Everything that touches a live system, in one swappable bundle.
     `run` is the one subprocess seam for `git` and `aws` — a test replaces
-    it with a fake and nothing here ever shells out for real. `run` takes
-    `(args, input_text=None)`; `input_text` is piped to the child's stdin,
-    which the S3 upload needs for `aws s3api put-object --body -`."""
+    it with a fake and nothing here ever shells out for real."""
     run: callable
     sheet_client: object = None    # `.get(a1) -> rows`; None when --fixtures is used
     commit_and_push: callable = None   # (files, title) -> str
@@ -138,15 +141,26 @@ def _load_fixture_raw(path: str) -> dict:
 
 # --------------------------------------------------------------- reports
 
-def _write_report(label: str, kind: str, payload: dict) -> str:
+def _report_path_for(label: str, exported_at: str) -> str:
+    """The exact path `_write_report` will use for this `(label,
+    exported_at)` — computed without creating anything, so the `--apply`
+    guard can name this run's own report file (CONTEXT.md §3.4 "the 2
+    target paths clean": the committed YAML, and this export's own
+    report — never the whole `tools/ingest/runs/` directory, which every
+    other export's leftover report file also lives in)."""
     runs_dir = os.path.join(ROOT, 'tools', 'ingest', 'runs')
-    os.makedirs(runs_dir, exist_ok=True)
-    date = payload.get('exported_at', oc.now_iso())[:10]
+    date = (exported_at or oc.now_iso())[:10]
     path = os.path.join(runs_dir, f'{date}-outreach-copy-{label}.json')
     n = 2
     while os.path.exists(path):
         path = os.path.join(runs_dir, f'{date}-outreach-copy-{label}-{n}.json')
         n += 1
+    return path
+
+
+def _write_report(label: str, kind: str, payload: dict, exported_at: str | None = None) -> str:
+    path = _report_path_for(label, exported_at or payload.get('exported_at') or oc.now_iso())
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
         json.dump({'report': payload}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write('\n')
@@ -190,11 +204,66 @@ def _row_removed_problems(previous: 'oc.OutreachCopy | None', cfg: 'oc.OutreachC
     return problems
 
 
+# --------------------------------------------------------------------- S3
+
+def _s3_put(run, bucket: str, key: str, text: str):
+    """`aws s3api put-object --body <path>`. The AWS CLI refuses `--body -`
+    with piped stdin ("Blob values must be a path to a file.", exit 252) —
+    so the body always goes through a real temp file, never stdin."""
+    fd, tmp_path = tempfile.mkstemp(prefix='oc-s3-put-', suffix='.yaml')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            f.write(text)
+        return run(['aws', 's3api', 'put-object', '--bucket', bucket, '--key', key,
+                     '--body', tmp_path, '--content-type', 'application/yaml'])
+    finally:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+
+
+def _s3_get_sha256(run, bucket: str, key: str):
+    """`(returncode, sha256_or_None)`. `aws s3api get-object`'s own stdout
+    is JSON metadata only — the object body is written to the destination
+    FILE argument (never `-`, which would just create a file literally
+    named `-`), so this downloads to a real temp file and hashes that."""
+    fd, tmp_path = tempfile.mkstemp(prefix='oc-s3-get-', suffix='.yaml')
+    os.close(fd)
+    try:
+        got = run(['aws', 's3api', 'get-object', '--bucket', bucket, '--key', key, tmp_path])
+        if got.returncode != 0:
+            return got.returncode, None
+        with open(tmp_path, 'rb') as f:
+            data = f.read()
+        return 0, hashlib.sha256(data).hexdigest()
+    finally:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+
+
+def _s3_check(deps: Deps, text: str) -> list:
+    bucket = deps.bucket()
+    want = hashlib.sha256(text.encode()).hexdigest()
+    lines = []
+    for env in ('dev', 'prod'):
+        rc, got_sha = _s3_get_sha256(deps.run, bucket, f'{env}/{oc.S3_LATEST}')
+        if rc != 0:
+            lines.append(f's3 {env}: missing')
+        elif got_sha == want:
+            lines.append(f's3 {env}: match')
+        else:
+            lines.append(f's3 {env}: differs')
+    return lines
+
+
 # ------------------------------------------------------------------- export
 
 def cmd_export(args, deps: Deps) -> int:
-    if args.fixtures and args.apply:
-        print('REFUSED: --apply never runs against --fixtures (fixtures never touch S3 or git)')
+    if args.fixtures and args.apply and not args.out:
+        print('REFUSED: --fixtures --apply needs --out (a fixture export never reaches S3 or git)')
         return 2
 
     if args.fixtures:
@@ -213,11 +282,11 @@ def cmd_export(args, deps: Deps) -> int:
     exported_at = oc.now_iso()
     cfg, problems = oc.build(raw, exported_at)
 
+    canonical_path = _canonical_path()
     previous = None
-    yaml_path = args.out or oc.YAML_PATH
-    if os.path.isfile(oc.YAML_PATH):
+    if os.path.isfile(canonical_path):
         try:
-            previous = oc.load(oc.YAML_PATH)
+            previous = oc.load(canonical_path)
         except oc.ConfigError:
             previous = None   # a broken committed file never blocks a fresh export
 
@@ -230,7 +299,8 @@ def cmd_export(args, deps: Deps) -> int:
     if cfg is None:
         print(_problem_table(problems))
         _write_report(label, 'export', {'applied': False, 'ok': False, 'started': exported_at,
-                                         'errors': [p.__dict__ for p in problems if p.severity == 'error']})
+                                         'errors': [p.__dict__ for p in problems if p.severity == 'error']},
+                       exported_at=exported_at)
         return 1
 
     live_hooks = [h for h in cfg.hooks.values() if h.live]
@@ -264,12 +334,37 @@ def cmd_export(args, deps: Deps) -> int:
     else:
         same_state = 'changed'
 
+    display_path = args.out if (args.fixtures and args.out) else canonical_path
+
     if not args.apply:
         bucket = '<bucket>'
-        print(f'DRY RUN: would write {yaml_path} ({same_state}) and upload '
-              f'to s3://{bucket}/{{dev,prod}}/{oc.S3_LATEST}')
+        print(f'DRY RUN: would write {display_path} ({same_state}) and upload '
+              f's3://{bucket}/{{dev,prod}}/{oc.S3_LATEST}')
         _write_report(label, 'export', {'applied': False, 'ok': True, 'started': exported_at, 'version': cfg.version,
-                                         'state': same_state})
+                                         'state': same_state}, exported_at=exported_at)
+        return 0
+
+    # ---- --apply from here ----
+
+    if args.fixtures:
+        # A fixture copy never reaches S3 or git — it writes only to --out,
+        # which `cmd_export`'s top check already guaranteed is set.
+        out_dir = os.path.dirname(os.path.abspath(args.out))
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        tmp_out = args.out + '.tmp'
+        with open(tmp_out, 'w', encoding='utf-8') as f:
+            f.write(new_text)
+        os.replace(tmp_out, args.out)
+        with open(args.out, encoding='utf-8') as f:
+            reloaded = oc.loads(f.read())
+        if reloaded.version != cfg.version:
+            print('!!! FIXTURE WRITE VERIFICATION FAILED (re-load gave a different version)')
+            return 4
+        print(f'FIXTURE APPLY: wrote {args.out} ({same_state}); S3 and git untouched (fixtures never reach prod)')
+        _write_report(label, 'export', {'applied': True, 'ok': True, 'started': exported_at,
+                                         'version': cfg.version, 'state': same_state, 'fixture_out': args.out},
+                      exported_at=exported_at)
         return 0
 
     if same_state == 'unchanged':
@@ -279,56 +374,73 @@ def cmd_export(args, deps: Deps) -> int:
         for line in s3_lines:
             print(line)
         _write_report(label, 'export', {'applied': True, 'ok': True, 'started': exported_at, 'version': cfg.version,
-                                         'state': 'unchanged'})
+                                         'state': 'unchanged'}, exported_at=exported_at)
         return 0
 
-    guard = _apply_guard(deps)
+    report_path_predicted = _report_path_for(label, exported_at)
+    guard_paths = [canonical_path, os.path.relpath(report_path_predicted, ROOT)]
+    guard = _apply_guard(deps, guard_paths)
     if guard:
         print(guard)
-        _write_report(label, 'export', {'applied': False, 'ok': False, 'started': exported_at, 'refused': guard})
+        _write_report(label, 'export', {'applied': False, 'ok': False, 'started': exported_at, 'refused': guard},
+                      exported_at=exported_at)
         return 2
 
     bucket = deps.bucket()
     for env in ('dev', 'prod'):
         key = f'{env}/{oc.S3_LATEST}'
-        put = deps.run(['aws', 's3api', 'put-object', '--bucket', bucket, '--key', key,
-                         '--body', '-', '--content-type', 'application/yaml'], input_text=new_text)
+        put = _s3_put(deps.run, bucket, key, new_text)
         if put.returncode != 0:
             print(f'!!! S3 upload failed ({env}): {put.stderr.strip()[:300]}')
             _write_report(label, 'export', {'applied': False, 'ok': False, 'started': exported_at,
-                                             'error': 's3 upload failed', 'env': env})
+                                             'error': 's3 upload failed', 'env': env}, exported_at=exported_at)
             return 4
-        got = deps.run(['aws', 's3api', 'get-object', '--bucket', bucket, '--key', key, '-'])
-        if got.returncode != 0 or hashlib.sha256(got.stdout.encode()).hexdigest() != hashlib.sha256(new_text.encode()).hexdigest():
+        rc, got_sha = _s3_get_sha256(deps.run, bucket, key)
+        if rc != 0 or got_sha != hashlib.sha256(new_text.encode()).hexdigest():
             print(f'!!! S3 read-back mismatch ({env}): the repo file is untouched')
             _write_report(label, 'export', {'applied': False, 'ok': False, 'started': exported_at,
-                                             'error': 's3 readback mismatch', 'env': env})
+                                             'error': 's3 readback mismatch', 'env': env}, exported_at=exported_at)
             return 4
 
-    tmp_path = oc.YAML_PATH + '.tmp'
+    tmp_path = canonical_path + '.tmp'
     abs_tmp = os.path.join(ROOT, tmp_path)
-    abs_final = os.path.join(ROOT, oc.YAML_PATH)
+    abs_final = os.path.join(ROOT, canonical_path)
+    os.makedirs(os.path.dirname(abs_final), exist_ok=True)
     with open(abs_tmp, 'w', encoding='utf-8') as f:
         f.write(new_text)
     os.replace(abs_tmp, abs_final)
-    reloaded = oc.load(oc.YAML_PATH)   # re-load: catches any writer/loader mismatch before it ever ships
+    reloaded = oc.load(canonical_path)   # re-load: catches any writer/loader mismatch before it ever ships
     if reloaded.version != cfg.version:
         print('!!! OUTREACH COPY WRITE VERIFICATION FAILED (re-load gave a different version)')
         return 4
 
     report_path = _write_report(label, 'export', {'applied': True, 'ok': True, 'started': exported_at,
-                                                    'version': cfg.version, 'state': same_state})
-    result = deps.commit_and_push([oc.YAML_PATH, os.path.relpath(report_path, ROOT)],
+                                                    'version': cfg.version, 'state': same_state},
+                                 exported_at=exported_at)
+    result = deps.commit_and_push([canonical_path, os.path.relpath(report_path, ROOT)],
                                    f'outreach copy export {cfg.version}')
-    if 'failed' in result and 'push' in result:
+    if 'failed' in result:
         print(f'!!! OUTREACH COPY NOT ON GITHUB: {result}')
         return 3
     print(result)
     return 0
 
 
+# Fields whose VALUE is never printed in a diff (long or multi-line prose):
+# the summary names only that the field changed, same shape as the
+# engineering-spec example ("magnet 24: copy changed; H1: status idea->live").
+_DIFF_TERSE_FIELDS = frozenset({
+    'copy', 'how_to_write', 'example', 'reply_notes', 'signal_text', 'criteria_text',
+    'email_2', 'email_3', 'reply_context', 'what_they_get', 'what', 'when', 'who',
+})
+
+
 def _print_diff(previous: 'oc.OutreachCopy', cfg: 'oc.OutreachCopy') -> None:
-    for kind, prev_map, new_map in (('hook', previous.hooks, cfg.hooks), ('magnet', previous.magnets, cfg.magnets)):
+    for kind, prev_map, new_map in (
+        ('hook', previous.hooks, cfg.hooks),
+        ('magnet', previous.magnets, cfg.magnets),
+        ('asset', previous.assets, cfg.assets),
+    ):
         for row_id in sorted(set(prev_map) | set(new_map), key=oc._id_num):
             old, new = prev_map.get(row_id), new_map.get(row_id)
             if old is None:
@@ -336,25 +448,27 @@ def _print_diff(previous: 'oc.OutreachCopy', cfg: 'oc.OutreachCopy') -> None:
             elif new is None:
                 print(f'  - {kind} {row_id}')
             elif old != new:
-                print(f'  ~ {kind} {row_id}')
+                parts = []
+                for field in old.__dataclass_fields__:
+                    ov, nv = getattr(old, field), getattr(new, field)
+                    if ov == nv:
+                        continue
+                    if field in _DIFF_TERSE_FIELDS:
+                        parts.append(f'{field} changed')
+                    else:
+                        parts.append(f'{field} {ov!r}->{nv!r}')
+                print(f'  ~ {kind} {row_id}: ' + '; '.join(parts))
 
 
-def _s3_check(deps: Deps, text: str) -> list:
-    bucket = deps.bucket()
-    want = hashlib.sha256(text.encode()).hexdigest()
-    lines = []
-    for env in ('dev', 'prod'):
-        got = deps.run(['aws', 's3api', 'get-object', '--bucket', bucket, '--key', f'{env}/{oc.S3_LATEST}', '-'])
-        if got.returncode != 0:
-            lines.append(f's3 {env}: missing')
-        elif hashlib.sha256(got.stdout.encode()).hexdigest() == want:
-            lines.append(f's3 {env}: match')
-        else:
-            lines.append(f's3 {env}: differs')
-    return lines
-
-
-def _apply_guard(deps: Deps) -> str | None:
+def _apply_guard(deps: Deps, paths=None) -> str | None:
+    """`paths` defaults to just the canonical YAML — `cmd_export` always
+    passes the real 2 target paths (CONTEXT.md §3.4 F3/F5.6; A28): the
+    committed YAML itself, and this export's own run report. Scoped to
+    exactly those paths, never the whole `tools/ingest/runs/` directory —
+    another export's leftover, already-committed-elsewhere report file
+    must never block this one."""
+    if paths is None:
+        paths = [_canonical_path()]
     fetch = deps.run(['git', 'fetch', '-q', 'origin'])
     if fetch.returncode != 0:
         return f'REFUSED: git fetch origin failed: {fetch.stderr.strip()[:200]}'
@@ -362,7 +476,7 @@ def _apply_guard(deps: Deps) -> str | None:
     origin_main = deps.run(['git', 'rev-parse', 'origin/main']).stdout.strip()
     if head != origin_main:
         return f'REFUSED: HEAD ({head[:10]}) is not origin/main ({origin_main[:10]}): git pull --ff-only'
-    dirty = deps.run(['git', 'status', '--porcelain', '--'] + list(GUARD_PATHS)).stdout.strip()
+    dirty = deps.run(['git', 'status', '--porcelain', '--'] + list(paths)).stdout.strip()
     if dirty:
         return f'REFUSED: target path(s) are dirty: git pull --ff-only (or commit first)\n{dirty}'
     return None
@@ -371,9 +485,8 @@ def _apply_guard(deps: Deps) -> str | None:
 # -------------------------------------------------------------------- check
 
 def cmd_check(args, deps: Deps) -> int:
-    path = args.path or oc.YAML_PATH
     try:
-        cfg = oc.load(path)
+        cfg = oc.load(args.path)
     except oc.ConfigError as e:
         print(f'outreach copy: ERROR {e.code}: {e.detail}')
         _write_json(args.json, {'status': 'error', 'error_code': e.code})
@@ -422,15 +535,16 @@ def cmd_check(args, deps: Deps) -> int:
 
 def _behind_origin_hint(deps: Deps, live_fingerprint: str) -> str | None:
     """F5.6: before STALE, check whether origin/main already holds a newer
-    export than the local checkout. Uses the canonical `oc.YAML_PATH`
-    (never `--path`) on both sides: this is a "is my checkout behind"
-    signal, independent of whatever file `check --path` was asked about.
-    A local canonical file that is missing or broken (`config:missing` /
+    export than the local checkout. Uses the canonical path (never
+    `--path`) on both sides: this is a "is my checkout behind" signal,
+    independent of whatever file `check --path` was asked about. A local
+    canonical file that is missing or broken (`config:missing` /
     `config:tampered`) counts as behind too, rather than crashing this
     check — that is exactly the shape of "origin has an export this
     checkout never pulled"."""
+    canonical_path = _canonical_path()
     deps.run(['git', 'fetch', '-q', 'origin'])
-    shown = deps.run(['git', 'show', f'origin/main:{oc.YAML_PATH}'])
+    shown = deps.run(['git', 'show', f'origin/main:{canonical_path}'])
     if shown.returncode != 0 or not shown.stdout.strip():
         return None
     try:
@@ -440,7 +554,7 @@ def _behind_origin_hint(deps: Deps, live_fingerprint: str) -> str | None:
     if origin_cfg.fingerprint != live_fingerprint:
         return None
     try:
-        local_cfg = oc.load(oc.YAML_PATH)
+        local_cfg = oc.load(canonical_path)
     except oc.ConfigError:
         return 'your checkout is behind origin/main: git pull --ff-only'
     if origin_cfg.version != local_cfg.version:
@@ -459,9 +573,8 @@ def _write_json(path: str | None, payload: dict) -> None:
 # --------------------------------------------------------------------- show
 
 def cmd_show(args) -> int:
-    path = args.path or oc.YAML_PATH
     try:
-        cfg = oc.load(path)
+        cfg = oc.load(args.path)
     except oc.ConfigError as e:
         print(f'ERROR {e.code}: {e.detail}')
         return 1

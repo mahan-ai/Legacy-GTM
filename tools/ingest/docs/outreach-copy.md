@@ -261,25 +261,45 @@ sheet's current hook/magnet/asset ids against whatever the file at
 
 ## 5. CLI (`python3 -m tools.ingest.outreach_copy …`, impl in `outreach_copy_cli.py`)
 
+The canonical YAML path everywhere in this CLI — `check`/`show` with no
+`--path`, and `export`'s own previous-version / `oc:row_removed` lookup —
+resolves with exactly the precedence `outreach_copy.load()` itself uses:
+an explicit `--path`/`--out` wins, else `OUTREACH_COPY_PATH`, else
+`outreach_copy.YAML_PATH`. The CLI never hardcodes `YAML_PATH` and skips
+the env var.
+
 ### `export [--apply] [--label L] [--fixtures DIR --out PATH]`
 
 1. Reads the 4 ranges (or a fixture directory/file in FixtureSheet shape
-   when `--fixtures` is given — never together with `--apply`, exit 2).
+   when `--fixtures` is given). `--fixtures --apply` needs `--out`: a
+   fixture export never reaches S3 or git — it writes its build only to
+   `--out`. `--fixtures --apply` with no `--out` is refused, **exit 2**.
 2. `build()`s it, plus the row_removed check against the committed file.
    Any error: prints a table (tab, row, column, code, message, fix),
-   writes the run report, **exit 1**, touches nothing else.
+   writes the run report, **exit 1**, touches nothing else (not even
+   `--out`).
 3. Prints the summary line, one line per live pair, each Live magnet's
    resolved assets, the coverage line, warnings, and a diff against the
-   committed file by id and field.
-4. No `--apply`: prints `DRY RUN: would write … and upload …`, **exit 0**,
-   writes nothing but the run report.
-5. `--apply`, guarded (see §7): same version+fingerprint as committed ->
-   re-checks S3, prints `up to date (<v>): nothing written`, **exit 0**,
-   no commit. Otherwise: S3 first (dev then prod, put then an immediate
-   get-object byte compare; any failure **exit 4**, repo file untouched),
-   then an atomic write + reload, then `commit_and_push([yaml, report],
-   'outreach copy export <v>')`; a push failure prints `!!! OUTREACH COPY
-   NOT ON GITHUB` and **exit 3**.
+   committed file by id and field (hook/magnet/asset additions and
+   removals as `+`/`-`; a changed row as `~ <kind> <id>: <field>
+   <old>-><new>`, or just `<field> changed` for long prose fields).
+4. No `--apply`: prints `DRY RUN: would write … and upload s3://…`,
+   **exit 0**, writes nothing but the run report (not even `--out`).
+5. `--apply` with `--fixtures`: writes the built YAML straight to `--out`
+   (atomic write + reload-and-verify), prints `FIXTURE APPLY: wrote
+   <out> …`, **exit 0**. S3 and git are never touched — no guard, no
+   commit.
+6. `--apply` without `--fixtures`, guarded (see §7): same
+   version+fingerprint as committed -> re-checks S3, prints `up to date
+   (<v>): nothing written`, **exit 0**, no commit. Otherwise: S3 first
+   (dev then prod, put-object from a real temp file then an immediate
+   get-object-to-temp-file byte compare — the AWS CLI itself refuses
+   `--body -`/stdin and a get-object `-` outfile would just create a file
+   literally named `-`, so both ends always go through a real temp file,
+   never stdin/stdout; any failure **exit 4**, repo file untouched), then
+   an atomic write + reload, then `commit_and_push([yaml, report],
+   'outreach copy export <v>')`; a push or commit failure prints `!!!
+   OUTREACH COPY NOT ON GITHUB` and **exit 3**.
 
 ### `check [--path P] [--s3] [--json P]`
 
@@ -303,7 +323,7 @@ Offline — no `Deps`, no git, no S3, no sheet.
 |---|---|
 | 0 | OK (dry export; up to date; FRESH; show) |
 | 1 | A Live-row validation error, or `check`'s file-level `ConfigError` |
-| 2 | `check`: STALE, behind-origin, or an `--s3` mismatch. `export`: `--fixtures` + `--apply` together, or the apply guard refused |
+| 2 | `check`: STALE, behind-origin, or an `--s3` mismatch. `export`: `--fixtures` + `--apply` with no `--out`, or the apply guard refused |
 | 3 | `export --apply`: the commit succeeded locally but the push failed |
 | 4 | `export --apply`: an S3 put or the immediate readback compare failed |
 
@@ -336,13 +356,18 @@ the committed export and refuses if they differ:
   pick only warns (`WARNING (dry run continues): …`).
 - **Cursor:** inside `batch.py check`, then again inside `pick.py`.
 
-The **apply guard** (`export --apply` only, `outreach_copy_cli._apply_guard`):
-after a `git fetch`, HEAD must equal `origin/main`, and the YAML path plus
-`tools/ingest/runs/` must both be clean (`git status --porcelain`). No
-branch-name check — the live worktree runs on branch `live`, which tracks
-`origin/main`; `commit_and_push` always pushes `HEAD:main`. Any failure
-here refuses with the cause and `git pull --ff-only`, **before** any S3
-call, so a broken guard can only ever fail closed.
+The **apply guard** (`export --apply`, non-fixtures only,
+`outreach_copy_cli._apply_guard`): after a `git fetch`, HEAD must equal
+`origin/main`, and exactly 2 target paths must be clean
+(`git status --porcelain -- <path> <path>`): the canonical YAML, and
+*this export's own* predicted run-report path. Never the whole
+`tools/ingest/runs/` directory — every other export (dry runs included)
+leaves its own untracked report file there, and none of those may ever
+block this one. No branch-name check — the live worktree runs on branch
+`live`, which tracks `origin/main`; `commit_and_push` always pushes
+`HEAD:main`. Any failure here refuses with the cause and
+`git pull --ff-only`, **before** any S3 call, so a broken guard can only
+ever fail closed.
 
 The **behind-origin hint** (`check`, before printing STALE): if
 `origin/main`'s committed file already has a different version than the
