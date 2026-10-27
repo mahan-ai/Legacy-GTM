@@ -3225,7 +3225,9 @@ class LeadMagnets:
                 mnotes.append(f"magnet not registered ({why}): draft only")
         elif out["intent"] == "yes":
             mnotes.append(MAGNET_NOT_YES_NOTE)
-        if not registered and out["intent"] in AUTO_INTENTS and not mnotes:
+        if out["intent"] in AUTO_INTENTS and not mnotes and (not registered or out["intent"] != "yes"):
+            # A clean magnet yes is intent yes; a magnet yes with intent
+            # "later" still registers, as a draft.
             mnotes.append(MAGNET_ONLY_YES_NOTE)
         deadline = (rec or {}).get("deliver_by") or mag.get("deliver_by")
         promised = out.get("magnet_promised_by")
@@ -5919,15 +5921,19 @@ class Agent(LeadMagnets):
                 except ReplyAgentError:
                     sl_lead = None
                 writer = self._attio_factory() if self._attio_factory else Attio(dry_run=False)
-                # Lead magnets (F16.10): X's hook and magnet ride on the record;
-                # `bank_referral` copies them onto Y's referral enrollment.
+                # Lead magnets (F16.10): X's hook and magnet go to `bank_referral`
+                # as its `magnet_ref` keyword (copied onto Y's referral
+                # enrollment) and ride on the record. A lead without them gets
+                # today's call, unchanged.
                 x_ref = self._referral_magnet_ref(rec)
+                extra_kw = {}
                 if x_ref:
                     rec["magnet_ref"] = x_ref
+                    extra_kw["magnet_ref"] = x_ref
                 rec["attio"] = referrals_mod.bank_referral(
                     writer, rec, campaign_id=cid,
                     campaign_name=names.get(level, ""), smartlead_lead_id=sl_lead,
-                    today=self.now().date().isoformat(), previous=rec.get("attio"))
+                    today=self.now().date().isoformat(), previous=rec.get("attio"), **extra_kw)
                 if rec["attio"].get("error"):
                     notes.append(f"Attio: {rec['attio']['error'][:80]}")
                 if rec["attio"].get("review"):

@@ -12,6 +12,7 @@ Byte-identity checks compare with the BASE-0 reply_agent read from git
 from __future__ import annotations
 
 import contextlib
+import inspect
 import io
 import json
 import os
@@ -731,6 +732,34 @@ def fixture_lead_crm(lead: dict):
                        **({"magnet_ref": ra.fixture_magnet_ref(ev, lead)} if ra.fixture_magnet_ref(ev, lead) else {})}
 
 
+def check_real_bank_referral(real, call) -> None:
+    """The call the reply agent made, bound to the REAL referrals.bank_referral
+    signature (W5 adds `magnet_ref: dict | None = None`, keyword only). Before
+    W5's referrals.py is merged the base signature has no magnet_ref, so the
+    rest of the call must still bind and magnet_ref is the only extra."""
+    params = inspect.signature(real).parameters
+    if call is None:
+        check("bank_referral was called", False)
+        return
+    writer, rec, args, kw = call
+    if "magnet_ref" in params:
+        p = params["magnet_ref"]
+        ok = p.kind is inspect.Parameter.KEYWORD_ONLY
+        try:
+            inspect.signature(real).bind(writer, rec, *args, **kw)
+        except TypeError:
+            ok = False
+        check("the call binds to the real bank_referral (magnet_ref keyword only)", ok)
+    else:
+        rest = {k: v for k, v in kw.items() if k != "magnet_ref"}
+        try:
+            inspect.signature(real).bind(writer, rec, *args, **rest)
+            ok = True
+        except TypeError:
+            ok = False
+        check("the call binds to the base bank_referral apart from magnet_ref (W5 adds the keyword)", ok)
+
+
 def test_f16_10_referral() -> None:
     print("F16.10 · a referral from a magnet thread carries X's hook and magnet; Y's yes takes the magnet path")
     x, y = L2, "yara.testcase@e2e-canary.naironai.com"
@@ -749,15 +778,16 @@ def test_f16_10_referral() -> None:
                                           "bump": "Hi Yara, one more note."})
     seen: list = []
     real = ra.referrals_mod.bank_referral
-    ra.referrals_mod.bank_referral = lambda writer, rec, **kw: seen.append(dict(rec)) or {"ok": True}
+    ra.referrals_mod.bank_referral = lambda writer, rec, *a, **kw: seen.append((writer, dict(rec), a, kw)) or {"ok": True}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             t.agent._handle_referral_action("ref_approve", f"{y}|L2", "luka")
     finally:
         ra.referrals_mod.bank_referral = real
-    check("bank_referral gets X's hook_id, magnet_id and config_version on the record",
-          seen and seen[-1].get("magnet_ref") == {"hook_id": "H91", "magnet_id": "91",
-                                                  "config_version": "oc-test000001"})
+    x_ref = {"hook_id": "H91", "magnet_id": "91", "config_version": "oc-test000001"}
+    check("bank_referral gets X's hook_id, magnet_id and config_version as its magnet_ref keyword",
+          seen and seen[-1][3].get("magnet_ref") == x_ref and seen[-1][1].get("magnet_ref") == x_ref)
+    check_real_bank_referral(real, seen[-1] if seen else None)
     r = run(t, y, REF_CID, mout(text="Thanks Yara, on it. It'll be with you in the next few days."))
     st = state(t, y)
     check("Y's yes (referral campaign, enrollment ids): auto 'on it', magnet 91 registered",
@@ -886,6 +916,13 @@ def test_f16_15_magnet_yes_flag() -> None:
     check("magnet_yes true, the Magnet needed write fails: a draft, magnet_register_failed logged",
           r.get("decision") == "draft" and bool(logged(t, "magnet_register_failed"))
           and any(g.startswith("magnet not registered") for g in r.get("gate") or []))
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout("later", reason="yes to the magnet, a call next month"),
+            text="Sure, send it over. Let's talk next month.")
+    rec = state(t, L4).get("magnet") or {}
+    check(f"intent later + magnet_yes: registered, but a draft noting '{ra.MAGNET_ONLY_YES_NOTE}'",
+          r.get("decision") == "draft" and send_bodies(t) == [] and rec.get("id") == "90"
+          and ra.MAGNET_ONLY_YES_NOTE in (r.get("gate") or []))
 
 
 
