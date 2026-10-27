@@ -1,5 +1,5 @@
 """
-Tests for `tools/ingest/canary.py` — `is_e2e`/`is_canary` (F22). Fixtures
+Tests for `tools/ingest/canary.py`: `is_e2e`/`is_canary` (F22). Fixtures
 only, no network.
 
     python3 -m tools.ingest.test_canary

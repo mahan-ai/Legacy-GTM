@@ -534,7 +534,7 @@ def bank_referral(attio, rec: dict, *, campaign_id: str, campaign_name: str,
     from a thread that has one (W6's call site resolves it from the
     thread's own `magnet_ref` and passes it here; this module never reads
     S3 or a thread file itself), X's `hook_id`, `magnet_id` and
-    `config_version` are copied onto Y's freshly created enrollment —
+    `config_version` are copied onto Y's freshly created enrollment,
     never onto one that already existed (`existing`, above), since those
     three are DS-2's create-only Attio fields and an existing enrollment
     was created (with or without them) by whatever pushed it first. A

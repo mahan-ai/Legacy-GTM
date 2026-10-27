@@ -512,7 +512,7 @@ def parse_lenient(path: str = COPY_DOC) -> tuple[dict[str, CampaignSpec], dict[s
 
 def uses_per_lead_copy(spec: CampaignSpec) -> bool:
     """DS-3: True when `spec`'s tab-required vars are exactly the 4
-    per-lead variables (`PER_LEAD_TOKENS`) — a sales hook x magnet
+    per-lead variables (`PER_LEAD_TOKENS`), a sales hook x magnet
     campaign, never one of the research-driven rows above that fill
     `firstName`/`listing_name`/`outreach_hook` per pick. `campaign_
     reconcile.apply_actions` reads this on a fresh create to decide
@@ -522,7 +522,7 @@ def uses_per_lead_copy(spec: CampaignSpec) -> bool:
 
     `sales_send.uses_per_lead_copy(copy_required_vars)` (W4) answers the
     same question from a bare `required_vars` tuple, without importing
-    this module — the dispatch/review/preflight path takes it that way
+    this module. The dispatch/review/preflight path takes it that way
     so `tools/ingest/sales_send.py` stays Lambda-safe with no `copy_doc`
     import. The two must agree: test_copy_doc pins the set comparison
     identical between them."""

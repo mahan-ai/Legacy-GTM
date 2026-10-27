@@ -1819,7 +1819,7 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
                     # DS-7: a per-lead row (the 4 sales magnet campaigns,
                     # `subject_1`/`email_1`/`email_2`/`email_3`) cannot wait
                     # for WP13's later sender pass the way a normal content/
-                    # podcast create does — it has no WP13 step in this
+                    # podcast create does. It has no WP13 step in this
                     # loop, and the spec requires senders at create (§3.11:
                     # "senders = referrals.prod_senders(provider) at create
                     # (138 today)"). Lazy import: referrals imports this
@@ -2246,21 +2246,32 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
 
     `only` (DS-7, repeatable `--only NAME` on the CLI): when non-empty,
     every stage after the header read sees only the rows whose exact name
-    is in this set — a scoped run against a handful of rows (the 4 sales
-    magnet campaigns, say) without the full tab's actions, checks or
-    orphan sweep touching anything else. `run.rows` already reflects the
-    narrowing, so blank/excluded/archived counts in the report are the
-    scoped counts, not the whole-tab ones.
+    is in this set, a scoped run against a handful of rows (the 4 sales
+    magnet campaigns, say) without the full tab's actions, checks or apply
+    touching anything else. `run.rows` reflects the narrowing, so blank/
+    excluded/archived counts in the report are the scoped counts, not the
+    whole-tab ones. The orphan sweep is the one exception: it still reads
+    every OTHER row's own id straight off the full tab (`all_rows`, no
+    plan/apply on them) so a row this run never touched is never reported
+    as a stranger just because it sits outside `only`.
     """
     run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
     layout = resolve_layout(grid[0] if grid else [], required=required_fields(provider_name))
     run.id_letter = layout.letter(_id_field(provider_name))
-    run.rows, run.blanks = tab_rows(grid, provider_name=provider_name, layout=layout)
+    all_rows, run.blanks = tab_rows(grid, provider_name=provider_name, layout=layout)
+    run.rows = all_rows
     if only:
         wanted = set(only)
         run.rows = [r for r in run.rows if r.name in wanted]
     run.archived_ids = {r.campaign_id for r in run.rows
                         if r.status == STATUS_ARCHIVED and r.campaign_id}
+    # Every row's id already written on the tab, whole-tab (never scoped by
+    # `only`), plus every Archived row's id, whole-tab: the orphan sweep's
+    # floor. A row outside `only` is never planned or applied this run, but
+    # its already-recorded id (or its Archived status) still counts against
+    # `tab_ids` below, exactly as it would on an unscoped run.
+    whole_tab_ids = {r.campaign_id for r in all_rows if r.campaign_id} | {
+        r.campaign_id for r in all_rows if r.status == STATUS_ARCHIVED and r.campaign_id}
     channel_rows, run.excluded_rows = select_channel(run.rows, channel_for(provider_name))
     run.archived_rows = [{"row": r.row, "name": r.name, "id": r.campaign_id or None,
                           "status_raw": r.status_raw}
@@ -2318,7 +2329,8 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
                              provider_name=provider_name, incomplete=run.incomplete,
                              specs=specs, variant_policy=variant_policy,
                              id_letter=run.id_letter)
-    tab_ids = {a.effective_id for a in run.actions if a.effective_id} | run.archived_ids
+    tab_ids = ({a.effective_id for a in run.actions if a.effective_id}
+               | run.archived_ids | whole_tab_ids)
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
     run.archived_campaigns = sum(1 for v in workspace if v.id in run.archived_ids)
@@ -3547,7 +3559,7 @@ def selftest() -> bool:
           len(sl_run.rows) > len(only_run.rows), True)
     check("every stage still balances on the scoped run", only_run.ledger.balanced(), True)
 
-    print("\napply_actions (smartlead) — a per-lead copy row (DS-7, the 4 "
+    print("\napply_actions (smartlead): a per-lead copy row (DS-7, the 4 "
           "sales magnet campaigns) gets the live sender pool assigned at "
           "create, since it has no later WP13 sender pass the way a "
           "fresh content/podcast row does")

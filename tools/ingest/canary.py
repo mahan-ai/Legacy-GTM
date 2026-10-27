@@ -4,14 +4,14 @@ Canary identification (sales hook x magnet phase 1, F22; CONTEXT.md §3.1,
 `Nairon E2E Canary` company whose email matches the e2e seed-address shape.
 Every canary-only code path (`sales_campaigns canary-clean`, the
 `daily_review`/`batch_log` exclusions, the preflight exemptions) checks
-`is_canary`, never `is_e2e` alone — an e2e-shaped address could in theory
+`is_canary`, never `is_e2e` alone. An e2e-shaped address could in theory
 exist at a real company (a typo, a copy-paste), and that is still a real
 send target, never to be swept up by a canary-only cleanup.
 
 This module has its own copy of the address shape and merges BEFORE W4's
 `tools/ingest/sales_send.py` (CONTEXT.md §4.2: "its first commit, merged
 before W4"), so `sales_send` imports `E2E_ADDRESS_RE`/`is_e2e` from here
-rather than this module ever importing anything from `sales_send` — no
+rather than this module ever importing anything from `sales_send`. No
 cycle, and no dependency on a module that doesn't exist yet. stdlib only,
 relative imports only (Lambda-safe): both Lambdas import this.
 
@@ -45,7 +45,7 @@ def is_canary(email: str | None, company_name: str | None) -> bool:
     """True only when BOTH hold: the email is an e2e seed, and the company
     is exactly `CANARY_COMPANY_NAME` (case-sensitive: this is a fixed
     Attio company record's name, never a loose match). Either alone is
-    not enough — a real person's address is never swept into a canary-only
+    not enough. A real person's address is never swept into a canary-only
     cleanup just because it happens to look like a seed, and an e2e-shaped
     address at a real company (never created by this loop, but not this
     function's job to assume) is not waved through as a canary either."""
@@ -53,8 +53,8 @@ def is_canary(email: str | None, company_name: str | None) -> bool:
 
 
 def selftest() -> list[str]:
-    """Fixtures only, no network. Returns the list of failure strings (empty
-    = all passed) — the `tools.test_all` discovery pattern this repo's
+    """Fixtures only, no network. Returns the list of failure strings, empty
+    when all passed, the `tools.test_all` discovery pattern this repo's
     `--selftest` modules (chase.py, dev_relay.py) share."""
     failures: list[str] = []
 

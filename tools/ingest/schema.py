@@ -243,7 +243,7 @@ DESIRED: dict[str, list[dict]] = {
         # DS-2 (sales hook x magnet phase 1, CONTEXT.md §3.10, F13): three
         # create-only text attributes for the per-lead sales path. Written
         # once, at push time (`sales_send.enrollment_values`, W4), and never
-        # updated after — not even by `set-magnet` (CONTEXT.md §3.14), which
+        # updated after, not even by `set-magnet` (CONTEXT.md §3.14), which
         # rewrites a person's send_vars but leaves an already-created
         # enrollment's ids alone except through its own documented "after
         # dispatch" branch. A referral enrollment banked out of a magnet

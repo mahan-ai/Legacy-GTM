@@ -1,5 +1,5 @@
 """
-tools/ingest/sales_campaigns.py — operator CLI for the 4 production sales
+tools/ingest/sales_campaigns.py: operator CLI for the 4 production sales
 hook x magnet Smartlead campaigns and their dev twins (DS-8; CONTEXT.md
 §3.11, §3.14 "Campaigns, activation, repair").
 
@@ -7,7 +7,7 @@ Dry by default. Every subcommand that could write anything to a live
 system takes `--apply`; without it, every subcommand prints what it would
 do and touches nothing. stdlib + relative imports only at module level
 (this ships in the Lambda zip): `tools.planner` (sheet writes for `rows`/
-`status`) and W4's `tools/ingest/sales_send.py` (built in parallel — this
+`status`) and W4's `tools/ingest/sales_send.py` (built in parallel, this
 module calls `readback_lead` and its per-lead parsing, when present) are
 imported lazily, inside the functions that need them, never at the top.
 Where `sales_send` isn't available yet, a documented local fallback keeps
@@ -58,7 +58,7 @@ DEV_READBACK_CHECK_CAMPAIGN = "dev-e2e/sales/readback-check"
 DEV_CAMPAIGN_NAMES: tuple[str, ...] = (
     DEV_MAGNET_CAMPAIGN, DEV_UNPUSH_CHECK_CAMPAIGN, DEV_READBACK_CHECK_CAMPAIGN)
 
-# The 5 legacy email sales campaigns `rows` copies persona/Department/
+# The 4 legacy email sales campaigns `rows` copies persona/Department/
 # Share %/Employee_range/sub-niche from, one donor per level (CONTEXT.md
 # §3.14 "rows"; L1 has no slow-listing row, only intro).
 SHARE_DONOR_BY_LEVEL: dict[str, str] = {
@@ -67,6 +67,19 @@ SHARE_DONOR_BY_LEVEL: dict[str, str] = {
     "L2": "sales/Leasing/L2/Manager/11-250/slow-listing",
     "L1": "sales/Leasing/L1/Agent/11-250/intro",
 }
+# The 5 legacy email sales rows `status --archive-legacy` sets Archived and
+# `inspect --legacy` lists (CONTEXT.md §3.14 "status"/"inspect", the PRD's
+# "the 5 legacy email sales rows go to Archived"). One more than
+# SHARE_DONOR_BY_LEVEL above: L4 has TWO legacy rows (slow-listing is the
+# Share % donor; listing-named has no donor role at all, but it is still a
+# live email sales row that must retire with its siblings).
+LEGACY_ARCHIVE_NAMES: tuple[str, ...] = (
+    "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "sales/Leasing/L3/Head/11-250/slow-listing",
+    "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "sales/Leasing/L1/Agent/11-250/intro",
+)
 FALLBACK_BY_LEVEL: dict[str, str] = {
     "L4": "content/Leasing/L4/C-suite/11-250/advice",
     "L3": "podcast/Leasing/L3/Head/11-250/guest-invite",
@@ -80,7 +93,7 @@ REQUIRED_VARS: tuple[str, ...] = copy_doc.PER_LEAD_TOKENS  # ("subject_1","email
 
 # The header row this module reads/writes on the Campaigns tab, by logical
 # name (mirrors `tools/planner/sheet.py`'s CAMPAIGN_HEADERS literally, kept
-# as its own copy here rather than importing tools.planner at module level —
+# as its own copy here rather than importing tools.planner at module level,
 # see the module docstring).
 HEADER_TEXT: dict[str, str] = {
     "name": "name", "status": "Status", "approach": "Approach", "use_case": "copy-angle",
@@ -93,7 +106,7 @@ HEADER_TEXT: dict[str, str] = {
 COPIED_FIELDS: tuple[str, ...] = ("persona", "department", "share", "employee_range", "sub_niche")
 
 # The diff-vs baseline `inspect` reports against (CONTEXT.md §3.14's exact
-# phrase "diff vs 4086413" — the legacy L4 C-suite slow-listing campaign,
+# phrase "diff vs 4086413", the legacy L4 C-suite slow-listing campaign,
 # whose pool is the live production fleet).
 BASELINE_SENDER_CAMPAIGN_ID = "4086413"
 
@@ -101,7 +114,7 @@ BASELINE_SENDER_CAMPAIGN_ID = "4086413"
 # -------------------------------------------------------------- header/grid
 
 def _norm_header(text) -> str:
-    """Lowercase/trimmed, spaces-underscores-hyphens equivalent — the same
+    """Lowercase/trimmed, spaces-underscores-hyphens equivalent, the same
     rule `tools/planner/sheet.py:_norm_header` uses, copied rather than
     imported (module-level tools.planner import is never allowed here)."""
     import re
@@ -112,7 +125,7 @@ def header_index(header_row: list) -> dict[str, int]:
     """`{logical_name: 0-based column index}` for every name in HEADER_TEXT
     that is present on `header_row`. Silently omits one that's missing
     (callers that need it raise their own clear error); a name that
-    appears twice raises — ambiguous, never guessed."""
+    appears twice raises, ambiguous, never guessed."""
     wanted = {_norm_header(v): k for k, v in HEADER_TEXT.items()}
     seen: dict[str, list[int]] = {}
     for i, cell in enumerate(header_row or []):
@@ -159,7 +172,7 @@ def build_new_rows(grid: list[list]) -> tuple[list[dict[str, str]], list[str]]:
     `channel` "Email", and `Fallback` the level's content/podcast row.
 
     `refused` lists any of the 4 target names that already exist on the
-    tab — when non-empty, the caller must append NOTHING (a partial
+    tab, when non-empty, the caller must append NOTHING (a partial
     append would silently duplicate work on the next run)."""
     if not grid:
         return [], list(PROD_CAMPAIGN_NAMES)
@@ -203,7 +216,7 @@ def build_new_rows(grid: list[list]) -> tuple[list[dict[str, str]], list[str]]:
 
 def render_row_values(row: dict[str, str], header_row: list) -> list[str]:
     """`row` (a `{logical_name: value}` dict from `build_new_rows`) as a
-    plain value list in `header_row`'s column order — blank for any
+    plain value list in `header_row`'s column order. Blank for any
     column this module has no opinion on (Smartlead id included: left for
     `campaign_reconcile --only` to fill on create)."""
     idx = header_index(header_row)
@@ -252,7 +265,7 @@ def cmd_rows(args) -> int:
 
 def status_updates(grid: list[list], *, to: str, archive_legacy: bool) -> list[tuple[int, int, str]]:
     """PURE: `[(1-based row number, 0-based column index, new value), ...]`
-    — the 4 magnet rows' Status -> `to`, plus (with `archive_legacy`) the
+    the 4 magnet rows' Status -> `to`, plus (with `archive_legacy`) the
     5 legacy sales rows' Status -> "Archived". One write per row changed;
     a row already at the target value is left out (no-op writes never
     happen)."""
@@ -261,7 +274,7 @@ def status_updates(grid: list[list], *, to: str, archive_legacy: bool) -> list[t
     idx = header_index(grid[0])
     if "name" not in idx or "status" not in idx:
         raise ValueError("Campaigns tab: missing 'name' or 'Status' header")
-    legacy_names = set(SHARE_DONOR_BY_LEVEL.values())
+    legacy_names = set(LEGACY_ARCHIVE_NAMES)
     updates: list[tuple[int, int, str]] = []
     for row_num, row in enumerate(grid[1:], start=2):
         name = _cell(row, idx, "name").strip()
@@ -393,7 +406,7 @@ def _inspect_lead(provider, email: str, ids_by_name: dict[str, str]) -> None:
 def dev_campaign_configs(sender: str) -> dict[str, dict]:
     """PURE: the 3 dev campaigns' create configs (CONTEXT.md §3.11 "Dev").
     24/7 Etc/GMT, gap 3, 50/day; one step for render-check/unpush-check/
-    readback-check-less variants are NOT built here — this is only the
+    readback-check-less variants are NOT built here, this is only the
     3-step magnet twin plus its two never/always siblings, all sharing one
     schedule/settings shape."""
     schedule = {"timezone": "Etc/GMT", "days_of_the_week": [0, 1, 2, 3, 4, 5, 6],
@@ -416,7 +429,7 @@ def dev_campaign_configs(sender: str) -> dict[str, dict]:
 
 def cmd_campaigns(args) -> int:
     if args.env != "dev":
-        print("REFUSED: campaigns --env prod is not a thing — prod rows go through "
+        print("REFUSED: campaigns --env prod is not a thing, prod rows go through "
               "'sales_campaigns rows' then 'campaign_reconcile --only NAME --apply'",
               file=sys.stderr)
         return 2
@@ -442,7 +455,7 @@ def cmd_campaigns(args) -> int:
 def per_lead_vars(review_email_text: str, send_vars: dict) -> dict:
     """The 4 custom_variables for a per-lead push: `subject_1`/`email_1`
     from the parsed, APPROVED `review_email` text (never re-derived from
-    send_vars, which may be stale once Luka edits the draft — CONTEXT.md
+    send_vars, which may be stale once Luka edits the draft. CONTEXT.md
     §3.9/§3.14), `email_2`/`email_3` from `send_vars` (code-filled, never
     hand-edited). Prefers W4's `sales_send.per_lead_vars` when that module
     is importable; this is the documented local fallback otherwise, and
@@ -492,7 +505,7 @@ def parse_review_email_fallback(text: str):
 
 def build_render_test_payload(*, to_addr: str, first_name: str, last_name: str,
                               company_name: str, review_email_text: str, send_vars: dict) -> dict:
-    """PURE: the `add_lead` payload `render-test` pushes — only email and
+    """PURE: the `add_lead` payload `render-test` pushes. Only email and
     names swapped for the seed address (CONTEXT.md §3.14 "render-test").
     `custom_fields` is intentionally left for `smartlead.lead_body` to
     build (never built here), so the HTML conversion happens in the one
@@ -615,7 +628,7 @@ def readback_all_equal(rows: list[ReadbackRow], *, not_pushed: int, unpushed: in
     """CONTEXT.md §3.14's definition, verbatim: at least one lead line,
     every line equal (no paused field and every required var equal), and
     the last three counts 0. `not_pushed` deliberately does not gate this
-    — a rejected/held pick is expected and reported separately."""
+    a rejected/held pick is expected and reported separately."""
     if not rows:
         return False
     if unpushed or enrolled_not_in_smartlead or in_smartlead_not_in_report:
@@ -632,7 +645,7 @@ def find_dispatch_reports(batch: str, runs_dir: str | None = None) -> list[str]:
     (not built yet in this worktree): every `*-<batch>-dispatch*.json` in
     `runs_dir` whose JSON has `applied: true` at the top level, sorted by
     `started`. Excludes `-dry`/`-dry-check` stems. Once `report.py` gains
-    `all`/`newest`, this is the one place to swap the glob for that call —
+    `all`/`newest`, this is the one place to swap the glob for that call,
     every other function here takes the resulting list of dicts, not a
     path, so the swap is local to this function."""
     runs_dir = runs_dir or _runs_dir()
@@ -655,7 +668,7 @@ def find_dispatch_reports(batch: str, runs_dir: str | None = None) -> list[str]:
 
 def per_lead_sends_for_batch(batch: str, runs_dir: str | None = None) -> list[dict]:
     """The union of every applied dispatch report's `report.per_lead.sends`
-    for `batch`, deduped by `record_id` (the newest report's entry wins —
+    for `batch`, deduped by `record_id` (the newest report's entry wins,
     reports are read oldest to newest, so a later dict.update overwrites)."""
     by_record: dict[str, dict] = {}
     for path in find_dispatch_reports(batch, runs_dir):
@@ -829,7 +842,7 @@ def activate_guard(*, campaign_id: str, campaign_exists: bool, is_magnet_name: b
         return False, f"REFUSED: READBACK not all equal for batch(es) {', '.join(sorted(not_equal))}"
     if not has_approved_magnet_dispatch:
         return False, ("REFUSED: no applied dispatch report (non-e2e batch) has sent into a "
-                       "magnet campaign yet — activate only after Luka's first approved magnet dispatch")
+                       "magnet campaign yet. Activate only after Luka's first approved magnet dispatch")
     if lead_count == 0:
         return True, "skipped: 0 leads (Smartlead refuses an empty start)"
     return True, "ok"
@@ -1016,7 +1029,7 @@ class _FakeSheet:
     @staticmethod
     def _parse_a1(a1: str):
         """`(col1_idx, row1, col2_idx_or_None, row2_or_None)`, 0-based
-        columns, 1-based rows — `None`s mean "a single cell", not a range,
+        columns, 1-based rows. `None`s mean "a single cell", not a range,
         which is the one ambiguity a bare `:`-less A1 address has."""
         import re
         m = re.match(r".*!([A-Z]+)(\d+)(?::([A-Z]*)(\d*))?$", a1)
@@ -1062,7 +1075,7 @@ class _FakeSheet:
 
 class _FakeProvider:
     """A tiny stand-in for SmartleadProvider, enough for inspect/readback/
-    unpush/activate selftest coverage — never a network call."""
+    unpush/activate selftest coverage, never a network call."""
 
     def __init__(self):
         from .provider import Campaign, Schedule, Step, Variant

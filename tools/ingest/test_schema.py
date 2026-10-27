@@ -703,7 +703,7 @@ def test_apply_creates_everything_when_all_missing() -> None:
 #
 # DS-2 (sales hook x magnet phase 1, 2026-10-26) adds three more, same
 # create-only posture: `hook_id`, `magnet_id`, `config_version` (text, no
-# options) — CONTEXT.md §3.10.
+# options). CONTEXT.md §3.10.
 
 def test_campaign_enrollments_desired_shape() -> None:
     fields = {f["api_slug"]: f for f in schema.DESIRED["campaign_enrollments"]}

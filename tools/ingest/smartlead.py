@@ -124,7 +124,7 @@ PROMOTED_FIELDS = {"website": ("website", "company_domain", "domain"),
                    "phone_number": ("phone_number", "phone")}
 
 # DS-4 (sales hook x magnet phase 1, F14/F15): the 3 per-lead body
-# variables `lead_body` HTML-converts on the way out — `subject_1` stays
+# variables `lead_body` HTML-converts on the way out. `subject_1` stays
 # raw (a subject line, never rendered as HTML). This is the ONE place HTML
 # conversion happens for the sales per-lead path; `referrals.to_field`'s
 # `'html'` branch delegates to `html_field` below rather than keeping its
@@ -862,6 +862,24 @@ def _lead_id_from_response(obj):
     return str(lid) if lid is not None else None
 
 
+def _lead_status_for_campaign(row: dict, cid) -> str | None:
+    """A row off `GET /campaigns/{id}/leads` (a per-campaign list, one row
+    per lead already scoped to `cid`) or, defensively, a row off the
+    per-email `campaign_lead_map` shape `_campaign_ids_from_lead` already
+    walks: this campaign's own status for that lead, upper-cased, or
+    `None` when it carries none at all. Never guesses a status from
+    another campaign's entry on the same lead."""
+    if not isinstance(row, dict):
+        return None
+    for entry in row.get("campaign_lead_map") or []:
+        if isinstance(entry, dict) and str(entry.get("campaign_id")) == str(cid):
+            status = entry.get("status")
+            if status:
+                return str(status).upper()
+    status = row.get("status") or row.get("lead_status")
+    return str(status).upper() if status else None
+
+
 def _custom_fields_landed(obj) -> int | None:
     """PURE: how many `custom_fields` keys are actually on a lead's
     read-back row out of `GET /leads/?email=`, or `None` when the row
@@ -1221,6 +1239,41 @@ class SmartleadProvider:
                 break
             offset += limit
         return out
+
+    def lead_status_counts(self, cid) -> dict[str, int]:
+        """`GET /campaigns/{id}/leads`, offset/limit paged the same way
+        `campaigns()`/`accounts()` are: `{STATUS: n}` over every lead on
+        this one campaign (CONTEXT.md §3.14 "inspect --legacy", "legacy
+        lead status counts"). This is a read, never gated on `dry_run`
+        (the same rule `campaign()` follows), so `inspect` can always
+        print it; only a missing `api_key` short-circuits to `{}`, the
+        same empty-dict-on-no-key shape every other list method here
+        returns. Mirrors the hand count the 2026-10-25 pause run recorded
+        (`tools/ingest/runs/2026-10-25-pause-old-sales.json`'s
+        `status_before`: `INPROGRESS`/`COMPLETED`/`BLOCKED`/`PAUSED`),
+        upper-cased, defensive about which shape a lead row's own status
+        lives on (`_lead_status_for_campaign`)."""
+        if not self.api_key:
+            return {}
+        counts: dict[str, int] = {}
+        limit = 100
+        offset = 0
+        seen: set[int] = set()
+        while True:
+            if offset in seen:
+                break
+            seen.add(offset)
+            resp = self._request("GET", f"/campaigns/{cid}/leads",
+                                 params={"limit": limit, "offset": offset})
+            rows = resp if isinstance(resp, list) else ((resp or {}).get("data") or [])
+            for row in rows:
+                status = _lead_status_for_campaign(row, cid)
+                if status:
+                    counts[status] = counts.get(status, 0) + 1
+            if not rows or len(rows) < limit:
+                break
+            offset += limit
+        return counts
 
     def create_campaign(self, name: str, config: dict) -> Campaign:
         """The five-call sequence, each step read back and compared to what
@@ -1612,10 +1665,10 @@ class SmartleadProvider:
 
     def delete_lead(self, cid, email: str) -> bool:
         """DS-8 (`sales_campaigns unpush`): remove a lead from a campaign
-        outright — the no-`--fix` branch (the enrollment is then set
+        outright. The no-`--fix` branch (the enrollment is then set
         `Never sent` with an ended_date by the caller) and the first half
         of the `--fix` repair (delete, then `add_lead` the corrected
-        payload — Smartlead v1 has no documented in-place edit of a
+        payload. Smartlead v1 has no documented in-place edit of a
         lead's custom fields, so a repair is a clean delete + re-add,
         never a partial PATCH that could leave stale and fresh fields
         mixed). Same dry/no-key/not-found shape as `pause_lead`/
@@ -1629,7 +1682,7 @@ class SmartleadProvider:
         return True
 
     def resume_lead(self, cid, email: str) -> bool:
-        """DS-4: the pair to `pause_lead` — `unpush --fix --resume` (W5's
+        """DS-4: the pair to `pause_lead`. `unpush --fix --resume` (W5's
         `sales_campaigns.py`) calls this after a lead a bad read-back
         paused (`push:readback_paused`) has had its 4 custom fields
         rewritten and re-verified, to put it back in the sequence. Same

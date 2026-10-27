@@ -1,5 +1,5 @@
 """
-tools/test_all.py — TEST-0 (sales hook x magnet phase 1, F21.5): one
+tools/test_all.py: TEST-0 (sales hook x magnet phase 1, F21.5). One
 command that discovers and runs every test suite in this repo the way
 CONTEXT.md §6.2 lists them, sandboxes each one (no network, a clean
 environment), checks every failure against the BASE-0 suite pin
@@ -18,12 +18,12 @@ here can reach the network, even by accident. At most 6 run at once.
 
 Suite pin (`tools/test_known_failures.json`): `{base_sha, made_at, mode,
 note, known: [{suite, label, kind?}]}`. A suite's failing labels are
-parsed from its own printed output (4 formats seen at base — see
+parsed from its own printed output (4 formats seen at base, see
 `parse_fail_labels`'s docstring) or, for a crash (non-zero exit with a
 traceback and no label), from the last exception line with temp paths
 normalised to `<tmp>`. Every pinned label prints as KNOWN. Any OTHER
-failing label — a new label inside an already-pinned module counts as
-new — fails the run, and so does a non-zero exit this module cannot
+failing label (a new label inside an already-pinned module counts as
+new) fails the run, and so does a non-zero exit this module cannot
 explain with any pinned label, and so does a pinned label that no longer
 prints at all ("pin stale": the pin needs updating, this run can't do
 that for you).
@@ -53,7 +53,7 @@ SUBPROCESS_TIMEOUT_S = 240
 
 # The §6.2 "--selftest" module list, run as `python3 -m tools.ingest.<m> --selftest`.
 # A module not present yet (magnet_list/magnet_context, pre-merge) is simply
-# skipped — never reported as a failure for not existing.
+# skipped, never reported as a failure for not existing.
 SELFTEST_MODULES: tuple[str, ...] = (
     "reply_agent", "events", "chase", "referrals", "cal", "lead_lists", "dev_relay",
     "pointer", "inbox_check", "campaign_reconcile", "sweep_completed", "bookings", "jev",
@@ -83,12 +83,12 @@ def discover_module_suites() -> list[Suite]:
     """Every `tools/**/test_*.py`, run as `python3 -m <dotted.path>`.
     `tools.linkedin.test_dry_day` needs `--selftest` (CONTEXT.md §6.2's own
     note: without it, this is not a failure, it just doesn't run the
-    suite — so test_all passes the flag rather than treating the bare
+    suite, so test_all passes the flag rather than treating the bare
     invocation's refusal as a crash).
 
     `tools/test_all.py` itself is named `test_all.py` and sits directly
     under `tools/`, so the bare glob below would match and "discover"
-    this very module as a suite of itself — spawning `python3 -m
+    this very module as a suite of itself, spawning `python3 -m
     tools.test_all` as a child, which discovers and spawns itself again,
     without end. It is excluded by module name, never by path shape, so
     a future `tools/test_all_something.py` is still found normally."""
@@ -108,7 +108,7 @@ def discover_module_suites() -> list[Suite]:
 
 def discover_script_suites() -> list[Suite]:
     """`context/process/workflows/batch/test_*.py` and `batch-cursor/test_*.py`,
-    run as scripts (`PYTHONPATH=.`, never `-m` — CONTEXT.md §6.1: these
+    run as scripts (`PYTHONPATH=.`, never `-m`. CONTEXT.md §6.1: these
     read `PLAN_LOCK_PATH`/`DISPATCH_LOCK_PATH` only inside their own
     `main()`, and under `-m` or pytest those aren't set)."""
     suites = []
@@ -123,7 +123,7 @@ def discover_script_suites() -> list[Suite]:
 
 def discover_bash_suites() -> list[Suite]:
     """`tools/linkedin/deploy/test_deploy.sh` and any `tools/ingest/deploy/
-    test_*.sh` (empty glob until those land — never an error)."""
+    test_*.sh` (empty glob until those land, never an error)."""
     suites = []
     paths = [os.path.join(REPO_ROOT, "tools/linkedin/deploy/test_deploy.sh")]
     paths += sorted(glob.glob(os.path.join(REPO_ROOT, "tools/ingest/deploy/test_*.sh")))
@@ -163,7 +163,7 @@ def discover_suites() -> list[Suite]:
     # discover and spawn itself (the fork-bomb this once was). A second,
     # independent guard beside the name check in discover_module_suites.
     assert all(s.name != "tools.test_all" for s in suites), \
-        "tools.test_all discovered itself as a suite — this would spawn itself forever"
+        "tools.test_all discovered itself as a suite, this would spawn itself forever"
     return suites
 
 
@@ -225,20 +225,20 @@ def parse_fail_labels(output: str) -> list[str]:
     """The 3 non-crash formats, in one pass over `output`'s lines:
 
     1. `- <label>` lines following a bare `N FAILURE(S)` header (canary.py,
-       sales_campaigns.py's own CLI style) — the header tolerates trailing
+       sales_campaigns.py's own CLI style). The header tolerates trailing
        prose after `FAILURE(S)` (`tools.planner.test_planner`'s own final
        header reads "1 FAILURE(S) surfaced directly in test_planner.py:").
     2. `  - <label>` lines following a bare `N FAILED` header
        (test_review.py/test_smartlead.py/test_copy_doc.py's style: `check()`
        collects into `FAILURES`, `main()` prints the count then one `  - `
-       line per entry — each entry may itself hold embedded `got`/`want`
+       line per entry. Each entry may itself hold embedded `got`/`want`
        continuation lines, which are never mistaken for a new label since
        they don't start with `-`).
     3. `  - <label>` following `FAIL: N check(s) failed ...`
        (tools/linkedin/test_daily.py's family).
     4. Standalone `FAIL <label>` lines with NO grouping header at all
        (campaign_reconcile.py's inline `check()`, printed to stderr one
-       line per failing check, no summary block) — matched everywhere in
+       line per failing check, no summary block), matched everywhere in
        the output, not just after a header, but never matching format 3's
        `FAIL:` header line itself (the word boundary after `FAIL` requires
        whitespace, not a colon). Collected separately from the headered
@@ -249,8 +249,8 @@ def parse_fail_labels(output: str) -> list[str]:
     `test_channels()` as one of its steps, printing that sub-test's own
     complete "N FAILURE(S)" / "- label" block verbatim) then prints its OWN
     final header afterward ("N FAILURE(S) surfaced directly in <module>.
-    py:"). Only the LAST headered block in the output is kept — each new
-    header replaces whatever bullets were collected under a previous one —
+    py:"). Only the LAST headered block in the output is kept. Each new
+    header replaces whatever bullets were collected under a previous one,
     so the nested sub-test's echoed bullet never leaks into the enclosing
     suite's own label set; `tools.planner.test_channels`, run as its own
     separate suite, is where that bullet is correctly pinned instead.
@@ -287,7 +287,7 @@ def parse_fail_labels(output: str) -> list[str]:
 
 def crash_label(output: str) -> str | None:
     """The last non-blank line of `output`, temp paths normalised to
-    `<tmp>`, when `output` holds a Python traceback — else `None`."""
+    `<tmp>`, when `output` holds a Python traceback, else `None`."""
     if "Traceback (most recent call last):" not in output:
         return None
     lines = [ln for ln in output.splitlines() if ln.strip()]
@@ -349,7 +349,7 @@ def pin_stale_entries(pin_index: dict[str, set[str]], verdicts: list[SuiteVerdic
                       ran_suite_names: set[str]) -> list[tuple[str, str]]:
     """Pinned `(suite, label)` pairs never seen as KNOWN in this run, for a
     suite that DID run. A pinned entry whose suite wasn't run at all this
-    time (an untouched `--fast` skip) is never "stale" — it was simply not
+    time (an untouched `--fast` skip) is never "stale". It was simply not
     checked."""
     seen_known = {(v.name, label) for v in verdicts for label in v.known}
     stale = []
@@ -448,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"pin stale: {suite}: {label!r} is pinned but no longer prints", file=sys.stderr)
     for v in verdicts:
         if v.crashed_unexplained and not v.passed:
-            print(f"UNEXPLAINED: {v.name} exited {v.returncode} — {v.crashed_unexplained}",
+            print(f"UNEXPLAINED: {v.name} exited {v.returncode}: {v.crashed_unexplained}",
                  file=sys.stderr)
 
     passed = sum(1 for v in verdicts if v.passed and not v.known)
