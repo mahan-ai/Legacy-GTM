@@ -1,6 +1,8 @@
 criterion	ds	tag	door	recheck	expect
 F1.1	DS1	repeat	-	git fetch -q origin && git log origin/main --format='%h %cI %s' -- tools/ingest/call_prep.py | tail -1 && git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/base-sha.txt	^[0-9a-f]{7,40} 20\d\d-\d\d-\d\dT
-F1.2	DS1	recorded	-	-	-
+F1.2a	DS1	repeat	-	aws lambda get-function --function-name gtm-ingest --query Code.Location --output text | xargs curl -s -o /tmp/ingest.zip && rm -rf /tmp/z && unzip -q /tmp/ingest.zip -d /tmp/z && diff -rq /tmp/z/ingest tools/ingest -x '*.pyc' -x __pycache__ -x runs -x fixtures -x 'test_*'	\A(?:(?!\bdiffer\b)[\s\S])*\Z
+F1.2b	DS1	recorded	-	-	-
+F1.2c	DS1	repeat	-	git diff --name-only main origin/main -- tools/ingest tools/observe.py tools/finder context/reply-agent | grep -v -e /runs/ -e /fixtures/	^(?=[\s\S]*tools/ingest/dispatch\.py)(?=[\s\S]*tools/ingest/icp\.json)(?=[\s\S]*tools/ingest/qualify\.py)(?=[\s\S]*tools/ingest/report\.py)(?=[\s\S]*tools/ingest/size_rule\.py)(?=[\s\S]*tools/observe\.py)(?=[\s\S]*tools/finder/config\.json)
 F1.3	DS1	repeat	-	ls -l $HOME/gtm-hub-rollback/BASE-0/*.zip 2>/dev/null | wc -l; aws s3 ls s3://${INGEST_BUCKET:-gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text)}/rollback/BASE-0/ | wc -l; git ls-tree -r --name-only origin/main loops/sales-hook-magnet | grep -c '\.zip$'	^\s*2\s*$
 F1.4	DS1	repeat	-	git fetch -q origin && git show origin/main:context/process/workflows/batch/archived-batches.json | python3 -c "import json,sys;d=json.load(sys.stdin);print(sorted(k for k in d if k.startswith('cursor-oct23a')))"	\['cursor-oct23a-b1', 'cursor-oct23a-b2', 'cursor-oct23a-b3', 'cursor-oct23a-b4'\]
 F1.5	DS4	repeat	-	DRY_ONLY=1 context/process/workflows/batch/dispatch.sh 2026-10-06 cursor-oct23a-b1; echo ---; python3 context/process/workflows/batch/reject_drafts.py 2026-10-06 cursor-oct23a-b1 cursor-oct23a-b2 cursor-oct23a-b3 cursor-oct23a-b4	REFUSED: cursor-oct23a-b1 is archived
@@ -31,11 +33,11 @@ F3.11	DS2	repeat	-	python3 -m tools.ingest.test_outreach_copy	all outreach_copy 
 F4.1	DS3	repeat	-	env -i PATH="$PATH" HOME="$HOME" python3 -m tools.ingest.outreach_copy show --level L4	H9\d
 F4.2	DS2	repeat	-	python3 -c "import sys, tools.ingest.outreach_copy; print(sorted(m for m in sys.modules if m.startswith(('tools.planner','tools.research'))))"	^\[\]$
 F4.3	DS2	repeat	-	test -s context/strategy/outreach-copy-contract.md && grep -c -i -E 'never (edit|read).*(yaml|sheet)' context/strategy/outreach-copy-contract.md	^[2-9]\d*$
-F4.4	DS6	repeat	-	grep -rl 1wXhVf7y .cursor/agents context/process/workflows tools/research/runs/*/prompts 2>/dev/null	^$
+F4.4	DS6	repeat	-	grep -rl 1wXhVf7y .cursor/agents context/process/workflows tools/research/runs/*/prompts 2>/dev/null	\A\s*\Z
 F5.1	DS3	repeat	-	python3 -m tools.ingest.outreach_copy check --s3; echo exit=$?	outreach copy: FRESH oc-[\s\S]*s3 dev: match[\s\S]*s3 prod: match[\s\S]*exit=0
-F5.2	DS3	repeat	-	python3 -m tools.ingest.outreach_copy check; echo exit=$?	FRESH|STALE
+F5.2	DS3	repeat	-	python3 -m tools.ingest.outreach_copy check; echo exit=$?	\bSTALE\b
 F5.3	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
-F5.4	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_batch.py | tail -1; python3 context/process/workflows/batch-cursor/test_round.py | tail -1	passed
+F5.4	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_batch.py | tail -1; python3 context/process/workflows/batch-cursor/test_round.py | tail -1	\b(pass|ok|passed)\b
 F5.5	DS2	repeat	-	python3 -m tools.ingest.test_outreach_copy	all outreach_copy tests passed
 F5.6	DS2	repeat	-	python3 -m tools.ingest.test_outreach_copy_cli	all outreach_copy_cli tests passed
 F6.1	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
@@ -44,35 +46,35 @@ F6.3	DS7	repeat	D9	wc -l < tools/planner/runs/${PD:-$T}-$B2-find.txt	^\d+$
 F6.4	DS7	repeat	D9	python3 -c "import json; d=json.load(open('tools/planner/runs/${PD:-$T}-$B2-final-plan.json')); print(len(d.get('picks', [])))"	^\d+$
 F6.5	DS4	recorded	-	-	-
 F6.6	DS2	withdrawn	-	-	-
-F6.7	DS2	repeat	-	python3 -m tools.ingest.test_preflight	pass|ok|all.*passed
+F6.7	DS2	repeat	-	python3 -m tools.ingest.test_preflight	\b(pass|ok|passed)\b
 F6.8	DS2	repeat	D9	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
 F6.9	DS2	repeat	D9	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
 F7.1	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py; python3 -m tools.planner.test_pairs; echo exit=$?	exit=0
 F7.2	DS3	repeat	-	python3 -m tools.ingest.outreach_copy check	coverage: L4 ok · L3 ok · L2 ok · L1 ok
-F7.3	DS2	repeat	-	python3 -m tools.planner.test_pairs	pass|ok|passed
+F7.3	DS2	repeat	-	python3 -m tools.planner.test_pairs	\b(pass|ok|passed)\b
 F8.1	DS2	repeat	-	python3 -m tools.planner.test_pairs; echo exit=$?	exit=0
 F8.2	DS2	repeat	-	python3 -m tools.planner.test_pairs; echo exit=$?	exit=0
 F8.3	DS6	repeat	D9	PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch $B1	Hook \| Magnet \| L4 \| L3 \| L2 \| L1 \| Total
 F8.4	DS2	repeat	-	python3 -m tools.planner.test_pairs; python3 -m tools.ingest.test_sales_dispatch; python3 -m tools.ingest.test_sales_chain	sales chain: 9 checks passed
-F8.5	DS2	repeat	-	python3 -m tools.planner.test_pairs	pass|ok|passed
+F8.5	DS2	repeat	-	python3 -m tools.planner.test_pairs	\b(pass|ok|passed)\b
 F8.6	DS2	repeat	-	python3 -m tools.planner.test_planner 2>&1 | tail -4; python3 -m tools.planner.test_channels 2>&1 | grep FAIL	the row names are the approved copy sections, one to one
-F8.7	DS2	repeat	-	python3 -m tools.planner.test_pairs	pass|ok|passed
+F8.7	DS2	repeat	-	python3 -m tools.planner.test_pairs	\b(pass|ok|passed)\b
 F8.8	DS2	repeat	-	python3 -m tools.research.test_email1	all email1 tests passed
-F9.1	DS2	repeat	D9	python3 -m tools.planner.test_planner	OK|passed
+F9.1	DS2	repeat	D9	python3 -m tools.planner.test_planner	\b(OK|passed)\b
 F9.2	DS6	repeat	D9	PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch $B1	Email 1 rules: 0 hits
 F9.3	DS6	repeat	D9	PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch $B1	Email 1 rules: 0 hits
-F9.4	DS2	repeat	-	python3 -m tools.research.test_listings	all.*tests passed|pass
-F9.5	DS2	repeat	-	grep -n -E 'UNDER 70|70\+|30-69|30 to 69' .cursor/agents/batch-listings.md context/process/workflows/batch/batch-to-review-v5.js tools/research/listings.py	^$
+F9.4	DS2	repeat	-	python3 -m tools.research.test_listings	all.*tests passed
+F9.5	DS2	repeat	-	grep -n -E 'UNDER 70|70\+|30-69|30 to 69' .cursor/agents/batch-listings.md context/process/workflows/batch/batch-to-review-v5.js tools/research/listings.py	\A\s*\Z
 F9.6	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_round_report.py | tail -1; grep -n 'listing over' context/process/batch-runbook.md	listing over
 F10.1	DS9	repeat	D9	python3 -m tools.research hiring --cohort tools/planner/runs/${PD:-$T}-$B3-cohort.txt --label $L3-hiring --cap-usd 0.05	hiring: \d+ accounts, estimate \$[\d.]+, cap \$0\.05 \(treg PAYG\)
 F10.2	DS9	repeat	D9	python3 -c "import json,glob;f=sorted(glob.glob('tools/research/runs/*-'+'$L3'+'-hiring*.json'))[-1];d=json.load(open(f));print(d.get('cost'))"	^\d
 F10.3	DS9	repeat	D9	tail -5 tools/research/runs/*-$L3-hiring.json 2>/dev/null || true	hiring: \d+ checked
 F10.4	DS2	repeat	-	python3 -m tools.research.test_hiring	all \d+ hiring tests passed
 F10.5	DS6	repeat	-	python3 -m tools.research hiring --cohort /dev/null --label noop-hiring --cap-usd 0.05; echo exit=$?	hiring: off
-F10.6	DS9	repeat	F10.6	python3 context/process/workflows/batch-cursor/batch.py check	treg: TREG_TOKEN MISSING
+F10.6	DS9	repeat	F10.6	python3 context/process/workflows/batch-cursor/batch.py check	!treg: TREG_TOKEN MISSING
 F10.7	DS9	repeat	D9	python3 -c "import json;d=json.load(open('tools/research/runs/$L3-email1-verified.json'))['people'];print(sum(1 for p in d.values() if 'still open' in p.get('email_1','')))"	^0$
 F10.8	DS2	repeat	-	python3 -m tools.research.test_hiring	all \d+ hiring tests passed
-F11.1	DS2	repeat	-	git grep -n -i -E 'anthropic|openrouter|api\.openai|complete_json|messages\.create' origin/main -- tools/research/email1*.py tools/research/hiring.py tools/planner/pairs.py tools/ingest/outreach_copy*.py tools/ingest/sales_send.py	^$
+F11.1	DS2	repeat	-	git grep -n -i -E 'anthropic|openrouter|api\.openai|complete_json|messages\.create' origin/main -- tools/research/email1*.py tools/research/hiring.py tools/planner/pairs.py tools/ingest/outreach_copy*.py tools/ingest/sales_send.py	\A\s*\Z
 F11.2	DS6	repeat	D9	sed -n '1,80p' tools/research/runs/$RUN/prompts/email1-01.md	\.claude/skills/human-copy/SKILL\.md
 F11.3	DS6	repeat	D9	python3 -m tools.research.email1_tables --batch $B1 2>/dev/null || true; PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch $B1	Email 1 rules: 0 hits
 F11.4	DS6	repeat	D9	PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch $B1	Email 1 rules: 0 hits
@@ -92,21 +94,21 @@ F13.2	DS6	repeat	D9	python3 -m tools.ingest.report newest --kind review --batch 
 F13.3	DS6	repeat	D9	python3 - $RID <<'PY'\nimport sys; from tools.ingest.attio import Attio as A\nrid=sys.argv[1]; r=A(dry_run=True).by_ids('people',[rid])[rid]\nprint('hook_status:',A.value(r,'hook_status'))\nPY	hook_status: draft
 F13.4	DS7	repeat	D10	python3 -m tools.ingest.sales_campaigns readback --batch $B2 --env prod	luka_edit: yes
 F13.5	DS2	repeat	-	python3 -m tools.ingest.test_sales_send; python3 -m tools.ingest.test_sales_dispatch	all sales dispatch tests passed
-F13.6	DS2	repeat	-	python3 -m tools.ingest.test_person_vars && python3 -m tools.ingest.test_review && python3 -m tools.ingest.test_sales_send	pass|ok|passed
-F13.7	DS2	repeat	-	python3 -m tools.ingest.test_person_vars && python3 -m tools.ingest.test_review && python3 -m tools.ingest.test_sales_send	pass|ok|passed
-F13.8	DS2	repeat	-	python3 -m tools.ingest.test_review	pass|ok|passed
-F13.9	DS2	repeat	-	python3 -m tools.ingest.test_sales_send	pass|ok|passed
-F13.10	DS2	repeat	-	python3 -m tools.ingest.test_review	pass|ok|passed
+F13.6	DS2	repeat	-	python3 -m tools.ingest.test_person_vars && python3 -m tools.ingest.test_review && python3 -m tools.ingest.test_sales_send	\b(pass|ok|passed)\b
+F13.7	DS2	repeat	-	python3 -m tools.ingest.test_person_vars && python3 -m tools.ingest.test_review && python3 -m tools.ingest.test_sales_send	\b(pass|ok|passed)\b
+F13.8	DS2	repeat	-	python3 -m tools.ingest.test_review	\b(pass|ok|passed)\b
+F13.9	DS2	repeat	-	python3 -m tools.ingest.test_sales_send	\b(pass|ok|passed)\b
+F13.10	DS2	repeat	-	python3 -m tools.ingest.test_review	\b(pass|ok|passed)\b
 F13.11	DS2	repeat	-	python3 -m tools.research.test_email1 && python3 -m tools.ingest.test_review	all email1 tests passed
 F13.12	DS2	repeat	D10	python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F14.1	DS4	repeat	D10	python3 -m tools.ingest.sales_campaigns inspect --env prod	status (DRAFTED|ACTIVE) · delays \[3, 5, 0\]
 F14.2	DS4	repeat	-	python3 -m tools.ingest.sales_campaigns inspect --env prod --legacy	bcc crm@naironai\.com
-F14.3	DS4	repeat	-	python3 -m tools.ingest.sales_campaigns inspect --env prod --legacy > /tmp/after.txt; diff loops/sales-hook-magnet/evidence/INT-1/inspect-before.txt /tmp/after.txt	^$
+F14.3	DS4	repeat	-	python3 -m tools.ingest.sales_campaigns inspect --env prod --legacy > /tmp/after.txt; diff loops/sales-hook-magnet/evidence/INT-1/inspect-before.txt /tmp/after.txt	\A\s*\Z
 F14.4	DS2	repeat	-	python3 -m tools.ingest.campaign_reconcile --selftest; python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
-F14.5	DS9	repeat	D9	python3 -m tools.ingest.sales_campaigns inspect --env prod > /tmp/f14_5_after.txt; diff /tmp/f14_5_before.txt /tmp/f14_5_after.txt	^$
+F14.5	DS9	repeat	D9	python3 -m tools.ingest.sales_campaigns inspect --env prod > /tmp/f14_5_after.txt; diff /tmp/f14_5_before.txt /tmp/f14_5_after.txt	\A\s*\Z
 F14.6	DS4	repeat	-	python3 -m tools.ingest.sales_campaigns inspect --env dev --lead lukaeric+e2e-d1-smoke@naironapp.com	keys 4
 F14.7	DS4	repeat	D8	python3 -m tools.ingest.sales_campaigns rows	target_level L4|target_level L3|target_level L2|target_level L1
-F14.8	DS1	repeat	-	cat loops/sales-hook-magnet/evidence/PROBE-0.md | sed -n '/line 4/,/^$/p'	PASS|FAIL
+F14.8	DS1	repeat	-	cat loops/sales-hook-magnet/evidence/PROBE-0.md | sed -n '/line 4/,/^$/p'	\bPASS\b
 F15.1	DS7	repeat	D10	DRY_ONLY=1 context/process/workflows/batch/dispatch.sh ${PD:-$T} $B2	PER-LEAD \d+ would push · rejected \d+ · invalid 0 · magnet repeat 0 · stale 0 · campaign_retired 0
 F15.2	DS7	repeat	D10	python3 -m tools.ingest.sales_campaigns readback --batch $B2 --env prod	paused: 0[\s\S]*enrolled, not in Smartlead: 0[\s\S]*in Smartlead, not in any report: 0
 F15.3	DS7	repeat	D10	python3 - $RID <<'PY'\nimport sys; from tools.ingest.attio import Attio as A\nfor e in A(dry_run=True).referencing('campaign_enrollments','person',[sys.argv[1]]):\n    print(*(A.value(e,k) for k in ('smartlead_campaign_id','outcome','hook_id','magnet_id','config_version')),e.get('created_at'),sep=' | ')\nPY	\|
@@ -114,12 +116,12 @@ F15.4	DS8	repeat	D10	python3 - $CID_L4 $CANARY_E <<'PY'\nimport sys; from tools.
 F15.5	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch	all sales dispatch tests passed
 F15.6	DS7	repeat	D10	python3 -m tools.ingest.report all --kind dispatch --batch $B2	started
 F15.7	DS7	repeat	D10	python3 context/process/workflows/batch/writeback.py $T; PYTHONPATH=. python3 context/process/workflows/batch/batch_log.py verify --day $T	0 mismatch\(es\)
-F15.8	DS2	repeat	-	for m in test_person_vars test_dispatch_cap test_dispatch_scope test_enroll_unconfirmed test_preflight test_review test_ingest test_smartlead test_report; do echo "$m: $(python3 -m tools.ingest.$m 2>&1 | tail -1)"; done; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py | tail -1	passed
+F15.8	DS2	repeat	-	for m in test_person_vars test_dispatch_cap test_dispatch_scope test_enroll_unconfirmed test_preflight test_review test_ingest test_smartlead test_report; do echo "$m: $(python3 -m tools.ingest.$m 2>&1 | tail -1)"; done; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py | tail -1	\b(pass|ok|passed)\b
 F15.9	DS2	repeat	-	python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F15.10	DS7	repeat	D10	python3 -m tools.ingest.sales_campaigns readback --batch $B2 --env prod	paused: 0
 F15.11	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch	all sales dispatch tests passed
 F15.12	DS2	repeat	D10	DRY_ONLY=1 context/process/workflows/batch/dispatch.sh ${PD:-$T} $B2	campaign_retired 0
-F15.13	DS2	repeat	-	python3 -m tools.ingest.test_dispatch_scope	pass|ok|passed
+F15.13	DS2	repeat	-	python3 -m tools.ingest.test_dispatch_scope	\b(pass|ok|passed)\b
 F15.14	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch; python3 -m tools.ingest.test_dispatch_scope	all sales dispatch tests passed
 F15.15	DS2	repeat	-	python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F16.1	DS5	repeat	-	python3 -m tools.ingest.reply_agent health --env prod; python3 -m tools.ingest.outreach_copy show --version-only	\"ok\": true
@@ -129,11 +131,11 @@ F16.4	DS6	repeat	-	python3 -m tools.ingest.reply_agent thread --env dev --lead $
 F16.5	DS6	repeat	-	python3 -m tools.ingest.reply_agent thread --env dev --lead $CANARY_E	kind draft
 F16.6	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F16.7	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
-F16.8	DS2	repeat	-	git fetch -q origin; git log $B..origin/main --no-merges --grep='^Loop: sales-hook-magnet' -p -- context/reply-agent/	^$
+F16.8	DS2	repeat	-	git fetch -q origin; git log $B..origin/main --no-merges --grep='^Loop: sales-hook-magnet' -p -- context/reply-agent/	\A\s*\Z
 F16.9	DS5	repeat	-	python3 -m tools.ingest.reply_agent health --env prod	\"ok\": true
 F16.10	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F16.11	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
-F16.12	DS2	repeat	-	grep -n -E 'deliver_by.*(days|timedelta)|times_from *= ' tools/ingest/reply_agent.py tools/ingest/cal.py	^$
+F16.12	DS2	repeat	-	grep -n -E 'deliver_by.*(days|timedelta)|times_from *= ' tools/ingest/reply_agent.py tools/ingest/cal.py	\A\s*\Z
 F16.13	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F16.14	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F16.15	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
@@ -145,32 +147,37 @@ F17.1	DS4	repeat	-	python3 -m tools.ingest.magnet_list schema	\{'list': 'present
 F17.2	DS8	repeat	D10	python3 -m tools.ingest.magnet_list show	deliver_by
 F17.3	DS8	recorded	-	-	-
 F17.4	DS8	repeat	D10	python3 -m tools.ingest.magnet_list show	stage
-F17.5	DS2	repeat	-	python3 -m tools.ingest.magnet_list --selftest | tail -1; python3 -m tools.ingest.bookings --selftest | tail -1	pass|ok|passed
-F18.1	DS2	repeat	-	python3 -m tools.ingest.chase --selftest | tail -1; python3 -m tools.ingest.lead_lists --selftest | tail -1	pass|ok|passed
+F17.5	DS2	repeat	-	python3 -m tools.ingest.magnet_list --selftest | tail -1 && python3 -m tools.ingest.bookings --selftest | tail -1	\b(pass|ok|passed)\b
+F18.1	DS2	repeat	-	python3 -m tools.ingest.chase --selftest | tail -1 && python3 -m tools.ingest.lead_lists --selftest | tail -1	\b(pass|ok|passed)\b
 F18.2	DS8	recorded	-	-	-
 F18.3	DS6	repeat	-	python3 -m tools.ingest.reply_agent thread --env dev --lead $CANARY_E	kind draft
 F18.4	DS6	repeat	-	python3 -m tools.ingest.reply_agent thread --env dev --lead $CANARY_E	magnet_link_missing|Send
 F18.5	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F18.6	DS6	repeat	D10	python3 -m tools.ingest.reply_agent thread --env prod --lead $KEPT_CANARY_E	via send
 F18.7	DS6	repeat	-	python3 -m tools.ingest.reply_agent chase --env dev --as-of $T	touch 1 due
-F18.8	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply | tail -1	pass|ok|passed
+F18.8	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply | tail -1	\b(pass|ok|passed)\b
 F18.9	DS2	recorded	-	-	-
 F18.10	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F18.11	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
+# F18.12's recheck keeps `reply_agent digest --env prod` (dry) per prd-full's
+# "How to read the acceptance criteria" Re-check table: "F18.12 | a dry
+# `reply_agent digest --env prod`". That table also restricts a Re-check to
+# the two read-only Lambda invoke kinds {"kind":"outreach_copy"} and
+# {"kind":"health"}; this row invokes neither, so it stays inside that rule.
 F18.12	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply; python3 -m tools.ingest.reply_agent digest --env prod	all \d+ magnet reply tests passed
-F19.1	DS2	repeat	-	git fetch -q origin; git log $B..origin/main --no-merges --grep='^Loop: sales-hook-magnet' -p -- tools/ingest context/process/workflows | grep -n -E '^\+.*(chat\.postMessage|conversations\.open|SLACK_[A-Z_]*CHANNEL|self\.slack\.post\(|_post_in_thread\()'	^$
+F19.1	DS2	repeat	-	git fetch -q origin; git log $B..origin/main --no-merges --grep='^Loop: sales-hook-magnet' -p -- tools/ingest context/process/workflows | grep -n -E '^\+.*(chat\.postMessage|conversations\.open|SLACK_[A-Z_]*CHANNEL|self\.slack\.post\(|_post_in_thread\()'	\A\s*\Z
 F19.2	DS8	repeat	D10	python3 -m tools.ingest.reply_agent thread --env prod --lead $CANARY_E --top-level-since $T	thread_ts
 F19.3	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F19.4	DS6	repeat	-	python3 -m tools.ingest.reply_agent thread --env dev --lead $CANARY_E	ts · thread_ts · kind
 F19.5	DS2	repeat	-	python3 -m tools.ingest.test_magnet_reply	all \d+ magnet reply tests passed
 F20.1	DS2	repeat	-	python3 -m tools.ingest.test_review; python3 -m tools.ingest.test_sales_chain; python3 -m tools.ingest.test_sales_dispatch	sales chain: 9 checks passed
-F20.2	DS2	repeat	-	git fetch -q origin; git log $B..origin/main --no-merges --grep='^Loop: sales-hook-magnet' -p -- .cursor/agents/batch-hook-writer.md .cursor/agents/batch-hook-judge.md .cursor/agents/batch-identify.md	^$
+F20.2	DS2	repeat	-	git fetch -q origin; git log $B..origin/main --no-merges --grep='^Loop: sales-hook-magnet' -p -- .cursor/agents/batch-hook-writer.md .cursor/agents/batch-hook-judge.md .cursor/agents/batch-identify.md	\A\s*\Z
 F20.3	DS2	repeat	-	cd tools/linkedin && npx vitest run	0 failed
 F20.4	DS7	repeat	D10	python3 -m tools.ingest.report newest --kind dispatch --batch $B2 --print pushed_by_lane	pushed_by_lane
-F20.5	DS4	repeat	-	python3 -m tools.ingest.sales_campaigns inspect --env prod --legacy	0
+F20.5	DS4	repeat	-	python3 -m tools.ingest.sales_campaigns inspect --env prod --legacy	\b0\b
 F21.1	DS2	repeat	-	bash -n tools/ingest/deploy/deploy.sh && bash -n tools/ingest/deploy/deploy-dev.sh && bash -n tools/ingest/deploy/test_deploy_clean.sh && echo syntax-ok && grep -c 'outreach-copy' tools/ingest/deploy/deploy.sh	syntax-ok
 F21.2	DS5	repeat	-	bash tools/ingest/deploy/test_deploy_clean.sh	all checks passed
-F21.3	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-reply-agent --query '{mod:LastModified,sha:CodeSha256,magnet:Environment.Variables.MAGNET_REPLY,autosend:Environment.Variables.REPLY_AUTOSEND,commit:Environment.Variables.GTM_COMMIT,call_prep:Environment.Variables.CALL_PREP}'; aws lambda get-function-configuration --function-name gtm-ingest --query '{mod:LastModified,sha:CodeSha256,commit:Environment.Variables.GTM_COMMIT}'	\"commit\"
+F21.3	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-reply-agent --query '{mod:LastModified,sha:CodeSha256,magnet:Environment.Variables.MAGNET_REPLY,autosend:Environment.Variables.REPLY_AUTOSEND,commit:Environment.Variables.GTM_COMMIT,call_prep:Environment.Variables.CALL_PREP}'; aws lambda get-function-configuration --function-name gtm-ingest --query '{mod:LastModified,sha:CodeSha256,commit:Environment.Variables.GTM_COMMIT}'	"commit":\s*"$C"[\s\S]*"call_prep":\s*"[^"]+"[\s\S]*"commit":\s*"$C"
 F21.4	DS5	repeat	-	ls $HOME/gtm-hub-rollback/*/; aws s3 ls s3://${INGEST_BUCKET}/rollback/ --recursive	rollback
 F21.5	DS2	repeat	-	python3 -m tools.test_all && python3 -m tools.ingest.test_sales_chain	ALL GREEN: \d+ passed, 0 new failed, \d+ known \(BASE-0 pin\) across \d+ suites
 F21.6	DS2	repeat	-	grep -c '^## Lead magnets' tools/ingest/docs/fast-reply.md	^1$
@@ -181,9 +188,9 @@ F21.10	DS5	repeat	-	aws lambda get-function-configuration --function-name gtm-re
 F21.11	DS2	repeat	-	grep -n 'Deploy' tools/ingest/CLAUDE.md	Deploy
 F21.12	DS2	repeat	-	bash tools/ingest/deploy/test_deploy_clean.sh	deploy.clean: all checks passed
 F21.13	DS2	repeat	-	bash tools/ingest/deploy/test_deploy_clean.sh	deploy.clean: all checks passed
-F22.1	DS7	repeat	-	python3 -m tools.ingest.test_preflight	pass|ok|passed
+F22.1	DS7	repeat	-	python3 -m tools.ingest.test_preflight	\b(pass|ok|passed)\b
 F22.2	DS8	repeat	D10	aws logs filter-log-events --log-group-name /aws/lambda/gtm-reply-agent --filter-pattern '"call_prep skipped:e2e"' --start-time $T	call_prep skipped:e2e
-F22.3	DS8	repeat	D10	python3 -m tools.ingest.sales_campaigns canary-clean	0 canary entries|canary
+F22.3	DS8	repeat	D10	python3 -m tools.ingest.sales_campaigns canary-clean	0 canary entries
 F22.4	DS8	repeat	D10	PYTHONPATH=. python3 context/process/workflows/batch/batch_log.py verify --day $T	0 mismatch\(es\)
 F22.5	DS8	repeat	D10	grep -c run_inbox_placement_test loops/sales-hook-magnet/evidence -r	^0$
 F22.6	DS6	repeat	FINAL	python3 -m tools.planner.sheet demand --day $T	P cell \S+ = \d+
@@ -191,30 +198,30 @@ F22.7	DS2	repeat	D9	python3 -m tools.ingest.sales_campaigns --selftest	sales_cam
 F22.8	DS2	repeat	-	python3 -m tools.ingest.test_preflight; PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
 F22.9	DS2	repeat	-	python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F22.10	DS6	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py --batch e2e-s1-x	Email 1 rules: 0 hits
-F22.11	DS2	repeat	D10	python3 -m tools.planner.test_daily_review; python3 context/process/workflows/batch/test_batch_log.py	pass|ok|passed
+F22.11	DS2	repeat	D10	python3 -m tools.planner.test_daily_review && python3 context/process/workflows/batch/test_batch_log.py	\b(pass|ok|passed)\b
 F22.12	DS2	repeat	-	python3 -m tools.research.test_email1	all email1 tests passed
 F22.13	DS2	repeat	-	python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F23.1	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_approve_drafts.py	all approve_drafts tests passed
 F23.2	DS2	repeat	-	python3 -m tools.ingest.test_dispatch_scope; python3 -m tools.ingest.test_sales_dispatch; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py	all sales dispatch tests passed
-F23.3	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_round_dispatch.py | tail -1; python3 context/process/workflows/batch-cursor/test_round.py | tail -1	pass|ok|passed
+F23.3	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_round_dispatch.py | tail -1 && python3 context/process/workflows/batch-cursor/test_round.py | tail -1	\b(pass|ok|passed)\b
 F23.4	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py	all pick tests passed
 F23.5	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch; python3 -m tools.ingest.test_review	all sales dispatch tests passed
 F23.6	DS7	repeat	D10	python3 -m tools.ingest.report newest --kind dispatch --batch $B2	dispatch
 F23.7	DS2	repeat	-	python3 -m tools.ingest.test_report	all report tests passed
-F23.8	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py	pass|ok|passed
+F23.8	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py	\b(pass|ok|passed)\b
 F23.9	DS2	repeat	-	python3 context/process/workflows/batch-cursor/test_round_dispatch.py; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py; python3 -m tools.ingest.test_sales_dispatch	all sales dispatch tests passed
 F23.10	DS2	repeat	-	python3 -m tools.ingest.test_sales_dispatch; python3 -m tools.ingest.test_report; python3 -m tools.ingest.sales_campaigns --selftest	sales_campaigns selftest: all checks passed
 F23.11	DS2	repeat	-	python3 -m tools.ingest.test_review; PYTHONPATH=. python3 context/process/workflows/batch/test_approve_drafts.py; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py; python3 context/process/workflows/batch-cursor/test_round_dispatch.py	all approve_drafts tests passed
-F24.1	DS2	repeat	-	python3 -m tools.ingest.test_dispatch_scope; python3 context/process/workflows/batch-cursor/test_round_dispatch.py; PYTHONPATH=. python3 context/process/workflows/batch/test_approve_drafts.py; PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py; bash -n context/process/workflows/batch/dispatch.sh	pass|ok|passed
-F24.2	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_reject_drafts.py	pass|ok|passed
-F24.3	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_reject_drafts.py	pass|ok|passed
+F24.1	DS2	repeat	-	python3 -m tools.ingest.test_dispatch_scope && python3 context/process/workflows/batch-cursor/test_round_dispatch.py && PYTHONPATH=. python3 context/process/workflows/batch/test_approve_drafts.py && PYTHONPATH=. python3 context/process/workflows/batch/test_dispatch_sh.py && bash -n context/process/workflows/batch/dispatch.sh	\b(pass|ok|passed)\b
+F24.2	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_reject_drafts.py	\b(pass|ok|passed)\b
+F24.3	DS2	repeat	-	PYTHONPATH=. python3 context/process/workflows/batch/test_reject_drafts.py	\b(pass|ok|passed)\b
 F24.4	DS4	repeat	-	DRY_ONLY=1 context/process/workflows/batch/dispatch.sh 2026-10-06 cursor-oct23a-b1	REFUSED: cursor-oct23a-b1 is archived
 F25.1	DS1	repeat	-	for f in AGENTS.md context/process/batch-runbook.md context/history/status.md context/process/box-batch-prompt.md context/process/workflows/batch-cursor/AGENT-round.md context/process/workflows/batch-cursor/AGENT.md context/process/workflows/batch-cursor/README.md context/process/workflows/batch-cursor/prompt-for-grok-round.md; do echo "$f $(git show origin/main:$f | grep -c -e 'HOLD (Luka, 2026-10-25)' -e 'Exception: a test round Luka launches himself')"; done	(\.md 2\n?){8}|md 2$
 F25.2	DS6	repeat	D9	cat loops/sales-hook-magnet/evidence/approvals.md	Luka launches round
 F25.3	DS10	repeat	FINAL	for f in AGENTS.md context/process/batch-runbook.md context/history/status.md context/process/box-batch-prompt.md context/process/workflows/batch-cursor/AGENT-round.md context/process/workflows/batch-cursor/AGENT.md context/process/workflows/batch-cursor/README.md context/process/workflows/batch-cursor/prompt-for-grok-round.md; do echo "$f $(git show origin/main:$f | grep -c -e 'HOLD (Luka, 2026-10-25)' -e 'Exception: a test round Luka launches himself' -e 'Phase 1 live')"; done; git show origin/main:context/history/status.md | head -1	Phase 1 live
 F26.1	DS2	repeat	-	P='--ap''ply|lambda inv''oke|deploy-cle''an'; grep -c -E -- "$P" loops/sales-hook-magnet/digest.sh	^0$
-F26.2	DS10	repeat	-	bash loops/sales-hook-magnet/digest.sh | tail -1	PASS \d+ · FAIL \d+ · GATED \d+ · WAITING \d+ · RECORDED \d+
+F26.2	DS10	recorded	-	-	-
 F26.3	DS10	repeat	-	cat loops/sales-hook-magnet/evidence/approvals.md	D\d+|FINAL
-F26.4	DS2	repeat	-	echo 'see worker guard mutation checks; run per-guard scratch worktree tests'	see worker guard
+F26.4	DS2	recorded	-	-	-
 F26.5	DS10	repeat	-	grep -rl 'VERIFY F' loops/sales-hook-magnet/evidence | wc -l	^\d+$
 F26.6	DS1	repeat	-	cat loops/sales-hook-magnet/evidence/waiting.txt 2>/dev/null || echo 'no waiting.txt yet'	no waiting.txt yet|\|
