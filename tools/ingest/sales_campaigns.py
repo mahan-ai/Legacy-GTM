@@ -399,11 +399,12 @@ def cmd_inspect(args) -> int:
             print(f"  lead status counts {counts}")
     if args.lead:
         attio = _attio_client(apply=False)
-        _inspect_lead(provider, attio, args.lead, ids_by_name)
+        _inspect_lead(provider, attio, args.lead, ids_by_name, env=args.env)
     return 0
 
 
-def _inspect_lead(provider, attio, email: str, ids_by_name: dict[str, str]) -> None:
+def _inspect_lead(provider, attio, email: str, ids_by_name: dict[str, str],
+                  *, env: str = "prod") -> None:
     """CONTEXT.md §3.14 "inspect --lead": the lead's OWN campaign, found by
     actual Smartlead membership (`campaigns_holding`), never "whichever
     named campaign happens to come first", since `provider._resolve_lead_id`
@@ -425,14 +426,26 @@ def _inspect_lead(provider, attio, email: str, ids_by_name: dict[str, str]) -> N
     row = _lead_row_from_response(resp) or {}
     raw_status = _lead_status_for_campaign(row, cid) or "UNKNOWN"
     print(f"{email} · {name} · {_LEAD_STATUS_WORD.get(raw_status, raw_status)}")
-    from .attio import Attio
-    people = attio.query("people", filter={"email_addresses": email})
-    person = people[0] if people else None
     send_vars, review_email_text = {}, ""
-    if person is not None:
-        send_vars_raw = Attio.value(person, "send_vars") or "{}"
-        send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
-        review_email_text = Attio.value(person, "review_email") or ""
+    if env == "dev" and canary.is_e2e(email):
+        # Same overlay fallback `_unpush_one_dev`/`_readback_one_email`
+        # use (verifier finding 2b): an e2e seed has no Attio person,
+        # so the Attio query below would always read 'not found' and
+        # falsely report every field as 'differs'. `send_vars` and
+        # `review_email` come from the dev overlay doc `render-test
+        # --apply` wrote.
+        entry = read_dev_overlay_entry(email)
+        if entry is not None:
+            send_vars = entry.get("send_vars") or {}
+            review_email_text = entry.get("review_email", "")
+    else:
+        from .attio import Attio
+        people = attio.query("people", filter={"email_addresses": email})
+        person = people[0] if people else None
+        if person is not None:
+            send_vars_raw = Attio.value(person, "send_vars") or "{}"
+            send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+            review_email_text = Attio.value(person, "review_email") or ""
     try:
         expected = per_lead_vars(review_email_text, send_vars)
     except ValueError:
@@ -1103,20 +1116,37 @@ def _attio_send_vars_and_review(attio, record_id: str | None) -> tuple[dict, str
 
 
 def _readback_one_email(args) -> int:
-    attio = _attio_client(apply=False)
     provider = _provider(args.env, apply=False)
-    from .attio import Attio
-    people = attio.query("people", filter={"email_addresses": args.email})
-    if not people:
-        print(f"{args.email} · not an Attio person")
-        return 1
-    person = people[0]
-    send_vars_raw = Attio.value(person, "send_vars") or "{}"
-    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
-    review_email_text = Attio.value(person, "review_email") or ""
-    campaign_name = send_vars.get("_campaign", "")
-    ids_by_name = _campaign_ids(args.env)
-    cid = ids_by_name.get(campaign_name)
+    if args.env == "dev" and canary.is_e2e(args.email):
+        # Same overlay fallback `_unpush_one_dev` uses (verifier finding
+        # 2a): an e2e seed render-test pushed has no Attio person at all
+        # (render-test refuses any address that IS one), so there is
+        # nothing for the Attio lookup below to resolve. `send_vars` and
+        # `review_email` come from the dev overlay doc `render-test
+        # --apply` wrote instead.
+        entry = read_dev_overlay_entry(args.email)
+        if entry is None:
+            print(f"{args.email} · no dev overlay entry")
+            return 1
+        enr = entry.get("enrollment") or {}
+        send_vars = entry.get("send_vars") or {}
+        review_email_text = entry.get("review_email", "")
+        campaign_name = enr.get("campaign_name", "")
+        cid = enr.get("smartlead_campaign_id")
+    else:
+        attio = _attio_client(apply=False)
+        from .attio import Attio
+        people = attio.query("people", filter={"email_addresses": args.email})
+        if not people:
+            print(f"{args.email} · not an Attio person")
+            return 1
+        person = people[0]
+        send_vars_raw = Attio.value(person, "send_vars") or "{}"
+        send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+        review_email_text = Attio.value(person, "review_email") or ""
+        campaign_name = send_vars.get("_campaign", "")
+        ids_by_name = _campaign_ids(args.env)
+        cid = ids_by_name.get(campaign_name)
     if cid is None:
         print(f"{args.email} · {campaign_name or '(no _campaign)'} · not a magnet campaign")
         return 1
@@ -2287,6 +2317,40 @@ def selftest() -> list[str]:
     check("_inspect_lead: an unknown email reports plainly, not found in any named campaign",
           buf2.getvalue(), "nobody@x.com · not found in any named campaign\n")
 
+    # ---- _inspect_lead --env dev (verifier finding 2b, F15.11): an e2e
+    # seed has no Attio person at all, so `inspect --env dev --lead <seed>`
+    # must resolve send_vars/review_email from the dev overlay instead.
+    # Attio is a FakeAttio with no people in it: a regression that falls
+    # through to the Attio branch reads back "not found" and every field
+    # DIFFERS, failing the check below cleanly rather than crashing.
+    insp_dev_email = "bob+e2e-d1-004@naironapp.com"
+    insp_dev_sv = {"_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+                  "email_2": "dev e2", "email_3": "dev e3"}
+    insp_dev_review = "Subject: dev subj\n\ndev body line."
+    insp_dev_entry = {"email": insp_dev_email, "send_vars": insp_dev_sv,
+                      "review_email": insp_dev_review}
+    insp_dev_provider = _FakeProvider()
+    insp_dev_provider.add_lead("9000001", {"email": insp_dev_email,
+                                           "custom_variables": per_lead_vars(insp_dev_review,
+                                                                             insp_dev_sv)})
+    insp_dev_attio = _FakeAttio(people=[])
+    insp_dev_ids_by_name = {"dev-e2e/sales/magnet": "9000001"}
+    real_read_overlay_insp = read_dev_overlay_entry
+    globals()["read_dev_overlay_entry"] = lambda e, **k: (
+        insp_dev_entry if e == insp_dev_email else None)
+    try:
+        buf_insp_dev = io.StringIO()
+        with _ctx.redirect_stdout(buf_insp_dev):
+            _inspect_lead(insp_dev_provider, insp_dev_attio, insp_dev_email,
+                          insp_dev_ids_by_name, env="dev")
+        out_insp_dev = buf_insp_dev.getvalue()
+        check("_inspect_lead --env dev (verifier 2b): resolves an e2e seed from the dev "
+              "overlay and reads back all 4 fields equal, never the false 'differs' an "
+              "Attio-only lookup would print for a seed with no Attio person",
+              (out_insp_dev.count(" equal"), out_insp_dev.count(" differs")), (4, 0))
+    finally:
+        globals()["read_dev_overlay_entry"] = real_read_overlay_insp
+
     # ---- per_lead_vars / render-test, with and without a fake sales_send
     review = "Campaign: sales/Leasing/L4/C-suite/11-250/magnet\nPair: H1 x 24\nVerifier: pass\n\n" \
             "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
@@ -2384,6 +2448,20 @@ def selftest() -> list[str]:
     check("render-test --apply: --allow-draft never lets a REJECTED pick through "
           "(only review_pending is 'draft')",
           rc_rejected, 2)
+
+    # End-to-end proof of the e2e-address guard (sales_campaigns.py ~675),
+    # run through cmd_render_test itself rather than probing canary.is_e2e
+    # in isolation: a mutation that disables the guard (`if False and not
+    # canary.is_e2e(final_addr):`) must fail this check, not just the
+    # standalone is_e2e assertion above.
+    rc_real, out_real, fp_real, _ = _rt_run(approved_person, to="someone.real@gmail.com")
+    check("render-test --apply: end to end, refuses a non-e2e FINAL address "
+          "(the guard at ~line 675) and never calls add_lead for it",
+          (rc_real,
+           "REFUSED: someone.real@gmail.com is not an e2e address "
+           "(needs the +e2e-<slug> shape)" in out_real,
+           "someone.real@gmail.com" in fp_real._leads),
+          (2, True, False))
 
     # The mutation-check target (F26.4): the exact frozen refusal string,
     # ellipsis character included, the record id included. A mutation that
@@ -2664,6 +2742,52 @@ def selftest() -> list[str]:
     finally:
         globals()["_attio_client"], globals()["_provider"] = real_attio_client5, real_provider5
         globals()["_campaign_ids"] = real_campaign_ids5
+
+    # ---- _readback_one_email --env dev (verifier finding 2a, F15.9/F15.15):
+    # an e2e seed has no Attio person at all, so `readback --email <seed>
+    # --env dev` must resolve send_vars/review_email from the dev overlay
+    # `render-test --apply` wrote, never print "not an Attio person", and
+    # produce the same frozen all-equal line the real `--lead`/Attio path
+    # does.
+    rb_dev_email = "bob+e2e-d1-003@naironapp.com"
+    rb_dev_sv = {"_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+                "email_2": "dev e2", "email_3": "dev e3"}
+    rb_dev_review = "Subject: dev subj\n\ndev body line."
+    rb_dev_entry = {"email": rb_dev_email, "send_vars": rb_dev_sv, "review_email": rb_dev_review,
+                   "enrollment": {"campaign_name": "dev-e2e/sales/magnet",
+                                 "smartlead_campaign_id": "9000001"}}
+    rb_dev_provider = _FakeProvider()
+    rb_dev_provider.add_lead("9000001", {"email": rb_dev_email,
+                                         "custom_variables": per_lead_vars(rb_dev_review, rb_dev_sv)})
+    real_provider_rb, real_read_overlay_rb = _provider, read_dev_overlay_entry
+    globals()["_provider"] = lambda env, **k: rb_dev_provider
+    globals()["read_dev_overlay_entry"] = lambda e, **k: (rb_dev_entry if e == rb_dev_email else None)
+    try:
+        buf_rb_dev = io.StringIO()
+        with _ctx.redirect_stdout(buf_rb_dev):
+            rc_rb_dev = _readback_one_email(argparse.Namespace(email=rb_dev_email, env="dev"))
+        out_rb_dev = buf_rb_dev.getvalue()
+        check("_readback_one_email --env dev (verifier 2a): resolves an e2e seed from "
+              "the dev overlay, never Attio ('not an Attio person' is never printed), "
+              "and the frozen all-equal line reads keys 4, all 4 fields equal",
+              (rc_rb_dev, "not an Attio person" in out_rb_dev,
+               "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 equal "
+               "· _keys none" in out_rb_dev),
+              (0, False, True))
+        buf_rb_miss = io.StringIO()
+        with _ctx.redirect_stdout(buf_rb_miss):
+            rc_rb_miss = _readback_one_email(argparse.Namespace(
+                email="nobody+e2e-d1-x@naironapp.com", env="dev"))
+        out_rb_miss = buf_rb_miss.getvalue()
+        check("_readback_one_email --env dev: no overlay entry for this seed is a plain "
+              "'no dev overlay entry' exit 1, never the Attio-flavoured 'not an Attio "
+              "person' message",
+              (rc_rb_miss, "no dev overlay entry" in out_rb_miss,
+               "not an Attio person" in out_rb_miss),
+              (1, True, False))
+    finally:
+        globals()["_provider"], globals()["read_dev_overlay_entry"] = (
+            real_provider_rb, real_read_overlay_rb)
 
     # ---- activate_guard
     check("activate_guard: unknown campaign refuses, byte for byte, the live "
