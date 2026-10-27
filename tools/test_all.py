@@ -6,8 +6,9 @@ environment), checks every failure against the BASE-0 suite pin
 (`tools/test_known_failures.json`), and prints one pass/fail line.
 
     python3 -m tools.test_all             # full mode: every suite, vitest and finder included
-    python3 -m tools.test_all --fast      # skips vitest and the tools/finder suites; never gates
-                                          # (always exits 0; still prints the same report)
+    python3 -m tools.test_all --fast      # skips vitest and the tools/finder suites only; the
+                                          # exit code still gates (non-zero whenever the summary
+                                          # is not ALL GREEN, --fast included, F26.4)
 
 No pytest anywhere (CONTEXT.md §6.1): every suite here is either a module
 main (`python3 -m pkg.test_x`), a script (`PYTHONPATH=. python3 path/
@@ -438,7 +439,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--fast", action="store_true",
-                        help="skip vitest and tools/finder; the result never gates (always exit 0)")
+                        help="skip vitest and tools/finder; the exit code still gates on NOT GREEN")
     args = parser.parse_args(argv)
 
     verdicts, pin, stale, report_path, all_green = run(fast=args.fast)
@@ -462,7 +463,15 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"NOT GREEN: {passed} passed, {new_count} new failed, {known_count} known, "
          f"{len(stale)} stale pin entries across {len(verdicts)} suites (report {report_path})")
-    return 0 if args.fast else 1
+    # F26.4 fix: this used to read `0 if args.fast else 1`, so a `--fast`
+    # run printed NOT GREEN and still exited 0 (a sales-magnet run printed
+    # "NOT GREEN: 95 passed, 2 new failed ..." then exited 0, silently
+    # passing a caller that only checks the exit code, e.g. a CI gate or
+    # another script's `&&`). `--fast` only ever decided WHICH suites run
+    # (skip vitest and tools/finder); it must never decide whether a non-
+    # ALL-GREEN summary is allowed to exit 0. Exit code now depends only
+    # on `all_green`, in both modes.
+    return 1
 
 
 if __name__ == "__main__":
