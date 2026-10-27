@@ -59,8 +59,10 @@ starts only when the cap still covers its worst case: `hiring:cap_reached`).
 Writes only `tools/research/runs/<T>-<L>-hiring-facts.json`, the run report
 `<T>-<L>-hiring.json` and treg's call log `<T>-<L>-hiring-calls.jsonl`.
 No Live sales hook with signal hiring: prints `hiring: off`, reads nothing,
-writes nothing, exit 0. `--fixtures DIR` replays recorded treg bodies and
-an Attio file: zero network, spend $0.0000. Spec: `tools/research/docs/hiring.md`.
+writes nothing, exit 0; the window is checked before the cohort, so an empty
+or unreadable cohort is then 0 accounts. `--fixtures DIR` replays recorded
+treg bodies and an Attio file: zero network, spend $0.0000. Spec:
+`tools/research/docs/hiring.md`.
 """
 from __future__ import annotations
 

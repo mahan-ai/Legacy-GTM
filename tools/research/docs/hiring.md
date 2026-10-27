@@ -54,7 +54,12 @@ python3 -m tools.research hiring --cohort F [--cohort F ...] --label <L>-hiring 
 
 With no Live sales hook of signal hiring in a live pair (or no readable
 outreach copy config), the only lines are `hiring: off (<why>) ...` and the
-ledger: nothing is read, nothing written, $0, exit 0.
+ledger: no Attio or treg read, nothing written, $0, exit 0. The window is
+checked before the cohort, so with the signal off an empty or unreadable
+cohort (`--cohort /dev/null`, the F10.5 re-check) is 0 accounts, never an
+error, and an earlier facts file with the same label does not matter
+(HIR-26). Readable cohort lines still pass through the ledger as
+`hiring:signal_off` (HIR-9).
 
 Files (all under `tools/research/runs/`; `<T>` on the facts file is the
 run day, `--today` when given; on the report and the call log it is the
@@ -70,9 +75,10 @@ write `2026-10-26-...-facts.json` next to `2026-10-27-...-hiring.json`):
   `X-Treg-Cost-Micro`).
 
 Exit: 0 when it ran (off, a failed canary, the cap and a treg refusal
-included); 2 on bad input (no cohort file, an empty cohort, a bad
-`--today`) or an existing facts file; 1 when the ledger does not balance
-or a file could not be written.
+included); 2, with the signal on, on bad input (no cohort file, an empty
+cohort) or an existing facts file, and on a bad `--today` or `--cap-usd`
+either way; 1 when the ledger does not balance or a file could not be
+written.
 
 ## The window
 
@@ -179,7 +185,7 @@ from that same pass. Yes/no plus the newest post, never job counts.
 
 ## Testing
 
-`python3 -m tools.research.test_hiring`: 25 cases, fixtures only, sockets
+`python3 -m tools.research.test_hiring`: 26 cases, fixtures only, sockets
 patched to raise. `fixtures/hiring/`:
 - `live-2026-10-26/`: the three real bodies PROBE-0 recorded (the canary's).
 - `calls.json`: the replay index (`endpoint` + `key` = the request's domain,
