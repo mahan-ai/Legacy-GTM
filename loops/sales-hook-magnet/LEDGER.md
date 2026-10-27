@@ -44,3 +44,6 @@ Wave 2b W1 ORC-CUR | PASS | 59839eea, merged b7bf8bdd | -
 Wave 2 W6 RA-4b | merged 91857f1f | test_all --fast: ALL GREEN 102 passed, 0 new failed, 14 known, 109 suites (2 reruns; one earlier test_deploy_clean.sh flake under parallel load, passes alone) | -
 Wave 2b W5 sales_campaigns rest | in retry | - | -
 Wave 3 (wf_e704ba1b-832) W3 SIG-H2, W5 DOCS, W7 RA-5 | running | base 91857f1f | TEST-1 after W5 merges
+Wave 2b W5 sales_campaigns rest | FAIL, retried | 9b6e66ac | 1 MEDIUM: set-magnet fails open on an unreadable Campaigns tab -> wave 2c
+Wave 2c (wf_c42eba43-393) W5 sales_campaigns rest | PASS | 5b5706fa, merged sales-magnet 55e05632 (also adds tools/test_test_all.py, accepted; test_all --fast now exits 1 on NOT GREEN, differs from A74 wording: docs note) | test_all --fast: 102 passed, 0 new failed, 14 known, 1 unexplained (test_deploy_clean.sh '$2 unbound' under parallel load) -> W7f
+Wave 3b (wf_e9d7d24b-ff8) W5t TEST-1 chain test, W7f test_deploy_clean robustness | running | base 55e05632 | -
