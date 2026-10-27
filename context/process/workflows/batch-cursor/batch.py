@@ -482,11 +482,52 @@ def freeze(s: dict, label: str, facts: list[str]) -> dict:
     return {'final_picks': len(picks), 'with_email': sum(1 for p in picks if p.get('email'))}
 
 
+def merged_listing_facts(s: dict) -> str | None:
+    """The single source of listing facts: the one file when only one listing
+    pass ran, else the merged `{T}-{B}-listings-all-facts.json` (built once,
+    reused on a restart). Shared by plan_facts and prep_writes so the planner
+    and email1 prepare are handed the exact same listing facts file (F8.8)."""
+    facts = s['facts']
+    if not facts:
+        return None
+    if len(facts) == 1:
+        return facts[0]
+    T, B = s['today'], s['B']
+    allf = f'tools/research/runs/{T}-{B}-listings-all-facts.json'
+    if not os.path.exists(os.path.join(ROOT, allf)):
+        merged = readj(facts[0], {})
+        merged = dict(merged, facts=[r for p in facts for r in (readj(p, {}) or {}).get('facts') or []])
+        writej(allf, merged)
+    return allf
+
+
 def plan_facts(s: dict) -> list[str]:
-    """Listing facts plus the LinkedIn presence verdicts, for f1, the re-plans
-    and the final plans. Not p2 (it runs before the read) and not email1
-    (it reads listing facts only), as in v5."""
-    return s['facts'] + ([s['presence_facts']] if s.get('presence_facts') else [])
+    """Listing facts (merged when a round-2 listings pass ran) plus the
+    LinkedIn presence verdicts plus this round's hiring facts, for f1, the
+    re-plans and the final plans (F8.8). Not p2 (it runs before the read).
+    email1 prepare reads `email1_facts(s)` instead: it never gets presence
+    (there's no hook/magnet line a LinkedIn verdict feeds), but every file it
+    IS handed must still be one of this list's, or email1 stops everyone
+    with email1:bad_input (CONTEXT SS4.2)."""
+    out = []
+    mf = merged_listing_facts(s)
+    if mf:
+        out.append(mf)
+    if s.get('presence_facts'):
+        out.append(s['presence_facts'])
+    hf = hiring_facts_file(s['label'])
+    if hf:
+        out.append(hf)
+    return out
+
+
+def email1_facts(s: dict) -> list[str]:
+    """The subset of plan_facts(s) email1 prepare actually reads: listing
+    facts (merged) and this round's hiring facts, never LinkedIn presence
+    (F8.8, F11.10)."""
+    mf = merged_listing_facts(s)
+    hf = hiring_facts_file(s['label'])
+    return [p for p in (mf, hf) if p]
 
 
 def tried_ids(s: dict) -> set[str]:
@@ -721,24 +762,15 @@ def hiring_facts_file(L: str) -> str | None:
 
 def prep_writes(s: dict) -> None:
     D, B, L, T, f = s['plan_date'], s['B'], s['label'], s['today'], s['final']
-    facts = s['facts']
-    if len(facts) > 1:
-        merged = readj(facts[0], {})
-        merged = dict(merged, facts=[r for p in facts for r in (readj(p, {}) or {}).get('facts') or []])
-        allf = f'tools/research/runs/{T}-{B}-listings-all-facts.json'
-        writej(allf, merged)
-    else:
-        allf = facts[0] if facts else None
     w = s.setdefault('writes', {})
     # email1 prepare always runs (idempotent: a restart re-runs it and gets the
-    # same label/run back). Listing facts and this round's hiring facts are
-    # each an optional --facts, never a gate on whether email1 runs at all.
-    e1_cmd = ['-m', 'tools.research', 'email1', 'prepare', '--plan', f['plan'], '--label', f'{B}-email1']
-    if allf:
-        e1_cmd += ['--facts', allf]
-    hf = hiring_facts_file(L)
-    if hf:
-        e1_cmd += ['--facts', hf]
+    # same label/run back). --batch is required (F11.10): every --facts here
+    # must be one plan_facts(s) also handed the final plan, or email1 stops
+    # everyone with email1:bad_input (CONTEXT SS4.2).
+    e1_cmd = ['-m', 'tools.research', 'email1', 'prepare', '--plan', f['plan'], '--label', f'{B}-email1',
+              '--batch', B]
+    for fp in email1_facts(s):
+        e1_cmd += ['--facts', fp]
     out = sh_prepare(s, py(*e1_cmd))
     paths = prompt_paths(out)
     w['email1'] = {'run_id': run_id(out, paths), 'prompts': paths, 'verify': [], 'ingested': False,
@@ -1446,13 +1478,15 @@ def apify_check(limits: dict | None) -> tuple[str, bool]:
 
 class SheetReader:
     """Read-only `get` over the gsheets helper the planner uses here (the
-    same choice sh_code makes: a real helper beats the snapshot)."""
+    same choice sh_code makes: a real helper beats the snapshot). `sheet_id`
+    defaults to the planner sheet (sheet_ids()); callers reading a different
+    sheet, e.g. the Outreach Copy sheet, pass it explicitly."""
 
-    def __init__(self, binary: str, env_: dict) -> None:
-        self.binary, self.env = binary, env_
+    def __init__(self, binary: str, env_: dict, sheet_id: str | None = None) -> None:
+        self.binary, self.env, self.sheet_id = binary, env_, sheet_id
 
     def get(self, a1: str) -> list:
-        sid, _ = sheet_ids()
+        sid = self.sheet_id or sheet_ids()[0]
         cmd = ([sys.executable] if self.binary.endswith('.py') else []) + [self.binary, 'get', sid, a1]
         p = subprocess.run(cmd, cwd=ROOT, env=self.env, capture_output=True, text=True, timeout=120)
         if p.returncode != 0:
@@ -1460,13 +1494,13 @@ class SheetReader:
         return json.loads(p.stdout)
 
 
-def sheet_reader(e: dict, snapshot: str | None) -> SheetReader | None:
+def sheet_reader(e: dict, snapshot: str | None, sheet_id: str | None = None) -> SheetReader | None:
     b = real_sheet_bin(e)
     if b:
-        return SheetReader(b, e)
+        return SheetReader(b, e, sheet_id=sheet_id)
     if snapshot and os.path.exists(os.path.join(ROOT, snapshot)):
         return SheetReader(os.path.join(HERE, 'gsheets_replay.py'),
-                           dict(e, GSHEETS_SNAPSHOT=os.path.join(ROOT, snapshot)))
+                           dict(e, GSHEETS_SNAPSHOT=os.path.join(ROOT, snapshot)), sheet_id=sheet_id)
     return None
 
 
@@ -1631,8 +1665,18 @@ def cmd_check(a) -> int:
     if not ok:
         bad.append('sheet')
     reader = sheet_reader(e, a.sheet_snapshot) if ok else None
+    # The outreach copy check reads the Outreach Copy sheet (oc.SHEET_ID), never
+    # the planner sheet `reader` above reads (demand_check's own job): a mixed-up
+    # reader fetches the wrong tabs and every check comes back sheet_unreadable.
+    oc_reader = None
+    if ok:
+        try:
+            oc_sheet_id = code_import('tools.ingest.outreach_copy').SHEET_ID
+            oc_reader = sheet_reader(e, a.sheet_snapshot, sheet_id=oc_sheet_id)
+        except Exception:  # noqa: BLE001 - fail closed: outreach_copy_check treats None as unreadable
+            oc_reader = None
     try:
-        oc_line, oc_rec, oc_rc = outreach_copy_check(e, reader)
+        oc_line, oc_rec, oc_rc = outreach_copy_check(e, oc_reader)
     except Exception as ex:  # noqa: BLE001 - fail closed: a crash is still 'bad', never a stop
         oc_line, oc_rec, oc_rc = f'outreach copy: not read ({type(ex).__name__}: {redact(str(ex))})', {}, 1
     print(oc_line)
@@ -1641,7 +1685,12 @@ def cmd_check(a) -> int:
         bad.append('outreach copy')
     live_hooks = oc_rec.get('live_hooks') or []
     h2_live = any(h.get('signal') == 'hiring' for h in live_hooks)
-    if h2_live and not e.get('TREG_TOKEN'):
+    if 'live_hooks' not in oc_rec:
+        # the check never produced a record at all (crash, unreadable sheet):
+        # H2's status is unknown, never "not Live". A stale-but-read record
+        # (oc_rc != 0 with its own live_hooks list) still reports normally.
+        print('treg: not checked (outreach copy unreadable, H2 status unknown)')
+    elif h2_live and not e.get('TREG_TOKEN'):
         print('treg: TREG_TOKEN MISSING (H2 is Live)')
         bad.append('TREG_TOKEN')
     elif h2_live:

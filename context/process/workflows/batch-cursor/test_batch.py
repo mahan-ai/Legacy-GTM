@@ -683,6 +683,45 @@ def test_presence_background_read_feeds_f1_and_final_not_p2():
         check('it took about the read time, not the 25-min cap', time.time() - t0 < 20, True)
 
 
+def test_email1_prepare_gets_batch_flag_and_hiring_and_merged_listing_facts():
+    """HIGH-1/HIGH-2 fix: `email1 prepare` always carries the required
+    `--batch B` (F11.10), and reads the merged listing facts file plus this
+    round's hiring facts (F8.8) -- the same files the final plan's
+    facts_paths holds, never the LinkedIn presence file."""
+    with tempfile.TemporaryDirectory() as root:
+        s, _ = presence_state(root, None)
+        write(root, 'tools/research/runs/2026-10-13-exp-hiring-facts.json', json.dumps({'facts': []}))
+        sim = Sim(root, s, presence_needed=[{'record_id': 'p1', 'linkedin': 'https://www.linkedin.com/in/p1'}])
+        with patched(presence_cmd=fake_bg_presence(0.05, True), PRESENCE_POLL_S=0.02):
+            write(root, 'tools/research/runs/r1/facts.json',
+                  json.dumps({'facts': [{'account_id': 'acc1', 'name': 'listing_category'}]}))
+            write(root, 'tools/research/runs/r2/facts.json',
+                  json.dumps({'facts': [{'account_id': 'acc2', 'name': 'listing_name'}]}))
+            batch.sh_code = sim
+            batch.stage_prepare(s)
+            batch.save(s)
+            s = batch.load()
+            s['facts'] = ['tools/research/runs/r1/facts.json', 'tools/research/runs/r2/facts.json']
+            batch.save(s)
+            batch.stage_contact(s)
+            s = batch.load()
+        email1 = [x for x in sim.calls if 'email1 prepare' in x]
+        check('one email1 prepare call', len(email1), 1)
+        cmd = email1[0]
+        check('--batch exp-b1 present', '--batch exp-b1' in cmd, True)
+        merged = 'tools/research/runs/2026-10-13-exp-b1-listings-all-facts.json'
+        check('merged listing facts passed, not the two originals',
+              (f'--facts {merged}' in cmd, 'r1/facts.json' in cmd, 'r2/facts.json' in cmd), (True, False, False))
+        check('merged file actually written with both facts',
+              len(batch.readj(merged, {}).get('facts') or []), 2)
+        check('hiring facts passed', '--facts tools/research/runs/2026-10-13-exp-hiring-facts.json' in cmd, True)
+        check('presence never passed to email1', 'presence' in cmd, False)
+        plans = {re.search(r'--label (\S+)', x).group(1): x for x in sim.calls if 'tools.planner plan' in x}
+        check('the final plan gets the merged listing facts too', f'--facts {merged}' in plans.get('exp-b1-final', ''), True)
+        check('the final plan gets this round\'s hiring facts too',
+              '--facts tools/research/runs/2026-10-13-exp-hiring-facts.json' in plans.get('exp-b1-final', ''), True)
+
+
 def test_presence_fallbacks():
     needed = [{'record_id': 'p1', 'linkedin': 'https://www.linkedin.com/in/p1'}]
     # 1. the background read wrote nothing, the foreground retry neither: carry on without LinkedIn
@@ -1345,6 +1384,9 @@ def test_check_outreach_copy_and_treg():
         ('fresh, H2 Live, no token', FRESH_OC_HIRING, None, True, 'treg: TREG_TOKEN MISSING (H2 is Live)'),
         ('fresh, H2 Live, token set', FRESH_OC_HIRING, 'tok', False, 'treg: ok (H2 is Live)'),
         ('fresh, H2 not Live', FRESH_OC, None, False, 'treg: not needed (H2 not Live)'),
+        ('crash, no live_hooks at all: H2 unknown, never "not Live"',
+         lambda e, r: (_ for _ in ()).throw(RuntimeError('boom')),
+         None, True, 'treg: not checked (outreach copy unreadable, H2 status unknown)'),
     )
     with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
         batch.ROOT = root
@@ -1368,6 +1410,70 @@ def test_check_outreach_copy_and_treg():
                         check(f'{name}: rc non-zero', rc != 0, True)
         finally:
             urllib.request.urlopen = real_open
+
+
+def test_sheet_reader_sheet_id_and_check_uses_outreach_copy_sheet():
+    """HIGH-3 fix: `SheetReader` reads whatever sheet_id it was given, never
+    always the planner's, and `cmd_check` hands `outreach_copy_check` a
+    reader pointed at `outreach_copy.SHEET_ID`, not the planner sheet
+    `demand_check` reads."""
+    seen = []
+
+    def fake_run(cmd, **kw):
+        seen.append(cmd)
+        class P:
+            returncode, stdout, stderr = 0, '[]', ''
+        return P()
+    with patched(subprocess=type('M', (), {'run': staticmethod(fake_run)})):
+        r1 = batch.SheetReader('gsheets', {})
+        r1.get('A1')
+        r2 = batch.SheetReader('gsheets', {}, sheet_id='oc-sheet-123')
+        r2.get('A1')
+    check('default reader uses the planner sheet id', seen[0][2], batch.sheet_ids()[0])
+    check('reader with sheet_id uses that id instead', seen[1][2], 'oc-sheet-123')
+
+    import argparse
+    import urllib.request
+    captured = {}
+    real_sheet_reader = batch.sheet_reader
+
+    def spy_sheet_reader(e, snap, sheet_id=None):
+        r = real_sheet_reader(e, snap, sheet_id=sheet_id)
+        captured[sheet_id or 'planner'] = r
+        return r
+    vh = {'flags': [], 'table': ['```', 'x', '```'], 'notes': []}
+    envs = dict({k: 'x' for k in batch.REQUIRED_ENV}, SENDING_PROVIDER='smartlead',
+                GSHEETS_BIN=os.path.abspath(__file__), GSHEETS_REFRESH_TOKEN='x', TREG_TOKEN=None)
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
+        batch.ROOT = root
+
+        class Answer:
+            def read(self):
+                return b'{"results": []}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+        real_open, real_urlopen = urllib.request.urlopen, None
+        try:
+            urllib.request.urlopen = lambda req, timeout=30: Answer()
+            with patched(sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
+                         spend_check=lambda e: dict(GUARD_OK), outreach_copy_check=FRESH_OC,
+                         sheet_reader=spy_sheet_reader):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    batch.cmd_check(argparse.Namespace(sheet_snapshot=None, linkedin=False, plan_today=None,
+                                                        out=os.path.join(root, 'pre-oc.json')))
+        finally:
+            urllib.request.urlopen = real_open
+    check('cmd_check built a reader for the Outreach Copy sheet', captured.get(oc_sheet_id()) is not None, True)
+    check('and a separate default reader for the planner', 'planner' in captured, True)
+
+
+def oc_sheet_id() -> str:
+    return batch.code_import('tools.ingest.outreach_copy').SHEET_ID
 
 
 def FRESH_OC_HIRING(e, reader):
@@ -1430,13 +1536,14 @@ TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rou
          test_v1_prepare_unchanged,
          test_plan_lock_serialises_processes, test_freeze_holds_the_plan_lock_once, test_commit_and_push_paths,
          test_commit_never_reverts_sibling_files,
-         test_presence_background_read_feeds_f1_and_final_not_p2, test_presence_fallbacks,
+         test_presence_background_read_feeds_f1_and_final_not_p2,
+         test_email1_prepare_gets_batch_flag_and_hiring_and_merged_listing_facts, test_presence_fallbacks,
          test_linkedin_queue_runs_once, test_sheet_source, test_presence_wait_ends_on_exit_line_and_zombies_are_dead,
          test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
          test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
          test_log_sync_runs_in_the_background, test_apify_concurrency_field, test_demand_check, test_engine_verdict,
          test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard,
-         test_check_outreach_copy_and_treg)
+         test_check_outreach_copy_and_treg, test_sheet_reader_sheet_id_and_check_uses_outreach_copy_sheet)
 
 
 def main() -> int:
