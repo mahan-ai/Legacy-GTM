@@ -1,0 +1,291 @@
+"""Offline tests for email1_tables.py: load_rows, pair_table, person_table,
+rule_hits and the CLI. `tools.research.email1` (W3's module, built in
+parallel) is faked here with a module stub under its own name, so these
+tests run before the real email1.py exists and are not coupled to its
+regexes.
+
+    PYTHONPATH=. python3 context/process/workflows/batch/test_email1_tables.py
+"""
+from __future__ import annotations
+
+import importlib.util
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import types
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+sys.path.insert(0, REPO)
+
+FAILURES: list[str] = []
+
+
+def check(label, got, want):
+    ok = got == want
+    print(f"  {'PASS' if ok else 'FAIL'}  {label}" + ('' if ok else f'\n        got  {got!r}\n        want {want!r}'))
+    if not ok:
+        FAILURES.append(label)
+
+
+def load():
+    spec = importlib.util.spec_from_file_location('email1_tables', os.path.join(HERE, 'email1_tables.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def fake_check_email1(hook_line, person):
+    """A stand-in for tools.research.email1.check_email1: pure, never
+    short-circuits, matching the documented signature
+    (hook_line, person) -> (line, findings[(code, detail)], flags[(code, detail)])."""
+    findings = []
+    flags = []
+    if '—' in hook_line or '–' in hook_line:
+        findings.append(('em_dash', hook_line))
+    if '?' in hook_line:
+        findings.append(('bad_join', '?'))
+    if len(hook_line.split()) > 25:
+        findings.append(('too_long', len(hook_line.split())))
+    if person.get('_flag_same_shape'):
+        flags.append(('email1:same_shape', 'x'))
+    return hook_line, findings, flags
+
+
+def install_fake_email1():
+    """Registers tools.research.email1 as a fake module (fresh each call),
+    the way a real import of W3's module would resolve, so email1_tables'
+    LAZY `from tools.research.email1 import check_email1` finds it."""
+    mod = types.ModuleType('tools.research.email1')
+    mod.check_email1 = fake_check_email1
+    sys.modules['tools.research.email1'] = mod
+    # tools.research must exist as a package for the submodule import to work
+    if 'tools.research' not in sys.modules:
+        pkg = types.ModuleType('tools.research')
+        pkg.__path__ = []
+        sys.modules['tools.research'] = pkg
+    if 'tools' not in sys.modules:
+        top = types.ModuleType('tools')
+        top.__path__ = []
+        sys.modules['tools'] = top
+
+
+def uninstall_fake_email1():
+    sys.modules.pop('tools.research.email1', None)
+
+
+PERSON_A = {
+    'record_id': 'p1', 'campaign_name': 'sales/Leasing/L4/C-suite/11-250/magnet',
+    'hook_id': 'H1', 'magnet_id': '24', 'config_version': 'oc-3f9a1c2e7d',
+    'pair_label': 'H1 Slow listing x 24 Get your listings leased quicker',
+    'subject_1': 'leasing at Atrium',
+    'frame': 'Hi {{first_name}},\n\n{{hook}} Get your listings leased quicker.\n\nBest,\nLuka',
+    'email_1': 'Hi {{first_name}},\n\nAtrium has a unit up 45 days. Get your listings leased quicker.\n\nBest,\nLuka',
+}
+PERSON_B = {
+    'record_id': 'p2', 'campaign_name': 'sales/Leasing/L3/Head/11-250/magnet',
+    'hook_id': 'H1', 'magnet_id': '24', 'config_version': 'oc-3f9a1c2e7d',
+    'pair_label': 'H1 Slow listing x 24 Get your listings leased quicker',
+    'subject_1': 'leasing at Beacon',
+    'frame': 'Hi {{first_name}},\n\n{{hook}} Get your listings leased quicker.\n\nBest,\nLuka',
+    'email_1': 'Hi {{first_name}},\n\nBeacon has a unit up for 60 days—want to chat?'
+               ' Get your listings leased quicker.\n\nBest,\nLuka',
+}
+PERSON_C_HELD = {
+    'record_id': 'p3', 'campaign_name': 'sales/Leasing/L2/Manager/11-250/magnet',
+    'hook_id': 'H2', 'magnet_id': '90', 'config_version': 'oc-3f9a1c2e7d',
+    'pair_label': 'H2 Direct x 90 Walkthrough', 'subject_1': 'leasing at Carver',
+    'stop': {'reason': 'email1:held_by_writer', 'detail': 'left the company'},
+}
+PEOPLE = {'p1': PERSON_A, 'p2': PERSON_B, 'p3': PERSON_C_HELD}
+
+
+def write_run(root, batch, people, *, date='2026-10-26', config_version=None):
+    run_id = f'{date}-{batch}-email1'
+    d = os.path.join(root, run_id)
+    os.makedirs(d, exist_ok=True)
+    doc = {'batch': batch, 'people': people}
+    if config_version:
+        doc['config_version'] = config_version
+    with open(os.path.join(d, 'state.json'), 'w') as f:
+        json.dump(doc, f)
+    return run_id
+
+
+def test_load_rows_finds_newest_matching_run():
+    et = load()
+    with tempfile.TemporaryDirectory() as d:
+        write_run(d, 'loop-oct26-b1', {'p0': PERSON_A}, date='2026-10-24')
+        newest = write_run(d, 'loop-oct26-b1', PEOPLE, date='2026-10-26')
+        write_run(d, 'loop-oct26-b2', {'px': PERSON_A}, date='2026-10-26')  # a different batch: ignored
+        run_id, people = et.load_rows('loop-oct26-b1', runs_dir=d)
+        check('load_rows: picks the newest run directory for this batch', run_id, newest)
+        check('load_rows: returns that run\'s people dict', set(people), {'p1', 'p2', 'p3'})
+        run_id2, people2 = et.load_rows('loop-never-ran', runs_dir=d)
+        check('load_rows: no matching run -> (None, {})', (run_id2, people2), (None, {}))
+
+
+def test_load_rows_skips_unreadable_and_non_dict():
+    et = load()
+    with tempfile.TemporaryDirectory() as d:
+        bad = os.path.join(d, '2026-10-20-loop-x-email1')
+        os.makedirs(bad)
+        with open(os.path.join(bad, 'state.json'), 'w') as f:
+            f.write('{not json')
+        good = write_run(d, 'loop-x', {'p1': PERSON_A}, date='2026-10-25')
+        run_id, people = et.load_rows('loop-x', runs_dir=d)
+        check('load_rows: an unreadable run is skipped, the next match used', (run_id, set(people)),
+              (good, {'p1'}))
+        no_dir = os.path.join(d, 'empty')
+        os.makedirs(no_dir)
+        run_id3, people3 = et.load_rows('whatever', runs_dir=no_dir)
+        check('load_rows: an empty runs_dir -> (None, {})', (run_id3, people3), (None, {}))
+        run_id4, people4 = et.load_rows('whatever', runs_dir=os.path.join(d, 'does-not-exist'))
+        check('load_rows: a missing runs_dir -> (None, {}), never raises', (run_id4, people4), (None, {}))
+
+
+def test_pair_table():
+    et = load()
+    out = et.pair_table(PEOPLE)
+    check('pair_table: header', out.splitlines()[0], '| Hook x magnet | People |')
+    check('pair_table: H1x24 has 2 people (p1, p2), H2x90 has 1', out.splitlines()[2:],
+          ['| H1x24 | 2 |', '| H2x90 | 1 |'])
+    check('pair_table: empty input', et.pair_table({}).splitlines()[-1], '| (none) | 0 |')
+    check('pair_table: a row missing hook/magnet ids still counts, as "?"',
+          et.pair_table({'x': {}}).splitlines()[-1], '| ?x? | 1 |')
+
+
+def test_person_table():
+    et = load()
+    out = et.person_table(PEOPLE)
+    check('person_table: header', out.splitlines()[0], '| Record | Campaign | Pair | Subject |')
+    check('person_table: one row per person, sorted by record id', len(out.splitlines()), 1 + 1 + 3)
+    check('person_table: p1 row carries campaign, pair and subject',
+          [l for l in out.splitlines() if l.startswith('| p1 ')],
+          ['| p1 | sales/Leasing/L4/C-suite/11-250/magnet | H1 Slow listing x 24 Get your listings leased '
+           'quicker | leasing at Atrium |'])
+
+
+def test_hook_line_extraction_from_frame():
+    et = load()
+    check('hook line pulled back out of email_1 using frame', et._hook_line_of(PERSON_A),
+          'Atrium has a unit up 45 days.')
+    check('frame with no {{hook}} placeholder: falls back to the whole email_1',
+          et._hook_line_of({'frame': 'no placeholder here', 'email_1': 'the whole thing'}), 'the whole thing')
+    check('email_1 that does not line up with frame (hand-edited after verify): falls back',
+          et._hook_line_of({'frame': 'Hi {{first_name}},\n\n{{hook}} tail.', 'email_1': 'totally different'}),
+          'totally different')
+
+
+def test_rule_hits_calls_check_email1_and_skips_held():
+    et = load()
+    install_fake_email1()
+    try:
+        hits = et.rule_hits(PEOPLE)
+        check('rule_hits: a held/stopped person is skipped and counted separately',
+              (hits['people'], hits['stopped']), (2, 1))
+        check('rule_hits: p2\'s em dash and ? both counted (fake_check_email1)',
+              (hits['findings'].get('em_dash'), hits['findings'].get('bad_join')), (1, 1))
+        check('rule_hits: no findings on p1\'s clean line', hits['findings'].get('too_long'), None)
+        check('rule_hits: flags come from the same pure check, never a copy',
+              et.rule_hits({'x': {'_flag_same_shape': True, 'frame': 'Hi\n\n{{hook}} y', 'email_1': 'Hi\n\nz y'}})
+              ['flags'], {'email1:same_shape': 1})
+    finally:
+        uninstall_fake_email1()
+
+
+def test_rule_hits_is_lazy_about_email1_module():
+    """email1_tables never imports tools.research.email1 at module load:
+    loading the module (and calling every other function) must not require
+    it to exist."""
+    et = load()
+    uninstall_fake_email1()
+    check('pair_table/person_table/load_rows need no email1 import',
+          (bool(et.pair_table(PEOPLE)), bool(et.person_table(PEOPLE))), (True, True))
+    raised = False
+    try:
+        et.rule_hits({'p1': PERSON_A})
+    except ImportError:
+        raised = True
+    check('rule_hits without the real or fake email1 module: raises ImportError (not swallowed, not a crash '
+          'somewhere stranger)', raised, True)
+
+
+def test_cli_exit_1_when_no_run():
+    et = load()
+    buf = io.StringIO()
+    with tempfile.TemporaryDirectory() as d:
+        with redirect_stdout(buf):
+            code = et.main(['loop-never-ran', '--runs-dir', d])
+    check('CLI: no run -> exit 1', code, 1)
+    check('CLI: no run -> the exact message', buf.getvalue().strip(), 'no email1 run for loop-never-ran')
+
+
+def test_cli_prints_config_tables_and_rule_line():
+    et = load()
+    install_fake_email1()
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            write_run(d, 'loop-oct26-b1', PEOPLE, date='2026-10-26')
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = et.main(['loop-oct26-b1', '--runs-dir', d])
+        out = buf.getvalue()
+        check('CLI: exit 0', code, 0)
+        check('CLI: the Config line', out.splitlines()[0], 'Config: outreach copy oc-3f9a1c2e7d')
+        check('CLI: the hook x magnet table header is present', '| Hook x magnet | People |' in out, True)
+        check('CLI: the person table header is present', '| Record | Campaign | Pair | Subject |' in out, True)
+        check('CLI: the Email 1 rules line, with findings and flags', any(
+            l.startswith('Email 1 rules: 2 people checked, 1 stopped;') and 'findings' in l and 'flags' in l
+            for l in out.splitlines()), True)
+    finally:
+        uninstall_fake_email1()
+
+
+def test_cli_matches_subprocess_run():
+    """The CLI exactly as batch-to-review-v5.js's finish step invokes it:
+    PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py <batch>,
+    from the repo root, with the script at its real nested path (so its own
+    REPO/sys.path computation, not just --runs-dir, is exercised)."""
+    with tempfile.TemporaryDirectory() as fake_repo:
+        batch_dir = os.path.join(fake_repo, 'context', 'process', 'workflows', 'batch')
+        os.makedirs(batch_dir)
+        shutil.copy(os.path.join(HERE, 'email1_tables.py'), os.path.join(batch_dir, 'email1_tables.py'))
+        runs_dir = os.path.join(fake_repo, 'tools', 'research', 'runs')
+        os.makedirs(runs_dir)
+        write_run(runs_dir, 'loop-oct26-b1', {'p1': dict(PERSON_A)}, date='2026-10-26')
+        tr_dir = os.path.join(fake_repo, 'tools', 'research')
+        for pkg_dir in (os.path.join(fake_repo, 'tools'), tr_dir):
+            with open(os.path.join(pkg_dir, '__init__.py'), 'w'):
+                pass
+        with open(os.path.join(tr_dir, 'email1.py'), 'w') as f:
+            f.write('def check_email1(hook_line, person):\n    return hook_line, [], []\n')
+        script = os.path.join(batch_dir, 'email1_tables.py')
+        env = dict(os.environ, PYTHONPATH='.')
+        p = subprocess.run([sys.executable, script, 'loop-oct26-b1'], cwd=fake_repo, env=env,
+                           capture_output=True, text=True, timeout=30)
+        check('subprocess CLI: exit 0', (p.returncode, p.stderr[-300:]), (0, ''))
+        check('subprocess CLI: Config line printed', p.stdout.splitlines()[:1], ['Config: outreach copy oc-3f9a1c2e7d'])
+        p2 = subprocess.run([sys.executable, script, 'no-such-batch'], cwd=fake_repo, env=env,
+                            capture_output=True, text=True, timeout=30)
+        check('subprocess CLI: exit 1 for a batch with no run', (p2.returncode, p2.stdout.strip()),
+              (1, 'no email1 run for no-such-batch'))
+
+
+TESTS = [test_load_rows_finds_newest_matching_run, test_load_rows_skips_unreadable_and_non_dict,
+         test_pair_table, test_person_table, test_hook_line_extraction_from_frame,
+         test_rule_hits_calls_check_email1_and_skips_held, test_rule_hits_is_lazy_about_email1_module,
+         test_cli_exit_1_when_no_run, test_cli_prints_config_tables_and_rule_line,
+         test_cli_matches_subprocess_run]
+
+if __name__ == '__main__':
+    for t in TESTS:
+        print(t.__name__)
+        t()
+    print(f'{len(FAILURES)} FAILED' if FAILURES else 'all email1_tables tests passed')
+    sys.exit(1 if FAILURES else 0)
