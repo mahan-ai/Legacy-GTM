@@ -1,0 +1,512 @@
+#!/usr/bin/env bash
+# Offline, self-contained test for digest.py / digest.sh (F26.1).
+#
+# Everything lives under a mktemp dir and a from-scratch LOCAL git repo
+# (never origin, never a `git fetch`, never any network call). Nothing is
+# written to the real repo or to loops/sales-hook-magnet/evidence/.
+#
+# Covers, in order:
+#   A. the forbidden-string + syntax checks on all 3 owned files;
+#   B. one of each criterion status (PASS/FAIL/RECORDED/WAITING/GATED),
+#      plus the negative-expect ('!'), $VAR-expansion, EMPTY-output, and
+#      exit-code-aware test-runner rows from the verifier findings;
+#   C. the deploy-drift line: a normal PASS, a FAIL-path drift (one
+#      function behind), and a rollback PASS (the prod-0/pre-loop-prod
+#      case) -- all against a local git fixture, never the real repo;
+#   D. 5 mutation tests: each disables one guard in a scratch copy of
+#      digest.py and proves the existing fixtures above would have caught
+#      it (the mutated run must disagree with the correct answer) --
+#      drift sha-equality, drift ancestor check, the WAITING clock
+#      (is_future forced True), the withdrawn skip, and the --quick F21.5
+#      "new failed" digit-run parsing (a substring-'0' regex misreading
+#      '10 new failed' as zero);
+#   E. the DIGEST_DEPTH recursion guard in digest.sh itself.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+cd "$REPO_ROOT"
+
+DIGEST_PY="$SCRIPT_DIR/digest.py"
+DIGEST_SH="$SCRIPT_DIR/digest.sh"
+
+fail() {
+  echo "FAIL: $1" >&2
+  exit 1
+}
+
+# The same forbidden-string pattern F26.1 greps digest.sh for, built so
+# this file itself never carries the literal substrings either.
+P='--ap''ply|lambda inv''oke|deploy-cle''an'
+
+echo "== forbidden-string check (digest.sh, digest.py, digest_checks.tsv) =="
+for f in loops/sales-hook-magnet/digest.sh loops/sales-hook-magnet/digest.py loops/sales-hook-magnet/digest_checks.tsv; do
+  n=$(grep -c -E -- "$P" "$f" || true)
+  [ "$n" = "0" ] || fail "$f has $n forbidden-string hit(s)"
+  echo "$f: 0 forbidden-string hits"
+done
+
+bash -n "$DIGEST_SH" || fail "digest.sh fails bash -n"
+python3 -c "import ast; ast.parse(open('$DIGEST_PY').read())" \
+  || fail "digest.py fails to parse"
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+# ---------------------------------------------------------------------------
+# Shared fixture: a from-scratch local git repo, no network, ever.
+#   BASE_SHA  -- the first commit.
+#   MAIN_SHA  -- a child of BASE_SHA; refs/remotes/origin/main points here.
+#   PROD0_SHA -- a sibling commit off BASE_SHA (NOT an ancestor of MAIN_SHA);
+#                refs/remotes/origin/pre-loop-prod points here, modelling
+#                the real prod-0 / pre-loop-prod split.
+# Both remote-tracking refs are created with `git update-ref`, never a
+# `git fetch` or any other network operation.
+# ---------------------------------------------------------------------------
+GITROOT="$TMP/gitroot"
+mkdir -p "$GITROOT"
+git -C "$GITROOT" init -q
+git -C "$GITROOT" config user.email test@example.com
+git -C "$GITROOT" config user.name test
+echo base > "$GITROOT/f.txt"
+git -C "$GITROOT" add f.txt
+git -C "$GITROOT" commit -q -m base
+BASE_SHA="$(git -C "$GITROOT" rev-parse HEAD)"
+echo more >> "$GITROOT/f.txt"
+git -C "$GITROOT" commit -qam head2
+MAIN_SHA="$(git -C "$GITROOT" rev-parse HEAD)"
+git -C "$GITROOT" update-ref refs/remotes/origin/main "$MAIN_SHA"
+
+git -C "$GITROOT" checkout -q "$BASE_SHA"
+echo other > "$GITROOT/g.txt"
+git -C "$GITROOT" add g.txt
+git -C "$GITROOT" commit -q -m prod0
+PROD0_SHA="$(git -C "$GITROOT" rev-parse HEAD)"
+git -C "$GITROOT" update-ref refs/remotes/origin/pre-loop-prod "$PROD0_SHA"
+git -C "$GITROOT" checkout -q "$MAIN_SHA"
+
+if git -C "$GITROOT" merge-base --is-ancestor "$PROD0_SHA" "$MAIN_SHA"; then
+  fail "fixture bug: PROD0_SHA must NOT be an ancestor of MAIN_SHA"
+fi
+
+# A fake `aws` that only ever answers the one read-only call digest.py's
+# deploy-drift line makes, keyed by --function-name, reading the two
+# commits it should report from the environment. Refuses everything else
+# -- it can never touch a real AWS account.
+FAKE_BIN="$TMP/bin"
+mkdir -p "$FAKE_BIN"
+cat > "$FAKE_BIN/aws" <<'FAKEAWS'
+#!/usr/bin/env bash
+if [[ "$*" == *"get-function-configuration"* ]]; then
+  fn=""
+  prev=""
+  for a in "$@"; do
+    if [[ "$prev" == "--function-name" ]]; then fn="$a"; fi
+    prev="$a"
+  done
+  case "$fn" in
+    gtm-ingest) echo "${FAKE_INGEST_COMMIT:-}" ;;
+    gtm-reply-agent) echo "${FAKE_REPLY_COMMIT:-}" ;;
+    *) echo "fake aws: unexpected function $fn" >&2; exit 1 ;;
+  esac
+  exit 0
+fi
+echo "fake aws: unexpected args: $*" >&2
+exit 1
+FAKEAWS
+chmod +x "$FAKE_BIN/aws"
+
+# Runs digest.py with cwd = the local git fixture (so every git call in
+# deploy-drift resolves against GITROOT's local refs, never the real repo
+# or the network) and DIGEST_LOOP_DIR = $1. $2 (optional) overrides which
+# digest.py to run, for the mutant tests.
+run_digest() {
+  local loop_dir="$1"
+  local py="${2:-$DIGEST_PY}"
+  ( cd "$GITROOT" && DIGEST_LOOP_DIR="$loop_dir" PATH="$FAKE_BIN:$PATH" python3 "$py" )
+}
+
+# ---------------------------------------------------------------------------
+# Part B: one of each criterion status, plus the verifier-finding rows
+# (negative expect, $VAR expansion, EMPTY output, exit-code-aware test
+# runner). All evidence/tsv live under $TMP/crit, never the real repo.
+# ---------------------------------------------------------------------------
+CRIT="$TMP/crit"
+mkdir -p "$CRIT/evidence/BASE-0"
+
+echo "$MAIN_SHA  deploy to prod" > "$CRIT/evidence/deploys.txt"
+echo "$PROD0_SHA" > "$CRIT/evidence/BASE-0/prod-0-sha.txt"
+
+cat > "$CRIT/digest_checks.tsv" <<'TSV'
+criterion	ds	tag	door	recheck	expect
+T1.1	DS1	repeat	-	echo HELLO_PASS	HELLO_PASS
+T1.2	DS1	repeat	-	echo NOPE_OUTPUT	WILL_NEVER_MATCH_XYZ
+T1.3	DS1	recorded	-	-	-
+T1.4	DS1	repeat	-	echo SHOULD_NOT_RUN	x
+T1.5	DS1	repeat	D9	echo SHOULD_NOT_RUN	x
+T1.6	DS1	repeat	-	echo "RESULT-$MYVAR"	RESULT-$MYVAR
+T1.7	DS1	repeat	-	echo "nothing bad here"	!bad_pattern_xyz
+T1.8	DS1	repeat	-	echo "bad_pattern_xyz is here"	!bad_pattern_xyz
+T1.9	DS1	repeat	-	echo "unexpected content"	\A\s*\Z
+T1.10	DS1	repeat	-	true	\A\s*\Z
+T1.11	DS1	repeat	-	echo "FAIL: hook_id missing"; exit 1	\b(pass|ok|passed)\b
+T1.12	DS1	repeat	-	echo "1 ok but exiting nonzero"; exit 1	\b(pass|ok|passed)\b
+T1.13	DS1	repeat	-	echo "1 ok"; exit 0	\b(pass|ok|passed)\b
+T1.14	DS1	withdrawn	-	-	-
+T1.15	DS1	repeat	-	echo '"hello"'	"hello"
+TSV
+
+cat > "$CRIT/evidence/T1.1.txt" <<'EOF'
+VERIFY T1.1 · verifier test-agent (not worker W0) · at 2026-01-01T00:00:00Z
+cmd: echo HELLO_PASS
+exit: 0
+output:
+HELLO_PASS
+EOF
+
+cat > "$CRIT/evidence/T1.2.txt" <<'EOF'
+VERIFY T1.2 · verifier test-agent (not worker W0) · at 2026-01-01T00:05:00Z
+cmd: echo NOPE_OUTPUT
+exit: 0
+output:
+NOPE_OUTPUT
+EOF
+
+cat > "$CRIT/evidence/T1.3.txt" <<'EOF'
+VERIFY T1.3 · verifier test-agent (not worker W0) · at 2026-02-02T00:00:00Z
+cmd: (one-time record, never re-run)
+exit: 0
+output:
+recorded by design
+EOF
+
+# T1.4 has no evidence file: it is not flipped, and waits on a vendor
+# clock in the future.
+cat > "$CRIT/evidence/waiting.txt" <<'EOF'
+T1.4|TestSystem|2099-01-01T00:00:00Z
+EOF
+
+# T1.5 has no evidence file either, and its door (D9) names no approval
+# line, so it reads GATED.
+cat > "$CRIT/evidence/approvals.md" <<'EOF'
+# Approvals
+(scratch test: no door lines recorded here)
+EOF
+
+cat > "$CRIT/evidence/vars.env" <<'EOF'
+MYVAR=zzz42
+EOF
+
+for c in T1.6 T1.7 T1.8 T1.9 T1.10 T1.11 T1.12 T1.13 T1.15; do
+  cat > "$CRIT/evidence/$c.txt" <<EOF
+VERIFY $c · verifier test-agent (not worker W0) · at 2026-01-01T00:10:00Z
+cmd: (scratch fixture row)
+exit: 0
+output:
+scratch
+EOF
+done
+
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+
+echo "== running digest.py against the criteria fixture =="
+OUT="$(run_digest "$CRIT")"
+echo "$OUT"
+echo "== end of digest output =="
+
+echo "$OUT" | grep -qE '^# DS1$' || fail "missing '# DS1' group header"
+
+echo "$OUT" | grep -qE '^PASS T1\.1 HELLO_PASS$' \
+  || fail "T1.1 (repeat, passing recheck) did not read PASS"
+
+echo "$OUT" | grep -qE '^FAIL T1\.2 NOPE_OUTPUT$' \
+  || fail "T1.2 (repeat, failing recheck) did not read FAIL with its mismatching line"
+
+echo "$OUT" | grep -qE '^RECORDED T1\.3 2026-02-02T00:00:00Z$' \
+  || fail "T1.3 (recorded) did not read RECORDED with its VERIFY time"
+
+echo "$OUT" | grep -qE '^WAITING T1\.4 TestSystem until 2099-01-01T00:00:00Z$' \
+  || fail "T1.4 (not flipped, future waiting.txt entry) did not read WAITING"
+
+echo "$OUT" | grep -qE '^GATED T1\.5 D9$' \
+  || fail "T1.5 (not flipped, ungranted door) did not read GATED"
+
+echo "$OUT" | grep -qE '^PASS T1\.6 RESULT-zzz42$' \
+  || fail "T1.6 (\$VAR-expansion in expect, F21.8 fix) did not read PASS"
+
+echo "$OUT" | grep -qE '^PASS T1\.7 absent: bad_pattern_xyz$' \
+  || fail "T1.7 (negative '!' expect, absent -> PASS, F10.6 fix) did not read PASS"
+
+echo "$OUT" | grep -qE '^FAIL T1\.8 present: bad_pattern_xyz is here$' \
+  || fail "T1.8 (negative '!' expect, present -> FAIL) did not read FAIL"
+
+echo "$OUT" | grep -qE '^FAIL T1\.9 unexpected content$' \
+  || fail "T1.9 (EMPTY expect, a real hit -> FAIL) did not read FAIL"
+
+echo "$OUT" | grep -qE '^PASS T1\.10' \
+  || fail "T1.10 (EMPTY expect, truly empty -> PASS) did not read PASS"
+
+echo "$OUT" | grep -qE '^FAIL T1\.11 FAIL: hook_id missing$' \
+  || fail "T1.11 ('FAIL: hook_id missing' exit-1, TEST_RUNNER_EXPECT word-boundary: 'hook_id' must not spuriously match 'ok') did not read FAIL"
+
+echo "$OUT" | grep -qE '^FAIL T1\.12 exit 1: 1 ok but exiting nonzero$' \
+  || fail "T1.12 (TEST_RUNNER_EXPECT content matches but exit 1, exit-code-aware fix) did not read FAIL"
+
+echo "$OUT" | grep -qE '^PASS T1\.13 ok$' \
+  || fail "T1.13 (TEST_RUNNER_EXPECT content matches and exit 0) did not read PASS"
+
+echo "$OUT" | grep -q 'T1\.14' \
+  && fail "T1.14 (withdrawn) must never appear in the output"
+
+# T1.15's expect field starts with a literal '"' (mirrors F21.3's real
+# expect). read_tsv's csv.QUOTE_NONE must keep that leading quote verbatim;
+# default csv quoting treats a field starting with '"' as the start of a
+# quoted field and silently eats that quote (and the next bare '"'), which
+# would still match 'hello' inside the real "hello" output -- a looser,
+# wrong match that a plain PASS/FAIL check can't tell apart from the fix.
+# Asserting the matched key keeps its quotes is what actually catches the
+# regression: reverting to default quoting prints 'PASS T1.15 hello'
+# (quotes gone), not 'PASS T1.15 "hello"'.
+echo "$OUT" | grep -qE '^PASS T1\.15 "hello"$' \
+  || fail "T1.15 (expect starting with a literal '\"', read_tsv QUOTE_NONE fix) did not read PASS with the leading quote intact"
+
+echo "$OUT" | grep -qE '^deploy-drift PASS' \
+  || fail "deploy-drift (normal path, local fixture) was not PASS"
+
+echo "$OUT" | grep -qE 'PASS 6 .* FAIL 5 .* GATED 1 .* WAITING 1 .* RECORDED 1' \
+  || fail "summary line did not read PASS 6 / FAIL 5 / GATED 1 / WAITING 1 / RECORDED 1 (T1.14 withdrawn must not be counted)"
+
+n=$(echo "$OUT" | grep -c -E -- "$P" || true)
+[ "$n" = "0" ] || fail "digest.py's own output carries a forbidden string"
+
+echo "criteria fixture: all checks passed"
+
+# ---------------------------------------------------------------------------
+# Part C: deploy-drift FAIL-path and rollback cases (each its own minimal
+# loop dir -- header-only tsv, only the deploy-drift line is under test).
+# ---------------------------------------------------------------------------
+EMPTY_TSV() {
+  mkdir -p "$1/evidence"
+  printf 'criterion\tds\ttag\tdoor\trecheck\texpect\n' > "$1/digest_checks.tsv"
+}
+
+echo "== deploy-drift: FAIL-path (one function behind) =="
+DRIFT_FAIL="$TMP/drift-fail"
+EMPTY_TSV "$DRIFT_FAIL"
+echo "$MAIN_SHA  deploy to prod" > "$DRIFT_FAIL/evidence/deploys.txt"
+export FAKE_INGEST_COMMIT="$BASE_SHA"   # one deploy behind: still an ancestor
+export FAKE_REPLY_COMMIT="$MAIN_SHA"    # up to date
+OUT_FAIL="$(run_digest "$DRIFT_FAIL")"
+echo "$OUT_FAIL" | tail -1
+echo "$OUT_FAIL" | grep -qE '^deploy-drift FAIL.*gtm-ingest: .* != ' \
+  || fail "FAIL-path drift (ingest one deploy behind) did not read deploy-drift FAIL naming gtm-ingest"
+echo "$OUT_FAIL" | grep -qE '^deploy-drift PASS' \
+  && fail "FAIL-path drift must never read PASS"
+
+echo "== deploy-drift: rollback (prod-0 checked against pre-loop-prod, not main) =="
+DRIFT_ROLLBACK="$TMP/drift-rollback"
+EMPTY_TSV "$DRIFT_ROLLBACK"
+mkdir -p "$DRIFT_ROLLBACK/evidence/BASE-0"
+echo "$MAIN_SHA  rollback to prod-0" > "$DRIFT_ROLLBACK/evidence/deploys.txt"
+echo "$PROD0_SHA" > "$DRIFT_ROLLBACK/evidence/BASE-0/prod-0-sha.txt"
+export FAKE_INGEST_COMMIT="$PROD0_SHA"
+export FAKE_REPLY_COMMIT="$PROD0_SHA"
+OUT_ROLLBACK="$(run_digest "$DRIFT_ROLLBACK")"
+echo "$OUT_ROLLBACK" | tail -1
+echo "$OUT_ROLLBACK" | grep -qF "deploy-drift PASS" \
+  || fail "rollback case did not read deploy-drift PASS (prod-0 must be checked against origin/pre-loop-prod, never origin/main)"
+echo "$OUT_ROLLBACK" | grep -qF "expected=$PROD0_SHA" \
+  || fail "rollback case's deploy-drift line did not name prod-0's own sha as expected"
+
+# Sanity check on the fixture itself: if the rollback ancestor check ran
+# against origin/main instead of origin/pre-loop-prod, PROD0_SHA would
+# read FAIL ("not an ancestor of origin/main"). Confirm that is in fact
+# what the (unfixed) main-ref check would say, so the PASS above is only
+# possible because deploy_drift_line really did switch ancestor_ref.
+if ( cd "$GITROOT" && git merge-base --is-ancestor "$PROD0_SHA" origin/main ); then
+  fail "fixture bug: PROD0_SHA must not be an ancestor of origin/main"
+fi
+
+echo "deploy-drift: FAIL-path and rollback cases: all checks passed"
+
+# ---------------------------------------------------------------------------
+# Part D: mutation tests. Each disables one guard in a scratch copy of
+# digest.py (never the real file) and proves a fixture above would have
+# caught it -- the mutated run must disagree with the correct answer.
+# make_mutant refuses to proceed if its target line is not found exactly
+# once, so a future digest.py edit that moves this text fails loudly here
+# instead of silently losing coverage.
+# ---------------------------------------------------------------------------
+MUTATE_PY="$TMP/mutate.py"
+cat > "$MUTATE_PY" <<'PYEOF'
+import sys
+digest_path, out_path, old, new = sys.argv[1:5]
+src = open(digest_path).read()
+n = src.count(old)
+if n != 1:
+    sys.stderr.write("MUTATE-ERROR: pattern occurs %d times, expected exactly 1: %r\n" % (n, old))
+    sys.exit(1)
+open(out_path, "w").write(src.replace(old, new, 1))
+PYEOF
+
+make_mutant() {
+  # $1 name, $2 old line, $3 new line, $4 outfile
+  python3 "$MUTATE_PY" "$DIGEST_PY" "$4" "$2" "$3" \
+    || fail "mutant '$1': target line not found exactly once in digest.py -- it may have moved; update this test"
+  python3 -c "import ast; ast.parse(open('$4').read())" \
+    || fail "mutant '$1' produced invalid Python"
+}
+
+echo "== mutant: disable the deploy-drift sha-equality check =="
+MUT_A="$TMP/mut-sha-eq.py"
+make_mutant "sha-equality" \
+  '        if commit != expected_sha:' \
+  '        if False and commit != expected_sha:' \
+  "$MUT_A"
+export FAKE_INGEST_COMMIT="$BASE_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+MUT_OUT_A="$(run_digest "$DRIFT_FAIL" "$MUT_A")"
+if echo "$MUT_OUT_A" | grep -qE '^deploy-drift FAIL'; then
+  fail "mutant 'sha-equality' survived: FAIL-path drift still read FAIL with the check disabled"
+fi
+echo "$MUT_OUT_A" | grep -qF "deploy-drift PASS" \
+  || fail "mutant 'sha-equality' produced neither PASS nor FAIL"
+echo "mutant 'sha-equality': caught (disabling it flips FAIL-path drift to PASS)"
+
+echo "== mutant: disable the deploy-drift ancestor check =="
+DRIFT_ANCESTOR="$TMP/drift-ancestor"
+EMPTY_TSV "$DRIFT_ANCESTOR"
+echo "$PROD0_SHA  deploy to prod" > "$DRIFT_ANCESTOR/evidence/deploys.txt"
+export FAKE_INGEST_COMMIT="$PROD0_SHA"
+export FAKE_REPLY_COMMIT="$PROD0_SHA"
+CORRECT_ANCESTOR_OUT="$(run_digest "$DRIFT_ANCESTOR")"
+echo "$CORRECT_ANCESTOR_OUT" | grep -qE '^deploy-drift FAIL.*not an ancestor of origin/main' \
+  || fail "ancestor-check fixture bug: expected deploy-drift FAIL naming 'not an ancestor of origin/main' on the real code"
+
+MUT_B="$TMP/mut-ancestor.py"
+make_mutant "ancestor-check" \
+  '        if not is_ancestor(commit, repo_cwd, ancestor_ref):' \
+  '        if False and not is_ancestor(commit, repo_cwd, ancestor_ref):' \
+  "$MUT_B"
+MUT_OUT_B="$(run_digest "$DRIFT_ANCESTOR" "$MUT_B")"
+if echo "$MUT_OUT_B" | grep -qE '^deploy-drift FAIL'; then
+  fail "mutant 'ancestor-check' survived: still read FAIL with the check disabled"
+fi
+echo "$MUT_OUT_B" | grep -qF "deploy-drift PASS" \
+  || fail "mutant 'ancestor-check' produced neither PASS nor FAIL"
+echo "mutant 'ancestor-check': caught (disabling it flips an unreachable-commit drift to PASS)"
+
+echo "== mutant: force the WAITING clock (is_future) to always return True =="
+WAIT_DIR="$TMP/wait-fixture"
+mkdir -p "$WAIT_DIR/evidence"
+printf 'criterion\tds\ttag\tdoor\trecheck\texpect\n' > "$WAIT_DIR/digest_checks.tsv"
+printf 'M3.1\tDS1\trepeat\t-\techo x\tx\n' >> "$WAIT_DIR/digest_checks.tsv"
+cat > "$WAIT_DIR/evidence/waiting.txt" <<'EOF'
+M3.1|TestSystem|2000-01-01T00:00:00Z
+EOF
+echo "$MAIN_SHA  deploy to prod" > "$WAIT_DIR/evidence/deploys.txt"
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+
+CORRECT_WAIT_OUT="$(run_digest "$WAIT_DIR")"
+echo "$CORRECT_WAIT_OUT" | grep -qE '^TODO M3\.1' \
+  || fail "WAITING-clock fixture bug: a past waiting.txt entry should read TODO on the real code, not WAITING"
+
+MUT_C="$TMP/mut-isfuture.py"
+make_mutant "is_future" \
+  '    return dt > now' \
+  '    return True' \
+  "$MUT_C"
+MUT_OUT_C="$(run_digest "$WAIT_DIR" "$MUT_C")"
+echo "$MUT_OUT_C" | grep -qE '^WAITING M3\.1' \
+  || fail "mutant 'is_future' survived: a past waiting.txt entry still did not read WAITING with the clock forced True"
+echo "mutant 'is_future': caught (forcing it True flips a past wait to WAITING)"
+
+echo "== mutant: disable the withdrawn-tag skip =="
+WD_DIR="$TMP/withdrawn-fixture"
+mkdir -p "$WD_DIR/evidence"
+printf 'criterion\tds\ttag\tdoor\trecheck\texpect\n' > "$WD_DIR/digest_checks.tsv"
+printf 'M4.1\tDS1\twithdrawn\t-\t-\t-\n' >> "$WD_DIR/digest_checks.tsv"
+echo "$MAIN_SHA  deploy to prod" > "$WD_DIR/evidence/deploys.txt"
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+
+CORRECT_WD_OUT="$(run_digest "$WD_DIR")"
+echo "$CORRECT_WD_OUT" | grep -q 'M4\.1' \
+  && fail "withdrawn fixture bug: M4.1 (withdrawn) must never appear on the real code"
+
+MUT_D="$TMP/mut-withdrawn.py"
+make_mutant "withdrawn-skip" \
+  '    if tag == "withdrawn":' \
+  '    if tag == "withdrawn_DISABLED":' \
+  "$MUT_D"
+MUT_OUT_D="$(run_digest "$WD_DIR" "$MUT_D")"
+echo "$MUT_OUT_D" | grep -q 'M4\.1' \
+  || fail "mutant 'withdrawn-skip' survived: M4.1 still never appeared with the skip disabled"
+echo "mutant 'withdrawn-skip': caught (disabling it makes the withdrawn row print)"
+
+# ---------------------------------------------------------------------------
+# Part D.5: --quick F21.5 numeric parsing. '_new_failed_from_summary' must
+# anchor on the full digit run, never a '0' substring match (a '10 new
+# failed' report has a trailing '0' that a naive r"(0)\s+new failed"
+# regex would happily match). A fake *-test-all.json report lives under
+# the git fixture's own tools/ingest/runs/ (run_digest's cwd), never the
+# real repo's.
+# ---------------------------------------------------------------------------
+echo "== --quick F21.5: '10 new failed' must read FAIL, not a substring-matched PASS =="
+QUICK_F215="$TMP/quick-f215"
+mkdir -p "$QUICK_F215/evidence"
+printf 'criterion\tds\ttag\tdoor\trecheck\texpect\n' > "$QUICK_F215/digest_checks.tsv"
+printf 'F21.5\tDS2\trepeat\t-\ttrue\tALL GREEN\n' >> "$QUICK_F215/digest_checks.tsv"
+cat > "$QUICK_F215/evidence/F21.5.txt" <<'EOF'
+VERIFY F21.5 · verifier test-agent (not worker W0) · at 2026-01-01T00:00:00Z
+EOF
+echo "$MAIN_SHA  deploy to prod" > "$QUICK_F215/evidence/deploys.txt"
+
+mkdir -p "$GITROOT/tools/ingest/runs"
+REPORT="$GITROOT/tools/ingest/runs/2026-01-01-000000-test-all.json"
+cat > "$REPORT" <<'EOF'
+{"summary": "ALL GREEN: 412 passed, 10 new failed, 3 known (BASE-0 pin) across 9 suites"}
+EOF
+
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+
+QUICK_OUT="$( ( cd "$GITROOT" && DIGEST_LOOP_DIR="$QUICK_F215" PATH="$FAKE_BIN:$PATH" python3 "$DIGEST_PY" --quick ) )"
+echo "$QUICK_OUT" | grep -qE '^FAIL F21\.5 .*10 new failed' \
+  || fail "F21.5 --quick with '10 new failed' in the report must read FAIL (current code, substring-'0' bug fixed)"
+
+MUT_E="$TMP/mut-newfailed.py"
+make_mutant "new-failed-regex" \
+  '    m = re.search(r"(\d+)\s+new failed", summary)' \
+  '    m = re.search(r"(0)\s+new failed", summary)' \
+  "$MUT_E"
+MUT_OUT_E="$( ( cd "$GITROOT" && DIGEST_LOOP_DIR="$QUICK_F215" PATH="$FAKE_BIN:$PATH" python3 "$MUT_E" --quick ) )"
+if echo "$MUT_OUT_E" | grep -qE '^FAIL F21\.5'; then
+  fail "mutant 'new-failed-regex' survived: --quick still read FAIL for '10 new failed' with the substring-'0' regex restored"
+fi
+echo "$MUT_OUT_E" | grep -qE '^PASS F21\.5' \
+  || fail "mutant 'new-failed-regex' produced neither PASS nor FAIL"
+echo "mutant 'new-failed-regex': caught (the substring-'0' regex misreads '10 new failed' as zero new failures)"
+
+# ---------------------------------------------------------------------------
+# Part E: the DIGEST_DEPTH recursion guard in digest.sh itself (F26.2).
+# A nested invocation must refuse before running anything -- no criterion
+# line, no deploy-drift line, non-zero exit.
+# ---------------------------------------------------------------------------
+echo "== DIGEST_DEPTH recursion guard (digest.sh) =="
+set +e
+GUARD_OUT="$(DIGEST_DEPTH=1 bash "$DIGEST_SH" --quick 2>&1)"
+GUARD_RC=$?
+set -e
+
+[ "$GUARD_RC" != "0" ] \
+  || fail "DIGEST_DEPTH guard did not refuse: a nested digest.sh exited 0"
+echo "$GUARD_OUT" | grep -qi "refusing to start" \
+  || fail "DIGEST_DEPTH guard did not print a refusal message"
+echo "$GUARD_OUT" | grep -qE '^(PASS|FAIL|GATED|WAITING|RECORDED) ' \
+  && fail "DIGEST_DEPTH guard let a nested run print criterion lines -- it must refuse before running anything"
+echo "DIGEST_DEPTH recursion guard: caught"
+
+echo "digest: all checks passed"
