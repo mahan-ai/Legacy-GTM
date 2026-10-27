@@ -72,3 +72,7 @@ DS4 dev legs | F15.9 removed/re-pushed/fixed/READBACK equal; F15.11 PER-LEAD pau
 DS4 cursor-oct23a | done under Luka's 2026-10-26 retirement ruling | dispatch + approve REFUSED exit 2; reject_drafts --apply cleared 36/28/35/28; --unqueue --apply removed 47/48/41/35, read-back 0; round state {} None; held back 0 | -
 Wave 3i (wf_660757b4-694) W1h test_outreach_copy_cli hermetic | running | - | the first real export made the CLI test read the committed YAML (KeyError 'state')
 DS3 | CHECKED OFF | evidence/DS3/verify.txt (fresh verifier PASS 9/9), export 447a975b | -
+DS2 | CHECKED OFF at C c2a6e78f | evidence/DS2/verify.txt (fresh verifier: ALL GREEN 124/0 new/14 known/131 suites, chain 9, guards caught) | F11.1/F17.5 literal deviations listed for Luka
+DS5a dev deploy at C | REFUSED safely (no AWS write) | deploy-dev-C.log | zip import smoke needs boto3, which the laptop python lacks (Lambda runtime provides it) -> wave 3j W7g wf_f1c9e697-3de
+Prod drift (found 19:00Z) | prod gtm-ingest + gtm-reply-agent redeployed 16:54Z by another session from the shared checkout's uncommitted tree: chase/events/jev/lead_lists/reply_agent/reply_handler differ from origin/main | scratchpad/prodz | a clean prod deploy (DS5b) would revert them -> Luka decision at the DS6 stop
+F15.11 dev leg redo | readback-check activated (dev activate); rb2 forced mismatch -> PER-LEAD paused 1, PAUSED in an ACTIVE campaign; rb (resumed) is the control | dev_hist.py | waiting on the next Smartlead tick
