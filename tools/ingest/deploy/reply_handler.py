@@ -25,6 +25,8 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "health"}                         from `reply_agent health` (read-only)
     {"kind": "edits", "days": int}             from `reply_agent edits` (Luka's saved draft edits, read-only)
     {"kind": "refresh_digest"}                 re-check today's digest message (also runs on every resolving click)
+    {"kind": "outreach_copy"}                  read-only: the exported Outreach Copy this Lambda loads
+                                                (lead magnets, 2026-10-26)
 
 Every invocation runs inside a `reply_agent.CrashGuard` (failure-alerts,
 2026-10-09): an exception that escapes, or the run still going 20 s before
@@ -47,7 +49,7 @@ import uuid
 import boto3
 from botocore.exceptions import ClientError
 
-from ingest import reply_agent
+from ingest import dev_fixtures, reply_agent
 
 # Code failures -> Better Stack (2026-10-19). observe.py sits at the zip root;
 # a local import of this file finds it under tools/.
@@ -117,6 +119,20 @@ class S3Store(reply_agent.ConditionalStore):
             raise
         return json.loads(obj["Body"].read() or b"null"), obj.get("ETag")
 
+    def get_text(self, key: str) -> str | None:
+        """The raw UTF-8 body (the outreach copy YAML, the dev overlay): None
+        for a missing key, any other error raised, the same rule as `_read`.
+        Never JSON-parsed (lead magnets, 2026-10-26)."""
+        try:
+            obj = self.client.get_object(Bucket=self.bucket, Key=key)
+        except ClientError as e:
+            code = e.response.get("Error", {}).get("Code")
+            status = e.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if code in ("NoSuchKey", "404") or status == 404:
+                return None
+            raise
+        return (obj["Body"].read() or b"").decode("utf-8")
+
     def _write(self, key: str, value: dict, *, if_match: str | None = None,
                if_none_match: bool = False) -> str | None:
         put = {"Bucket": self.bucket, "Key": key, "Body": json.dumps(value, default=str).encode(),
@@ -168,6 +184,17 @@ class S3Store(reply_agent.ConditionalStore):
             if not page.get("IsTruncated"):
                 return sorted(keys)
             token = page.get("NextContinuationToken")
+
+
+def _overlay_text(key: str) -> str | None:
+    """The dev fixture overlay `s3://$INGEST_BUCKET/<DEV_FIXTURES_OVERLAY_KEY>`
+    (the e2e seeds `sales_campaigns render-test --apply` writes), as text.
+    `dev_fixtures` reads it only when that variable is set (the dev reply
+    Lambda alone)."""
+    return S3Store(BUCKET).get_text(key)
+
+
+dev_fixtures.OVERLAY_READER = _overlay_text
 
 
 def _handle(event: dict, context) -> dict:
@@ -231,6 +258,10 @@ def _handle(event: dict, context) -> dict:
     if kind == "category":
         # `reply_agent backfill-categories --apply`: one lead's Smartlead category.
         return agent.handle_category(event.get("event") or {})
+    if kind == "outreach_copy":
+        # Read-only probe (lead magnets, 2026-10-26): the exported Outreach Copy
+        # this Lambda loads now, `{ok, key, version, live_pairs, ...}`.
+        return agent.outreach_copy_probe()
     print(f"reply agent: unknown kind {kind!r}")
     return {"ok": False, "error": f"unknown kind {kind!r}"}
 

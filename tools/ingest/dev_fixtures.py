@@ -21,14 +21,31 @@ so nothing it does can reach Attio:
   recorded in `writes`, which the Lambda returns in the webhook result.
 
 Adding a test lead is one entry in the JSON file.
+
+**The S3 overlay** (lead magnets, 2026-10-26). The e2e seeds a
+`sales_campaigns render-test --apply` makes are written to
+`s3://<bucket>/dev/e2e/leads.json` (`{email, first_name, last_name, title,
+level, company, send_vars, enrollment}` each, merged by email). With
+`DEV_FIXTURES_OVERLAY_KEY` set (the dev reply Lambda only) `load()` merges
+them over the file, an overlay entry replacing a file lead with the same
+email; read through `OVERLAY_READER` (the reply Lambda's S3 store), cached
+60 s. A failed read means the file alone, plus one log line; the failure
+is cached the same 60 s, so a broken overlay is not re-read on every lookup.
 """
 from __future__ import annotations
 
 import json
 import os
+import time
 
 FIXTURE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                             "fixtures", "dev_reply_leads.json")
+OVERLAY_ENV = "DEV_FIXTURES_OVERLAY_KEY"
+OVERLAY_TTL_S = 60
+# key -> raw text or None (missing). `deploy/reply_handler.py` sets it to its
+# S3 store's `get_text`; without it there is no overlay.
+OVERLAY_READER = None
+_OVERLAY_CACHE: dict[str, tuple[float, list[dict]]] = {}
 
 
 def enabled() -> bool:
@@ -45,8 +62,71 @@ def base_address(email: str | None) -> str:
 
 
 def load(path: str | None = None) -> list[dict]:
+    """The fixture leads; the default file gets the S3 overlay on top."""
     with open(path or FIXTURE_PATH) as f:
-        return list(json.load(f).get("leads") or [])
+        leads = list(json.load(f).get("leads") or [])
+    if path is None:
+        extra = overlay_leads()
+        if extra:
+            leads = merge(leads, extra)
+    return leads
+
+
+def overlay_lead(entry: dict) -> dict:
+    """One overlay entry (the render-test shape) as a fixture lead."""
+    first = str(entry.get("first_name") or "").strip()
+    last = str(entry.get("last_name") or "").strip()
+    email = str(entry.get("email") or "").strip().lower()
+    company = entry.get("company")
+    lead = {"email": email,
+            "name": entry.get("name") or " ".join(p for p in (first, last) if p) or email,
+            "first_name": first, "last_name": last,
+            "job_title": entry.get("job_title") or entry.get("title") or "",
+            "target_level": entry.get("target_level") or entry.get("level") or "",
+            "company": dict(company) if isinstance(company, dict) else {"name": str(company or "")},
+            "enrollment": dict(entry.get("enrollment") or {}),
+            "overlay": True}
+    if isinstance(entry.get("send_vars"), dict):
+        lead["send_vars"] = dict(entry["send_vars"])
+    return lead
+
+
+def merge(leads: list[dict], extra: list[dict]) -> list[dict]:
+    """`leads` with `extra` merged by email: an extra lead replaces the file
+    lead with the same address (case-insensitive), a new one is appended."""
+    out = list(leads)
+    index = {str(lead.get("email") or "").strip().lower(): i for i, lead in enumerate(out)}
+    for lead in extra:
+        email = str(lead.get("email") or "").strip().lower()
+        if email in index:
+            out[index[email]] = lead
+        else:
+            index[email] = len(out)
+            out.append(lead)
+    return out
+
+
+def overlay_leads() -> list[dict]:
+    """The S3 overlay's leads ([] when off or unreadable), cached 60 s."""
+    key = os.environ.get(OVERLAY_ENV, "").strip()
+    reader = OVERLAY_READER
+    if not key or reader is None:
+        return []
+    now = time.monotonic()
+    cached = _OVERLAY_CACHE.get(key)
+    if cached and now - cached[0] < OVERLAY_TTL_S:
+        return cached[1]
+    try:
+        text = reader(key)
+        data = json.loads(text) if text else []
+        rows = data.get("leads") if isinstance(data, dict) else data
+        leads = [overlay_lead(r) for r in rows or [] if isinstance(r, dict) and r.get("email")]
+    except Exception as e:
+        print("fastreply " + json.dumps({"kind": "dev_overlay_failed", "key": key,
+                                         "error": type(e).__name__}, sort_keys=True), flush=True)
+        leads = []   # cached too: a broken overlay is read and logged once per 60 s
+    _OVERLAY_CACHE[key] = (now, leads)
+    return leads
 
 
 def match(email: str | None, leads: list[dict]) -> tuple[int, dict] | None:
