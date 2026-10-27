@@ -1,0 +1,105 @@
+{
+ "run_id": "2026-10-26-email1-fixture-listings",
+ "generated_at": "2026-10-26T09:00:00Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "acc-atrium",
+   "domain": "atriummgmt.com",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "listing_model per-address; dated on Zillow"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-atrium",
+   "domain": "atriummgmt.com",
+   "name": "listing_name",
+   "value": "1420 Maple Ave",
+   "source_url": "https://www.zillow.com/homes/1420-Maple-Ave-Austin,-TX-78704_rb/",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "On the Atrium feed today. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-atrium",
+   "domain": "atriummgmt.com",
+   "name": "listing_days",
+   "value": "36",
+   "source_url": "https://www.zillow.com/homes/1420-Maple-Ave-Austin,-TX-78704_rb/",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "zillow_listed_for_rent; 2026-10-26 minus listed 2026-09-20"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-blue",
+   "domain": "bluehillpm.com",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "listing_model apartment-community; community operator"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-blue",
+   "domain": "bluehillpm.com",
+   "name": "listing_name",
+   "value": "the 2-bed at Hillcrest Apartments",
+   "source_url": "https://bluehillpm.com/rentals",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "on the Blue Hill rentals page"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-oak",
+   "domain": "oakrentals.com",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "listing_model none-found; no public feed"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-canary",
+   "domain": "naironapp.com",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "canary listing"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-canary",
+   "domain": "naironapp.com",
+   "name": "listing_name",
+   "value": "12 Test Lane",
+   "source_url": "https://naironapp.com/e2e/12-test-lane",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "the canary listing"
+  },
+  {
+   "scope": "account",
+   "account_id": "acc-canary",
+   "domain": "naironapp.com",
+   "name": "listing_days",
+   "value": "40",
+   "source_url": "https://naironapp.com/e2e/12-test-lane",
+   "found_at": "2026-10-26",
+   "expires_at": "2026-10-28",
+   "evidence": "zillow_listed_for_rent; canary"
+  }
+ ]
+}

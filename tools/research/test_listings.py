@@ -764,24 +764,219 @@ def test_residential_and_live() -> None:
         check('LST-13 ingest balanced', res['report']['balanced'], True)
 
 
+# ------------------------------------------------------------ LST-14 (F9.4, F9.5)
+
+# sha256 of `method_text()` (12 calls, lean, 6000 chars) as it stood before
+# F9.4 (origin/sales-magnet 2026-10-27): with no Live listing hook the
+# prompt must stay today's text, byte for byte.
+METHOD_SHA_BEFORE_F94 = '941323c02590e7bd'
+WINDOW_WORDS = ('UNDER 70', '70+', '30-69', '30 to 69')
+
+
+def _config(tmp: str, spans: list[str], name: str = 'oc.yaml',
+            others: tuple = ()) -> str:
+    """An outreach copy YAML (builder -> build -> dumps, never hand-written)
+    with one Live listing hook per `listing_days` span, plus one Live
+    no-signal hook so a no-listing config still exports. `others` adds
+    (span, status) listing hooks that are not Live (Idea, Dropped): the
+    window must ignore them."""
+    from ..ingest import outreach_copy as oc
+    from ..ingest.fixtures.outreach_copy.builder import SheetBuilder
+    b = SheetBuilder()
+    hooks = []
+    b.hook('sales', 'H90', 'TEST direct', subject='quick note', status='Live', signal_text='None',
+           levels='L4, L3', how_to_write='Be direct.', example='This is a cold email.', signal='none',
+           reply_notes='Say who we are.')
+    hooks.append('H90')
+    for i, span in enumerate(spans, start=1):
+        hid = f'H9{i}'
+        b.hook('sales', hid, f'TEST listing {i}', subject='leasing calls', status='Live',
+               signal_text='a slow listing', levels='L4, L3', criteria=f'listing_days: {span}',
+               how_to_write='Name the listing.', example='Your listing has been up a while.',
+               signal='listing', reply_notes='Apologize if it is not theirs.')
+        hooks.append(hid)
+    for i, (span, status) in enumerate(others, start=1):
+        b.hook('sales', f'H8{i}', f'TEST {status} listing {i}', subject='leasing calls', status=status,
+               signal_text='a slow listing', levels='L4, L3', criteria=f'listing_days: {span}',
+               how_to_write='Name the listing.', example='Your listing has been up a while.',
+               signal='listing', reply_notes='Apologize if it is not theirs.')
+    b.magnet('sales', '90', 'TEST walkthrough', status='Live', what_they_get='A link to a demo.',
+             copy='I can send you a short walkthrough of how it works.',
+             email_2='{{first_name}}, still happy to send that walkthrough over whenever you want it.',
+             email_3='Last note, the walkthrough link is ready whenever you want to take a look.',
+             reply_context='Send the demo link.', levels='L4, L3')
+    b.matrix_column('sales', '90', 'TEST walkthrough')
+    for hid in hooks:
+        b.matrix_row('sales', hid, hid, {'90': 'TRUE'})
+    cfg, problems = oc.build(b.raw(), '2026-10-26T00:00:00Z')
+    errors = [str(pr) for pr in problems if pr.severity == 'error']
+    if cfg is None or errors:
+        raise AssertionError(f'test config does not build: {errors}')
+    path = os.path.join(tmp, name)
+    with open(path, 'w') as f:
+        f.write(oc.dumps(cfg))
+    return path
+
+
+def _prompt(res: dict) -> str:
+    with open(res['prompts'][0]) as f:
+        return f.read().replace(res['run'].run_id, 'RUN')
+
+
+def test_window_from_config() -> None:
+    """F9.4: research uses the sheet's window; F9.5: no prompt carries the
+    old window when the sheet sets another one."""
+    import hashlib
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        check('LST-14 method text unchanged with the default window',
+              hashlib.sha256(listings.method_text(exa=12, lean=True, chars=6000).encode())
+              .hexdigest()[:16], METHOD_SHA_BEFORE_F94)
+
+        wide = _config(tmp, ['14-120'], 'wide.yaml')
+        check('LST-14 one Live hook 14-120 -> window 14 up to 121',
+              listings.window(wide)[:2], (14, 121))
+        res = listings.prepare(fixture('accounts.csv'), 'wide', TODAY, root=tmp, config_path=wide)
+        texts = [open(p).read() for p in res['prompts']]
+        check('LST-14 prompt says 14 to 120 days', all('14 to 120 days' in t for t in texts), True)
+        check('LST-14 prompt says under 121 days', 'under 121 days, and how many days' in texts[0], True)
+        for word in WINDOW_WORDS:
+            check(f'F9.5 no prompt file contains {word!r}', any(word in t for t in texts), False)
+        check('LST-14 state keeps the window', res['run'].load()['window']['max_days'], 121)
+
+        base = response_obj('listings-01.json', TX)
+        young, old = aged(copy.deepcopy(base), 20), aged(copy.deepcopy(base), 100)
+        young['account_id'], old['account_id'] = TX, BLAIR
+        path = os.path.join(tmp, 'resp-01.json')
+        with open(path, 'w') as f:
+            json.dump({'batch': 1, 'accounts': [young, old]}, f)
+        out = listings.ingest(res['run'], [path], root=tmp)
+        cats = {f['account_id']: f['value'] for f in out['facts'] if f['name'] == 'listing_category'}
+        check('LST-14 14-120: a 20-day listing is with_days and a 100-day one is kept',
+              (cats.get(TX), cats.get(BLAIR)), ('with_days', 'with_days'))
+        days = {f['account_id']: f['value'] for f in out['facts'] if f['name'] == 'listing_days'}
+        check('LST-14 14-120: the days are kept', (days.get(TX), days.get(BLAIR)), ('20', '100'))
+
+        two = _config(tmp, ['30-69', '60-90'], 'two.yaml')
+        check('LST-14 hooks 30-69 and 60-90 -> window 30 to 90', listings.window(two)[:2], (30, 91))
+        res2 = listings.prepare(fixture('accounts.csv'), 'two', TODAY, root=tmp, config_path=two)
+        check('LST-14 two hooks: prompt says 30 to 90 days', '30 to 90 days' in _prompt(res2), True)
+
+        none = _config(tmp, [], 'none.yaml')
+        check('LST-14 no Live listing hook -> 30/70', listings.window(none)[:2], (30, 70))
+        from ..ingest import outreach_copy as oc
+        idea = _config(tmp, [], 'idea.yaml', others=(('14-120', 'Idea'), ('10-200', 'Dropped')))
+        check('LST-14 the Idea and Dropped listing hooks are in the config',
+              sorted((h.status, tuple(h.criteria['listing_days'])) for h in oc.load(idea).hooks.values()
+                     if h.signal == 'listing'), [('dropped', (10, 200)), ('idea', (14, 120))])
+        check('LST-14 only Idea/Dropped listing hooks (14-120, 10-200) -> 30/70',
+              listings.window(idea)[:2], (30, 70))
+        res_idea = listings.prepare(fixture('accounts.csv'), 'idea', TODAY, root=tmp, config_path=idea)
+        mixed = _config(tmp, ['30-69'], 'mixed.yaml', others=(('14-120', 'Idea'), ('10-200', 'Dropped')))
+        check('LST-14 Live 30-69 plus Idea 14-120 and Dropped 10-200 -> 30/70',
+              listings.window(mixed)[:2], (30, 70))
+        check('LST-14 missing config -> 30/70',
+              listings.window(os.path.join(tmp, 'absent.yaml'))[:2], (30, 70))
+        res3 = listings.prepare(fixture('accounts.csv'), 'none', TODAY, root=tmp, config_path=none)
+        res4 = listings.prepare(fixture('accounts.csv'), 'none', TODAY, root=tmp,
+                                config_path=os.path.join(tmp, 'absent.yaml'))
+        check('LST-14 no Live listing hook: prompt byte for byte the default one',
+              _prompt(res3), _prompt(res4))
+        check('LST-14 only Idea/Dropped listing hooks: prompt byte for byte the default one',
+              _prompt(res_idea), _prompt(res4))
+        check('LST-14 the CLI prints the sheet window', listings.render(res, 'prepare')[0].split('\n')[1],
+              f"window 14 to 120 days ({res['window']['source']})")
+        check('LST-14 no Live listing hook: printed, no warning',
+              'WARNING' in listings.render(res3, 'prepare')[0], False)
+        check('LST-14 unreadable config: the CLI warns it fell back to 30/70',
+              listings.render(res4, 'prepare')[0].split('\n')[1].startswith(
+                  'WARNING: outreach copy config not readable, default window 30 to 69 days (default ('), True)
+        check('LST-14 default prompt keeps the old window words',
+              all(w in _prompt(res3) for w in ('UNDER 70 days', '70+ days', '30 to 69 days')), True)
+        old_out = listings.ingest(res3['run'], [path], root=tmp)
+        cats = {f['account_id']: f['value'] for f in old_out['facts'] if f['name'] == 'listing_category'}
+        check('LST-14 default window: 20 days is no_days and 100 days is none',
+              (cats.get(TX), cats.get(BLAIR)), ('no_days', 'none'))
+
+
+# ------------------------------------------------------------ LST-15 (F10.8, facts side)
+
+def _hfact(name: str, value: str, found: str, url: str = 'https://www.indeed.com/viewjob?jk=1') -> dict:
+    return {'scope': 'account', 'account_id': TX, 'domain': 'texasbmg.com', 'name': name,
+            'value': value, 'source_url': '' if name == 'hiring_category' else url,
+            'found_at': found, 'expires_at': facts_mod.expires_for(found), 'evidence': 'job post'}
+
+
+def test_hiring_fact_set() -> None:
+    """The hiring facts are one set, like the listing facts: the winning
+    hiring_category decides, and title, board and posted come only from
+    that same pass, in one file and across files."""
+    check('LST-15 hiring_category is derived', 'hiring_category' in facts_mod.DERIVED_NAMES, True)
+    check('LST-15 the hiring set names', facts_mod.HIRING_FACT_NAMES,
+          ('hiring_category', 'hiring_title', 'hiring_board', 'hiring_city', 'hiring_posted'))
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        none_only = [_hfact('hiring_category', 'none', '2026-10-04')]
+        path = facts_mod.write_facts(os.path.join(tmp, 'none.json'), 'r-none', none_only)
+        check('LST-15 hiring_category none with no source_url round-trips',
+              facts_mod.load_facts(path)[0]['value'], 'none')
+        # Both passes are alive on TODAY (old expires 10-06, new 10-07), so only
+        # the "latest found_at decides the whole set" rule keeps them apart.
+        old = [_hfact('hiring_category', 'hiring', '2026-10-04'),
+               _hfact('hiring_title', 'Leasing Agent', '2026-10-04'),
+               _hfact('hiring_board', 'Indeed', '2026-10-04'),
+               _hfact('hiring_posted', '2026-09-30', '2026-10-04')]
+        new = [_hfact('hiring_category', 'hiring', TODAY),
+               _hfact('hiring_title', 'Leasing Consultant', TODAY),
+               _hfact('hiring_board', 'LinkedIn', TODAY)]
+        hiring = lambda d: {k: v for k, v in d.items() if k in facts_mod.HIRING_FACT_NAMES}
+        newest = {'hiring_category': 'hiring', 'hiring_title': 'Leasing Consultant',
+                  'hiring_board': 'LinkedIn'}
+        check('LST-15 precondition: the old pass alone is still alive on TODAY',
+              hiring(facts_mod.facts_for(old, account_id=TX, today=TODAY)),
+              {'hiring_category': 'hiring', 'hiring_title': 'Leasing Agent',
+               'hiring_board': 'Indeed', 'hiring_posted': '2026-09-30'})
+        for label, mixed in (('old first', old + new), ('new first', new + old)):
+            check(f'LST-15 one file ({label}): the later pass wins whole, no posted from the old pass',
+                  hiring(facts_mod.facts_for(mixed, account_id=TX, today=TODAY)), newest)
+        p_old = facts_mod.write_facts(os.path.join(tmp, 'old.json'), 'r-old', old)
+        p_new = facts_mod.write_facts(os.path.join(tmp, 'new.json'), 'r-new', new)
+        for label, paths in (('new file first', [p_new, p_old]), ('old file first', [p_old, p_new])):
+            check(f'LST-15 two files ({label}): the set comes from the latest pass only',
+                  hiring(facts_mod.facts_for_files(paths, account_id=TX, today=TODAY)), newest)
+        orphan = [_hfact('hiring_title', 'Leasing Agent', '2026-10-04')]
+        check('LST-15 a title with no category is never taken',
+              facts_mod.facts_for(orphan, account_id=TX, today=TODAY), {})
+
+
 TESTS = [test_load_accounts, test_prepare_csv, test_prepare_facts_needed, test_ingest_fixtures,
          test_bad_files, test_downgrades, test_facts_for, test_load_facts_rejects,
          test_cli_round_trip, test_vocabulary, test_days_signals, test_age_window,
-         test_residential_and_live]
+         test_residential_and_live, test_window_from_config,
+         test_hiring_fact_set]
 
 
 def main() -> int:
-    for fn in TESTS:
-        try:
-            fn()
-        except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
-            FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    # The default window must not depend on whichever outreach copy YAML this
+    # checkout holds: tests that pass no config read a path that is never there.
+    # Restored afterwards: test_research runs this in-process before other suites.
+    saved = os.environ.get('OUTREACH_COPY_PATH')
+    os.environ['OUTREACH_COPY_PATH'] = os.path.join(tempfile.gettempdir(), 'no-such-outreach-copy.yaml')
+    try:
+        for fn in TESTS:
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
+                FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    finally:
+        if saved is None:
+            os.environ.pop('OUTREACH_COPY_PATH', None)
+        else:
+            os.environ['OUTREACH_COPY_PATH'] = saved
     if FAILURES:
         print(f'{len(FAILURES)} FAILED')
         for f in FAILURES:
             print(f'  - {f}')
         return 1
-    print('all listings tests passed (LST-1..13)')
+    print('all listings tests passed (LST-1..15)')
     return 0
 
 

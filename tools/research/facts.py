@@ -17,6 +17,15 @@ The three functions the planner side mirrors (keep them small and stable):
 `load_facts`, `facts_for` (plus `facts_for_files` for several files), `write_facts`. `ACCOUNT_FACT_NAMES` is the one list
 of facts researched BEFORE allocation; the planner keeps a copy of it, so the
 name and the tuple stay exactly as they are.
+
+Hiring facts (hiring.py, sales hook x magnet 2026-10-26, CONTEXT §3.5):
+`HIRING_FACT_NAMES` is the second one-set family. Like the listing set, the
+winning `hiring_category` (latest found_at) decides, and title, board, city
+and posted are only taken with that same found_at, so an email never pairs a
+job title from one pass with a posted date from another. `hiring_category`
+is derived (no source_url, most of all for `none`); the other hiring facts
+carry the job post's URL. The planner keeps its own copy of the tuple
+(`models.HIRING_FACT_NAMES`).
 """
 from __future__ import annotations
 
@@ -32,8 +41,19 @@ ACCOUNT_FACT_NAMES = ('listing_category', 'listing_name', 'listing_days')
 
 SCOPES = ('account', 'person')
 
+# Researched by hiring.py (one set, like the listing facts). The planner
+# keeps a copy (`models.HIRING_FACT_NAMES`); hiring_posted never goes in copy.
+HIRING_CATEGORY = 'hiring_category'
+HIRING_FACT_NAMES = (HIRING_CATEGORY, 'hiring_title', 'hiring_board', 'hiring_city',
+                     'hiring_posted')
+
+# The one-set families: (category fact, every name in the set). Each set is
+# taken whole from one research pass (`facts_for`, `facts_for_files`).
+FACT_SETS = (('listing_category', ACCOUNT_FACT_NAMES), (HIRING_CATEGORY, HIRING_FACT_NAMES))
+_SET_OF = {name: cat for cat, names in FACT_SETS for name in names}
+
 # Facts derived from other facts, not read off a page: no source_url needed.
-DERIVED_NAMES = frozenset({'listing_category'})
+DERIVED_NAMES = frozenset({'listing_category', HIRING_CATEGORY})
 
 # Listing facts expire 48 h after found_at (dates, so found_at + 2 days).
 LISTING_TTL_DAYS = 2
@@ -155,9 +175,10 @@ def facts_for(facts: list[dict], *, account_id: str, record_id: str | None = Non
     Listing facts (ACCOUNT_FACT_NAMES) are taken as ONE set: the winning
     listing_category (latest found_at) decides, and listing_name /
     listing_days are only taken with that same found_at, so an email never
-    combines a listing from one research pass with days from another. Pass
-    one facts file here, or use `facts_for_files` for several. Other names:
-    the latest found_at wins."""
+    combines a listing from one research pass with days from another. The
+    hiring facts (HIRING_FACT_NAMES) are one set the same way, decided by
+    hiring_category. Pass one facts file here, or use `facts_for_files` for
+    several. Other names: the latest found_at wins."""
     day = parse_date(today, 'today').isoformat()
     live = []
     for fact in facts:
@@ -170,12 +191,13 @@ def facts_for(facts: list[dict], *, account_id: str, record_id: str | None = Non
         else:
             continue
         live.append((rank, fact))
-    cats = [f for r, f in live if r == 0 and f['name'] == 'listing_category']
-    listing_found = max((f.get('found_at', '') for f in cats), default=None)
+    set_found = {cat: max((f.get('found_at', '') for r, f in live if r == 0 and f['name'] == cat),
+                          default=None)
+                 for cat, _names in FACT_SETS}
     chosen: dict[str, tuple[int, str, str]] = {}  # name -> (rank, found_at, value)
     for rank, fact in live:
         name = fact['name']
-        if rank == 0 and name in ACCOUNT_FACT_NAMES and fact.get('found_at') != listing_found:
+        if rank == 0 and name in _SET_OF and fact.get('found_at') != set_found[_SET_OF[name]]:
             continue
         cand = (rank, fact.get('found_at', ''), fact['value'])
         prev = chosen.get(name)
@@ -186,30 +208,31 @@ def facts_for(facts: list[dict], *, account_id: str, record_id: str | None = Non
 
 def facts_for_files(paths: list[str], *, account_id: str, record_id: str | None = None,
                     today: str) -> dict[str, str]:
-    """`facts_for` across several facts files without mixing runs: the listing
-    set comes from the single file whose unexpired listing_category for this
-    account has the latest found_at (ties: the later file in `paths`); every
-    other fact is merged across files, latest found_at winning."""
+    """`facts_for` across several facts files without mixing runs: each
+    one-set family (the listing set, the hiring set) comes from the single
+    file whose unexpired category fact for this account has the latest
+    found_at (ties: the later file in `paths`); every other fact is merged
+    across files, latest found_at winning."""
     day = parse_date(today, 'today').isoformat()
     docs = [load_facts(p) for p in paths]
-    best, best_key = None, None
-    for i, facts in enumerate(docs):
-        for f in facts:
-            if (f.get('account_id') == account_id and f.get('scope') == 'account'
-                    and f['name'] == 'listing_category' and _alive(f, day)):
-                key = (f.get('found_at', ''), i)
-                if best_key is None or key > best_key:
-                    best, best_key = i, key
-    merged: list[dict] = []
-    for i, facts in enumerate(docs):
-        merged += [f for f in facts
-                   if not (f.get('scope') == 'account' and f['name'] in ACCOUNT_FACT_NAMES)]
-    out = facts_for(merged, account_id=account_id, record_id=record_id, today=today)
-    if best is not None:
-        listing = facts_for([f for f in docs[best]
-                             if f.get('scope') == 'account' and f['name'] in ACCOUNT_FACT_NAMES],
+    out = facts_for([f for facts in docs for f in facts
+                     if not (f.get('scope') == 'account' and f['name'] in _SET_OF)],
+                    account_id=account_id, record_id=record_id, today=today)
+    for cat, names in FACT_SETS:
+        best, best_key = None, None
+        for i, facts in enumerate(docs):
+            for f in facts:
+                if (f.get('account_id') == account_id and f.get('scope') == 'account'
+                        and f['name'] == cat and _alive(f, day)):
+                    key = (f.get('found_at', ''), i)
+                    if best_key is None or key > best_key:
+                        best, best_key = i, key
+        if best is None:
+            continue
+        one_set = facts_for([f for f in docs[best]
+                             if f.get('scope') == 'account' and f['name'] in names],
                             account_id=account_id, today=today)
-        out = {**listing, **{k: v for k, v in out.items() if k not in ACCOUNT_FACT_NAMES}}
+        out = {**one_set, **{k: v for k, v in out.items() if k not in names}}
     return out
 
 
