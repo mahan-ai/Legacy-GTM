@@ -48,7 +48,7 @@ from datetime import date, datetime, timedelta, timezone
 from . import account_state
 from . import canary
 from . import copy_doc
-from .smartlead import SmartleadProvider, html_field
+from .smartlead import SmartleadError, SmartleadProvider, html_field
 
 # ---------------------------------------------------------------- constants
 
@@ -2342,6 +2342,28 @@ def _has_approved_magnet_dispatch(magnet_ids: set[str], *, created_at: dict[str,
     return False
 
 
+def _campaign_or_not_found(provider, cid):
+    """`provider.campaign(cid)`, but a live not-found response never
+    crashes this module: caught as a REFUSAL (c = None) the same as a
+    locally-unknown id, same as `SmartleadProvider.campaign()`'s own
+    `_get_404_none` already does for its first read. F14.4 live negative
+    (DS4 step 5): `activate --campaign-id 999999999 --apply` raised
+    `SmartleadError` straight out of `provider.campaign(...)` (Smartlead's
+    `{"error":"Campaign not found - Invalid campaign_id."}`, 404) — the
+    404 landed on a LATER read inside `campaign()` (sequences or
+    email-accounts), which `_get_404_none` never sees, so this module's
+    own call sites can't lean on that method alone. Only a 404 / not-found
+    `SmartleadError` resolves to `None` here; anything else (auth, a 5xx
+    after retries, a network error) still raises — never swallowed."""
+    try:
+        return provider.campaign(cid)
+    except SmartleadError as e:
+        msg = str(e)
+        if "-> 404" in msg or "not found" in msg.lower():
+            return None
+        raise
+
+
 def cmd_activate(args) -> int:
     if args.env != "prod":
         return _activate_dev(args)
@@ -2356,7 +2378,7 @@ def cmd_activate(args) -> int:
         # activated, whether or not Smartlead has heard of it.
         name_by_id = {v: k for k, v in ids_by_name.items()}
         name = name_by_id.get(campaign_id_override)
-        c = provider.campaign(campaign_id_override)
+        c = _campaign_or_not_found(provider, campaign_id_override)
         ok, msg = activate_guard(
             name=name or str(campaign_id_override), campaign_id=campaign_id_override,
             campaign_exists=c is not None, is_magnet_name=name in PROD_CAMPAIGN_NAMES,
@@ -2381,9 +2403,9 @@ def cmd_activate(args) -> int:
     created_at: dict[str, str] = {}
     for name in target_names:
         cid = ids_by_name.get(name)
-        c = provider.campaign(cid) if cid else None
+        c = _campaign_or_not_found(provider, cid) if cid else None
         campaigns[name] = c
-        lead_counts[name] = _lead_count(provider, cid) if cid else 0
+        lead_counts[name] = _lead_count(c)
         if c is not None and cid:
             created_at[cid] = (c.raw or {}).get("created_at", "")
         print(f"{name}: lead_count {lead_counts[name]}")
@@ -2442,8 +2464,12 @@ def _activate_dev(args) -> int:
     return 0
 
 
-def _lead_count(provider, cid) -> int:
-    c = provider.campaign(cid)
+def _lead_count(c) -> int:
+    """Takes the already-resolved `Campaign | None` (never re-fetches):
+    the caller in `cmd_activate` already ran `provider.campaign(cid)`
+    through `_campaign_or_not_found` once; a second raw call here would
+    hit the exact same live not-found error a second time, uncaught
+    (F14.4)."""
     return int(((c.raw or {}).get("lead_count")) or 0) if c is not None else 0
 
 
@@ -5152,8 +5178,30 @@ def _selftest_checks() -> list[str]:
         prov.activate = _activate_rec
         return prov
 
-    def _act_run(*, apply, readback_rc=0, proof=True, campaign_id=None, batches=("b9",)):
+    def _act_provider_raising(missing_cid):
+        """F14.4 live negative (DS4 step 5): `_act_provider()`, except
+        `campaign(missing_cid)` RAISES the exact live `SmartleadError`
+        Smartlead sent (404, `Campaign not found - Invalid campaign_id.`)
+        instead of the `_FakeProvider` default of quietly returning
+        `None`. Proves `cmd_activate`'s OWN guard (`_campaign_or_not_
+        found`) catches this, not just that `_FakeProvider.campaign`
+        happens to be forgiving."""
         prov = _act_provider()
+        real_campaign = prov.campaign
+
+        def _campaign(cid):
+            if str(cid) == str(missing_cid):
+                raise SmartleadError(
+                    f"smartlead GET https://server.smartlead.ai/api/v1/campaigns/"
+                    f"REDACTED -> 404: "
+                    '{"error":"Campaign not found - Invalid campaign_id."}')
+            return real_campaign(cid)
+        prov.campaign = _campaign
+        return prov
+
+    def _act_run(*, apply, readback_rc=0, proof=True, campaign_id=None, batches=("b9",),
+                 provider_factory=_act_provider):
+        prov = provider_factory()
         calls = {"provider_apply": [], "readback": []}
 
         def _prov_factory(env, *, apply):
@@ -5216,6 +5264,21 @@ def _selftest_checks() -> list[str]:
     check("cmd_activate --campaign-id 999999999: the frozen 'REFUSED: campaign 999999999 not "
           "found', nothing started",
           (rc_e, "REFUSED: campaign 999999999 not found" in out_e, prov_e.activated),
+          (2, True, []))
+    rc_h, out_h, prov_h, _ = _act_run(
+        apply=True, campaign_id="999999999",
+        provider_factory=lambda: _act_provider_raising("999999999"))
+    check("cmd_activate --campaign-id 999999999: a LIVE SmartleadError (404, 'Campaign not "
+          "found - Invalid campaign_id.') out of provider.campaign() itself is caught as the "
+          "same REFUSED, not a crash; nothing started (F14.4 live negative, DS4 step 5)",
+          (rc_h, "REFUSED: campaign 999999999 not found" in out_h, prov_h.activated),
+          (2, True, []))
+    rc_i, out_i, prov_i, _ = _act_run(
+        apply=True, provider_factory=lambda: _act_provider_raising("9000001"))
+    check(f"cmd_activate --apply: the L4 magnet id read from the Campaigns tab live-404s on "
+          f"provider.campaign() (not merely absent from the fake) -> REFUSED campaign not "
+          f"found for {act_l4}, nothing started, no crash (F14.4 live negative, DS4 step 5)",
+          (rc_i, f"{act_l4}: REFUSED: campaign 9000001 not found" in out_i, prov_i.activated),
           (2, True, []))
     rc_f, out_f, prov_f, _ = _act_run(apply=True, proof=False)
     check("cmd_activate --apply: no applied non-e2e dispatch into a magnet id yet -> REFUSED "
