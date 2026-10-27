@@ -247,8 +247,12 @@ def test_report_fake_round():
               < text.index('### Listing groups (round)'), True)
         has('config line, no preflight read this fixture', text, 'Config: outreach copy unknown version (not checked)')
         has('H2 not Live with no preflight', text, 'H2 (hiring): not Live.')
-        has('check 7 degrades gracefully with no email1_tables.py yet', text,
-            'email1_tables.py is not built yet')
+        if rr.email1_tables_mod() is None:
+            has('check 7 degrades gracefully with no email1_tables.py yet', text,
+                'email1_tables.py is not built yet')
+        else:
+            has('no email1 run in this fixture: said so, never a crash', text,
+                'No email1 run for any batch this round.')
 
 
 FRAME = 'Hi {{first_name}},\n\n{{hook}} I can send you a one-page plan to lease it faster.\n\nBest,\nLuka'
