@@ -32,6 +32,17 @@ mkdir -p "$FAKES"
 # finding, 2026-10-27: 25 empty stamp dirs found there).
 export HOME="$WORK/home"
 mkdir -p "$HOME"
+# The "prod0" stand-in deploy.sh/deploy-dev.sh below (lines further down)
+# mimic the real pre-loop scripts, which hard-coded /tmp/gtm-ingest.zip and
+# /tmp/gtm-ingest-src. That path is sed'd to one under $WORK right after it
+# is written (search LEGACY_TMP below), so this whole suite never touches
+# the real, shared /tmp/gtm-ingest.zip — a second run at the same time, or a
+# real prod-0 rollback in progress, can no longer collide with it (verifier
+# finding, 2026-10-27).
+LEGACY_TMP="$WORK/legacy-tmp"
+mkdir -p "$LEGACY_TMP"
+LEGACY_ZIP="$LEGACY_TMP/gtm-ingest.zip"
+LEGACY_SRC="$LEGACY_TMP/gtm-ingest-src"
 
 # ── the fake aws: a tiny stateful Lambda simulator (Python, one state file
 # per test, path in FAKE_AWS_STATE) ─────────────────────────────────────────
@@ -130,6 +141,24 @@ def main():
             sys.stderr.write(
                 "An error occurred (ThrottlingException) when calling the "
                 "GetFunctionConfiguration operation (reached max retries): Rate exceeded\n")
+            return 1
+        # get-function's two OTHER real callers (step 8's rollback-zip save,
+        # reading Code.Location; the post-check, reading Configuration.
+        # CodeSha256/GTM_COMMIT) must fail closed on a transient read error
+        # the same way get-function-configuration does (verifier finding,
+        # 2026-10-27), so a probe needs to fail ONE specific --query on
+        # get-function without touching the lenient create-vs-update check
+        # (which passes no --query at all) or the other query on the same
+        # function. "fn:query" pairs, comma-separated.
+        fail_query_for = {}
+        for pair in filter(None, os.environ.get("FAKE_FAIL_GET_FUNCTION_QUERY_FOR", "").split(",")):
+            if ":" in pair:
+                k, v = pair.split(":", 1)
+                fail_query_for.setdefault(k, set()).add(v)
+        if op == "get-function" and query in fail_query_for.get(fn, set()):
+            sys.stderr.write(
+                "An error occurred (ThrottlingException) when calling the "
+                "GetFunction operation (reached max retries): Rate exceeded\n")
             return 1
         rec = functions.get(fn)
         if rec is None:
@@ -306,6 +335,11 @@ for fn in gtm-ingest-dev gtm-reply-agent-dev; do
   rm -f "$ENVFILE"
 done
 EOF
+# Both heredocs above are single-quoted ('EOF'), so $WORK never expanded
+# while they were written; move their hard-coded path onto the sandboxed
+# one now, by literal text substitution (never touches the real /tmp).
+sed -i '' "s#/tmp/gtm-ingest#${LEGACY_TMP}/gtm-ingest#g" \
+  "$REPO/tools/ingest/deploy/deploy.sh" "$REPO/tools/ingest/deploy/deploy-dev.sh"
 git -C "$REPO" add -A >/dev/null
 git -C "$REPO" commit -q -m "prod0: old-style deploy scripts"
 PROD0_SHA="$(git -C "$REPO" rev-parse HEAD)"
@@ -457,7 +491,7 @@ check "no live value yet: defaults to on, not refused" \
 echo "deploy-clean: the dev rollback rehearsal end to end (F21.9, F21.13)"
 STATE="$(mktemp)"
 OUT="$(mktemp)"
-rm -f /tmp/gtm-ingest.zip /tmp/gtm-ingest-src/*
+rm -f "$LEGACY_ZIP" "$LEGACY_SRC"/*
 ( cd "$REPO" && export REPLY_AUTOSEND=off
   run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$PROD0_SHA" dev --rollback
   rc=$?; unset REPLY_AUTOSEND; exit $rc )
@@ -515,6 +549,47 @@ ingest = s["functions"]["gtm-ingest-dev"]["Environment"]["Variables"]
 agent = s["functions"]["gtm-reply-agent-dev"]["Environment"]["Variables"]
 ok = "DEV_FIXTURES_OVERLAY_KEY" not in ingest and agent.get("DEV_FIXTURES_OVERLAY_KEY") == "dev/e2e/leads.json"
 print(0 if ok else 1)')
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: step 8's rollback-zip save fails closed on a transient read error (verifier finding, 2026-10-27)"
+# Code.Location (step 8) and CodeSha256/GTM_COMMIT (the post-check) are all
+# read via the same `aws lambda get-function`, so the fake fails ONE exact
+# --query for ONE function (never the create-vs-update existence check,
+# which passes no --query at all).
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && export FAKE_FAIL_GET_FUNCTION_QUERY_FOR="gtm-reply-agent-dev:Code.Location"
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev
+  rc=$?; unset FAKE_FAIL_GET_FUNCTION_QUERY_FOR; exit $rc )
+RC=$?
+check "exits non-zero, refuses by name rather than guessing the function doesn't exist yet" \
+  $([ $RC -ne 0 ] && grep -q "REFUSED: could not read gtm-reply-agent-dev's current code location" "$OUT" \
+    && ! grep -q 'gtm-reply-agent-dev does not exist yet' "$OUT" && echo 0 || echo 1)
+check "the refusal is before any write: the deploy itself never ran (no update-function-code call logged)" \
+  $(! grep -q 'update-function-code' "$STATE.log" && echo 0 || echo 1)
+
+echo "...a brand-new function (ResourceNotFoundException) still reads as a real 'nothing to save', not a refusal"
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev )
+RC=$?
+check "exits 0, 'does not exist yet' for both (first-ever deploy), the deploy still runs" \
+  $([ $RC -eq 0 ] && grep -c 'does not exist yet; nothing to save' "$OUT" | grep -qx 2 && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: the post-check's CodeSha256 read fails closed on a transient read error (verifier finding, 2026-10-27)"
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && export FAKE_FAIL_GET_FUNCTION_QUERY_FOR="gtm-reply-agent-dev:Configuration.CodeSha256"
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev
+  rc=$?; unset FAKE_FAIL_GET_FUNCTION_QUERY_FOR; exit $rc )
+RC=$?
+check "the deploy itself succeeds (only the post-check's read fails): exits non-zero anyway" \
+  $([ $RC -ne 0 ] && echo 0 || echo 1)
+check "refuses by name on the empty/failed hash, never treats it as a match or skips the comparison" \
+  $(grep -q "gtm-reply-agent-dev: REFUSED could not read CodeSha256" "$OUT" && echo 0 || echo 1)
+check "never prints 'is live on dev' (F21.12: a post-check it can't verify is a FAIL, not a pass)" \
+  $(! grep -q 'is live on dev' "$OUT" && echo 0 || echo 1)
 
 # ════════════════════════════════════════════════════════════════════════
 echo "deploy-clean: a forward (non-dry) PROD deploy — the real path to prod, end to end"
@@ -582,7 +657,7 @@ echo "deploy-clean: --rollback's env merge refuses rather than wiping secrets on
 # (the failure is per-function, never a blanket abort).
 STATE="$(mktemp)"
 OUT="$(mktemp)"
-rm -f /tmp/gtm-ingest.zip /tmp/gtm-ingest-src/*
+rm -f "$LEGACY_ZIP" "$LEGACY_SRC"/*
 ( cd "$REPO" && export REPLY_AUTOSEND=off FAKE_FAIL_GET_CONFIG_FOR=gtm-ingest-dev
   run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$PROD0_SHA" dev --rollback
   rc=$?; unset REPLY_AUTOSEND FAKE_FAIL_GET_CONFIG_FOR; exit $rc )
@@ -601,28 +676,30 @@ print(s["functions"]["gtm-reply-agent-dev"]["Environment"]["Variables"].get("GTM
     | grep -qx "$PROD0_SHA" && echo 0 || echo 1)
 
 # ════════════════════════════════════════════════════════════════════════
-echo "deploy-clean / deploy.sh: a stale /tmp/gtm-ingest.zip never reaches the uploaded zip (F21.13)"
-rm -rf /tmp/gtm-ingest-src; mkdir -p /tmp/gtm-ingest-src
-echo marker > /tmp/gtm-ingest-src/STALE_MARKER.txt
-rm -f /tmp/gtm-ingest.zip
-(cd /tmp/gtm-ingest-src && zip -qr /tmp/gtm-ingest.zip STALE_MARKER.txt)
-STALE_HASH_BEFORE="$(openssl dgst -sha256 /tmp/gtm-ingest.zip | awk '{print $NF}')"
+echo "deploy-clean / deploy.sh: a stale legacy-path zip never reaches the uploaded zip (F21.13)"
+# The real deploy.sh no longer has any hard-coded path (it mktemp -d's its
+# own GTM_ZIP, see §21.13's comment at deploy.sh:178+); this proves it, by
+# planting a stale "legacy fixed path" fixture (sandboxed under $WORK, never
+# the real /tmp, verifier finding 2026-10-27) deploy.sh must not pick up.
+rm -rf "$LEGACY_SRC"; mkdir -p "$LEGACY_SRC"
+echo marker > "$LEGACY_SRC/STALE_MARKER.txt"
+rm -f "$LEGACY_ZIP"
+(cd "$LEGACY_SRC" && zip -qr "$LEGACY_ZIP" STALE_MARKER.txt)
+STALE_HASH_BEFORE="$(openssl dgst -sha256 "$LEGACY_ZIP" | awk '{print $NF}')"
 STATE="$(mktemp)"
 OUT="$(mktemp)"
 ( cd "$REPO" && git checkout -q "$NEW_SHA" -- . 2>/dev/null
   run "$OUT" "$STATE" env GTM_COMMIT="$NEW_SHA" bash tools/ingest/deploy/deploy.sh )
 UPLOADED_PATH="$(grep -o -- '--zip-file [^ ]*' "$STATE.log" | tail -1 | cut -d' ' -f2 | sed 's#^fileb://##')"
 check "the uploaded zip is NOT the stale fixed path" \
-  $([ -n "$UPLOADED_PATH" ] && [ "$UPLOADED_PATH" != "/tmp/gtm-ingest.zip" ] && echo 0 || echo 1)
+  $([ -n "$UPLOADED_PATH" ] && [ "$UPLOADED_PATH" != "$LEGACY_ZIP" ] && echo 0 || echo 1)
 check "the uploaded zip never carries the stale marker" \
   $(unzip -l "$UPLOADED_PATH" 2>/dev/null | grep -q STALE_MARKER && echo 1 || echo 0)
-STALE_HASH_AFTER="$(openssl dgst -sha256 /tmp/gtm-ingest.zip 2>/dev/null | awk '{print $NF}')"
-check "the stale /tmp/gtm-ingest.zip itself is untouched" \
+STALE_HASH_AFTER="$(openssl dgst -sha256 "$LEGACY_ZIP" 2>/dev/null | awk '{print $NF}')"
+check "the stale legacy-path zip itself is untouched" \
   $([ "$STALE_HASH_BEFORE" = "$STALE_HASH_AFTER" ] && echo 0 || echo 1)
 check "a failed deploy leaves no zip behind (the EXIT trap): the private zip is gone once the process exits" \
   $([ -n "$UPLOADED_PATH" ] && [ ! -e "$UPLOADED_PATH" ] && echo 0 || echo 1)
-
-rm -f /tmp/gtm-ingest.zip; rm -rf /tmp/gtm-ingest-src
 
 echo
 if [ "$FAILURES" = 0 ]; then

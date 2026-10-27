@@ -290,6 +290,22 @@ def _day_floor(day, tz: str) -> datetime | None:
     return to_utc(f"{value}T00:00:00", tz)
 
 
+def _require_not_before_floor(not_before, tz: str) -> datetime | None:
+    """Same floor as `_day_floor`, but loud: `not_before` is a magnet
+    thread's `times_from` (§3.14), a hard promise never to offer a time
+    before it. `_day_floor`'s silent None on bad input is right for
+    `dated_link` (a display nicety that must never crash the caller), but
+    here it would let a reply quietly ignore the floor and offer an
+    earlier time than promised — pick_days and Cal.days must reject an
+    unparseable not_before loudly instead (verifier theme, 2026-10-27)."""
+    if not_before is None:
+        return None
+    floor = _day_floor(not_before, tz)
+    if floor is None:
+        raise ValueError(f"cal: unparseable not_before {not_before!r}")
+    return floor
+
+
 def pick_days(ranges: list[tuple[datetime, datetime]], now: datetime, *, tz: str = TZ,
               lead_tz: str = TZ, not_before=None) -> list[dict]:
     """Up to `MAX_DAYS` days, each with up to `MAX_RANGES_PER_DAY` merged
@@ -300,7 +316,7 @@ def pick_days(ranges: list[tuple[datetime, datetime]], now: datetime, *, tz: str
     module). Local-date grouping in `tz`; `tidy` for the lead's zone, a day
     it empties is skipped."""
     cutoff = now + timedelta(hours=MIN_LEAD_HOURS)
-    floor = _day_floor(not_before, tz)
+    floor = _require_not_before_floor(not_before, tz)
     if floor is not None:
         cutoff = max(cutoff, floor)
     by_day: dict[date, list] = {}
@@ -514,7 +530,7 @@ class Cal:
         a slots call spanning fewer days is also a smaller read)."""
         today = to_local(now, tz).date()
         start_day = today
-        floor_day = _day_floor(not_before, tz)
+        floor_day = _require_not_before_floor(not_before, tz)
         if floor_day is not None:
             start_day = max(today, to_local(floor_day, tz).date())
         raw = self.ranges(cal, start_day, start_day + timedelta(days=DAYS_AHEAD), tz)
@@ -788,10 +804,26 @@ def _magnet_times_checks(check, r, team: dict, now: datetime) -> None:
           dated_link(link, date(2026, 10, 30)) == link + "?month=2026-10&date=2026-10-30"
           and dated_link(link, "2026-10-30T00:00:00Z") == link + "?month=2026-10&date=2026-10-30"
           and dated_link(link, None) == link and dated_link("", date(2026, 10, 30)) == "")
-    check("an unparseable not_before/day is handled the same way by both: _day_floor and dated_link "
-          "both degrade gracefully (link/floor unchanged), neither crashes the caller",
-          dated_link(link, "garbage") == link
-          and pick_days(parse_ranges(team), now, not_before="garbage") == pick_days(parse_ranges(team), now))
+    check("dated_link degrades gracefully on an unparseable day (a display nicety: never crash the caller)",
+          dated_link(link, "garbage") == link)
+    try:
+        pick_days(parse_ranges(team), now, not_before="garbage")
+        pick_days_raised = ""
+    except ValueError as e:
+        pick_days_raised = str(e)
+    check("pick_days rejects an unparseable not_before LOUDLY instead of silently treating it as None "
+          "(a magnet thread's times_from is a hard promise, §3.14; a swallowed bad value could offer an "
+          "earlier time than promised)",
+          "garbage" in pick_days_raised)
+    http2 = FakeHttp([(200, {"status": "success", "data": team})])
+    try:
+        Cal(http2).days({"team": "nairon-ai", "event": "nairon-demo-call"}, now, not_before="garbage")
+        cal_days_raised = ""
+    except ValueError as e:
+        cal_days_raised = str(e)
+    check("Cal.days rejects an unparseable not_before LOUDLY too, before it ever calls /v2/slots "
+          "(no wasted read, no silent fallback)",
+          "garbage" in cal_days_raised and http2.calls == [])
 
     days = pick_days(parse_ranges(team), now)
     check("block/block_text default hospitable=True: byte-identical to the plain call (outside a magnet thread)",

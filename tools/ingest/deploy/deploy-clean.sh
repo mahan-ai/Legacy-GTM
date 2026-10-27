@@ -230,9 +230,25 @@ mkdir -p "$ROLLBACK_DIR"
 FUNCTIONS=$([ "$ENV_NAME" = prod ] && echo "gtm-ingest gtm-reply-agent" || echo "gtm-ingest-dev gtm-reply-agent-dev")
 [ "$ENV_NAME" = prod ] && BUCKET="${INGEST_BUCKET:-gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text)}"
 for fn in $FUNCTIONS; do
-  loc="$(aws lambda get-function --function-name "$fn" --region "$REGION" \
-    --query 'Code.Location' --output text 2>/dev/null || true)"
-  if [ -n "$loc" ] && [ "$loc" != "None" ]; then
+  # Same split as resolve_switch (F21 theme, 2026-10-27 fix round): a
+  # transient AWS read failure here must never be read as "the function
+  # doesn't exist yet, nothing to save" — that silently skips the one
+  # rollback-zip save D13 requires before any write. Only a genuine
+  # ResourceNotFoundException is a real "no live value to roll back to".
+  err="$(mktemp -t gtm-rollback-loc-err)"
+  if loc="$(aws lambda get-function --function-name "$fn" --region "$REGION" \
+    --query 'Code.Location' --output text 2>"$err")"; then
+    :
+  elif grep -qi 'ResourceNotFoundException' "$err"; then
+    loc=""
+  else
+    echo "REFUSED: could not read $fn's current code location ($(head -c 200 "$err" | tr '\n' ' ')); refusing rather than skip its rollback-zip save" >&2
+    rm -f "$err"
+    exit 2
+  fi
+  rm -f "$err"
+  [ "$loc" = "None" ] && loc=""
+  if [ -n "$loc" ]; then
     curl -sf -o "$ROLLBACK_DIR/$fn.zip" "$loc"
     [ "$ENV_NAME" = prod ] && aws s3 cp "$ROLLBACK_DIR/$fn.zip" "s3://$BUCKET/rollback/$STAMP/$fn.zip" >/dev/null
     echo "saved $fn's current code to $ROLLBACK_DIR/$fn.zip$([ "$ENV_NAME" = prod ] && echo " and s3://$BUCKET/rollback/$STAMP/$fn.zip" || true)"
@@ -362,10 +378,22 @@ HASHES=""
 for fn in $FUNCTIONS; do
   got_commit="$(aws lambda get-function --function-name "$fn" --region "$REGION" \
     --query 'Configuration.Environment.Variables.GTM_COMMIT' --output text 2>/dev/null || true)"
-  got_hash="$(aws lambda get-function --function-name "$fn" --region "$REGION" \
-    --query 'Configuration.CodeSha256' --output text 2>/dev/null || true)"
   if [ "$got_commit" != "$SHA" ]; then
     echo "$fn: MISMATCH (commit $got_commit, want $SHA)" >&2
+    FAIL=1
+    continue
+  fi
+  got_hash="$(aws lambda get-function --function-name "$fn" --region "$REGION" \
+    --query 'Configuration.CodeSha256' --output text 2>/dev/null || true)"
+  [ "$got_hash" = "None" ] && got_hash=""
+  # An empty hash means either a failed read or a genuinely blank
+  # CodeSha256 — §5.6 step 11 and F21.12 require a non-zero exit unless
+  # the hash is CONFIRMED equal to the built zip, so a hash we can't read
+  # is a FAIL, never silently skipped from the comparison below (verifier
+  # finding, 2026-10-27: both reads failing printed "CodeSha256=" and
+  # still exited 0 as "is live on prod").
+  if [ -z "$got_hash" ]; then
+    echo "$fn: REFUSED could not read CodeSha256 (empty or failed read); refusing rather than skip the hash check" >&2
     FAIL=1
     continue
   fi
