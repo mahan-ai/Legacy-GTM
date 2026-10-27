@@ -837,9 +837,17 @@ def _parse_matrix(rows, hooks_by_id: dict, magnets_by_id: dict):
     header = rows[header_idx]
     approach_row = rows[header_idx - 1] if header_idx > 0 else []
 
+    # Row 1 writes each section label ONCE, above the section's first
+    # column, blank to the right. The Sheets API (and `gsheets get`) drops
+    # trailing empty cells, so row 1 comes back RAGGED: it can end at the
+    # last label while the header row runs on. Walk every header column,
+    # not just the cells row 1 returned, so a blank or missing cell to the
+    # right of a label inherits it. A column left of the first label still
+    # has no approach.
     col_approach: dict[int, str] = {}
     last = None
-    for i, cell in enumerate(approach_row):
+    for i in range(max(len(approach_row), len(header))):
+        cell = approach_row[i] if i < len(approach_row) else ''
         v = str(cell or '').strip()
         if v:
             last = v.upper()

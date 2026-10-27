@@ -288,3 +288,35 @@ def swap_to_stage_3(b: SheetBuilder) -> SheetBuilder:
     _flip('H92', 'Live')
     _flip('H93', 'Live')
     return b
+
+
+def live_shape_matrix(raw: dict) -> dict:
+    """`raw` with the Hook x magnet tab's row 1 in the LIVE sheet's shape.
+
+    `SheetBuilder` writes the section label above every column. The real
+    tab writes each label ONCE, above the first column of its run, blank
+    to the right (row 1 of `live-2026-10-26.json`:
+    `['', '', 'SALES', '', ..., 'PODCAST', 'CONTENT', 'ADVICE']`), and the
+    Sheets API / `gsheets get` drops trailing empty cells, so row 1 comes
+    back RAGGED: it ends at the last label even when that label's section
+    runs on for more columns. That ragged row is what broke the TEST
+    columns O/P (2026-10-27, DS3: `P1` blank, row 1 returned ending at O).
+
+    Every other tab and every other matrix row is returned unchanged."""
+    out = {k: [list(r) for r in v] for k, v in raw.items()}
+    matrix = out['matrix']
+    if not matrix:
+        return out
+    full = matrix[0]
+    row1, prev = [], None
+    for cell in full:
+        label = str(cell or '').strip()
+        if label and label.upper() != prev:
+            row1.append(label.upper())
+            prev = label.upper()
+        else:
+            row1.append('')
+    while row1 and row1[-1] == '':
+        row1.pop()
+    matrix[0] = row1
+    return out
