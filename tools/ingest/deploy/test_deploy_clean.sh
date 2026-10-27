@@ -13,10 +13,20 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 FAILURES=0
 
 check() {  # label pass(0)/fail(1)
-  if [ "$2" = 0 ]; then
+  # ${2-} rather than $2: under set -u, a caller whose command substitution
+  # computed no output at all (a crashed helper, never caught by its own
+  # && echo 0 || echo 1) must not crash this function too -- a missing or
+  # non-numeric rc is a clearly-labeled FAIL, same as rc=1 (2026-10-27: a
+  # python3 helper's bare, unguarded output crashed check() under parallel
+  # load with 'line 16: $2: unbound variable').
+  local rc="${2-}"
+  if [ "$rc" = 0 ]; then
     echo "  PASS  $1"
-  else
+  elif [ "$rc" = 1 ]; then
     echo "  FAIL  $1"
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "  FAIL  $1 (check() got no usable rc; got '${rc}')"
     FAILURES=$((FAILURES + 1))
   fi
 }
@@ -541,6 +551,12 @@ OUT="$(mktemp)"
 RC=$?
 check "exits non-zero, refuses on a CodeSha256 mismatch between the two functions" \
   $([ $RC -ne 0 ] && grep -qi 'different CodeSha256' "$OUT" && echo 0 || echo 1)
+# The python3 helper below is the sole source of this check's rc -- unlike
+# every other check() call here, it had no `&& echo 0 || echo 1` fallback,
+# so a crash (a transient read on $STATE racing a concurrent writer under
+# test_all's parallel load, 2026-10-27) printed nothing and handed check()
+# an empty $2, crashing it under set -u. `|| echo 1` makes a crash a
+# definite FAIL instead; 2>/dev/null keeps its traceback out of the log.
 check "DEV_FIXTURES_OVERLAY_KEY lands on the reply agent only, never gtm-ingest-dev (RA-6)" \
   $(FAKE_AWS_STATE="$STATE" python3 -c '
 import json, os
@@ -548,7 +564,7 @@ s = json.load(open(os.environ["FAKE_AWS_STATE"]))
 ingest = s["functions"]["gtm-ingest-dev"]["Environment"]["Variables"]
 agent = s["functions"]["gtm-reply-agent-dev"]["Environment"]["Variables"]
 ok = "DEV_FIXTURES_OVERLAY_KEY" not in ingest and agent.get("DEV_FIXTURES_OVERLAY_KEY") == "dev/e2e/leads.json"
-print(0 if ok else 1)')
+print(0 if ok else 1)' 2>/dev/null || echo 1)
 
 # ════════════════════════════════════════════════════════════════════════
 echo "deploy-clean: step 8's rollback-zip save fails closed on a transient read error (verifier finding, 2026-10-27)"
