@@ -388,9 +388,10 @@ def state(t: NS, email: str) -> dict:
 
 
 def posts(t: NS) -> list[dict]:
-    """Every chat.postMessage body as a Slack message ({ts, thread_ts, blocks, text})."""
+    """Every Slack post the fakes recorded, as a Slack message ({ts, thread_ts,
+    blocks, text}); ts numbered the way the fake hands them out."""
     out = []
-    for i, call in enumerate(t.fakes.slack("chat.postMessage")):
+    for i, call in enumerate(c for c in t.fakes.calls if c["url"].endswith("postMessage")):
         body = call["body"] or {}
         ts = f"1760000000.{i + 1:06d}"
         out.append({"ts": ts, "thread_ts": body.get("thread_ts"), "blocks": body.get("blocks") or [],

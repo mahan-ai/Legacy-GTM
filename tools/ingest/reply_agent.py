@@ -436,7 +436,6 @@ class Config:
                       and bool(env.get("ATTIO_API_KEY"))
                       and str(env.get("DEV_FIXTURES", "")).strip() != "1"),
             magnet_reply=str(env.get("MAGNET_REPLY", "on")).strip().lower() != "off",
-            outreach_copy_key=(env.get("OUTREACH_COPY_KEY") or "outreach-copy/latest.yaml").strip(),
         )
 
 
