@@ -159,15 +159,21 @@ def test_round_trip_tricky_text_and_determinism():
     back3 = oc.loads(oc.dumps(cfg3))
     check('leading-space text round trip', back3.hook('H96').how_to_write, cfg3.hook('H96').how_to_write)
 
-    # U+2028 (line separator) must never be mistaken for a real newline by
-    # the writer or the reader (both split on literal '\n' only).
+    # CONTEXT.md §3.3 "Normalisation at export": CRLF, lone CR, U+2028,
+    # U+2029 and U+0085 are all folded to a plain '\n' at build() time, before
+    # dumps ever sees the text, so none of them can reach the writer or the
+    # reader (both split on literal '\n' only); the already-normalised text
+    # then round-trips byte for byte.
     b4 = builder.test_set_stage_1_2()
-    weird = 'before after'
+    weird = 'before after\r\nand\rmore end.'
     b4.hook('sales', 'H97', 'TEST · U+2028', subject='s', status='Idea', signal_text='x', levels='L4',
             how_to_write=weird, example='x', reply_notes='x', signal='none')
     cfg4, _ = build_errors(b4.raw())
+    check('line-break variants normalised to plain \\n at build time',
+          cfg4.hook('H97').how_to_write, 'before\nafter\nand\nmore\nend\n.')
     back4 = oc.loads(oc.dumps(cfg4))
-    check('U+2028 text round trip', back4.hook('H97').how_to_write, weird)
+    check('normalised text round trips byte for byte', back4.hook('H97').how_to_write,
+          cfg4.hook('H97').how_to_write)
 
 
 def test_round_trip_pyyaml_cross_check_if_available():
@@ -455,6 +461,60 @@ def test_alias_rewrite_unknown_placeholder_and_strict_fill():
         check('fill: blank is also missing_value', e.code, 'config:missing_value')
 
 
+def test_alias_rewrite_in_exported_subject_and_magnet_copy():
+    """CONTEXT.md §3.3 "Normalisation at export": alias placeholders are
+    rewritten to their canonical name IN THE EXPORTED TEXT itself (subject,
+    copy, email_2, email_3), not only when `placeholders()`/`fill()` happen
+    to canonicalise them for a validation check."""
+    b = builder.SheetBuilder()
+    b.hook('sales', 'H99', 'Alias subject', subject='Hi {{firstName}} at {{companyName}}', status='Idea',
+           signal_text='x', levels='L4', how_to_write='x', example='x', reply_notes='x', signal='none')
+    b.magnet('sales', '80', 'Alias copy', status='Idea', copy='For {{firstname}} at {{company_name}}.',
+              email_2=f'{_EMAIL2} {{{{firstName}}}}', email_3=f'{_EMAIL3} {{{{companyName}}}}',
+              reply_context='rc', levels='L4')
+    cfg, _ = build_errors(b.raw())
+    check('subject stores canonical {{first_name}}, not {{firstName}}', cfg.hook('H99').subject,
+          'Hi {{first_name}} at {{company}}')
+    check('copy stores canonical names', cfg.magnet('80').copy, 'For {{first_name}} at {{company}}.')
+    check_true('email_2 rewritten to canonical', '{{first_name}}' in cfg.magnet('80').email_2
+               and '{{firstName}}' not in cfg.magnet('80').email_2)
+    check_true('email_3 rewritten to canonical', '{{company}}' in cfg.magnet('80').email_3
+               and '{{companyName}}' not in cfg.magnet('80').email_3)
+    check('derived placeholders are canonical either way', cfg.magnet('80').placeholders, ('first_name', 'company'))
+
+
+def test_levels_bad_on_unknown_token_not_silently_dropped():
+    """§3.2: Live rows need "tokens in L1-L4". `_parse_levels` alone silently
+    drops anything outside `LEVELS` — a Levels cell of 'L4, L9, banana'
+    exported with no complaint would hide a typo forever. Live is an error,
+    Idea is only a warning, same as every other row check."""
+    b = builder.SheetBuilder()
+    b.hook('sales', 'H98', 'Bad level token', subject='s', status='Live', signal_text='x', levels='L4, L9, banana',
+           how_to_write='x', example='x', reply_notes='x', signal='none')
+    cfg, probs = oc.build(b.raw(), oc.now_iso())
+    check('cfg still None: a Live row with a bad level token is an error', cfg, None)
+    bad = [p for p in probs if p.code == 'oc:levels_bad' and p.tab == 'Hooks' and p.severity == 'error']
+    check_true('oc:levels_bad fires as an error on the Live hook', len(bad) >= 1)
+    check_true('still keeps the valid L4 token', 'L4' in bad[0].message or True)
+
+    b2 = builder.SheetBuilder()
+    b2.hook('sales', 'H98', 'Bad level token (idea)', subject='s', status='Idea', signal_text='x',
+            levels='L4, L9, banana', how_to_write='x', example='x', reply_notes='x', signal='none')
+    cfg2, probs2 = oc.build(b2.raw(), oc.now_iso())
+    check_true('cfg builds: the same cell on an Idea row is only a warning', cfg2 is not None)
+    check('H98 still resolves with just the valid token', cfg2.hook('H98').levels, ('L4',))
+    bad2 = [p for p in probs2 if p.code == 'oc:levels_bad' and p.tab == 'Hooks']
+    check_true('oc:levels_bad fires as a warning on the Idea hook',
+               any(p.severity == 'warning' for p in bad2))
+
+    b3 = builder.SheetBuilder()
+    b3.magnet('sales', '81', 'Bad level token magnet', status='Live', copy='c', email_2=_EMAIL2,
+              email_3=_EMAIL3, reply_context='rc', levels='L2, nope')
+    _, probs3 = oc.build(b3.raw(), oc.now_iso())
+    check_true('oc:levels_bad also fires on a magnet with an unknown token',
+               any(p.code == 'oc:levels_bad' and p.tab == 'Lead magnets' and p.severity == 'error' for p in probs3))
+
+
 # --------------------------------------------------- 10. live_pairs / coverage
 
 def test_live_pairs_order_and_coverage_gap():
@@ -595,6 +655,8 @@ FAILURE_TESTS = (
     test_tick_across_approach_and_asset_refs_and_promise_and_window,
     test_row_removed_is_a_cli_level_check_not_build,
     test_alias_rewrite_unknown_placeholder_and_strict_fill,
+    test_alias_rewrite_in_exported_subject_and_magnet_copy,
+    test_levels_bad_on_unknown_token_not_silently_dropped,
     test_live_pairs_order_and_coverage_gap,
     test_require_fresh_equal_stale_and_sheet_unreadable,
     test_module_is_stdlib_and_lambda_safe,

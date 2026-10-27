@@ -124,6 +124,12 @@ _EM_EN_DASH_RE = re.compile('[—–]')
 _PROMISE_OVER_5_DAYS_RE = re.compile(r'\b([6-9]|[1-9]\d)[- ]?days?\b|\bweeks?\b', re.IGNORECASE)
 _EMAIL_END_RE = re.compile(r'[.?!]\s*$')
 
+# CRLF, lone CR, U+2028 (LINE SEPARATOR), U+2029 (PARAGRAPH SEPARATOR) and
+# U+0085 (NEL): every cell is read through `_cell`, which folds all of
+# these to a plain `\n` before anything else ever sees the text
+# (CONTEXT.md §3.3 "Normalisation at export").
+_LINE_BREAK_RE = re.compile('\r\n|\r|[  \u0085]')
+
 
 # ------------------------------------------------------------------- errors
 
@@ -302,8 +308,39 @@ def _id_num(id_str: str) -> int:
     return int(m.group()) if m else -1
 
 
+def _normalize_cell_text(value) -> str:
+    """Export-time cell normalisation (CONTEXT.md §3.3 "Normalisation at
+    export"): CRLF/CR/U+2028/U+2029/U+0085 all become `\\n`; every line is
+    right-stripped; leading and trailing blank lines are dropped. Applied
+    once, at the single place every cell is read (`_cell`), so ids, names,
+    statuses and every multi-line prose field all see the same `\\n`-only
+    text."""
+    text = '' if value is None else str(value)
+    text = _LINE_BREAK_RE.sub('\n', text)
+    lines = [ln.rstrip() for ln in text.split('\n')]
+    while lines and not lines[0]:
+        lines.pop(0)
+    while lines and not lines[-1]:
+        lines.pop()
+    return '\n'.join(lines)
+
+
 def _cell(row, idx):
-    return row[idx] if 0 <= idx < len(row) else ''
+    raw = row[idx] if 0 <= idx < len(row) else ''
+    return _normalize_cell_text(raw)
+
+
+def _rewrite_alias_placeholders(text: str) -> str:
+    """Alias placeholder spellings (`{{firstName}}`, `{{companyName}}`, ...)
+    are rewritten to their canonical name in the exported text itself
+    (CONTEXT.md §3.3), not only when `placeholders()`/`fill()` happen to
+    canonicalise them on the fly. Applied to Hooks `subject` and Lead
+    magnets `copy`/`email_2`/`email_3` — the fields a writer or the reply
+    agent ever read verbatim."""
+    def _sub(m):
+        canon = _PLACEHOLDER_ALIASES.get(m.group(1), m.group(1))
+        return '{{' + canon + '}}'
+    return _PLACEHOLDER_RE.sub(_sub, text or '')
 
 
 def _col_letter(index: int) -> str:
@@ -350,8 +387,17 @@ def _resolve_columns(tab_label: str, header_row, wanted: dict) -> tuple[dict, li
     return columns, problems
 
 
+def _level_tokens(text: str) -> list:
+    """The raw, uppercased tokens a Levels cell holds, split on `,`/`/`,
+    before any filtering against `LEVELS` — so a caller can tell a known
+    level apart from garbage (`oc:levels_bad`), which `_parse_levels` alone
+    can't: it silently drops anything not already in `LEVELS`."""
+    return [t.strip().upper() for t in re.split(r'[,/]', text or '') if t.strip()]
+
+
 def _parse_levels(text: str) -> tuple:
-    return tuple(l for l in LEVELS if l in {t.strip().upper() for t in re.split(r'[,/]', text or '') if t.strip()})
+    tokens = set(_level_tokens(text))
+    return tuple(l for l in LEVELS if l in tokens)
 
 
 # --------------------------------------------------------------- criteria
@@ -548,7 +594,7 @@ def _parse_hooks(rows):
             problems.append(Problem(sev, 'oc:approach_bad', 'Hooks', r + 1, 'Approach',
                                      f'cell says {approach_cell!r}, section is {approach!r}'))
 
-        subject = str(_cell(row, cols['subject'])).strip()
+        subject = _rewrite_alias_placeholders(str(_cell(row, cols['subject'])).strip())
         if sales and not subject:
             problems.append(Problem(sev, 'oc:subject_missing', 'Hooks', r + 1, 'Subject', 'required on a Live row'))
         if sales and subject:
@@ -561,9 +607,14 @@ def _parse_hooks(rows):
             if _EM_EN_DASH_RE.search(subject):
                 problems.append(Problem(sev, 'oc:em_dash', 'Hooks', r + 1, 'Subject', 'em or en dash in subject'))
 
-        levels = _parse_levels(str(_cell(row, cols['levels'])))
+        levels_text = str(_cell(row, cols['levels']))
+        levels = _parse_levels(levels_text)
         if sales and not levels:
             problems.append(Problem(sev, 'oc:levels_bad', 'Hooks', r + 1, 'Levels', 'non-empty required on a Live row'))
+        bad_level_tokens = [t for t in _level_tokens(levels_text) if t not in LEVELS]
+        if sales and bad_level_tokens:
+            problems.append(Problem(sev, 'oc:levels_bad', 'Hooks', r + 1, 'Levels',
+                                     f'unknown level token(s), must be in {LEVELS}: {bad_level_tokens}'))
 
         signal_text = str(_cell(row, cols['signal_text'])).strip()
         signal_raw = str(_cell(row, cols['signal'])).strip().lower()
@@ -642,7 +693,7 @@ def _parse_magnets(rows):
             problems.append(Problem(sev, 'oc:status_bad', 'Lead magnets', r + 1, 'Status', f'bad status: {status_raw!r}'))
 
         what_they_get = str(_cell(row, cols['what_they_get'])).strip()
-        copy = str(_cell(row, cols['copy'])).strip()
+        copy = _rewrite_alias_placeholders(str(_cell(row, cols['copy'])).strip())
         if sales and not copy:
             problems.append(Problem(sev, 'oc:copy_missing', 'Lead magnets', r + 1, 'Copy', 'required on a Live row'))
         if sales and '\n' in copy:
@@ -653,8 +704,8 @@ def _parse_magnets(rows):
             if _EM_EN_DASH_RE.search(copy):
                 problems.append(Problem(sev, 'oc:em_dash', 'Lead magnets', r + 1, 'Copy', 'em or en dash in copy'))
 
-        email_2 = str(_cell(row, cols['email_2'])).strip()
-        email_3 = str(_cell(row, cols['email_3'])).strip()
+        email_2 = _rewrite_alias_placeholders(str(_cell(row, cols['email_2'])).strip())
+        email_3 = _rewrite_alias_placeholders(str(_cell(row, cols['email_3'])).strip())
         for label, text in (('Email 2', email_2), ('Email 3', email_3)):
             if sales and not text:
                 problems.append(Problem(sev, 'oc:email_missing', 'Lead magnets', r + 1, label, 'required on a Live row'))
@@ -671,10 +722,15 @@ def _parse_magnets(rows):
             problems.append(Problem(sev, 'oc:reply_context_missing', 'Lead magnets', r + 1, 'Reply context',
                                      'required on a Live row'))
 
-        levels = _parse_levels(str(_cell(row, cols['levels'])))
+        levels_text = str(_cell(row, cols['levels']))
+        levels = _parse_levels(levels_text)
         if sales and not levels:
             problems.append(Problem(sev, 'oc:levels_bad', 'Lead magnets', r + 1, 'Levels',
                                      'non-empty required on a Live row'))
+        bad_level_tokens = [t for t in _level_tokens(levels_text) if t not in LEVELS]
+        if sales and bad_level_tokens:
+            problems.append(Problem(sev, 'oc:levels_bad', 'Lead magnets', r + 1, 'Levels',
+                                     f'unknown level token(s), must be in {LEVELS}: {bad_level_tokens}'))
 
         criteria_text = str(_cell(row, cols['criteria_text'])).strip()
         try:
@@ -941,9 +997,13 @@ def fingerprint(raw: dict) -> str:
         rows = raw.get(tab_key) or []
         tab_repr = []
         if rows:
-            positions = _header_positions(rows[0])
+            try:
+                header_idx = _find_header_row(rows)
+            except ValueError:
+                header_idx = 0   # no header row at all; build() reports oc:tab_unreadable separately
+            positions = _header_positions(rows[header_idx])
             idxs = sorted({positions[norm][0] for norm in fields_map.values() if positions.get(norm)})
-            for row in rows[1:]:
+            for row in rows[header_idx + 1:]:
                 cells = [str(_cell(row, i)).rstrip() for i in idxs]
                 while cells and cells[-1] == '':
                     cells.pop()
