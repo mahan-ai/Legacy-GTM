@@ -1,0 +1,13 @@
+VERIFY DS3 live state · fresh read-only verifier agent (did not do the work) · 2026-10-27 ~18:40-18:50Z · HEAD = origin/main = c2a6e78f
+1. Hooks A1:N1 = 13 Luka headers ending "Luka call", then "Signal"; Follow-up assets A1:J1 = 9 ending "Luka call", then "Link". PASS
+2. Hooks A/N: H1-H8 blank N; H90 none, H91 listing, H92 hiring, H93 none; SALES section row at row 14. PASS
+3. Status: H90 H91 Live, H92 H93 Idea; magnets 90 91 Live; asset 90 Live (Link https://naironai.com/demo); matrix H90-H93 x 90/91 TRUE; only other tick H1 x 24 (Luka's). PASS
+4. sheet_compare evidence/sheet-before vs fresh snapshot: "Luka's cells changed: 0 · new TEST rows: 11 · new section rows: 5 · new header cells: 2 (Signal, Link) · new matrix cells: 14", PASS exit 0; sheet-before cross-checked against fixtures/sheet_compare/live (45714e43, 2026-10-26): changed 0. PASS
+5. export (dry): live 2 hooks · 2 magnets; H90x90/H90x91 L4,L3,L2,L1 (always); H91x90/H91x91 L4,L3,L2; 90 assets: 90; 91 assets: 90; coverage L4 ok · L3 ok · L2 ok · L1 ok; no oc:promise_over_5_days; DRY RUN (unchanged); exit 0; empty git status. PASS
+6. subject "outreach copy export oc-2468ec81e7" (447a975b); sha256 ee4225ea...1aff2e equal for git, S3 dev, S3 prod. PASS
+7. check --s3: FRESH oc-2468ec81e7 (exported 2026-10-27T18:14:49Z); s3 dev: match; s3 prod: match; exit 0. PASS
+8. env -i show --level L4: H90x90, H90x91, H91x90, H91x91; coverage L4 always [H90x90, H90x91] with_facts [H91x90, H91x91]; no credential error. PASS
+9. F3.5 tamper: ERROR config:tampered: stored version 'oc-2468ec81e7' != recomputed 'oc-748a3a51c2', exit 1. PASS
+Deviations judged harmless: dry export says (unchanged) after the apply; 37 WARNINGs only on Luka's Idea rows.
+Coordinator-run (pasted in the session): STALE shown as `check --path <pre-flip export>` -> "outreach copy: STALE oc-eb3df0315b", exit 2 (no export existed before the flip, so plain `check` gave config:missing exit 1 and the Cursor check printed NOT READY (outreach copy)); F3.6 behind-origin export -> "REFUSED: HEAD (af96dc495f) is not origin/main (447a975ba9): git pull --ff-only", exit 2, prod LastModified 18:14:56Z unchanged.
+Verdict: DS3 PASS.

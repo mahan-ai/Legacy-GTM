@@ -71,3 +71,4 @@ Wave 3h (wf_d49f84f2-99d) W5i smartlead non-JSON 2xx write | PASS | d6287fd0, me
 DS4 dev legs | F15.9 removed/re-pushed/fixed/READBACK equal; F15.11 PER-LEAD paused 1, PAUSED, 0 SENT, fixed+resumed, 4 equal; F14.6 step 1 SENT 18:19:34Z in InboxKit thread 1a17e96d20aaa669, steps 2-3 pending | dev campaigns 4253789/92/94/95 | readback-check stays DRAFTED (spec said ACTIVE)
 DS4 cursor-oct23a | done under Luka's 2026-10-26 retirement ruling | dispatch + approve REFUSED exit 2; reject_drafts --apply cleared 36/28/35/28; --unqueue --apply removed 47/48/41/35, read-back 0; round state {} None; held back 0 | -
 Wave 3i (wf_660757b4-694) W1h test_outreach_copy_cli hermetic | running | - | the first real export made the CLI test read the committed YAML (KeyError 'state')
+DS3 | CHECKED OFF | evidence/DS3/verify.txt (fresh verifier PASS 9/9), export 447a975b | -
