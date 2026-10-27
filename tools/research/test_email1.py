@@ -305,6 +305,33 @@ def test_prompt() -> None:
                   (['hiring_board', 'hiring_category', 'hiring_city', 'hiring_title'], False, False))
             check('CONTEXT 3.5 the posted date adds no allowed number', p['allowed_numbers'], [])
         with tempfile.TemporaryDirectory() as t2:
+            # an older hiring pass, still alive, same title, other evidence, listed LAST in facts_paths:
+            # the writer sees the winning (newest) pass's evidence and source, never the older one's
+            with open(os.path.join(FIX, 'hiring.json')) as f:
+                old = json.load(f)
+            old['run_id'] = '2026-10-24-email1-fixture-hiring-older'
+            old['facts'] = [{**r, 'found_at': '2026-10-24',
+                             'evidence': f"older pass, 2 openings ({r['name']})",
+                             'source_url': r['source_url'] and 'https://www.indeed.com/viewjob?jk=harbor-old'}
+                            for r in old['facts'] if r['account_id'] == 'acc-hire']
+            old_path = os.path.join(t2, 'hiring-older.json')
+            with open(old_path, 'w') as f:
+                json.dump(old, f)
+            plan2 = plan_file(t2, lambda pl: pl['facts_paths'].append(old_path))
+            sheet = flip(builder.swap_to_stage_3(builder.test_set_stage_1_2()), 'H93', 'Idea')
+            two = prep(t2, plan2, config_path=config(t2, sheet, 's3-hiring.yaml'))
+            p = two['run'].load()['people']['p-hire-l3']
+            b = block(prompt_text(two), 'p-hire-l3')
+            check('F10.8 two hiring passes: the title row is the newest pass (evidence, source)',
+                  (p['facts']['hiring_title']['evidence'], p['facts']['hiring_title']['source_url']),
+                  ('Indeed post, Tampa', 'https://www.indeed.com/viewjob?jk=harbor-leasing-agent'))
+            check('F10.8 two hiring passes: every shown row is from the newest pass',
+                  sorted({r['found_at'] for r in p['facts'].values()}), ['2026-10-26'])
+            check('F10.8 two hiring passes: the older evidence never reaches the writer',
+                  ('older pass' in b, 'harbor-old' in b), (False, False))
+            check('F10.8 two hiring passes: no allowed number from the older evidence',
+                  p['allowed_numbers'], [])
+        with tempfile.TemporaryDirectory() as t2:
             small = prep(t2, batch_size=2)
             check('chunks of batch_size', [os.path.basename(p) for p in small['prompts']],
                   ['email1-01.md', 'email1-02.md', 'email1-03.md'])
