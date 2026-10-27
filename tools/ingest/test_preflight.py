@@ -2010,7 +2010,164 @@ def test_fetch_accounts_skips_warmup_stats_and_survives_network_errors():
           fetch_accounts(Smartleadish(fail=TimeoutError("timed out"))), None)
 
 
+# ------------------------------------------------ canaries (F22.1, F22.8)
+
+CANARY_COMPANY = "Nairon E2E Canary"
+
+
+def _with_canary_helper(fn) -> None:
+    """Run `fn` with `tools.ingest.canary` importable. W5a ships the real
+    `canary.is_canary`; until it merges, a stub with the §3.14 contract
+    (an e2e address AND the company `Nairon E2E Canary`) stands in."""
+    import importlib
+    import types
+    try:
+        importlib.import_module("tools.ingest.canary")
+        fn()
+        return
+    except ImportError:
+        pass
+    from . import sales_send
+    stub = types.ModuleType("tools.ingest.canary")
+    stub.is_canary = lambda email, company_name: bool(
+        sales_send.is_e2e(email) and str(company_name or "").strip() == CANARY_COMPANY)
+    sys.modules["tools.ingest.canary"] = stub
+    try:
+        fn()
+    finally:
+        sys.modules.pop("tools.ingest.canary", None)
+
+
+def _canary_company(rid="co-canary", name=CANARY_COMPANY) -> dict:
+    co = _company(rid, name, size="11-50")
+    co["values"]["domains"] = [{"domain": "e2e-canary.naironai.com"}]
+    co["values"]["icp_status"] = [{"option": {"title": "In ICP"}}]
+    return co
+
+
+_CANARY_LEVELS = (("L4", "CEO"), ("L3", "Head of Leasing"), ("L2", "Leasing Manager"),
+                  ("L1", "Leasing Agent"), ("L2", "Leasing Manager"), ("L1", "Leasing Agent"))
+
+
+def _canaries(company_id: str, tag="s2") -> list[Lead]:
+    """The 6-canary set: a single-word first name, a last name, a level,
+    a distinct slice, Verified, an e2e address, all at one company."""
+    leads = []
+    for i, (level, _title) in enumerate(_CANARY_LEVELS):
+        p = _person(f"p-can{i}", first=f"Cana{chr(97 + i)}", last="Ry",
+                    email=f"lukaeric+e2e-{tag}-c{i}@naironapp.com", company=company_id,
+                    target_level=level, slice=f"Leasing/{level}/sales-{i}",
+                    hook_status=HOOK_APPROVED)
+        leads.append(Lead(person=p, company=None))
+    return leads
+
+
+def test_canary_exemption_is_narrow() -> None:
+    """F22.8: a canary (`canary.is_canary`) skips only the account rules
+    (account_state, slice_active, account_cap, slice_collision,
+    batch_account_cap). Person rules (in_campaign, ...) stay; the same
+    people at a real company are held; an e2e address under another
+    company is not a canary."""
+    from . import preflight as pf
+
+    def run() -> None:
+        canary_co = _canary_company()
+        # The canary account looks full and cooling: 4 active, one slice taken.
+        busy = _account_view("Cooling", reason="sequence ended, cooldown",
+                             next_sweep=date(2026, 9, 30),
+                             active_person_ids=("a1", "a2", "a3", "a4"),
+                             active_slices=("Leasing/L4/sales-0",))
+        gates = Gates(today=TODAY, account_views={"co-canary": busy})
+        leads = _canaries("co-canary")
+        for lead in leads:
+            lead.company = canary_co
+        check("canary: is_canary_lead holds for the 6", [pf.is_canary_lead(l) for l in leads],
+              [True] * 6)
+        v = judge_batch(leads, icp=_ICP, membership={}, gates=gates)
+        check("canary: the 6-canary set at one company gives 0 holds", v["failures"], [])
+
+        # The same 6 people at a real company with the same account view:
+        # still held (account_cooling on every one).
+        real_co = _company("co-real", "Atrium Management Company")
+        real = _canaries("co-real")
+        for lead in real:
+            lead.company = real_co
+        gates_real = Gates(today=TODAY, account_views={"co-real": busy})
+        v = judge_batch(real, icp=_ICP, membership={}, gates=gates_real)
+        check("canary: the same 6 people at a real company are all held",
+              sorted({f["record_id"] for f in v["failures"]}), sorted(l.record_id for l in real))
+        check("canary: at a real company the account rule holds them",
+              {f["code"] for f in v["failures"]} >= {"account_cooling"}, True)
+
+        # A real company with an In-sequence, capped view: account_cap and
+        # batch_account_cap hold the real ones, never the canaries.
+        capped = _account_view("In sequence", reason="4 active",
+                               active_person_ids=("a1", "a2", "a3", "a4"),
+                               active_slices=("Leasing/L4/sales-0",))
+        v = judge_batch(real, icp=_ICP, membership={},
+                        gates=Gates(today=TODAY, account_views={"co-real": capped}))
+        check("canary: real people at a capped account are held account_cap/slice_active",
+              {f["code"] for f in v["failures"]} & {"account_cap", "slice_active"} != set(), True)
+        v = judge_batch(leads, icp=_ICP, membership={},
+                        gates=Gates(today=TODAY, account_views={"co-canary": capped}))
+        check("canary: canaries at a capped account pass", v["failures"], [])
+
+        # A canary already in a campaign is still held (person rule).
+        first = leads[0]
+        v = judge_batch([first], icp=_ICP,
+                        membership={first.identity: {"4123456"}}, gates=gates)
+        check("canary: a canary already in a campaign is still held in_campaign",
+              [f["code"] for f in v["failures"]], ["in_campaign"])
+
+        # An e2e address under another company is not a canary.
+        other = Lead(person=_person("p-e2e-other", email="lukaeric+e2e-s2-x@naironapp.com",
+                                    company="co-real", slice="Leasing/L2/x",
+                                    hook_status=HOOK_APPROVED), company=real_co)
+        check("canary: an e2e address under another company is not a canary",
+              pf.is_canary_lead(other), False)
+        f, _ = judge_lead(other, icp=_ICP, in_campaigns=set(), gates=gates_real)
+        check("canary: that e2e address is held by the account rule",
+              [c for c, _ in f], ["account_cooling"])
+        # A canary-company person with a real address is not a canary either.
+        realmail = Lead(person=_person("p-realmail", email="bob@acme.com", company="co-canary",
+                                       hook_status=HOOK_APPROVED), company=canary_co)
+        check("canary: a real address at the canary company is not a canary",
+              pf.is_canary_lead(realmail), False)
+
+    _with_canary_helper(run)
+    # Without the helper (W5a not merged and no stub): nobody is a canary.
+    import importlib
+    try:
+        importlib.import_module("tools.ingest.canary")
+        have_real = True
+    except ImportError:
+        have_real = False
+    if not have_real:
+        lead = _canaries("co-canary")[0]
+        lead.company = _canary_company()
+        check("canary: no helper module, no exemption (fail closed)",
+              pf.is_canary_lead(lead), False)
+
+
+def test_canary_records_pass_qualify_and_are_sendable() -> None:
+    """F22.1: the real `qualify_coded` on the frozen canary company and
+    person records gives 0 fails, and the person is sendable."""
+    from .qualify import load_icp, qualify_coded
+    from .write import record_sendable
+    co = _canary_company()
+    for i, (level, title) in enumerate(_CANARY_LEVELS[:4]):
+        p = _person(f"p-frozen{i}", first="Cana", last="Ry",
+                    email=f"lukaeric+e2e-s2-l{level[1]}@naironapp.com", company="co-canary",
+                    target_level=level, slice=f"Leasing/{level}/canary")
+        p["values"]["job_title"] = [{"value": title}]
+        fails, _flags = qualify_coded(co, p, load_icp())
+        check(f"canary {level}: qualify_coded gives 0 fails", fails, [])
+        check(f"canary {level}: sendable", record_sendable(p), True)
+
+
 TESTS = (
+    test_canary_exemption_is_narrow,
+    test_canary_records_pass_qualify_and_are_sendable,
     test_fetch_accounts_skips_warmup_stats_and_survives_network_errors,
     test_placeholder_copy_fails_the_campaign,
     test_draft_campaign_flagged_not_failed,
