@@ -123,6 +123,31 @@ PROMOTED_FIELDS = {"website": ("website", "company_domain", "domain"),
                    "linkedin_profile": ("linkedin_profile", "linkedin", "linkedin_url"),
                    "phone_number": ("phone_number", "phone")}
 
+# DS-4 (sales hook x magnet phase 1, F14/F15): the 3 per-lead body
+# variables `lead_body` HTML-converts on the way out — `subject_1` stays
+# raw (a subject line, never rendered as HTML). This is the ONE place HTML
+# conversion happens for the sales per-lead path; `referrals.to_field`'s
+# `'html'` branch delegates to `html_field` below rather than keeping its
+# own copy, so the two per-lead paths (referrals, sales magnet) can never
+# drift on how a plain-text body becomes the HTML Smartlead's compose
+# window actually sends.
+HTML_CUSTOM_FIELDS: frozenset[str] = frozenset({"email_1", "email_2", "email_3"})
+
+
+def html_field(text: str) -> str:
+    """A custom-field value as HTML. Render test 2026-10-08 (dev-referral/L2,
+    read in Gmail via InboxKit): the value arrives with the correct
+    text/plain part (paragraphs and line breaks kept, nothing escaped).
+    `<p>` per paragraph, `<br>` per line, `&` and `<` escaped so Smartlead
+    can paste the value into the HTML part as-is and it stays well-formed.
+    Byte-identical to `referrals.to_field(text, 'html')`, which this
+    function is now the one source of (referrals delegates to this)."""
+    import html as html_mod
+    paragraphs = re.split(r"\n\s*\n", str(text or "").strip())
+    return "".join("<p>" + "<br>".join(html_mod.escape(line, quote=False)
+                                       for line in p.split("\n")) + "</p>"
+                   for p in paragraphs if p.strip())
+
 SETTINGS_FIELDS = frozenset({"name", "send_as_plain_text", "track_settings",
     "stop_lead_settings", "unsubscribe_text", "add_unsubscribe_tag",
     "enable_ai_esp_matching", "follow_up_percentage", "client_id",
@@ -516,6 +541,16 @@ def lead_body(lead: dict, settings: dict | None = None) -> dict:
             obj[target] = value
         for src in sources:
             custom.pop(src, None)
+
+    # DS-4: the sales per-lead body fields go through `html_field`;
+    # `subject_1` (and every other custom key) stays exactly as given.
+    # Runs on whatever is already in `custom` after PROMOTED_FIELDS has
+    # pulled its keys out, so it never touches a promoted field by
+    # accident even if a caller named one `email_1`/`email_2`/`email_3`
+    # (none of PROMOTED_FIELDS's targets collide with HTML_CUSTOM_FIELDS).
+    for key in HTML_CUSTOM_FIELDS:
+        if custom.get(key) not in (None, ""):
+            custom[key] = html_field(custom[key])
 
     coerced: dict = {}
     for k, v in custom.items():
@@ -1573,6 +1608,21 @@ class SmartleadProvider:
         if lead_id is None:
             return False
         self._request("POST", f"/campaigns/{cid}/leads/{lead_id}/pause")
+        return True
+
+    def resume_lead(self, cid, email: str) -> bool:
+        """DS-4: the pair to `pause_lead` — `unpush --fix --resume` (W5's
+        `sales_campaigns.py`) calls this after a lead a bad read-back
+        paused (`push:readback_paused`) has had its 4 custom fields
+        rewritten and re-verified, to put it back in the sequence. Same
+        shape as `pause_lead` byte for byte: dry/no-key short-circuits
+        True, a lead Smartlead can't find is False, never raises."""
+        if self.dry_run or not self.api_key:
+            return True
+        lead_id = self._resolve_lead_id(email)
+        if lead_id is None:
+            return False
+        self._request("POST", f"/campaigns/{cid}/leads/{lead_id}/resume")
         return True
 
     def unsubscribe_lead(self, email: str) -> bool:

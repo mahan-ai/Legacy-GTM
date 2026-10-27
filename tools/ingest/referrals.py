@@ -39,7 +39,7 @@ import sys
 
 from .enrich import target_level
 from .provider import Step, Variant
-from .smartlead import FOLLOW_UP_PERCENTAGE
+from .smartlead import FOLLOW_UP_PERCENTAGE, html_field
 
 LEVELS = ("L1", "L2", "L3", "L4")
 ACT_KINDS = frozenset({"replacement", "human_referral"})
@@ -379,14 +379,15 @@ def to_field(text: str, fmt: str) -> str:
     Smartlead pastes the value into the HTML part as-is, so it stays
     well-formed. `text`: raw newlines, which Smartlead turns into <br> but
     leaves & and < raw in the HTML part (a "<b" in the text would open a
-    tag)."""
+    tag).
+
+    DS-4: the `html` branch delegates to `smartlead.html_field` (byte for
+    byte what used to be written here inline) so the referral per-lead
+    path and the sales hook x magnet per-lead path (`smartlead.lead_body`'s
+    `HTML_CUSTOM_FIELDS` conversion) share the one implementation."""
     if fmt == "text":
         return str(text or "")
-    import html as html_mod
-    paragraphs = re.split(r"\n\s*\n", str(text or "").strip())
-    return "".join("<p>" + "<br>".join(html_mod.escape(line, quote=False)
-                                       for line in p.split("\n")) + "</p>"
-                   for p in paragraphs if p.strip())
+    return html_field(text)
 
 
 # ──────────────────────────────────────────────────────────────── Attio (prod)
@@ -1113,6 +1114,17 @@ def selftest() -> list[str]:
     bank_referral(dry, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
                   smartlead_lead_id="1", today="2026-10-08")
     check("bank dry run: nothing created, no notes", dry.created == [] and dry.requests == [])
+
+    # DS-4/W5a (2026-10-26): to_field('html') delegates to smartlead.html_field.
+    sample = "Line one.\n\nLine two & <more>."
+    check("to_field('html') delegates to smartlead.html_field (byte for byte)",
+          to_field(sample, "html") == html_field(sample))
+    check("to_field('html') still escapes & and < and keeps paragraphs/line breaks",
+          to_field(sample, "html")
+          == "<p>Line one.</p><p>Line two &amp; &lt;more&gt;.</p>")
+    check("to_field('text') is untouched by the delegation (still raw)",
+          to_field(sample, "text") == sample)
+
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall referrals checks passed")
     return failures
 
