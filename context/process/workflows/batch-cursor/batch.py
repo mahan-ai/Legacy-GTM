@@ -744,12 +744,23 @@ def prep_writes(s: dict) -> None:
 # ------------------------------------------------------------------ stages
 
 def round_outputs_missing(s: dict) -> list[str]:
-    """What a round's shared prepare (round.py) must have written for this batch."""
-    L, B = s['label'], s['B']
+    """What a round's shared prepare (round.py) must have written for this
+    batch. The finder reports are required only when this round's find.txt
+    (never-searched firms, round-wide) actually has a line for this batch
+    (`'<B> <domain>'`, `B` already being `label-batch`): a batch where
+    every firm is a re-pick (never searched) gets no line and needs no
+    finder report, and waiting on one that was never going to exist would
+    stall prepare forever."""
+    D, L, B = s['plan_date'], s['label'], s['B']
     miss = []
     if not os.path.exists(os.path.join(ROOT, s['cohort'])):
         miss.append(f"the cohort {s['cohort']}")
-    if not glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{B}-find-*.json')):
+    find_list = os.path.join(ROOT, RUNS, f'{D}-{L}-find.txt')
+    needs_find = True        # unknown (find.txt not written yet) defaults to required, as before
+    if os.path.exists(find_list):
+        with open(find_list) as fh:
+            needs_find = any(line.split(' ', 1)[0] == B for line in fh if line.strip())
+    if needs_find and not glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{B}-find-*.json')):
         miss.append(f'finder reports tools/finder/runs/*-{B}-find-*.json')
     if not glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{L}-bank*.json')):
         miss.append(f'the bank report tools/ingest/runs/*-{L}-bank*.json')

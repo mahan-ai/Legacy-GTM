@@ -377,6 +377,31 @@ def test_round_prepare_uses_the_rounds_outputs():
         check('round pointer dir created', os.path.exists(batch.POINTER), True)
 
 
+def test_round_outputs_missing_skips_finder_when_every_firm_is_a_repick():
+    """ORC-CUR, F1.8b: find.txt is the round's shared never-searched-firms
+    list. A batch whose cohort is entirely re-picked firms gets no line in
+    it, so round_outputs_missing must not wait on a finder report that was
+    never going to be written. A sibling batch that DOES have a line still
+    needs its report, and the bank report rule is unchanged."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, round=True)
+        D, L = s['plan_date'], s['label']
+        write(root, s['cohort'], 'a.com\n')
+        write(root, f'tools/ingest/runs/{D}-{L}-bank.json')
+        # No find.txt at all yet: unknown, so the finder report is still required (back-compat).
+        check('no find.txt: finder report still required', batch.round_outputs_missing(s),
+              [f'finder reports tools/finder/runs/*-{s["B"]}-find-*.json'])
+        # find.txt exists but has no line for this batch (every firm a re-pick): nothing missing.
+        write(root, f'tools/planner/runs/{D}-{L}-find.txt', f'{L}-b9 other.com\n')
+        check('a line for a sibling batch only: this batch needs nothing', batch.round_outputs_missing(s), [])
+        # A line for THIS batch, but no finder report yet: still missing.
+        write(root, f'tools/planner/runs/{D}-{L}-find.txt', f'{s["B"]} a.com\n')
+        check('a line for this batch: the finder report is required', batch.round_outputs_missing(s),
+              [f'finder reports tools/finder/runs/*-{s["B"]}-find-*.json'])
+        write(root, f'tools/finder/runs/{D}-{s["B"]}-find-a-com.json')
+        check('finder report present: nothing missing', batch.round_outputs_missing(s), [])
+
+
 def test_v1_prepare_unchanged():
     with tempfile.TemporaryDirectory() as root:
         s = fresh_state(root, skip_sweep=False)
@@ -1401,7 +1426,8 @@ TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rou
          test_resume_after_vm_loss_between_round_and_replan, test_resume_after_vm_loss_mid_round,
          test_batch_files_never_touch_other_files,
          test_prepare_exit_rules,
-         test_round_prepare_uses_the_rounds_outputs, test_v1_prepare_unchanged,
+         test_round_prepare_uses_the_rounds_outputs, test_round_outputs_missing_skips_finder_when_every_firm_is_a_repick,
+         test_v1_prepare_unchanged,
          test_plan_lock_serialises_processes, test_freeze_holds_the_plan_lock_once, test_commit_and_push_paths,
          test_commit_never_reverts_sibling_files,
          test_presence_background_read_feeds_f1_and_final_not_p2, test_presence_fallbacks,
