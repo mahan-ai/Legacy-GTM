@@ -7,7 +7,9 @@ have to re-derive them.
 
 Full spec: `tools/ingest/docs/outreach-copy.md` (the column map, grammar,
 hashes, CLI, S3 keys, IAM). This page is the short version every prompt
-and prompt-building script should quote or link.
+and prompt-building script should **link to, never quote wholesale** — a
+prompt that embeds this file's full text would also embed the sheet id
+below, and F4.4 checks every prompt file for exactly that leak.
 
 ## The two rules that matter most
 
@@ -18,8 +20,9 @@ and prompt-building script should quote or link.
   recomputes its content hash and raises `config:tampered` on any
   mismatch) and is never a shortcut.
 - **Never read the sheet directly, from any agent path.** The Outreach
-  Copy sheet (`1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8`) is read by
-  exactly one place in the codebase, the export CLI
+  Copy sheet (its id is `outreach_copy.SHEET_ID` in code — never repeated
+  here, so nothing that links or quotes this page can leak it into a
+  prompt) is read by exactly one place in the codebase, the export CLI
   (`tools/ingest/outreach_copy_cli.py`). A writer prompt, a verifier
   prompt, the reply agent, a batch script — every one of them reads only
   the committed YAML (via `tools.ingest.outreach_copy.load()`) or the S3
@@ -82,9 +85,10 @@ by when, likely answers, and a `[asset <id>]` token (case-insensitive,
 hook carries its own `reply_notes`, for replies that react to the hook
 itself ("who is this?", "not my listing"). The reply agent reads both —
 never a hard-coded rule of its own. `times_from` (the earliest day the
-reply agent may offer a call) always comes from the magnet's
-`deliver_by` date, read from the Reply context's own timing language,
-never computed in code.
+reply agent may offer a call) comes from the Reply context's own timing
+language, read, never computed in code: the magnet's `deliver_by` date
+when the Reply context names a delivery timeline (today, only the two
+test magnets do), and today's date when it carries no timing rule at all.
 
 ## Placeholders
 

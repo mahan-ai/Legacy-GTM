@@ -261,12 +261,15 @@ sheet's current hook/magnet/asset ids against whatever the file at
 
 ## 5. CLI (`python3 -m tools.ingest.outreach_copy …`, impl in `outreach_copy_cli.py`)
 
-The canonical YAML path everywhere in this CLI — `check`/`show` with no
-`--path`, and `export`'s own previous-version / `oc:row_removed` lookup —
-resolves with exactly the precedence `outreach_copy.load()` itself uses:
-an explicit `--path`/`--out` wins, else `OUTREACH_COPY_PATH`, else
-`outreach_copy.YAML_PATH`. The CLI never hardcodes `YAML_PATH` and skips
-the env var.
+The canonical YAML path everywhere in this CLI — `check`/`show` with an
+explicit `--path`, and `export`'s own previous-version / `oc:row_removed`
+lookup with no `--path` at all (`export` has no `--path` flag) — resolves
+with exactly the precedence `outreach_copy.load()` itself uses: an
+explicit `--path` wins (`check`/`show` only), else `OUTREACH_COPY_PATH`,
+else `outreach_copy.YAML_PATH`. The CLI never hardcodes `YAML_PATH` and
+skips the env var. `export`'s own `--out` is unrelated to this precedence
+entirely: it only redirects where a `--fixtures` build's output lands
+(never the canonical path, and never read by anything else).
 
 ### `export [--apply] [--label L] [--fixtures DIR --out PATH]`
 
@@ -283,8 +286,11 @@ the env var.
    committed file by id and field (hook/magnet/asset additions and
    removals as `+`/`-`; a changed row as `~ <kind> <id>: <field>
    <old>-><new>`, or just `<field> changed` for long prose fields).
-4. No `--apply`: prints `DRY RUN: would write … and upload s3://…`,
-   **exit 0**, writes nothing but the run report (not even `--out`).
+4. No `--apply`: prints `DRY RUN: would write … and upload s3://…`
+   (`--fixtures`: `DRY RUN: would write …; fixtures never reach S3 or
+   git` instead — a fixture dry run must never promise an S3 upload that
+   `--apply` would then skip), **exit 0**, writes nothing but the run
+   report (not even `--out`).
 5. `--apply` with `--fixtures`: writes the built YAML straight to `--out`
    (atomic write + reload-and-verify), prints `FIXTURE APPLY: wrote
    <out> …`, **exit 0**. S3 and git are never touched — no guard, no
