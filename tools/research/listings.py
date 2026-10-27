@@ -48,9 +48,14 @@ CATEGORIES = ('with_days', 'no_days', 'none')
 LISTING_MODELS = ('per-address', 'apartment-community', 'mixed', 'none-found')
 DAYS_SIGNALS = ('zillow_listed_for_rent', 'mls_list_date', 'zumper_days_on_market',
                 'hotpads_listed_date', 'other')
+# The default window, used when no Live listing hook sets one (F9.4): a
+# with_days listing is MIN_DAYS up to MAX_DAYS - 1 days old. A listing up
+# MAX_DAYS or more may be abandoned or unleasable: never used, not even by
+# name (Luka, 2026-10-06); decide() drops any claim that old to none.
+# `window()` replaces both with the union of the Live listing hooks'
+# `listing_days` (outreach copy sheet, 2026-10-26), and the prompt, the
+# _METHOD text and decide() all follow it.
 MIN_DAYS = 30
-# A listing up this long may be abandoned or unleasable: never used, not even
-# by name (Luka, 2026-10-06). decide() drops any claim this old to none.
 MAX_DAYS = 70
 DEFAULT_BATCH_SIZE = 5
 # Research budget per firm, written into every prompt; .cursor/agents/batch-listings.md
@@ -151,10 +156,10 @@ __LEAN__- Read-only: do not edit any repo file, do not contact anyone, do not sp
 3. **Per-address (and the per-address part of mixed): days on market.** Check up to 12 of the oldest-looking listings (earliest available date, price drops, move-in specials) on Zillow: `https://www.zillow.com/homes/<street>-<city>,-<ST>-<zip>_rb/` via Exa fetch, batches of 6-8 URLs, maxCharacters ~6000. ALWAYS put the ZIP in the URL and check the page's city matches (Zillow often resolves to the wrong city). Days = today minus the LATEST "Listed for rent" row in Price history. NEVER use the "days on Zillow" counter (it resets on relists). Max 2 URL attempts per address (second try: change the APT/Unit part, St vs Street, spelling).
 4. **No Zillow rental page:** try, in order, MLS mirrors (Coldwell Banker, eXp, Windermere, Redfin, Realtor.com: "List Date"), Zumper ("Days on market: N"), HotPads ("Listed <date>": it prints no year, say so in evidence). Cached pages carry stale counters: prefer a dated list date and compute the days yourself.
 5. **Attribution.** The listing names the firm, or matches its feed (address, rent, description template). If not, exclude it.
-6. **Pick the oldest attributable live listing that has been up UNDER 70 days** and confirm it is still on the firm's own feed today. A listing up 70+ days may be abandoned or unleasable: never pick it, not even by name. Then the category:
-   - `with_days`: that listing has an explicit days signal from step 3 or 4 of 30 to 69 days, with the source URL that shows it.
+6. **Pick the oldest attributable live listing that has been up UNDER __MAX__ days** and confirm it is still on the firm's own feed today. A listing up __MAX__+ days may be abandoned or unleasable: never pick it, not even by name. Then the category:
+   - `with_days`: that listing has an explicit days signal from step 3 or 4 of __MIN__ to __HI__ days, with the source URL that shows it.
    - `no_days`: a live listing of their own but no explicit days number (an undated live listing is fine), OR the firm is an apartment-community operator (no per-unit days exist there).
-   - `none`: nothing live of their own (subsidized waitlists, home builders, a feed of other brokers' listings, only office/retail/commercial space, nothing found), OR every live listing you could date is 70+ days and no other listing of theirs is live.
+   - `none`: nothing live of their own (subsidized waitlists, home builders, a feed of other brokers' listings, only office/retail/commercial space, nothing found), OR every live listing you could date is __MAX__+ days and no other listing of theirs is live.
 
 ## How to write `listing.name`
 
@@ -182,12 +187,36 @@ _LEAN_RULES = """- Page text (it stays in your context for every later call, so 
 """
 
 
-def method_text(exa: int | None = None, lean: bool | None = None, chars: int | None = None) -> str:
-    """The rules + method with this run's budget in them."""
+def method_text(exa: int | None = None, lean: bool | None = None, chars: int | None = None,
+                *, min_days: int = MIN_DAYS, max_days: int = MAX_DAYS) -> str:
+    """The rules + method with this run's budget and window in them
+    (`max_days` is exclusive: the defaults print today's text byte for byte)."""
     lean = LEAN if lean is None else lean
     rules = _LEAN_RULES.replace('__CHARS__', str(PAGE_CHARS if chars is None else chars)) if lean else ''
     return (_METHOD.replace('__EXA__', str(EXA_BUDGET if exa is None else exa))
-            .replace('__LEAN__', rules))
+            .replace('__LEAN__', rules)
+            .replace('__MAX__', str(max_days)).replace('__MIN__', str(min_days))
+            .replace('__HI__', str(max_days - 1)))
+
+
+def window(config_path: str | None = None) -> tuple[int, int, str]:
+    """(min days, max days exclusive, where it came from). The union of every
+    Live listing hook's `listing_days` in the outreach copy config (F9.4):
+    hooks at 30 to 60 and 50 to 90 give 30 to 90, so (30, 91). No Live listing hook,
+    or no readable config, keeps the default (MIN_DAYS, MAX_DAYS), so the
+    prompt is today's byte for byte. Never raises: research never refuses on
+    the config."""
+    from ..ingest import outreach_copy as oc
+    try:
+        cfg = oc.load(config_path)
+    except Exception as e:  # noqa: BLE001 - config:missing / invalid / tampered: keep the default
+        return MIN_DAYS, MAX_DAYS, f'default ({getattr(e, "code", type(e).__name__)})'
+    spans = [tuple(h.criteria['listing_days']) for h in cfg.hooks.values()
+             if h.live and h.signal == 'listing' and 'listing_days' in (h.criteria or {})]
+    if not spans:
+        return MIN_DAYS, MAX_DAYS, f'default (no Live listing hook in {cfg.version})'
+    lo, hi = min(a for a, _ in spans), max(b for _, b in spans)
+    return lo, hi + 1, f'{cfg.version} Live listing hooks {sorted(spans)}'
 
 
 def _account_line(i: int, acc: dict) -> str:
@@ -196,15 +225,16 @@ def _account_line(i: int, acc: dict) -> str:
     return f"{i}. account_id: `{acc['account_id']}` · domain: `{domain}` · name: {name}"
 
 
-def build_prompt(run: RunDir, n: int, total: int, batch: list[dict], today: str) -> str:
+def build_prompt(run: RunDir, n: int, total: int, batch: list[dict], today: str,
+                 min_days: int = MIN_DAYS, max_days: int = MAX_DAYS) -> str:
     parts = [
         f"# Listing research · batch {n} of {total} · run {run.run_id}",
         "",
         f"Today is {today}. Research the {len(batch)} property-management firm(s) below "
         "and write ONE JSON file. For each firm: find its oldest live listing of its own "
-        f"that has been up under {MAX_DAYS} days, and how many days it has been listed.",
+        f"that has been up under {max_days} days, and how many days it has been listed.",
         "",
-        method_text(),
+        method_text(min_days=min_days, max_days=max_days),
         "",
         "## The firms",
         "",
@@ -242,11 +272,15 @@ def facts_path(run: RunDir) -> str:
 
 
 def prepare(accounts, label: str | None = None, today: str | None = None, *,
-            root: str | None = None, batch_size: int = DEFAULT_BATCH_SIZE) -> dict:
+            root: str | None = None, batch_size: int = DEFAULT_BATCH_SIZE,
+            config_path: str | None = None) -> dict:
     """Accounts file (path) or already-parsed rows -> a fresh run with one
-    prompt per batch of `batch_size`. No network. Returns
+    prompt per batch of `batch_size`. No network. The days window comes from
+    the outreach copy config (`window`, F9.4) and is kept in state.json, so
+    ingest judges with the window the prompt asked for. Returns
     {run, prompts, report_path, report, ledger}."""
     started = now_iso()
+    min_days, max_days, window_source = window(config_path)
     today = parse_date(today or started[:10], 'today').isoformat()
     if isinstance(accounts, str):
         source = accounts
@@ -296,7 +330,7 @@ def prepare(accounts, label: str | None = None, today: str | None = None, *,
     for n, batch in enumerate(batches, start=1):
         path = run.prompt_path(STAGE, n)
         with open(path, 'w') as f:
-            f.write(build_prompt(run, n, len(batches), batch, today))
+            f.write(build_prompt(run, n, len(batches), batch, today, min_days, max_days))
         prompts.append(path)
         for acc in batch:
             stage.pass_on(acc['account_id'])
@@ -311,13 +345,15 @@ def prepare(accounts, label: str | None = None, today: str | None = None, *,
         'accounts': {a['account_id']: a for a in picked},
         'batches': {STAGE: [[a['account_id'] for a in b] for b in batches]},
         'skipped': skipped,
+        'window': {'min_days': min_days, 'max_days': max_days, 'source': window_source},
     }
     run.save(state)
 
     report_path, report = write_report(
         tool='research', label=f'{_run_label(run)}-listings-prepare', ledger=lg,
         started=started, ended=now_iso(), applied=None,
-        extra={'run_id': run.run_id, 'today': today, 'source': source, 'prompts': prompts},
+        extra={'run_id': run.run_id, 'today': today, 'source': source, 'prompts': prompts,
+               'window': state['window']},
         directory=os.path.dirname(run.root),
     )
     return {'run': run, 'prompts': prompts, 'report_path': report_path,
@@ -391,7 +427,8 @@ def _age(listing: dict, today: date) -> int | None:
     return _int_like(listing.get('days'))
 
 
-def _days(listing: dict, today: date, model) -> tuple[int | None, list[str], str]:
+def _days(listing: dict, today: date, model,
+          min_days: int = MIN_DAYS) -> tuple[int | None, list[str], str]:
     """(days, why with_days is unsupported, recompute note)."""
     why: list[str] = []
     note = ''
@@ -411,8 +448,8 @@ def _days(listing: dict, today: date, model) -> tuple[int | None, list[str], str
         why.append('no days_signal' if not signal else f'unknown days_signal {signal!r}')
     if days is None:
         why.append('no days number')
-    elif days < MIN_DAYS:
-        why.append(f'{days} days is under {MIN_DAYS}')
+    elif days < min_days:
+        why.append(f'{days} days is under {min_days}')
     if not _url(listing.get('source_url')):
         why.append('no source_url for the days')
     if model == 'apartment-community':
@@ -420,10 +457,12 @@ def _days(listing: dict, today: date, model) -> tuple[int | None, list[str], str
     return days, why, note
 
 
-def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
+def decide(obj: dict, *, today: str, account_id: str, domain: str,
+           min_days: int = MIN_DAYS, max_days: int = MAX_DAYS) -> dict:
     """One valid account object -> {category, claimed, flags, facts}. Pure.
+    `min_days` / `max_days` (exclusive) are the run's window (`window`).
 
-    Order: age (MAX_DAYS+ -> none, any claim) -> residential (not true ->
+    Order: age (max_days+ -> none, any claim) -> residential (not true ->
     none) -> days check (with_days only) -> attribution -> still live (false
     -> none; an address listing with no listed_date needs true) -> a name ->
     a source for the name. Each failure lowers the category and leaves a
@@ -442,9 +481,9 @@ def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
     # The researcher can ignore the prompt's window: a listing this old is
     # never used, with days or by name.
     age = _age(lst, day)
-    if cat != 'none' and age is not None and age >= MAX_DAYS:
+    if cat != 'none' and age is not None and age >= max_days:
         flags.append(('listings:too_old',
-                      f'{age} days is {MAX_DAYS} or more: may be abandoned, never used'))
+                      f'{age} days is {max_days} or more: may be abandoned, never used'))
         cat = 'none'
     # A commercial listing (office, retail) never goes in a leasing email;
     # one the researcher did not say is residential counts the same.
@@ -455,7 +494,7 @@ def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
                       else f'residential is {residential!r}, not true'))
         cat = 'none'
     if cat == 'with_days':
-        days, why, note = _days(lst, day, model)
+        days, why, note = _days(lst, day, model, min_days)
         if why:
             flags.append(('listings:unsupported_days', '; '.join(why)))
             cat = 'no_days'
@@ -549,6 +588,10 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
     if state.get('kind') != 'listings':
         raise ValueError(f'{run.run_id} is not a listings run (no listings state.json)')
     today = state['today']
+    # The window the prompt asked for (a run prepared before F9.4 has none: the default).
+    win = state.get('window') or {}
+    min_days = int(win.get('min_days') or MIN_DAYS)
+    max_days = int(win.get('max_days') or MAX_DAYS)
 
     lg = new_ledger()
     stage = lg.stage(STAGE)
@@ -559,7 +602,8 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
     facts: list[dict] = []
     rows: list[dict] = []
     counts = {c: 0 for c in CATEGORIES}
-    extra: dict = {'run_id': run.run_id, 'today': today}
+    extra: dict = {'run_id': run.run_id, 'today': today,
+                   'window': {'min_days': min_days, 'max_days': max_days}}
     error = None
     out_path = None
     try:
@@ -591,7 +635,8 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                 stage.stop(aid, 'listings:bad_shape', f'{label}: {err}')
                 continue
             domain = acc.get('domain') or norm_domain(obj.get('domain'))
-            out = decide(obj, today=today, account_id=aid, domain=domain)
+            out = decide(obj, today=today, account_id=aid, domain=domain,
+                         min_days=min_days, max_days=max_days)
             for i, fact in enumerate(out['facts']):
                 validate_fact(fact, f'{aid} fact {i}')
             for code, detail in out['flags']:
