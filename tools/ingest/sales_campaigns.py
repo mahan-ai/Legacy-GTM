@@ -3662,6 +3662,11 @@ def selftest() -> list[str]:
                   "_research_runs_dir": lambda: empty})
     saved = {name: globals()[name] for name in seams}
     saved_sp = (subprocess.run, subprocess.Popen)
+    from . import report as _report_mod
+    saved_report_dir = _report_mod.RUNS_DIR
+    # Any run report a code path under test writes lands in the tempdir,
+    # never in the repo's tools/*/runs.
+    _report_mod.RUNS_DIR = empty
     globals().update(seams)
     _SELFTEST_REAL.update(saved)
     subprocess.run, subprocess.Popen = _offline("subprocess.run"), _offline("subprocess.Popen")
@@ -3670,6 +3675,7 @@ def selftest() -> list[str]:
     finally:
         globals().update(saved)
         _SELFTEST_REAL.clear()
+        _report_mod.RUNS_DIR = saved_report_dir
         subprocess.run, subprocess.Popen = saved_sp
         shutil.rmtree(empty, ignore_errors=True)
 
@@ -4194,10 +4200,11 @@ def _selftest_checks() -> list[str]:
         """merge raises for one object, or silently drops every write (the
         old bug: a dry client under --apply)."""
         fail_object = None
+        drop_object = None
         drop_all = False
 
         def merge(self, object_name, record_id, values):
-            if self.drop_all:
+            if self.drop_all or object_name == self.drop_object:
                 return None
             if object_name == self.fail_object:
                 raise RuntimeError("attio 500")
@@ -4206,7 +4213,7 @@ def _selftest_checks() -> list[str]:
     def _sm_run(person, *, magnet_id="91", hook=None, apply=False, cfg_magnets=None,
                 enrollments=(), extra_people=(), fake_provider_sm=None, companies=(sm_company,),
                 thread_state=None, magnet_needed=None, fail_object=None, drop_all=False,
-                drop_list_sync=False):
+                drop_list_sync=False, drop_object=None):
         # Deep copies: a run's merges must never leak into the shared
         # fixtures the next run starts from.
         fake_attio_sm = _BrokenMergeAttio(
@@ -4214,6 +4221,7 @@ def _selftest_checks() -> list[str]:
             enrollments=json.loads(json.dumps(list(enrollments))),
             companies=json.loads(json.dumps(list(companies))))
         fake_attio_sm.fail_object, fake_attio_sm.drop_all = fail_object, drop_all
+        fake_attio_sm.drop_object = drop_object
         fake_cfg = _FakeOutreachCopyConfig(cfg_magnets if cfg_magnets is not None
                                            else {"91": magnet_91})
         fake_provider_sm = fake_provider_sm if fake_provider_sm is not None else _FakeProvider()
@@ -4358,6 +4366,12 @@ def _selftest_checks() -> list[str]:
     check("cmd_set_magnet --apply, After dispatch: a failed enrollment write is FAILED and "
           "exits non-zero (the reply agent reads the enrollment ids first)",
           (rc_enrfail, "FAILED: enrollment update failed" in out_enrfail), (1, True))
+    rc_edrop, out_edrop, _, _ = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list, drop_object="campaign_enrollments")
+    check("cmd_set_magnet --apply, After dispatch: an enrollment write that silently does not "
+          "land fails the enrollment read-back, exit non-zero",
+          (rc_edrop, "FAILED: enrollment e-sm-pushed read back" in out_edrop), (1, True))
     rc_lfail, out_lfail, _, _ = _sm_run(
         sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
         thread_state=sm_threads, magnet_needed=sm_list, drop_list_sync=True)
@@ -4509,6 +4523,10 @@ def _selftest_checks() -> list[str]:
                              fields_equal={}, luka_edit=False)
     check("format_readback_line: a paused row prints 'paused · <field>', never the 4 equal tokens",
           format_readback_line(paused_row), "x@y.com · z · paused · email_2")
+    check("readback_all_equal: a non-zero paused count blocks all-equal on its own",
+          readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                             in_smartlead_not_in_report=0, paused=1),
+          False)
     check("readback_all_equal: any paused row -> False",
           readback_all_equal([paused_row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
                              in_smartlead_not_in_report=0),
@@ -4785,6 +4803,12 @@ def _selftest_checks() -> list[str]:
                               lead_count=5, readback_all_equal_by_batch={"b1": True},
                               has_approved_magnet_dispatch=True)
     check("activate_guard: everything clean -> ok", (ok1, msg1), (True, "ok"))
+    check("activate_guard: no batch named at all is refused (READBACK must have run for at "
+          "least one batch; never a vacuous all-equal)",
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+                         lead_count=5, readback_all_equal_by_batch={},
+                         has_approved_magnet_dispatch=True),
+          (False, "REFUSED: no batch named; pass --batch"))
 
     # ---- _has_approved_magnet_dispatch: any-of-4, hermetic (its own tmp runs dir, never
     # the real tools/ingest/runs/)
@@ -4875,6 +4899,13 @@ def _selftest_checks() -> list[str]:
               "sales/Leasing/L2/Manager/11-250/magnet")
         check("per_lead_picks_for_batch: no final-plan file at all -> [] (never a crash)",
               per_lead_picks_for_batch("no-such-batch-at-all", runs_dir=tmp_plan_dir), [])
+        for other in ("2026-10-23-cursor-oct23a-b1-final-plan.json", "2026-10-23-b1-final-plan.json"):
+            with open(os.path.join(tmp_plan_dir, other), "w") as f:
+                json.dump({"picks": []}, f)
+        check("_final_plan_paths: anchored to the FULL label: batch 'b1' never reads another "
+              "round's '...-cursor-oct23a-b1-final-plan.json'",
+              [os.path.basename(x) for x in _final_plan_paths("b1", runs_dir=tmp_plan_dir)],
+              ["2026-10-23-b1-final-plan.json"])
 
         # ---- _readback_batch end to end: the 3 extra counts, through the
         # real function (F15.10/F15.15 mutation-check target).
@@ -5412,6 +5443,14 @@ def _selftest_checks() -> list[str]:
                              always=False),
                      _OCPair(hook_id="H91", magnet_id="91", levels=("L1", "L2", "L3", "L4"),
                              always=False)]
+    def _ep_cmd(apply):
+        """cmd_exercise_plan, a crash folded into rc so a disabled guard
+        fails its NAMED check rather than the whole selftest."""
+        try:
+            return cmd_exercise_plan(argparse.Namespace(stage="s1", apply=apply))
+        except Exception as e:
+            return f"crash: {type(e).__name__}: {e}"
+
     real_load_cfg_ep = _load_outreach_copy_config
     real_attio_client_ep = _attio_client
     ep_dry_attio_calls: list = []
@@ -5424,7 +5463,7 @@ def _selftest_checks() -> list[str]:
     try:
         buf_ep = io.StringIO()
         with _ctx.redirect_stdout(buf_ep), _ctx.redirect_stderr(buf_ep):
-            rc_ep = cmd_exercise_plan(argparse.Namespace(stage="s1", apply=False))
+            rc_ep = _ep_cmd(False)
         out_ep = buf_ep.getvalue()
     finally:
         globals()["_load_outreach_copy_config"] = real_load_cfg_ep
@@ -5458,7 +5497,7 @@ def _selftest_checks() -> list[str]:
     try:
         buf_ep2 = io.StringIO()
         with _ctx.redirect_stdout(buf_ep2), _ctx.redirect_stderr(buf_ep2):
-            rc_ep2 = cmd_exercise_plan(argparse.Namespace(stage="s1", apply=False))
+            rc_ep2 = _ep_cmd(False)
         out_ep2 = buf_ep2.getvalue()
     finally:
         globals()["_load_outreach_copy_config"] = real_load_cfg_ep
@@ -5524,7 +5563,7 @@ def _selftest_checks() -> list[str]:
     try:
         buf_ep3 = io.StringIO()
         with _ctx.redirect_stdout(buf_ep3), _ctx.redirect_stderr(buf_ep3):
-            rc_ep3 = cmd_exercise_plan(argparse.Namespace(stage="s1", apply=True))
+            rc_ep3 = _ep_cmd(True)
         out_ep3 = buf_ep3.getvalue()
         today_ep = date.today().isoformat()
         plan_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-final-plan.json")
@@ -5532,10 +5571,15 @@ def _selftest_checks() -> list[str]:
         routing_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-routing.json")
         files_ep = all(os.path.exists(p) for p in (plan_path_ep, facts_path_ep, routing_path_ep))
         roundtrip_ep = per_lead_picks_for_batch("e2e-s1-x")
-        with open(plan_path_ep, encoding="utf-8") as f:
-            written_plan_ep = json.load(f)
-        with open(facts_path_ep, encoding="utf-8") as f:
-            written_facts_ep = json.load(f)
+
+        def _load_ep(path, empty):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    return json.load(f)
+            except (OSError, ValueError):
+                return empty
+        written_plan_ep = _load_ep(plan_path_ep, {"picks": []})
+        written_facts_ep = _load_ep(facts_path_ep, {"facts": []})
     finally:
         (globals()["_load_outreach_copy_config"], globals()["_attio_client"],
          globals()["_campaign_ids"], globals()["_planner_runs_dir"],
@@ -5568,8 +5612,8 @@ def _selftest_checks() -> list[str]:
     written_facts_by_name_ep = {r["name"]: r["value"] for r in written_facts_ep["facts"]}
     check("cmd_exercise_plan --apply: the written facts fixture holds the H91-range listing "
          "days and the H92-titled 3-day-old hiring post",
-          (written_facts_by_name_ep["listing_days"],
-           written_facts_by_name_ep["hiring_title"]),
+          (written_facts_by_name_ep.get("listing_days"),
+           written_facts_by_name_ep.get("hiring_title")),
           ("49", "Leasing Agent"))
     check("cmd_exercise_plan --apply: runs email1 prepare --batch e2e-s1-x through its seam "
           "and reports it",
