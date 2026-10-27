@@ -1,0 +1,489 @@
+# GENERATED FILE. Never edit by hand; edit the Outreach Copy sheet and re-export.
+# Contract: context/strategy/outreach-copy-contract.md
+
+schema: 1
+version: "oc-2468ec81e7"
+exported_at: "2026-10-27T18:14:49Z"
+source: {"sheet_id": "1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8", "fingerprint": "sha256:696646a61c431f285f49cde22af4da2c53966a34331fe940f7498b85ffcdb81b"}
+email_1_frame: |-
+  Hi {{first_name}},
+
+  {{hook}} {{magnet}}
+
+  Best,
+  Luka
+
+hooks:
+  - id: "H1"
+    name: "Slow listing"
+    approach: "sales"
+    status: "idea"
+    subject: ""
+    signal: "none"
+    signal_text: "One of their listings has been on the market a while (days on market known)"
+    levels: ["L4", "L3", "L2"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Name the listing and how long it's been up, plainly, then go straight into the magnet. Never read their rent or price cut back to them."
+    example: "Mahan, your 2-bed on Oak St has been up for 5 weeks now."
+    reply_notes: ""
+  - id: "H2"
+    name: "Hiring leasing agents"
+    approach: "sales"
+    status: "idea"
+    subject: "leasing agent role"
+    signal: "none"
+    signal_text: "An open leasing agent or leasing consultant role, posted recently"
+    levels: ["L4", "L3", "L2"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Name the role and where it's posted, simply."
+    example: "Pure has a leasing agent role up on Indeed right now."
+    reply_notes: ""
+  - id: "H3"
+    name: "Direct: this is a cold email"
+    approach: "sales"
+    status: "idea"
+    subject: "cold email"
+    signal: "none"
+    signal_text: "None, fits everyone"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Say it's a cold email and be direct about what we do, in one line."
+    example: "This is a cold email, so I'll be direct."
+    reply_notes: ""
+  - id: "H4"
+    name: "Direct: who I am"
+    approach: "sales"
+    status: "idea"
+    subject: "leasing calls"
+    signal: "none"
+    signal_text: "None, fits everyone"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "One clause on who Luka is and why he's writing."
+    example: "I build ai that answers leasing calls."
+    reply_notes: ""
+  - id: "H5"
+    name: "Listing fact (old)"
+    approach: "sales"
+    status: "dropped"
+    subject: "{{listing_name}} (old)"
+    signal: "none"
+    signal_text: "Any live listing"
+    levels: []
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "A plain fact about their listing."
+    example: "Rents at Apartments at Grand Prairie in Peoria run from $1,448 to $2,128."
+    reply_notes: ""
+  - id: "H90"
+    name: "TEST · Direct"
+    approach: "sales"
+    status: "live"
+    subject: "cold email"
+    signal: "none"
+    signal_text: "None, fits everyone"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Say it's a cold email, then one plain sentence on what we do, framed as the calls they can't get to from their seat: L4 and L3 the after-hours calls nobody picks up, L2 the calls the team can't cover, L1 the calls that ring while they're out on a showing. Then straight into the magnet."
+    example: "This is a cold email, so I'll be direct. My company picks up the leasing calls your team can't get to and books tours."
+    reply_notes: |-
+      'Who are you?': Luka. He runs a small property management company for his family's units, and a company that answers leasing calls and books tours for property managers.
+      'Is this a sales email?': yes, say it plainly and thank them for reading it, then the offer again in one line.
+      'How did you get my email?': we look up who runs leasing at property management firms, and their work email came from a business contact lookup.
+      'Why me?': the calls and tours sit with them at their firm. One plain line, no flattery.
+  - id: "H91"
+    name: "TEST · Slow listing"
+    approach: "sales"
+    status: "live"
+    subject: "leasing at {{company}}"
+    signal: "listing"
+    signal_text: "One of their own residential listings, up 30 to 69 days, with the date it went up known"
+    levels: ["L4", "L3", "L2"]
+    criteria: {"listing_days": [30, 69]}
+    criteria_text: "listing_days: 30-69"
+    how_to_write: "Name the listing (address or community) and the month it went up, plainly, then one short sentence on who's writing so they don't take us for a renter. L2 gets the listing only, no month and no day count. Never read their rent or a price cut back to them, and never say why it hasn't leased."
+    example: "Your townhome at Willow Creek has been up since mid September. I run a company that answers leasing calls and books tours."
+    reply_notes: |-
+      'That's not our listing' or 'it's already leased': thank them in one line, say our listing research got it wrong (or congratulate them on leasing it), and keep the offer, which never depended on that listing.
+      'How did you find our listing?': on the rental listing site where it's posted. Use the source in the lead's facts when there is one.
+      'Are you looking to rent?': no. Luka runs a company that answers leasing calls and books tours for property managers, and he's not a renter.
+      'Why does it matter how long it's been up?': no dig intended. Never say why a listing sits, just restate the offer.
+      'Who are you?': same answer as 'Are you looking to rent?'.
+  - id: "H92"
+    name: "TEST · Hiring leasing agents"
+    approach: "sales"
+    status: "idea"
+    subject: "leasing calls while you hire"
+    signal: "hiring"
+    signal_text: "An open leasing agent or leasing consultant role at their firm, posted in the last 30 days, with the job board it's on"
+    levels: ["L4", "L3", "L2"]
+    criteria: {"posted_within_days": 30, "title_has": ["leasing agent", "leasing consultant"]}
+    criteria_text: |-
+      posted_within_days: 30
+      title_has: leasing agent, leasing consultant
+    how_to_write: "Name the role and the job board, plainly, with the firm's short name. Then say we pick up the calls nobody gets to while they hire. Never say we replace the hire, and never sound like an applicant."
+    example: "Pure has a leasing agent role up on Indeed, and while you hire, my company can pick up the calls nobody gets to."
+    reply_notes: |-
+      'Are you applying for the job?': no. Luka runs a company that picks up the leasing calls nobody gets to and books tours, and he's not an applicant.
+      'We already filled it': congratulate them and keep the offer. Their new hire still runs every tour.
+      'So you want to replace our hire?': no. It covers only the calls nobody gets to, nights, weekends and overflow, and their team keeps every tour.
+      'How did you know we're hiring?': the job post on the board named in the lead's facts (Indeed or LinkedIn).
+      'Who are you?': same answer as 'Are you applying for the job?'.
+  - id: "H93"
+    name: "TEST · Who I am"
+    approach: "sales"
+    status: "idea"
+    subject: "leasing calls"
+    signal: "none"
+    signal_text: "None, fits everyone"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Who Luka is and why he's writing, kept close to the example: his family's units, then the company that answers leasing calls and books tours. Then straight into the magnet."
+    example: "I run a small property management company for my family's units, and a company that answers leasing calls and books tours for other property managers."
+    reply_notes: |-
+      'Who are you?' or 'what's the company?': Luka Eric. His company is Nairon, and it answers leasing calls and books tours for property managers. Their team keeps every tour.
+      'Where are your family's units?' or 'how many?': never guess. Luka answers this one himself.
+      'Are you a renter?': no. He runs units himself, so he knows the calls side, and he's writing about his company.
+      'How did you find us?': we look for property management firms that run their own leasing, and theirs came up.
+      'Is it a person answering?': no, it's an ai leasing assistant, and their team sees every conversation.
+
+magnets:
+  - id: "2"
+    name: "AI leasing agent pilot (free 30 days)"
+    approach: "sales"
+    status: "dropped"
+    what_they_get: "An AI that answers every call and inquiry on up to 10 listings and books tours. Live 48h after yes, off on day 31."
+    copy: "For 30 days I'll put our ai on the phones for {{listing_name}}, free, and you'll see every tour it books. Just say yes and I'll set it up."
+    email_2: |-
+      {{first_name}}, one more thing.
+
+      It covers up to 10 of your listings. Setup takes 48 hours. You swap the phone number on those listings and share your tour calendar, and we handle the rest.
+
+      Our bar is to book tours for at least 30% of the leads that come in. On day 31 it switches off on its own, so there's nothing to cancel.
+
+      Want to start with two or three listings?
+    email_3: |-
+      Hi {{first_name}},
+
+      Last note from me.
+
+      For 30 days, every call and inquiry on up to 10 of your listings gets answered and the tours get booked. It's practically like having a leasing team on deck. Your team still runs every tour, and it's free and live 48 hours after you say yes.
+
+      Would you loop in whoever runs leasing, or is this one for you?
+    reply_context: ""
+    levels: ["L4", "L3", "L2"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["listing_name", "first_name"]
+    assets: []
+  - id: "10"
+    name: "Your listing, live demo"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "They reply yes, then we set up the AI on THEIR listing and they call it to hear it."
+    copy: "I can set our ai up on {{listing_name}} so you can call it yourself and hear it book a tour. Just say yes and I'll send you the number."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L3", "L2"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["listing_name"]
+    assets: []
+  - id: "11"
+    name: "After-hours check (mystery shop)"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "They reply yes, then we call their leasing line after hours and send them what a renter hears."
+    copy: "I can call {{company}}'s leasing line at 8pm as a renter and write down exactly what happens. Want it? Just say yes and I'll send you what I hear."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["company"]
+    assets: []
+  - id: "16"
+    name: "Speed benchmark for their metro"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "We time how fast operators in their metro answer a new renter inquiry and send them their result."
+    copy: "For the next 7 days I'm testing how fast 20 property managers in {{metro}} answer a renter's call, would you like me to share the report? Just say yes and I'll send it over."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: []
+    assets: []
+  - id: "19"
+    name: "You vs 3 nearby operators"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "They reply yes, then we send an after-hours inquiry to their listing and 3 competitors' nearby listings, and send a one-page result: who answered, how fast, who booked a tour."
+    copy: "Next week I'm calling {{company}} and the 3 operators closest to {{listing_name}} after 6pm, as a renter, to see who picks up. Want the results? Just say yes and I'll send them over."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["company", "listing_name"]
+    assets: []
+  - id: "20"
+    name: "What renters say about reaching you"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "They reply yes, then we send a short summary of every Google review on their properties that mentions calls, slow replies or tours, in the renters' own words."
+    copy: "I'm pulling every Google review on {{company}}'s properties where a renter talks about calling, waiting or touring into one page. Want a copy? Just say yes and I'll send it."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["company"]
+    assets: []
+  - id: "22"
+    name: "Follow-up texts for ghosted leads"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "They reply yes, then we write 5 ready-to-send texts for their listings that win back renters who went quiet."
+    copy: "I'm writing 5 texts for {{listing_name}} that get quiet renters to book a tour. Want them? Just say yes and I'll send them over."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["listing_name"]
+    assets: []
+  - id: "23"
+    name: "Lost-tour estimate"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "They reply yes, then we estimate how many after-hours inquiries and tours their listings miss each month."
+    copy: "I can work out how many tours {{listing_name}} misses each month from after-hours calls. Want the number? Just say yes and I'll send it."
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L4"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["listing_name"]
+    assets: []
+  - id: "24"
+    name: "Get your listings leased quicker (Tim-style yes)"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "Nothing up front. One yes/no question about the outcome they want; we explain how after they say yes."
+    copy: "Would you be interested in getting your listings leased quicker?"
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: "Their listing must be confirmed as theirs before send."
+    placeholders: []
+    assets: []
+  - id: "90"
+    name: "TEST · Walkthrough link"
+    approach: "sales"
+    status: "live"
+    what_they_get: "They reply yes, then we send the link to a sample 2-bed listing where they play the renter and get our call back. Nothing to build: the page already exists (follow-up asset 90)."
+    copy: "I set up a sample 2-bed listing where you play the renter and hear how we handle the call, and it only takes a few minutes. Just say yes and I'll send the link."
+    email_2: |-
+      {{first_name}}, one more thing.
+
+      When a renter calls after the office closes, we pick up and book the tour straight onto your team's calendar. The sample listing lets you hear that from the renter's side.
+
+      Want the link?
+    email_3: |-
+      Hi {{first_name}},
+
+      Last note from me.
+
+      The sample listing is still up. Leave your number on it and you'll hear the call a renter would get if we were picking up {{company}}'s calls after hours.
+
+      Want the link, or is there someone else on your team I should send it to?
+    reply_context: |-
+      How we deliver: the link to [asset 90], a sample 2-bed listing where they play the renter and get our call back. It goes in its own short email after the yes, no later than the deliver-by date. Always a link, never pasted into the first reply.
+      On a yes: thank them, say the link is on its way and when, and offer a short call to talk it through. Offer call times from the deliver-by date on.
+      Who: whoever said yes, any level. No hand-off ask.
+      Likely questions: 'Is it a real person?' no, it's our ai leasing assistant, and their team keeps every tour and sees every conversation. 'Can I hear it now?' link [asset 90]. 'Would it work on our listings?' Luka will check and come back. 'How much is it?' the sample is free; for the service itself use the standard sales answer.
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["first_name", "company"]
+    assets: ["90"]
+  - id: "91"
+    name: "TEST · Custom after-hours check"
+    approach: "sales"
+    status: "live"
+    what_they_get: "They reply yes, then we call their leasing line once at 8pm as a renter and send them a link with exactly what a renter hears, within 5 days."
+    copy: "I can call your leasing line at 8pm as a renter and send you a link with exactly what happens, within 5 days. Just say yes and I'll make the call."
+    email_2: |-
+      {{first_name}}, one more thing.
+
+      It's one call to your leasing line at 8pm, the way a renter would make it. Within 5 days you get a link with what they'd hear, whether someone picks up or it goes to voicemail.
+
+      Want me to make the call?
+    email_3: |-
+      Hi {{first_name}},
+
+      Last note from me.
+
+      I'm still happy to call {{company}}'s leasing line at 8pm as a renter and send you a link with what happens, within 5 days. Nothing to set up on your side.
+
+      Should I make the call, or is someone else on your team better for this?
+    reply_context: |-
+      How we deliver: after the yes, Luka calls their main leasing line once, around 8pm their time, as a renter asking about a unit, and writes up what a renter hears. It goes to them as a link, within 5 days of the yes at most (by the deliver-by date). Always a link.
+      On a yes: thank them, say the call happens in the next few evenings and the link arrives by the deliver-by date, and offer a short call to go through it. Offer call times from the deliver-by date on.
+      Who: whoever said yes, any level. No hand-off ask.
+      Likely questions: 'Which number will you call?' their main leasing line from their site, unless they name another. 'Will this tie up my team?' no, it's one call and we won't book a tour. 'What does it cost?' nothing. 'Who are you?' Luka runs a company that answers leasing calls and books tours for property managers. 'Can I hear what you do?' link [asset 90].
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["first_name", "company"]
+    assets: ["90"]
+
+follow_up_assets:
+  - id: "3"
+    name: "Tour video"
+    approach: "sales"
+    status: "dropped"
+    what: "A short video of the AI booking a tour."
+    when: "Reply to 'can I see it?'"
+    who: "L4, L3 (sales step 1 ask)"
+    link: ""
+  - id: "5"
+    name: "Day-31 results report"
+    approach: "sales"
+    status: "only after a pilot"
+    what: "A list of every call answered and which became tours."
+    when: "End of a 30-day trial"
+    who: "L3 Head (step 2)"
+    link: ""
+  - id: "9"
+    name: "Hear Sam call you back"
+    approach: "sales"
+    status: "idea"
+    what: "Live demo: the AI calls you and books a showing."
+    when: "Reply to 'can I hear it?'"
+    who: "Replies only, never in cold email"
+    link: ""
+  - id: "12"
+    name: "60-90 second video"
+    approach: "sales"
+    status: "idea"
+    what: "Missed call, AI answers, tour booked. No talking head."
+    when: "Reply to a hot lead asking how it works ('live or AI?')"
+    who: "Hot sales leads"
+    link: ""
+  - id: "17"
+    name: "Proof inside the follow-up"
+    approach: "sales"
+    status: "idea"
+    what: "Step 2 links a real recording: a real prospect calling and booking a viewing with our AI. 'Listen to a real call.'"
+    when: "Email step 2 to people who didn't reply; also in replies"
+    who: "L4, L3 (sales step 2)"
+    link: ""
+  - id: "18"
+    name: "30-day free trial (the offer)"
+    approach: "sales"
+    status: "idea"
+    what: "AI answers every call and inquiry on up to 10 listings and books tours. Live 48h after yes, off on day 31. Then $2.99/lead."
+    when: "Reply after a yes, once they want to try it"
+    who: "L4, L3, L2"
+    link: ""
+  - id: "90"
+    name: "TEST · Demo walkthrough"
+    approach: "sales"
+    status: "live"
+    what: "A sample 2-bed listing page. They tap I'm interested and leave their number, and our leasing assistant calls them back and books a showing, so they hear it the way a renter would."
+    when: "After a yes to magnet 90 (it's what that magnet delivers), and in any magnet reply where someone asks to hear how it works"
+    who: "L4, L3, L2, L1 (sales replies)"
+    link: "https://naironai.com/demo"
+
+ticks:
+  - ["H1", "24"]
+  - ["H90", "90"]
+  - ["H90", "91"]
+  - ["H91", "90"]
+  - ["H91", "91"]
+  - ["H92", "90"]
+  - ["H92", "91"]
+  - ["H93", "90"]
+  - ["H93", "91"]
+
+live_pairs:
+  - key: "H90x90"
+    hook: "H90"
+    magnet: "90"
+    levels: ["L4", "L3", "L2", "L1"]
+    always: true
+  - key: "H90x91"
+    hook: "H90"
+    magnet: "91"
+    levels: ["L4", "L3", "L2", "L1"]
+    always: true
+  - key: "H91x90"
+    hook: "H91"
+    magnet: "90"
+    levels: ["L4", "L3", "L2"]
+    always: false
+  - key: "H91x91"
+    hook: "H91"
+    magnet: "91"
+    levels: ["L4", "L3", "L2"]
+    always: false
+
+coverage: {"L4": {"always": ["H90x90", "H90x91"], "with_facts": ["H91x90", "H91x91"]}, "L3": {"always": ["H90x90", "H90x91"], "with_facts": ["H91x90", "H91x91"]}, "L2": {"always": ["H90x90", "H90x91"], "with_facts": ["H91x90", "H91x91"]}, "L1": {"always": ["H90x90", "H90x91"], "with_facts": []}}
+
+warnings:
+  - "oc:subject_missing: required on a Live row"
+  - "oc:placeholder_unknown: {{listing_name}} is not one of ['company', 'first_name']"
+  - "oc:subject_placeholder: subject must never name the listing"
+  - "oc:levels_bad: non-empty required on a Live row"
+  - "oc:no_section: row above the first section row is guidance only and is never exported"
+  - "oc:says_ai: copy says \"ai\""
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:says_ai: copy says \"ai\""
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:criteria_bad: bad criteria line (want \"key: value\"): 'Their listing must be confirmed as theirs before send.'"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:placeholder_unknown: ['metro'] not in ['company', 'first_name', 'listing_name']"
+  - "oc:asset_status_unknown: status outside idea/live/dropped: 'only after a pilot'"
+  - "oc:row_no_id: row has no id"
+  - "oc:row_no_id: row has no id"
+  - "oc:matrix_name_mismatch: column says 'Get your listings leased quicker', magnet 24 is named 'Get your listings leased quicker (Tim-style yes)'"
