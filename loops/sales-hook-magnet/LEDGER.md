@@ -11,3 +11,11 @@ PROBE-0 | 1 PASS, 2 partial, 3 PASS, 4 pending D14, 5 PASS | evidence/PROBE-0.md
 ## BLOCKED: waiting on Luka for D14 (+ machine awake) — see conversation 2026-10-27 ~05:10 UTC
 PROBE-0 lines 2 and 4-outbound | PASS | evidence/PROBE-0.md (dev_relay http 200; both outbound in-thread) | -
 Wave 1 relaunch on shm-wave-v2.js (restart-safe) + W0d rerun | running | wf_abf29c73-8f1, wf_be38f4c1-86b | -
+W0d digest.sh rerun (wf_be38f4c1-86b) | FAIL, retried | b0ece26a | 8 prior findings fixed; new: F1.2a expect EMPTY can never pass (packaging lines), F15.8 expect passes on failing suites, QUOTE_NONE fix untested -> back to the wave-2 pool
+Wave 1 (wf_abf29c73-8f1) W4 send path | PASS | 8333c41f | - (merge waits for W1 and W5a per CONTEXT §7.3)
+Wave 1 W1 config | FAIL, retried | 2cf1ff4d | no default_client() (W2 seam), S3 re-check false alarms, untested error codes; findings/W1.txt
+Wave 1 W2 planner | FAIL, retried | cf7497ce | tests do not prove colleague variety, boundaries, plan wiring, freshness-gate sheet; env-dependent test_planner
+Wave 1 W5 smartlead/core | FAIL, retried | 876b5e7b | readback reads bodies from report, unpush outcome, archive-legacy 4 not 5, render-test gaps, test_all needs .env
+Wave 1 W6 reply turn | FAIL, retried | d08a2e49 | F16.13 test does not catch the >= floor guard; bank_referral magnet_ref seam with W5
+Wave 1 W7 plumbing/deploy | FAIL, retried | 74dc47fe | deploy-clean guards fail open on AWS read errors (rollback zips, post-check), deploy-dev REPLY_AUTOSEND hard-coded
+Wave 1b fix round (wf_a7e2ef5d-579, shm-wave-v3: graded findings) W1 W2 W5 W6 W7 W0d | running | - | -
