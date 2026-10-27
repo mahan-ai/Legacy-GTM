@@ -2683,10 +2683,24 @@ def _resolve_list_id(attio, slug_or_id: str) -> str | None:
 def _list_entries(attio, list_id: str) -> list[dict]:
     """Every entry of `list_id`, as `{entry_id, person_id}` (the same
     `POST /lists/{id}/entries/query` shape `magnet_list.show`/`bookings`
-    already read, trimmed to just the two keys canary-clean needs)."""
-    data = attio._request("POST", f"/lists/{list_id}/entries/query", {"limit": 500}).get("data") or []
-    return [{"entry_id": (e.get("id") or {}).get("entry_id"), "person_id": e.get("parent_record_id")}
-            for e in data]
+    already read, trimmed to just the two keys canary-clean needs).
+    Paged exactly like `Queue._already_queued` ("reading only the first
+    500 entries made a person queued past entry 500 look absent",
+    queue.py:80-96): the Campaign queue alone has held about 800, so a
+    single unpaged page would silently miss every canary past the
+    500th and let `cmd_canary_clean` print '0 canary entries' while
+    some remain."""
+    out: list[dict] = []
+    offset = 0
+    while True:
+        page = attio._request("POST", f"/lists/{list_id}/entries/query",
+                              {"limit": 500, "offset": offset}).get("data") or []
+        out.extend({"entry_id": (e.get("id") or {}).get("entry_id"),
+                   "person_id": e.get("parent_record_id")} for e in page)
+        if len(page) < 500:
+            break
+        offset += len(page)
+    return out
 
 
 def _delete_list_entry(attio, list_id: str, entry_id: str) -> None:
@@ -2709,6 +2723,7 @@ def cmd_canary_clean(args) -> int:
     attio = _attio_client(apply=False)
     from .attio import Attio
     total_targets = 0
+    any_unread = False
     for label, slug_or_id in _canary_clean_list_sources():
         try:
             list_id = _resolve_list_id(attio, slug_or_id)
@@ -2716,16 +2731,29 @@ def cmd_canary_clean(args) -> int:
                 print(f"{label}: no such list yet, skipped")
                 continue
             entries = _list_entries(attio, list_id)
+            # ONE people lookup and ONE company lookup for the whole list,
+            # never one of each per entry (an N+1 across the ~800 rows the
+            # Campaign queue alone has held).
+            person_ids = [e["person_id"] for e in entries if e.get("person_id")]
+            people_by_id = attio.by_ids("people", person_ids) if person_ids else {}
+            company_ids = {(p.get("values") or {}).get("company", [{}])[0].get("target_record_id")
+                           for p in people_by_id.values()
+                           if (p.get("values") or {}).get("company")}
+            company_ids.discard(None)
+            companies_by_id = attio.by_ids("companies", company_ids) if company_ids else {}
             enriched = []
             for e in entries:
-                if not e.get("person_id"):
+                person = people_by_id.get(e.get("person_id"))
+                if person is None:
                     continue
-                person = attio.by_ids("people", [e["person_id"]]).get(e["person_id"])
-                email = Attio.value(person, "email_addresses") if person else None
-                company = _person_company_name(attio, person) if person else ""
-                enriched.append({**e, "email": email, "company_name": company})
+                email = Attio.value(person, "email_addresses")
+                ref = (person.get("values") or {}).get("company") or []
+                company = Attio.value(companies_by_id.get(ref[0].get("target_record_id")), "name") \
+                    if ref and ref[0].get("target_record_id") else ""
+                enriched.append({**e, "email": email, "company_name": company or ""})
         except Exception as ex:  # a cross-owner list this worktree can't read yet: skip, never crash
             print(f"{label}: could not read ({type(ex).__name__}: {ex}), skipped", file=sys.stderr)
+            any_unread = True
             continue
         targets = canary_clean_targets(enriched)
         for t in targets:
@@ -2738,6 +2766,13 @@ def cmd_canary_clean(args) -> int:
                     print(f"{label}: delete failed for {t.get('email')} "
                          f"({type(ex).__name__}: {ex})", file=sys.stderr)
         total_targets += len(targets)
+    if any_unread:
+        # A list this run could not read is NOT the same as a list with
+        # nothing on it: "0 canary entries" is a verified all-clear, never
+        # printed over a read it never actually completed.
+        print("canary-clean: one or more lists could not be read; this is NOT a verified "
+             "all-clear even though the readable lists found nothing", file=sys.stderr)
+        return 1
     if total_targets == 0:
         print("0 canary entries")
     return 0
@@ -4462,6 +4497,58 @@ def selftest() -> list[str]:
         {"interested_leads": [{"entry_id": "e1", "person_id": "p-real"}]})
     check("cmd_canary_clean: prints '0 canary entries' when clean",
           "0 canary entries" in out_cc_clean, True)
+
+    def _cc_run_unread(*, apply=False):
+        real_cc_u = (_canary_clean_list_sources, _resolve_list_id, _list_entries, _attio_client)
+        globals()["_attio_client"] = lambda **k: _FakeAttio()
+        globals()["_canary_clean_list_sources"] = lambda: [("Campaign queue", "campaign_queue")]
+        globals()["_resolve_list_id"] = lambda attio, slug_or_id: slug_or_id
+
+        def _raise(attio, list_id):
+            raise RuntimeError("cross-owner list not importable yet")
+        globals()["_list_entries"] = _raise
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_canary_clean(argparse.Namespace(apply=apply))
+            return rc, buf.getvalue()
+        finally:
+            (globals()["_canary_clean_list_sources"], globals()["_resolve_list_id"],
+             globals()["_list_entries"], globals()["_attio_client"]) = real_cc_u
+    rc_cc_unread, out_cc_unread = _cc_run_unread()
+    check("cmd_canary_clean: a list that could not be read is NEVER folded into a false "
+         "'0 canary entries' all-clear (the bug: a read failure still counted toward a "
+         "clean verdict)",
+          (rc_cc_unread, "0 canary entries" in out_cc_unread, "could not be read" in out_cc_unread),
+          (1, False, True))
+
+    def _cc_paged_run():
+        # 501 entries across two pages: a single unpaged 500-limit read
+        # would silently drop the 501st (queue.py's own documented bug).
+        page1 = [{"id": {"entry_id": f"e{i}"}, "parent_record_id": "p-real"} for i in range(500)]
+        page2 = [{"id": {"entry_id": "e500"}, "parent_record_id": "p-canary"}]
+        calls_paged: list[dict] = []
+
+        class _PagedAttio:
+            dry_run = False
+
+            def _request(self, method, path, body=None):
+                calls_paged.append(dict(body or {}))
+                offset = (body or {}).get("offset", 0)
+                return {"data": page1 if offset == 0 else (page2 if offset == 500 else [])}
+
+            def by_ids(self, object_name, ids):
+                wanted = set(ids)
+                source = {"people": people_cc, "companies": companies_cc}.get(object_name, [])
+                from .attio import Attio
+                return {Attio.record_id(r): r for r in source if Attio.record_id(r) in wanted}
+        entries = _list_entries(_PagedAttio(), "campaign_queue")
+        check("_list_entries: pages past the 500-entry limit (queue.py's own documented bug: "
+             "'reading only the first 500 entries made a person queued past entry 500 look "
+             "absent'), finding the 501st entry",
+              (len(entries), entries[-1]["person_id"], [c.get("offset", 0) for c in calls_paged]),
+              (501, "p-canary", [0, 500]))
+    _cc_paged_run()
 
     # ---- exercise-plan (F22.10): exercise_label, exercise_plan_pairs/
     # _not_exercised, then cmd_exercise_plan dry end to end.
