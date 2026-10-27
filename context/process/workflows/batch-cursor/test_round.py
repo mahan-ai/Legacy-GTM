@@ -377,7 +377,11 @@ def load_round(root):
     global _n
     _n += 1
     os.environ.update(ROUND_ROOT=root, ROUND_BATCH_PY=os.path.join(root, 'fake_batch.py'),
-                      GIT_LOCK_PATH=os.path.join(root, 'git.flock'), PLAN_LOCK_PATH=os.path.join(root, 'plan.flock'))
+                      GIT_LOCK_PATH=os.path.join(root, 'git.flock'), PLAN_LOCK_PATH=os.path.join(root, 'plan.flock'),
+                      # Every test but the one that targets this directly acts as the re-exec'd
+                      # process already: cmd_dispatch's F1.8b pull-then-reexec is real os.execv in
+                      # production and must never fire against the test runner's own process.
+                      ROUND_DISPATCH_REEXECED='1')
     os.environ.pop('ROUND_POINTER', None)
     spec = importlib.util.spec_from_file_location(f'round_under_test_{_n}', ROUND_PY)
     rp = importlib.util.module_from_spec(spec)
@@ -901,6 +905,39 @@ def test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error():
               any('VENDOR FAILED' in f for f in pf['steps']['hiring'].get('red_flags') or []), True)
 
 
+def test_dispatch_pulls_then_reexecs_before_loading_round_dispatch():
+    """F1.8b: a stale VM's cmd_dispatch must see a just-merged archive
+    refusal, so it pulls and replaces itself with a fresh process before
+    round_dispatch.py is ever loaded — never dispatching in the same
+    process that was already running when the merge landed."""
+    with repo() as (root, rp):
+        init(rp, 'b1,b2')
+        FakeDispatch.calls = []
+        before_commits = len(commits(root))
+        reexeced = []
+        rp.reexec_self = lambda argv: reexeced.append(argv)
+        pulled = []
+        rp.git_pull = lambda: (pulled.append(1), 'pulled')[1]
+        os.environ.pop('ROUND_DISPATCH_REEXECED', None)
+        try:
+            line = f'Luka approved round {L}, batches b1: "go"'
+            code, out = call(rp, 'dispatch', '--approval', line, '--batches', 'b1')
+            check('pulled before anything else', pulled, [1])
+            check('reexec_self got this exact dispatch call back', reexeced,
+                  [['dispatch', '--batches', 'b1', '--approval', line]])
+            check('round_dispatch never loaded (the fake exec never returns there)', FakeDispatch.calls, [])
+            check('nothing committed in this process either', len(commits(root)), before_commits)
+            check('cmd_dispatch returns 1 here only because our fake reexec_self returned '
+                  '(prod os.execv never does)', code, 1)
+        finally:
+            os.environ['ROUND_DISPATCH_REEXECED'] = '1'
+        # the "child" process (env var now set, same as every other test's default): runs for real
+        FakeDispatch.calls = []
+        code, out = call(rp, 'dispatch', '--approval', line, '--batches', 'b1')
+        check('the re-exec\'d process dispatches normally', (code, FakeDispatch.calls),
+              (0, [('dispatch', ['b1'], False, line)]))
+
+
 def test_source_failed_counts_as_a_failed_search():
     with repo({}) as (root, rp):
         d = os.path.join(root, 'tools/finder/runs')
@@ -1262,7 +1299,8 @@ TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle
          test_wave_holders, test_lookups_never_hold_a_wave, test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
          test_init_resume_regenerates_pointers, test_prepare_skips_what_exists,
          test_pick_gets_today_and_accounts_check_pulls_first, test_hiring_step_runs_only_when_h2_is_live,
-         test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error, test_source_failed_counts_as_a_failed_search,
+         test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error,
+         test_dispatch_pulls_then_reexecs_before_loading_round_dispatch, test_source_failed_counts_as_a_failed_search,
          test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
          test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced,

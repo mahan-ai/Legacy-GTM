@@ -1430,7 +1430,35 @@ def _saver(rs: dict):
     return save
 
 
+def _dispatch_argv(a) -> list[str]:
+    """Rebuilds `dispatch`'s own argv from the parsed namespace, for
+    reexec_self: a stale VM must re-run the exact command it was given,
+    never `sys.argv` (wrong under the test harness, which calls `main()`
+    as a function, not a process)."""
+    argv = ['dispatch', '--batches', a.batches or '']
+    if (a.approval or '').strip():
+        argv += ['--approval', a.approval]
+    if a.apply:
+        argv.append('--apply')
+    return argv
+
+
+def reexec_self(argv: list[str]) -> None:
+    """Replaces this process with a fresh one running the same command, so
+    a round_dispatch.py that `git_pull` just updated loads from disk fresh
+    — never the module this process already had in memory before the pull
+    (F1.8b: a stale VM must see a just-merged archive refusal). Never
+    returns in production; a test patches it instead of actually exec'ing."""
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)] + argv)
+
+
 def cmd_dispatch(a) -> int:
+    if not os.environ.get('ROUND_DISPATCH_REEXECED'):
+        pulled = git_pull()
+        print(f'pull before dispatch: {pulled}')
+        os.environ['ROUND_DISPATCH_REEXECED'] = '1'
+        reexec_self(_dispatch_argv(a))
+        return 1   # unreachable in prod; reexec_self never returns there
     with round_lock(600):
         rs = load_round()
         if a.apply and not (a.approval or '').strip():
