@@ -97,7 +97,6 @@ DEFAULT_CAP_USD = 0.05     # Luka 2026-10-25: under $0.05 per batch
 HIRING_TTL_DAYS = facts_mod.LISTING_TTL_DAYS
 RETRY_WAIT_S = 2.0         # the second Indeed try on an empty answer
 THREADS = 4                # env RESEARCH_HIRING_THREADS overrides; output keeps input order
-SOURCE = 'treg:blitzapi+crawl4ai'
 
 # The canary: a firm we know is hiring, recorded in PROBE-0 line 3
 # (tools/research/fixtures/hiring/live-2026-10-26/). Replaceable config, not a
