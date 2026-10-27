@@ -2250,10 +2250,13 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     magnet campaigns, say) without the full tab's actions, checks or apply
     touching anything else. `run.rows` reflects the narrowing, so blank/
     excluded/archived counts in the report are the scoped counts, not the
-    whole-tab ones. The orphan sweep is the one exception: it still reads
-    every OTHER row's own id straight off the full tab (`all_rows`, no
-    plan/apply on them) so a row this run never touched is never reported
-    as a stranger just because it sits outside `only`.
+    whole-tab ones. The orphan sweep is the one exception: it recomputes a
+    throwaway, unscoped `table_stage` + `plan()` pass over the WHOLE tab
+    (pure, no client, no sheet, never `run.ledger`, never copy_stage,
+    apply_actions or check_stage) so a row this run never touched still
+    owns its campaign, by id or by name adopt, exactly as an unscoped run
+    would, and is never reported as a stranger just because it sits
+    outside `only`.
     """
     run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
     layout = resolve_layout(grid[0] if grid else [], required=required_fields(provider_name))
@@ -2265,13 +2268,6 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
         run.rows = [r for r in run.rows if r.name in wanted]
     run.archived_ids = {r.campaign_id for r in run.rows
                         if r.status == STATUS_ARCHIVED and r.campaign_id}
-    # Every row's id already written on the tab, whole-tab (never scoped by
-    # `only`), plus every Archived row's id, whole-tab: the orphan sweep's
-    # floor. A row outside `only` is never planned or applied this run, but
-    # its already-recorded id (or its Archived status) still counts against
-    # `tab_ids` below, exactly as it would on an unscoped run.
-    whole_tab_ids = {r.campaign_id for r in all_rows if r.campaign_id} | {
-        r.campaign_id for r in all_rows if r.status == STATUS_ARCHIVED and r.campaign_id}
     channel_rows, run.excluded_rows = select_channel(run.rows, channel_for(provider_name))
     run.archived_rows = [{"row": r.row, "name": r.name, "id": r.campaign_id or None,
                           "status_raw": r.status_raw}
@@ -2329,8 +2325,31 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
                              provider_name=provider_name, incomplete=run.incomplete,
                              specs=specs, variant_policy=variant_policy,
                              id_letter=run.id_letter)
-    tab_ids = ({a.effective_id for a in run.actions if a.effective_id}
-               | run.archived_ids | whole_tab_ids)
+    tab_ids = {a.effective_id for a in run.actions if a.effective_id} | run.archived_ids
+    if only:
+        # The orphan sweep is the one stage `only` never narrows (its own
+        # docstring above): a row outside `only` is never planned or
+        # applied THIS run, but it still owns its campaign on an unscoped
+        # run, by id or (Smartlead) by the same ambiguity-checked name
+        # adopt `plan()` always runs. Recomputing that shadow plan over
+        # the WHOLE tab, through the same `table_stage` + `plan()` pure
+        # pair (a throwaway ledger, never `run.ledger`; never copy_stage,
+        # apply_actions or check_stage, so nothing outside `only` is
+        # checked, applied or reported on) gives the exact set an unscoped
+        # run would have protected, id-declared or name-adopted alike.
+        whole_channel_rows, _ = select_channel(all_rows, channel_for(provider_name))
+        whole_archived_ids = {r.campaign_id for r in all_rows
+                              if r.status == STATUS_ARCHIVED and r.campaign_id}
+        whole_table_survivors = table_stage(
+            Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("table"),
+            whole_channel_rows)
+        whole_actions = plan(whole_table_survivors, by_id, by_name, provider_name=provider_name,
+                             archived_ids=whole_archived_ids)
+        # `campaign_id` here, never `effective_id`: a row outside `only` is
+        # never applied this run, so it has no `applied_id` to wait for;
+        # `plan()`'s own match (declared id, or Smartlead's ambiguity-
+        # checked name adopt) is already the final word for it.
+        tab_ids |= {a.campaign_id for a in whole_actions if a.campaign_id} | whole_archived_ids
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
     run.archived_campaigns = sum(1 for v in workspace if v.id in run.archived_ids)
@@ -3558,6 +3577,15 @@ def selftest() -> bool:
     check("a plain run (no only=) sees every row instead",
           len(sl_run.rows) > len(only_run.rows), True)
     check("every stage still balances on the scoped run", only_run.ledger.balanced(), True)
+    check("the orphan sweep is unaffected by --only: the scoped run reports the SAME "
+          "orphans as the plain run (0), never every row outside the --only scope "
+          "(the bug: tab_ids used to come only from the narrowed run.rows)",
+          (sorted(o['id'] for o in only_run.orphans), sorted(o['id'] for o in sl_run.orphans)),
+          ([], []))
+    check("a NAMED row (inside --only) never shows up as its own orphan either",
+          all(o['id'] not in {sl_run.rows[0].campaign_id, sl_run.rows[2].campaign_id}
+             for o in only_run.orphans),
+          True)
 
     print("\napply_actions (smartlead): a per-lead copy row (DS-7, the 4 "
           "sales magnet campaigns) gets the live sender pool assigned at "
