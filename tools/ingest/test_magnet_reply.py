@@ -218,11 +218,21 @@ FAKE_CHASE = NS(magnet_dates=lambda d: {
 
 
 class FakeMagnetList:
-    """magnet_list by its contract: entry_values(...) and sync(attio, ...)."""
+    """magnet_list by its contract: entry_values(...), sync(attio, ...) and
+    the fenced remove(attio, person_id=, slug=) (RA-4b)."""
+
+    MAGNET_LIST_SLUG, STAGE_NEEDED, STAGE_DRAFT = "magnet_needed", "Needed", "Draft in Slack"
 
     def __init__(self) -> None:
         self.synced: list[tuple] = []
+        self.removed: list[tuple] = []
         self.fail: str | None = None
+
+    def remove(self, attio, *, person_id, slug):
+        if slug != self.MAGNET_LIST_SLUG:
+            raise ValueError(f"refuses slug {slug!r}")
+        self.removed.append((person_id, slug))
+        return True
 
     def entry_values(self, ref, magnet, hook, *, said_yes_at, draft_due, deliver_by, stage="Needed",
                      campaign, slack_thread):
@@ -1303,12 +1313,171 @@ def test_probe0_send_body() -> None:
         ra._Fakes.opener = real
 
 
+# ──────────────────────────────────────────────────────────── RA-4b, the chase magnet track
+
+DUE_RUN = datetime(2026, 10, 9, 13, 0, tzinfo=timezone.utc)   # Fri Oct 9 13:00 UTC: draft_due's weekday run
+SLOT = "[MAGNET LINK]"
+PERSON = "dev-person-0"
+
+
+def dout(text: str = "Hi Quinn, the walkthrough is ready for you, as promised.", offer: bool = False) -> dict:
+    """The model's delivery lines (chase.MAGNET_DELIVERY_SCHEMA)."""
+    return {"reply_text": text, "offer_times": offer, "why": "delivers the walkthrough"}
+
+
+def magnet_yes(email: str = L4, *, dev: bool = False, outs=None, **kw) -> NS:
+    """A thread right after a magnet yes (a clean one unless `outs`), prod
+    shaped unless `dev`: an Attio seam and the fake Magnet needed list."""
+    lead = dict(dev_fixtures.lookup(email))
+    t = make(**({} if dev else {"dev_fixtures": False, "crm": fixture_lead_crm(lead)}))
+    if not dev:
+        t.agent._attio_factory = lambda: object()
+    run(t, email, MAGNET_CID, outs or mout(), **kw)
+    return t
+
+
+def chase_run(t: NS, moment: datetime, outs=(), *, apply: bool = True) -> dict:
+    t.agent.now = lambda: moment
+    t.fakes.model_outputs = [dict(o) for o in outs]
+    with contextlib.redirect_stdout(io.StringIO()):
+        return t.agent.chase(apply=apply, include_no_thread=False)
+
+
+def item_for(r: dict, email: str) -> dict:
+    return next((i for i in r.get("threads") or [] if i.get("lead") == email), {})
+
+
+def click_send(t: NS, draft_id: str, user: str = "luka") -> dict:
+    with contextlib.redirect_stdout(io.StringIO()):
+        return t.agent.handle_action({"action": "send", "draft_id": draft_id, "user_name": user})
+
+
+def click_edit(t: NS, draft_id: str, link: str = DEMO, user: str = "luka") -> dict:
+    body = ra.edit_body(t.store.data[t.agent.draft_key(draft_id)]["reply_text"]).replace(SLOT, link)
+    with contextlib.redirect_stdout(io.StringIO()):
+        return t.agent.handle_action({"type": "view_submission", "user": {"name": user},
+                                      "draft_id": draft_id, "text": body})
+
+
+def drafted_id(r: dict, email: str) -> str:
+    action = str(item_for(r, email).get("action") or "")
+    return action.split("magnet: drafted ", 1)[1] if action.startswith("magnet: drafted ") else ""
+
+
+def card(t: NS, draft_id: str) -> dict:
+    """The Slack post carrying this draft's Send (or its first post)."""
+    return next((p for p in posts(t) if draft_id and draft_id in json.dumps(p["blocks"])), {})
+
+
+def test_ra4b_draft_refuse_deliver() -> None:
+    print("RA-4b · draft_due: the delivery draft holds [MAGNET LINK]; Send refused; Edit + Send delivers "
+          "(F18.3, F18.4, F18.6, F18.7, F18.12)")
+    t = magnet_yes()
+    m, key = t.mods, t.agent.thread_key(L4)
+    early = chase_run(t, DUE_RUN - timedelta(days=1), [dout()])
+    check("the day before draft_due: no draft, no model call; the listing names the dates",
+          not drafted_id(early, L4) and len(model_bodies(t)) == 1
+          and item_for(early, L4).get("magnet") == f"magnet: 90 needed · draft due {DRAFT_DUE} · deliver by {DELIVER_BY}")
+    r = chase_run(t, DUE_RUN, [dout()])
+    did = drafted_id(r, L4)
+    st, d = state(t, L4), t.store.data.get(t.agent.draft_key(did or "x")) or {}
+    rec = st.get("magnet") or {}
+    check("on draft_due the weekday run drafts it: `magnet: drafted <id>`",
+          bool(did) and item_for(r, L4).get("action") == f"magnet: drafted {did}")
+    check("the draft: magnet_delivery, pending, the slot on its own line exactly once, never sent",
+          d.get("magnet_delivery") is True and d.get("magnet_id") == "90" and d.get("status") == "pending"
+          and d.get("reply_text", "").count(SLOT) == 1 and f"\n{SLOT}\n" in d.get("reply_text", "")
+          and len(send_bodies(t)) == 1)
+    c = card(t, did)
+    check("the card sits in the lead's thread with Send and Edit, the dates inside its text (no line of its own)",
+          c.get("thread_ts") == st.get("thread_ts") and {"Send", "Edit"} <= set(ra.slack_buttons(c))
+          and f"deliver by {DELIVER_BY}" in json.dumps(c["blocks"]) and SLOT in json.dumps(c["blocks"]))
+    check("thread: magnet drafted with this draft id, the only open draft",
+          rec.get("status") == "drafted" and rec.get("draft_id") == did and rec.get("drafted_at")
+          and st.get("open_drafts") == [did])
+    check("Magnet needed stage -> Draft in Slack (magnet_list.sync, the record's own values)",
+          m.ml.synced and m.ml.synced[-1][0] == PERSON and m.ml.synced[-1][1].get("stage") == "Draft in Slack"
+          and m.ml.synced[-1][1].get("deliver_by") == DELIVER_BY)
+    body = model_bodies(t)[-1]
+    schema = ((body.get("response_format") or {}).get("json_schema") or {}).get("schema") or {}
+    words = prompt(t)
+    check("the delivery prompt: MAGNET_DELIVERY_INSTRUCTIONS, the magnet block, the brief; schema reply_text/offer_times/why",
+          "You write the delivery email for a lead magnet" in words and "LEAD MAGNET CAMPAIGN" in words
+          and "MAGNET DELIVERY" in words and "OPEN QUESTION" not in words
+          and set(schema.get("required") or []) == {"reply_text", "offer_times", "why"})
+    check("no tour video in the delivery prompt", VIDEO not in words)
+    items = t.agent.digest_items()
+    check("F18.12: the morning digest lists the open delivery draft; send_refusal alone never refuses it",
+          any(i.get("ref") == f"draft:{did}" for i in items) and ra.send_refusal(d, did, st) == ""
+          and ra.delivery_refusal(d) == ra.MAGNET_LINK_MISSING)
+    n_posts = len(posts(t))
+    refused = click_send(t, did)
+    warn = posts(t)[n_posts:]
+    check("F18.4: Send is refused while the slot is in: status magnet_link_missing, nothing sent",
+          refused.get("status") == "magnet_link_missing" and refused.get("action") == "noop"
+          and len(send_bodies(t)) == 1)
+    check("one in-thread warning telling Luka to add the link, no attachment wording",
+          len(warn) == 1 and warn[0]["thread_ts"] == st.get("thread_ts") and ra.slack_kind(warn[0]) == "warning"
+          and "Add the magnet link first" in warn[0]["text"] and "attach" not in warn[0]["text"].lower())
+    check("the refused draft stays pending and still in the digest",
+          t.store.data[t.agent.draft_key(did)].get("status") == "pending"
+          and any(i.get("ref") == f"draft:{did}" for i in t.agent.digest_items()))
+    t.agent.now = lambda: DUE_RUN + timedelta(hours=2)
+    saved = click_edit(t, did)
+    check("Edit with the link saves it on the draft", saved.get("ok") is not False
+          and DEMO in t.store.data[t.agent.draft_key(did)]["reply_text"]
+          and SLOT not in t.store.data[t.agent.draft_key(did)]["reply_text"])
+    sent = click_send(t, did)
+    st, sends = state(t, L4), send_bodies(t)
+    rec = st.get("magnet") or {}
+    check("F18.6: Send delivers in the same thread: one more send, the link in it, no slot",
+          sent.get("action") == "sent" and len(sends) == 2 and DEMO in ra.html_to_text(sends[-1].get("email_body"))
+          and SLOT not in sends[-1].get("email_body", ""))
+    check("thread: delivered via send by luka, chase_answer_at == delivered_at, auto_sends stays 1",
+          rec.get("status") == "delivered" and rec.get("delivered_via") == "send" and rec.get("delivered_by") == "luka"
+          and rec.get("delivered_at") and st.get("chase_answer_at") == rec.get("delivered_at")
+          and st.get("auto_sends") == 1 and st.get("magnets_done") == ["90"])
+    lines = ra.magnet_state_lines(st)
+    check("the THREAD print: `magnet: 90 delivered … via send` and `answer==delivered: True`",
+          lines and lines[0].startswith("magnet: 90 delivered yes ") and lines[0].endswith(" via send")
+          and lines[1] == "answer==delivered: True")
+    check("the Magnet needed entry comes off (magnet_list.remove, its own slug)",
+          m.ml.removed == [(PERSON, "magnet_needed")] and any(x.get("kind") == "magnet_delivered" for x in logged(t)))
+    p = ra.chase_mod.plan(st, DUE_RUN + timedelta(hours=3))
+    check("F18.7: the nudges count from delivery: touch 1 due Mon Oct 12 (delivery Fri + 2, a workday)",
+          p["status"] != ra.chase_mod.MAGNET and p["touch"] == 1 and p["due"] == "2026-10-12")
+    later = chase_run(t, datetime(2026, 10, 10, 13, 0, tzinfo=timezone.utc), apply=False)
+    check("a dry run the next day lists `touch 1 due 2026-10-12` and the delivered magnet",
+          item_for(later, L4).get("touch") == 1 and item_for(later, L4).get("due") == "2026-10-12"
+          and str(item_for(later, L4).get("magnet") or "").startswith("magnet: 90 delivered 2026-10-09 via send"))
+
+
+def test_f18_5_placeholder_rule() -> None:
+    print("F18.5 · the placeholder check is the delivery draft's own: a normal draft with a [ sends")
+    base = {"created_at": "2026-10-09T13:00:00.000Z"}
+    check("delivery_refusal: the slot, [ADD LINK], {{link}} refuse a delivery draft; its link in, it goes",
+          ra.delivery_refusal({**base, "magnet_delivery": True, "reply_text": f"Here it is\n{SLOT}"}) == "magnet_link_missing"
+          and ra.delivery_refusal({**base, "magnet_delivery": True, "reply_text": "Here: [ADD LINK]"}) == "magnet_link_missing"
+          and ra.delivery_refusal({**base, "magnet_delivery": True, "reply_text": "Here: {{link}}"}) == "magnet_link_missing"
+          and ra.delivery_refusal({**base, "magnet_delivery": True, "reply_text": f"Here: {DEMO}"}) == "")
+    check("a normal draft with brackets is never refused by it; the slot itself is reserved everywhere",
+          ra.delivery_refusal({**base, "reply_text": "Happy to [briefly] walk you through it [ADD LINK]"}) == ""
+          and ra.delivery_refusal({**base, "reply_text": f"oops {SLOT}"}) == "magnet_link_missing"
+          and ra.delivery_refusal(None) == "")
+    t = magnet_yes(L2, outs=mout("question", False, "Happy to send it [it covers weekends too]."),
+                   text="Yes please, does it cover weekends?")
+    did = (state(t, L2).get("open_drafts") or [""])[0]
+    r = click_send(t, did)
+    check("end to end: a normal draft holding a [ goes out on Send",
+          did and r.get("action") == "sent" and "[it covers weekends too]" in sent_text(t))
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
          test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag, test_f16_16_card,
          test_f16_17_stores, test_f16_19_replay, test_f19_5_no_new_posts, test_dev_overlay,
-         test_probe0_send_body]
+         test_probe0_send_body, test_ra4b_draft_refuse_deliver, test_f18_5_placeholder_rule]
 
 
 def main() -> int:
