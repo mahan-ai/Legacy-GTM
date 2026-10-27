@@ -129,6 +129,35 @@ def test_fit_listing_in_range_adds_the_listing_hook() -> None:
           {('H90', '90'), ('H90', '91'), ('H91', '90'), ('H91', '91')})
 
 
+def test_fit_listing_days_boundaries() -> None:
+    """PLN-1 spec test 1's exact edges (H91's `listing_days` criterion is
+    `(30, 69)`, inclusive both ends): 29 and 70 are just OUTSIDE and must
+    not fit; 30 and 69 are the boundary values themselves and MUST fit.
+    `test_fit_listing_known_but_out_of_range`/`..._in_range...` only use
+    90 and 45 — comfortably outside/inside, so an inclusive-vs-exclusive
+    off-by-one in `lo <= days <= hi` would pass unnoticed; this test
+    checks the exact boundary instead."""
+    def listing_days(n: int) -> dict:
+        return {'listing_category': 'with_days', 'listing_name': '234 Happy Day Rd', 'listing_days': str(n)}
+    check('29 (just below MIN): H91 does not fit', ('H91', '90') in pairs.fit(CFG, 'L3', listing_days(29), frozenset(), TODAY).options, False)
+    check('30 (MIN itself): H91 fits', ('H91', '90') in pairs.fit(CFG, 'L3', listing_days(30), frozenset(), TODAY).options, True)
+    check('69 (MAX itself): H91 fits', ('H91', '90') in pairs.fit(CFG, 'L3', listing_days(69), frozenset(), TODAY).options, True)
+    check('70 (just above MAX): H91 does not fit', ('H91', '90') in pairs.fit(CFG, 'L3', listing_days(70), frozenset(), TODAY).options, False)
+
+
+def test_fit_hiring_window_boundary() -> None:
+    """The hiring criterion is `posted_within_days=30`: a post from exactly
+    30 days ago must still fit (`posted_date >= today - 30`); one from 31
+    days ago must not. `test_fit_hiring_signal` only uses an 86-day-old
+    post against a fresh 6-day-old one — nowhere near the edge, so a
+    `>=` -> `>` (or `within` vs `within - 1`) off-by-one would pass
+    unnoticed."""
+    at_30 = {'hiring_category': 'hiring', 'hiring_title': 'Leasing Agent', 'hiring_posted': '2026-09-26'}
+    at_31 = {'hiring_category': 'hiring', 'hiring_title': 'Leasing Agent', 'hiring_posted': '2026-09-25'}
+    check('exactly 30 days old: H92 fits', ('H92', '90') in pairs.fit(CFG, 'L3', at_30, frozenset(), TODAY).options, True)
+    check('exactly 31 days old: H92 does not fit', ('H92', '90') in pairs.fit(CFG, 'L3', at_31, frozenset(), TODAY).options, False)
+
+
 def test_fit_magnet_needs_listing_name_even_under_the_direct_hook() -> None:
     """Rule 4 is the MAGNET's own requirement, independent of the hook's
     signal: magnet 91 names the listing, so H90 x 91 needs a listing fact
@@ -162,15 +191,89 @@ def test_fit_tried_magnets_excluded() -> None:
 
 def test_assign_colleague_variety() -> None:
     """Two people at the same account, both fitting the same two hooks:
-    they take different hooks (and, downstream, different magnets)."""
-    items = [pairs.PairItem('p1', 'acct-1', 'L1', (('H90', '90'),)),
-             pairs.PairItem('p2', 'acct-1', 'L3', (('H90', '90'), ('H90', '91'), ('H91', '90'), ('H91', '91')))]
-    # p1 can only ever take H90 (its one option); p2 fits both H90 and H91 at L3.
+    they take different hooks."""
     items2 = [pairs.PairItem('a', 'acct-2', 'L3', (('H90', '90'), ('H91', '90'))),
              pairs.PairItem('b', 'acct-2', 'L3', (('H90', '90'), ('H91', '90')))]
     out = pairs.assign(items2)
     check('both assigned', set(out), {'a', 'b'})
     check('colleagues at the same account take different hooks', len({out['a'][0], out['b'][0]}), 2)
+
+
+def _sha(text: str) -> str:
+    """Mirrors `pairs._digest` (sha256 hexdigest) exactly, so the two
+    cross-group colleague tests below can search for record ids that make
+    the hash tie-break alone (rule 3) pick the SAME hook/magnet for two
+    colleagues — isolating rule 1 (`colleague already has this`) as the
+    only thing that can still force them apart."""
+    import hashlib
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def test_assign_colleague_variety_hooks_cross_group() -> None:
+    """Rule 1 (a colleague at this account already has this hook) is the
+    ONLY term that can separate two colleagues in DIFFERENT (level,
+    hooks) groups — rule 2 (the group's even-split count) starts at 0
+    independently in each group, so it never does this by itself (unlike
+    same-group colleagues, where the count alone already differs once the
+    first person is assigned). `rid_a` is processed first (groups sort by
+    (level, hooks), and 'L2' < 'L3'); `rid_b` is built so that, absent the
+    colleague term, ITS OWN hash would also pick `rid_a`'s hook — proving
+    any difference comes from rule 1, not chance."""
+    hooks = ('H90', 'H91')
+    rid_a = 'acct-colleague-a'
+    winner = hooks[0] if _sha(f'{rid_a}|{hooks[0]}') < _sha(f'{rid_a}|{hooks[1]}') else hooks[1]
+    rid_b = next(f'acct-colleague-b-{i}' for i in range(2000)
+                if (hooks[0] if _sha(f'acct-colleague-b-{i}|{hooks[0]}')
+                    < _sha(f'acct-colleague-b-{i}|{hooks[1]}') else hooks[1]) == winner)
+    items = [pairs.PairItem(rid_a, 'acct-colleagues', 'L2', (('H90', 'Z'), ('H91', 'Z'))),
+             pairs.PairItem(rid_b, 'acct-colleagues', 'L3', (('H90', 'Z'), ('H91', 'Z')))]
+    out = pairs.assign(items)
+    check(f'without the colleague term both would hash to {winner} (the adversarial setup)',
+          (out[rid_a][0] == winner), True)
+    check('with it, the second colleague is forced to the OTHER hook',
+          out[rid_b][0], hooks[0] if winner == hooks[1] else hooks[1])
+
+
+def test_assign_colleague_variety_magnets_cross_group() -> None:
+    """The same proof, one level down: two colleagues who land on the
+    SAME hook (there is only one candidate hook, so hook choice is moot)
+    but sit in different (level, hook, magnets) magnet-groups still take
+    different magnets, forced by rule 1 at the magnet stage."""
+    h, magnets = 'H90', ('M1', 'M2')
+    rid_a = 'acct-mcolleague-a'
+    winner = magnets[0] if _sha(f'{rid_a}|{h}x{magnets[0]}') < _sha(f'{rid_a}|{h}x{magnets[1]}') else magnets[1]
+
+    def _winner_for(rid: str) -> str:
+        return magnets[0] if _sha(f'{rid}|{h}x{magnets[0]}') < _sha(f'{rid}|{h}x{magnets[1]}') else magnets[1]
+    rid_b = next(f'acct-mcolleague-b-{i}' for i in range(2000) if _winner_for(f'acct-mcolleague-b-{i}') == winner)
+    items = [pairs.PairItem(rid_a, 'acct-mcolleagues', 'L2', (('H90', 'M1'), ('H90', 'M2'))),
+             pairs.PairItem(rid_b, 'acct-mcolleagues', 'L3', (('H90', 'M1'), ('H90', 'M2')))]
+    out = pairs.assign(items)
+    check('both land on the one candidate hook', {out[rid_a][0], out[rid_b][0]}, {h})
+    check(f'without the colleague term both would hash to magnet {winner} (the adversarial setup)',
+          out[rid_a][1], winner)
+    check('with it, the second colleague is forced to the OTHER magnet',
+          out[rid_b][1], magnets[0] if winner == magnets[1] else magnets[1])
+
+
+def test_assign_even_split_over_hooks() -> None:
+    """PLN-1 spec test 6: the even-split rule (rule 2) applies to the HOOK
+    choice too, not just the magnet choice downstream of it. 12 people,
+    one account each (no colleague-rule interaction), offered the same
+    two hooks under one magnet: exactly 6 take each; 7 people differ by
+    at most 1 (4/3)."""
+    items12 = [pairs.PairItem(f'h{i}', f'acct-h{i}', 'L1', (('H90', '90'), ('H91', '90'))) for i in range(12)]
+    out12 = pairs.assign(items12)
+    check('every person assigned', len(out12), 12)
+    hooks_used = [h for h, _m in out12.values()]
+    counts12 = {h: hooks_used.count(h) for h in set(hooks_used)}
+    check('12 distinct accounts: an even 6/6 split over the two hooks', sorted(counts12.values()), [6, 6])
+
+    items7 = [pairs.PairItem(f'g{i}', f'acct-g{i}', 'L1', (('H90', '90'), ('H91', '90'))) for i in range(7)]
+    out7 = pairs.assign(items7)
+    hooks_used7 = [h for h, _m in out7.values()]
+    counts7 = {h: hooks_used7.count(h) for h in set(hooks_used7)}
+    check('7 people: the split differs by at most 1 (4/3)', sorted(counts7.values()), [3, 4])
 
 
 def test_assign_even_split_and_magnet_choice() -> None:
@@ -228,8 +331,22 @@ def test_preflight_gaps_flags_a_level_with_no_always_pair() -> None:
 
 
 def test_preflight_gaps_skips_non_magnet_or_non_live_rows() -> None:
+    """Each of these rows' default `target_level` ('L1') has NO coverage
+    at all under `narrow` (its only pair is live at L4/L3/L2) — so if any
+    one of the four guards (channel == Email, use_case == MAGNET_USE_CASE,
+    status == Live, share > 0) were missing, THAT row alone would produce
+    a gap. Using `CFG` here would be vacuous: CFG's H90 always-pair covers
+    every level, so these rows would report no gap whether or not the
+    guards exist at all."""
+    narrow = FakeCfg(hooks=[H_LISTING, H_HIRING], magnets=[M_NOWORK],
+                     live_pairs=[Pair('H91', '90', ('L4', 'L3', 'L2'))])
     rows = [_row(use_case='intro'), _row(channel='LinkedIn'), _row(status='Planning'), _row(share=0)]
-    check('none of these are the preflight\'s concern', pairs.preflight_gaps(CFG, rows), [])
+    check('none of these are the preflight\'s concern (narrow: no L1 coverage at all)',
+          pairs.preflight_gaps(narrow, rows), [])
+    # Sanity: an unguarded L1 row against this same narrow cfg DOES gap —
+    # proving the [] above comes from the guards, not from narrow's shape.
+    check('a plain Live/Email/magnet/share>0 L1 row against narrow DOES gap',
+          len(pairs.preflight_gaps(narrow, [_row()])), 1)
 
 
 def test_pair_label() -> None:
@@ -256,8 +373,11 @@ def test_magnet_use_case_matches_sales_send_when_merged() -> None:
 TESTS = [
     test_fit_no_signal_always_fits, test_fit_listing_unknown_when_never_researched,
     test_fit_listing_known_but_out_of_range, test_fit_listing_in_range_adds_the_listing_hook,
+    test_fit_listing_days_boundaries, test_fit_hiring_window_boundary,
     test_fit_magnet_needs_listing_name_even_under_the_direct_hook, test_fit_hiring_signal,
     test_fit_tried_magnets_excluded, test_assign_colleague_variety,
+    test_assign_colleague_variety_hooks_cross_group, test_assign_colleague_variety_magnets_cross_group,
+    test_assign_even_split_over_hooks,
     test_assign_even_split_and_magnet_choice, test_assign_order_independent,
     test_assign_no_options_is_skipped, test_preflight_gaps_empty_when_every_level_has_an_always_pair,
     test_preflight_gaps_flags_a_level_with_no_always_pair,
