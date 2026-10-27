@@ -36,7 +36,9 @@ import json
 import os
 import sys
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
+from . import account_state
 from . import canary
 from . import copy_doc
 from .smartlead import SmartleadProvider, html_field
@@ -901,6 +903,13 @@ def cmd_readback(args) -> int:
     return _readback_batch(args)
 
 
+def _today_iso() -> str:
+    """UTC today, the same shape `events._today()` writes onto
+    `ended_date` (copied rather than importing that large module for one
+    line)."""
+    return datetime.now(timezone.utc).date().isoformat()
+
+
 def _norm_text(text: str | None) -> str:
     """Line endings and trailing spaces never count as a change (the same
     rule `review._norm` applies), copied locally rather than importing
@@ -1047,47 +1056,104 @@ def cmd_unpush(args) -> int:
               else f"unpush: {args.lead} not found in batch {args.batch!r}", file=sys.stderr)
         return 2
     ids_by_name = _campaign_ids(getattr(args, "env", "prod") or "prod")
+    ok = True
     for email in emails:
-        _unpush_one(args, email, provider, attio, ids_by_name)
-    return 0
+        ok = _unpush_one(args, email, provider, attio, ids_by_name) and ok
+    return 0 if ok else 2
 
 
-def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) -> None:
+def _find_enrollment(attio, person_id: str, cid: str) -> dict | None:
+    """The `campaign_enrollments` row for this person on this campaign,
+    the same server-side-filtered-by-person, matched-by-id way `events.
+    EventSink.open_enrollment` already looks one up (never a page of all
+    37k rows)."""
+    from .attio import Attio
+    rows = attio.query("campaign_enrollments",
+                       {"person": {"target_record_id": person_id}}, limit=50)
+    for row in rows:
+        if str(Attio.value(row, "smartlead_campaign_id") or "") == str(cid):
+            return row
+    return None
+
+
+# Outcomes that can only exist once at least one step actually sent
+# (CONTEXT.md §3.14 "unpush": "only leads with no SENT row"). This module
+# has no access to the reply-thread HISTORY a webhook would populate
+# (that is reply_agent.py's, W6's), so it reads the one signal already in
+# hand: an enrollment still sitting at a bare "Active" has had nothing
+# happen to it since dispatch wrote it, while any of these means a real
+# send already landed.
+_IMPLIES_SENT_OUTCOMES = frozenset({
+    "Completed - no reply", "Replied - positive", "Replied - negative",
+    "Bounced", "Unsubscribed", "Meeting booked",
+})
+
+
+def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) -> bool:
+    """`True` unless this lead hit a `REFUSED:` line (a skip, printed
+    without that prefix, is not a failure: the lead just doesn't apply).
+    `cmd_unpush` ANDs this across the batch so a refusal is never silently
+    exit 0."""
     from .attio import Attio
     people = attio.query("people", filter={"email_addresses": email})
     if not people:
         print(f"{email} · not an Attio person, skipped")
-        return
+        return True
     person = people[0]
+    person_id = ((person.get("id") or {}).get("record_id")) or ""
     send_vars_raw = Attio.value(person, "send_vars") or "{}"
     send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
     campaign_name = send_vars.get("_campaign", "")
     cid = ids_by_name.get(campaign_name)
     if cid is None:
         print(f"{email} · {campaign_name or '(no _campaign)'} · not a magnet campaign, skipped")
-        return
+        return True
+    enrollment = _find_enrollment(attio, person_id, cid) if person_id else None
+    enrollment_id = (enrollment.get("id") or {}).get("record_id") if enrollment else None
+    outcome = Attio.value(enrollment, "outcome") if enrollment else None
     c = provider.campaign(cid)
     is_active = bool(c) and c.status == "active"
-    if is_active and not args.active_ok and not (args.fix and args.resume):
+    resuming_paused = args.fix and args.resume and outcome == "Paused"
+    if is_active and not args.active_ok and not resuming_paused:
         print(f"REFUSED: {campaign_name} is ACTIVE; pass --active-ok (or --fix --resume "
               f"on a read-back-paused lead)", file=sys.stderr)
-        return
+        return False
+    if args.fix and args.resume and not resuming_paused:
+        # `--fix --resume` only ever resumes a lead OUR OWN read-back
+        # paused (CONTEXT.md §3.14: "checks that the lead was read-back-
+        # paused before bypassing the ACTIVE refusal"); anything else
+        # that happens to be ACTIVE still needs `--active-ok` above, and
+        # anything PAUSED for some other reason is not this command's job.
+        print(f"REFUSED: {email} is not read-back-paused (outcome {outcome!r}); "
+              f"--fix --resume only resumes a lead push:readback_paused left Paused",
+              file=sys.stderr)
+        return False
     if not args.fix:
+        if outcome in _IMPLIES_SENT_OUTCOMES:
+            print(f"REFUSED: {email} · {campaign_name} · outcome {outcome!r} implies a "
+                  f"message already sent; unpush only touches leads with no SENT row",
+                  file=sys.stderr)
+            return False
         print(f"{'would delete' if not args.apply else 'deleting'} {email} from {campaign_name}; "
               f"enrollment -> Never sent")
         if args.apply:
             provider.delete_lead(cid, email)
-        return
+            if enrollment_id is not None:
+                from . import dispatch
+                attio.merge(dispatch.ENROLLMENTS, enrollment_id,
+                           {"outcome": account_state.NEVER_SENT_OUTCOME,
+                            "ended_date": _today_iso()})
+        return True
     review_email = Attio.value(person, "review_email") or ""
     try:
         cv = per_lead_vars(review_email, send_vars)
     except ValueError as e:
-        print(f"{email} · REFUSED: {e}")
-        return
+        print(f"{email} · REFUSED: {e}", file=sys.stderr)
+        return False
     print(f"{'would rewrite' if not args.apply else 'rewriting'} the 4 fields for {email} "
           f"on {campaign_name}" + (" and resume" if args.resume else ""))
     if not args.apply:
-        return
+        return True
     provider.delete_lead(cid, email)
     provider.add_lead(cid, {"email": email, "custom_variables": cv})
     actual = _lead_custom_fields(provider, email) or {}
@@ -1095,23 +1161,36 @@ def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) 
     if not all(eq.values()):
         print(f"{email} · REFUSED: read-back after --fix still mismatched: "
               f"{[k for k, v in eq.items() if not v]}", file=sys.stderr)
-        return
+        return False
     if args.resume:
         provider.resume_lead(cid, email)
+        if enrollment_id is not None:
+            from . import dispatch
+            attio.merge(dispatch.ENROLLMENTS, enrollment_id, {"outcome": "Active"})
     print(f"{email} · fixed and read back equal" + (" · resumed" if args.resume else ""))
+    return True
 
 
 # ---------------------------------------------------------------------- activate
 
-def activate_guard(*, campaign_id: str, campaign_exists: bool, is_magnet_name: bool,
+def activate_guard(*, name: str, campaign_id: str, campaign_exists: bool, is_magnet_name: bool,
                    lead_count: int, readback_all_equal_by_batch: dict[str, bool],
                    has_approved_magnet_dispatch: bool) -> tuple[bool, str]:
     """PURE: every refusal CONTEXT.md §3.14 "activate" names, in order.
     `(ok, message)`; `ok=True` with a `"skipped"` message is the 0-lead
-    case, which is not a refusal (exit 0, nothing started). The unknown-id
-    message is byte for byte `REFUSED: campaign <id> not found` (the live
-    negative test: `--campaign-id 999999999` -> `REFUSED: campaign
-    999999999 not found`)."""
+    case, which is not a refusal (exit 0, nothing started), checked
+    BEFORE the after-approval proof (a campaign nobody has leads for yet
+    is skipped outright, never refused for lacking a dispatch it could
+    never have received). The unknown-id message is byte for byte
+    `REFUSED: campaign <id> not found` (the live negative test:
+    `--campaign-id 999999999` -> `REFUSED: campaign 999999999 not
+    found`); the skip message is byte for byte `skipped <name>: 0 leads
+    (Smartlead refuses an empty start)` (the name is already in the
+    message; the caller prints it as-is, never prefixed again).
+    `has_approved_magnet_dispatch` is computed once, across all 4 magnet
+    campaign ids together (CONTEXT.md §3.14: "one applied non-e2e report
+    with a send into ANY of the 4 magnet ids"), never scoped to just this
+    one campaign's own id."""
     if not campaign_exists:
         return False, f"REFUSED: campaign {campaign_id} not found"
     if not is_magnet_name:
@@ -1121,21 +1200,25 @@ def activate_guard(*, campaign_id: str, campaign_exists: bool, is_magnet_name: b
     not_equal = [b for b, ok in readback_all_equal_by_batch.items() if not ok]
     if not_equal:
         return False, f"REFUSED: READBACK not all equal for batch(es) {', '.join(sorted(not_equal))}"
+    if lead_count == 0:
+        return True, f"skipped {name}: 0 leads (Smartlead refuses an empty start)"
     if not has_approved_magnet_dispatch:
         return False, ("REFUSED: no applied dispatch report (non-e2e batch) has sent into a "
                        "magnet campaign yet. Activate only after Luka's first approved magnet dispatch")
-    if lead_count == 0:
-        return True, "skipped: 0 leads (Smartlead refuses an empty start)"
     return True, "ok"
 
 
-def _has_approved_magnet_dispatch(magnet_ids: set[str], *, created_at: dict[str, str]) -> bool:
+def _has_approved_magnet_dispatch(magnet_ids: set[str], *, created_at: dict[str, str],
+                                  runs_dir: str | None = None) -> bool:
     """Scans every applied dispatch report in `runs/` (never an `e2e-`
-    batch) for a `per_lead.sends` entry whose `campaign_id` is one of
-    `magnet_ids` and whose report started after that campaign's
-    `created_at`. Local stand-in for the same reason `find_dispatch_
-    reports` is (W4's `report.all` isn't built yet)."""
-    runs_dir = _runs_dir()
+    batch) for a `per_lead.sends` entry whose `campaign_id` is ANY of
+    `magnet_ids` (CONTEXT.md §3.14: "a send into any of the 4 magnet
+    ids", never scoped to one campaign's own id) and whose report started
+    after THAT campaign's `created_at`. Local stand-in for the same
+    reason `find_dispatch_reports` is (W4's `report.all` isn't built
+    yet). `runs_dir` is injected by `--selftest`, which never reads the
+    real `runs/` directory for this."""
+    runs_dir = runs_dir or _runs_dir()
     for path in sorted(glob.glob(os.path.join(runs_dir, "*-dispatch*.json"))):
         base = os.path.basename(path)
         if "-dry" in base:
@@ -1174,38 +1257,51 @@ def cmd_activate(args) -> int:
         name = name_by_id.get(campaign_id_override)
         c = provider.campaign(campaign_id_override)
         ok, msg = activate_guard(
-            campaign_id=campaign_id_override, campaign_exists=c is not None,
-            is_magnet_name=name in PROD_CAMPAIGN_NAMES, lead_count=0,
-            readback_all_equal_by_batch={"-": True}, has_approved_magnet_dispatch=True)
+            name=name or str(campaign_id_override), campaign_id=campaign_id_override,
+            campaign_exists=c is not None, is_magnet_name=name in PROD_CAMPAIGN_NAMES,
+            lead_count=1, readback_all_equal_by_batch={"-": True}, has_approved_magnet_dispatch=True)
         if not ok:
             print(msg, file=sys.stderr)
             return 2
         target_names = [name]
     else:
         target_names = list(PROD_CAMPAIGN_NAMES)
-    created_at: dict[str, str] = {}
-    exit_code = 0
     readback_cache: dict[str, bool] = {}
     for batch in args.batch:
         rc = cmd_readback(argparse.Namespace(email=None, batch=batch, env="prod"))
         readback_cache[batch] = (rc == 0)
+    # Resolve every target's id, campaign and lead count FIRST, so the
+    # after-approval proof below can be computed once, across all 4 magnet
+    # ids together, never scoped to one campaign's own id alone (CONTEXT.md
+    # §3.14: "one applied non-e2e report with a send into any of the 4
+    # magnet ids").
+    campaigns: dict[str, object] = {}
+    lead_counts: dict[str, int] = {}
+    created_at: dict[str, str] = {}
     for name in target_names:
         cid = ids_by_name.get(name)
         c = provider.campaign(cid) if cid else None
-        if c is not None:
+        campaigns[name] = c
+        lead_counts[name] = _lead_count(provider, cid) if cid else 0
+        if c is not None and cid:
             created_at[cid] = (c.raw or {}).get("created_at", "")
+        print(f"{name}: lead_count {lead_counts[name]}")
+    magnet_ids = {ids_by_name[n] for n in target_names if n in ids_by_name}
+    has_proof = _has_approved_magnet_dispatch(magnet_ids, created_at=created_at)
+    exit_code = 0
+    for name in target_names:
+        cid = ids_by_name.get(name)
+        c = campaigns[name]
         ok, msg = activate_guard(
-            campaign_id=cid or "", campaign_exists=c is not None, is_magnet_name=True,
-            lead_count=_lead_count(provider, cid) if cid else 0,
-            readback_all_equal_by_batch=readback_cache,
-            has_approved_magnet_dispatch=_has_approved_magnet_dispatch(
-                {cid} if cid else set(), created_at=created_at))
+            name=name, campaign_id=cid or "", campaign_exists=c is not None,
+            is_magnet_name=True, lead_count=lead_counts[name],
+            readback_all_equal_by_batch=readback_cache, has_approved_magnet_dispatch=has_proof)
         if not ok:
             print(f"{name}: {msg}", file=sys.stderr)
             exit_code = 2
             continue
         if msg.startswith("skipped"):
-            print(f"{name}: {msg}")
+            print(msg)
             continue
         if c is not None and c.status == "active":
             print(f"{name}: already active")
@@ -1639,34 +1735,75 @@ def selftest() -> list[str]:
     # ---- activate_guard
     check("activate_guard: unknown campaign refuses, byte for byte, the live "
           "negative test's exact message",
-          activate_guard(campaign_id="999999999", campaign_exists=False, is_magnet_name=True,
+          activate_guard(name="x", campaign_id="999999999", campaign_exists=False, is_magnet_name=True,
                          lead_count=1, readback_all_equal_by_batch={"b1": True},
                          has_approved_magnet_dispatch=True),
           (False, "REFUSED: campaign 999999999 not found"))
     check("activate_guard: a non-magnet name refuses",
-          activate_guard(campaign_id="cid-1", campaign_exists=True, is_magnet_name=False,
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=False,
                          lead_count=1, readback_all_equal_by_batch={"b1": True},
                          has_approved_magnet_dispatch=True)[0],
           False)
     check("activate_guard: READBACK not all equal refuses",
-          activate_guard(campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
                          lead_count=1, readback_all_equal_by_batch={"b1": False},
                          has_approved_magnet_dispatch=True)[0],
           False)
     check("activate_guard: before any approved magnet dispatch refuses",
-          activate_guard(campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
                          lead_count=1, readback_all_equal_by_batch={"b1": True},
                          has_approved_magnet_dispatch=False)[0],
           False)
-    ok0, msg0 = activate_guard(campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+    ok0, msg0 = activate_guard(name="sales/Leasing/L4/C-suite/11-250/magnet", campaign_id="cid-1",
+                              campaign_exists=True, is_magnet_name=True,
                               lead_count=0, readback_all_equal_by_batch={"b1": True},
                               has_approved_magnet_dispatch=True)
-    check("activate_guard: a 0-lead campaign is SKIPPED, not refused",
-          (ok0, msg0.startswith("skipped")), (True, True))
-    ok1, msg1 = activate_guard(campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+    check("activate_guard: a 0-lead campaign is SKIPPED, not refused, with the frozen "
+          "'skipped <name>: 0 leads ...' string (the name is IN the message)",
+          (ok0, msg0), (True, "skipped sales/Leasing/L4/C-suite/11-250/magnet: 0 leads "
+                              "(Smartlead refuses an empty start)"))
+    check("activate_guard: a 0-lead campaign is skipped even with NO approved magnet "
+          "dispatch at all, proving the 0-lead skip is checked BEFORE the proof "
+          "(a 0-lead campaign could never have received a per-lead send yet)",
+          activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
+                         lead_count=0, readback_all_equal_by_batch={"b1": True},
+                         has_approved_magnet_dispatch=False)[0],
+          True)
+    ok1, msg1 = activate_guard(name="x", campaign_id="cid-1", campaign_exists=True, is_magnet_name=True,
                               lead_count=5, readback_all_equal_by_batch={"b1": True},
                               has_approved_magnet_dispatch=True)
     check("activate_guard: everything clean -> ok", (ok1, msg1), (True, "ok"))
+
+    # ---- _has_approved_magnet_dispatch: any-of-4, hermetic (its own tmp runs dir, never
+    # the real tools/ingest/runs/)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp_runs:
+        report = {"applied": True, "batch": "b1", "started": "2026-10-27T00:00:00",
+                 "report": {"per_lead": {"sends": [{"campaign_id": "cid-L2"}]}}}
+        with open(os.path.join(tmp_runs, "2026-10-27-b1-dispatch.json"), "w") as f:
+            json.dump(report, f)
+        check("a send into cid-L2 (not cid-L4, the id this check is nominally 'for') still "
+              "counts, since the proof is checked across all 4 magnet ids together",
+              _has_approved_magnet_dispatch({"cid-L4", "cid-L2", "cid-L1", "cid-L3"},
+                                            created_at={"cid-L4": "2026-10-01", "cid-L2": "2026-10-01",
+                                                       "cid-L1": "2026-10-01", "cid-L3": "2026-10-01"},
+                                            runs_dir=tmp_runs),
+              True)
+        check("the same report proves nothing for a set of ids it never sent into",
+              _has_approved_magnet_dispatch({"cid-L4", "cid-L1", "cid-L3"},
+                                            created_at={"cid-L4": "2026-10-01", "cid-L1": "2026-10-01",
+                                                       "cid-L3": "2026-10-01"},
+                                            runs_dir=tmp_runs),
+              False)
+    with tempfile.TemporaryDirectory() as tmp_e2e:
+        e2e_report = {"applied": True, "batch": "e2e-s1-canary", "started": "2026-10-27T00:00:00",
+                     "report": {"per_lead": {"sends": [{"campaign_id": "cid-L2"}]}}}
+        with open(os.path.join(tmp_e2e, "2026-10-27-e2e-s1-canary-dispatch.json"), "w") as f:
+            json.dump(e2e_report, f)
+        check("an e2e- batch never counts as proof, whatever it sent into",
+              _has_approved_magnet_dispatch({"cid-L2"}, created_at={"cid-L2": "2026-10-01"},
+                                            runs_dir=tmp_e2e),
+              False)
 
     # ---- unpush --fix (via the fake provider directly, pure-ish)
     fake_provider2 = _FakeProvider()
