@@ -156,6 +156,13 @@ def test_shapes() -> None:
         check('VI not_in_response balanced', out['report']['balanced'], True)
 
         run, _vp = written_run(tmp)
+        long = verify_rows() + [dict(verify_rows()[0], record_id='p-extra')]
+        out = email1_verify.verify_ingest(run, [write_verify(tmp, long)], root=tmp)
+        check('VI a response one person long: the chunk stops verify1:not_in_response too',
+              set(stops(out['report'], 'verify1').values()), {'verify1:not_in_response'})
+        check('VI one person long: nothing verified', out['verified'], {})
+
+        run, _vp = written_run(tmp)
         rows = verify_rows()
         rows[0]['verdict'] = 'maybe'
         rows[1]['hook_line'] = ''

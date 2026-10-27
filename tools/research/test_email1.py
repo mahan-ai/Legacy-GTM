@@ -294,6 +294,17 @@ def test_prompt() -> None:
         check('a no-signal hook shows no facts',
               'signal facts: none' in block(text, 'p-atrium-l3'), True)
         with tempfile.TemporaryDirectory() as t2:
+            # H92 (hiring) the only Live hook p-hire-l3 fits: the writer sees the hiring set minus hiring_posted
+            sheet = flip(builder.swap_to_stage_3(builder.test_set_stage_1_2()), 'H93', 'Idea')
+            hire = prep(t2, config_path=config(t2, sheet, 's3-hiring.yaml'))
+            p = hire['run'].load()['people']['p-hire-l3']
+            b = block(prompt_text(hire), 'p-hire-l3')
+            check('CONTEXT 3.5 the hiring hook is the one written', p['hook']['signal'], 'hiring')
+            check('CONTEXT 3.5 hiring_posted never reaches the writer',
+                  (sorted(p['facts']), 'hiring_posted' in b, '2026-10-20' in b),
+                  (['hiring_board', 'hiring_category', 'hiring_city', 'hiring_title'], False, False))
+            check('CONTEXT 3.5 the posted date adds no allowed number', p['allowed_numbers'], [])
+        with tempfile.TemporaryDirectory() as t2:
             small = prep(t2, batch_size=2)
             check('chunks of batch_size', [os.path.basename(p) for p in small['prompts']],
                   ['email1-01.md', 'email1-02.md', 'email1-03.md'])
@@ -516,6 +527,13 @@ def test_ingest_stops() -> None:
         check('ING a response one person short: the chunk stops not_in_response',
               {r: stops(out['report'])[r] for r in WRITTEN}, {r: 'email1:not_in_response' for r in WRITTEN})
         check('ING not_in_response balanced', out['report']['balanced'], True)
+
+        res = prep(tmp)
+        extra = dict(copy.deepcopy(rows[0]), record_id='p-extra')
+        out = email1.ingest(res['run'], [write_resp(tmp, rows + [extra])], root=tmp)
+        check('ING a response one person long: the chunk stops not_in_response too',
+              {r: stops(out['report'])[r] for r in WRITTEN}, {r: 'email1:not_in_response' for r in WRITTEN})
+        check('ING one person long: nobody written', out['written'], [])
 
         res = prep(tmp)
         bad = copy.deepcopy(rows)
