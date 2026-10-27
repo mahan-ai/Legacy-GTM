@@ -966,6 +966,10 @@ def fields_equal(expected: dict, actual_custom_fields: dict) -> dict[str, bool]:
     return out
 
 
+# The enrollment outcome dispatch writes on a read-back pause
+# (`sales_send.PAUSED`, pinned here: this module never imports it at load).
+_PAUSED_OUTCOME = "Paused"
+
 _READBACK_LABELS = {"subject_1": "subject", "email_1": "email_1",
                     "email_2": "email_2", "email_3": "email_3"}
 
@@ -1006,7 +1010,8 @@ def format_readback_line(row: ReadbackRow) -> str:
 
 
 def readback_all_equal(rows: list[ReadbackRow], *, not_pushed: int, unpushed: int,
-                       enrolled_not_in_smartlead: int, in_smartlead_not_in_report: int) -> bool:
+                       enrolled_not_in_smartlead: int, in_smartlead_not_in_report: int,
+                       paused: int = 0) -> bool:
     """CONTEXT.md §3.14's definition, verbatim: at least one lead line,
     every line equal (no paused field, exactly 4 keys, no `_` keys, and
     every required var equal), and the LAST THREE counts (paused,
@@ -1017,7 +1022,7 @@ def readback_all_equal(rows: list[ReadbackRow], *, not_pushed: int, unpushed: in
     a reason to block `activate` forever."""
     if not rows:
         return False
-    if enrolled_not_in_smartlead or in_smartlead_not_in_report:
+    if paused or enrolled_not_in_smartlead or in_smartlead_not_in_report:
         return False
     return all(r.row_all_equal for r in rows)
 
@@ -1027,29 +1032,20 @@ def _runs_dir() -> str:
 
 
 def find_dispatch_reports(batch: str, runs_dir: str | None = None) -> list[str]:
-    """Best-effort local stand-in for W4's `report.all('dispatch', batch)`
-    (not built yet in this worktree): every `*-<batch>-dispatch*.json` in
-    `runs_dir` whose JSON has `applied: true` at the top level, sorted by
-    `started`. Excludes `-dry`/`-dry-check` stems. Once `report.py` gains
-    `all`/`newest`, this is the one place to swap the glob for that call,
-    every other function here takes the resulting list of dicts, not a
-    path, so the swap is local to this function."""
-    runs_dir = runs_dir or _runs_dir()
-    paths = sorted(glob.glob(os.path.join(runs_dir, f"*-{batch}-dispatch*.json")))
-    out = []
-    for p in paths:
-        base = os.path.basename(p)
-        if "-dry" in base:
-            continue
-        try:
-            with open(p, encoding="utf-8") as f:
-                doc = json.load(f)
-        except (OSError, json.JSONDecodeError):
-            continue
-        if doc.get("applied") is True:
-            out.append((doc.get("started") or "", p))
-    out.sort(key=lambda t: t[0])
-    return [p for _, p in out]
+    """Every applied dispatch report of `batch`, oldest first: exactly
+    W4's `report.all('dispatch', batch)` (CONTEXT.md §3.14 "readback":
+    "cross-checked against `report.all('dispatch', B)`"), so the label
+    stem rules (`<B>-dispatch`, `-retry`, `-N`; never `-dry`/`-dry-check`)
+    and the `started` ordering live in one place. `runs_dir` is the
+    directory seam `--selftest` injects."""
+    from . import report as _report
+    return _report.all("dispatch", batch, directory=runs_dir or _runs_dir())
+
+
+def _report_per_lead(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    return ((doc.get("report") or {}).get("per_lead") or {})
 
 
 def per_lead_sends_for_batch(batch: str, runs_dir: str | None = None) -> list[dict]:
@@ -1058,13 +1054,26 @@ def per_lead_sends_for_batch(batch: str, runs_dir: str | None = None) -> list[di
     reports are read oldest to newest, so a later dict.update overwrites)."""
     by_record: dict[str, dict] = {}
     for path in find_dispatch_reports(batch, runs_dir):
-        with open(path, encoding="utf-8") as f:
-            doc = json.load(f)
-        for send in (((doc.get("report") or {}).get("per_lead") or {}).get("sends") or []):
+        for send in _report_per_lead(path).get("sends") or []:
             rid = send.get("record_id")
             if rid:
                 by_record[rid] = send
     return list(by_record.values())
+
+
+def per_lead_paused_for_batch(batch: str, runs_dir: str | None = None) -> list[dict]:
+    """The union of every applied dispatch report's `report.per_lead.paused`
+    (`[{email, field}]`, CONTEXT.md §3.14 "Persisted fields") for `batch`,
+    deduped by lowercased email, newest report wins. Dispatch puts a lead
+    its per-push read-back paused HERE and never in `sends`, so READBACK
+    reads both lists to know every lead the batch put on Smartlead."""
+    by_email: dict[str, dict] = {}
+    for path in find_dispatch_reports(batch, runs_dir):
+        for p in _report_per_lead(path).get("paused") or []:
+            email = str(p.get("email") or "").strip().lower()
+            if email:
+                by_email[email] = p
+    return list(by_email.values())
 
 
 def _planner_runs_dir() -> str:
@@ -1086,7 +1095,15 @@ def _final_plan_paths(batch: str, runs_dir: str | None = None) -> list[str]:
     has since moved, still gets the per-send readback rows below; it
     only loses the 3 extra counts this enumerates)."""
     runs_dir = runs_dir or _planner_runs_dir()
-    return sorted(glob.glob(os.path.join(runs_dir, f"*-{batch}-final-plan.json")))
+    # Anchored to the FULL label: `<YYYY-MM-DD>-<batch>-final-plan.json`.
+    # An unanchored `*-b1-final-plan.json` also matched `...-cursor-oct23a-
+    # b1-final-plan.json`, another round's batch.
+    name_re = re.compile(rf"^\d{{4}}-\d{{2}}-\d{{2}}-{re.escape(batch)}-final-plan\.json$")
+    try:
+        names = os.listdir(runs_dir)
+    except OSError:
+        return []
+    return sorted(os.path.join(runs_dir, n) for n in names if name_re.match(n))
 
 
 def _is_magnet_pick(pick: dict, campaign_name: str) -> bool:
@@ -1287,85 +1304,154 @@ def _lead_custom_fields(provider, email: str) -> dict | None:
     return (row or {}).get("custom_fields") if row else None
 
 
+def _magnet_names(env: str) -> tuple[str, ...]:
+    """The campaign names READBACK treats as "the 4 magnet campaigns" in
+    `env` (dev: the `dev-e2e/` names)."""
+    return DEV_CAMPAIGN_NAMES if env == "dev" else PROD_CAMPAIGN_NAMES
+
+
+def _in_magnet_campaigns(provider, email: str, magnet_cids: set[str]) -> bool:
+    """True when Smartlead lists `email` as a lead of one of the magnet
+    campaigns (CONTEXT.md §3.14 "readback": "Smartlead's leads there").
+    Never the global `GET /leads/?email=` alone: a person who is a lead
+    in a legacy or another lane's campaign is not "in Smartlead" here."""
+    if not email or not magnet_cids:
+        return False
+    held = provider.campaigns_holding([email]) or {}
+    return bool(set(held.get(email.strip().lower()) or ()) & magnet_cids)
+
+
+def _readback_compare(provider, attio, *, email: str, campaign: str, record_id: str | None,
+                      cid: str | None, fallback_subject: str = "") -> tuple[str, ReadbackRow | None]:
+    """One lead's READBACK verdict: `("row", ReadbackRow)` for a lead on
+    Smartlead (equal or not), `("unpushed", None)` for a lead `unpush` took
+    off (enrollment outcome Never sent: information only, F15.15), or
+    `("paused", ReadbackRow)` with field `not_found` for a lead missing from
+    Smartlead any other way (blocks)."""
+    from .attio import Attio
+    send_vars, review_email_text = _attio_send_vars_and_review(attio, record_id)
+    try:
+        expected = per_lead_vars(review_email_text, send_vars)
+    except ValueError:
+        # No Attio record (deleted?), or review_email doesn't parse: the
+        # frozen `per_lead.sends` shape carries only `subject_1`.
+        expected = {"subject_1": fallback_subject, "email_1": "", "email_2": "", "email_3": ""}
+    actual = _lead_custom_fields(provider, email) if email else None
+    if actual is None:
+        # Told apart by the enrollment's own outcome, read live, never
+        # guessed from the mere absence of a Smartlead lead.
+        enrollment = _find_enrollment(attio, record_id, cid) if record_id and cid else None
+        outcome = Attio.value(enrollment, "outcome") if enrollment else None
+        if outcome == account_state.NEVER_SENT_OUTCOME:
+            return "unpushed", None
+        return "paused", ReadbackRow(email=email, campaign=campaign, paused_field="not_found",
+                                     fields_equal={}, luka_edit=False)
+    key_count, underscore_keys = _row_keys(actual)
+    return "row", ReadbackRow(email=email, campaign=campaign, paused_field=None,
+                              fields_equal=fields_equal(expected, actual),
+                              luka_edit=detect_luka_edit(review_email_text, send_vars),
+                              key_count=key_count, underscore_keys=underscore_keys)
+
+
 def _readback_batch(args) -> int:
     from .attio import Attio
     attio = _attio_client(apply=False)
     sends = per_lead_sends_for_batch(args.batch)
+    paused_entries = per_lead_paused_for_batch(args.batch)
+    picks = per_lead_picks_for_batch(args.batch)
+    picks_by_email = {str(p.get("email") or "").strip().lower(): p for p in picks if p.get("email")}
     sent_record_ids = {s.get("record_id") for s in sends if s.get("record_id")}
+    sent_emails = {str(s.get("email") or "").strip().lower() for s in sends}
     provider = _provider(args.env, apply=False)
+    cids_by_name = _campaign_ids(args.env)
+    magnet_cids = {cids_by_name[n] for n in _magnet_names(args.env) if n in cids_by_name}
     rows: list[ReadbackRow] = []
     lines: list[str] = []
     paused = 0
     unpushed = 0
+
+    def take(email: str, campaign: str, verdict: str, row: ReadbackRow | None) -> None:
+        nonlocal paused, unpushed
+        if verdict == "unpushed":
+            unpushed += 1
+            lines.append(f"{email} · {campaign} · unpushed (Never sent)")
+            return
+        rows.append(row)
+        if verdict == "paused":
+            paused += 1
+        lines.append(format_readback_line(row))
+
     for send in sends:
         email = send.get("email", "")
         campaign = send.get("campaign", "")
-        record_id = send.get("record_id")
-        send_vars, review_email_text = _attio_send_vars_and_review(attio, record_id)
-        try:
-            expected = per_lead_vars(review_email_text, send_vars)
-        except ValueError:
-            # No Attio record (deleted?), or review_email doesn't parse:
-            # the frozen `per_lead.sends` shape on the report itself only
-            # ever carries `subject_1` (CONTEXT.md §3.14 "readback"), never
-            # the 3 bodies, so that is all this fallback can know.
-            expected = {"subject_1": send.get("subject_1", ""), "email_1": "",
-                       "email_2": "", "email_3": ""}
-        actual = _lead_custom_fields(provider, email) if email else None
-        if actual is None:
-            # Not on Smartlead any more: either someone `unpush`ed this
-            # lead (Attio enrollment outcome -> Never sent; F15.15 case 1
-            # says this is information only, never a block on `activate`)
-            # or it's genuinely missing some other way (a real paused/
-            # not_found row, which DOES block). Told apart by the
-            # enrollment's own outcome, read live, never guessed from the
-            # mere absence of a Smartlead lead.
-            cid = send.get("campaign_id")
-            enrollment = _find_enrollment(attio, record_id, cid) if record_id and cid else None
-            outcome = Attio.value(enrollment, "outcome") if enrollment else None
-            if outcome == account_state.NEVER_SENT_OUTCOME:
-                unpushed += 1
-                lines.append(f"{email} · {campaign} · unpushed (Never sent)")
-            else:
-                rows.append(ReadbackRow(email=email, campaign=campaign, paused_field="not_found",
-                                        fields_equal={}, luka_edit=False))
-                paused += 1
-                lines.append(format_readback_line(rows[-1]))
+        verdict, row = _readback_compare(provider, attio, email=email, campaign=campaign,
+                                         record_id=send.get("record_id"),
+                                         cid=send.get("campaign_id"),
+                                         fallback_subject=send.get("subject_1", ""))
+        take(email, campaign, verdict, row)
+    # Leads dispatch's own per-push read-back paused (`per_lead.paused`,
+    # never in `sends`): pushed and enrolled, so they are this batch's
+    # leads too. While the enrollment outcome is still `Paused` the lead
+    # prints `paused · <field>` and counts in `paused` (F15.15: blocks
+    # until fixed or pulled); once `unpush --fix --resume` set it back,
+    # it reads back like any other lead.
+    covered_ids = set(sent_record_ids)
+    for pe in paused_entries:
+        email = str(pe.get("email") or "").strip()
+        if not email or email.lower() in sent_emails:
+            continue  # a later rerun pushed it again: the sends loop has it
+        pick = picks_by_email.get(email.lower()) or {}
+        rid = pick.get("record_id")
+        if not rid:
+            found = attio.query("people", filter={"email_addresses": email}) or []
+            rid = Attio.record_id(found[0]) if found else None
+        if rid in sent_record_ids:
             continue
-        key_count, underscore_keys = _row_keys(actual)
-        rows.append(ReadbackRow(email=email, campaign=campaign, paused_field=None,
-                                fields_equal=fields_equal(expected, actual),
-                                luka_edit=detect_luka_edit(review_email_text, send_vars),
-                                key_count=key_count, underscore_keys=underscore_keys))
-        lines.append(format_readback_line(rows[-1]))
+        if rid:
+            covered_ids.add(rid)
+        send_vars, _ = _attio_send_vars_and_review(attio, rid)
+        campaign = send_vars.get("_campaign") or pick.get("campaign_name") or ""
+        cid = cids_by_name.get(campaign)
+        enrollment = _find_enrollment(attio, rid, cid) if rid and cid else None
+        outcome = Attio.value(enrollment, "outcome") if enrollment else None
+        if outcome == account_state.NEVER_SENT_OUTCOME:
+            take(email, campaign, "unpushed", None)
+        elif outcome is None or outcome == _PAUSED_OUTCOME:
+            take(email, campaign, "paused",
+                 ReadbackRow(email=email, campaign=campaign,
+                             paused_field=str(pe.get("field") or "unreadable"),
+                             fields_equal={}, luka_edit=False))
+        else:
+            verdict, row = _readback_compare(provider, attio, email=email, campaign=campaign,
+                                             record_id=rid, cid=cid)
+            take(email, campaign, verdict, row)
     for line in lines:
         print(line)
     # `not_pushed`/`enrolled_not_in_smartlead`/`in_smartlead_not_in_report`
-    # (wave 2, CONTEXT.md §7.2): every per-lead pick of this batch that
-    # never showed up among the dispatch reports' own `per_lead.sends` at
-    # all (the loop above only ever walks THAT list, so it can never
-    # notice one of these). Read off the final plan (`per_lead_picks_
-    # for_batch`), the one source wide enough to see a pick that was
-    # rejected before it ever reached a report, or one Smartlead has
-    # live but no report claims.
+    # (CONTEXT.md §3.14): every per-lead pick of this batch no report lists
+    # (neither in `sends` nor in `paused`), read off the final plan, the
+    # one source wide enough to see a pick rejected before any report.
     extra_entries = []
-    cids_by_name = _campaign_ids(args.env)
-    for pick in per_lead_picks_for_batch(args.batch):
+    for pick in picks:
         rid = pick.get("record_id")
-        if not rid or rid in sent_record_ids:
-            continue  # already covered by the per-send loop above
+        if not rid or rid in covered_ids:
+            continue
         cid = cids_by_name.get(pick.get("campaign_name", ""))
         enrollment = _find_enrollment(attio, rid, cid) if cid else None
         has_enrollment = (enrollment is not None
                          and Attio.value(enrollment, "outcome") != account_state.NEVER_SENT_OUTCOME)
-        email = pick.get("email") or ""
-        on_smartlead = bool(email) and _lead_custom_fields(provider, email) is not None
+        on_smartlead = _in_magnet_campaigns(provider, pick.get("email") or "", magnet_cids)
         extra_entries.append({"has_enrollment": has_enrollment, "on_smartlead": on_smartlead})
     extra = extra_readback_counts(extra_entries)
     all_equal = readback_all_equal(
-        rows, not_pushed=extra["not_pushed"], unpushed=unpushed,
+        rows, not_pushed=extra["not_pushed"], unpushed=unpushed, paused=paused,
         enrolled_not_in_smartlead=extra["enrolled_not_in_smartlead"],
         in_smartlead_not_in_report=extra["in_smartlead_not_in_report"])
+    if extra_entries and not magnet_cids:
+        # No magnet campaign id resolved: the 3 extra counts could not be
+        # checked against Smartlead, so "all equal" is never claimed.
+        print("magnet campaign ids unreadable: the extra counts are unverified", file=sys.stderr)
+        all_equal = False
     print(f"not pushed (rejected or held): {extra['not_pushed']}")
     print(f"unpushed (Never sent): {unpushed}")
     print(f"paused: {paused}")
@@ -4449,6 +4535,75 @@ def selftest() -> list[str]:
         check("_readback_batch: a non-zero extra count still blocks 'all equal' even with no "
              "per-send lead lines at all (F15.15)",
               rc_rb_counts, 1)
+
+    # ---- READBACK reads dispatch's `per_lead.paused` too (wave-2b HIGH 2,
+    # MEDIUM 5). pat: dispatch's per-push read-back paused him (in
+    # `paused`, never in `sends`), enrollment Paused, live in the L2
+    # magnet campaign. rej: a rejected pick (no enrollment) who is a
+    # Smartlead lead only in the LEGACY campaign 4086413.
+    pz_l2 = "sales/Leasing/L2/Manager/11-250/magnet"
+    pz_sv = {"_campaign": pz_l2, "_hook_id": "H90", "_magnet_id": "90", "_config_version": "v1",
+             "_batch": "rb-paused", "subject_1": "leasing at Atrium",
+             "email_1": "Hi Pat,\n\nhook. magnet.\n\nBest,\nLuka", "email_2": "e2",
+             "email_3": "e3"}
+    pz_review = "Subject: leasing at Atrium\n\nHi Pat,\n\nhook. magnet.\n\nBest,\nLuka"
+    with tempfile.TemporaryDirectory() as tmp_pz:
+        with open(os.path.join(tmp_pz, "2026-10-27-rb-paused-dispatch.json"), "w") as f:
+            json.dump({"applied": True, "started": "2026-10-27T00:00:00Z",
+                       "report": {"batch": "rb-paused", "per_lead": {
+                           "sends": [], "paused": [{"email": "pat@acmepm.com",
+                                                    "field": "email_2"}]}}}, f)
+        pz_picks = [{"record_id": "rid-pat", "email": "pat@acmepm.com", "campaign_name": pz_l2},
+                    {"record_id": "rid-rej", "email": "rej@acmepm.com", "campaign_name": pz_l2}]
+        pz_enr = _fixture_enrollment("e-pat", "rid-pat", smartlead_campaign_id="9000002",
+                                     outcome="Paused")
+        pz_attio = _FakeAttio(people=[_fixture_person("rid-pat", "pat@acmepm.com",
+                                                      send_vars=pz_sv, review_email=pz_review)],
+                              enrollments=[pz_enr])
+        pz_provider = _FakeProvider()
+        pz_provider.add_lead("9000002", {"email": "pat@acmepm.com", "custom_variables": {
+            k: pz_sv[k] for k in REQUIRED_VARS}})
+        pz_provider.add_lead("4086413", {"email": "rej@acmepm.com", "custom_variables": {}})
+        pz_real = (_runs_dir, _attio_client, _provider, _campaign_ids, per_lead_picks_for_batch)
+        globals()["_runs_dir"] = lambda: tmp_pz
+        globals()["_attio_client"] = lambda **k: pz_attio
+        globals()["_provider"] = lambda env, **k: pz_provider
+        globals()["_campaign_ids"] = lambda env: {pz_l2: "9000002",
+                                                  "sales/Leasing/L4/C-suite/11-250/slow-listing":
+                                                  "4086413"}
+        globals()["per_lead_picks_for_batch"] = lambda batch, **k: pz_picks
+        try:
+            buf_pz = io.StringIO()
+            with _ctx.redirect_stdout(buf_pz):
+                rc_pz = _readback_batch(argparse.Namespace(batch="rb-paused", env="prod"))
+            out_pz = buf_pz.getvalue()
+            pz_attio.merge("campaign_enrollments", "e-pat", {"outcome": "Active"})
+            buf_pz2 = io.StringIO()
+            with _ctx.redirect_stdout(buf_pz2):
+                rc_pz2 = _readback_batch(argparse.Namespace(batch="rb-paused", env="prod"))
+            out_pz2 = buf_pz2.getvalue()
+        finally:
+            (globals()["_runs_dir"], globals()["_attio_client"], globals()["_provider"],
+             globals()["_campaign_ids"], globals()["per_lead_picks_for_batch"]) = pz_real
+        check("_readback_batch: a lead dispatch's read-back paused prints 'paused · <field>' "
+              "and counts in paused, never as 'in Smartlead, not in any report' (F15.15)",
+              (rc_pz, f"pat@acmepm.com · {pz_l2} · paused · email_2" in out_pz,
+               "paused: 1" in out_pz, "in Smartlead, not in any report: 0" in out_pz,
+               "READBACK rb-paused: NOT all equal" in out_pz),
+              (1, True, True, True, True))
+        check("_readback_batch: after 'unpush --fix --resume' (outcome back to Active, fields "
+              "equal) the paused lead reads back as a normal equal row and the batch is all "
+              "equal again",
+              (rc_pz2, f"pat@acmepm.com · {pz_l2} · keys 4 · subject equal" in out_pz2,
+               "paused: 0" in out_pz2, "in Smartlead, not in any report: 0" in out_pz2,
+               "READBACK rb-paused: all equal" in out_pz2),
+              (0, True, True, True, True))
+        check("_readback_batch: a rejected pick who is a Smartlead lead only in a legacy "
+              "campaign counts 'not pushed', never 'in Smartlead' (the test reads the magnet "
+              "campaigns' leads, not a global GET /leads/?email=)",
+              ("not pushed (rejected or held): 1" in out_pz,
+               "not pushed (rejected or held): 1" in out_pz2),
+              (True, True))
 
     # ---- canary (F22.7): canary_guard (every refusal CONTEXT.md §3.14
     # names), select_canary_donor, then cmd_canary end to end through
