@@ -4876,6 +4876,142 @@ def _selftest_checks() -> list[str]:
               _has_approved_magnet_dispatch({"cid-L2"}, created_at={"cid-L2": "2026-10-01"},
                                             runs_dir=tmp_e2e),
               False)
+    with tempfile.TemporaryDirectory() as tmp_unapplied:
+        with open(os.path.join(tmp_unapplied, "2026-10-27-b1-dispatch.json"), "w") as f:
+            json.dump({"applied": False, "started": "2026-10-27T00:00:00",
+                       "report": {"batch": "b1",
+                                  "per_lead": {"sends": [{"campaign_id": "cid-L2"}]}}}, f)
+        check("_has_approved_magnet_dispatch: an applied:false report never counts, whatever "
+              "its sends list (F26.4 mutation-check target)",
+              _has_approved_magnet_dispatch({"cid-L2"}, created_at={"cid-L2": "2026-10-01"},
+                                            runs_dir=tmp_unapplied),
+              False)
+    with tempfile.TemporaryDirectory() as tmp_before:
+        with open(os.path.join(tmp_before, "2026-09-27-b0-dispatch.json"), "w") as f:
+            json.dump({"applied": True, "started": "2026-09-27T00:00:00Z",
+                       "report": {"batch": "b0",
+                                  "per_lead": {"sends": [{"campaign_id": "cid-L2"}]}}}, f)
+        check("_has_approved_magnet_dispatch: a report that started BEFORE the campaign's "
+              "created_at never counts (F26.4 mutation-check target)",
+              _has_approved_magnet_dispatch({"cid-L2"},
+                                            created_at={"cid-L2": "2026-10-01T00:00:00Z"},
+                                            runs_dir=tmp_before),
+              False)
+
+    # ---- cmd_activate end to end (D7, the one-way door): the real command
+    # with module fakes (provider, campaign ids, READBACK, a tmp runs dir),
+    # so every guard between dry and live fails a NAMED check when it is
+    # switched off: READBACK, the --campaign-id name check, the
+    # after-approval proof, the --apply gate and the provider's dry flag.
+    import dataclasses as _dc_act
+    act_l4 = PROD_CAMPAIGN_NAMES[0]
+    act_legacy = "sales/Leasing/L2/Manager/11-250/slow-listing"
+    act_ids = {name: ("9000001" if name == act_l4 else f"900001{i}")
+               for i, name in enumerate(PROD_CAMPAIGN_NAMES)}
+    act_ids[act_legacy] = "4091651"
+    # The proof: one applied, non-e2e dispatch that sent into the L4 magnet
+    # id after its created_at (2026-10-26). It also sent into the legacy id,
+    # so a broken name check would have real proof to activate it with.
+    act_proof = {"applied": True, "started": "2026-10-27T09:00:00Z",
+                 "report": {"batch": "b9", "per_lead": {"sends": [
+                     {"campaign_id": "9000001"}, {"campaign_id": "4091651"}]}}}
+
+    def _act_provider():
+        prov = _FakeProvider()
+        base = prov._campaigns["9000001"]
+        for name, cid in act_ids.items():
+            if name in PROD_CAMPAIGN_NAMES and cid != "9000001":
+                prov._campaigns[cid] = _dc_act.replace(
+                    base, id=cid, name=name,
+                    raw={"created_at": "2026-10-26T00:00:00Z", "lead_count": 0})
+        prov._campaigns["4091651"] = _dc_act.replace(
+            base, id="4091651", name=act_legacy, status="paused",
+            raw={"created_at": "2026-09-01T00:00:00Z", "lead_count": 5})
+        prov.activated = []
+        real_activate_fn = prov.activate
+
+        def _activate_rec(cid):
+            prov.activated.append(str(cid))
+            real_activate_fn(cid)
+        prov.activate = _activate_rec
+        return prov
+
+    def _act_run(*, apply, readback_rc=0, proof=True, campaign_id=None, batches=("b9",)):
+        prov = _act_provider()
+        calls = {"provider_apply": [], "readback": []}
+
+        def _prov_factory(env, *, apply):
+            calls["provider_apply"].append((env, apply))
+            return prov
+
+        def _fake_readback(ns):
+            calls["readback"].append((ns.batch, ns.env))
+            return readback_rc
+        real_act = (_provider, _campaign_ids, cmd_readback, _runs_dir)
+        buf_act = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp_act:
+            if proof:
+                with open(os.path.join(tmp_act, "2026-10-27-b9-dispatch.json"), "w") as f:
+                    json.dump(act_proof, f)
+            globals()["_provider"] = _prov_factory
+            globals()["_campaign_ids"] = lambda env: dict(act_ids)
+            globals()["cmd_readback"] = _fake_readback
+            globals()["_runs_dir"] = lambda: tmp_act
+            try:
+                with _ctx.redirect_stdout(buf_act), _ctx.redirect_stderr(buf_act):
+                    try:
+                        rc_act = cmd_activate(argparse.Namespace(
+                            env="prod", batch=list(batches), apply=apply,
+                            campaign_id=campaign_id))
+                    except Exception as e:  # a disabled guard fails its NAMED check
+                        rc_act = f"crash: {type(e).__name__}: {e}"
+            finally:
+                (globals()["_provider"], globals()["_campaign_ids"], globals()["cmd_readback"],
+                 globals()["_runs_dir"]) = real_act
+        return rc_act, buf_act.getvalue(), prov, calls
+
+    rc_a, out_a, prov_a, calls_a = _act_run(apply=True)
+    check("cmd_activate --apply: READBACK all equal + an approved magnet dispatch -> starts the "
+          "L4 magnet campaign through a LIVE provider, skips the 3 with 0 leads, exit 0",
+          (rc_a, f"activating {act_l4} (9000001)" in out_a, prov_a.activated,
+           prov_a.campaign("9000001").status, calls_a["provider_apply"], calls_a["readback"],
+           out_a.count("0 leads (Smartlead refuses an empty start)")),
+          (0, True, ["9000001"], "active", [("prod", True)], [("b9", "prod")], 3))
+    rc_b, out_b, prov_b, _ = _act_run(apply=True, readback_rc=1)
+    check("cmd_activate --apply: a READBACK that is not all equal is REFUSED and nothing is "
+          "started (F26.4 mutation-check target)",
+          (rc_b, f"{act_l4}: REFUSED: READBACK not all equal for batch(es) b9" in out_b,
+           prov_b.activated, prov_b.campaign("9000001").status, "activating" in out_b),
+          (2, True, [], "draft", False))
+    rc_c, out_c, prov_c, calls_c = _act_run(apply=False)
+    check("cmd_activate dry: prints 'would activate', builds a DRY provider and starts nothing "
+          "(F26.4 mutation-check target)",
+          (rc_c, f"would activate {act_l4} (9000001)" in out_c, prov_c.activated,
+           prov_c.campaign("9000001").status, calls_c["provider_apply"]),
+          (0, True, [], "draft", [("prod", False)]))
+    rc_d, out_d, prov_d, calls_d = _act_run(apply=True, campaign_id="4091651")
+    check("cmd_activate --campaign-id <a live, non-magnet campaign>: REFUSED before any "
+          "READBACK, nothing started, even with a dispatch that sent into it (F26.4 "
+          "mutation-check target)",
+          (rc_d, "REFUSED: not one of the 4 magnet campaign names" in out_d, prov_d.activated,
+           prov_d.campaign("4091651").status, calls_d["readback"]),
+          (2, True, [], "paused", []))
+    rc_e, out_e, prov_e, _ = _act_run(apply=True, campaign_id="999999999")
+    check("cmd_activate --campaign-id 999999999: the frozen 'REFUSED: campaign 999999999 not "
+          "found', nothing started",
+          (rc_e, "REFUSED: campaign 999999999 not found" in out_e, prov_e.activated),
+          (2, True, []))
+    rc_f, out_f, prov_f, _ = _act_run(apply=True, proof=False)
+    check("cmd_activate --apply: no applied non-e2e dispatch into a magnet id yet -> REFUSED "
+          "(activate only after Luka's first approved magnet dispatch), nothing started "
+          "(F26.4 mutation-check target)",
+          (rc_f, f"{act_l4}: REFUSED: no applied dispatch report" in out_f, prov_f.activated,
+           prov_f.campaign("9000001").status),
+          (2, True, [], "draft"))
+    rc_g, out_g, prov_g, _ = _act_run(apply=True, batches=())
+    check("cmd_activate --apply with no --batch: REFUSED, nothing started",
+          (rc_g, "REFUSED: no batch named; pass --batch" in out_g, prov_g.activated),
+          (2, True, []))
 
     # ---- per_lead_picks_for_batch / classify_extra_readback_entry /
     # extra_readback_counts (F15.10, F15.15): the 3 readback counts wave 1
@@ -5024,6 +5160,22 @@ def _selftest_checks() -> list[str]:
             with _ctx.redirect_stdout(buf_pz2):
                 rc_pz2 = _readback_batch(argparse.Namespace(batch="rb-paused", env="prod"))
             out_pz2 = buf_pz2.getvalue()
+            # The fail-closed backstop: a batch whose one sent lead reads
+            # back equal and whose only other pick (rid-rej) would count as
+            # information-only 'not pushed', but the magnet campaign ids
+            # are unreadable (the Campaigns tab read failed), so the
+            # 'in Smartlead' test could not run: never 'all equal'.
+            with open(os.path.join(tmp_pz, "2026-10-27-rb-ids-dispatch.json"), "w") as f:
+                json.dump({"applied": True, "started": "2026-10-27T01:00:00Z",
+                           "report": {"batch": "rb-ids", "per_lead": {"paused": [], "sends": [
+                               {"email": "pat@acmepm.com", "campaign": pz_l2,
+                                "campaign_id": "9000002", "record_id": "rid-pat",
+                                "subject_1": pz_sv["subject_1"]}]}}}, f)
+            globals()["_campaign_ids"] = lambda env: {}
+            buf_ids = io.StringIO()
+            with _ctx.redirect_stdout(buf_ids), _ctx.redirect_stderr(buf_ids):
+                rc_ids = _readback_batch(argparse.Namespace(batch="rb-ids", env="prod"))
+            out_ids = buf_ids.getvalue()
         finally:
             (globals()["_runs_dir"], globals()["_attio_client"], globals()["_provider"],
              globals()["_campaign_ids"], globals()["per_lead_picks_for_batch"]) = pz_real
@@ -5040,6 +5192,13 @@ def _selftest_checks() -> list[str]:
                "paused: 0" in out_pz2, "in Smartlead, not in any report: 0" in out_pz2,
                "READBACK rb-paused: all equal" in out_pz2),
               (0, True, True, True, True))
+        check("_readback_batch: magnet campaign ids unreadable -> the extra counts are "
+              "unverified and the batch is NEVER 'all equal', even with every sent lead equal "
+              "(fail closed)",
+              (rc_ids, f"pat@acmepm.com · {pz_l2} · keys 4 · subject equal" in out_ids,
+               "magnet campaign ids unreadable: the extra counts are unverified" in out_ids,
+               "READBACK rb-ids: NOT all equal" in out_ids),
+              (1, True, True, True))
         check("_readback_batch: a rejected pick who is a Smartlead lead only in a legacy "
               "campaign counts 'not pushed', never 'in Smartlead' (the test reads the magnet "
               "campaigns' leads, not a global GET /leads/?email=)",
@@ -5526,6 +5685,28 @@ def _selftest_checks() -> list[str]:
     check("_create_canary_person: refuses a +e2e-d seed address before any Attio call",
           bool(seed_refused) and "seeds are never Attio people" in seed_refused, True)
 
+    # The command-level guard, ahead of the one in _create_canary_person: a
+    # plan whose canary address came out as a +e2e-d seed is refused
+    # before an Attio client is even built, --apply or not.
+    real_canary_addr_ep = exercise_canary_address
+    ep_seed_attio_calls: list = []
+    globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(full_s1_pairs)
+    globals()["exercise_canary_address"] = exercise_seed_address
+    globals()["_attio_client"] = lambda **k: (ep_seed_attio_calls.append(k), _FakeAttio())[1]
+    try:
+        buf_eps = io.StringIO()
+        with _ctx.redirect_stdout(buf_eps), _ctx.redirect_stderr(buf_eps):
+            rc_eps = _ep_cmd(True)
+        out_eps = buf_eps.getvalue()
+    finally:
+        globals()["_load_outreach_copy_config"] = real_load_cfg_ep
+        globals()["_attio_client"] = real_attio_client_ep
+        globals()["exercise_canary_address"] = real_canary_addr_ep
+    check("cmd_exercise_plan --apply: a canary address that is a +e2e-d seed is REFUSED "
+          "before any Attio client is built (F22.13: seeds are never Attio people)",
+          (rc_eps, "REFUSED: lukaeric+e2e-d1-" in out_eps, ep_seed_attio_calls),
+          (2, True, []))
+
     globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise([])
     try:
         buf_ep2 = io.StringIO()
@@ -5562,7 +5743,7 @@ def _selftest_checks() -> list[str]:
           [p["pin_pair"] for p in picks_ep], ["H90x90", "H91x91"])
     check("exercise_plan_picks: the real final-plan pick shape: channel Email, use_case "
           "magnet, campaign_row the INT row index",
-          [(p["channel"], p["use_case"], p["campaign_row"]) for p in picks_ep],
+          [(p.get("channel"), p.get("use_case"), p.get("campaign_row")) for p in picks_ep],
           [("Email", "magnet", 40), ("Email", "magnet", 41)])
     check("exercise_plan_picks: a pair with no canary person yet still gets a pick, never "
          "silently dropped",
