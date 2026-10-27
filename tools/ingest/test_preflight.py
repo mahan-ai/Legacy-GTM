@@ -1466,6 +1466,27 @@ def test_placeholder_copy_fails_the_campaign() -> None:
           any("COPY PENDING" in f for f in out["failures"]), True)
 
 
+def test_per_lead_copy_flag() -> None:
+    """DS-5: `judge_campaign` marks a campaign whose copy carries the
+    per-lead variables ({{subject_1}}/{{email_1}}/...) `per_lead_copy`; any
+    other copy, and every LinkedIn campaign, is not."""
+    from .preflight import judge_campaign
+
+    def camp(cid, name, subject, body):
+        return {"id": cid, "name": name, "status": 1, "text_only": True,
+                "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.com"],
+                "sequences": [{"steps": [{"type": "email", "delay": 3, "variants": [
+                    {"subject": subject, "body": body}]}]}]}
+    out = judge_campaign("c-mag", camp("c-mag", "sales/Leasing/L4/C-suite/11-250/magnet",
+                                       "{{subject_1}}", "{{email_1}}"), None)
+    check("per-lead copy: per_lead_copy True", out["per_lead_copy"], True)
+    out = judge_campaign("c-pod", camp("c-pod", "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+                                       "a thought", "Hi {{firstName}}, {{outreach_hook}}"), None)
+    check("hook copy: per_lead_copy False", out["per_lead_copy"], False)
+    check("a missing campaign: per_lead_copy False", judge_campaign("c-none", None, None)["per_lead_copy"],
+          False)
+
+
 def test_draft_campaign_flagged_not_failed() -> None:
     """A campaign cloned by campaign_reconcile is born Draft (status 0) and
     Instantly refuses to activate a campaign with no leads assigned — so the
@@ -2166,6 +2187,7 @@ def test_canary_records_pass_qualify_and_are_sendable() -> None:
 
 
 TESTS = (
+    test_per_lead_copy_flag,
     test_canary_exemption_is_narrow,
     test_canary_records_pass_qualify_and_are_sendable,
     test_fetch_accounts_skips_warmup_stats_and_survives_network_errors,
