@@ -153,6 +153,7 @@ T1.11	DS1	repeat	-	echo "FAIL: hook_id missing"; exit 1	\b(pass|ok|passed)\b
 T1.12	DS1	repeat	-	echo "1 ok but exiting nonzero"; exit 1	\b(pass|ok|passed)\b
 T1.13	DS1	repeat	-	echo "1 ok"; exit 0	\b(pass|ok|passed)\b
 T1.14	DS1	withdrawn	-	-	-
+T1.15	DS1	repeat	-	echo '"hello"'	"hello"
 TSV
 
 cat > "$CRIT/evidence/T1.1.txt" <<'EOF'
@@ -196,7 +197,7 @@ cat > "$CRIT/evidence/vars.env" <<'EOF'
 MYVAR=zzz42
 EOF
 
-for c in T1.6 T1.7 T1.8 T1.9 T1.10 T1.11 T1.12 T1.13; do
+for c in T1.6 T1.7 T1.8 T1.9 T1.10 T1.11 T1.12 T1.13 T1.15; do
   cat > "$CRIT/evidence/$c.txt" <<EOF
 VERIFY $c · verifier test-agent (not worker W0) · at 2026-01-01T00:10:00Z
 cmd: (scratch fixture row)
@@ -258,11 +259,23 @@ echo "$OUT" | grep -qE '^PASS T1\.13 ok$' \
 echo "$OUT" | grep -q 'T1\.14' \
   && fail "T1.14 (withdrawn) must never appear in the output"
 
+# T1.15's expect field starts with a literal '"' (mirrors F21.3's real
+# expect). read_tsv's csv.QUOTE_NONE must keep that leading quote verbatim;
+# default csv quoting treats a field starting with '"' as the start of a
+# quoted field and silently eats that quote (and the next bare '"'), which
+# would still match 'hello' inside the real "hello" output -- a looser,
+# wrong match that a plain PASS/FAIL check can't tell apart from the fix.
+# Asserting the matched key keeps its quotes is what actually catches the
+# regression: reverting to default quoting prints 'PASS T1.15 hello'
+# (quotes gone), not 'PASS T1.15 "hello"'.
+echo "$OUT" | grep -qE '^PASS T1\.15 "hello"$' \
+  || fail "T1.15 (expect starting with a literal '\"', read_tsv QUOTE_NONE fix) did not read PASS with the leading quote intact"
+
 echo "$OUT" | grep -qE '^deploy-drift PASS' \
   || fail "deploy-drift (normal path, local fixture) was not PASS"
 
-echo "$OUT" | grep -qE 'PASS 5 .* FAIL 5 .* GATED 1 .* WAITING 1 .* RECORDED 1' \
-  || fail "summary line did not read PASS 5 / FAIL 5 / GATED 1 / WAITING 1 / RECORDED 1 (T1.14 withdrawn must not be counted)"
+echo "$OUT" | grep -qE 'PASS 6 .* FAIL 5 .* GATED 1 .* WAITING 1 .* RECORDED 1' \
+  || fail "summary line did not read PASS 6 / FAIL 5 / GATED 1 / WAITING 1 / RECORDED 1 (T1.14 withdrawn must not be counted)"
 
 n=$(echo "$OUT" | grep -c -E -- "$P" || true)
 [ "$n" = "0" ] || fail "digest.py's own output carries a forbidden string"
