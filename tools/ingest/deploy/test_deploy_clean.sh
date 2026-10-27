@@ -1,0 +1,484 @@
+#!/usr/bin/env bash
+#
+# deploy-clean.sh's own guards and the mutations it must catch (F21.7,
+# F21.9, F21.10, F21.12, F21.13). Fake `aws` on PATH throughout; never a
+# real AWS call. Real `git`, `zip`/`unzip`, `openssl` and `python3` run
+# against a disposable scratch repo this script builds in $TMPDIR — never
+# this checkout, never a remote.
+#
+#   bash tools/ingest/deploy/test_deploy_clean.sh
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+FAILURES=0
+
+check() {  # label pass(0)/fail(1)
+  if [ "$2" = 0 ]; then
+    echo "  PASS  $1"
+  else
+    echo "  FAIL  $1"
+    FAILURES=$((FAILURES + 1))
+  fi
+}
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"; git worktree prune >/dev/null 2>&1 || true' EXIT
+FAKES="$WORK/fakes"
+mkdir -p "$FAKES"
+
+# ── the fake aws: a tiny stateful Lambda simulator (Python, one state file
+# per test, path in FAKE_AWS_STATE) ─────────────────────────────────────────
+cat > "$FAKES/aws" <<'PYEOF'
+#!/usr/bin/env python3
+import base64, hashlib, json, os, sys
+
+STATE_PATH = os.environ["FAKE_AWS_STATE"]
+LOG_PATH = os.environ.get("FAKE_AWS_LOG")
+
+
+def load():
+    try:
+        with open(STATE_PATH) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"functions": {}}
+
+
+def save(state):
+    with open(STATE_PATH, "w") as f:
+        json.dump(state, f)
+
+
+def get_path(obj, dotted):
+    cur = obj
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return None
+        cur = cur[part]
+    return cur
+
+
+def opt(args, name):
+    return args[args.index(name) + 1] if name in args else None
+
+
+def main():
+    args = sys.argv[1:]
+    if LOG_PATH:
+        with open(LOG_PATH, "a") as f:
+            f.write(" ".join(args) + "\n")
+    state = load()
+    service = args[0] if args else ""
+    op = args[1] if len(args) > 1 else ""
+    query = opt(args, "--query")
+    output = opt(args, "--output") or "json"
+    fn = opt(args, "--function-name")
+
+    def emit(value):
+        if output == "text":
+            print("None" if value is None else (value if isinstance(value, str) else json.dumps(value)))
+        else:
+            print(json.dumps(value))
+
+    if service == "sts" and op == "get-caller-identity":
+        emit(os.environ.get("FAKE_ACCOUNT_ID", "111111111111")); return 0
+    if service == "s3api" and op == "head-bucket":
+        return 0
+    if service == "s3api":
+        return 0
+    if service == "s3" and op == "cp":
+        src, dst = args[2], args[3]
+        if not src.startswith("s3://") and not dst.startswith("s3://"):
+            import shutil
+            shutil.copyfile(src, dst)
+        return 0
+    if service == "iam":
+        if op in ("get-role", "get-user"):
+            return 1  # "not found" -> the real scripts create it
+        if op == "list-access-keys":
+            emit([]); return 0
+        if op == "create-access-key":
+            emit({"AccessKey": {"AccessKeyId": "AKIAFAKE", "SecretAccessKey": "fakefakefake"}}); return 0
+        return 0
+    if service == "events":
+        if op == "describe-rule":
+            emit("arn:aws:events:us-east-1:111111111111:rule/fake"); return 0
+        return 0
+    if service == "logs":
+        return 0
+    if service != "lambda":
+        return 0
+
+    functions = state.setdefault("functions", {})
+    if op == "get-function-configuration" or op == "get-function":
+        rec = functions.get(fn)
+        if rec is None:
+            emit(None if output == "text" else {}); return 0
+        root = {"Configuration": rec} if op == "get-function" else rec
+        if op == "get-function":
+            root["Code"] = {"Location": rec.get("CodeLocation")}
+        value = get_path(root, query) if query else root
+        emit(value); return 0
+    if op == "create-function":
+        env_file = opt(args, "--environment")
+        env = {}
+        if env_file and env_file.startswith("file://"):
+            with open(env_file[len("file://"):]) as f:
+                env = json.load(f).get("Variables", {})
+        functions[fn] = {"Environment": {"Variables": env}, "CodeSha256": "", "CodeLocation": None}
+        save(state); return 0
+    if op == "update-function-configuration":
+        env_file = opt(args, "--environment")
+        env = {}
+        if env_file and env_file.startswith("file://"):
+            with open(env_file[len("file://"):]) as f:
+                env = json.load(f).get("Variables", {})
+        rec = functions.setdefault(fn, {"Environment": {"Variables": {}}, "CodeSha256": "", "CodeLocation": None})
+        rec["Environment"] = {"Variables": env}  # a real update REPLACES the whole map
+        save(state); return 0
+    if op == "update-function-code":
+        fail_for = set(filter(None, os.environ.get("FAKE_FAIL_UPDATE_CODE_FOR", "").split(",")))
+        if fn in fail_for:
+            sys.stderr.write(f"fake aws: simulated failure updating {fn}\n"); return 1
+        zip_arg = opt(args, "--zip-file") or ""
+        zip_path = zip_arg[len("fileb://"):] if zip_arg.startswith("fileb://") else zip_arg
+        with open(zip_path, "rb") as f:
+            digest = base64.b64encode(hashlib.sha256(f.read()).digest()).decode()
+        corrupt_for = set(filter(None, os.environ.get("FAKE_CORRUPT_SHA256_FOR", "").split(",")))
+        rec = functions.setdefault(fn, {"Environment": {"Variables": {}}, "CodeSha256": "", "CodeLocation": None})
+        rec["CodeSha256"] = ("corrupt-" + digest[:8]) if fn in corrupt_for else digest
+        rec["CodeLocation"] = "file://" + os.path.abspath(zip_path) + ".saved"
+        import shutil
+        shutil.copyfile(zip_path, zip_path + ".saved")
+        save(state); return 0
+    if op == "wait":
+        return 0
+    if op in ("put-function-event-invoke-config", "add-permission", "create-function-url-config",
+              "put-targets", "put-rule"):
+        return 0
+    if op == "get-function-url-config":
+        emit("https://fake.lambda-url.us-east-1.on.aws/"); return 0
+    return 0
+
+
+sys.exit(main() or 0)
+PYEOF
+chmod +x "$FAKES/aws"
+
+cat > "$FAKES/curl" <<'EOF'
+#!/usr/bin/env bash
+# Only the one shape deploy-clean.sh uses: curl -sf -o OUT file://SRC
+out=""; src=""
+args=("$@")
+for i in "${!args[@]}"; do
+  if [ "${args[$i]}" = "-o" ]; then out="${args[$((i + 1))]}"; fi
+done
+src="${args[-1]}"
+case "$src" in
+  file://*) cp "${src#file://}" "$out" ;;
+  *) exit 1 ;;
+esac
+EOF
+chmod +x "$FAKES/curl"
+
+export PATH="$FAKES:$PATH"
+
+# ── the scratch repo: two commits. "prod0" is a historical stand-in (no
+# GTM_COMMIT/MAGNET_REPLY, no call_prep.py, a hard-coded /tmp zip, like
+# today's real deploy scripts before this loop); "new" carries this loop's
+# real deploy.sh/deploy-clean.sh plus minimal stand-ins for everything they
+# cp or import, so the real scripts run unmodified against a tiny tree. ────
+REPO="$WORK/repo"
+mkdir -p "$REPO"
+git -C "$WORK" init -q --bare origin.git
+git init -q -b main "$REPO"  # pin the initial branch name regardless of this
+                              # machine's init.defaultBranch: every commit
+                              # below lands on "main" from the first one
+git -C "$REPO" config user.email test@example.com
+git -C "$REPO" config user.name test
+git -C "$REPO" remote add origin "$WORK/origin.git"
+
+write_common_stubs() {  # into $1 (a tree root)
+  local r="$1"
+  mkdir -p "$r/tools/ingest/deploy" "$r/tools/finder" "$r/tools/research" "$r/tools/linkedin" \
+    "$r/context/reply-agent" "$r/loops/sales-hook-magnet/evidence/BASE-0"
+  : > "$r/tools/__init__.py"
+  cat > "$r/tools/ingest/__init__.py" <<'EOF'
+EOF
+  cat > "$r/tools/ingest/reply_agent.py" <<'EOF'
+# stand-in for the import smoke test
+EOF
+  cat > "$r/tools/ingest/events.py" <<'EOF'
+EOF
+  cat > "$r/tools/ingest/deploy/lambda_handler.py" <<'EOF'
+def handler(event, context):
+    return {"ok": True}
+EOF
+  cat > "$r/tools/ingest/deploy/reply_handler.py" <<'EOF'
+def handler(event, context):
+    return {"ok": True}
+EOF
+  cat > "$r/tools/observe.py" <<'EOF'
+def run(main, *, tool=""):
+    return main()
+EOF
+  : > "$r/tools/finder/__init__.py"
+  for f in apify budget models pulls treg; do : > "$r/tools/finder/$f.py"; done
+  echo '{}' > "$r/tools/finder/config.json"
+  : > "$r/tools/research/__init__.py"
+  : > "$r/tools/research/exa.py"
+  : > "$r/tools/linkedin/__init__.py"
+  : > "$r/tools/linkedin/timezones.py"
+  echo '{"calendars": {"sales": {"team": "x", "event": "y", "link": "https://cal.com/x"}}}' \
+    > "$r/context/reply-agent/assets.json"
+  cat > "$r/.env" <<'EOF'
+ATTIO_API_KEY=test-key
+APP_PASSWORD=test-pw
+FAST_REPLY=off
+OPENROUTER_API_KEY=test
+SMARTLEAD_API_KEY=test
+SLACK_BOT_TOKEN=test
+SLACK_ALERTS_CHANNEL=Ctest
+EOF
+}
+
+write_common_stubs "$REPO"
+git -C "$REPO" add -A >/dev/null
+git -C "$REPO" commit -q -m "prod0: historical tree, no call_prep, no GTM_COMMIT" --allow-empty
+
+# prod0's own (old-style) deploy scripts: ignore GTM_COMMIT/MAGNET_REPLY,
+# always set REPLY_AUTOSEND=on, hard-code /tmp/gtm-ingest.zip.
+cat > "$REPO/tools/ingest/deploy/deploy.sh" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+cd "$ROOT"
+rm -f /tmp/gtm-ingest.zip
+mkdir -p /tmp/gtm-ingest-src && echo prod0 > /tmp/gtm-ingest-src/marker.txt
+(cd /tmp/gtm-ingest-src && zip -qr /tmp/gtm-ingest.zip .)
+for fn in gtm-ingest gtm-reply-agent; do
+  ENVFILE=$(mktemp)
+  printf '{"Variables": {"REPLY_AUTOSEND": "on"}}' > "$ENVFILE"
+  aws lambda create-function --function-name "$fn" --environment "file://$ENVFILE" >/dev/null
+  aws lambda update-function-code --function-name "$fn" --zip-file fileb:///tmp/gtm-ingest.zip >/dev/null
+  rm -f "$ENVFILE"
+done
+EOF
+cat > "$REPO/tools/ingest/deploy/deploy-dev.sh" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+cd "$ROOT"
+rm -f /tmp/gtm-ingest.zip
+mkdir -p /tmp/gtm-ingest-src && echo prod0-dev > /tmp/gtm-ingest-src/marker.txt
+(cd /tmp/gtm-ingest-src && zip -qr /tmp/gtm-ingest.zip .)
+for fn in gtm-ingest-dev gtm-reply-agent-dev; do
+  ENVFILE=$(mktemp)
+  printf '{"Variables": {"REPLY_AUTOSEND": "on"}}' > "$ENVFILE"
+  aws lambda create-function --function-name "$fn" --environment "file://$ENVFILE" >/dev/null
+  aws lambda update-function-code --function-name "$fn" --zip-file fileb:///tmp/gtm-ingest.zip >/dev/null
+  rm -f "$ENVFILE"
+done
+EOF
+git -C "$REPO" add -A >/dev/null
+git -C "$REPO" commit -q -m "prod0: old-style deploy scripts"
+PROD0_SHA="$(git -C "$REPO" rev-parse HEAD)"
+
+# "new": this loop's real deploy.sh / deploy-clean.sh, plus call_prep.py.
+cp "$ROOT/tools/ingest/deploy/deploy.sh" "$REPO/tools/ingest/deploy/deploy.sh"
+cp "$ROOT/tools/ingest/deploy/deploy-dev.sh" "$REPO/tools/ingest/deploy/deploy-dev.sh"
+cp "$ROOT/tools/ingest/deploy/deploy-clean.sh" "$REPO/tools/ingest/deploy/deploy-clean.sh"
+echo "CALL_PREP stand-in" > "$REPO/tools/ingest/call_prep.py"
+echo "$PROD0_SHA" > "$REPO/loops/sales-hook-magnet/evidence/BASE-0/prod-0-sha.txt"
+git -C "$REPO" add -A >/dev/null
+git -C "$REPO" commit -q -m "new: this loop's deploy-clean.sh, deploy.sh, call_prep.py"
+NEW_SHA="$(git -C "$REPO" rev-parse HEAD)"
+git -C "$REPO" push -q origin HEAD:main
+# $REPO was `git init -b main`, so every commit above already landed on
+# local branch main; no separate `branch -f` is needed (and `-f` on the
+# currently checked-out branch is refused by git as "used by worktree").
+
+DEPLOY_CLEAN="$REPO/tools/ingest/deploy/deploy-clean.sh"
+
+run() {  # out_file state_file -- the rest is the command
+  local out="$1" state="$2"; shift 2
+  FAKE_AWS_STATE="$state" FAKE_AWS_LOG="$state.log" "$@" > "$out" 2>&1
+}
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: the prod gate (origin/main ancestry)"
+OUT="$(mktemp)"; STATE="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa prod --dry )
+RC=$?
+check "a sha not on origin/main is refused, non-zero" \
+  $([ $RC -ne 0 ] && grep -q 'is not on origin/main' "$OUT" && echo 0 || echo 1)
+echo "...a worker-branch sha (never pushed to origin/main at all)"
+WORKER_SHA="$(git -C "$REPO" commit-tree -m x "$(git -C "$REPO" write-tree)" -p "$NEW_SHA" 2>/dev/null)"
+OUT="$(mktemp)"; STATE="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$WORKER_SHA" prod --dry )
+RC=$?
+check "refused, non-zero, and no aws call" \
+  $([ $RC -ne 0 ] && grep -q 'is not on origin/main' "$OUT" && [ ! -s "$STATE.log" ] && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: --rollback accepts only the prod-0 sha"
+OUT="$(mktemp)"; STATE="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" prod --rollback --dry )
+RC=$?
+check "the 'new' sha is refused under --rollback" \
+  $([ $RC -ne 0 ] && grep -q 'only accepts the prod-0 sha' "$OUT" && echo 0 || echo 1)
+OUT="$(mktemp)"; STATE="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$PROD0_SHA" prod --rollback --dry )
+RC=$?
+check "the real prod-0 sha is accepted (reaches the dry exit, not that refusal)" \
+  $([ $RC -eq 0 ] && ! grep -q 'only accepts the prod-0 sha' "$OUT" && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: the dev-ran gate, per function"
+STATE="$(mktemp)"
+FAKE_AWS_STATE="$STATE" FAKE_AWS_LOG=/dev/null python3 - "$NEW_SHA" <<'PYEOF'
+import json, os, sys
+sha = sys.argv[1]
+state = {"functions": {
+    "gtm-ingest-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+    "gtm-reply-agent-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+}}
+json.dump(state, open(os.environ["FAKE_AWS_STATE"], "w"))
+PYEOF
+OUT="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" prod --dry )
+RC=$?
+check "both dev functions already run the sha: both print ': ok', no refusal" \
+  $([ $RC -eq 0 ] && grep -q 'gtm-ingest-dev runs .*: ok' "$OUT" \
+    && grep -q 'gtm-reply-agent-dev runs .*: ok' "$OUT" && echo 0 || echo 1)
+
+STATE2="$(mktemp)"
+FAKE_AWS_STATE="$STATE2" FAKE_AWS_LOG=/dev/null python3 - "$NEW_SHA" "$PROD0_SHA" <<'PYEOF'
+import json, os, sys
+sha, other = sys.argv[1], sys.argv[2]
+state = {"functions": {
+    "gtm-ingest-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+    "gtm-reply-agent-dev": {"Environment": {"Variables": {"GTM_COMMIT": other}}, "CodeSha256": "x"},
+}}
+json.dump(state, open(os.environ["FAKE_AWS_STATE"], "w"))
+PYEOF
+OUT="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE2" bash "$DEPLOY_CLEAN" "$NEW_SHA" prod --dry )
+RC=$?
+check "gtm-reply-agent-dev is on a different, actually-differing shipped tree: refused" \
+  $([ $RC -ne 0 ] && grep -q 'REFUSED: .* has not run in dev (gtm-reply-agent-dev runs' "$OUT" && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: switches survive (F21.10)"
+STATE="$(mktemp)"
+FAKE_AWS_STATE="$STATE" FAKE_AWS_LOG=/dev/null python3 - <<'PYEOF'
+import json, os
+state = {"functions": {"gtm-reply-agent-dev": {"Environment": {"Variables": {"MAGNET_REPLY": "off"}}, "CodeSha256": ""}}}
+json.dump(state, open(os.environ["FAKE_AWS_STATE"], "w"))
+PYEOF
+OUT="$(mktemp)"
+( cd "$REPO" && unset MAGNET_REPLY; run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry )
+check "off, not set on the command line: kept off, no refusal" \
+  $(grep -q 'MAGNET_REPLY off (kept: live value)' "$OUT" && echo 0 || echo 1)
+OUT="$(mktemp)"
+( cd "$REPO" && export MAGNET_REPLY=on
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry
+  rc=$?; unset MAGNET_REPLY; exit $rc )
+RC=$?
+check "off live, asked to turn on without --switch-on: refused" \
+  $([ $RC -ne 0 ] && grep -q 'MAGNET_REPLY is off live: pass --switch-on to turn it on' "$OUT" && echo 0 || echo 1)
+OUT="$(mktemp)"
+( cd "$REPO" && export MAGNET_REPLY=on
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry --switch-on
+  rc=$?; unset MAGNET_REPLY; exit $rc )
+RC=$?
+check "...with --switch-on: allowed" \
+  $([ $RC -eq 0 ] && grep -q 'MAGNET_REPLY on (set on the command line)' "$OUT" && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: the dev rollback rehearsal end to end (F21.9, F21.13)"
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+rm -f /tmp/gtm-ingest.zip /tmp/gtm-ingest-src/*
+( cd "$REPO" && export REPLY_AUTOSEND=off
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$PROD0_SHA" dev --rollback
+  rc=$?; unset REPLY_AUTOSEND; exit $rc )
+RC=$?
+check "exits 0" $([ $RC -eq 0 ] && echo 0 || echo 1)
+check "forces MAGNET_REPLY off and never prints a secret value" \
+  $(grep -q 'MAGNET_REPLY off (forced: --rollback)' "$OUT" \
+    && grep -q 'merged into both functions'"'"' env (values not printed)' "$OUT" && echo 0 || echo 1)
+GOT_INGEST="$(FAKE_AWS_STATE="$STATE" python3 -c '
+import json, os
+s = json.load(open(os.environ["FAKE_AWS_STATE"]))
+v = s["functions"]["gtm-ingest-dev"]["Environment"]["Variables"]
+print(v.get("GTM_COMMIT"), v.get("MAGNET_REPLY"), v.get("REPLY_AUTOSEND"))')"
+check "gtm-ingest-dev ends with GTM_COMMIT=<prod-0 sha>, MAGNET_REPLY=off, REPLY_AUTOSEND=off (the caller's)" \
+  $([ "$GOT_INGEST" = "$PROD0_SHA off off" ] && echo 0 || echo 1)
+check "both functions' CodeSha256 agree (one zip shipped to both) and the post-check passed" \
+  $(grep -q 'CodeSha256' "$OUT" && ! grep -q 'MISMATCH' "$OUT" && echo 0 || echo 1)
+
+echo "...a later forward dev deploy keeps MAGNET_REPLY off (the rollback's live value)"
+OUT="$(mktemp)"
+( cd "$REPO" && unset MAGNET_REPLY; run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry )
+check "kept off with no --switch-on" \
+  $(grep -q 'MAGNET_REPLY off (kept: live value)' "$OUT" && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: a half-done deploy is caught (F21.12)"
+# deploy-dev.sh updates gtm-ingest-dev, THEN gtm-reply-agent-dev (deploy.sh's
+# own prod order is reply-agent then gtm-ingest; either way, the second of
+# the two sequential updates failing must be caught the same way).
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && export FAKE_FAIL_UPDATE_CODE_FOR=gtm-reply-agent-dev
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev
+  rc=$?; unset FAKE_FAIL_UPDATE_CODE_FOR; exit $rc )
+RC=$?
+check "the second function's update fails after the first's succeeded: exit non-zero" \
+  $([ $RC -ne 0 ] && echo 0 || echo 1)
+check "prints a re-run command and a rollback command" \
+  $(grep -q '^re-run:' "$OUT" && grep -q '^rollback:' "$OUT" && echo 0 || echo 1)
+
+echo "...a corrupted CodeSha256 on one function fails the post-check"
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && export FAKE_CORRUPT_SHA256_FOR=gtm-reply-agent-dev
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev
+  rc=$?; unset FAKE_CORRUPT_SHA256_FOR; exit $rc )
+RC=$?
+check "exits non-zero, refuses on a CodeSha256 mismatch between the two functions" \
+  $([ $RC -ne 0 ] && grep -qi 'different CodeSha256' "$OUT" && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean / deploy.sh: a stale /tmp/gtm-ingest.zip never reaches the uploaded zip (F21.13)"
+rm -rf /tmp/gtm-ingest-src; mkdir -p /tmp/gtm-ingest-src
+echo marker > /tmp/gtm-ingest-src/STALE_MARKER.txt
+rm -f /tmp/gtm-ingest.zip
+(cd /tmp/gtm-ingest-src && zip -qr /tmp/gtm-ingest.zip STALE_MARKER.txt)
+STALE_HASH_BEFORE="$(openssl dgst -sha256 /tmp/gtm-ingest.zip | awk '{print $NF}')"
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && git checkout -q "$NEW_SHA" -- . 2>/dev/null
+  run "$OUT" "$STATE" env GTM_COMMIT="$NEW_SHA" bash tools/ingest/deploy/deploy.sh )
+UPLOADED_PATH="$(grep -o -- '--zip-file [^ ]*' "$STATE.log" | tail -1 | cut -d' ' -f2 | sed 's#^fileb://##')"
+check "the uploaded zip is NOT the stale fixed path" \
+  $([ -n "$UPLOADED_PATH" ] && [ "$UPLOADED_PATH" != "/tmp/gtm-ingest.zip" ] && echo 0 || echo 1)
+check "the uploaded zip never carries the stale marker" \
+  $(unzip -l "$UPLOADED_PATH" 2>/dev/null | grep -q STALE_MARKER && echo 1 || echo 0)
+STALE_HASH_AFTER="$(openssl dgst -sha256 /tmp/gtm-ingest.zip 2>/dev/null | awk '{print $NF}')"
+check "the stale /tmp/gtm-ingest.zip itself is untouched" \
+  $([ "$STALE_HASH_BEFORE" = "$STALE_HASH_AFTER" ] && echo 0 || echo 1)
+check "a failed deploy leaves no zip behind (the EXIT trap): the private zip is gone once the process exits" \
+  $([ -n "$UPLOADED_PATH" ] && [ ! -e "$UPLOADED_PATH" ] && echo 0 || echo 1)
+
+rm -f /tmp/gtm-ingest.zip; rm -rf /tmp/gtm-ingest-src
+
+echo
+if [ "$FAILURES" = 0 ]; then
+  echo "deploy-clean: all checks passed"
+  exit 0
+else
+  echo "deploy-clean: $FAILURES failing check(s)"
+  exit 1
+fi
