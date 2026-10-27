@@ -1765,6 +1765,69 @@ def selftest() -> list[str]:
                                  "window 10:00-18:00 America/Detroit")),
           True)
 
+    # ---- dev_campaign_configs, _campaign_ids(env), _activate_dev
+    dev_configs = dev_campaign_configs("dev-sender@naironapp.com")
+    check("dev_campaign_configs: all 4 dev-e2e names are built",
+          set(dev_configs), set(DEV_CAMPAIGN_NAMES))
+    check("dev_campaign_configs: the 3-step magnet/unpush-check/readback-check twins "
+          "use PROBE-0's [0, 0, 0] delays, never [3, 5, 0]",
+          all(tuple(s.delay_after_days for s in dev_configs[n]["steps"]) == (0, 0, 0)
+             for n in (DEV_MAGNET_CAMPAIGN, DEV_UNPUSH_CHECK_CAMPAIGN, DEV_READBACK_CHECK_CAMPAIGN)),
+          True)
+    check("dev_campaign_configs: render-check is its own one-step, combined-body twin",
+          (len(dev_configs[DEV_RENDER_CHECK_CAMPAIGN]["steps"]),
+           "{{email_1}}" in dev_configs[DEV_RENDER_CHECK_CAMPAIGN]["steps"][0].variants[0].body
+           and "{{email_2}}" in dev_configs[DEV_RENDER_CHECK_CAMPAIGN]["steps"][0].variants[0].body
+           and "{{email_3}}" in dev_configs[DEV_RENDER_CHECK_CAMPAIGN]["steps"][0].variants[0].body),
+          (1, True))
+
+    old_env = dict(os.environ)
+    try:
+        os.environ.pop("SALES_DEV_CAMPAIGNS_JSON", None)
+        check("_campaign_ids('dev') with no env var exported: empty, never a sheet read",
+              _campaign_ids("dev"), {})
+        os.environ["SALES_DEV_CAMPAIGNS_JSON"] = json.dumps(
+            {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
+        check("_campaign_ids('dev') reads SALES_DEV_CAMPAIGNS_JSON, never the prod sheet",
+              _campaign_ids("dev"),
+              {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
+        os.environ["SALES_DEV_CAMPAIGNS_JSON"] = "not json"
+        check("_campaign_ids('dev') with unparseable JSON in the env var: empty, never a crash",
+              _campaign_ids("dev"), {})
+    finally:
+        os.environ.clear()
+        os.environ.update(old_env)
+
+    dev_provider = _FakeProvider()
+    import dataclasses as _dc
+    dev_provider._campaigns["9000001"] = _dc.replace(dev_provider._campaigns["9000001"],
+                                                      name=DEV_MAGNET_CAMPAIGN, status="draft")
+    dev_provider._campaigns["9000002"] = _dc.replace(dev_provider._campaigns["9000001"],
+                                                      id="9000002", name=DEV_UNPUSH_CHECK_CAMPAIGN,
+                                                      status="draft")
+    dev_provider._campaigns["9000003"] = _dc.replace(dev_provider._campaigns["9000001"],
+                                                      id="9000003", name=DEV_READBACK_CHECK_CAMPAIGN,
+                                                      status="draft")
+    real_provider3, real_campaign_ids3 = _provider, _campaign_ids
+    globals()["_provider"] = lambda env, **k: dev_provider
+    globals()["_campaign_ids"] = lambda env: ({DEV_MAGNET_CAMPAIGN: "9000001",
+                                               DEV_UNPUSH_CHECK_CAMPAIGN: "9000002",
+                                               DEV_READBACK_CHECK_CAMPAIGN: "9000003"}
+                                              if env == "dev" else {})  # render-check: no id yet, on purpose
+    try:
+        rc_ad = _activate_dev(argparse.Namespace(apply=True))
+        check("_activate_dev: activates magnet and readback-check...",
+              (dev_provider.campaign("9000001").status, dev_provider.campaign("9000003").status),
+              ("active", "active"))
+        check("...but never unpush-check, even on a bulk activate (CONTEXT.md §3.11: "
+              "it stays DRAFTED on purpose)",
+              dev_provider.campaign("9000002").status, "draft")
+        check("_activate_dev exits 0 and never crashes on the one name with no id yet "
+              "(render-check, blank in this test's _campaign_ids)",
+              rc_ad, 0)
+    finally:
+        globals()["_provider"], globals()["_campaign_ids"] = real_provider3, real_campaign_ids3
+
     # ---- _inspect_lead: the lead's OWN campaign, never the first in dict order
     lead_provider = _FakeProvider()
     lead_review = "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
@@ -1985,6 +2048,100 @@ def selftest() -> list[str]:
           readback_all_equal([row], not_pushed=0, unpushed=1, enrolled_not_in_smartlead=0,
                              in_smartlead_not_in_report=0),
           False)
+
+    # ---- detect_luka_edit (pure)
+    base_sv = {"subject_1": "leasing at Atrium",
+              "email_1": "Hi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"}
+    check("detect_luka_edit: stored review_email matches send_vars's own render -> no edit",
+          detect_luka_edit(review, base_sv), False)
+    edited_review = "Subject: leasing at Atrium (edited)\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    check("detect_luka_edit: a changed Subject -> edit detected",
+          detect_luka_edit(edited_review, base_sv), True)
+    check("detect_luka_edit: trailing whitespace/CRLF differences never count as an edit",
+          detect_luka_edit(review.replace("\n", "\r\n") + "   ", base_sv), False)
+    check("detect_luka_edit: send_vars with neither key at all (nothing rendered yet) "
+          "reads as no edit, never a guess",
+          detect_luka_edit(review, {}), False)
+
+    # ---- _readback_batch / _readback_one_email: expected comes from Attio's send_vars
+    # + review_email (CONTEXT.md §3.14 "readback"), never from the frozen per_lead.sends
+    # shape alone (which carries no email_1/2/3 at all) and never from send_vars alone.
+    real_runs_dir, real_attio_client4, real_provider4 = _runs_dir, _attio_client, _provider
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as tmp_runs2:
+        rb_report = {"applied": True, "batch": "b1", "started": "2026-10-27T00:00:00",
+                    "report": {"per_lead": {"sends": [
+                        {"record_id": "p9", "email": "carol@acmepm.com",
+                         "campaign_id": "9000001",
+                         "campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                         "hook_id": "H1", "magnet_id": "24", "config_version": "v1",
+                         "subject_1": "leasing at Atrium"}]}}}
+        with open(os.path.join(tmp_runs2, "2026-10-27-b1-dispatch.json"), "w") as f:
+            json.dump(rb_report, f)
+        rb_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet", "_hook_id": "H1",
+                "_magnet_id": "24", "_config_version": "v1", "subject_1": "leasing at Atrium",
+                "email_1": "Hi Carol,\n\nhook. magnet.\n\nBest,\nLuka", "email_2": "e2", "email_3": "e3"}
+        rb_review = "Subject: leasing at Atrium\n\nHi Carol,\n\nhook. magnet.\n\nBest,\nLuka"
+        rb_person = _fixture_person("p9", "carol@acmepm.com", send_vars=rb_sv, review_email=rb_review)
+        rb_provider = _FakeProvider()
+        rb_provider.add_lead("9000001", {"email": "carol@acmepm.com", "custom_variables": {
+            "subject_1": rb_sv["subject_1"], "email_1": rb_sv["email_1"],
+            "email_2": rb_sv["email_2"], "email_3": rb_sv["email_3"]}})
+        rb_attio = _FakeAttio(people=[rb_person])
+        globals()["_runs_dir"] = lambda: tmp_runs2
+        globals()["_attio_client"] = lambda **k: rb_attio
+        globals()["_provider"] = lambda env, **k: rb_provider
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf):
+                rc_rb = _readback_batch(argparse.Namespace(batch="b1", env="prod"))
+            out_rb = buf.getvalue()
+            check("_readback_batch: a correctly pushed lead reads all 4 fields equal "
+                  "(the old bug forced email_1/2/3 to False, since the report's own "
+                  "per_lead.sends shape has no body fields at all)",
+                  (rc_rb, "email_1 equal True" in out_rb, "email_2 equal True" in out_rb,
+                   "email_3 equal True" in out_rb,
+                   "all equal" in out_rb and "NOT all equal" not in out_rb),
+                  (0, True, True, True, True))
+
+            rb_person2 = _fixture_person(
+                "p9", "carol@acmepm.com",
+                send_vars=rb_sv, review_email="Subject: edited subject\n\nHi Carol,\n\nhook. magnet.\n\nBest,\nLuka")
+            rb_attio.people = [rb_person2]
+            buf2 = io.StringIO()
+            with _ctx.redirect_stdout(buf2):
+                _readback_batch(argparse.Namespace(batch="b1", env="prod"))
+            check("_readback_batch: luka_edit: yes when the stored review_email no longer "
+                  "matches send_vars's own render",
+                  "luka_edit: yes" in buf2.getvalue(), True)
+        finally:
+            globals()["_runs_dir"] = real_runs_dir
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client4, real_provider4
+
+    one_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+             "email_1": "Hi Dana,\n\nhook. magnet.\n\nBest,\nLuka", "email_2": "e2", "email_3": "e3"}
+    one_review = "Subject: leasing at Atrium\n\nHi Dana,\n\nhook. magnet.\n\nBest,\nLuka"
+    one_person = _fixture_person("p10", "dana@acmepm.com", send_vars=one_sv, review_email=one_review)
+    one_provider = _FakeProvider()
+    one_provider.add_lead("9000001", {"email": "dana@acmepm.com", "custom_variables": {
+        "subject_1": "leasing at Atrium", "email_1": one_sv["email_1"],
+        "email_2": "e2", "email_3": "e3"}})
+    one_attio = _FakeAttio(people=[one_person])
+    real_attio_client5, real_provider5, real_campaign_ids5 = _attio_client, _provider, _campaign_ids
+    globals()["_attio_client"] = lambda **k: one_attio
+    globals()["_provider"] = lambda env, **k: one_provider
+    globals()["_campaign_ids"] = lambda env: {one_sv["_campaign"]: "9000001"}
+    try:
+        buf3 = io.StringIO()
+        with _ctx.redirect_stdout(buf3):
+            _readback_one_email(argparse.Namespace(email="dana@acmepm.com", env="prod"))
+        check("_readback_one_email: expected is per_lead_vars(review_email, send_vars), "
+              "never send_vars alone (which has no subject_1 key here at all)",
+              "subject equal True" in buf3.getvalue() and "email_1 equal True" in buf3.getvalue(),
+              True)
+    finally:
+        globals()["_attio_client"], globals()["_provider"] = real_attio_client5, real_provider5
+        globals()["_campaign_ids"] = real_campaign_ids5
 
     # ---- activate_guard
     check("activate_guard: unknown campaign refuses, byte for byte, the live "
