@@ -16239,6 +16239,8 @@ def print_chase(r: dict, env: str) -> None:
                   + (f" · Cal.com {t['cal']}" if t.get("cal") else ""))
         if t.get("error"):
             print(f"    error: {t['error']}")
+        if t.get("magnet"):
+            print(f"    {t['magnet']}")
     for t in r.get("no_thread") or []:
         print(f"- {t.get('lead')} · {t.get('status', '')} · {t.get('action')}")
 
@@ -16248,12 +16250,15 @@ def cmd_chase(args) -> int:
     CLI, Smartlead and Cal.com GETs for a touch that is due; no model call,
     no Slack, no write (the store refuses writes). `--as-of YYYY-MM-DD`
     plans as of that day, 13:00 UTC (dry only). `--apply`: one sync invoke
-    of the agent Lambda (kind "chase"), which drafts the due touches."""
+    of the agent Lambda (kind "chase"), which drafts the due touches.
+    `--as-of` with `--apply` runs in dev only (the dev Lambda honours it,
+    DEV_FIXTURES=1); in prod it is refused, exit 2 (F18.8)."""
     if args.apply:
-        if args.as_of:
-            print("refused: --as-of is for dry runs only")
+        if args.as_of and args.env == "prod":
+            print("refused: --as-of with --apply runs in dev only (a dry --as-of runs in prod)")
             return 2
-        r = _invoke(_agent_function(args.env), {"kind": "chase", "apply": True}, read_timeout=330)
+        payload = {"kind": "chase", "apply": True, **({"as_of": args.as_of} if args.as_of else {})}
+        r = _invoke(_agent_function(args.env), payload, read_timeout=330)
     else:
         cfg = Config.from_env()
         cfg.prefix = "prod/" if args.env == "prod" else "dev/"
@@ -16341,6 +16346,9 @@ def cmd_thread(args) -> int:
             print(f"{args.lead.strip().lower()}: no Slack thread in {cfg.prefix}reply-threads/")
             return 1
         print("\n".join(lines))
+        # The S3 thread state's magnet (lead magnets, RA-4b), after the messages.
+        for line in magnet_state_lines(agent.store.get(agent.thread_key(args.lead.strip().lower()))):
+            print(line)
     if args.top_level_since:
         print("\n".join(top_level_lines(agent, int(args.top_level_since))))
     return 0
@@ -16369,6 +16377,164 @@ def top_level_lines(agent: "Agent", since_ms: int) -> list[str]:
         kind = "parent" if lead else (re.sub(r"\s+", " ", _block_texts(m)[0]).strip()[:40] or "other")
         lines.append(f"{m.get('ts')} · {kind} · {lead or '-'}")
     return lines
+
+
+# ─────────────────────────────── lead magnet CLIs (RA-4b, Luka 2026-10-25)
+
+NEVER_SENT = "Never sent"   # account_state.NEVER_SENT_OUTCOME: an unpushed enrollment
+
+
+def _ref_target(record: dict, slug: str) -> str:
+    entries = ((record or {}).get("values") or {}).get(slug) or []
+    return str((entries[0] if entries and isinstance(entries[0], dict) else {}).get("target_record_id") or "")
+
+
+def magnet_check_rows(*, env: str, leads=(), campaigns=(), attio=None, fixtures=None,
+                      campaign_names=None) -> list[dict]:
+    """Read-only (F16.2): one row per lead `{email, campaign, ref}`, its hook
+    and magnet ids resolved exactly as the reply agent does (the enrollment
+    first, else send_vars for that campaign; `magnet_context`). prod reads
+    Attio with a dry-run client (by campaign: its enrollments, `Never sent`
+    skipped; by lead: their enrollments in a magnet campaign); dev reads the
+    fixture leads. `campaign_names(cid)`: a campaign's name when an
+    enrollment has none."""
+    mc = _magnet_mod("magnet_context")
+    rows: list[dict] = []
+    cids = [str(c) for c in campaigns or []]
+    if env == "dev":
+        pool = dev_fixtures.load() if fixtures is None else fixtures
+        picked = [lead for lead in pool
+                  if str((lead.get("enrollment") or {}).get("smartlead_campaign_id") or "") in cids]
+        for email in leads or []:
+            found = dev_fixtures.match(email, pool)
+            picked.append(found[1] if found else {"email": str(email).strip().lower(), "_missing": True})
+        for lead in picked:
+            enr = lead.get("enrollment") or {}
+            name = enr.get("campaign_name") or (lead.get("send_vars") or {}).get("_campaign") or ""
+            ref = None if lead.get("_missing") else _clean_ref(mc.ref_from_fixture(lead, name))
+            rows.append({"email": str(lead.get("email") or "").lower(), "campaign": name, "ref": ref})
+        return rows
+    from .attio import Attio
+    attio = attio or Attio(dry_run=True)
+    pairs: list[tuple[dict | None, dict | None, str]] = []
+    for cid in cids:
+        enrollments = [e for e in attio.query("campaign_enrollments", {"smartlead_campaign_id": cid})
+                       if Attio.value(e, "outcome") != NEVER_SENT]
+        people = attio.by_ids("people", [_ref_target(e, "person") for e in enrollments])
+        for enr in enrollments:
+            pairs.append((people.get(_ref_target(enr, "person")), enr, cid))
+    for email in leads or []:
+        email = str(email).strip().lower()
+        person = attio.resolve_by("people", "email_addresses", email)
+        if not person:
+            rows.append({"email": email, "campaign": "", "ref": None})
+            continue
+        mine = [e for e in attio.referencing("campaign_enrollments", "person", [Attio.record_id(person)])
+                if Attio.value(e, "outcome") != NEVER_SENT and is_magnet_campaign(Attio.value(e, "campaign_name"))]
+        if not mine:
+            rows.append({"email": email, "campaign": "", "ref": None})
+        pairs += [(person, e, str(Attio.value(e, "smartlead_campaign_id") or "")) for e in mine]
+    for person, enr, cid in pairs:
+        name = str(Attio.value(enr, "campaign_name") or (campaign_names(cid) if campaign_names and cid else "")
+                   or "")
+        ref = _clean_ref(mc.ref_from_records(person, enr, name)) if person else None
+        email = str(Attio.value(person or {}, "email_addresses") or "").lower()
+        rows.append({"email": email, "campaign": name, "ref": ref})
+    return rows
+
+
+def magnet_check_summary(rows: list[dict], cfg) -> tuple[list[str], dict]:
+    """The listing lines and `N leads · N resolved (enrollment a / send_vars
+    b) · m missing · u unknown magnet` (a resolved id the exported config
+    doesn't know is unknown)."""
+    lines, n = [], {"enrollment": 0, "send_vars": 0, "missing": 0, "unknown": 0}
+    for row in rows:
+        ref = row.get("ref")
+        if not ref:
+            n["missing"] += 1
+            lines.append(f"{row['email']} · {row.get('campaign') or '-'} · missing")
+            continue
+        source = "send_vars" if ref.get("source") == "send_vars" else "enrollment"
+        n[source] += 1
+        known = cfg is not None and cfg.magnet(ref["magnet_id"]) is not None and cfg.hook(ref["hook_id"]) is not None
+        if not known:
+            n["unknown"] += 1
+        lines.append(f"{row['email']} · {row.get('campaign') or '-'} · {source} · hook {ref['hook_id']} · "
+                     f"magnet {ref['magnet_id']}" + ("" if known else " · unknown magnet"))
+    resolved = n["enrollment"] + n["send_vars"]
+    lines.append(f"{len(rows)} leads · {resolved} resolved (enrollment {n['enrollment']} / send_vars "
+                 f"{n['send_vars']}) · {n['missing']} missing · {n['unknown']} unknown magnet")
+    return lines, n
+
+
+def _local_agent(env: str) -> "Agent":
+    """A local, READ-ONLY agent on the env's S3 prefix (the aws CLI store
+    refuses every write): the dry runs."""
+    cfg = Config.from_env()
+    cfg.prefix = "prod/" if env == "prod" else "dev/"
+    cfg.bucket = os.environ.get("INGEST_BUCKET") or chase_mod.DEFAULT_BUCKET
+    return Agent(cfg, chase_mod.AwsCliStore(cfg.bucket), log=lambda line: None)
+
+
+def cmd_magnet_check(args) -> int:
+    """`magnet-check --env E (--lead E... | --campaign CID...)`: read-only.
+    `--supersede-delivery-drafts [--apply]`: the hard rollback's first step
+    (dry lists; --apply: one sync invoke of the agent Lambda)."""
+    if args.supersede_delivery_drafts:
+        if args.apply:
+            r = _invoke(_agent_function(args.env), {"kind": "magnet_draft", "op": "supersede", "apply": True})
+        else:
+            r = _local_agent(args.env).supersede_delivery_drafts(apply=False)
+        for d in r.get("drafts") or []:
+            print(f"{d.get('lead')} · delivery draft {d.get('draft_id')}")
+        if not r.get("ok"):
+            print(f"failed: {r.get('error') or r}")
+            return 1
+        print(f"superseded {r.get('superseded')} delivery drafts" if args.apply
+              else f"would supersede {r.get('would_supersede')} delivery drafts (dry run)")
+        return 0
+    if args.apply:
+        print("refused: magnet-check is read-only (--apply goes with --supersede-delivery-drafts)")
+        return 2
+    if not (args.lead or args.campaign):
+        print("refused: pass --lead E... or --campaign CID...")
+        return 2
+    agent = _local_agent(args.env)
+    cfg, error = _magnet_mod("magnet_context").load(agent.store, f"{agent.config.prefix}{agent.config.outreach_copy_key}")
+    if cfg is None:
+        print(f"outreach copy unreadable ({error}): every resolved id counts as unknown")
+    names = (lambda cid: agent.smartlead.campaign_name(cid)) if args.env == "prod" else None
+    rows = magnet_check_rows(env=args.env, leads=args.lead or (), campaigns=args.campaign or (),
+                             campaign_names=names)
+    lines, n = magnet_check_summary(rows, cfg)
+    print("\n".join(lines))
+    return 0 if rows and not n["missing"] and not n["unknown"] else 1
+
+
+def cmd_magnet_draft(args) -> int:
+    """`magnet-draft --env E --lead E [--apply]`: the lead's delivery draft
+    now, whatever its date (dry here, read-only; --apply: one sync invoke of
+    the agent Lambda, kind magnet_draft)."""
+    if args.apply:
+        r = _invoke(_agent_function(args.env), {"kind": "magnet_draft", "lead": args.lead, "apply": True},
+                    read_timeout=330)
+    else:
+        r = _local_agent(args.env).magnet_draft(args.lead, apply=False)
+    print(f"{r.get('lead')}: {r.get('line') or r.get('error')}"
+          + ("" if args.apply else " (dry run: nothing drafted, nothing written)"))
+    return 0 if r.get("ok") else 1
+
+
+def cmd_magnet_delivered(args) -> int:
+    """`magnet-delivered --env E --lead E --apply`: Luka sent the magnet from
+    Smartlead himself (dry without --apply)."""
+    if args.apply:
+        r = _invoke(_agent_function(args.env), {"kind": "magnet_draft", "op": "delivered", "lead": args.lead,
+                                                "by": os.environ.get("USER") or "manual", "apply": True})
+    else:
+        r = _local_agent(args.env).magnet_mark_delivered(args.lead, apply=False)
+    print(f"{r.get('lead')}: {r.get('line') or r.get('error')}")
+    return 0 if r.get("ok") else 1
 
 
 def latest_reply_campaign(sl: "Smartlead", lead: str) -> str:
@@ -16444,11 +16610,29 @@ def main(argv: list[str] | None = None) -> int:
                                       "(dry and local unless --apply)")
     ch.add_argument("--env", choices=("dev", "prod"), required=True)
     ch.add_argument("--apply", action="store_true", help="invoke the agent Lambda: draft the due touches")
-    ch.add_argument("--as-of", help="YYYY-MM-DD: plan as of that day (dry only)")
+    ch.add_argument("--as-of", help="YYYY-MM-DD: plan as of that day (dry; with --apply, dev only)")
     th = sub.add_parser("thread", help="a lead's Slack thread, one line per message (read-only)")
     th.add_argument("--env", choices=("dev", "prod"), required=True)
     th.add_argument("--lead", help="the lead's email")
     th.add_argument("--top-level-since", help="epoch ms: the bot's top-level posts in #alerts since then")
+    md = sub.add_parser("magnet-draft", help="a lead's magnet delivery draft now, whatever its date "
+                                             "(dry unless --apply)")
+    md.add_argument("--env", choices=("dev", "prod"), required=True)
+    md.add_argument("--lead", required=True)
+    md.add_argument("--apply", action="store_true", help="invoke the agent Lambda: post the draft")
+    mv = sub.add_parser("magnet-delivered", help="mark a lead's magnet delivered: Luka sent it from "
+                                                 "Smartlead (dry unless --apply)")
+    mv.add_argument("--env", choices=("dev", "prod"), required=True)
+    mv.add_argument("--lead", required=True)
+    mv.add_argument("--apply", action="store_true")
+    mc = sub.add_parser("magnet-check", help="each lead's hook and magnet ids, resolved (read-only); "
+                                             "--supersede-delivery-drafts for the hard rollback")
+    mc.add_argument("--env", choices=("dev", "prod"), required=True)
+    mc.add_argument("--lead", nargs="+", help="lead emails")
+    mc.add_argument("--campaign", nargs="+", help="Smartlead campaign ids")
+    mc.add_argument("--supersede-delivery-drafts", action="store_true",
+                    help="every open delivery draft superseded (hard rollback step 1)")
+    mc.add_argument("--apply", action="store_true", help="with --supersede-delivery-drafts only")
     args = parser.parse_args(argv)
     if args.selftest:
         return 0 if not (selftest() + _lead_lists_selftest() + _call_prep_selftest()) else 1
@@ -16456,6 +16640,12 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_chase(args)
     if args.cmd == "thread":
         return cmd_thread(args)
+    if args.cmd == "magnet-draft":
+        return cmd_magnet_draft(args)
+    if args.cmd == "magnet-delivered":
+        return cmd_magnet_delivered(args)
+    if args.cmd == "magnet-check":
+        return cmd_magnet_check(args)
     if args.cmd == "objection-stats":
         return cmd_objection_stats(args)
     if args.cmd == "edits":
