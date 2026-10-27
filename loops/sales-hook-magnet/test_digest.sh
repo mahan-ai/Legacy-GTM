@@ -117,6 +117,18 @@ trap 'rm -rf "$TMP"' EXIT
 #      report (the UTC/local date-mismatch LOW finding) is also thrown
 #      in, to prove the '-facts.json' exclusion keeps it from being
 #      picked by sorted()[-1].
+#   3. That F10.2's real expect actually bounds spend on the OVER-cap
+#      side too (the W0d-w3c MEDIUM finding): the two fixtures in (2)
+#      are both under the 0.05 cap, so a loosened real F10.2 expect (for
+#      example the old '^\d', which still matches the leading digit of
+#      "0.09") kept reading PASS on every fixture this guard ran. A
+#      third, over-cap fixture (checked>=1, canary ok/ok, total_usd
+#      0.09) closes that gap: it must read FAIL on F10.2 and -- because
+#      F10.3 only bounds the canary, never spend -- PASS on F10.3, the
+#      same independence the low-spend fixture in (2) proves in reverse.
+#      A direct static check (no fixture, no subprocess) that F10.2's
+#      real expect rejects the literal strings "0.09" and "0.051" backs
+#      this up as a second, cheaper line of defense.
 # ---------------------------------------------------------------------------
 echo "== F10.2 / F10.3 hiring-report recheck guard (real digest_checks.tsv rows) =="
 
@@ -200,6 +212,47 @@ BAD_F102_OUT="$(run_hiring_recheck digestfix-bad "$F102_RECHECK")"
 expect_matches "$BAD_F102_OUT" "$F102_EXPECT" \
   || fail "F10.2's real recheck command, run against the near-zero-spend bad fixture (output: '$BAD_F102_OUT'), did not match F10.2's real expect -- F10.2 only bounds cost, so a 0-spend/canary-skipped run must still read PASS on F10.2 even though it reads FAIL on F10.3"
 echo "F10.2 real recheck vs checked=0/skipped-canary fixture (0 spend, within cap): PASS ($BAD_F102_OUT)"
+
+# An over-cap report: checked=6, both canary legs ok (the canary DID
+# run), but total_usd is 0.09 -- over the 0.05 cap. Without this fixture,
+# a future edit that loosens F10.2's real expect (for example back to
+# the old '^\d', which still matches the leading digit of "0.09") keeps
+# reading PASS on the two fixtures above (0.0122 and 0.0, both under the
+# cap) while the real row has silently stopped bounding spend -- the
+# exact gap the W0d-w3c MEDIUM finding named.
+cat > "$HFIX/tools/research/runs/2026-01-04-digestfix-overcap-hiring.json" <<'EOF'
+{"tool":"research","run_id":"2026-01-04-digestfix-overcap-hiring","label":"digestfix-overcap-hiring","started":"2026-01-04T00:00:00+00:00","ended":"2026-01-04T00:05:00+00:00","applied":true,"stages":{},"cost":{"spent_usd":0.09,"calls":9,"by_endpoint":{},"total_usd":0.09,"cap_usd":0.1},"timings":{"total_seconds":1.0,"by_stage":{}},"balanced":true,"unbalanced":[],"report":{"today":"2026-01-04","window":{},"config":"ok","canary":{"linkedin":"ok","indeed":"ok"},"counts":{"checked":6,"hiring":2,"none":4,"indeed_unknown":0,"stopped":{},"skipped_canary_failed":0},"facts_path":null,"alarms":[],"notes":[],"accounts":[]}}
+EOF
+
+OVERCAP_F102_OUT="$(run_hiring_recheck digestfix-overcap "$F102_RECHECK")"
+if expect_matches "$OVERCAP_F102_OUT" "$F102_EXPECT"; then
+  fail "F10.2's real recheck command, run against the over-cap fixture (output: '$OVERCAP_F102_OUT', total_usd 0.09 > the 0.05 cap), matched F10.2's real expect -- a run that spent OVER the cap must read FAIL, not PASS"
+fi
+echo "F10.2 real recheck vs over-cap fixture (total_usd 0.09 > 0.05 cap): FAIL as required ($OVERCAP_F102_OUT)"
+
+OVERCAP_F103_OUT="$(run_hiring_recheck digestfix-overcap "$F103_RECHECK")"
+expect_matches "$OVERCAP_F103_OUT" "$F103_EXPECT" \
+  || fail "F10.3's real recheck command, run against the over-cap fixture (output: '$OVERCAP_F103_OUT'), did not match F10.3's real expect -- F10.3 only bounds the canary, so a run that spent over the cap but still ran the canary successfully must still read PASS on F10.3 even though it reads FAIL on F10.2"
+echo "F10.3 real recheck vs over-cap fixture (canary ok/ok, checked=6, spend over cap): PASS ($OVERCAP_F103_OUT)"
+
+# Static check (the second half of the MEDIUM fix): with no fixture and
+# no subprocess, F10.2's real expect must reject the literal over-cap
+# strings "0.09" and "0.051" outright -- a cheaper, fixture-independent
+# line of defense on top of the behavior test above.
+static_reject() {
+  # $1 = expect regex, $2 = value that must NOT match it. Mirrors
+  # digest.py's own re.search(expect, out, re.MULTILINE) exactly.
+  python3 -c '
+import re, sys
+expect, val = sys.argv[1], sys.argv[2]
+sys.exit(1 if re.search(expect, val, re.MULTILINE) else 0)
+' "$1" "$2"
+}
+for bad in 0.09 0.051; do
+  static_reject "$F102_EXPECT" "$bad" \
+    || fail "F10.2's real expect '$F102_EXPECT' matches the literal over-cap string '$bad' -- the spend-cap bound must reject it"
+done
+echo "F10.2 real expect: static-rejects the literal over-cap strings '0.09' and '0.051'"
 
 echo "F10.2 / F10.3 hiring-report recheck guard: all checks passed"
 
