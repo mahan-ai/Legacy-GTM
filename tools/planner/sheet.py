@@ -12,11 +12,13 @@ network and zero subprocess.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
 import re
 import subprocess
+import sys
 from datetime import date
 
 from . import models
@@ -765,3 +767,63 @@ def write_executed(client, day: date, demands: list[Demand], executed: dict[str,
             row['detail'] = detail
         results.append(row)
     return results
+
+
+# ---------------------------------------------------------------------- CLI
+#
+# The P-CELLS shared check (sales hook x magnet, CONTEXT.md §3.14, F22.6):
+# every test round that changes the month tab's test-day P/E prints this
+# line before and after, so the exact cell and value are in the evidence
+# rather than eyeballed off a `gsheets get`. P lives on the month tab, read
+# through `read_demand` exactly as the planner reads it; the `Daily` tab
+# (batch_log's dashboard) has no P at all.
+
+
+def demand_line(client, day: date, *, channel: str = 'Email', lane: str = 'sales') -> str:
+    """`<T> · tab '<Mon YYYY>' · P cell <A1> = <n> · E cell <A1> = <n>` for
+    one (channel, lane) row on `day`'s month tab — `sales` on `Email` by
+    default, the one row this loop's test-day P sizes. Raises `SheetError`
+    naming why when that row is not on the tab at all (no day column, or
+    the lane is not on the tab that month)."""
+    demands, stops = read_demand(client, day, include_unplanned=True)
+    match = next((d for d in demands if d.channel == channel and d.lane == lane), None)
+    if match is None:
+        reason = next((r for label, r in stops if SHEET_CHANNEL_ROWS.get(label, 'Email') == channel
+                       and SHEET_LANE_ROWS.get(label) == lane), 'no such row on the tab')
+        raise SheetError(f'no {channel}:{lane} row for {day.isoformat()}: {reason}')
+    return (f"{day.isoformat()} · tab '{month_tab(day)}' · "
+            f"P cell {match.p_col}{match.row} = {match.planned} · "
+            f"E cell {match.e_col}{match.row} = {match.executed}")
+
+
+def _cmd_demand(args: argparse.Namespace) -> int:
+    client = (FixtureSheet.from_dir(args.fixtures) if args.fixtures
+             else GsheetsCLI(sheet_id=args.sheet_id, dry_run=True))
+    day = date.fromisoformat(args.day)
+    try:
+        print(demand_line(client, day, channel=args.channel, lane=args.lane))
+    except SheetError as e:
+        print(f'ERROR: {e}')
+        return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog='python3 -m tools.planner.sheet')
+    sub = ap.add_subparsers(dest='cmd', required=True)
+
+    p_demand = sub.add_parser(
+        'demand', help="print the P-CELLS line for one day's lane off the planner sheet's month tab")
+    p_demand.add_argument('--day', required=True, help='YYYY-MM-DD')
+    p_demand.add_argument('--lane', default='sales', help="the month-tab lane row (default 'sales')")
+    p_demand.add_argument('--channel', default='Email', choices=('Email', 'LinkedIn'))
+    p_demand.add_argument('--sheet-id', default=DEFAULT_SHEET_ID)
+    p_demand.add_argument('--fixtures', help='read a FixtureSheet directory instead of a live gsheets read')
+    p_demand.set_defaults(func=_cmd_demand)
+
+    args = ap.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

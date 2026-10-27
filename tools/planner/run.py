@@ -47,7 +47,7 @@ from ..ingest.ledger import Ledger, LedgerError
 from ..ingest.report import _slugify, build_report, now_iso, write_report
 from ..ingest.segment import key_and_facts
 
-from . import allocate, fill, models, reasons, research, route
+from . import allocate, fill, models, pairs, reasons, research, route
 from . import accounts as accounts_mod
 from . import facts as facts_mod
 from . import sheet as sheet_mod
@@ -103,6 +103,47 @@ def _what_if_live(rows: list[models.CampaignRow]) -> tuple[list[models.CampaignR
                                        campaign_id=r.campaign_id or f'whatif-row-{r.row}'))
         flipped.append({'row': r.row, 'name': r.name, 'placeholder_id': not r.campaign_id})
     return out, flipped
+
+
+def _magnet_config():
+    """Sales hook x magnet (CONTEXT.md §3.6/§3.7, Rev 5, F8/A23):
+    `tools.ingest.outreach_copy` (W1) is not on this branch yet, so this is
+    a lazy import — `plan()` never refuses on a missing or broken config.
+    Returns `(cfg, code)`; `code` is `''` on success, else the bare
+    `ConfigError.code` (or the exception's type name with none) for the
+    WARNING line (CONTEXT.md §3.7: `WARNING outreach copy: <code>; ...`,
+    no detail)."""
+    try:
+        outreach_copy = importlib.import_module('tools.ingest.outreach_copy')
+        return outreach_copy.load(), ''
+    except Exception as e:  # noqa: BLE001 - a missing/broken config never stops the plan
+        return None, getattr(e, 'code', type(e).__name__)
+
+
+def _magnet_fact_names(cfg) -> tuple[str, ...]:
+    """`models.ACCOUNT_FACT_NAMES` when a Live sales hook needs the listing
+    signal, or any Live pair's magnet names `listing_name`, else `()` — the
+    facts a magnet row's chain asks for on top of its own `required_vars`
+    (`allocate.chain_fact_names`)."""
+    if 'listing' in cfg.live_signals():
+        return models.ACCOUNT_FACT_NAMES
+    for pair in cfg.live_pairs():
+        magnet = cfg.magnet(pair.magnet_id)
+        if magnet is not None and 'listing_name' in magnet.placeholders:
+            return models.ACCOUNT_FACT_NAMES
+    return ()
+
+
+def _magnet_fit_fn(cfg, facts_index, today: date):
+    """`magnet_fit(cand) -> bool` for `allocate.walk`/`fill.fill`: does any
+    Live pair of this candidate's level fit them right now, given the
+    account's own researched facts and what they've already been sent."""
+    def magnet_fit(cand) -> bool:
+        acc_facts: dict[str, str] = {}
+        if facts_index is not None:
+            acc_facts = {name: f.value for name, f in facts_index.account.get(cand.account_id, {}).items()}
+        return bool(pairs.fit(cfg, cand.level, acc_facts, cand.tried_magnets, today).options)
+    return magnet_fit
 
 
 def _stop_counts(stage) -> dict[str, int]:
@@ -242,6 +283,14 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         say(f'daily remaining {remaining}; max {max_per_level} per level ({mpl_source}); '
             f'reading the Campaigns tab')
         rows = sheet_mod.read_campaigns(sheet)
+        magnet_cfg, magnet_cfg_error = _magnet_config()
+        if magnet_cfg is None:
+            magnet_fact_names = models.ACCOUNT_FACT_NAMES
+            say(f'WARNING outreach copy: {magnet_cfg_error}; listing research requested for magnet rows')
+            # CONTEXT.md §3.7: the line reads "<code>;" — no detail after the code.
+        else:
+            magnet_fact_names = _magnet_fact_names(magnet_cfg)
+        magnet_fit = _magnet_fit_fn(magnet_cfg, facts_index, today) if magnet_cfg is not None else None
         if what_if_live:
             rows, what_if_rows = _what_if_live(rows)
             say(f'WHAT-IF: {len(what_if_rows)} Planning row(s) read as Live in memory')
@@ -285,7 +334,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         say(f'node 4: fill + allocate over {len(picked)} account(s)')
         result = fill.fill(picked, fill_stage, today=today, rows=rows,
                            max_per_level=max_per_level, remaining=remaining,
-                           rank_fn=rank_fn, persona_fn=persona_fn, facts=facts_index)
+                           rank_fn=rank_fn, persona_fn=persona_fn, facts=facts_index,
+                           magnet_fact_names=magnet_fact_names, magnet_fit=magnet_fit)
         picks = result.picks
         stops = _stop_counts(fill_stage)
         say(f'node 4: {len(picks)} pick(s); persona sources {result.persona_counts}; '

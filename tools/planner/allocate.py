@@ -42,8 +42,8 @@ from dataclasses import dataclass, field
 from typing import Mapping, Sequence
 
 from .models import (
-    ACCOUNT_FACT_NAMES, LINKEDIN, LINKEDIN_LEVELS, LISTING_CATEGORY, PERSONAS, STATUS_ARCHIVED,
-    STATUS_LIVE, STATUS_PLANNING, WALK_FACT_NAMES, CampaignRow, Fact,
+    ACCOUNT_FACT_NAMES, LINKEDIN, LINKEDIN_LEVELS, LISTING_CATEGORY, MAGNET_USE_CASE, PERSONAS,
+    STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING, WALK_FACT_NAMES, CampaignRow, Fact,
 )
 from .route import _size_matches, _sub_niche_applies
 
@@ -62,6 +62,11 @@ class Candidate:
     role_type: str | None
     rank_key: tuple
     tried_use_cases: frozenset[str] = frozenset()
+    # Sales hook x magnet (CONTEXT.md §3.6/§3.7, F8): every magnet id this
+    # person has already been sent, so `run.plan`'s `magnet_fit(cand)` can
+    # pass it straight to `pairs.fit` as the 90-day-rule-equivalent re-touch
+    # memory. Never read anywhere else in allocate.py itself.
+    tried_magnets: frozenset[str] = frozenset()
     has_linkedin: bool = False
     employee_range: str | None = None
     sub_niches: tuple[str, ...] = ()
@@ -259,20 +264,46 @@ def bad_fallbacks(rows: Sequence[CampaignRow]) -> list[dict]:
     return [bad[n] for n in sorted(bad)]
 
 
-def chain_fact_names(chain: Sequence[CampaignRow]) -> list[str]:
+def chain_fact_names(chain: Sequence[CampaignRow],
+                     magnet_fact_names: Sequence[str] = ()) -> list[str]:
     """The `ACCOUNT_FACT_NAMES` any row of the chain needs, in that tuple's
-    order: what research must supply before the walk can choose."""
+    order: what research must supply before the walk can choose.
+
+    `magnet_fact_names` (sales hook x magnet, §3.6/§3.7; F8, F9.1): engineering-
+    spec PLN-2 — "an allotment whose HEAD row has use_case == MAGNET_USE_CASE,
+    status Live and channel Email" adds `magnet_fact_names`. The head row's
+    own `required_vars` never names listing facts (it is `subject_1, email_1,
+    email_2, email_3`), but its fit still depends on them through `magnet_fit`/
+    `pairs.fit` whenever a Live pair's hook or magnet needs the listing
+    signal — `run.plan` passes `ACCOUNT_FACT_NAMES` here exactly when that is
+    true for this round's config, so such a chain still asks research for the
+    same facts a listing-signal row would. Only the HEAD (`chain[0]`) is
+    checked, and only when it is Live: a Fallback deeper in the chain that
+    happens to be a magnet row, or a magnet head that is only Planning, never
+    triggers this (it is not what the person is being sent right now)."""
     needed = {v for r in chain for v in r.required_vars}
+    head = chain[0] if chain else None
+    if (magnet_fact_names and head is not None and head.use_case == MAGNET_USE_CASE
+            and head.channel == EMAIL and head.status == STATUS_LIVE):
+        needed |= set(magnet_fact_names)
     return [n for n in ACCOUNT_FACT_NAMES if n in needed]
 
 
 def walk(cand: Candidate, chain: Sequence[CampaignRow],
-         facts: Mapping[str, Fact]) -> tuple[Assignment | None, str]:
+         facts: Mapping[str, Fact], *, magnet_fit=None) -> tuple[Assignment | None, str]:
     """The first row of `chain` this person may take (`row_matches`, a
-    copy-angle not received) whose `WALK_FACT_NAMES` needs are all in
-    `facts` (the account's unexpired facts plus `l3_first_name`), as an
-    Assignment carrying those facts' values; or `(None, why)` naming what
-    stopped each row."""
+    copy-angle not received, and — for a Live Email magnet row — a fitting
+    hook x magnet pair) whose `WALK_FACT_NAMES` needs are all in `facts`
+    (the account's unexpired facts plus `l3_first_name`), as an Assignment
+    carrying those facts' values; or `(None, why)` naming what stopped each
+    row.
+
+    `magnet_fit` (sales hook x magnet, CONTEXT.md §3.6, Rev 5; F8, A23):
+    `magnet_fit(cand) -> bool`, or `None` (the default) to never skip on
+    it — a missing or invalid Outreach Copy config must never stop the
+    walk. When a Live, Email, `MAGNET_USE_CASE` row's `magnet_fit(cand)` is
+    False, the row counts as exhausted for this person exactly like an
+    already-received copy-angle, and the walk takes its `Fallback`."""
     why = []
     for r in chain:
         if not row_matches(cand, r):
@@ -280,6 +311,10 @@ def walk(cand: Candidate, chain: Sequence[CampaignRow],
             continue
         if r.use_case in cand.tried_use_cases:
             why.append(f'row {r.row} {r.use_case} already received')
+            continue
+        if (magnet_fit is not None and r.status == STATUS_LIVE and r.channel == EMAIL
+                and r.use_case == MAGNET_USE_CASE and not magnet_fit(cand)):
+            why.append(f'row {r.row} no fitting hook x magnet pair for this person right now')
             continue
         needs = [v for v in r.required_vars if v in WALK_FACT_NAMES]
         missing = [v for v in needs if v not in facts]
@@ -383,7 +418,8 @@ def _walk_report(landed: list[Assignment], no_fit: int, walked: bool) -> dict:
 
 def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
              remaining: Mapping[str, int],
-             facts: Mapping[str, Mapping[str, Fact]] | None = None) -> Allocation:
+             facts: Mapping[str, Mapping[str, Fact]] | None = None, *,
+             magnet_fact_names: Sequence[str] = (), magnet_fit=None) -> Allocation:
     """Assign every candidate to exactly one of: a pick (Live row, inside
     the channel's daily total), held (Planning row), trimmed (over the
     total), or no_row_fits (the chain walk found no row). `remaining` is the
@@ -396,7 +432,13 @@ def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
     when its chain needs listing facts). With facts, an account that has
     no `listing_category` keeps the head too (`facts_pending`) when the
     head needs listing facts. Either way `facts_needed` lists, per
-    account, the listing facts its head allotments' chains need."""
+    account, the listing facts its head allotments' chains need.
+
+    `magnet_fact_names` and `magnet_fit` (sales hook x magnet, CONTEXT.md
+    §3.6/§3.7, Rev 5, F8/F9.1): passed straight to `chain_fact_names` and
+    `walk` (see their docstrings). Both default to "no magnet awareness at
+    all", so a caller that never passes them gets exactly today's
+    behaviour."""
     rows_by_row = {r.row: r for r in rows}
     _check_inputs(cands, rows_by_row)
     order = sorted(cands, key=_best_first)
@@ -425,11 +467,18 @@ def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
         if a.row.row not in chains:
             chains[a.row.row] = resolve_chain(a.row, rows)[0]
         chain = chains[a.row.row]
-        names = chain_fact_names(chain)
+        names = chain_fact_names(chain, magnet_fact_names)
         if names:
             needed.setdefault(a.candidate.account_id, set()).update(names)
         if facts is None:
-            landed.append(dataclasses.replace(a, head=a.row, facts_pending=bool(names)))
+            # PLN-2 test 1 / CONTEXT.md §3.7, "nothing else changes": the
+            # magnet fold-in widens `facts_needed` (research is asked for
+            # listing facts) but must never make a magnet pick itself
+            # facts_pending — only the chain's OWN `required_vars` (never
+            # listing names for a magnet row) decide that, exactly as
+            # before this feature existed.
+            own_names = chain_fact_names(chain)
+            landed.append(dataclasses.replace(a, head=a.row, facts_pending=bool(own_names)))
             continue
         acc_facts = facts.get(a.candidate.account_id, {})
         if LISTING_CATEGORY not in acc_facts and any(v in ACCOUNT_FACT_NAMES
@@ -438,7 +487,7 @@ def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
             # from "unknown", so the pick waits on its head.
             landed.append(dataclasses.replace(a, head=a.row, facts_pending=True))
             continue
-        got, why = walk(a.candidate, chain, acc_facts)
+        got, why = walk(a.candidate, chain, acc_facts, magnet_fit=magnet_fit)
         if got is None:
             result.no_row_fits.append((a, f'head row {a.row.row} {a.row.name}: {why}'))
         else:

@@ -176,6 +176,26 @@ L3_FIRST_NAME = 'l3_first_name'
 L3_FALLBACK_NAME = 'whoever runs leasing'   # no banked head of leasing or operations
 WALK_FACT_NAMES = ACCOUNT_FACT_NAMES + (L3_FIRST_NAME,)
 
+# Sales hook x magnet (loops/sales-hook-magnet, 2026-10-26, CONTEXT.md §3.1,
+# §3.5, §3.6). `MAGNET_USE_CASE` is a copy of `tools.ingest.sales_send.
+# MAGNET_TOKEN`, never an import (same pattern as `ACCOUNT_FACT_NAMES`
+# above): a Campaigns-tab row whose `copy-angle` is this use case is a
+# magnet row, and `pairs.preflight_gaps` / `allocate.walk`'s `magnet_fit`
+# check only apply to it. `test_pairs.py` test 10
+# (test_magnet_use_case_matches_sales_send_when_merged) pins this equal to
+# `pairs.MAGNET_USE_CASE`, and to `sales_send.MAGNET_TOKEN` once that
+# module merges (lazy import, skipped until then).
+MAGNET_USE_CASE = 'magnet'
+
+# The hiring signal's account facts (R1, `tools/research/hiring.py`,
+# §3.5): a parallel family to the listing facts above, one `hiring_category`
+# decided by the newest `found_at` and the other names taken only with
+# that same `found_at` (`facts.facts_for`). `hiring_category` has no
+# source_url of its own (most of all for `none`), so it is a `DERIVED_NAME`
+# like `listing_category`.
+HIRING_CATEGORY = 'hiring_category'
+HIRING_FACT_NAMES = (HIRING_CATEGORY, 'hiring_title', 'hiring_board', 'hiring_city', 'hiring_posted')
+
 
 @dataclass(frozen=True)
 class Fact:
@@ -432,6 +452,12 @@ class PersonPick:
     # and when it expires; None on an Email pick.
     presence: str | None = None
     presence_expires: str | None = None
+    # Sales hook x magnet (2026-10-26): every magnet id this person has
+    # already been sent (their own enrollments' `magnet_id`, `fill.
+    # tried_magnets`), so `pairs.fit` never offers the same magnet twice.
+    # Trailing default so every pre-existing `PersonPick(...)` call (every
+    # fixture, every other lane) still builds unchanged.
+    tried_magnets: frozenset[str] = frozenset()
 
     @property
     def ledger_id(self) -> str:
@@ -478,6 +504,8 @@ class PersonPick:
         if self.presence:      # LinkedIn picks only (2026-10-08)
             out[PRESENCE_FACT] = self.presence
             out['linkedin_presence_expires'] = self.presence_expires
+        if self.tried_magnets:  # absent when empty, so other picks serialise byte for byte as today
+            out['tried_magnets'] = sorted(self.tried_magnets)
         return out
 
 

@@ -52,6 +52,7 @@ reason from `reasons.FILL_PRECEDENCE` — the ledger law, same as tools/ingest.
 from __future__ import annotations
 
 import importlib
+import re
 from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Callable
@@ -69,6 +70,29 @@ from .models import (
     PRESENCE_LEFT, PRESENCE_NEEDED_FACTOR, PRESENCE_STRONG, PRESENCE_VERDICTS, RECONTACT_DAYS,
     SENDABLE_VERIFICATION, Fact, PersonPick, active_from, persona_from_level_role,
 )
+
+# Sales hook x magnet canaries (CONTEXT.md §3.14, F22.8): "the pool and fill
+# drop the canary company and every is_e2e email." The canary company name
+# is `tools.ingest.canary`'s own literal (not merged on this branch yet, so
+# it is never imported — the same "copy, never import" pattern as
+# `MAGNET_USE_CASE` in models.py); `is_e2e` is `tools.ingest.sales_send`'s,
+# imported lazily with this module's own regex as the fallback so fill never
+# depends on either module existing.
+CANARY_COMPANY_NAME = 'Nairon E2E Canary'
+_E2E_RE = re.compile(r'^[a-z.]+\+e2e-[a-z0-9-]{1,48}@(naironapp|naironteam|naironworks|getnairon)\.com$')
+
+
+def _is_e2e_email(email: str | None) -> bool:
+    try:
+        from tools.ingest.sales_send import is_e2e
+    except Exception:  # noqa: BLE001 - sales_send.py is W4's, built in parallel
+        return bool(_E2E_RE.match((email or '').strip().lower()))
+    return is_e2e(email or '')
+
+
+def _is_canary_account(account) -> bool:
+    return Attio.value(account.company or {}, 'name') == CANARY_COMPANY_NAME
+
 
 PERSONA_SOURCES = ('record', 'title', 'level_role', 'none')
 # Whose first name `l3_first_name` is, in order (R3): head of leasing, else
@@ -305,6 +329,29 @@ def linkedin_supply(person: dict, s: Screened) -> bool:
             and bool(Attio.value(person, 'linkedin')))
 
 
+def tried_magnets(person_id: str, enrollments: list[dict]) -> frozenset[str]:
+    """Every lead-magnet id this person has already been sent (sales hook x
+    magnet, CONTEXT.md §3.7): `str(Attio.value(enr, 'magnet_id')).strip()`
+    off that person's own enrollment rows. `Never sent` is skipped exactly
+    like `tried_use_cases` — dispatch wrote the row before its provider
+    push failed, so no magnet was ever actually offered. Returns empty
+    until the enrollment's `magnet_id` field exists (DS-2, not merged on
+    this branch yet): a blank/missing value is never counted as a magnet
+    id."""
+    tried: set[str] = set()
+    for enrollment in enrollments:
+        if Attio.value(enrollment, 'outcome') == account_state.NEVER_SENT_OUTCOME:
+            continue
+        targets = [entry.get('target_record_id')
+                   for entry in (enrollment.get('values') or {}).get('person') or []]
+        if person_id not in targets:
+            continue
+        magnet_id = str(Attio.value(enrollment, 'magnet_id') or '').strip()
+        if magnet_id:
+            tried.add(magnet_id)
+    return frozenset(tried)
+
+
 def tried_use_cases(person_id: str, enrollments: list[dict]) -> frozenset[str]:
     """Every `use_case_token` this person has already been through, read
     off enrollment rows whose `person` reference targets them. Lowercased,
@@ -430,6 +477,7 @@ def _candidate(person: dict, account, s: Screened, today: date,
         record_id=rid, account_id=account.record_id, persona=s.persona, level=s.level,
         role_type=Attio.value(person, 'role_type'), rank_key=rank_key,
         tried_use_cases=tried_use_cases(rid, account.enrollments),
+        tried_magnets=tried_magnets(rid, account.enrollments),
         has_linkedin=bool(Attio.value(person, 'linkedin')),
         employee_range=account.employee_range, sub_niches=account.sub_niches,
     )
@@ -472,7 +520,9 @@ def _arrive_and_screen(account, stage, *, today, rows, rank_fn, persona_fn,
     them. Also records the account's `l3_first_name` in `l3_names` (every
     banked head, screened or not), and everyone a LinkedIn row fits, with
     their verdict, in `linkedin.seen` (the presence-needed file's source)."""
-    people = sorted(account.people, key=Attio.record_id)
+    # F22.8: every is_e2e email is dropped before it ever arrives (never a
+    # real pick, whatever account it somehow ended up banked under).
+    people = sorted((p for p in account.people if not _is_e2e_email(_first_email(p))), key=Attio.record_id)
     stage.arrive(people)
     active_ids = set(account.view.active_person_ids)
     by_level: dict[str, list[allocate.Candidate]] = {}
@@ -627,7 +677,8 @@ def _pick(entry: _Entry, a: allocate.Assignment, stage, today: date) -> PersonPi
         verified_on=active_from(person, 'email_verification'),
         slice=slice_value, function=function, level=level, persona=s.persona,
         employee_range=account.employee_range, sub_niches=account.sub_niches,
-        lane=row.approach, tried_use_cases=entry.cand.tried_use_cases, person=person,
+        lane=row.approach, tried_use_cases=entry.cand.tried_use_cases,
+        tried_magnets=entry.cand.tried_magnets, person=person,
         company=account.company, slice_derived=slice_derived, channel=row.channel,
         linkedin=Attio.value(person, 'linkedin'), campaign_row=row.row,
         campaign_id=row.campaign_id, use_case=row.use_case, needs_contact=contact,
@@ -658,7 +709,7 @@ def _reverify(picks: list[PersonPick], today: date) -> list[dict]:
 
 def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
          remaining: dict[str, int], rank_fn: RankFn | None = None,
-         persona_fn=None, facts=None) -> FillResult:
+         persona_fn=None, facts=None, magnet_fact_names=(), magnet_fit=None) -> FillResult:
     """Node 4 over the whole batch: screen, one per level per account, then
     one `allocate` call so Share % splits each persona across every account
     at once. `persona_fn=None` means the level + role fallback only;
@@ -671,8 +722,16 @@ def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
     over the batch's accounts in order (`_choose_per_level`); each chosen
     person is then allocated over their channel's rows only, so Share %
     splits each channel on its own. With the LinkedIn total at 0 nothing
-    here differs from the email-only plan."""
+    here differs from the email-only plan.
+
+    `magnet_fact_names` / `magnet_fit` (sales hook x magnet, CONTEXT.md
+    §3.6/§3.7, F8/F9.1) pass straight through to `allocate.allocate` (see
+    its docstring); both default to "no magnet awareness at all"."""
     assert reasons.FILL_PRECEDENCE[0] == 'fill:person_suppressed'  # lockstep with reasons.py
+    # F22.8: the canary company is dropped first, as if it were never in
+    # `accounts` at all — no stage arrival, no stop, exactly like
+    # `pick.py`'s pool and candidates drop it.
+    accounts = [a for a in accounts if not _is_canary_account(a)]
     persona_counts = {k: 0 for k in PERSONA_SOURCES}
     entries: dict[str, _Entry] = {}
     l3_names: dict[str, str] = {}
@@ -699,7 +758,8 @@ def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
     if facts is not None:
         walk_facts = {acc: {**facts.account.get(acc, {}), L3_FIRST_NAME: Fact(value=name)}
                       for acc, name in l3_names.items()}
-    alloc = allocate.allocate(selected, rows, remaining, walk_facts)
+    alloc = allocate.allocate(selected, rows, remaining, walk_facts,
+                              magnet_fact_names=magnet_fact_names, magnet_fit=magnet_fit)
     for a, why in alloc.no_row_fits:
         stage.stop(a.candidate.record_id, 'fill:no_row_fits', why)
     for a in alloc.picks + alloc.held + alloc.trimmed:
