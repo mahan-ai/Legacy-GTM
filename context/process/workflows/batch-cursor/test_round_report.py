@@ -442,7 +442,11 @@ class FakeScripts:
         self.n += 1
         suffix = '-dispatch-dry-check' if dry else '-dispatch'
         path = f'tools/ingest/runs/{T}-{B}{suffix}' + (f'-{self.n}' if self.n > 1 else '') + '.json'
-        w(self.root, path, {'applied': applied, 'balanced': True, 'ended': f'{T}T15:00:00Z', 'stages': [
+        # 'started' matters now: report.newest/all (round_dispatch's lookup,
+        # replacing glob+mtime) filter by it whenever a caller passes
+        # `since`, exactly like a real report.build_report always sets.
+        w(self.root, path, {'applied': applied, 'balanced': True, 'started': rd.now(), 'ended': f'{T}T15:00:00Z',
+                            'stages': [
             {'name': 'dispatch', 'stopped': stopped}, {'name': 'preflight', 'stopped': pre},
             {'name': 'push', 'passed': passed, 'stopped': push}],
             'report': {'provider': 'smartlead', 'pushed': passed if applied else 0, 'routed': passed,

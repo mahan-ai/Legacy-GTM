@@ -652,7 +652,7 @@ def gate_for(rs: dict, root: str, b: str, *, approved: int | None, before_approv
     fin = s.get('final') or {}
     t0 = time.time()
     code, out = run(['bash', f'{W}/dispatch.sh', D, B], root, {'DRY_ONLY': '1'})
-    path = report_mod().newest('dispatch', B, dry=True, since=t0, directory=ingest_runs_dir(root))
+    path = report_mod().newest('dispatch', B, dry=True, since=t0 - 1, directory=ingest_runs_dir(root))
     if not path:
         return {'ok': False, 'checks': [{'check': 'dry-run report', 'ok': False,
                                          'detail': f'no dry-run report written (exit {code}): {tail(out, 8)}'}],
@@ -829,7 +829,7 @@ def dispatch_one(rs: dict, save, root: str, b: str, rerun: bool = False) -> bool
     if d.get('status') == 'dispatching':
         # A lost run got as far as dispatch.sh: adopt the report it wrote
         # rather than gate again (the people it pushed would read as holds).
-        path = report_mod().newest('dispatch', B, since=d.get('dispatch_started') or 0,
+        path = report_mod().newest('dispatch', B, since=(d.get('dispatch_started') or 0) - 1,
                                    directory=ingest_runs_dir(root))
         if path and (readj(root, path, {}) or {}).get('applied'):
             print(f'== {B}: adopting the dispatch report a lost run wrote ({path})')
@@ -857,7 +857,7 @@ def dispatch_one(rs: dict, save, root: str, b: str, rerun: bool = False) -> bool
     sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatching')
     code, out = run(['bash', f'{W}/dispatch.sh', D, B], root)
     print(f'== {B} dispatch: exit {code}\n{tail(out, 12)}')
-    path = report_mod().newest('dispatch', B, since=t1, directory=ingest_runs_dir(root))
+    path = report_mod().newest('dispatch', B, since=t1 - 1, directory=ingest_runs_dir(root))
     if not path or not (readj(root, path, {}) or {}).get('applied'):
         return stop('failed', f'dispatch.sh wrote no applied report (see /tmp/gtm-disp-{B}.log): {tail(out, 8)}')
     return record_done(rs, save, root, b, path, day=date.today().isoformat())
