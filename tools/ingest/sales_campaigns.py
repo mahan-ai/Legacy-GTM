@@ -53,10 +53,12 @@ PROD_CAMPAIGN_NAMES: tuple[str, ...] = (
     "sales/Leasing/L1/Agent/11-250/magnet",
 )
 DEV_MAGNET_CAMPAIGN = "dev-e2e/sales/magnet"
+DEV_RENDER_CHECK_CAMPAIGN = "dev-e2e/sales/render-check"
 DEV_UNPUSH_CHECK_CAMPAIGN = "dev-e2e/sales/unpush-check"
 DEV_READBACK_CHECK_CAMPAIGN = "dev-e2e/sales/readback-check"
 DEV_CAMPAIGN_NAMES: tuple[str, ...] = (
-    DEV_MAGNET_CAMPAIGN, DEV_UNPUSH_CHECK_CAMPAIGN, DEV_READBACK_CHECK_CAMPAIGN)
+    DEV_MAGNET_CAMPAIGN, DEV_RENDER_CHECK_CAMPAIGN, DEV_UNPUSH_CHECK_CAMPAIGN,
+    DEV_READBACK_CHECK_CAMPAIGN)
 
 # The 4 legacy email sales campaigns `rows` copies persona/Department/
 # Share %/Employee_range/sub-niche from, one donor per level (CONTEXT.md
@@ -362,11 +364,17 @@ def format_inspect_line(view: InspectView, *, baseline_senders: tuple[str, ...] 
             f"· window {view.window[0]}-{view.window[1]} {view.window[2]}")
 
 
+# Smartlead's own per-lead status word -> our plain vocabulary, for
+# `inspect --lead` only (CONTEXT.md §3.14: "prints the lead's ACTIVE or
+# PAUSED"). Anything not named here (COMPLETED, BLOCKED) prints as-is.
+_LEAD_STATUS_WORD: dict[str, str] = {"INPROGRESS": "ACTIVE"}
+
+
 def cmd_inspect(args) -> int:
     provider = _provider(args.env, apply=False)
     names = list(PROD_CAMPAIGN_NAMES if args.env != "dev" else DEV_CAMPAIGN_NAMES)
     if args.legacy:
-        names += list(SHARE_DONOR_BY_LEVEL.values())
+        names += list(LEGACY_ARCHIVE_NAMES)
     ids_by_name = _campaign_ids(args.env)
     baseline = None
     baseline_id = ids_by_name.get(SHARE_DONOR_BY_LEVEL["L4"]) or BASELINE_SENDER_CAMPAIGN_ID
@@ -383,43 +391,83 @@ def cmd_inspect(args) -> int:
             print(f"{name} · id {cid} not found")
             continue
         print(format_inspect_line(view_from_campaign(c), baseline_senders=baseline))
+        if args.legacy and name in LEGACY_ARCHIVE_NAMES:
+            counts = provider.lead_status_counts(cid)
+            print(f"  lead status counts {counts}")
     if args.lead:
-        _inspect_lead(provider, args.lead, ids_by_name)
+        attio = _attio_client(apply=False)
+        _inspect_lead(provider, attio, args.lead, ids_by_name)
     return 0
 
 
-def _inspect_lead(provider, email: str, ids_by_name: dict[str, str]) -> None:
-    for name, cid in ids_by_name.items():
-        c = provider.campaign(cid)
-        if c is None:
-            continue
-        resolved = provider._resolve_lead_id(email)
-        if resolved is None:
-            continue
-        print(f"{email} · {name} · {c.status.upper()}")
+def _inspect_lead(provider, attio, email: str, ids_by_name: dict[str, str]) -> None:
+    """CONTEXT.md §3.14 "inspect --lead": the lead's OWN campaign, found by
+    actual Smartlead membership (`campaigns_holding`), never "whichever
+    named campaign happens to come first", since `provider._resolve_lead_id`
+    alone only proves the lead EXISTS somewhere, not which of the named
+    campaigns it is in; the lead's own ACTIVE/PAUSED status, never the
+    campaign's; and the 4 field-equal lines the same comparison `readback`
+    uses (expected from Attio's `review_email` + `send_vars`, actual from
+    the lead's own `custom_fields`)."""
+    held = provider.campaigns_holding([email]).get(email.strip().lower(), set())
+    name_by_id = {cid: name for name, cid in ids_by_name.items()}
+    matches = [cid for cid in held if cid in name_by_id]
+    if not matches:
+        print(f"{email} · not found in any named campaign")
         return
-    print(f"{email} · not found in any named campaign")
+    cid = matches[0]
+    name = name_by_id[cid]
+    from .smartlead import _lead_row_from_response, _lead_status_for_campaign
+    resp = provider._request("GET", "/leads/", params={"email": email})
+    row = _lead_row_from_response(resp) or {}
+    raw_status = _lead_status_for_campaign(row, cid) or "UNKNOWN"
+    print(f"{email} · {name} · {_LEAD_STATUS_WORD.get(raw_status, raw_status)}")
+    from .attio import Attio
+    people = attio.query("people", filter={"email_addresses": email})
+    person = people[0] if people else None
+    send_vars, review_email_text = {}, ""
+    if person is not None:
+        send_vars_raw = Attio.value(person, "send_vars") or "{}"
+        send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+        review_email_text = Attio.value(person, "review_email") or ""
+    try:
+        expected = per_lead_vars(review_email_text, send_vars)
+    except ValueError:
+        expected = {k: "" for k in REQUIRED_VARS}
+    eq = fields_equal(expected, row.get("custom_fields") or {})
+    for key in REQUIRED_VARS:
+        label = "subject equal" if key == "subject_1" else f"{key} equal"
+        print(f"  {label} {eq.get(key, False)}")
 
 
 # ---------------------------------------------------------------- campaigns
 
 def dev_campaign_configs(sender: str) -> dict[str, dict]:
-    """PURE: the 3 dev campaigns' create configs (CONTEXT.md §3.11 "Dev").
-    24/7 Etc/GMT, gap 3, 50/day; one step for render-check/unpush-check/
-    readback-check-less variants are NOT built here, this is only the
-    3-step magnet twin plus its two never/always siblings, all sharing one
-    schedule/settings shape."""
+    """PURE: the 4 dev campaigns' create configs (CONTEXT.md §3.11 "Dev").
+    24/7 Etc/GMT, gap 3, 50/day. `magnet`, `unpush-check` and
+    `readback-check` share the real 3-step shape, delays [0, 0, 0] in our
+    after-semantics (PROBE-0: a newly STARTed campaign sends step 1 within
+    about 30 seconds; steps 2 and 3 thread under it and send on Smartlead's
+    own ~36-minute scheduler tick, so the [1, 1, 0] fallback is never
+    needed). `render-check` is the one-step twin render-test targets to
+    prove rendering alone, all 4 per-lead values combined into a single
+    body rather than spread across 3 real steps."""
     schedule = {"timezone": "Etc/GMT", "days_of_the_week": [0, 1, 2, 3, 4, 5, 6],
                 "start_hour": "00:00", "end_hour": "23:59",
                 "min_time_btw_emails": 3, "max_new_leads_per_day": 50}
     settings = {"send_as_plain_text": True, "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]}
     from .provider import Step, Variant
-    magnet_steps = [Step(delay_after_days=3, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
-                   Step(delay_after_days=5, variants=(Variant("", "{{email_2}}"),)),
+    magnet_steps = [Step(delay_after_days=0, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
+                   Step(delay_after_days=0, variants=(Variant("", "{{email_2}}"),)),
                    Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))]
+    render_check_steps = [Step(delay_after_days=0, variants=(Variant(
+        "{{subject_1}}",
+        "Email 1:\n{{email_1}}\n\nEmail 2:\n{{email_2}}\n\nEmail 3:\n{{email_3}}"),))]
     return {
         DEV_MAGNET_CAMPAIGN: {"steps": magnet_steps, "settings": settings, "schedule": schedule,
                              "senders": [sender]},
+        DEV_RENDER_CHECK_CAMPAIGN: {"steps": render_check_steps, "settings": settings,
+                                    "schedule": schedule, "senders": [sender]},
         DEV_UNPUSH_CHECK_CAMPAIGN: {"steps": magnet_steps, "settings": settings, "schedule": schedule,
                                     "senders": [sender]},
         DEV_READBACK_CHECK_CAMPAIGN: {"steps": magnet_steps, "settings": settings, "schedule": schedule,
@@ -446,7 +494,8 @@ def cmd_campaigns(args) -> int:
     if args.apply:
         print(f"SALES_DEV_CAMPAIGNS_JSON={json.dumps(created)}")
     else:
-        print("DRY RUN: would create the 3 dev campaigns and print SALES_DEV_CAMPAIGNS_JSON")
+        print(f"DRY RUN: would create the {len(DEV_CAMPAIGN_NAMES)} dev campaigns "
+              f"and print SALES_DEV_CAMPAIGNS_JSON")
     return 0
 
 
@@ -515,17 +564,72 @@ def build_render_test_payload(*, to_addr: str, first_name: str, last_name: str,
             "company_name": company_name, "custom_variables": cv}
 
 
+def per_lead_hold(person: dict, send_vars: dict, campaign_name: str):
+    """Prefers W4's `dispatch.per_lead_hold` when it exists (CONTEXT.md
+    §3.14 "Dispatch per-lead path"); this is the documented local fallback
+    `render-test`'s own `--selftest` exercises otherwise. The fallback
+    covers only what render-test itself needs to gate on a single
+    hand-picked person: no send_vars at all, a blank per-lead id, or
+    `hook_status` not approved. The full ordered check list (`_batch`/
+    `rendered_ids` staleness, magnet-repeat) needs batch history this
+    module never tracks on its own and stays W4's job inside the real
+    dispatch push loop. `None` means clear to push."""
+    try:
+        from . import dispatch  # type: ignore
+        return dispatch.per_lead_hold(person, send_vars, campaign_name,
+                                      sent_magnets=set(), batch="", rendered_ids=set())
+    except (ImportError, AttributeError):
+        pass
+    if not send_vars:
+        return "push:review_pending", f"no send_vars written for {campaign_name}"
+    for key in ("_hook_id", "_magnet_id", "_config_version"):
+        if not send_vars.get(key):
+            return "push:per_lead_invalid", f"blank {key}"
+    from . import dispatch
+    from .attio import Attio
+    status = Attio.value(person, dispatch.HOOK_STATUS)
+    if status == dispatch.REJECTED:
+        return "push:review_rejected", "hook_status is 'rejected'"
+    if status != dispatch.APPROVED:
+        return "push:review_pending", f"hook_status is {status!r}"
+    return None
+
+
+_RENDER_TEST_CAMPAIGNS: dict[str, str] = {
+    "magnet": DEV_MAGNET_CAMPAIGN, "render-check": DEV_RENDER_CHECK_CAMPAIGN,
+    "unpush-check": DEV_UNPUSH_CHECK_CAMPAIGN, "readback-check": DEV_READBACK_CHECK_CAMPAIGN,
+}
+
+
+def _render_test_should_activate(campaign_name: str, no_activate: bool) -> bool:
+    """`unpush-check` never activates, whatever the flag (CONTEXT.md §3.11:
+    it stays DRAFTED so `unpush` has a never-started lead to work on).
+    `--no-activate` holds off the rest."""
+    if no_activate or campaign_name == DEV_UNPUSH_CHECK_CAMPAIGN:
+        return False
+    return True
+
+
+def _activate_one(provider, cid: str, *, apply: bool) -> None:
+    c = provider.campaign(cid)
+    if c is not None and c.status == "active":
+        print("already active")
+        return
+    print(f"{'would activate' if not apply else 'activating'} ({cid})")
+    if apply:
+        provider.activate(cid)
+
+
 def cmd_render_test(args) -> int:
-    if not canary.is_e2e(args.to):
-        print(f"REFUSED: {args.to} is not an e2e address (needs the +e2e-<slug> shape)",
-              file=sys.stderr)
-        return 2
     attio = _attio_client(apply=False)
     person, company, review_email_text, send_vars = _render_test_source(args, attio)
-    if attio.query("people", filter={"email_addresses": args.to}):
-        print(f"REFUSED: {args.to} is an Attio person: use a +e2e-d1-... seed",
-              file=sys.stderr)
-        return 2
+    hold_campaign = send_vars.get("_campaign", "") if isinstance(send_vars, dict) else ""
+    hold = per_lead_hold(person, send_vars, hold_campaign)
+    if hold is not None:
+        code, reason = hold
+        if not (code == "push:review_pending" and args.allow_draft):
+            print(f"REFUSED: per_lead_hold {code}: {reason}", file=sys.stderr)
+            return 2
     try:
         payload = build_render_test_payload(
             to_addr=args.to, first_name="E2E", last_name="Render",
@@ -533,18 +637,31 @@ def cmd_render_test(args) -> int:
     except ValueError as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2
-    if args.force_mismatch:
-        payload["custom_variables"]["email_2"] = payload["custom_variables"].get("email_2", "") + " (mismatch)"
-    campaign_name = {"magnet": DEV_MAGNET_CAMPAIGN, "render-check": "dev-e2e/sales/render-check",
-                     "unpush-check": DEV_UNPUSH_CHECK_CAMPAIGN,
-                     "readback-check": DEV_READBACK_CHECK_CAMPAIGN}[args.campaign]
+    expected = dict(payload["custom_variables"])
+    campaign_name = _RENDER_TEST_CAMPAIGNS[args.campaign]
     print(f"{'would push' if not args.apply else 'pushing'} to {campaign_name}: "
           f"{json.dumps({k: v for k, v in payload.items() if k != 'custom_variables'})}")
     for k in REQUIRED_VARS:
         print(f"  {k}: {payload['custom_variables'].get(k, '')!r}")
     if not args.apply:
-        print("DRY RUN: would add_lead, read back, and (unless --no-activate) leave DRAFTED")
+        print("DRY RUN: would check the e2e address right before add_lead, push, read back, "
+              "and (unless --no-activate, or the campaign is unpush-check) activate")
         return 0
+    # The e2e-address and Attio-person refusals run on the FINAL payload's
+    # own email, right before add_lead (CONTEXT.md §3.14 "render-test"),
+    # never on `args.to` up front: whatever is actually about to be sent is
+    # what gets checked.
+    final_addr = payload["email"]
+    if not canary.is_e2e(final_addr):
+        print(f"REFUSED: {final_addr} is not an e2e address (needs the +e2e-<slug> shape)",
+              file=sys.stderr)
+        return 2
+    existing = attio.query("people", filter={"email_addresses": final_addr})
+    if existing:
+        rid = (existing[0].get("id") or {}).get("record_id", "")
+        print(f"REFUSED: {final_addr} is an Attio person ({rid}): use a +e2e-d1-… seed",
+              file=sys.stderr)
+        return 2
     provider = _provider("dev", apply=True)
     ids = _campaign_ids("dev")
     cid = ids.get(campaign_name)
@@ -555,7 +672,38 @@ def cmd_render_test(args) -> int:
     if not ok:
         print("REFUSED: add_lead did not confirm", file=sys.stderr)
         return 2
-    print(f"render-test: pushed {args.to} to {campaign_name} ({cid})")
+    print(f"render-test: pushed {final_addr} to {campaign_name} ({cid})")
+    if args.force_mismatch:
+        # CONTEXT.md §3.14: alters email_2 BETWEEN push and read-back,
+        # never before push, so the read-back comparison below is proven
+        # to actually catch a mismatch rather than quietly agreeing with
+        # whatever landed. Dev-only; Smartlead has no in-place field edit,
+        # so this is the same delete + re-add shape `unpush --fix` uses.
+        mismatched = dict(payload["custom_variables"])
+        mismatched["email_2"] = mismatched.get("email_2", "") + " (forced mismatch)"
+        provider.delete_lead(cid, final_addr)
+        provider.add_lead(cid, {**payload, "custom_variables": mismatched})
+    actual = _lead_custom_fields(provider, final_addr) or {}
+    row = ReadbackRow(email=final_addr, campaign=campaign_name, paused_field=None,
+                      fields_equal=fields_equal(expected, actual), luka_edit=False)
+    print(format_readback_line(row))
+    from .attio import Attio
+    title = Attio.value(person, "job_title") or "" if person else ""
+    level = Attio.value(person, "target_level") or "" if person else ""
+    overlay_entry = {
+        "email": final_addr, "first_name": payload["first_name"], "last_name": payload["last_name"],
+        "title": title, "level": level, "company": company, "send_vars": send_vars,
+        "enrollment": {"campaign_name": campaign_name, "smartlead_campaign_id": cid,
+                      "lane": "sales", "outcome": "Active",
+                      "hook_id": send_vars.get("_hook_id"), "magnet_id": send_vars.get("_magnet_id"),
+                      "config_version": send_vars.get("_config_version")},
+    }
+    write_dev_overlay_entry(overlay_entry)
+    print(f"render-test: wrote the dev overlay entry for {final_addr}")
+    if _render_test_should_activate(campaign_name, args.no_activate):
+        _activate_one(provider, cid, apply=True)
+    else:
+        print(f"{campaign_name}: left as is (--no-activate or unpush-check)")
     return 0
 
 
@@ -586,6 +734,72 @@ def _render_test_source(args, attio):
         if comp is not None:
             company_name = Attio.value(comp, "name") or ""
     return person, company_name, review_email_text, send_vars
+
+
+# -------------------------------------------------------------- dev overlay
+
+DEV_OVERLAY_KEY = "dev/e2e/leads.json"  # the S3 key DEV_FIXTURES_OVERLAY_KEY names (W7's cal.py/chase.py read side)
+
+
+def _dev_bucket() -> str:
+    from . import chase
+    return os.environ.get("INGEST_BUCKET") or chase.DEFAULT_BUCKET
+
+
+def _s3_get_json(bucket: str, key: str):
+    """`aws s3 cp s3://bucket/key -`, the same local-CLI read `chase.
+    AwsCliStore.get` uses (no boto3 outside the Lambda). `None` for a
+    missing key, never raised."""
+    import subprocess
+    r = subprocess.run(["aws", "s3", "cp", f"s3://{bucket}/{key}", "-"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        err = str(r.stderr or "")
+        if any(s in err for s in ("404", "NoSuchKey", "Not Found", "does not exist")):
+            return None
+        raise RuntimeError(f"s3 read failed for {key}: {err.strip()[:200]}")
+    return json.loads(r.stdout or "null")
+
+
+def _s3_put_json(bucket: str, key: str, value) -> None:
+    """`aws s3 cp <tmpfile> s3://bucket/key`. render-test is the one write
+    path this module has to S3 at all (the rest of this module's writes
+    go to the sheet, Attio or Smartlead); kept local to this function
+    rather than added to `chase.AwsCliStore`, which is read-only by
+    design (W7's file, never W5's to extend)."""
+    import subprocess
+    import tempfile
+    data = json.dumps(value, indent=2, sort_keys=True) + "\n"
+    fd, tmp_path = tempfile.mkstemp(suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(data)
+        r = subprocess.run(["aws", "s3", "cp", tmp_path, f"s3://{bucket}/{key}"],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"s3 write failed for {key}: {(r.stderr or '').strip()[:200]}")
+    finally:
+        os.unlink(tmp_path)
+
+
+def write_dev_overlay_entry(entry: dict, *, getter=None, putter=None) -> dict:
+    """Merges `entry` into the dev overlay doc by email (CONTEXT.md §3.14
+    "render-test": `{email, first_name, last_name, title, level, company,
+    send_vars, enrollment:{...}}`, merged by email) and writes the result
+    back. `getter`/`putter` default to the real S3 read/write above;
+    `--selftest` injects fakes so nothing here ever touches S3. Returns
+    the new document, `{"leads": [...]}`, the same shape `dev_fixtures.py`
+    reads for the OTHER (fast-reply) dev overlay."""
+    getter = getter or (lambda: _s3_get_json(_dev_bucket(), DEV_OVERLAY_KEY))
+    putter = putter or (lambda doc: _s3_put_json(_dev_bucket(), DEV_OVERLAY_KEY, doc))
+    doc = getter() or {}
+    leads = list(doc.get("leads") or [])
+    email = str(entry.get("email") or "").strip().lower()
+    leads = [L for L in leads if str(L.get("email") or "").strip().lower() != email]
+    leads.append(entry)
+    doc = {**doc, "leads": leads}
+    putter(doc)
+    return doc
 
 
 # --------------------------------------------------------------------- readback
@@ -687,6 +901,47 @@ def cmd_readback(args) -> int:
     return _readback_batch(args)
 
 
+def _norm_text(text: str | None) -> str:
+    """Line endings and trailing spaces never count as a change (the same
+    rule `review._norm` applies), copied locally rather than importing
+    W4's `review.py` for one private helper."""
+    lines = (text or "").replace("\r\n", "\n").split("\n")
+    return "\n".join(line.rstrip() for line in lines).strip()
+
+
+def detect_luka_edit(review_email_text: str, send_vars: dict) -> bool:
+    """True when Luka's stored `review_email` no longer matches what the
+    system itself rendered into `send_vars`'s own `subject_1`/`email_1`
+    (RV-1, CONTEXT.md §3.14 "Review render v2": "Luka edited ... parsed
+    stored review_email != send_vars subject_1/email_1"). `send_vars`
+    carrying neither key at all (nothing rendered yet, e.g. a fixture
+    built by hand) reads as no edit, never a guess."""
+    if send_vars.get("subject_1") is None and send_vars.get("email_1") is None:
+        return False
+    parsed = parse_review_email_fallback(review_email_text)
+    if parsed is None:
+        return False
+    subject, body = parsed
+    return (_norm_text(subject) != _norm_text(send_vars.get("subject_1") or "")
+           or _norm_text(body) != _norm_text(send_vars.get("email_1") or ""))
+
+
+def _attio_send_vars_and_review(attio, record_id: str | None) -> tuple[dict, str]:
+    """`(send_vars, review_email_text)` for one Attio person by record id,
+    `({}, "")` when the id is missing or the record can't be found."""
+    if not record_id:
+        return {}, ""
+    from .attio import Attio
+    people = attio.by_ids("people", [record_id])
+    person = people.get(record_id)
+    if person is None:
+        return {}, ""
+    send_vars_raw = Attio.value(person, "send_vars") or "{}"
+    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    review_email_text = Attio.value(person, "review_email") or ""
+    return send_vars, review_email_text
+
+
 def _readback_one_email(args) -> int:
     attio = _attio_client(apply=False)
     provider = _provider(args.env, apply=False)
@@ -698,6 +953,7 @@ def _readback_one_email(args) -> int:
     person = people[0]
     send_vars_raw = Attio.value(person, "send_vars") or "{}"
     send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    review_email_text = Attio.value(person, "review_email") or ""
     campaign_name = send_vars.get("_campaign", "")
     ids_by_name = _campaign_ids(args.env)
     cid = ids_by_name.get(campaign_name)
@@ -708,9 +964,20 @@ def _readback_one_email(args) -> int:
     if lead_id is None:
         print(f"{args.email} · {campaign_name} · not pushed (rejected or held)")
         return 1
+    # Expected is `per_lead_vars(review_email, send_vars)`, the SAME text
+    # that actually went out (subject_1/email_1 from the approved,
+    # possibly-Luka-edited review_email; email_2/email_3 from send_vars),
+    # never `send_vars` compared on its own (CONTEXT.md §3.14: "It should
+    # enumerate from Attio send_vars plus review_email as the contract
+    # says").
+    try:
+        expected = per_lead_vars(review_email_text, send_vars)
+    except ValueError:
+        expected = {k: (send_vars.get(k) or "") for k in REQUIRED_VARS}
     actual = _lead_custom_fields(provider, args.email)
     row = ReadbackRow(email=args.email, campaign=campaign_name, paused_field=None,
-                      fields_equal=fields_equal(send_vars, actual or {}), luka_edit=False)
+                      fields_equal=fields_equal(expected, actual or {}),
+                      luka_edit=detect_luka_edit(review_email_text, send_vars))
     print(format_readback_line(row))
     return 0
 
@@ -723,6 +990,7 @@ def _lead_custom_fields(provider, email: str) -> dict | None:
 
 
 def _readback_batch(args) -> int:
+    attio = _attio_client(apply=False)
     sends = per_lead_sends_for_batch(args.batch)
     provider = _provider(args.env, apply=False)
     rows: list[ReadbackRow] = []
@@ -730,8 +998,16 @@ def _readback_batch(args) -> int:
     for send in sends:
         email = send.get("email", "")
         campaign = send.get("campaign", "")
-        expected = {"subject_1": send.get("subject_1", ""), "email_1": send.get("email_1", ""),
-                   "email_2": send.get("email_2", ""), "email_3": send.get("email_3", "")}
+        send_vars, review_email_text = _attio_send_vars_and_review(attio, send.get("record_id"))
+        try:
+            expected = per_lead_vars(review_email_text, send_vars)
+        except ValueError:
+            # No Attio record (deleted?), or review_email doesn't parse:
+            # the frozen `per_lead.sends` shape on the report itself only
+            # ever carries `subject_1` (CONTEXT.md §3.14 "readback"), never
+            # the 3 bodies, so that is all this fallback can know.
+            expected = {"subject_1": send.get("subject_1", ""), "email_1": "",
+                       "email_2": "", "email_3": ""}
         actual = _lead_custom_fields(provider, email) if email else None
         if actual is None:
             rows.append(ReadbackRow(email=email, campaign=campaign, paused_field="not_found",
@@ -739,11 +1015,16 @@ def _readback_batch(args) -> int:
             paused += 1
             continue
         rows.append(ReadbackRow(email=email, campaign=campaign, paused_field=None,
-                                fields_equal=fields_equal(expected, actual), luka_edit=False))
+                                fields_equal=fields_equal(expected, actual),
+                                luka_edit=detect_luka_edit(review_email_text, send_vars)))
     for row in rows:
         print(format_readback_line(row))
     all_equal = readback_all_equal(rows, not_pushed=0, unpushed=0,
                                    enrolled_not_in_smartlead=0, in_smartlead_not_in_report=0)
+    # The 5 trailing counts' real cross-checks (not_pushed/unpushed/
+    # enrolled_not_in_smartlead/in_smartlead_not_in_report) need Attio-wide
+    # enumeration and W4's report.all, both wave 2 work (CONTEXT.md §7.2);
+    # `paused` is the one this module can already compute on its own.
     print(f"not pushed (rejected or held): 0")
     print(f"unpushed (Never sent): 0")
     print(f"paused: {paused}")
@@ -936,11 +1217,31 @@ def cmd_activate(args) -> int:
 
 
 def _activate_dev(args) -> int:
+    """In dev it starts only `dev-e2e/` names (CONTEXT.md §3.14 "activate").
+    `unpush-check` never activates, whatever command is run: CONTEXT.md
+    §3.11 names it as the one campaign that stays DRAFTED on purpose, so
+    `unpush` can be exercised against a lead that was never started."""
     for name in DEV_CAMPAIGN_NAMES:
         if not name.startswith("dev-e2e/"):
             print(f"REFUSED: {name} is not a dev-e2e/ name", file=sys.stderr)
             return 2
-    print("dev activate: " + ", ".join(DEV_CAMPAIGN_NAMES))
+    ids_by_name = _campaign_ids("dev")
+    provider = _provider("dev", apply=args.apply)
+    for name in DEV_CAMPAIGN_NAMES:
+        if name == DEV_UNPUSH_CHECK_CAMPAIGN:
+            print(f"{name}: never activated (CONTEXT.md §3.11)")
+            continue
+        cid = ids_by_name.get(name)
+        if cid is None:
+            print(f"{name}: no id on record yet (export SALES_DEV_CAMPAIGNS_JSON first)")
+            continue
+        c = provider.campaign(cid)
+        if c is not None and c.status == "active":
+            print(f"{name}: already active")
+            continue
+        print(f"{'would activate' if not args.apply else 'activating'} {name} ({cid})")
+        if args.apply:
+            provider.activate(cid)
     return 0
 
 
@@ -952,9 +1253,23 @@ def _lead_count(provider, cid) -> int:
 # ------------------------------------------------------------------- resolvers
 
 def _campaign_ids(env: str) -> dict[str, str]:
-    """Reads the Smartlead id column off the Campaigns tab for every name
-    this module cares about, in `env`. Lazy `tools.planner` import. A
-    missing id (never written yet) is simply absent from the result."""
+    """`{name: smartlead_id}` for every name this module cares about, in
+    `env`. The 4 prod names (and the 5 legacy ones) live on the planner
+    Campaigns tab's own id column; the dev names never do (CONTEXT.md
+    §3.11/§3.14: "their ids are printed as SALES_DEV_CAMPAIGNS_JSON"), so
+    `env == "dev"` reads that JSON object straight off the environment
+    instead, the same env var `cmd_campaigns --env dev --apply` prints for
+    the operator to export. A missing id (never written, or the env var
+    never exported) is simply absent from the result, never a crash."""
+    if env == "dev":
+        raw = os.environ.get("SALES_DEV_CAMPAIGNS_JSON", "")
+        if not raw.strip():
+            return {}
+        try:
+            ids = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+        return {str(k): str(v) for k, v in (ids or {}).items() if k and v}
     try:
         client = _sheet_client(argparse.Namespace(apply=False))
         grid = client.get(f"'{CAMPAIGNS_TAB}'!A1:Z300")
