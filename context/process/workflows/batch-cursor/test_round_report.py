@@ -259,10 +259,13 @@ FRAME = 'Hi {{first_name}},\n\n{{hook}} I can send you a one-page plan to lease 
 MAGNET_LINE = 'I can send you a one-page plan to lease it faster.'
 
 
-def e1_row(rid, hook, magnet, level, line, *, status='verified', subject='leasing at Acme', company='Acme',
-           listing_days=None, found_at='2026-10-13', listing_name='The Lenox', account_id='b1-a0'):
+def e1_row(rid, hook, magnet, level, line, *, stop=None, subject='leasing at Acme', company='Acme',
+           listing_days=None, found_at='2026-10-13', listing_name='The Lenox', account_id='b1-a0',
+           window=(30, 90), detail=''):
     """One email1 state.json person row (CONTEXT SS3.8), as W3's prepare and
-    verify-ingest leave it."""
+    verify-ingest leave it. `stop` (a reason code): held before review;
+    `window`: the hook criteria prepare copied into the row."""
+    status = 'stopped' if stop else 'verified'
     facts = {}
     if listing_days is not None:
         facts = {'listing_category': {'name': 'listing_category', 'value': 'with_days', 'found_at': found_at},
@@ -272,8 +275,8 @@ def e1_row(rid, hook, magnet, level, line, *, status='verified', subject='leasin
             'status': status, 'subject_1': subject, 'company_short': company, 'frame': FRAME,
             'magnet_line': MAGNET_LINE, 'email_1': FRAME.replace('{{hook}}', line), 'listing_name': listing_name,
             'hook': {'name': hook, 'signal': 'listing' if listing_days is not None else 'none',
-                     'criteria': {'listing_days': [30, 90]} if listing_days is not None else {}},
-            'facts': facts, 'stop': None if status == 'verified' else {'reason': status, 'detail': ''}}
+                     'criteria': {'listing_days': list(window)} if listing_days is not None else {}},
+            'facts': facts, 'stop': {'reason': stop, 'detail': detail} if stop else None}
 
 
 def email1_state(root, B, people, T_=None):
@@ -324,7 +327,7 @@ def hook_magnet_round(root):
         email1_state(root, f'{L_}-{b}', {
             f'{b}-p1': e1_row(f'{b}-p1', 'H1', '24', 'L4', 'The Lenox has been listed 40 days.', listing_days=40),
             f'{b}-p2': e1_row(f'{b}-p2', 'H1', '24', 'L3', 'The Lenox has been listed 40 days.', listing_days=40,
-                              status='verify1:hold')})
+                              stop='verify1:hold')})
     return rs
 
 
@@ -380,6 +383,116 @@ def test_hook_magnet_section_with_the_real_email1_tables_when_present():
         has('real module: pair table', text, '| H1 | 24 | 2 | 0 | 0 | 0 | 2 |')
         has('real module: held before review', text, 'Held before review: 2 (verify1:hold 2)')
         has('real module: check 7 clean', text, 'Email 1 rules: 0 hits (check 7 = 0; 2 verified email(s)')
+
+
+# ------------------------------------------------------------------ F9.6: auto-reject follows the pair
+
+def write_config(root, h91='listing_days: 30-90', m90=''):
+    """A real exported config (tools.ingest.outreach_copy.dumps of the
+    builder's phase-1 TEST sheet) at the round root, with H91's (and
+    optionally magnet 90's) listing_days window set."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from tools.ingest import outreach_copy as oc
+    from tools.ingest.fixtures.outreach_copy import builder
+    sb = builder.test_set_stage_1_2()
+    for e in sb._hooks:
+        if e[0] == 'row' and e[2][0] == 'H91':
+            e[2][7] = h91
+    for e in sb._magnets:
+        if e[0] == 'row' and e[2][0] == '90':
+            e[2][10] = m90
+    cfg, problems = oc.build(sb.raw(), '2026-10-26T00:00:00Z')
+    if cfg is None:
+        raise AssertionError(f'fixture config did not build: {[p.code for p in problems]}')
+    return w(root, rr.OUTREACH_COPY_YAML, oc.dumps(cfg))
+
+
+def f96_round(root, days, *, cat='with_days', gone_later=False, row_window=(30, 90), config=True, m90='',
+              extra_e1=None):
+    """b1: p1 (account b1-a0) has a verified H91 x 90 listing-hook email 1,
+    rendered into review; b1-a0's listing research says `days` (found on
+    AS_OF). p3 (account b1-a1, listing 75 days) has an opener only, with no
+    listing-hook email. The batch's old openers stamp is replaced by p3's."""
+    rs = make_round(root)
+    B1 = f'{L}-b1'
+    facts = [{'account_id': 'b1-a0', 'name': 'listing_category', 'value': cat, 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a0', 'name': 'listing_name', 'value': 'The Lenox', 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a0', 'name': 'listing_days', 'value': str(days), 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a1', 'name': 'listing_category', 'value': 'with_days', 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a1', 'name': 'listing_days', 'value': '75', 'found_at': '2026-10-13'}]
+    if gone_later:
+        facts.append({'account_id': 'b1-a0', 'name': 'listing_category', 'value': 'none', 'found_at': '2026-10-13'})
+    w(root, f'tools/research/runs/{T}-{B1}-listings-facts.json', {'facts': facts})
+    w(root, f'tools/research/runs/{T}-{B1}-openers-openers-stamp.json',
+      {'report': {'writes': [{'record_id': pid('b1', 3), 'outreach_hook': 'The Elm unit is up for rent.'}]}})
+    people = {pid('b1', 1): e1_row(pid('b1', 1), 'H91', '90', 'L4', 'The Lenox has been up a while.',
+                                   listing_days=days, window=row_window)}
+    people.update(extra_e1 or {})
+    email1_state(root, B1, people)
+    if config:
+        write_config(root, m90=m90)
+    return rs
+
+
+def listing_hits(rs, root):
+    return sorted((h['record_id'], h['rule'], h['draft']) for h in rr.rule_breakers(rs, root, AS_OF)
+                  if h['rule'] in ('listing_window', 'listing_gone', 'listing_70'))
+
+
+def test_f96_listing_hook_follows_its_pairs_window():
+    p1, p3 = pid('b1', 1), pid('b1', 3)
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 75)
+        check('75 days under a 30-90 window: not a hit; the opener at 75 still is, at 70',
+              listing_hits(rs, root), [(p3, 'listing_70', True)])
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 95)
+        check('95 days under a 30-90 window: a hit on the draft', listing_hits(rs, root),
+              [(p1, 'listing_window', True), (p3, 'listing_70', True)])
+        top = rr.text(rs, root, AS_OF).split('## Headline')[0]
+        has('the hold block names the pair, the window and the age', top,
+            "listing past its pair's listing_days max | listing facts: H91 x 90 window 30-90: listing_days 95 on "
+            "2026-10-13, so 95 days by 2026-10-13")
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 60, gone_later=True)
+        check('the listing is gone (the newest research says none): a hit', listing_hits(rs, root),
+              [(p1, 'listing_gone', True), (p3, 'listing_70', True)])
+
+
+def test_f96_window_comes_from_the_sheet_config():
+    p1, p3 = pid('b1', 1), pid('b1', 3)
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 75, row_window=(30, 60))
+        check('the config says 30-90, the row\'s prepare-time copy 30-60: the config wins, no hit',
+              listing_hits(rs, root), [(p3, 'listing_70', True)])
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 75, row_window=(30, 60), config=False)
+        check('no exported config: the row\'s own criteria stand in (75 > 60)', listing_hits(rs, root),
+              [(p1, 'listing_window', True), (p3, 'listing_70', True)])
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 85, m90='listing_days: 30-80')
+        check('the magnet narrows the pair: H91 30-90 x magnet 90 30-80, 85 is a hit', listing_hits(rs, root),
+              [(p1, 'listing_window', True), (p3, 'listing_70', True)])
+        has('the narrowed window is named', rr.text(rs, root, AS_OF), 'H91 x 90 window 30-80')
+
+
+def test_f96_email1_holds_are_read_and_never_the_70_day_rule():
+    p2 = pid('b1', 2)
+    held = {p2: e1_row(p2, 'H91', '90', 'L3', '', listing_days=40, stop='email1:held_by_writer',
+                       detail='listing gone: the Lenox is off their site')}
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 40, extra_e1=held)
+        hits = sorted((h['record_id'], h['rule'], h['draft']) for h in rr.rule_breakers(rs, root, AS_OF)
+                      if h['record_id'] == p2)
+        check('an email1 writer hold naming a gone listing is a listing_gone hit for that person', hits,
+              [(p2, 'listing_gone', True)])
+    held = {p2: e1_row(p2, 'H91', '90', 'L3', '', listing_days=40, stop='verify1:hold',
+                       detail='listing up 80 days: reads stale')}
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 40, extra_e1=held)
+        check('a verifier hold that mentions 80 days is never the 70-day opener rule',
+              [h for h in rr.rule_breakers(rs, root, AS_OF) if h['record_id'] == p2], [])
 
 
 def test_subagent_exa_spend():
@@ -1410,6 +1523,8 @@ def test_reject_rule_breakers():
 
 TESTS = [test_report_fake_round, test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables,
          test_hook_magnet_section_with_the_real_email1_tables_when_present,
+         test_f96_listing_hook_follows_its_pairs_window, test_f96_window_comes_from_the_sheet_config,
+         test_f96_email1_holds_are_read_and_never_the_70_day_rule,
         test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,

@@ -81,9 +81,16 @@ ICP_OUT = ('pure office, retail or industrial, HOA-only, short-term rentals (STR
 
 # The runbook's four hard rule-breakers (steps 6-7): rejected before Luka
 # approves (round_dispatch.reject_rule_breakers sets hook_status=rejected).
-HARD_RULES = {'listing_gone': 'listing gone or not theirs', 'listing_70': 'listing over 70 days',
+# F9.6: a listing-hook sales email 1 follows its pair's listing_days window
+# (the sheet's, via the exported config), never LISTING_MAX_DAYS; the 70-day
+# rule stays for openers only.
+HARD_RULES = {'listing_gone': 'listing gone or not theirs',
+              'listing_window': "listing past its pair's listing_days max",
+              'listing_70': 'listing over 70 days',
               'senior_nonprofit': 'senior/nonprofit housing', 'left_firm': 'person left the firm'}
-LISTING_MAX_DAYS = 70                    # tools/research/listings.py MAX_DAYS
+LISTING_MAX_DAYS = 70                    # openers only: tools/research/listings.py's old MAX_DAYS
+OUTREACH_COPY_YAML = 'context/strategy/outreach-copy.yaml'      # tools/ingest/outreach_copy.YAML_PATH
+EMAIL1_HOLDS = ('email1:held_by_writer', 'verify1:hold')
 _NEG = re.compile(r"\b(not|no|never|isn'?t|wasn'?t|hasn'?t|hadn'?t|nor)\s+(\w+\s+){0,2}$", re.I)
 DAYS_IN_TEXT = re.compile(r'\b(\d{2,3})\+?\s*days?\b', re.I)
 
@@ -564,18 +571,72 @@ def listing_ages(root: str, s: dict, plan: dict) -> dict[str, tuple[int, str]]:
     return out
 
 
+def email1_people(root: str, s: dict, B: str) -> dict:
+    """The batch's email1 state.json `people` (CONTEXT SS3.8): the run the
+    batch state names (writes.email1.run_id), else the newest
+    tools/research/runs/<T>-<B>-email1 run. {} when there is none."""
+    rid = ((s.get('writes') or {}).get('email1') or {}).get('run_id')
+    paths = ([f'tools/research/runs/{rid}/state.json'] if rid else []) + \
+        list(reversed(files(root, f'tools/research/runs/*-{B}-email1/state.json')))
+    for p in paths:
+        people = (readj(root, p, {}) or {}).get('people')
+        if isinstance(people, dict) and people:
+            return people
+    return {}
+
+
+def outreach_config(root: str):
+    """The exported sheet config (tools.ingest.outreach_copy.load on the
+    round root's context/strategy/outreach-copy.yaml), or None when it is
+    absent or unreadable: the email1 state rows then carry the hook's own
+    criteria, as prepare read them."""
+    path = os.path.join(root, OUTREACH_COPY_YAML)
+    if not os.path.isfile(path):
+        return None
+    try:
+        return shared('tools.ingest.outreach_copy').load(path)
+    except Exception:  # noqa: BLE001 - a config error never fails the report; the row's criteria stand in
+        return None
+
+
+def pair_listing(cfg, row: dict) -> tuple[str | None, tuple[int, int] | None]:
+    """(the hook's signal, the listing_days window its PAIR allows) for one
+    email1 row. The window is the hook's `listing_days` criterion narrowed by
+    the magnet's, when the magnet has one (pairs.fit: both must hold), from
+    the exported sheet config; the row's own hook criteria (the config at
+    prepare) when the config can't be read or lacks the hook."""
+    h = cfg.hook(str(row.get('hook_id'))) if cfg is not None else None
+    m = cfg.magnet(str(row.get('magnet_id'))) if cfg is not None else None
+    rh = row.get('hook') if isinstance(row.get('hook'), dict) else {}
+    signal = h.signal if h is not None else rh.get('signal')
+    wins = []
+    for crit in ((h.criteria if h is not None else rh.get('criteria')), (m.criteria if m is not None else None)):
+        w = (crit or {}).get('listing_days') if isinstance(crit, dict) else None
+        if isinstance(w, (list, tuple)) and len(w) == 2:
+            wins.append((int(w[0]), int(w[1])))
+    if not wins:
+        return signal, None
+    return signal, (max(w[0] for w in wins), min(w[1] for w in wins))
+
+
 def rule_checks(root: str, f: dict, s: dict, plan: dict, *, hstate: dict, oi: dict, pre_rows: list[dict],
-                stamped: dict[str, tuple[str, str]], rendered: set, acct_name, as_of: date) -> tuple[list, list]:
+                stamped: dict[str, tuple[str, str]], rendered: set, acct_name, as_of: date,
+                e1: dict | None = None, cfg=None) -> tuple[list, list]:
     """(hard-rule hits, research flags) for one batch. Every hit comes from a
     structured fact or an explicit research verdict, never from guessing:
-    - listing over 70 days: the account's with_days research plus the days
+    - a listing-hook sales email 1 (F9.6, follows the pair): its account's
+      newest listing research is `none` (listing gone), or listing_days plus
+      the days since it is past the pair's listing_days max (pair_listing:
+      the sheet's window, never LISTING_MAX_DAYS)
+    - listing over 70 days (openers only): the account's with_days research plus the days
       since it (listing_days + (as_of - found_at) >= 70), for every pick whose
       stamped opener names that listing; or a stamped opener that says 70+ days
     - senior/nonprofit housing: the pre-check's out_not_pm verdict whose
       evidence says senior living, nonprofit or housing authority, for every
       pick at that account
-    - any of the four: an opener writer's or the judge's hold that names it
-      (hold_rules), for that person
+    - any of the four: an opener writer's, the judge's, the email1 writer's
+      or the email1 verifier's hold that names it (hold_rules; an email1
+      hold never counts as listing_70), for that person
     Hits: {record_id, name, company, channel, rule, evidence, source, draft}
     (draft = an email rendered into Attio review). Research flags are
     identify notes that doubt a person still going out (a draft or a stamped
@@ -592,6 +653,36 @@ def rule_checks(root: str, f: dict, s: dict, plan: dict, *, hstate: dict, oi: di
                          'channel': p.get('channel') or 'Email', 'rule': rule, 'evidence': ' '.join(evidence.split())[:300],
                          'source': source, 'draft': rid in rendered and (p.get('channel') or 'Email') == 'Email'}
     ages = listing_ages(root, s, plan)
+    cats = listing_categories(root, s, plan)
+
+    def days_by(days: int, found: str) -> int:
+        try:
+            return days + (as_of - date.fromisoformat(found)).days
+        except ValueError:
+            return days
+    for rid, row in (e1 or {}).items():
+        if not isinstance(row, dict) or row.get('status') != 'verified':
+            continue                                      # held before review: no draft, its hold is read below
+        signal, window = pair_listing(cfg, row)
+        if signal != 'listing':
+            continue
+        aid = row.get('account_id') or (picks.get(rid) or {}).get('account_id')
+        rf = row.get('facts') if isinstance(row.get('facts'), dict) else {}
+        cat = cats.get(aid) or ((rf.get('listing_category') or {}).get('value'))
+        pair = f"{row.get('hook_id')} x {row.get('magnet_id')}"
+        name = row.get('name') or (row.get('person') or {}).get('name')
+        if cat == 'none':
+            add(rid, 'listing_gone', f"{pair}: the newest listing research says {cat} (no listing of their own), "
+                                     f"the email names {row.get('listing_name') or 'a listing'}", 'listing facts', name)
+            continue
+        age = ages.get(aid)
+        if not age and str((rf.get('listing_days') or {}).get('value') or '').strip().isdigit():
+            age = (int(rf['listing_days']['value']), str(rf['listing_days'].get('found_at') or '')[:10])
+        if age and window:
+            now_days = days_by(*age)
+            if now_days > window[1]:
+                add(rid, 'listing_window', f'{pair} window {window[0]}-{window[1]}: listing_days {age[0]} on {age[1]}, '
+                                           f'so {now_days} days by {as_of}', 'listing facts', name)
     for rid, (text, kind) in stamped.items():
         p = picks.get(rid) or {}
         if kind != 'opener':
@@ -624,6 +715,16 @@ def rule_checks(root: str, f: dict, s: dict, plan: dict, *, hstate: dict, oi: di
         if hp.get('status') == 'stopped' and stop.get('reason') == 'judge:hold':
             for rule in hold_rules(stop.get('detail') or ''):
                 add(rid, rule, stop.get('detail') or '', 'judge hold', (hp.get('person') or {}).get('name'))
+    for rid, row in (e1 or {}).items():
+        stop = (row.get('stop') or {}) if isinstance(row, dict) else {}
+        if isinstance(row, dict) and stop.get('reason') in EMAIL1_HOLDS:
+            # The writer and verifier hold on gone or wrong listings, left
+            # people and out-of-ICP firms; an age they mention is never the
+            # 70-day opener rule (F9.6).
+            for rule in hold_rules(stop.get('detail') or ''):
+                if rule != 'listing_70':
+                    add(rid, rule, stop.get('detail') or '', stop['reason'].replace(':', ' ').replace('_', ' '),
+                        row.get('name'))
     flags = []
     hk = ((s.get('writes') or {}).get('hooks') or {}).get('run_id')
     going = rendered | {rid for rid, (_, kind) in stamped.items() if kind == 'hook'
@@ -868,7 +969,7 @@ def batch_facts(rs: dict, root: str, bN: str, bank: dict, as_of: date | None = N
     f['hard_hits'], f['research_flags'] = rule_checks(
         root, f, s, plan, hstate=hstate or {}, oi=oi, pre_rows=pre_rows, stamped=stamped_by_id,
         rendered={r.get('record_id') for r in f['renders']}, acct_name=acct_name,
-        as_of=as_of or datetime.now(timezone.utc).date())
+        as_of=as_of or datetime.now(timezone.utc).date(), e1=email1_people(root, s, B), cfg=outreach_config(root))
     # Luka 10-12: never a company's full name in any email ("leasing at Atrium").
     full = full_names(rs, root, plan)
     texts_by_id = [(r.get('record_id'), r.get('text') or '', 'rendered email') for r in f['renders']]
@@ -1148,7 +1249,7 @@ def render_holds(rs: dict, facts: list[dict]) -> list[str]:
                        [(b, h['name'], h['company'], HARD_RULES[h['rule']], f"{h['source']}: {h['evidence']}",
                          hit_status(h, rr)) for b, h in hits])
     else:
-        lines.append('None found in the listing facts, the pre-check, the opener holds or the judge holds.')
+        lines.append('None found in the listing facts, the pre-check, the opener, email1 or judge holds.')
     if rr.get('log'):
         lines.append(f"\nRejection log: `{rr['log']}`.")
     lines += ['', 'Research flags (identify notes doubting someone still going out; not rejected, Luka decides):', '']
