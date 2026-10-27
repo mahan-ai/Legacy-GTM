@@ -520,8 +520,10 @@ def _iter_rows(tab_label, rows, header_idx, approach_header_idx=None):
     (a section row may appear twice — Luka's block, then the loop's TEST
     block under a second `SALES` row; every row after it takes that
     section, by design, `oc:row_removed`-safe). Guidance rows above the
-    first section (today: magnet #15 "HOW WE ASK") are silently skipped
-    (never exported). A data row with a blank id is `oc:row_no_id` and is
+    first section (today: magnet #15 "HOW WE ASK") are never exported, but
+    each one gives the warning `oc:no_section` (so a guidance row that's
+    accidentally left dangling above a missing section row doesn't vanish
+    with zero trace). A data row with a blank id is `oc:row_no_id` and is
     skipped. A fully blank row is skipped with no problem at all."""
     section = None
     for r in range(header_idx + 1, len(rows)):
@@ -534,7 +536,9 @@ def _iter_rows(tab_label, rows, header_idx, approach_header_idx=None):
         if not any(str(c or '').strip() for c in row):
             continue
         if section is None:
-            continue   # guidance above the first section row
+            yield r, row, None, Problem('warning', 'oc:no_section', tab_label, r + 1, 'A',
+                                         'row above the first section row is guidance only and is never exported')
+            continue
         if col_a == '':
             yield r, row, section, Problem('warning', 'oc:row_no_id', tab_label, r + 1, 'A', 'row has no id')
             continue
@@ -1319,6 +1323,10 @@ def loads(text: str) -> OutreachCopy:
     if data['schema'] != SCHEMA:
         raise ConfigError('config:schema', f'schema {data["schema"]!r} != {SCHEMA}')
 
+    source = data.get('source')
+    if not isinstance(source, dict) or 'fingerprint' not in source:
+        raise ConfigError('config:invalid', "malformed 'source': missing key 'fingerprint'")
+
     def _hook(d):
         return Hook(id=d['id'], name=d['name'], approach=d['approach'], status=d['status'], subject=d['subject'],
                     signal=d['signal'], signal_text=d['signal_text'], levels=tuple(d['levels']),
@@ -1355,7 +1363,7 @@ def loads(text: str) -> OutreachCopy:
 
     warnings = tuple(data.get('warnings') or ())
     return OutreachCopy(version=data['version'], exported_at=data['exported_at'],
-                         fingerprint=data['source']['fingerprint'], email_1_frame=data['email_1_frame'],
+                         fingerprint=source['fingerprint'], email_1_frame=data['email_1_frame'],
                          hooks=hooks, magnets=magnets, assets=assets, ticks=ticks, warnings=warnings)
 
 

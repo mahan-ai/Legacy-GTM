@@ -112,6 +112,33 @@ def real_deps() -> Deps:
                 bucket=lambda: _real_bucket(_real_run))
 
 
+def default_client():
+    """The one client every OTHER module gets when it needs a live, read-
+    only Outreach Copy sheet client — the settled cross-worker contract
+    (CONTEXT.md §4.2, W1 row): W2's `pick.py` calls
+    `outreach_copy.require_fresh(outreach_copy_cli.default_client())`
+    before any `--apply`. `tools.planner.sheet` is imported lazily, here,
+    never at module load time — this file ships in the Lambda zip
+    alongside `outreach_copy.py` and must stay import-light; only a
+    caller that already depends on `tools.planner` (the planner itself,
+    never the Lambda) ever actually calls this function. Always
+    `dry_run=True`: this client only ever reads the sheet (`require_fresh`
+    calls `.get`), it never writes it."""
+    from tools.planner import sheet
+    return sheet.GsheetsCLI(sheet_id=oc.SHEET_ID, dry_run=True)
+
+
+# ------------------------------------------------------------- local vocab
+
+# CONTEXT.md §3.12: reserved outreach_copy reason-code vocabulary, owned by
+# this file (not `tools/ingest/reasons.py`, which is W4's). Nothing in this
+# module emits these two today; they exist so a vocabulary test elsewhere
+# (one that walks every module's registered reason codes for shape/
+# uniqueness) has something to find and register at merge, instead of the
+# codes existing only in a spec table with no module behind them.
+LOCAL_VOCAB = {'outreach_copy': frozenset({'outreach_copy:not_sales', 'outreach_copy:no_section'})}
+
+
 # ------------------------------------------------------------------ fixtures
 
 def _load_fixture_raw(path: str) -> dict:
@@ -337,9 +364,15 @@ def cmd_export(args, deps: Deps) -> int:
     display_path = args.out if (args.fixtures and args.out) else canonical_path
 
     if not args.apply:
-        bucket = '<bucket>'
-        print(f'DRY RUN: would write {display_path} ({same_state}) and upload '
-              f's3://{bucket}/{{dev,prod}}/{oc.S3_LATEST}')
+        if args.fixtures:
+            # A fixture run never reaches S3 or git (`--apply` with
+            # `--fixtures` writes only to `--out`) — the dry-run line must
+            # never promise an S3 upload that will never happen.
+            print(f'DRY RUN: would write {display_path} ({same_state}); fixtures never reach S3 or git')
+        else:
+            bucket = '<bucket>'
+            print(f'DRY RUN: would write {display_path} ({same_state}) and upload '
+                  f's3://{bucket}/{{dev,prod}}/{oc.S3_LATEST}')
         _write_report(label, 'export', {'applied': False, 'ok': True, 'started': exported_at, 'version': cfg.version,
                                          'state': same_state}, exported_at=exported_at)
         return 0
@@ -368,8 +401,15 @@ def cmd_export(args, deps: Deps) -> int:
         return 0
 
     if same_state == 'unchanged':
-        # Still re-check S3 before declaring it settled.
-        s3_lines = _s3_check(deps, new_text)
+        # Still re-check S3 before declaring it settled — against the
+        # COMMITTED file's own bytes (`previous`), never `new_text`: this
+        # call's freshly-built `cfg` always carries a brand-new
+        # `exported_at` (this function's own `oc.now_iso()`), which would
+        # make an S3 copy that already matches the committed file register
+        # as "differs" on every single re-run, since `version`/
+        # `fingerprint` being unchanged says nothing about the literal
+        # dumped text matching byte for byte.
+        s3_lines = _s3_check(deps, oc.dumps(previous))
         print(f'up to date ({cfg.version}): nothing written')
         for line in s3_lines:
             print(line)

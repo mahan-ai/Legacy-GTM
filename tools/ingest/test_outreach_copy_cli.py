@@ -20,6 +20,7 @@ import re
 import shutil
 import sys
 import tempfile
+import types
 from datetime import datetime, timezone
 
 from . import outreach_copy as oc
@@ -160,15 +161,26 @@ def _scratch_yaml_path():
     """Points `outreach_copy.YAML_PATH` (and therefore every `oc.load()` /
     `oc.YAML_PATH`-relative check inside the CLI) at a throwaway file
     outside the repo for the duration of the `with` block, then restores
-    it — so an apply-path test can never write the real committed file."""
+    it — so an apply-path test can never write the real committed file.
+
+    Also force-clears `OUTREACH_COPY_PATH` from the environment for the
+    duration: `_canonical_path()` (and `oc.load()`) check that env var
+    FIRST, ahead of `oc.YAML_PATH`, so a session that happens to have it
+    set (an operator's shell, a prior test, CI) would silently make every
+    test in this file that relies on the patched `oc.YAML_PATH` read or
+    write THAT path instead — never noticing, since nothing here asserts
+    against the ambient environment. Restored exactly as found."""
     tmp_dir = tempfile.mkdtemp(prefix='oc-cli-test-')
     rel = os.path.relpath(os.path.join(tmp_dir, 'outreach-copy.yaml'), cli.ROOT)
     old = oc.YAML_PATH
+    old_env = os.environ.pop('OUTREACH_COPY_PATH', None)
     oc.YAML_PATH = rel
     try:
         yield rel
     finally:
         oc.YAML_PATH = old
+        if old_env is not None:
+            os.environ['OUTREACH_COPY_PATH'] = old_env
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
@@ -271,8 +283,14 @@ def test_apply_order_s3_before_write_before_commit():
 # ---------------------------------------------------- 3. idempotent re-apply
 
 def test_idempotent_second_apply_prints_up_to_date_and_skips_commit():
+    """A2 regression: the committed file was built with a deliberately OLD
+    `exported_at` (never "now") — `version`/`fingerprint` don't depend on
+    it, but the literal dumped TEXT does. The re-check must compare S3
+    against the COMMITTED file's own bytes, never a freshly rebuilt dump
+    (which would carry a brand-new `exported_at` every single call and
+    make an already-matching S3 copy register as "differs" forever)."""
     b = builder.test_set_stage_1_2()
-    cfg, _ = oc.build(b.raw(), oc.now_iso())
+    cfg, _ = oc.build(b.raw(), '2020-01-01T00:00:00Z')
     text = oc.dumps(cfg)
     run = FakeRun()
     spy = _CommitSpy()
@@ -282,13 +300,20 @@ def test_idempotent_second_apply_prints_up_to_date_and_skips_commit():
         run.bucket_state[f'dev/{oc.S3_LATEST}'] = text
         run.bucket_state[f'prod/{oc.S3_LATEST}'] = text
 
-        rc = cli.main(['export', '--apply', '--label', 'cfgtest-idem'], deps=_deps(run=run, raw=b.raw(), commit=spy))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(['export', '--apply', '--label', 'cfgtest-idem'],
+                           deps=_deps(run=run, raw=b.raw(), commit=spy))
+        out = buf.getvalue()
         check('idempotent exit code', rc, 0)
         check('no commit on an unchanged export', len(spy.calls), 0)
         check_true('still re-checks S3 on an unchanged export',
                    any(c[:3] == ['aws', 's3api', 'get-object'] for c in run.calls))
         check_true('never re-guards git on an unchanged export',
                    not any(c[:2] == ['git', 'fetch'] for c in run.calls))
+        check_true('an S3 copy that matches the COMMITTED file never false-alarms as "differs"',
+                   's3 dev: match' in out and 's3 prod: match' in out)
+        check_true('never prints "differs" when nothing actually changed', 'differs' not in out)
 
         report = _read_report(report_path)
         check('idempotent report state', report['state'], 'unchanged')
@@ -755,6 +780,81 @@ def test_deploy_sh_names_outreach_copy_once_ra6_merges():
                bool(list_block) and 'outreach-copy/*' in list_block.group(0))
 
 
+# --------------------------------------- 16. default_client() (W1/W2 contract)
+
+def test_default_client_lazily_binds_the_outreach_copy_sheet():
+    """CONTEXT.md §4.2's settled cross-worker contract: W2's `pick.py`
+    calls `outreach_copy.require_fresh(outreach_copy_cli.default_client())`
+    before any `--apply`. `tools.planner` must never be imported until
+    this function actually runs — proven here with a FAKE
+    `tools.planner.sheet` module injected into `sys.modules`, so this test
+    never imports the real planner package, never shells out to
+    `~/bin/gsheets`, and would fail loudly if `default_client` ever moved
+    the import to module scope."""
+    calls: list = []
+
+    class _FakeGsheetsCLI:
+        def __init__(self, sheet_id=None, dry_run=None):
+            calls.append({'sheet_id': sheet_id, 'dry_run': dry_run})
+            self.sheet_id = sheet_id
+            self.dry_run = dry_run
+
+    fake_sheet_mod = types.ModuleType('tools.planner.sheet')
+    fake_sheet_mod.GsheetsCLI = _FakeGsheetsCLI
+    fake_planner_pkg = types.ModuleType('tools.planner')
+    fake_planner_pkg.sheet = fake_sheet_mod
+
+    old_planner = sys.modules.get('tools.planner')
+    old_sheet = sys.modules.get('tools.planner.sheet')
+    sys.modules['tools.planner'] = fake_planner_pkg
+    sys.modules['tools.planner.sheet'] = fake_sheet_mod
+    try:
+        check_true('default_client exists and is callable', callable(cli.default_client))
+        client = cli.default_client()
+        check_true('default_client returns the (fake) GsheetsCLI', isinstance(client, _FakeGsheetsCLI))
+        check('default_client binds the Outreach Copy sheet id', client.sheet_id, oc.SHEET_ID)
+        check('default_client is read-only (dry_run=True)', client.dry_run, True)
+        check('GsheetsCLI constructed exactly once', len(calls), 1)
+    finally:
+        if old_planner is None:
+            sys.modules.pop('tools.planner', None)
+        else:
+            sys.modules['tools.planner'] = old_planner
+        if old_sheet is None:
+            sys.modules.pop('tools.planner.sheet', None)
+        else:
+            sys.modules['tools.planner.sheet'] = old_sheet
+
+
+def test_scratch_yaml_path_ignores_ambient_outreach_copy_path_env_var():
+    """A1/F5 isolation bug: `_canonical_path()` checks `OUTREACH_COPY_PATH`
+    BEFORE `oc.YAML_PATH`, so if that env var happened to be set in the
+    ambient environment, `_scratch_yaml_path()` patching `oc.YAML_PATH`
+    would be silently bypassed by every other test in this file — and,
+    worse, could make a test write INTO whatever real file that env var
+    names. Proven directly here, with the env var deliberately set to a
+    decoy path for the duration."""
+    decoy_dir = tempfile.mkdtemp(prefix='oc-cli-test-decoy-')
+    decoy_path = os.path.join(decoy_dir, 'decoy-outreach-copy.yaml')
+    old_env = os.environ.get('OUTREACH_COPY_PATH')
+    os.environ['OUTREACH_COPY_PATH'] = decoy_path
+    try:
+        with _scratch_yaml_path() as yaml_path:
+            check('the env var is cleared for the duration of the scratch block',
+                  os.environ.get('OUTREACH_COPY_PATH'), None)
+            check('_canonical_path() resolves to the patched YAML_PATH, never the decoy',
+                  cli._canonical_path(), yaml_path)
+            check_true('the decoy path is never touched', not os.path.isfile(decoy_path))
+        check('the env var is restored exactly as it was found after the block',
+              os.environ.get('OUTREACH_COPY_PATH'), decoy_path)
+    finally:
+        if old_env is None:
+            os.environ.pop('OUTREACH_COPY_PATH', None)
+        else:
+            os.environ['OUTREACH_COPY_PATH'] = old_env
+        shutil.rmtree(decoy_dir, ignore_errors=True)
+
+
 FAILURE_TESTS = (
     test_dry_run_writes_nothing_and_calls_no_git_or_aws,
     test_apply_order_s3_before_write_before_commit,
@@ -776,6 +876,8 @@ FAILURE_TESTS = (
     test_cli_honors_outreach_copy_path_env_var,
     test_dry_run_wording_and_diff_names_the_changed_field,
     test_deploy_sh_names_outreach_copy_once_ra6_merges,
+    test_default_client_lazily_binds_the_outreach_copy_sheet,
+    test_scratch_yaml_path_ignores_ambient_outreach_copy_path_env_var,
 )
 
 
