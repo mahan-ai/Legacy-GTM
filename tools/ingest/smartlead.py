@@ -1610,6 +1610,24 @@ class SmartleadProvider:
         self._request("POST", f"/campaigns/{cid}/leads/{lead_id}/pause")
         return True
 
+    def delete_lead(self, cid, email: str) -> bool:
+        """DS-8 (`sales_campaigns unpush`): remove a lead from a campaign
+        outright — the no-`--fix` branch (the enrollment is then set
+        `Never sent` with an ended_date by the caller) and the first half
+        of the `--fix` repair (delete, then `add_lead` the corrected
+        payload — Smartlead v1 has no documented in-place edit of a
+        lead's custom fields, so a repair is a clean delete + re-add,
+        never a partial PATCH that could leave stale and fresh fields
+        mixed). Same dry/no-key/not-found shape as `pause_lead`/
+        `resume_lead`."""
+        if self.dry_run or not self.api_key:
+            return True
+        lead_id = self._resolve_lead_id(email)
+        if lead_id is None:
+            return False
+        self._request("DELETE", f"/campaigns/{cid}/leads/{lead_id}")
+        return True
+
     def resume_lead(self, cid, email: str) -> bool:
         """DS-4: the pair to `pause_lead` — `unpush --fix --resume` (W5's
         `sales_campaigns.py`) calls this after a lead a bad read-back

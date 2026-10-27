@@ -1014,6 +1014,37 @@ def test_resume_lead_false_when_the_lead_cannot_be_resolved():
     check("resume_lead is False, not an exception, when Smartlead has no such lead", got, False)
 
 
+def test_delete_lead_dry_run_or_no_key_short_circuits_true():
+    for p in (SmartleadProvider(api_key="k", dry_run=True),
+             SmartleadProvider(api_key="", dry_run=False)):
+        check("delete_lead short-circuits True with no live call possible",
+              p.delete_lead("cid-1", "bob@examplepm.com"), True)
+
+
+def test_delete_lead_resolves_the_id_then_deletes():
+    calls = []
+
+    def fake(req, timeout=None):
+        calls.append((req.get_method(), req.full_url))
+        if req.get_method() == "GET":
+            return _FakeResponse(b'{"data": [{"id": 555, "email": "bob@examplepm.com"}]}')
+        return _FakeResponse(b'{"ok": true}')
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    got = _with_urlopen(fake, lambda: p.delete_lead("cid-1", "bob@examplepm.com"))
+    check("delete_lead returns True once the lead resolves", got, True)
+    check("it DELETEs the resolved lead id",
+          calls[-1], ("DELETE", f"{SMARTLEAD_BASE}/campaigns/cid-1/leads/555?api_key=test-key"))
+
+
+def test_delete_lead_false_when_the_lead_cannot_be_resolved():
+    def fake(req, timeout=None):
+        return _FakeResponse(b'{"data": []}')
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    got = _with_urlopen(fake, lambda: p.delete_lead("cid-1", "ghost@examplepm.com"))
+    check("delete_lead is False, not an exception, when Smartlead has no such lead", got, False)
+
+
 def test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape():
     # Byte-for-byte proof the two are a mirrored pair — only the verb differs.
     calls = []
@@ -1807,6 +1838,9 @@ TESTS = (
     test_resume_lead_dry_run_or_no_key_short_circuits_true,
     test_resume_lead_resolves_the_id_then_posts_resume,
     test_resume_lead_false_when_the_lead_cannot_be_resolved,
+    test_delete_lead_dry_run_or_no_key_short_circuits_true,
+    test_delete_lead_resolves_the_id_then_deletes,
+    test_delete_lead_false_when_the_lead_cannot_be_resolved,
     test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape,
     test_enrich_warmup,
     test_no_network_guard,
