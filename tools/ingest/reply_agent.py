@@ -3078,8 +3078,10 @@ class LeadMagnets:
         assets = getattr(cfg, "assets", None) or {}
         named = [assets[a] for a in (getattr(magnet, "assets", None) or ()) if a in assets]
         mc = _magnet_mod("magnet_context")
+        # `assets`: the copy's whole asset map (id -> Asset); the block names
+        # the ones the Reply context does, each `[asset N]` filled in.
         block = mc.block(ref, magnet, hook, level=pointer_mod.replier_level(lead, ev) or "unknown",
-                         deliver_by=shown, status_line=magnet_status_line(rec), assets=named)
+                         deliver_by=shown, status_line=magnet_status_line(rec), assets=assets)
         notes = []
         if not str(getattr(magnet, "reply_context", "") or "").strip():
             notes.append(f"magnet {magnet.id} has no Reply context: draft only")
@@ -3118,7 +3120,13 @@ class LeadMagnets:
     def _floored_days(self, cal: dict, now: datetime, lead_tz: str, floor: date) -> list[dict]:
         """`Cal.days(..., not_before=)`: nothing before `floor` (nor before
         now + 20 h); a day before it never shows, whatever the calendar says."""
-        days = cal_mod.Cal(self.http).days(cal, now, lead_tz=lead_tz, not_before=floor)
+        client = cal_mod.Cal(self.http)
+        try:
+            days = client.days(cal, now, lead_tz=lead_tz, not_before=floor)
+        except TypeError:
+            # A cal.py without `not_before` (before RA-4a merges): today's
+            # window, cut at the floor below.
+            days = client.days(cal, now, lead_tz=lead_tz)
         return [d for d in days if str(d.get("date") or "") >= floor.isoformat()]
 
     def _magnet_availability(self, email: str, lead_tz: str, floor: date | None) -> dict:
@@ -3182,7 +3190,7 @@ class LeadMagnets:
                 asset=lane_asset("sales", assets), campaign_name=ctx["campaign_name"], lead=lead or {},
                 thread=ctx["thread"], reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"),
                 now=self.now(), availability=MAGNET_AVAILABILITY, tour_video="",
-                extra="\n\n".join(p for p in (extra, mag["block"], mag["extra"], MAGNET_FIELDS,
+                extra="\n\n".join(p for p in (extra, mag["block"], mag["extra"] or MAGNET_FIELDS,
                                               ctx.get("writer_note")) if p),
                 companies=turn_companies(ev, state, lead))
             out, usage = self.model.complete(messages, schema=MAGNET_OUTPUT_SCHEMA)
@@ -3313,13 +3321,14 @@ class LeadMagnets:
         state["magnet"] = rec
         state.setdefault("magnets_done", [])
         self.store.put(self.thread_key(email), state)
-        ok, why = self._magnet_list_sync(ev, state, rec, ctx)
+        ok, why = self._magnet_list_sync(ev, state, rec, ctx, ref=ref, magnet=magnet, hook=hook)
         if not ok:
             self.log(kind="magnet_register_failed", lead=email, magnet=rec["id"], error=why)
             return False, why
         return True, ""
 
-    def _magnet_list_sync(self, ev: dict, state: dict, rec: dict, ctx: dict) -> tuple[bool, str]:
+    def _magnet_list_sync(self, ev: dict, state: dict, rec: dict, ctx: dict, *, ref: dict,
+                          magnet, hook) -> tuple[bool, str]:
         """The person on Attio's Magnet needed list (`magnet_list.sync`).
         Dev has no Attio: skipped. Never raises."""
         email = state["lead_email"]
@@ -3330,17 +3339,18 @@ class LeadMagnets:
         if not person:
             self.log(kind="magnet_list_failed", lead=email, magnet=rec["id"], error="no Attio person id")
             return False, "no Attio person id"
-        values = {"magnet": f"{rec['id']} · {rec['name']}", "hook": f"{rec['hook_id']} · {rec['hook_name']}",
-                  "said_yes_at": rec["yes_at"], "draft_due": rec["draft_due"], "deliver_by": rec["deliver_by"],
-                  "stage": "Needed", "campaign": state.get("campaign_name") or ctx.get("campaign_name"),
-                  "slack_thread": slack_thread_link(state.get("channel"), state.get("thread_ts"))}
         try:
-            attio = getattr(self, "magnet_list_attio", None)
+            ml = _magnet_mod("magnet_list")
+            values = ml.entry_values(
+                ref, magnet, hook,
+                said_yes_at=rec["yes_at"], draft_due=rec["draft_due"], deliver_by=rec["deliver_by"],
+                campaign=state.get("campaign_name") or ctx.get("campaign_name"),
+                slack_thread=slack_thread_link(state.get("channel"), state.get("thread_ts")))
+            attio = self._attio_factory() if self._attio_factory else None
             if attio is None:
                 from .attio import Attio
                 attio = Attio(dry_run=False)
-            result = _magnet_mod("magnet_list").sync(attio, person_id=person,
-                                                     values={k: v for k, v in values.items() if v})
+            result = ml.sync(attio, person_id=person, values=values)
         except Exception as e:
             why = str(e)[:120] if isinstance(e, (ReplyAgentError, RuntimeError)) else type(e).__name__
             self.log(kind="magnet_list_failed", lead=email, magnet=rec["id"], error=why)
