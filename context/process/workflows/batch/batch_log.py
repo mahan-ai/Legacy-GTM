@@ -246,7 +246,8 @@ MAX_ROUNDS = 6                                    # email rounds (contact_driver
 # Cursor batch.py stage -> stage number; prepare is left to the files (1-3).
 CURSOR_STAGE = {'contact': 4, 'contact2': 4, 'hooks-write': 5, 'hooks-judge': 5, 'finish': 5}
 HOOK_DONE = ('written', 'judged', 'stamped', 'stopped')   # a hooks state.json person that is done
-EMAIL1_DONE = ('written', 'verified', 'stopped')  # an email1 state.json person that is done (CONTEXT.md 3.8)
+EMAIL1_DONE = ('verified', 'stopped')  # an email1 state.json person that is done: 'written' still awaits the
+# verifier, so it is NOT done (ORC-CC; CONTEXT.md 3.8 status order prompted/written/verified/stopped)
 
 
 def _stamp(ts: float) -> str:
@@ -542,6 +543,8 @@ BANK_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-(.+)-bank(?:-\d+)?\.json$')
 PEOPLE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-(.+)-people\.csv$')
 ROUND_RE = re.compile(r'^(\d{4}-\d{2}-\d{2})-(.+)-round-state\.json$')
 BATCH_RE = re.compile(r'^(loop|cursor)-')
+FINDTXT_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-(.+)-find\.txt$')          # pick.py's finder job list, per pick label
+BATCH_SUFFIX_RE = re.compile(r'^(.+)-b\d+[a-z]?$')                      # a full batch name -> its pick label
 
 
 def round_context(root: str, listing, times=None) -> dict:
@@ -550,13 +553,19 @@ def round_context(root: str, listing, times=None) -> dict:
     the find logs' '<B> <domain> exit N' lines (a batch's round is the log
     that names it: loop-oct12-b25 was searched by round loop-oct12r2), the
     bank reports and combined people CSVs per label, and the Cursor round
-    state (+ its prepare file) per batch. Missing or broken files are
-    skipped; nothing here ever fails a sync."""
+    state (+ its prepare file) per batch. find.txt (pick.py's finder job
+    list, one per pick label, every sub-batch's lines in it) says which
+    accounts still need a finder run; an account a re-pick reuses from the
+    bank is never in it, so find_needed/find_labels let a batch's "Finding
+    people" count it done without waiting for a report that will never
+    come. Missing or broken files are skipped; nothing here ever fails a
+    sync."""
     times = times or {}
     P, F, I = 'tools/planner/runs', 'tools/finder/runs', 'tools/ingest/runs'
     ctx = {'picking': {}, 'rounds': collections.defaultdict(set), 'exits': collections.defaultdict(dict),
            'logs': collections.defaultdict(set), 'banks': collections.defaultdict(list), 'people_csv': {},
-           'cursor_round': {}, 'times': times}
+           'cursor_round': {}, 'find_needed': collections.defaultdict(set), 'find_labels': set(),
+           'times': times}
     for n in listing.get(P, []):
         rel = f'{P}/{n}'
         m = CAND_RE.match(n)
@@ -580,6 +589,18 @@ def round_context(root: str, listing, times=None) -> dict:
                             ctx['exits'][e.group(1)][e.group(2).lower()] = int(e.group(3))
                             ctx['rounds'][e.group(1)].add(m.group(1))
                             ctx['logs'][e.group(1)].add(rel)
+            except OSError:
+                pass
+            continue
+        m = FINDTXT_RE.match(n)
+        if m:
+            ctx['find_labels'].add(m.group(1))
+            try:
+                with open(os.path.join(root, rel), encoding='utf-8', errors='replace') as f:
+                    for line in f:
+                        parts = line.strip().split(None, 1)
+                        if len(parts) == 2:
+                            ctx['find_needed'][parts[0]].add(parts[1].strip().lower())
             except OSError:
                 pass
             continue
@@ -685,6 +706,24 @@ def _preferred(paths: list[str], docs: dict) -> dict | None:
         return None
     newest = max(pick, key=lambda p: (_epoch(docs[p].get('started')) or 0.0, p))
     return docs[newest]
+
+
+def _find_needed(ctx: dict, name: str) -> set[str] | None:
+    """Domains find.txt still wants searched for this batch, or None when
+    no find.txt round was found for it at all (an old batch from before
+    find.txt existed, or one this sync's file listing doesn't cover): the
+    caller then falls back to the coverage signals alone. A batch with a
+    key in `find_needed` (even an empty set: every account was re-picked,
+    so find.txt names none of them) is a known round; so is one whose pick
+    label (name minus its trailing `-b<N>`) is in `find_labels`, even with
+    zero lines of its own."""
+    fn = ctx.get('find_needed') or {}
+    if name in fn:
+        return fn[name]
+    m = BATCH_SUFFIX_RE.match(name)
+    if m and m.group(1) in (ctx.get('find_labels') or ()):
+        return set()
+    return None
 
 
 def batch_accounts(root: str, b: dict) -> dict[str, set[str]]:
@@ -944,15 +983,18 @@ def batch_evidence(root: str, b: dict, j: dict, ctx: dict, *, files, accounts, p
     if pick:
         add(pick.get('at'))
     # Finding people: a cohort account is done when a finder report covers it
-    # (by its report.accounts, else by the report's file slug) or a find log
-    # has its '<B> <domain> exit N' line.
+    # (by its report.accounts, else by the report's file slug), a find log
+    # has its '<B> <domain> exit N' line, or (re-picked firms, which reuse
+    # the bank and are never searched again) find.txt never asked for it.
     accts = batch_accounts(root, b) if b.get('cohort') else {}
     exits = set((ctx.get('exits') or {}).get(name) or ())
     covered = set((ctx.get('covered') or {}).get(name) or ())
     slugs = {f.rsplit('-find-', 1)[1][:-5] for f in files if f.startswith('tools/finder/runs/')
              and f'-{name}-find-' in f and f.endswith('.json') and not f.endswith('-site-email-facts.json')}
+    needed = _find_needed(ctx, name)
     done = sum(1 for rid, doms in accts.items()
-               if rid in covered or doms & exits or {d.replace('.', '-') for d in doms} & slugs)
+               if rid in covered or doms & exits or {d.replace('.', '-') for d in doms} & slugs
+               or (needed is not None and not (doms & needed)))
     for rel in (ctx.get('logs') or {}).get(name) or ():
         add(local_time(rel))
     # Saving to CRM: the round's bank (a batch's round = rounds_of)

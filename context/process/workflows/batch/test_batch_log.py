@@ -1404,13 +1404,54 @@ def test_email1_progress_combines_with_hooks():
         w(root, f'{R}/{TD}-{B}-email1/state.json', {'batch': B, 'people': {
             'p0': {'status': 'verified'}, 'p1': {'status': 'written'}, 'p2': {'status': 'prompted'}}}, mtime=t0)
         os.utime(os.path.join(root, f'{R}/{TD}-{B}-email1'), (ts(t0), ts(t0)))
-        check('email1 alone: verified and written count as done, prompted does not (3 total)',
-              stage_row(root, B), ('Writing emails', '2 of 3 written'))
+        check('email1 alone: only verified (and stopped) count as done; written still awaits the '
+              'verifier, prompted does not (3 total)',
+              stage_row(root, B), ('Writing emails', '1 of 3 written'))
         w(root, f'{R}/{TD}-{B}-hooks/state.json', {'people': {
             'a': {'status': 'stamped'}, 'b': {'status': 'tiered'}}}, mtime=t0)
         os.utime(os.path.join(root, f'{R}/{TD}-{B}-hooks'), (ts(t0), ts(t0)))
         check('email1 and hooks combine into one written/total, never two progress lines',
-              stage_row(root, B), ('Writing emails', '3 of 5 written'))
+              stage_row(root, B), ('Writing emails', '2 of 5 written'))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_find_txt_repicked_accounts_count_as_done():
+    print('Finding people: an account absent from find.txt (a re-pick reusing the bank, never searched '
+          'again) counts as done too, instead of waiting forever for a report that will never come')
+    root = tempfile.mkdtemp(prefix='batch-log-findtxt-')
+    P = 'tools/planner/runs'
+    L, B = 'loop-ft', 'loop-ft-b1'
+    t0 = datetime(2026, 10, 15, 9, 0)
+    try:
+        w(root, f'{P}/{PD}-{B}-cohort.txt', text='A1\tda1.com\tda1.com\nA2\tda2.com\tda2.com\n', mtime=t0)
+        check('cohort only, no find.txt for this round seen yet: the old coverage-only rule',
+              stage_row(root, B), ('Finding people', '0 of 2 accounts'))
+        # this pick's find.txt names only da1.com: da2.com was a re-pick (bank reused, never searched again)
+        w(root, f'{P}/{PD}-{L}-find.txt', text=f'{B} da1.com\n', mtime=t0)
+        check('find.txt names only da1.com: da2.com (absent, re-picked) counts as done too',
+              stage_row(root, B), ('Finding people', '1 of 2 accounts'))
+        w(root, f'{P}/{PD}-{L}-find-find.log', text=f'{B} da1.com exit 0\n', mtime=t0)
+        check('da1.com is also searched now (its exit line): both accounts done, the batch moves on '
+              '(before this fix da2.com would never count, so this batch stayed stuck forever)',
+              stage_row(root, B), ('Saving to CRM', ''))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_find_txt_empty_for_a_fully_repicked_batch():
+    print('Finding people: a batch whose round has a find.txt naming no one (every account was re-picked) '
+          'is fully done, never stuck at 0 of N forever')
+    root = tempfile.mkdtemp(prefix='batch-log-findtxt2-')
+    P = 'tools/planner/runs'
+    L, B = 'loop-fz', 'loop-fz-b2'
+    t0 = datetime(2026, 10, 15, 9, 0)
+    try:
+        w(root, f'{P}/{PD}-{B}-cohort.txt', text='A1\tda1.com\tda1.com\n', mtime=t0)
+        w(root, f'{P}/{PD}-{L}-find.txt', text='', mtime=t0)  # this round's find.txt exists, names no one
+        check('find.txt exists for this round but names no one: the only account is a re-pick, already '
+              'done, and the batch moves on instead of sitting at "Finding people 0 of 1" forever',
+              stage_row(root, B), ('Saving to CRM', ''))
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -2063,7 +2104,9 @@ if __name__ == '__main__':
               test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through,
               test_people_found_by_membership, test_not_sent_and_spend_fixes, test_daily_tab,
               test_daily_never_breaks_batches, test_conversations_match_north_star, test_fixed_zone,
-              test_claude_code_lifecycle, test_email1_progress_combines_with_hooks, test_cursor_lifecycle,
+              test_claude_code_lifecycle, test_email1_progress_combines_with_hooks,
+              test_find_txt_repicked_accounts_count_as_done, test_find_txt_empty_for_a_fully_repicked_batch,
+              test_cursor_lifecycle,
               test_stage_of_pure, test_trailing_sync, test_throttle_on_attempt, test_merge_across_machines,
               test_archived_batches, test_merge_keeps_tab_status_over_fallback_sent, test_nits, test_e_formulas_by_header]:
         t()
