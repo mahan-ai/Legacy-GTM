@@ -1894,13 +1894,21 @@ def test_write_with_a_non_json_2xx_body_returns_ok_raw():
     # scrubbed if a vendor page ever echoes the request URL.
     long_body = ("x" * 600).encode()
     for method in ("POST", "PATCH", "PUT", "DELETE"):
-        r = _with_urlopen(lambda req, timeout=None: _FakeResponse(long_body),
-                          lambda: p._request(method, "/campaigns/1/leads", {"a": 1}))
-        check(f"{method} non-JSON body capped at 500 chars", (r.get("ok"), len(r.get("raw", ""))), (True, 500))
+        try:
+            r = _with_urlopen(lambda req, timeout=None: _FakeResponse(long_body),
+                              lambda: p._request(method, "/campaigns/1/leads", {"a": 1}))
+            got = (r.get("ok"), len(r.get("raw", "")))
+        except Exception as e:      # noqa: BLE001
+            got = f"raised {type(e).__name__}"
+        check(f"{method} non-JSON body capped at 500 chars", got, (True, 500))
     echoed = b"<html>see https://server.smartlead.ai/api/v1/x?api_key=test-key</html>"
-    r = _with_urlopen(lambda req, timeout=None: _FakeResponse(echoed),
-                      lambda: p._request("POST", "/campaigns/1/status", {"status": "PAUSED"}))
-    check("the key never appears in a write's raw text", "test-key" in r["raw"], False)
+    try:
+        r = _with_urlopen(lambda req, timeout=None: _FakeResponse(echoed),
+                          lambda: p._request("POST", "/campaigns/1/status", {"status": "PAUSED"}))
+        leaked = "test-key" in r["raw"]
+    except Exception as e:      # noqa: BLE001
+        leaked = f"raised {type(e).__name__}"
+    check("the key never appears in a write's raw text", leaked, False)
 
 
 def test_get_with_a_non_json_2xx_body_raises_redacted_smartlead_error():
