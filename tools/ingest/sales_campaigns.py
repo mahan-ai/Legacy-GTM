@@ -43,7 +43,7 @@ import re
 import sys
 import urllib.parse
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import account_state
 from . import canary
@@ -1070,6 +1070,11 @@ def per_lead_sends_for_batch(batch: str, runs_dir: str | None = None) -> list[di
 def _planner_runs_dir() -> str:
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "planner", "runs")
+
+
+def _research_runs_dir() -> str:
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "research", "runs")
 
 
 def _final_plan_paths(batch: str, runs_dir: str | None = None) -> list[str]:
@@ -2832,6 +2837,91 @@ def exercise_plan_not_exercised(stage: str, live_pairs) -> list[tuple[str, str]]
     return [p for p in wanted if p not in live]
 
 
+# H91's own `listing_days: 30-69` and H92's own `title_has: leasing agent,
+# leasing consultant` (CONTEXT.md §2.4's hook table) -- the two numbers
+# the exerciser's facts fixture is pinned against, so changing either
+# hook's own criteria is the only way this fixture goes stale.
+H91_LISTING_DAYS_RANGE: tuple[int, int] = (30, 69)
+H92_TITLE_HAS: tuple[str, ...] = ("leasing agent", "leasing consultant")
+# One level per pair, in `exercise_plan_pairs`'s own fixed order
+# (always-fit-hook x magnet1, always-fit-hook x magnet2, signal-hook x
+# magnet1, signal-hook x magnet2): L1-L4 all fit the always-fit hook,
+# so this spread is never invalid for the pairs that actually run.
+EXERCISE_PAIR_LEVELS: tuple[str, str, str, str] = ("L4", "L3", "L2", "L1")
+
+
+def exercise_plan_listing_days() -> int:
+    """PURE: the middle of H91's listing_days range (CONTEXT.md §3.14
+    "exercise-plan": "listing days in the middle of H91's range")."""
+    lo, hi = H91_LISTING_DAYS_RANGE
+    return (lo + hi) // 2
+
+
+def exercise_plan_hiring_title() -> str:
+    """PURE: H92's own title_has, first entry, title-cased (CONTEXT.md
+    §3.14: "a ... hiring post whose title comes from H92's title_has")."""
+    return H92_TITLE_HAS[0].title()
+
+
+def exercise_plan_facts_doc(today: date, *, account_id: str, domain: str, run_id: str) -> dict:
+    """PURE: the facts fixture, in the real file shape `tools/planner/
+    facts.py` reads (its own module docstring): `{run_id, generated_at,
+    facts: [{scope, account_id, domain, name, value, found_at,
+    expires_at}]}`. One listing fact at the middle of H91's
+    listing_days range, one hiring fact posted 3 days before `today`
+    titled from H92's title_has (CONTEXT.md §3.14 "exercise-plan")."""
+    found_at = today.isoformat()
+    expires_at = (today + timedelta(days=60)).isoformat()
+    posted_at = (today - timedelta(days=3)).isoformat()
+
+    def row(name: str, value) -> dict:
+        return {"scope": "account", "account_id": account_id, "domain": domain,
+               "name": name, "value": str(value), "found_at": found_at, "expires_at": expires_at}
+    return {"run_id": run_id, "generated_at": f"{found_at}T00:00:00Z",
+           "facts": [row("listing_category", "slow"), row("listing_name", "234 Canary Row"),
+                     row("listing_days", exercise_plan_listing_days()),
+                     row("hiring_category", "leasing"),
+                     row("hiring_title", exercise_plan_hiring_title()),
+                     row("hiring_posted", posted_at)]}
+
+
+def exercise_plan_picks(pairs: list[tuple[str, str]], *, account_id: str,
+                        people_by_pair: dict[str, dict]) -> list[dict]:
+    """PURE: one pick per Live pair (CONTEXT.md §3.14 "exercise-plan":
+    "one canary person per Live pair ... each pick carries pin_pair"),
+    the matching canary person's own record id/email/campaign id
+    (`people_by_pair`, built by the caller since creating a person is a
+    real Attio write, never something a pure function does), levels
+    spread across the 4 slots so every one of the pair's eligible
+    levels is exercised, never just one. A pair with no matching
+    person yet (creation failed) still gets a pick -- `record_id`/
+    `email` blank -- so the caller can report it rather than silently
+    dropping a Live pair from the plan."""
+    picks = []
+    for i, (hook_id, magnet_id) in enumerate(pairs):
+        level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
+        pair_key = f"{hook_id}x{magnet_id}"
+        person = people_by_pair.get(pair_key) or {}
+        picks.append({"record_id": person.get("record_id", ""), "account_id": account_id,
+                     "lane": "sales", "level": level, "email": person.get("email", ""),
+                     "campaign_row": _campaign_name_for_level(level),
+                     "campaign_ids": [person.get("campaign_id", "")], "pin_pair": pair_key})
+    return picks
+
+
+def exercise_plan_final_plan_doc(*, account_id: str, domain: str, facts_path: str,
+                                 picks: list[dict]) -> dict:
+    """PURE: the synthetic final plan, in the real `<date>-<batch>-final-
+    plan.json` shape (`tools/planner/batch_index.py`'s own selftest
+    fixture: `accounts`/`facts_paths`/`picks`/`allocation`). One canary
+    account; `facts_paths` points at the facts fixture the SAME run
+    writes alongside it."""
+    return {"accounts": [{"record_id": account_id, "name": canary.CANARY_COMPANY_NAME,
+                          "domain": domain, "employee_range": "11-50"}],
+           "facts_paths": [facts_path], "picks": picks,
+           "allocation": {"groups": [], "walk": {}}}
+
+
 def cmd_exercise_plan(args) -> int:
     label = exercise_label(args.stage)
     cfg = _load_outreach_copy_config()
@@ -2854,9 +2944,89 @@ def cmd_exercise_plan(args) -> int:
              f"(canaries only), a render-test to a +e2e-d{args.stage[-1]}-… seed and a reply, "
              f"per pair")
         return 0
-    print(f"{label}: would run the real writer/verifier/render pipeline here (--apply); "
-         f"not wired in this build (cross-owner: tools.research, sales_send dispatch) -- "
-         f"see CONTEXT.md §3.14 'exercise-plan'")
+
+    # ---- the in-scope part: one canary person per Live pair, the
+    # synthetic final plan/facts/routing fixtures, and the one deterministic
+    # pipeline step (`email1 prepare --batch <label>`) this CLI can itself
+    # attempt. The writer, verifier, render, render-test and reply steps
+    # that follow are each a live subagent call this stdlib module never
+    # makes on its own; they are named, never silently skipped as done.
+    attio = _attio_client(apply=True)
+    try:
+        company_id = _ensure_canary_company(attio)
+    except Exception as e:
+        print(f"REFUSED: could not resolve the canary company ({type(e).__name__}: {e})",
+             file=sys.stderr)
+        return 2
+    if not company_id:
+        print("REFUSED: could not resolve the canary company", file=sys.stderr)
+        return 2
+    cids_by_name = _campaign_ids("prod")
+    people_by_pair: dict[str, dict] = {}
+    for i, (hook_id, magnet_id) in enumerate(pairs):
+        level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
+        pair_key = f"{hook_id}x{magnet_id}"
+        seed = f"lukaeric+e2e-d{args.stage[-1]}-{pair_key.lower()}@naironapp.com"
+        try:
+            person_id = _create_canary_person(attio, seed=seed, level=level, company_id=company_id)
+        except Exception as e:
+            person_id = None
+            print(f"  {pair_key}: could not create the canary person ({type(e).__name__}: {e})",
+                 file=sys.stderr)
+        campaign_id = cids_by_name.get(_campaign_name_for_level(level), "")
+        people_by_pair[pair_key] = {"record_id": person_id or "", "email": seed,
+                                    "campaign_id": campaign_id}
+        print(f"  {pair_key}: {'created' if person_id else 'FAILED to create'} {seed} "
+             f"({person_id or '-'})")
+
+    today = date.today()
+    date_str = today.isoformat()
+    domain = "e2e-canary.naironai.com"
+    picks = exercise_plan_picks(pairs, account_id=company_id, people_by_pair=people_by_pair)
+    facts_rel = f"tools/research/runs/{date_str}-{label}-facts.json"
+    facts_abs = os.path.join(_research_runs_dir(), f"{date_str}-{label}-facts.json")
+    plan_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-final-plan.json")
+    routing_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-routing.json")
+    facts_doc = exercise_plan_facts_doc(today, account_id=company_id, domain=domain,
+                                       run_id=f"{date_str}-{label}-facts")
+    plan_doc = exercise_plan_final_plan_doc(account_id=company_id, domain=domain,
+                                            facts_path=facts_rel, picks=picks)
+    routing_doc = {"person_campaign": {p["record_id"]: p["campaign_ids"][0] for p in picks
+                                      if p.get("record_id") and (p.get("campaign_ids") or [""])[0]}}
+    try:
+        for path, doc in ((facts_abs, facts_doc), (plan_abs, plan_doc), (routing_abs, routing_doc)):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(doc, f, indent=1)
+    except OSError as e:
+        print(f"REFUSED: could not write the plan/facts/routing fixture ({type(e).__name__}: {e})",
+             file=sys.stderr)
+        return 2
+    print(f"{label}: wrote the final plan ({plan_abs}), facts ({facts_abs}) and routing "
+         f"({routing_abs}) fixtures; {len(picks)} pick(s), listing_days="
+         f"{exercise_plan_listing_days()}, hiring posted "
+         f"{(today - timedelta(days=3)).isoformat()} titled {exercise_plan_hiring_title()!r}")
+
+    # `email1 prepare --batch <label>`: W3's module (tools.research.email1),
+    # not merged into this wave's base. Best-effort, exactly like
+    # `_canary_dry_dispatch`'s own subprocess seam: a module that isn't
+    # there yet is reported plainly, never silently "succeeded".
+    import subprocess
+    try:
+        proc = subprocess.run([sys.executable, "-m", "tools.research", "email1", "prepare",
+                              "--batch", label], capture_output=True, text=True, timeout=30)
+        ok = proc.returncode == 0
+        print(f"  email1 prepare --batch {label}: {'ok' if ok else 'FAILED'} (rc={proc.returncode})")
+        if not ok:
+            tail = [ln for ln in (proc.stderr or proc.stdout or "").splitlines() if ln.strip()][-1:]
+            if tail:
+                print(f"    {tail[0]}", file=sys.stderr)
+    except Exception as e:
+        print(f"  email1 prepare --batch {label}: could not run ({type(e).__name__}: {e})",
+             file=sys.stderr)
+    print(f"  remaining (needs the live writer/verifier subagents, run by hand or by the "
+         f"loop, never by this CLI alone): the real writer, verifier, render (canaries "
+         f"only), a render-test to a +e2e-d{args.stage[-1]}-… seed, and a reply")
     return 0
 
 
@@ -4614,6 +4784,99 @@ def selftest() -> list[str]:
         globals()["_load_outreach_copy_config"] = real_load_cfg_ep
     check("cmd_exercise_plan: refuses when no Live pair at all can be resolved for this stage",
           (rc_ep2, "REFUSED" in out_ep2), (2, True))
+
+    check("exercise_plan_listing_days: the middle of H91's 30-69 range (CONTEXT.md §3.14 "
+         "'listing days in the middle of H91's range')",
+          exercise_plan_listing_days(), 49)
+    check("exercise_plan_hiring_title: H92's own title_has, first entry (CONTEXT.md §3.14 "
+         "'a hiring post whose title comes from H92's title_has')",
+          exercise_plan_hiring_title(), "Leasing Agent")
+    facts_doc_ep = exercise_plan_facts_doc(date(2026, 10, 27), account_id="co-ep",
+                                           domain="e2e-canary.naironai.com", run_id="r-ep")
+    facts_by_name_ep = {f["name"]: f for f in facts_doc_ep["facts"]}
+    check("exercise_plan_facts_doc: listing_days is the middle of H91's range",
+          facts_by_name_ep["listing_days"]["value"], "49")
+    check("exercise_plan_facts_doc: the hiring post is 3 days old and titled from H92's "
+         "title_has (F22.10, F26.4 mutation-check target)",
+          (facts_by_name_ep["hiring_posted"]["value"], facts_by_name_ep["hiring_title"]["value"]),
+          ("2026-10-24", "Leasing Agent"))
+    picks_ep = exercise_plan_picks([("H90", "90"), ("H91", "91")], account_id="co-ep",
+                                   people_by_pair={"H90x90": {"record_id": "p1", "email": "a@x",
+                                                             "campaign_id": "c1"}})
+    check("exercise_plan_picks: every pick carries pin_pair (CONTEXT.md §3.14 'each pick "
+         "carries pin_pair')",
+          [p["pin_pair"] for p in picks_ep], ["H90x90", "H91x91"])
+    check("exercise_plan_picks: a pair with no canary person yet still gets a pick, never "
+         "silently dropped",
+          (picks_ep[1]["record_id"], picks_ep[1]["email"]), ("", ""))
+    plan_doc_ep = exercise_plan_final_plan_doc(account_id="co-ep", domain="d",
+                                               facts_path="f.json", picks=picks_ep)
+    check("exercise_plan_final_plan_doc: the real batch_index.py shape (accounts/facts_paths/"
+         "picks/allocation)",
+          set(plan_doc_ep), {"accounts", "facts_paths", "picks", "allocation"})
+
+    # ---- cmd_exercise_plan --apply end to end: a tempdir stands in for
+    # tools/planner/runs and tools/research/runs (selftest must never
+    # write into the real repo tree), and the canary person/company
+    # creation is mocked (never a real Attio write).
+    import tempfile as _tmp_ep
+    ep_tmp = _tmp_ep.mkdtemp(prefix="exercise-plan-selftest-")
+    real_ep = (_load_outreach_copy_config, _attio_client, _ensure_canary_company,
+              _create_canary_person, _campaign_ids, _planner_runs_dir, _research_runs_dir)
+    ep_created_people: list[dict] = []
+    globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(full_s1_pairs)
+    globals()["_attio_client"] = lambda **k: object()
+    globals()["_ensure_canary_company"] = lambda attio: "co-ep-live"
+    globals()["_campaign_ids"] = lambda env: {n: f"cid-{i}" for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+    globals()["_planner_runs_dir"] = lambda: os.path.join(ep_tmp, "planner-runs")
+    globals()["_research_runs_dir"] = lambda: os.path.join(ep_tmp, "research-runs")
+
+    def _fake_create_canary_person(attio, *, seed, level, company_id):
+        pid = f"canary-{level.lower()}"
+        ep_created_people.append({"seed": seed, "level": level, "company_id": company_id, "id": pid})
+        return pid
+    globals()["_create_canary_person"] = _fake_create_canary_person
+    try:
+        buf_ep3 = io.StringIO()
+        with _ctx.redirect_stdout(buf_ep3), _ctx.redirect_stderr(buf_ep3):
+            rc_ep3 = cmd_exercise_plan(argparse.Namespace(stage="s1", apply=True))
+        out_ep3 = buf_ep3.getvalue()
+    finally:
+        (globals()["_load_outreach_copy_config"], globals()["_attio_client"],
+         globals()["_ensure_canary_company"], globals()["_create_canary_person"],
+         globals()["_campaign_ids"], globals()["_planner_runs_dir"],
+         globals()["_research_runs_dir"]) = real_ep
+    today_ep = date.today().isoformat()
+    plan_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-final-plan.json")
+    facts_path_ep = os.path.join(ep_tmp, "research-runs", f"{today_ep}-e2e-s1-x-facts.json")
+    routing_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-routing.json")
+    check("cmd_exercise_plan --apply: creates one canary person per Live pair (F22.10, F26.4 "
+         "mutation-check target: the bug this closes was 'not wired in this build', doing "
+         "nothing on any path)",
+          (rc_ep3, len(ep_created_people)), (0, 4))
+    check("cmd_exercise_plan --apply: writes the final plan, facts and routing fixtures under "
+         "e2e-s1-x, never silently skipping them",
+          all(os.path.exists(p) for p in (plan_path_ep, facts_path_ep, routing_path_ep)), True)
+    with open(plan_path_ep, encoding="utf-8") as f:
+        written_plan_ep = json.load(f)
+    check("cmd_exercise_plan --apply: the written final plan's picks all carry pin_pair, one "
+         "per Live pair",
+          sorted(p["pin_pair"] for p in written_plan_ep["picks"]),
+          ["H90x90", "H90x91", "H91x90", "H91x91"])
+    with open(facts_path_ep, encoding="utf-8") as f:
+        written_facts_ep = json.load(f)
+    written_facts_by_name_ep = {r["name"]: r["value"] for r in written_facts_ep["facts"]}
+    check("cmd_exercise_plan --apply: the written facts fixture holds the H91-range listing "
+         "days and the H92-titled 3-day-old hiring post",
+          (written_facts_by_name_ep["listing_days"],
+           written_facts_by_name_ep["hiring_title"]),
+          ("49", "Leasing Agent"))
+    check("cmd_exercise_plan --apply: reports the email1 prepare attempt plainly (the "
+         "cross-owner tools.research.email1 module isn't merged into this wave's base), "
+         "never a silent claim of success",
+          "email1 prepare --batch e2e-s1-x:" in out_ep3, True)
+    import shutil as _shutil_ep
+    _shutil_ep.rmtree(ep_tmp, ignore_errors=True)
 
     # ---- unpush --fix (via the fake provider directly, pure-ish)
     fake_provider2 = _FakeProvider()
