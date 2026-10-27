@@ -4801,6 +4801,12 @@ def _selftest_checks() -> list[str]:
     check("ReadbackRow.row_all_equal: a stray extra ('_hook_id') key fails even "
           "though all 4 required fields read back equal",
           extra_key_row.row_all_equal, False)
+    five_plain_keys_row = ReadbackRow(email="bob@acmepm.com", campaign="x", paused_field=None,
+                                      fields_equal=eq, luka_edit=False,
+                                      key_count=5, underscore_keys=())
+    check("ReadbackRow.row_all_equal: 5 keys with NO underscore key still fails (the key_count "
+          "clause on its own, not only the _ keys one)",
+          five_plain_keys_row.row_all_equal, False)
     check("format_readback_line: the stray-key row names the real count and the "
           "underscore key, never the frozen 'keys 4 · … · _keys none' line",
           (("keys 5" in format_readback_line(extra_key_row)),
@@ -6043,6 +6049,32 @@ def _selftest_checks() -> list[str]:
           "and reports it",
           (ep_prepare_calls, "email1 prepare --batch e2e-s1-x: ok" in out_ep3),
           (["e2e-s1-x"], True))
+    # A failed email1 prepare must surface as a non-zero exit (the loop
+    # reads the rc), never a quiet 0 after the fixtures were written.
+    ep_tmp_fail = _tmp_ep.mkdtemp(prefix="exercise-plan-selftest-fail-")
+    globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(full_s1_pairs)
+    globals()["_attio_client"] = lambda **k: _FakeAttio()
+    globals()["_campaign_ids"] = lambda env: {n: f"cid-{i}" for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+    globals()["_campaign_sheet_rows"] = lambda: {n: 30 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+    globals()["_planner_runs_dir"] = lambda: os.path.join(ep_tmp_fail, "planner-runs")
+    globals()["_research_runs_dir"] = lambda: os.path.join(ep_tmp_fail, "research-runs")
+    globals()["_run_email1_prepare"] = lambda label: (3, "prepare\nwriter subagent missing")
+    try:
+        buf_ep4 = io.StringIO()
+        with _ctx.redirect_stdout(buf_ep4), _ctx.redirect_stderr(buf_ep4):
+            rc_ep4 = _ep_cmd(True)
+        out_ep4 = buf_ep4.getvalue()
+    finally:
+        (globals()["_load_outreach_copy_config"], globals()["_attio_client"],
+         globals()["_campaign_ids"], globals()["_planner_runs_dir"],
+         globals()["_research_runs_dir"], globals()["_run_email1_prepare"],
+         globals()["_campaign_sheet_rows"]) = real_ep
+        _shutil_ep.rmtree(ep_tmp_fail, ignore_errors=True)
+    check("cmd_exercise_plan --apply: a failed email1 prepare exits 1 and prints FAILED with "
+          "its rc and last line",
+          (rc_ep4, "email1 prepare --batch e2e-s1-x: FAILED (rc=3)" in out_ep4,
+           "writer subagent missing" in out_ep4),
+          (1, True, True))
 
     # ---- unpush --fix (via the fake provider directly, pure-ish)
     fake_provider2 = _FakeProvider()
