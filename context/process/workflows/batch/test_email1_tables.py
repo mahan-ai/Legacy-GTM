@@ -262,18 +262,40 @@ def test_rule_line_zero_and_nonzero():
 def test_rule_hits_is_lazy_about_email1_module():
     """email1_tables never imports tools.research.email1 at module load:
     loading the module (and calling every other function) must not require
-    it to exist."""
+    it to exist.
+
+    Order-independent (2026-10-27): this must raise ImportError whether run
+    alone or inside the suite, and whether or not the real tools/research/
+    email1.py exists on disk. uninstall_fake_email1() alone is not enough:
+    once the real module is merged, run alone it finds the real file
+    through the untouched 'tools'/'tools.research' packages (no ImportError,
+    test silently passes only because an earlier test's leftover fake
+    'tools.research' with __path__ [] happened to still be in sys.modules).
+    So this test shadows 'tools' and 'tools.research' itself with empty
+    namespace packages that no email1.py can live under, then restores
+    whatever was in sys.modules before it ran."""
     et = load()
-    uninstall_fake_email1()
-    check('pair_table/person_table/load_rows need no email1 import',
-          (bool(et.pair_table(PEOPLE)), bool(et.person_table(PEOPLE))), (True, True))
-    raised = False
+    saved = {name: sys.modules.pop(name, None) for name in ('tools.research.email1', 'tools.research', 'tools')}
+    for name in ('tools', 'tools.research'):
+        pkg = types.ModuleType(name)
+        pkg.__path__ = []
+        sys.modules[name] = pkg
     try:
-        et.rule_hits({'p1': PERSON_A})
-    except ImportError:
-        raised = True
-    check('rule_hits without the real or fake email1 module: raises ImportError (not swallowed, not a crash '
-          'somewhere stranger)', raised, True)
+        check('pair_table/person_table/load_rows need no email1 import',
+              (bool(et.pair_table(PEOPLE)), bool(et.person_table(PEOPLE))), (True, True))
+        raised = False
+        try:
+            et.rule_hits({'p1': PERSON_A})
+        except ImportError:
+            raised = True
+        check('rule_hits without the real or fake email1 module: raises ImportError (not swallowed, not a crash '
+              'somewhere stranger)', raised, True)
+    finally:
+        for name in ('tools.research.email1', 'tools.research', 'tools'):
+            sys.modules.pop(name, None)
+        for name, mod in saved.items():
+            if mod is not None:
+                sys.modules[name] = mod
 
 
 def test_cli_exit_1_when_no_run():

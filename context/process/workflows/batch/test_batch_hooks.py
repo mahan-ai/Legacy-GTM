@@ -624,6 +624,10 @@ def test_v5_contact_stop_and_resume():
               'C-suite sales, C-suite podcast' in prompts['stamp+render+report'], False)
         check('v5 full run: no agent prompt hard-codes the listing window (F9.5)',
               any(s in p for p in prompts.values() for s in ('UNDER 70', '70+', '30-69', '30 to 69')), False)
+        check('v5 full run: the listing agent reads the window from its own prompt only, never a '
+              "second source like the sheet file itself (F9: 'the window in your prompt')",
+              ('window in your prompt' in prompts['listings-r1-1'],
+               'outreach-copy.yaml' in prompts['listings-r1-1']), (True, False))
 
         ee = out['e']
         check('v5 + hiring facts: no crash', ee['error'], None)
