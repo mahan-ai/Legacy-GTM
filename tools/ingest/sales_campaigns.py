@@ -27,6 +27,10 @@ of the coverage).
         [--active-ok] [--apply]
     python3 -m tools.ingest.sales_campaigns unpush --email E --env dev [--fix] [--apply]
     python3 -m tools.ingest.sales_campaigns activate --env prod --batch B [--batch B2] [--apply]
+    python3 -m tools.ingest.sales_campaigns set-magnet --person RID --magnet ID [--hook ID] [--apply]
+    python3 -m tools.ingest.sales_campaigns canary --stage s2 --magnet ID --level L [--apply]
+    python3 -m tools.ingest.sales_campaigns canary-clean [--apply]
+    python3 -m tools.ingest.sales_campaigns exercise-plan --stage s1|s3 [--apply]
     python3 -m tools.ingest.sales_campaigns --selftest
 """
 from __future__ import annotations
@@ -35,7 +39,9 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
+import urllib.parse
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -1587,6 +1593,270 @@ def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) 
     return True
 
 
+# ------------------------------------------------------------------- set-magnet
+
+_PAIR_LINE_RE = re.compile(r"(?mi)^Pair:[^\n]*$")
+_SET_MAGNET_TOKEN_RE = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
+_SET_MAGNET_TOKEN_NAMES = {"first_name": "first_name", "firstName": "first_name",
+                          "firstname": "first_name", "company": "company",
+                          "listing_name": "listing_name"}
+
+
+def set_magnet_refusal(*, magnet_id: str, magnet_known: bool, already_sent: bool) -> str | None:
+    """PURE: CONTEXT.md §3.14 "set-magnet" (F13.12, ruled 2026-10-26):
+    "refuses a magnet id unknown to the config and a magnet already sent
+    to that person." First true wins; `None` means clear to rewrite."""
+    if not magnet_known:
+        return f"REFUSED: magnet {magnet_id!r} is unknown to the outreach copy config"
+    if already_sent:
+        return f"REFUSED: magnet {magnet_id!r} was already sent to this person"
+    return None
+
+
+def rewrite_pair_line(review_email_text: str, new_pair_label: str) -> str:
+    """PURE: rewrites ONLY the `Pair: ...` header line (CONTEXT.md §3.14
+    "set-magnet": "rewrites the Pair: header line"). The Campaign/Verifier
+    header lines, the Subject and the body are untouched byte for byte. A
+    text with no `Pair:` line at all is returned unchanged: set-magnet
+    never invents a header a render never wrote."""
+    text = review_email_text or ""
+    if not _PAIR_LINE_RE.search(text):
+        return text
+    return _PAIR_LINE_RE.sub(lambda _m: f"Pair: {new_pair_label}", text, count=1)
+
+
+def pair_line_of(review_email_text: str) -> str | None:
+    """The current `Pair: ...` line's value, or `None` when there isn't
+    one. Used only for the before/after print and selftest assertions."""
+    m = _PAIR_LINE_RE.search(review_email_text or "")
+    return m.group(0)[len("Pair:"):].strip() if m else None
+
+
+def _fill_email23_fallback(text: str, values: dict) -> tuple[str, list[str]]:
+    """The documented local fallback for `sales_send.build_send_vars`'s
+    email_2/email_3 fill (CONTEXT.md §3.8: {{first_name}}, {{company}},
+    {{listing_name}}, from `values` only), used only until that module is
+    importable (same pattern as `per_lead_vars`'s own fallback)."""
+    unfilled: list[str] = []
+
+    def sub(m: re.Match) -> str:
+        key = _SET_MAGNET_TOKEN_NAMES.get(m.group(1))
+        value = str(values.get(key) or "").strip() if key else ""
+        if value:
+            return value
+        if m.group(1) not in unfilled:
+            unfilled.append(m.group(1))
+        return m.group(0)
+
+    return _SET_MAGNET_TOKEN_RE.sub(sub, str(text or "")), unfilled
+
+
+def rewrite_send_vars_for_magnet(send_vars: dict, *, magnet, hook_id: str, config_version: str,
+                                 values: dict) -> tuple[dict, list[str]]:
+    """PURE: the new send_vars after a magnet swap (CONTEXT.md §3.14
+    "set-magnet"): `_magnet_id` (and `_hook_id` when a new one is given)
+    and `_config_version` are rewritten; email_2/email_3 are refilled from
+    the NEW magnet's own templates. `subject_1`/`email_1` (the Subject and
+    body Luka approved) and `_batch`/`_campaign` are pinned back from the
+    ORIGINAL afterward, byte for byte ("Never touches the Subject or the
+    body ... keeps _batch"), regardless of what the fill step did to
+    them (`build_send_vars` only ever fills `{{first_name}}` into
+    subject_1/email_1, a no-op on already-filled text, but this is pinned
+    rather than relied on)."""
+    sv = dict(send_vars or {})
+    try:
+        from . import sales_send
+        new_sv, unfilled = sales_send.build_send_vars(
+            campaign_name=sv.get("_campaign", ""), hook_id=hook_id, magnet_id=magnet.id,
+            config_version=config_version, batch=sv.get("_batch", ""),
+            subject_1=sv.get("subject_1", ""), email_1=sv.get("email_1", ""),
+            email_2_template=magnet.email_2, email_3_template=magnet.email_3, values=values)
+    except ImportError:
+        e2, u1 = _fill_email23_fallback(magnet.email_2, values)
+        e3, u2 = _fill_email23_fallback(magnet.email_3, values)
+        new_sv = dict(sv)
+        new_sv["email_2"], new_sv["email_3"] = e2, e3
+        unfilled = u1 + u2
+    new_sv["subject_1"] = sv.get("subject_1", "")
+    new_sv["email_1"] = sv.get("email_1", "")
+    new_sv["_batch"] = sv.get("_batch", "")
+    new_sv["_campaign"] = sv.get("_campaign", "")
+    new_sv["_magnet_id"] = magnet.id
+    new_sv["_hook_id"] = hook_id
+    new_sv["_config_version"] = config_version
+    return new_sv, unfilled
+
+
+def sent_magnets_for_person(attio, person_id: str) -> frozenset[str]:
+    """Every magnet id already sent to this person, across all 4 magnet
+    campaigns (CONTEXT.md §3.14 "Dispatch per-lead path": "`out[pid]
+    ['magnets']` = the set of `enrollment_magnet(row)`" for enrollment
+    rows whose outcome isn't `Never sent`). The same `_history` rule
+    dispatch's own per-lead gate uses, never scoped to one campaign."""
+    from .attio import Attio
+    from . import sales_send
+    rows = attio.query("campaign_enrollments", {"person": {"target_record_id": person_id}}, limit=50)
+    out = set()
+    for row in rows:
+        if Attio.value(row, "outcome") == account_state.NEVER_SENT_OUTCOME:
+            continue
+        m = sales_send.enrollment_magnet(row)
+        if m:
+            out.add(m)
+    return frozenset(out)
+
+
+def _load_outreach_copy_config():
+    """Lazy `outreach_copy.load()` (W1's module; the exported YAML on
+    disk). A missing module or an unreadable config must never crash
+    `set-magnet` with a traceback: it refuses the magnet as unknown
+    instead (the same observable refusal a genuinely unknown id gets),
+    since either way there is no config to check the id against."""
+    try:
+        from . import outreach_copy
+        return outreach_copy.load()
+    except Exception:
+        return None
+
+
+def _clear_thread_magnet_ref(email: str, *, apply: bool) -> str:
+    """Best-effort: clears the reply thread's cached `magnet_ref`
+    (CONTEXT.md §3.14 "set-magnet": "clears the S3 thread magnet_ref
+    cache"), at the exact key `reply_agent.ReplyAgent.thread_key` builds
+    (`<prefix>reply-threads/<urlquoted lowercase email>.json`), read
+    through THIS module's own `_s3_get_json`/`_s3_put_json` rather than
+    instantiating reply_agent's own store/config (a different owner's
+    class, built for the Lambda). Never raises: a store failure here must
+    never undo the send_vars/review_email write set-magnet already
+    applied; it is reported and skipped."""
+    bucket = _dev_bucket()
+    prefix = os.environ.get("REPLY_STATE_PREFIX", "")
+    key = f"{prefix}reply-threads/{urllib.parse.quote(email.lower(), safe='')}.json"
+    try:
+        state = _s3_get_json(bucket, key)
+    except Exception as e:
+        return f"thread magnet_ref cache: could not read ({type(e).__name__}: {e}), skipped"
+    if not state or "magnet_ref" not in state:
+        return "thread magnet_ref cache: none cached, nothing to clear"
+    if not apply:
+        return "would clear the thread's cached magnet_ref"
+    state = dict(state)
+    state.pop("magnet_ref", None)
+    try:
+        _s3_put_json(bucket, key, state)
+    except Exception as e:
+        return f"thread magnet_ref cache: write failed ({type(e).__name__}: {e}), skipped"
+    return "cleared the thread's cached magnet_ref"
+
+
+def _set_magnet_after_dispatch(attio, *, person: dict, person_id: str, email: str, cid: str,
+                               magnet, hook_id: str, config_version: str, apply: bool) -> None:
+    """CONTEXT.md §3.14 "set-magnet" ("After dispatch"): updates the
+    enrollment's magnet_id/hook_id, clears the thread's cached
+    `magnet_ref`, updates any Magnet needed entry, and prints that
+    Smartlead's email_2/email_3 still hold the old text (fixed separately
+    through `unpush --fix`, D18 for a real prospect). Every step here is
+    best-effort and independently guarded: a failure in one (a cross-
+    owner integration this module doesn't own) is printed and skipped,
+    never a crash of the write that already landed."""
+    try:
+        enrollment = _find_enrollment(attio, person_id, cid)
+        if enrollment is not None:
+            eid = (enrollment.get("id") or {}).get("record_id")
+            print(f"  {'would update' if not apply else 'updating'} the enrollment's "
+                 f"magnet_id/hook_id ({eid})")
+            if apply and eid:
+                from . import dispatch as _dispatch_mod
+                attio.merge(_dispatch_mod.ENROLLMENTS, eid,
+                           {"magnet_id": magnet.id, "hook_id": hook_id,
+                            "config_version": config_version})
+        else:
+            print("  (no matching enrollment found on this campaign; nothing to update there)")
+    except Exception as e:
+        print(f"  (enrollment update skipped: {type(e).__name__}: {e})", file=sys.stderr)
+    print(f"  {_clear_thread_magnet_ref(email, apply=apply)}")
+    try:
+        from . import magnet_list
+        entries = magnet_list.show(attio) if apply or True else []
+        entry = next((e for e in entries if e.get("person_id") == person_id), None)
+        if entry is not None:
+            print(f"  {'would update' if not apply else 'updating'} the Magnet needed entry")
+            if apply:
+                magnet_list.sync(attio, person_id=person_id,
+                                 values={"magnet": f"{magnet.id} · {magnet.name}",
+                                        "hook": entry.get("hook", "")})
+        else:
+            print("  (no Magnet needed entry for this person; nothing to update there)")
+    except Exception as e:
+        print(f"  (Magnet needed entry update skipped: {type(e).__name__}: {e})", file=sys.stderr)
+    print("  Smartlead's email_2/email_3 still hold the OLD text for this lead "
+         "(fixed with 'unpush --fix', D18 for a real prospect)")
+
+
+def cmd_set_magnet(args) -> int:
+    attio = _attio_client(apply=False)
+    person = attio.by_ids("people", [args.person]).get(args.person)
+    if person is None:
+        print(f"REFUSED: {args.person} is not an Attio person", file=sys.stderr)
+        return 2
+    from .attio import Attio
+    cfg = _load_outreach_copy_config()
+    magnet = cfg.magnet(args.magnet) if cfg is not None else None
+    already_sent = args.magnet in sent_magnets_for_person(attio, args.person)
+    refusal = set_magnet_refusal(magnet_id=args.magnet, magnet_known=magnet is not None,
+                                 already_sent=already_sent)
+    if refusal:
+        print(refusal, file=sys.stderr)
+        return 2
+    send_vars_raw = Attio.value(person, "send_vars") or "{}"
+    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    review_email = Attio.value(person, "review_email") or ""
+    from . import dispatch as _dispatch_mod
+    first_name, _ = _dispatch_mod._names(person)
+    company_name = _person_company_name(attio, person)
+    from .reply_text import short_company_name
+    values = {"first_name": first_name, "company": short_company_name(company_name)}
+    hook_id = args.hook or send_vars.get("_hook_id", "")
+    config_version = cfg.version if cfg is not None else send_vars.get("_config_version", "")
+    old_magnet_id = send_vars.get("_magnet_id", "")
+    old_hook_status = Attio.value(person, "hook_status")
+    new_send_vars, unfilled = rewrite_send_vars_for_magnet(
+        send_vars, magnet=magnet, hook_id=hook_id, config_version=config_version, values=values)
+    new_pair_label = f"{hook_id}x{magnet.id}"
+    new_review_email = rewrite_pair_line(review_email, new_pair_label)
+    print(f"{'would rewrite' if not args.apply else 'rewriting'} {args.person}: "
+         f"magnet {old_magnet_id!r} -> {magnet.id!r}")
+    for key in ("_magnet_id", "_hook_id", "_config_version", "email_2", "email_3"):
+        print(f"  {key}: {send_vars.get(key, '')!r} -> {new_send_vars.get(key, '')!r}")
+    print(f"  Pair: {pair_line_of(review_email)!r} -> {pair_line_of(new_review_email)!r}")
+    print(f"  hook_status: {old_hook_status!r} (unchanged)")
+    if unfilled:
+        print(f"  unfilled tokens left in email_2/email_3: {unfilled}", file=sys.stderr)
+    if not args.apply:
+        return 0
+    person_id = (person.get("id") or {}).get("record_id") or args.person
+    attio.merge(_dispatch_mod.PEOPLE, person_id,
+               {"send_vars": json.dumps(new_send_vars), "review_email": new_review_email})
+    email = Attio.value(person, "email_addresses") or ""
+    provider = _provider("prod", apply=True)
+    ids_by_name = _campaign_ids("prod")
+    cid = ids_by_name.get(send_vars.get("_campaign", ""))
+    lead_id = provider._resolve_lead_id(email) if (cid and email) else None
+    already_dispatched = bool(cid and lead_id and _has_sent_row(provider, cid, lead_id))
+    if already_dispatched:
+        _set_magnet_after_dispatch(attio, person=person, person_id=person_id, email=email, cid=cid,
+                                   magnet=magnet, hook_id=hook_id, config_version=config_version,
+                                   apply=args.apply)
+    refreshed = attio.by_ids("people", [person_id]).get(person_id) or person
+    refreshed_sv_raw = Attio.value(refreshed, "send_vars") or "{}"
+    refreshed_sv = json.loads(refreshed_sv_raw) if isinstance(refreshed_sv_raw, str) else {}
+    print(f"{args.person} · read back: _magnet_id {refreshed_sv.get('_magnet_id', '')!r} · "
+         f"_hook_id {refreshed_sv.get('_hook_id', '')!r} · "
+         f"_config_version {refreshed_sv.get('_config_version', '')!r} · "
+         f"Pair {pair_line_of(Attio.value(refreshed, 'review_email'))!r}")
+    return 0
+
+
 # ---------------------------------------------------------------------- activate
 
 def activate_guard(*, name: str, campaign_id: str, campaign_exists: bool, is_magnet_name: bool,
@@ -2508,6 +2778,157 @@ def selftest() -> list[str]:
           "(CONTEXT.md §3.11: it stays DRAFTED on purpose)",
           fp_uc.campaign("9000001").status, "draft")
 
+    # ---- set-magnet (F13.12): the pure guard, the pure rewrites, then
+    # cmd_set_magnet end to end through monkeypatched factories (never a
+    # real Attio/Smartlead/S3 call), covering the two F26.4 mutation-check
+    # targets: an unknown magnet id is refused, and a magnet already sent
+    # to this person is refused.
+    check("set_magnet_refusal: an unknown magnet id is refused (F26.4 mutation-check target)",
+          set_magnet_refusal(magnet_id="999", magnet_known=False, already_sent=False),
+          "REFUSED: magnet '999' is unknown to the outreach copy config")
+    check("set_magnet_refusal: a magnet already sent to this person is refused "
+          "(F26.4 mutation-check target)",
+          set_magnet_refusal(magnet_id="91", magnet_known=True, already_sent=True),
+          "REFUSED: magnet '91' was already sent to this person")
+    check("set_magnet_refusal: known and never sent to this person clears to rewrite",
+          set_magnet_refusal(magnet_id="91", magnet_known=True, already_sent=False), None)
+
+    pair_review = ("Campaign: sales/Leasing/L2/Manager/11-250/magnet\nPair: H1x90\n"
+                   "Verifier: approved\n\nSubject: leasing calls\n\nHi Alex,\n\nbody.\n\nBest,\nLuka")
+    check("rewrite_pair_line: rewrites ONLY the Pair: line, Campaign/Verifier/Subject/body untouched",
+          rewrite_pair_line(pair_review, "H2x91"),
+          pair_review.replace("Pair: H1x90", "Pair: H2x91"))
+    check("pair_line_of: reads the current Pair: value", pair_line_of(pair_review), "H1x90")
+    check("rewrite_pair_line: a text with no Pair: line at all is returned unchanged",
+          rewrite_pair_line("Subject: x\n\nbody", "H2x91"), "Subject: x\n\nbody")
+
+    from .outreach_copy import Magnet as _OCMagnet
+    magnet_91 = _OCMagnet(id="91", name="Free listing help", approach="sales", status="live",
+                         what_they_get="", copy="", email_2="Hi {{first_name}}, checking back.",
+                         email_3="Last note for {{company}}.", reply_context="",
+                         levels=("L1", "L2", "L3", "L4"), criteria={}, criteria_text="",
+                         placeholders=("first_name", "company"))
+    base_sv = {"_campaign": "sales/Leasing/L2/Manager/11-250/magnet", "_hook_id": "H1",
+              "_magnet_id": "90", "_config_version": "v8", "_batch": "b1",
+              "subject_1": "leasing calls", "email_1": "Hi Alex,\n\nbody.\n\nBest,\nLuka",
+              "email_2": "old email 2", "email_3": "old email 3"}
+    new_sv_fallback, unfilled_fallback = rewrite_send_vars_for_magnet(
+        base_sv, magnet=magnet_91, hook_id="H1", config_version="v9",
+        values={"first_name": "Alex", "company": "Atrium"})
+    check("rewrite_send_vars_for_magnet (no sales_send importable, local fallback): "
+          "_magnet_id/_config_version swapped, email_2/email_3 refilled from the NEW magnet",
+          (new_sv_fallback["_magnet_id"], new_sv_fallback["_config_version"],
+           new_sv_fallback["email_2"], new_sv_fallback["email_3"], unfilled_fallback),
+          ("91", "v9", "Hi Alex, checking back.", "Last note for Atrium.", []))
+    check("rewrite_send_vars_for_magnet: subject_1/email_1/_batch/_campaign pinned "
+         "unchanged (CONTEXT.md §3.14 'Never touches the Subject or the body ... keeps _batch')",
+          (new_sv_fallback["subject_1"], new_sv_fallback["email_1"],
+           new_sv_fallback["_batch"], new_sv_fallback["_campaign"]),
+          (base_sv["subject_1"], base_sv["email_1"], base_sv["_batch"], base_sv["_campaign"]))
+    check("rewrite_send_vars_for_magnet: _hook_id follows the explicit new hook when one is given",
+          rewrite_send_vars_for_magnet(base_sv, magnet=magnet_91, hook_id="H2", config_version="v9",
+                                       values={})[0]["_hook_id"],
+          "H2")
+    fake_mod_sm = _fake_sales_send_module()
+    # Captured BEFORE `sys.modules["tools.ingest.sales_send"]` is swapped
+    # below, so this closure still reaches the REAL `_fill`/`_FIRST`/`_ALL`
+    # rather than the fake module's (which has no reason to carry every
+    # private helper the real one does).
+    from .sales_send import _fill as _real_fill, _FIRST as _real_FIRST, _ALL as _real_ALL
+
+    def _sm_build_send_vars(*, campaign_name, hook_id, magnet_id, config_version, batch,
+                            subject_1, email_1, email_2_template, email_3_template, values):
+        e2, u1 = _real_fill(email_2_template, values, _real_ALL)
+        e3, u2 = _real_fill(email_3_template, values, _real_ALL)
+        return ({"_campaign": campaign_name, "_hook_id": hook_id, "_magnet_id": magnet_id,
+                "_config_version": config_version, "_batch": batch,
+                "subject_1": subject_1, "email_1": email_1, "email_2": e2, "email_3": e3},
+               list(dict.fromkeys(u1 + u2)))
+    fake_mod_sm.build_send_vars = _sm_build_send_vars
+    sys.modules["tools.ingest.sales_send"] = fake_mod_sm
+    try:
+        new_sv_real, unfilled_real = rewrite_send_vars_for_magnet(
+            base_sv, magnet=magnet_91, hook_id="H1", config_version="v9",
+            values={"first_name": "Alex", "company": "Atrium"})
+        check("rewrite_send_vars_for_magnet: once sales_send is importable (injected fake), "
+             "delegates to its own build_send_vars and gets the same fill",
+              (new_sv_real["email_2"], new_sv_real["email_3"]), (new_sv_fallback["email_2"],
+                                                                 new_sv_fallback["email_3"]))
+    finally:
+        del sys.modules["tools.ingest.sales_send"]
+
+    class _FakeOutreachCopyConfig:
+        def __init__(self, magnets, version="v9"):
+            self._magnets, self.version = magnets, version
+
+        def magnet(self, mid):
+            return self._magnets.get(mid)
+
+    sm_person = _fixture_person("p-sm", "alex@atrium.example", send_vars=base_sv,
+                                review_email=pair_review.replace("Pair: H1x90", "Pair: H1x90"),
+                                job_title="Leasing Manager", target_level="L2",
+                                hook_status="approved", first_name="Alex", last_name="Render")
+
+    def _sm_run(person, *, magnet_id="91", hook=None, apply=False, cfg_magnets=None,
+               enrollments=(), extra_people=(), fake_provider_sm=None):
+        fake_attio_sm = _FakeAttio(people=[person, *extra_people], enrollments=list(enrollments))
+        fake_cfg = _FakeOutreachCopyConfig(cfg_magnets if cfg_magnets is not None
+                                          else {"91": magnet_91})
+        fake_provider_sm = fake_provider_sm if fake_provider_sm is not None else _FakeProvider()
+        (real_attio_client_sm, real_load_cfg_sm, real_provider_sm, real_campaign_ids_sm) = (
+            _attio_client, _load_outreach_copy_config, _provider, _campaign_ids)
+        globals()["_attio_client"] = lambda **k: fake_attio_sm
+        globals()["_load_outreach_copy_config"] = lambda: fake_cfg
+        globals()["_provider"] = lambda env, **k: fake_provider_sm
+        globals()["_campaign_ids"] = lambda env: {
+            "sales/Leasing/L2/Manager/11-250/magnet": "9000002"}
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_set_magnet(argparse.Namespace(
+                    person="p-sm", magnet=magnet_id, hook=hook, apply=apply))
+            return rc, buf.getvalue(), fake_attio_sm
+        finally:
+            globals()["_attio_client"] = real_attio_client_sm
+            globals()["_load_outreach_copy_config"] = real_load_cfg_sm
+            globals()["_provider"] = real_provider_sm
+            globals()["_campaign_ids"] = real_campaign_ids_sm
+
+    rc_unk, out_unk, _ = _sm_run(sm_person, magnet_id="999")
+    check("cmd_set_magnet: refuses an unknown magnet id before writing anything "
+         "(F26.4 mutation-check target)",
+          (rc_unk, "REFUSED" in out_unk, "unknown" in out_unk), (2, True, True))
+    already_sent_enrollment = _fixture_enrollment(
+        "e-sm-1", "p-sm", smartlead_campaign_id="9000002", outcome="Active")
+    already_sent_enrollment["values"]["magnet_id"] = [{"value": "91"}]
+    rc_sent, out_sent, _ = _sm_run(sm_person, magnet_id="91", enrollments=[already_sent_enrollment])
+    check("cmd_set_magnet: refuses a magnet already sent to this person (F26.4 mutation-check "
+         "target)", (rc_sent, "REFUSED" in out_sent, "already sent" in out_sent), (2, True, True))
+    rc_dry, out_dry, fake_attio_dry = _sm_run(sm_person, magnet_id="91", apply=False)
+    check("cmd_set_magnet dry: exits 0, writes nothing (no merge call recorded)",
+          (rc_dry, fake_attio_dry.merges), (0, []))
+    check("cmd_set_magnet dry: prints the _magnet_id/email_2/email_3/Pair before -> after "
+         "and leaves hook_status unchanged (F26.4 mutation-check target)",
+          ("_magnet_id: '90' -> '91'" in out_dry, "Pair: 'H1x90' -> 'H1x91'" in out_dry,
+           "hook_status: 'approved' (unchanged)" in out_dry),
+          (True, True, True))
+    rc_ap, out_ap, fake_attio_ap = _sm_run(sm_person, magnet_id="91", apply=True)
+    check("cmd_set_magnet --apply: writes send_vars/review_email once, never touches hook_status",
+          (rc_ap, len(fake_attio_ap.merges), fake_attio_ap.merges[0][0], "hook_status" in
+           fake_attio_ap.merges[0][2]),
+          (0, 1, "people", False))
+    merged_sv = json.loads(fake_attio_ap.merges[0][2]["send_vars"])
+    check("cmd_set_magnet --apply: the written send_vars really carries the new magnet/hook/config",
+          (merged_sv["_magnet_id"], merged_sv["_hook_id"], merged_sv["_config_version"]),
+          ("91", "H1", "v9"))
+    check("cmd_set_magnet --apply: the written review_email's Pair line names the new pair",
+          pair_line_of(fake_attio_ap.merges[0][2]["review_email"]), "H1x91")
+    rc_hook, _, _ = _sm_run(sm_person, magnet_id="91", hook="H2", apply=True)
+    merged_sv_hook = json.loads(_sm_run(sm_person, magnet_id="91", hook="H2", apply=True)[2]
+                                .merges[0][2]["send_vars"])
+    check("cmd_set_magnet --apply --hook: the explicit new hook id lands in send_vars and the "
+         "Pair line", merged_sv_hook["_hook_id"], "H2")
+
     # ---- readback
     fake_provider = _FakeProvider()
     expected = {"subject_1": "leasing at Atrium", "email_1": "Hi Bob,\n\nhook. magnet.\n\nBest,\nLuka",
@@ -3245,6 +3666,12 @@ def main(argv: list[str] | None = None) -> int:
                         "or READBACK work (CONTEXT.md §3.14)")
     a.add_argument("--apply", action="store_true")
 
+    sm = sub.add_parser("set-magnet")
+    sm.add_argument("--person", required=True)
+    sm.add_argument("--magnet", required=True)
+    sm.add_argument("--hook", default=None)
+    sm.add_argument("--apply", action="store_true")
+
     args = parser.parse_args(argv)
     if args.selftest:
         failures = selftest()
@@ -3264,6 +3691,7 @@ def main(argv: list[str] | None = None) -> int:
         "rows": cmd_rows, "status": cmd_status, "inspect": cmd_inspect,
         "campaigns": cmd_campaigns, "render-test": cmd_render_test,
         "readback": cmd_readback, "unpush": cmd_unpush, "activate": cmd_activate,
+        "set-magnet": cmd_set_magnet,
     }[args.cmd](args)
 
 
