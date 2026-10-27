@@ -558,13 +558,82 @@ def test_no_usable_account() -> None:
         check('HIR-23 stopped bad_input', rep['report']['counts']['stopped'], {'bad_input': 1})
 
 
+def test_posted_date_stays_on_its_row() -> None:
+    """HIR-24 (§3.5, F10.7): the posting date is only in hiring_posted's
+    evidence. email1 hides that row from the writer but prints every other
+    row's evidence and lets its digits through the number check, so no other
+    row may carry the date or its parts."""
+    import types
+    from . import email1
+    from .openers import allowed_numbers
+    with tempfile.TemporaryDirectory() as tmp:
+        replay(tmp)
+        rows = facts_mod.load_facts(facts_file(tmp))
+        hiring_ids = sorted({r['account_id'] for r in rows if r['name'] == 'hiring_posted'})
+        check('HIR-24 hiring accounts in the fixture', len(hiring_ids), 3)
+        hook = types.SimpleNamespace(signal='hiring')
+        magnet = types.SimpleNamespace(placeholders=())
+        for acc in hiring_ids:
+            mine = {r['name']: r for r in rows if r['account_id'] == acc}
+            posted = mine['hiring_posted']['value']
+            check(f'HIR-24 {acc[-1]} hiring_posted evidence keeps the date',
+                  posted in mine['hiring_posted']['evidence'], True)
+            check(f'HIR-24 {acc[-1]} no other row names the date',
+                  [n for n, r in mine.items() if n != 'hiring_posted' and posted in (r.get('evidence') or '')], [])
+            shown = email1.signal_rows(hook, magnet, {}, mine)
+            text = '\n'.join(email1.fact_line(n, r) for n, r in shown.items())
+            check(f'HIR-24 {acc[-1]} the writer never sees the date', (posted in text, 'posted' in text), (False, False))
+            parts = set(posted.split('-')) | {posted[5:7].lstrip('0'), posted[8:].lstrip('0')}
+            check(f'HIR-24 {acc[-1]} no date part is an allowed number',
+                  sorted(parts & set(allowed_numbers(shown))), [])
+
+
+def _canary_body(name: str, edit) -> dict:
+    """A recorded canary body with `edit(row)` applied to every row."""
+    with open(os.path.join(FIX, 'live-2026-10-26', name)) as f:
+        body = json.load(f)
+    for row in body.get('results') or body.get('rows') or []:
+        edit(row)
+    return body
+
+
+def test_canary_checks() -> None:
+    """HIR-25 (F10.3): a canary source passes only on a fresh Greystar
+    leasing post: rows from another LinkedIn page, another Indeed employer,
+    or older than the window each fail it."""
+    li_key, in_key = hiring.CANARY['linkedin'], hiring.CANARY['indeed_query']
+    cases = {
+        'linkedin other page': (hiring.JOBS, li_key, 'blitz-jobs-company-greystar.json',
+                                lambda r: r.update(company_linkedin_url='https://www.linkedin.com/company/greystar-health'),
+                                ('ok', 'failed')),
+        'linkedin stale': (hiring.JOBS, li_key, 'blitz-jobs-company-greystar.json',
+                           lambda r: r.update(date_posted='2026-01-02 08:00:00+02'), ('ok', 'failed')),
+        'indeed other employer': (hiring.INDEED, in_key, 'indeed-search-greystar.json',
+                                  lambda r: r.update(company='Greystar Health'), ('failed', 'ok')),
+        'indeed stale': (hiring.INDEED, in_key, 'indeed-search-greystar.json',
+                         lambda r: r.update(published='2026-01-02T05:00:00Z'), ('failed', 'ok')),
+    }
+    for label, (endpoint, key, name, edit, want) in cases.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            client = set_entry(hiring.FixtureTreg(FIX), endpoint, key, {'body': _canary_body(name, edit)})
+            code, rep, lines, _ = replay(tmp, client=client)
+            canary = rep['report']['canary']
+            check(f'HIR-25 {label}', (code, canary['indeed'], canary['linkedin']), (0,) + want)
+            check(f'HIR-25 {label} alarm', any(x.startswith('!!! HIRING CANARY FAILED') for x in lines), True)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, rep, _, _ = replay(tmp)
+        canary = rep['report']['canary']
+        check('HIR-25 the recorded bodies pass', (canary['indeed'], canary['linkedin']), ('ok', 'ok'))
+
+
 TESTS = [test_exact_name_match, test_generic_variants_dropped, test_other_company_rows_dropped,
          test_title_rules, test_stale_only, test_indeed_empty_is_unknown, test_canary_failed,
          test_cap_stops_later_accounts, test_signal_off, test_facts_load_and_stay_consistent,
          test_linkedin_cited_first, test_title_and_city_cleaning, test_existing_facts_file_exits_2,
          test_treg_refused, test_threads_keep_input_order, test_dry_run, test_cli_verify_shape,
          test_fixtures_are_what_they_say, test_pairs_follow_the_facts, test_window_union,
-         test_linkedin_flags, test_vocabulary, test_no_usable_account]
+         test_linkedin_flags, test_vocabulary, test_no_usable_account, test_posted_date_stays_on_its_row,
+         test_canary_checks]
 
 
 def main() -> int:

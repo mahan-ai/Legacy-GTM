@@ -628,8 +628,13 @@ def _check(run: Run, acc: dict, res: dict) -> None:
     if cited is not None:
         where = (f"company page {page_slug(used)}" if cited['board'] == 'LinkedIn'
                  else f"employer '{cited['employer']}'")
+        # The posting date rides only on hiring_posted (§3.5: it never appears
+        # in copy). email1 hides that one row from the writer, but prints every
+        # other row's evidence and lets its digits through the number check,
+        # so the date must not be in any other row's evidence.
         ev = (f"{cited['board']} post '{cited['raw']}'" + (f", {cited['city']}" if cited['city'] else '')
-              + f", posted {cited['posted']} ({where})")
+              + f" ({where})")
+        ev_posted = f"{ev}, posted {cited['posted']}"
         res['category'] = 'hiring'
         res['cited'] = {k: cited[k] for k in ('board', 'raw', 'city', 'posted', 'url', 'employer')}
         facts.append(_fact(acc, run, facts_mod.HIRING_CATEGORY, 'hiring', cited['url'], ev))
@@ -637,7 +642,7 @@ def _check(run: Run, acc: dict, res: dict) -> None:
         facts.append(_fact(acc, run, 'hiring_board', cited['board'], cited['url'], ev))
         if cited['city']:
             facts.append(_fact(acc, run, 'hiring_city', cited['city'], cited['url'], ev))
-        facts.append(_fact(acc, run, 'hiring_posted', cited['posted'], cited['url'], ev))
+        facts.append(_fact(acc, run, 'hiring_posted', cited['posted'], cited['url'], ev_posted))
     else:
         res['category'] = 'none'
         li = f"company page {page_slug(used)}" if used else 'no company page'
