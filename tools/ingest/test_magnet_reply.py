@@ -344,11 +344,12 @@ def loop_reverted_source() -> tuple[str, list[str], list[str]]:
             r = _git("revert", "--no-commit", sha, cwd=wt, check=False)
             if r.returncode == 0:
                 continue
-            unmerged = _git("diff", "--name-only", "--diff-filter=U", cwd=wt).stdout.split()
+            unmerged = _git("diff", "--name-only", "--diff-filter=U", cwd=wt).stdout.splitlines()
             if not unmerged or RA_PATH in unmerged:
                 raise ReferenceBuildError(
                     f"git revert --no-commit {sha[:8]} did not apply cleanly to {RA_PATH}: "
-                    + " ".join((r.stderr or r.stdout).split())[-300:])
+                    + " ".join(x.strip() for x in (r.stderr or r.stdout).splitlines()
+                               if x.strip() and not x.startswith("hint:"))[-300:])
             for path in unmerged:
                 _reset_to_head(wt, path)
             reset += [p for p in unmerged if p not in reset]
