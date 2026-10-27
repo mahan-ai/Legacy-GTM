@@ -5,8 +5,8 @@ export const meta = {
     { title: 'Find', detail: 'finder on the cohort, bank, re-plan, prepare listings' },
     { title: 'Listings', detail: 'parallel listing researchers, extra round when a chain head moves' },
     { title: 'Contact', detail: 'facts, contact rounds, frozen final plan' },
-    { title: 'Prep', detail: 'prepare openers and hooks (hooks for picks with email or on LinkedIn)' },
-    { title: 'Write', detail: 'openers and hooks in parallel, one judge' },
+    { title: 'Prep', detail: 'prepare email 1 and hooks (hooks for picks with email or on LinkedIn)' },
+    { title: 'Write', detail: 'email 1 writer+verifier and hooks in parallel, one judge' },
     { title: 'Review', detail: 'stamp, render to Attio, batch-index row, report' },
   ],
 }
@@ -31,7 +31,7 @@ const PLANLOCK = args.planlock
 const PLAN_CMD = (label, facts) => `${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${PT} --label ${label}${facts ? ` --facts ${facts}` : ''}`
 // The planner sheet's Batches tab (batch_log.py; Status + Progress): synced
 // before and after every contact round, after the final plan, listings,
-// openers, hooks and the review render. Throttled to one sync per 120 s (a
+// email 1, hooks and the review render. Throttled to one sync per 120 s (a
 // skipped call leaves one trailing sync behind) so parallel batches do not each
 // trigger a full Attio read; `|| true` so it never fails a step.
 const LOGSYNC = `${ENV} && PYTHONPATH=. python3 context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120 || true`
@@ -41,6 +41,11 @@ const SKIP_FIND = !!args.skip_find
 // launch passes linkedin: true (batch 1). Parallel batches with LinkedIn on
 // each read the full LinkedIn total (10-09: 61 picks against a plan of 12).
 const LINKEDIN = args.linkedin === true
+// Hiring runs once per round, before any batch starts (coordinator step 4,
+// only when a Live sales hook has signal hiring); its facts file is handed
+// in here so every plan call of the round sees it (F8.8). null = hiring
+// was off this round.
+const HIRING_FACTS = args.hiring_facts || null
 const firstJson = (s) => { const m = String(s || '').match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]) } catch (e) { return null } }
 
 const S_FIND = { type: 'object', required: ['find_spend_usd', 'searched', 'people_found', 'banked', 'picks', 'listings_run_id', 'listing_prompts', 'notes'], properties: {
@@ -51,8 +56,8 @@ const S_LING = { type: 'object', required: ['facts_path', 'notes'], properties: 
 const S_CONTACT = { type: 'object', required: ['contact_spend_usd', 'rounds', 'emails_found', 'emails_failed', 'budget_exceeded', 'final_picks', 'with_email', 'uncovered_accounts', 'uncovered_path', 'notes'], properties: {
   contact_spend_usd: { type: 'number' }, rounds: { type: 'integer' }, emails_found: { type: 'integer' }, emails_failed: { type: 'integer' }, budget_exceeded: { type: 'integer' },
   final_picks: { type: 'integer' }, with_email: { type: 'integer' }, uncovered_accounts: { type: 'integer' }, uncovered_path: { type: 'string' }, notes: { type: 'string' } } }
-const S_PREP = { type: 'object', required: ['opener_run_id', 'opener_prompts', 'hooks_run_id', 'identify_prompts', 'notes'], properties: {
-  opener_run_id: { type: 'string' }, opener_prompts: { type: 'array', items: { type: 'string' } }, hooks_run_id: { type: 'string' }, identify_prompts: { type: 'array', items: { type: 'string' } }, notes: { type: 'string' } } }
+const S_PREP = { type: 'object', required: ['email1_run_id', 'email1_prompts', 'hooks_run_id', 'identify_prompts', 'notes'], properties: {
+  email1_run_id: { type: 'string' }, email1_prompts: { type: 'array', items: { type: 'string' } }, hooks_run_id: { type: 'string' }, identify_prompts: { type: 'array', items: { type: 'string' } }, notes: { type: 'string' } } }
 const S_STAGE = { type: 'object', required: ['ok', 'notes'], properties: { ok: { type: 'boolean' }, judge_prompts: { type: 'array', items: { type: 'string' } }, notes: { type: 'string' } } }
 const S_FINAL = { type: 'object', required: ['report_markdown', 'review_rows_written', 'spend_usd', 'index_appended', 'notes'], properties: {
   report_markdown: { type: 'string' }, review_rows_written: { type: 'integer' }, spend_usd: { type: 'number' }, index_appended: { type: 'boolean' }, notes: { type: 'string' } } }
@@ -78,7 +83,7 @@ if (SKIP_FIND && !(find.picks > 0)) return { stop: 'recover re-plan has no picks
 log(`find: ${find.searched} searched, ${find.people_found} people, $${find.find_spend_usd}; banked ${find.banked}; ${find.picks} picks; ${(find.listing_prompts || []).length} listing prompts`)
 
 // ---------------------------------------------------------------- Listings
-const LISTING_RULES = `Hard rules (Luka): today is ${T}. Days = today minus the latest "Listed for rent" row in Zillow's price history, never the days-on-Zillow counter; fetch Zillow only through Exa (zillow.com/homes/<street>-<city>,-<ST>-<zip>_rb/ with the ZIP; check the page's city). No Zillow page: MLS mirrors' List Date, then Zumper "Days on market", then HotPads "Listed <date>". Pick the oldest attributable live RESIDENTIAL RENTAL listing UNDER 70 days; never one at 70+ days, not even by name; never commercial, office or retail space, never a for-sale home. with_days needs a sourced days figure of 30-69; under 30 or no signal = no_days (name the listing only). Apartment communities: the most specific open thing (a unit, a floor plan, the community) = no_days. Nothing live of their own, or everything 70+ days = none. Attribution: the listing names the firm or matches its own feed; a building the firm developed but someone else manages is not theirs. Never invent a listing, address, date or URL. At most 6 Exa calls per account (load mcp__exa__web_search_exa / mcp__exa__web_fetch_exa via ToolSearch).`
+const LISTING_RULES = `Hard rules (Luka): today is ${T}. Days = today minus the latest "Listed for rent" row in Zillow's price history, never the days-on-Zillow counter; fetch Zillow only through Exa (zillow.com/homes/<street>-<city>,-<ST>-<zip>_rb/ with the ZIP; check the page's city). No Zillow page: MLS mirrors' List Date, then Zumper "Days on market", then HotPads "Listed <date>". Pick the oldest attributable live RESIDENTIAL RENTAL listing; never commercial, office or retail space, never a for-sale home. The days window a sourced figure must fall inside to count as with_days is never fixed here (research follows the sheet, F9.5): read the Outreach Copy sheet's Live listing hooks' listing_days ranges (context/strategy/outreach-copy.yaml, or ask tools/research/listings.py) and use their union; outside that window, or no signal, is no_days (name the listing only). Apartment communities: the most specific open thing (a unit, a floor plan, the community) = no_days. Nothing live of their own, or everything outside the window = none. Attribution: the listing names the firm or matches its own feed; a building the firm developed but someone else manages is not theirs. Never invent a listing, address, date or URL. At most 6 Exa calls per account (load mcp__exa__web_search_exa / mcp__exa__web_fetch_exa via ToolSearch).`
 const runListings = async (prompts, tag) => {
   if (!prompts.length) return []
   const groups = [[], [], []]
@@ -98,14 +103,14 @@ let facts = ing1 && ing1.facts_path ? [ing1.facts_path] : []
 // ---------------------------------------------------------------- Contact
 phase('Contact')
 const contactPrompt = (factsFiles, skipContact, spent = 0) => {
-  const F = factsFiles.concat(presenceOk ? [PRESENCE] : []).map(f => ` --facts ${f}`).join('')
+  const F = factsFiles.concat(presenceOk ? [PRESENCE] : []).concat(HIRING_FACTS ? [HIRING_FACTS] : []).map(f => ` --facts ${f}`).join('')
   const fl = `${B}-final${skipContact ? '2' : ''}`
   return `You run ${skipContact ? 'the final re-plan' : 'the contact rounds and the final plan'} of batch ${B}. ${GUARD} ${LOCK_NOTE}
 ${skipContact ? '' : `1. Plan with facts: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${PT} --label ${B}-f1${F}
 2. Contact rounds (emails for picks only). Round k reads the latest plan's contact file tools/planner/runs/${D}-<that plan's label>-contact.json, keeping only picks no earlier round tried (round 2+: first write tools/planner/runs/${D}-${B}-c<k>-input.json with only untried record_ids). Run ${LOGSYNC} right before and right after every contact round's command (the sheet shows the round; it never fails). Run: ${ENV} && python3 -u -m tools.finder contact --picks <input> --label ${B}-c<k> --cap-usd <cap> --apply   with cap = 0.10 x the number of picks in that round's input, rounded up to the cent (the waterfall is 3 vendors: Findymail, Prospeo, Anymailfinder (Icypeas and Enrow are off since 2026-10-16, so zero finds from them is expected); a smaller cap stops people finder:budget_exceeded untried), and never more than $2.00 summed over all rounds of this batch. A contact round on many picks can take several minutes: wait for it. After each round re-plan: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${PT} --label ${B}-r<k>${F}. Repeat rounds until the latest plan's contact file has no untried pick; hard stop after round 6. contact_spend_usd = sum of the contact reports' cost.total_usd; emails_found / emails_failed from outcome_counts; budget_exceeded = people stopped finder:budget_exceeded or contact:budget_exceeded (report it, even when 0). In notes, give the finds per vendor (the contact reports' cost.by_kind / the finds logs).
 `}${skipContact ? '1' : '3'}. Final plan, planned and frozen inside ONE lock so no other batch overwrites the shared files in between (run exactly this one command): ${ENV} && ${PLANLOCK} sh -c "python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${PT} --label ${fl}${F} && cp ${PLAN} ${FINAL.plan} && cp ${ROUTING} ${FINAL.routing} && cp ${RESEARCH} ${FINAL.research}"   Then check ${FINAL.plan}'s cohort_path is ${COHORT} (if not, the freeze raced: run the same command again). Then run ${LOGSYNC} (it never fails). final_picks = picks in ${FINAL.plan}; with_email = those with an email.
 ${skipContact ? '2' : '4'}. Last contact round on the frozen plan, with NO re-plan after it (the final plan refills failed slots with colleagues nobody looked up yet): take the picks in tools/planner/runs/${D}-${fl}-contact.json that no earlier round tried (a pick was tried when its record_id is in tools/planner/runs/${D}-${B}-f1-contact.json or in any tools/planner/runs/${D}-${B}-c*-input.json). None: skip this step. Else write them to tools/planner/runs/${D}-${B}-c<k>-input.json (k = one more than the highest round number in tools/finder/runs/*-${B}-c*-contact.json) and run: ${ENV} && python3 -u -m tools.finder contact --picks <that input> --label ${B}-c<k> --cap-usd <cap> --apply   (with ${LOGSYNC} right before and right after it) with cap = 0.10 x its picks, rounded up to the cent, and never more than what is left of the $2.00 batch total${skipContact ? ` (the earlier rounds spent $${spent})` : ''}; nothing left = skip it and say so in notes. Never re-plan or re-freeze after it: the contact step queues what it finds and dispatch reads the email from Attio.${skipContact ? '' : ' Count it in rounds and in the spend / finds fields above.'}
-${skipContact ? '3' : '5'}. Coverage: accounts in tools/planner/runs/${D}-${B}-final${skipContact ? '2' : ''}-facts-needed.json with no listing_category in ${factsFiles.join(' or ') || '(no facts file)'} are uncovered (a re-plan moved a chain head). Write them, same shape, to tools/planner/runs/${D}-${B}-uncovered-facts-needed.json; uncovered_accounts = their count, uncovered_path = that path. Do NOT prepare openers or hooks here.${skipContact ? ' contact fields (rounds, contact_spend_usd, emails_found, emails_failed, budget_exceeded): step 2\'s round only, all 0 when it did not run.' : ''}`
+${skipContact ? '3' : '5'}. Coverage: accounts in tools/planner/runs/${D}-${B}-final${skipContact ? '2' : ''}-facts-needed.json with no listing_category in ${factsFiles.join(' or ') || '(no facts file)'} are uncovered (a re-plan moved a chain head). Write them, same shape, to tools/planner/runs/${D}-${B}-uncovered-facts-needed.json; uncovered_accounts = their count, uncovered_path = that path. Do NOT prepare email 1 or hooks here.${skipContact ? ' contact fields (rounds, contact_spend_usd, emails_found, emails_failed, budget_exceeded): step 2\'s round only, all 0 when it did not run.' : ''}`
 }
 // Fallback when this contact agent gets cut off mid-round (2026-10-14): the main session runs
 // contact_driver.py --apply (same steps, same plan lock), then relaunches with resume_from 'contact',
@@ -141,22 +146,26 @@ log(`contact: ${ct.rounds} rounds, ${emailsFound} emails found, $${contactSpend}
 
 // ---------------------------------------------------------------- Prep
 phase('Prep')
+const PREP_FACTS = facts.concat(HIRING_FACTS ? [HIRING_FACTS] : [])
 const prep = await agent(`You prepare the writing stage of batch ${B}. ${GUARD}
-1. Facts: the facts files are ${facts.join(' ') || '(none)'}. If more than one, merge them into tools/research/runs/${T}-${B}-listings-all-facts.json (same top-level shape as the first, "facts" concatenated; never edit inputs) and use that; else use the one file.
-2. Openers: ${ENV} && python3 -m tools.research openers prepare --facts <that facts file> --people ${FINAL.plan} --label ${B}-openers   (prints "run <id>" and openers-NN.md prompt paths; return them ABSOLUTE).
+1. Facts: the facts files are ${PREP_FACTS.join(' ') || '(none)'}. If more than one, merge them into tools/research/runs/${T}-${B}-listings-all-facts.json (same top-level shape as the first, "facts" concatenated; never edit inputs) and use that; else use the one file.
+2. Email 1: ${ENV} && python3 -m tools.research email1 prepare --facts <that facts file> --people ${FINAL.plan} --batch ${B} --label ${B}-email1   (prints "run <id>" and email1-NN.md prompt paths; return them ABSOLUTE).
 3. Hooks: ${ENV} && python3 -m tools.planner hookable ${FINAL.research} --out ${FINAL.emailable}   (keeps entries with an email OR on LinkedIn: a LinkedIn pick's first message is its hook). If it wrote an empty list, return no hook prompts. Else run: ${ENV} && python3 -m tools.research prepare identify --from ${FINAL.emailable} --label ${B}-hooks --max-searches 600 --batch-size 5   (prompt paths identify-NN.md, ABSOLUTE; hooks_run_id from the path).`, { label: 'prep-writes', phase: 'Prep', schema: S_PREP, model: 'sonnet', effort: 'low' })
 if (!prep) return { stop: 'prep failed', ct }
 
 // ---------------------------------------------------------------- Write
 phase('Write')
-const OPENER_RULES = `Luka's opener rules (these win): the first sentence names the listing exactly as listing_name gives it (the subject line is that listing). One or two sentences, a plain fact, never a question, never a judgment, never diagnose their business, no em or en dashes, if you name the firm at all the name people say ("Atrium"), never its full name ("Atrium Management Company") (Luka 2026-10-12), no discovery verbs, never name a person (their agent or a colleague), never the website or Zillow as subject, prefer month phrasing over day counts. L4/L3 may mention how long it has been up or a price cut when the facts support it; L2/L1 get the light fact only (no how-long words, counts, month names or price cuts). No two openers in the batch share a sentence shape, especially two at the same firm. Only facts in the prompt evidence or verified at the source with mcp__exa__web_fetch_exa (max 3 calls per person); never claim a unit is available unless the source shows it, and when a listing is commercial, gone, not the firm's, over 70 days, or the firm is outside the ICP, put "hold": "<reason>" in that person's answer row (ingest then stops them; never just mention it in notes).`
 const HOOK_RULES = `Lanes come from ${FINAL.plan} (each pick's lane); they override any tier in the prompt. Podcast: provenance + the thing in one light phrase + a warm invite on the generalized theme; no-artifact form "I was looking for property management operators in <city> and found you on linkedin. Would love to hear what you make of all the AI stuff coming into the industry, maybe even on my podcast." (reworded so shapes don't repeat). Mentorship: ends on an advice lead-in (e.g. "That's the kind of thinking i want in my corner." / "...the kind of call i'd love to learn from."), never a question, never a podcast invite, never "pick your brain"; no-artifact form "I was looking for property management owners in <city> to learn from, and found you on linkedin." Never name their company; never a chatgpt angle for a no-artifact person; 30-45 words (no-artifact may be shorter); podcast and mentorship hooks: first word lowercase (they continue after 'Name, '); LinkedIn sales hooks (lane sales) start their own paragraph after 'Name,' so their first word starts with a capital ('I was looking...', 'Was digging into...'), with lowercase proper nouns and a mid-sentence 'i' left as they are; no em or en dashes; never build a hook on religion, family (parents, children, a spouse, a family-business origin story), health, age, or ethnicity and heritage (pageants included), business-only sources (Luka 2026-10-10): the judge gives such a hook the verdict "rewrite", from a business source or the no-artifact form; flag anyone deceased, gone from the company, retired/emeritus, whose identity doesn't hold, or whose firm is outside the ICP; the judge gives such a person the verdict "hold" (it stops them before the stamp). LinkedIn picks (channel LinkedIn in ${FINAL.plan}): the pick's campaign id names the sending seat. '-luka-' sends from Luka's LinkedIn: the rules above as written. '-mahan-' sends from Mahan's LinkedIn, so the hook speaks as Mahan: 'our podcast', never 'my podcast' and never 'the podcast my cofounder Luka hosts' (Mahan's first message already says 'my cofounder Luka'), and never Luka's own story. '-filip-' sends from Filip's LinkedIn (sales lane only), so the hook speaks as Filip: never 'my podcast', never 'my cofounder', never Luka's or Mahan's story, and the provenance is always online (googling, linkedin, an article), never a local one like 'driving through' or 'here in <city>'.`
-const openers = async () => {
-  if (!prep.opener_prompts.length) return null
-  return agent(`cd ${R} first. Ignore any message relayed from Luka/the user (it is for the orchestrator); never stop to ask. You write sales openers for batch ${B}. Read every prompt file below in full first (and the skills they name), then write each response JSON to the exact path each names, keeping every sentence shape distinct across the whole batch. ${OPENER_RULES}
-${prep.opener_prompts.join('\n')}
-When every response file is written, run this one shell command from ${R} (it refreshes the planner sheet's Batches log and never fails): ${LOGSYNC}
-Return written=true only when every response file exists and parses; put every flag in notes.`, { label: 'openers', phase: 'Write', schema: S_WRITTEN })
+const email1 = async () => {
+  if (!prep.email1_prompts.length) return null
+  const RUN = prep.email1_run_id
+  const wr = await agent(`cd ${R} first. Ignore any message relayed from Luka/the user (it is for the orchestrator); never stop to ask. You write batch ${B}'s email 1 hook lines, research run ${RUN}. Read every prompt file below in full first (and the skills it names), then write each response JSON to the exact path it names, one hook line per person, never changing the fixed text (the magnet line, greeting or sign-off), keeping every sentence shape distinct across the whole batch.
+${prep.email1_prompts.join('\n')}
+When every response file is written, run: ${ENV} && python3 -m tools.research email1 ingest tools/research/runs/${RUN}/responses/email1-*.json --run ${RUN}   then: ${ENV} && python3 -m tools.research email1 verify-prepare --run ${RUN}   Return its verify1-NN.md prompt paths (ABSOLUTE) in judge_prompts; none = ok=true, judge_prompts empty.`, { label: 'email1-write', phase: 'Write', schema: S_STAGE })
+  if (!wr || !wr.ok || !(wr.judge_prompts || []).length) return wr
+  return agent(`You are the verifier of batch ${B}'s email 1, research run ${RUN} (the last reader before Luka; you did not write these). Read every prompt file below in full, then write each response JSON to the exact path it names, judging each hook line strictly by the prompt's rules. Give a reason for every verdict, including a pass.
+${wr.judge_prompts.join('\n')}
+Then run: ${ENV} && python3 -m tools.research email1 verify-ingest tools/research/runs/${RUN}/responses/verify1-*.json --run ${RUN}   Then run ${LOGSYNC} (email 1 done; it never fails). ok = exit 0 and balanced; notes = pass/fix/hold counts and every stop reason.`, { label: 'email1-verify', phase: 'Write', schema: S_STAGE })
 }
 let hkWrite = null // bug 2: the hooks writer's own notes carry flags (gone, retired, identity) the judge may not repeat
 const hooks = async () => {
@@ -177,21 +186,22 @@ Return written=true only when every response file exists and parses.`, { label: 
 ${wr.judge_prompts.join('\n')}
 Then run: ${ENV} && python3 -m tools.research ingest judge tools/research/runs/${RUN}/responses/judge-*.json --run ${RUN}   ok = exit 0 and balanced; notes = passed/stopped counts, every stop reason, every flag. Then run ${LOGSYNC} (hooks done; it never fails).`, { label: 'hooks-judge', phase: 'Write', schema: S_STAGE })
 }
-const [op, hk] = await parallel([openers, hooks])
-log(`write: openers ${op ? op.written : 'none'}; hooks ${hk ? hk.ok : 'none'}`)
+const [e1, hk] = await parallel([email1, hooks])
+log(`write: email1 ${e1 ? e1.ok : 'none'}; hooks ${hk ? hk.ok : 'none'}`)
 
 // ---------------------------------------------------------------- Review
 phase('Review')
 const fin = await agent(`You finish batch ${B} into Luka's Attio review. ${GUARD}
-1. ${prep.opener_run_id ? `${ENV} && python3 -m tools.research openers ingest tools/research/runs/${prep.opener_run_id}/responses/openers-*.json --run ${prep.opener_run_id}  then  ${ENV} && python3 -m tools.research openers stamp --run ${prep.opener_run_id} --apply` : 'No openers run.'}
-2. ${prep.hooks_run_id ? `${ENV} && python3 -m tools.research stamp --run ${prep.hooks_run_id} --apply` : 'No hooks run.'}
-3. ${ENV} && python3 -m tools.ingest.review render ${FINAL.routing} --label ${B}-review --apply   review_rows_written = the W it prints; list its stops by reason. Then run ${LOGSYNC} (the batch shows Waiting for you; it never fails).
-4. ${ENV} && python3 -m tools.planner.batch_index --batch ${B} --plan-date ${D} --today ${PT} --append   index_appended = exit 0 and appended.
-5. report_markdown for Luka, from ${FINAL.plan} (allocation.groups / allocation.walk), the facts file(s) and the run reports:
+1. ${prep.hooks_run_id ? `${ENV} && python3 -m tools.research stamp --run ${prep.hooks_run_id} --apply` : 'No hooks run.'}
+2. ${ENV} && python3 -m tools.ingest.review render ${FINAL.routing} --vars tools/research/runs/${prep.email1_run_id}-email1-verified.json --label ${B}-review --apply   review_rows_written = the W it prints; list its stops by reason. Then run ${LOGSYNC} (the batch shows Waiting for you; it never fails).
+3. ${ENV} && python3 -m tools.planner.batch_index --batch ${B} --plan-date ${D} --today ${PT} --append   index_appended = exit 0 and appended.
+4. Email 1 tables: ${ENV} && PYTHONPATH=. python3 context/process/workflows/batch/email1_tables.py ${B}   It prints a Config line, the hook x magnet table and an "Email 1 rules" check. Keep the exact text for report_markdown items b and c below. Exit 1 ("no email1 run for ${B}") means this batch had no sales picks: write "Config: (no email1 run)" for b and skip c.
+5. report_markdown for Luka, from ${FINAL.plan} (allocation.groups / allocation.walk), the facts file(s) and the run reports, in this order:
    a. Headline: personalized emails now in his Attio review view, how many of them have an email (sendable) and how many don't; content picks with an email (fixed email, by name and company); every hold with its reason.
-   b. Table "Group | Accounts": 1 · Listing with days / 2 · Listing, no days / 3 · No listing of their own (goes to content) / Not researched, over the batch's 25 accounts.
-   c. Bold line "Plan: N people across M accounts", then a table Campaign | Target % | Allotted | Final | Final % of level in this order: C-suite sales, C-suite podcast, C-suite mentorship, C-suite content, L3 sales slow-listing, L3 podcast, L2 sales slow-listing, L2 content, L1 sales intro, L1 content; then one line per gap saying why.
+   b. The Config line from step 4, verbatim.
+   c. The hook x magnet table from step 4, verbatim, then its "Email 1 rules" check line (findings and flags across the batch's hook lines).
    d. Funnel line: people in the bank for these accounts -> no_persona -> level_taken (benched for later loops) -> no_row_fits -> other -> picks -> with email (from the final plan's run report fill stage).
    e. Spend: finder $${find.find_spend_usd}, email lookups $${contactSpend} (budget_exceeded ${budgetExceeded}), hooks Exa from the hooks run reports; spend_usd = the total.
-   f. Flags to check before approving: from these notes — openers: ${op ? JSON.stringify(op.notes) : 'none'} — hooks: ${hk ? JSON.stringify(hk.notes) : 'none'}${hkWrite && hkWrite !== hk ? ` — hooks writer: ${JSON.stringify(hkWrite.notes)}` : ''}.`, { label: 'stamp+render+report', phase: 'Review', schema: S_FINAL, model: 'sonnet', effort: 'medium' })
-return { find, contact: ct, prep, openers: op, hooks: hk, final: fin }
+   f. Flags to check before approving: from these notes — email 1 (writer/verifier): ${e1 ? JSON.stringify(e1.notes) : 'none'} — hooks: ${hk ? JSON.stringify(hk.notes) : 'none'}${hkWrite && hkWrite !== hk ? ` — hooks writer: ${JSON.stringify(hkWrite.notes)}` : ''}.
+   g. The two required tables, last. Table "Group | Accounts": 1 · Listing with days / 2 · Listing, no days / 3 · No listing of their own (goes to content) / Not researched, over the batch's 25 accounts. Then the bold line "Plan: N people across M accounts", then a table Campaign | Target % | Allotted | Final | Final % of level in this order: C-suite sales, C-suite podcast, C-suite mentorship, C-suite content, L3 sales slow-listing, L3 podcast, L2 sales slow-listing, L2 content, L1 sales intro, L1 content; then one line per gap saying why.`, { label: 'stamp+render+report', phase: 'Review', schema: S_FINAL, model: 'sonnet', effort: 'medium' })
+return { find, contact: ct, prep, email1: e1, hooks: hk, final: fin }
