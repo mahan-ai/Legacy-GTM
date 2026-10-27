@@ -252,9 +252,60 @@ def test_magnet_config_wiring_in_plan() -> None:
     check('magnet_fit: the only fitting magnet was already tried -> False', magnet_fit(cand_tried), False)
 
 
+def test_plan_threads_magnet_fact_names_into_fill() -> None:
+    """engineering-spec PLN-2, M22: `run.plan()`'s node-4 call must pass
+    `magnet_fact_names`/`magnet_fit` through to `fill.fill` as named
+    kwargs — the one hop `test_magnet_config_wiring_in_plan` (the three
+    helpers, called directly, never through `plan()`) cannot see. A spy
+    wraps the REAL `fill.fill` (so the rest of the plan still runs for
+    real) over the canonical fixture, where `tools.ingest.outreach_copy`
+    isn't on this branch yet, so `_magnet_config` takes the 'missing
+    config' branch: `magnet_fact_names` becomes `models.ACCOUNT_FACT_NAMES`
+    (CONTEXT.md §3.7) and the WARNING line prints with the bare code, no
+    detail after it."""
+    saved = (run.fill.load_persona_fn, run.fill.load_rank_fn, os.environ.get('SENDING_PROVIDER'),
+             run.fill.fill)
+    run.fill.load_persona_fn = lambda: (None, 'missing: test')
+    run.fill.load_rank_fn = lambda: (None, 'test stub')
+    os.environ['SENDING_PROVIDER'] = 'instantly'
+    captured: dict = {}
+    real_fill = run.fill.fill
+
+    def spy_fill(*a, **kw):
+        captured['kwargs'] = kw
+        return real_fill(*a, **kw)
+    run.fill.fill = spy_fill
+    said: list[str] = []
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            run.plan(attio=cli._FixtureAttio(_FIXTURES), sheet=sheet.FixtureSheet(_canonical_ranges()),
+                    today=_SEP15, accounts=25, out_dir=tmp, report_dir=tmp,
+                    label='canonical-magnet', progress=said.append)
+    finally:
+        run.fill.load_persona_fn, run.fill.load_rank_fn = saved[0], saved[1]
+        run.fill.fill = saved[3]
+        if saved[2] is None:
+            os.environ.pop('SENDING_PROVIDER', None)
+        else:
+            os.environ['SENDING_PROVIDER'] = saved[2]
+
+    kw = captured.get('kwargs', {})
+    check('plan() calls fill.fill at all', bool(captured), True)
+    check('...with a magnet_fact_names kwarg', 'magnet_fact_names' in kw, True)
+    check('...equal to ACCOUNT_FACT_NAMES (the "missing config" branch, §3.7)',
+          kw.get('magnet_fact_names'), run.models.ACCOUNT_FACT_NAMES)
+    check('...and a magnet_fit kwarg too (None here: no config to build it from)',
+          'magnet_fit' in kw, True)
+    check('the WARNING line names the bare code, no ": <detail>" after it',
+          any(m.startswith('WARNING outreach copy: ') and m.endswith('; listing research requested for magnet rows')
+              and ': ' not in m.split('WARNING outreach copy: ', 1)[1].split(';')[0] for m in said),
+          True)
+
+
 TESTS = [
     test_canonical_fixtures_reach_route_and_research,
     test_magnet_config_wiring_in_plan,
+    test_plan_threads_magnet_fact_names_into_fill,
 ]
 
 
