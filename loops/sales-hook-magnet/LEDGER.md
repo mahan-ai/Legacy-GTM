@@ -47,3 +47,11 @@ Wave 3 (wf_e704ba1b-832) W3 SIG-H2, W5 DOCS, W7 RA-5 | running | base 91857f1f |
 Wave 2b W5 sales_campaigns rest | FAIL, retried | 9b6e66ac | 1 MEDIUM: set-magnet fails open on an unreadable Campaigns tab -> wave 2c
 Wave 2c (wf_c42eba43-393) W5 sales_campaigns rest | PASS | 5b5706fa, merged sales-magnet 55e05632 (also adds tools/test_test_all.py, accepted; test_all --fast now exits 1 on NOT GREEN, differs from A74 wording: docs note) | test_all --fast: 102 passed, 0 new failed, 14 known, 1 unexplained (test_deploy_clean.sh '$2 unbound' under parallel load) -> W7f
 Wave 3b (wf_e9d7d24b-ff8) W5t TEST-1 chain test, W7f test_deploy_clean robustness | running | base 55e05632 | -
+Wave 3 (wf_e704ba1b-832) W5 DOCS | PASS, retried | 0e76002d, merged sales-magnet 7b9556e0 | -
+Wave 3 W3 SIG-H2 | FAIL, retried | fa8b3020 | hiring: off unreachable with an empty cohort -> 3c
+Wave 3 W7 RA-5 | FAIL, retried | cf960c7e | MAGNET_REPLY=off misdescribed -> 3c
+Wave 3b (wf_e9d7d24b-ff8) W5 TEST-1 | PASS | 9f9cba08, merged 8e713ce9 | -
+Wave 3c (wf_8fa5d394-dec) W3 SIG-H2 | PASS | ac46c10a, merged 39235293 | -
+Wave 3c W7 RA-5 | PASS | 2d0d3e82, merged adac2781 | -
+Wave 3c W0d digest F10.2/F10.3 rows | FAIL | f1a8c086 | the real F10.2 row's cap is untested -> rerun wf_2b4894e4-842
+sales-magnet adac2781 | test_all --fast ALL GREEN 105 passed, 0 new failed, 14 known, 112 suites; sales chain: 9 checks passed | one test_deploy_clean.sh flake at 39235293 (W7f fix pending)
