@@ -95,6 +95,14 @@ BOOKED = "Booked"
 SAID_NO = "Closed - said no"
 NO_ANSWER = "Closed - no answer after 4"
 STOPPED = "Stopped"
+# A lead magnet is owed (Luka, 2026-10-25): no nudges while it is open.
+# `plan()` returns this after WAITING_ANSWER and before NO_ANSWER (Stopped,
+# Booked and Closed keep precedence; a booking does not cancel the magnet).
+MAGNET = "Waiting on the magnet"
+# The day-3 delivery draft's placeholder (Luka, 2026-10-25: a magnet is a
+# link, never an attachment). Send is refused while it is left in
+# (`delivery_refusal`, the reply agent's, outside `send_refusal`).
+MAGNET_SLOT = "[MAGNET LINK]"
 STICKY = frozenset({BOOKED, SAID_NO, STOPPED})
 TERMINAL = frozenset({BOOKED, SAID_NO, NO_ANSWER, STOPPED})
 # Fields another path may set on a thread when the lead opted out
@@ -245,6 +253,16 @@ def next_workday(day: date) -> date:
     return day
 
 
+def prev_workday(day: date) -> date:
+    """`day`, or the first day before it that is not a Saturday, a Sunday or
+    a US holiday: the magnet delivery draft's `draft_due` is the last
+    workday ON OR BEFORE yes + 3 days (never a day the chase hasn't reached
+    yet, the way `next_workday` reaches forward for a touch)."""
+    while day.weekday() >= 5 or day in US_HOLIDAYS:
+        day -= timedelta(days=1)
+    return day
+
+
 def _due(base: date, days: int, after: datetime | None = None) -> str:
     """`base` + `days` as YYYY-MM-DD, a weekend or a US holiday moved FORWARD
     to the next workday (never earlier than the offset); never on or before
@@ -376,6 +394,11 @@ def plan(state: dict, now: datetime) -> dict:
     last_reply, last_sent = their_last_reply(state), our_last_email(state)
     if not last_sent or (last_reply and last_reply > last_sent):
         return {**out, "status": WAITING_ANSWER, "why": "their reply is not answered yet (the reply turn owns it)"}
+    if magnet_open(state):
+        # A lead magnet is owed: no nudges while it is open (Luka, 2026-10-25).
+        # Booked/Said no/Stopped already returned above; a booking does not
+        # cancel the magnet (it is noted inside the booking card instead).
+        return {**out, "status": MAGNET, "why": f"a magnet is owed ({magnet_stage(state)})"}
     if n >= MAX_TOUCHES:
         return {**out, "status": NO_ANSWER, "why": f"{MAX_TOUCHES} touches sent, no reply"}
     their_date = next((str(t["from_date"]) for t in chased if t.get("from_date")), None) if n else None
@@ -465,6 +488,116 @@ def mark_sent(state: dict, draft_id: str | None, at: str) -> bool:
     if hit:
         state["last_touch_at"] = at
     return hit
+
+
+# ──────────────────────────────────────────────────────────────── magnet
+#
+# The lead magnet track (Luka, 2026-10-25): a magnet yes pauses the normal
+# touches; on day 3 the chase drafts the delivery email with `MAGNET_SLOT`;
+# Luka pastes in the link and Sends; the 2/5/10/20-day nudges then count
+# from delivery. State lives on the thread record as `magnet` (set by the
+# reply agent, RA-2/RA-4b): {id, name, hook_id, hook_name, config_version,
+# status: needed|drafted|delivered|cancelled, draft_due, deliver_by,
+# delivered_at, delivered_via, delivered_by, cancelled_at, cancel_reason}.
+
+def magnet_record(state: dict | None) -> dict | None:
+    m = (state or {}).get("magnet")
+    return m if isinstance(m, dict) else None
+
+
+def magnet_open(state: dict | None) -> bool:
+    """True while a magnet is owed (needed, or its delivery draft is out but
+    not yet sent): the chase pauses while this is true."""
+    m = magnet_record(state)
+    return bool(m) and m.get("status") in ("needed", "drafted")
+
+
+def magnet_stage(state: dict | None) -> str | None:
+    """The magnet's status, or None when there is no magnet on this
+    thread."""
+    m = magnet_record(state)
+    return m.get("status") if m else None
+
+
+def magnet_due(state: dict | None) -> str | None:
+    """`draft_due` while the magnet is still `needed` (the day the chase
+    drafts the delivery email); None once it is drafted, delivered,
+    cancelled, or there is no magnet."""
+    m = magnet_record(state)
+    return m.get("draft_due") if m and m.get("status") == "needed" else None
+
+
+def magnet_cancel_reason(state: dict | None) -> str | None:
+    """Why an open magnet should be cancelled now (an opt-out or a second
+    no: the same reasons that end the chase, `stop_reason`), or None while
+    it should stay open."""
+    if not magnet_open(state):
+        return None
+    return stop_reason(state or {}) or None
+
+
+def magnet_dates(yes_day: date) -> dict:
+    """`draft_due` = the last workday on or before `yes_day` + 3 days, never
+    earlier than the next workday after `yes_day` (so a Friday yes still
+    gets at least one full business day before the draft); `deliver_by` =
+    `yes_day` + 5 calendar days (Luka's 5-day promise, not workday-shifted:
+    the deadline is a deadline, the draft date is what moves)."""
+    draft_due = max(prev_workday(yes_day + timedelta(days=3)), next_workday(yes_day))
+    return {"draft_due": draft_due.isoformat(), "deliver_by": (yes_day + timedelta(days=5)).isoformat()}
+
+
+def mark_magnet_delivered(state: dict, at: str, *, via: str, by: str | None = None) -> bool:
+    """The magnet delivered (Send on the delivery draft, or a manual mark):
+    status -> delivered, `delivered_at`/`delivered_via`/`delivered_by` set,
+    and `chase_answer_at` reset to `at` so the 2/5/10/20-day nudges count
+    from delivery, not from the original yes. True when there was an open
+    magnet to deliver."""
+    m = magnet_record(state)
+    if not m or m.get("status") not in ("needed", "drafted"):
+        return False
+    m["status"], m["delivered_at"], m["delivered_via"], m["delivered_by"] = "delivered", at, via, by
+    state["magnet"] = m
+    state["chase_answer_at"] = at
+    return True
+
+
+MAGNET_DELIVERY_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {"reply_text": {"type": "string"}, "offer_times": {"type": "boolean"},
+                  "why": {"type": "string"}},
+    "required": ["reply_text", "offer_times", "why"],
+}
+
+MAGNET_DELIVERY_INSTRUCTIONS = """You write the delivery email for a lead magnet Luka promised this lead, in their existing Slack thread. It is a draft: Luka reads it, pastes the real link in where the placeholder is, and sends it himself.
+
+Rules
+- 1 to 3 short lines in Luka's voice (voice.md). Never an em dash. No sign-off: code adds "Best,\\nLuka".
+- Say it is ready, in their own terms: what they said yes to, what our first email offered. Never repeat the magnet line word for word, never re-pitch.
+- Code adds the link placeholder as its own line: never write a link, a URL or the word "attached" yourself (a magnet is a link, never a file).
+- Answer any open question from their last reply if the brief carries one.
+- offer_times: true only when the Reply context says to offer call times now; then end on the ask for a short call (code adds the times). Otherwise end warmly, with no ask.
+- Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link.
+- Never mention AI drafting or that you are an assistant.
+
+reply_text: your lines only, plain text, line breaks as newlines (code adds the link placeholder and, if offer_times, the times block).
+offer_times: true or false, per the rule above.
+why: one short line on what this draft delivers.
+
+Return only the JSON object."""
+
+
+def finish_delivery(text: str) -> str:
+    """The model's delivery lines, made to carry exactly one line holding
+    `MAGNET_SLOT`: any the model wrote itself are dropped (it is told never
+    to write a link, but a draft is still read before Send) and one
+    canonical line is appended, so Luka always has exactly one placeholder
+    to replace. No sign-off (`compose` adds it)."""
+    text = _strip_signoff(text)
+    if not text:
+        return ""
+    lines = [ln for ln in text.splitlines() if MAGNET_SLOT not in ln]
+    lines.append(MAGNET_SLOT)
+    return "\n".join(lines).strip()
 
 
 # ──────────────────────────────────────────────────────────────── assets
@@ -767,6 +900,19 @@ class AwsCliStore:
                 return None
             raise RuntimeError(f"s3 read failed for {key}")
         return json.loads(r.stdout or "null")
+
+    def get_text(self, key: str) -> str | None:
+        """The raw body as text (never `json.loads`-ed): the Outreach Copy
+        YAML, and anything else that isn't JSON. None for a missing key;
+        any other failure raises (RA-1, F16.17: every reply-agent store
+        reads text the same way)."""
+        r = self.run(["aws", "s3", "cp", f"s3://{self.bucket}/{key}", "-"])
+        if r.returncode != 0:
+            err = str(r.stderr or "")
+            if any(s in err for s in ("404", "NoSuchKey", "Not Found", "does not exist")):
+                return None
+            raise RuntimeError(f"s3 read failed for {key}")
+        return r.stdout or ""
 
     def list(self, prefix: str) -> list[str]:
         r = self.run(["aws", "s3api", "list-objects-v2", "--bucket", self.bucket, "--prefix", prefix,
@@ -1075,6 +1221,99 @@ def _pure_selftest(failures: list[str]) -> None:
            plan(ign, _t("2026-10-12T13:00:00Z"))["status"] == STOPPED and is_ignored(ign), failures)
     _check("they write again after the ignore: the thread is live again",
            not is_ignored({**ign, "last_reply_at": "2026-10-13T09:00:00Z"}), failures)
+
+    print("chase: a lead magnet pauses nudges (Luka, 2026-10-25)")
+    _check("prev_workday: Sat/Sun move BACK to the Friday before; Thanksgiving (Thu Nov 26) moves back to Wed "
+           "Nov 25; a weekday stays",
+           prev_workday(date(2026, 10, 10)) == date(2026, 10, 9) and prev_workday(date(2026, 10, 11)) == date(2026, 10, 9)
+           and prev_workday(date(2026, 11, 26)) == date(2026, 11, 25)
+           and prev_workday(date(2026, 10, 14)) == date(2026, 10, 14), failures)
+    _check("magnet_dates: draft_due is the last workday on or before yes+3, never before next_workday(yes); "
+           "deliver_by is yes+5 calendar days, not workday-shifted. The full Mon-Fri-plus-Thanksgiving table "
+           "(RA-4a): Tue/Wed/Thu were hand-checked 2026-10-27, now pinned here",
+           magnet_dates(date(2026, 10, 26)) == {"draft_due": "2026-10-29", "deliver_by": "2026-10-31"}  # Mon
+           # Tue: yes+3 is Fri (already a workday)
+           and magnet_dates(date(2026, 10, 27)) == {"draft_due": "2026-10-30", "deliver_by": "2026-11-01"}
+           # Wed: yes+3 is Sat -> back to Fri
+           and magnet_dates(date(2026, 10, 28)) == {"draft_due": "2026-10-30", "deliver_by": "2026-11-02"}
+           # Thu: yes+3 is Sun -> back to Fri
+           and magnet_dates(date(2026, 10, 29)) == {"draft_due": "2026-10-30", "deliver_by": "2026-11-03"}
+           # a Friday yes: yes+3 is Monday (already a workday), still never before next_workday(Fri)=Mon
+           and magnet_dates(date(2026, 10, 30)) == {"draft_due": "2026-11-02", "deliver_by": "2026-11-04"}
+           # yes on Thanksgiving Thursday: yes+3 is Sunday -> back to Friday Nov 27, still after next_workday(Thu)=Fri
+           and magnet_dates(date(2026, 11, 26)) == {"draft_due": "2026-11-27", "deliver_by": "2026-12-01"},
+           failures)
+    needed = {"lead_email": "m@x.com", "last_reply_at": "2026-10-26T15:00:00Z",
+              "last_sent_at": "2026-10-26T15:03:00Z", "open_drafts": [],
+              "magnet": {"id": "91", "status": "needed", "draft_due": "2026-10-29", "deliver_by": "2026-10-31"}}
+    p = plan(needed, at("2026-10-26T16:00:00Z"))
+    _check("an open magnet (needed): status 'Waiting on the magnet', no touch due, even past NO_ANSWER's own "
+           "touch count",
+           p["status"] == MAGNET and p["touch"] is None and due_touch(needed, at("2026-11-20T00:00:00Z")) is None
+           and magnet_open(needed) and magnet_stage(needed) == "needed" and magnet_due(needed) == "2026-10-29",
+           failures)
+    drafted = {**needed, "magnet": {**needed["magnet"], "status": "drafted"}}
+    _check("drafted (the delivery draft is out, not yet sent): still open, still paused; magnet_due is None "
+           "once it's past 'needed'",
+           plan(drafted, at("2026-10-29T16:00:00Z"))["status"] == MAGNET and magnet_open(drafted)
+           and magnet_due(drafted) is None, failures)
+    delivered = {**needed, "magnet": {**needed["magnet"], "status": "delivered", "delivered_at":
+                "2026-10-28T12:00:00Z"}}
+    pd = plan(delivered, at("2026-10-28T13:00:00Z"))
+    _check("delivered: the magnet no longer pauses the chase; normal touches resume",
+           pd["status"] != MAGNET and not magnet_open(delivered), failures)
+    _check("a stored Booked or Closed keeps precedence over an open magnet",
+           plan({**needed, "chase_status": BOOKED, "bookings": [{"uid": "u"}]},
+               at("2026-10-26T16:00:00Z"))["status"] == BOOKED
+           and plan({**needed, "chase_status": SAID_NO}, at("2026-10-26T16:00:00Z"))["status"] == SAID_NO, failures)
+    _check("a booking does NOT cancel an open magnet: magnet_cancel_reason stays None",
+           magnet_cancel_reason({**needed, "bookings": [{"uid": "u"}]}) is None, failures)
+    opted = {**needed, "unsubscribed": True}
+    _check("an opt-out cancels the magnet: magnet_cancel_reason fires, and plan() itself reads Stopped",
+           magnet_cancel_reason(opted) == "opted out" and plan(opted, at("2026-10-26T16:00:00Z"))["status"] == STOPPED,
+           failures)
+    _check("no magnet at all, or already cancelled: magnet_open is False, magnet_cancel_reason is None",
+           not magnet_open({}) and not magnet_open({"magnet": {"status": "cancelled"}})
+           and magnet_cancel_reason({}) is None, failures)
+    delivered_state = dict(needed)
+    hit = mark_magnet_delivered(delivered_state, "2026-10-28T12:00:00.000Z", via="send", by="luka")
+    _check("mark_magnet_delivered: status -> delivered, delivered_via/by set, chase_answer_at re-anchored so "
+           "nudges count from delivery (touch 1 due 2 days after 2026-10-28, not the Oct 26 yes)",
+           hit and delivered_state["magnet"]["status"] == "delivered"
+           and delivered_state["magnet"]["delivered_via"] == "send"
+           and delivered_state["magnet"]["delivered_by"] == "luka"
+           and delivered_state["chase_answer_at"] == "2026-10-28T12:00:00.000Z"
+           and plan(delivered_state, at("2026-10-30T13:00:00Z"))["due"] == "2026-10-30", failures)
+    _check("delivering an already-delivered or cancelled magnet is a no-op (False)",
+           not mark_magnet_delivered(dict(delivered), "2026-11-01T00:00:00Z", via="manual")
+           and not mark_magnet_delivered({}, "2026-11-01T00:00:00Z", via="manual"), failures)
+    _check("finish_delivery: exactly one MAGNET_SLOT line, even when the model wrote its own, or none at all",
+           finish_delivery("Here you go,\n" + MAGNET_SLOT + "\nLet me know!").count(MAGNET_SLOT) == 1
+           and finish_delivery("It's ready for you.").count(MAGNET_SLOT) == 1
+           and finish_delivery("") == "", failures)
+    _check("MAGNET_DELIVERY_SCHEMA names exactly reply_text, offer_times, why",
+           set(MAGNET_DELIVERY_SCHEMA["required"]) == {"reply_text", "offer_times", "why"}, failures)
+
+    print("chase: AwsCliStore.get_text (RA-1: every reply-agent store reads text the same way)")
+
+    class _FakeProc:
+        def __init__(self, returncode: int, stdout: str = "", stderr: str = "") -> None:
+            self.returncode, self.stdout, self.stderr = returncode, stdout, stderr
+
+    missing = AwsCliStore("b", run=lambda args: _FakeProc(
+        1, stderr="An error occurred (404) when calling the GetObject operation: Not Found"))
+    denied = AwsCliStore("b", run=lambda args: _FakeProc(
+        1, stderr="An error occurred (AccessDenied) when calling the GetObject operation: Access Denied"))
+    ok = AwsCliStore("b", run=lambda args: _FakeProc(0, stdout="outreach-copy: yaml body"))
+    denied_raised = False
+    try:
+        denied.get_text("k")
+    except RuntimeError:
+        denied_raised = True
+    _check("a missing key (404) returns None; AccessDenied raises (never confused with 'missing'); "
+           "a real body comes back as-is, never json.loads-ed",
+           missing.get_text("k") is None and denied_raised and ok.get_text("k") == "outreach-copy: yaml body",
+           failures)
 
 
 def selftest() -> list[str]:

@@ -16,11 +16,14 @@ Hard rules (Luka):
   (zillow.com/homes/<street>-<city>,-<ST>-<zip>_rb/ with the ZIP; check the page's city).
   No Zillow page: MLS mirrors' List Date, then Zumper "Days on market", then HotPads
   "Listed <date>".
-- Pick the oldest attributable live RESIDENTIAL RENTAL listing UNDER 70 days; never one at
-  70+ days, not even by name; never commercial, office or retail space, never a for-sale home.
-- with_days needs a sourced days figure of 30-69; under 30 or no signal = no_days (name the
-  listing only). Apartment communities: the most specific open thing (a unit, a floor plan,
-  the community) = no_days. Nothing live of their own, or everything 70+ days = none.
+- Pick the oldest attributable live RESIDENTIAL RENTAL listing inside the window your prompt
+  gives you; never one at or past the prompt's top end, not even by name; never commercial,
+  office or retail space, never a for-sale home. The window comes from the sheet (F9) and
+  varies by run: read it from the prompt, never assume a fixed number.
+- with_days needs a sourced days figure inside the prompt's window; below its bottom end or
+  no signal = no_days (name the listing only). Apartment communities: the most specific open
+  thing (a unit, a floor plan, the community) = no_days. Nothing live of their own, or
+  everything past the window's top end, = none.
 - Attribution: the listing names the firm or matches its own feed; a building the firm
   developed but someone else manages is not theirs.
 - Never invent a listing, address, date or URL.

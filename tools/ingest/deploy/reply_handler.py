@@ -17,7 +17,8 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
     {"kind": "digest", "apply": bool}          EventBridge (daily 07:00 UTC) / `reply_agent digest`
                                                 (the chase, 2026-10-09)
-    {"kind": "chase", "apply": bool}           from `reply_agent chase --apply`
+    {"kind": "chase", "apply": bool, "as_of"?} from `reply_agent chase --apply [--as-of D]`
+                                                (`as_of` honoured only when DEV_FIXTURES=1: dev)
     {"kind": "objection_stats"}                from `reply_agent objection-stats`
     {"kind": "rebuild_parents", "apply", "days"}  from `reply_agent rebuild-parents`
     {"kind": "reactions", "apply": bool}       from `reply_agent reactions` (status reactions backfill)
@@ -25,6 +26,12 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "health"}                         from `reply_agent health` (read-only)
     {"kind": "edits", "days": int}             from `reply_agent edits` (Luka's saved draft edits, read-only)
     {"kind": "refresh_digest"}                 re-check today's digest message (also runs on every resolving click)
+    {"kind": "outreach_copy"}                  read-only: the exported Outreach Copy this Lambda loads
+                                                (lead magnets, 2026-10-26)
+    {"kind": "magnet_draft", "lead", "apply"}  from `reply_agent magnet-draft` (a delivery draft now);
+                                                "op": "delivered" from `magnet-delivered`,
+                                                "op": "supersede" from `magnet-check
+                                                --supersede-delivery-drafts --apply` (RA-4b)
 
 Every invocation runs inside a `reply_agent.CrashGuard` (failure-alerts,
 2026-10-09): an exception that escapes, or the run still going 20 s before
@@ -43,11 +50,12 @@ from __future__ import annotations
 import json
 import os
 import uuid
+from datetime import datetime, timezone
 
 import boto3
 from botocore.exceptions import ClientError
 
-from ingest import reply_agent
+from ingest import dev_fixtures, reply_agent
 
 # Code failures -> Better Stack (2026-10-19). observe.py sits at the zip root;
 # a local import of this file finds it under tools/.
@@ -117,6 +125,20 @@ class S3Store(reply_agent.ConditionalStore):
             raise
         return json.loads(obj["Body"].read() or b"null"), obj.get("ETag")
 
+    def get_text(self, key: str) -> str | None:
+        """The raw UTF-8 body (the outreach copy YAML, the dev overlay): None
+        for a missing key, any other error raised, the same rule as `_read`.
+        Never JSON-parsed (lead magnets, 2026-10-26)."""
+        try:
+            obj = self.client.get_object(Bucket=self.bucket, Key=key)
+        except ClientError as e:
+            code = e.response.get("Error", {}).get("Code")
+            status = e.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if code in ("NoSuchKey", "404") or status == 404:
+                return None
+            raise
+        return (obj["Body"].read() or b"").decode("utf-8")
+
     def _write(self, key: str, value: dict, *, if_match: str | None = None,
                if_none_match: bool = False) -> str | None:
         put = {"Bucket": self.bucket, "Key": key, "Body": json.dumps(value, default=str).encode(),
@@ -170,6 +192,17 @@ class S3Store(reply_agent.ConditionalStore):
             token = page.get("NextContinuationToken")
 
 
+def _overlay_text(key: str) -> str | None:
+    """The dev fixture overlay `s3://$INGEST_BUCKET/<DEV_FIXTURES_OVERLAY_KEY>`
+    (the e2e seeds `sales_campaigns render-test --apply` writes), as text.
+    `dev_fixtures` reads it only when that variable is set (the dev reply
+    Lambda alone)."""
+    return S3Store(BUCKET).get_text(key)
+
+
+dev_fixtures.OVERLAY_READER = _overlay_text
+
+
 def _handle(event: dict, context) -> dict:
     agent = reply_agent.Agent.from_env(S3Store(BUCKET))
     kind = (event or {}).get("kind")
@@ -192,6 +225,16 @@ def _handle(event: dict, context) -> dict:
         return agent.digest(apply=bool(event.get("apply")))
     if kind == "chase":
         # `reply_agent chase --apply`: the same run as the weekday rule.
+        if event.get("as_of"):
+            # `--as-of D` (lead magnets): the run as of D, 13:00 UTC. The dev
+            # Lambda only (DEV_FIXTURES=1); anywhere else it is refused.
+            if os.environ.get("DEV_FIXTURES") != "1":
+                return {"ok": False, "action": "chase", "error": "as_of is honoured only in dev (DEV_FIXTURES=1)"}
+            try:
+                moment = datetime.fromisoformat(str(event["as_of"])[:10]).replace(hour=13, tzinfo=timezone.utc)
+            except ValueError:
+                return {"ok": False, "action": "chase", "error": "as_of is not a date (YYYY-MM-DD)"}
+            agent.now = lambda: moment
         return agent.chase(apply=bool(event.get("apply")))
     if kind == "add_followup":
         # `reply_agent add-followup`: a promise made outside the agent.
@@ -231,6 +274,23 @@ def _handle(event: dict, context) -> dict:
     if kind == "category":
         # `reply_agent backfill-categories --apply`: one lead's Smartlead category.
         return agent.handle_category(event.get("event") or {})
+    if kind == "outreach_copy":
+        # Read-only probe (lead magnets, 2026-10-26): the exported Outreach Copy
+        # this Lambda loads now, `{ok, key, version, live_pairs, ...}`.
+        return agent.outreach_copy_probe()
+    if kind == "magnet_draft":
+        # Lead magnets (RA-4b): a lead's delivery draft now (`magnet-draft`), a
+        # manual delivery (`magnet-delivered`), or the hard rollback's first
+        # step (`magnet-check --supersede-delivery-drafts --apply`).
+        op, apply = event.get("op") or "draft", bool(event.get("apply"))
+        if op == "supersede":
+            return agent.supersede_delivery_drafts(apply=apply)
+        if op == "delivered":
+            return agent.magnet_mark_delivered(str(event.get("lead") or ""), by=str(event.get("by") or "manual"),
+                                               apply=apply)
+        if op == "draft":
+            return agent.magnet_draft(str(event.get("lead") or ""), apply=apply)
+        return {"ok": False, "error": f"unknown magnet_draft op {op!r}"}
     print(f"reply agent: unknown kind {kind!r}")
     return {"ok": False, "error": f"unknown kind {kind!r}"}
 

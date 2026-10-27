@@ -34,6 +34,7 @@ import os
 import sys
 import tempfile
 from datetime import date
+from types import SimpleNamespace
 
 from tools.ingest.ledger import LedgerError
 
@@ -171,8 +172,150 @@ def test_canonical_fixtures_reach_route_and_research() -> None:
     check_in('canonical: p-hook-blank gets a hook_status stamp', 'p-hook-blank', stamped)
 
 
+# ------------------------------------------- sales hook x magnet (run.py glue)
+# `tools.ingest.outreach_copy` (W1, CONTEXT.md §3.4) is not on this branch
+# yet, so these exercise run.py's own three functions directly with a tiny
+# duck-typed fake config (the same shape `tools.planner.test_pairs.FakeCfg`
+# stands in for `OutreachCopy`), never a real import.
+
+
+class _FakeMagnetCfg:
+    def __init__(self, *, signals=('none',), pairs_=()):
+        self._signals = frozenset(signals)
+        self._pairs = list(pairs_)
+        self._hooks = {}
+        self._magnets = {}
+        for p in self._pairs:
+            self._hooks.setdefault(p.hook_id, SimpleNamespace(id=p.hook_id, signal='none', criteria={}))
+            self._magnets.setdefault(p.magnet_id, SimpleNamespace(
+                id=p.magnet_id, placeholders=('first_name', 'company'), criteria={}))
+
+    def live_signals(self):
+        return self._signals
+
+    def live_pairs(self, level=None):
+        return [p for p in self._pairs if level is None or level in p.levels]
+
+    def hook(self, hid):
+        return self._hooks.get(hid)
+
+    def magnet(self, mid):
+        return self._magnets.get(mid)
+
+
+_FakePair = SimpleNamespace  # a plain namespace stands in for outreach_copy.Pair
+
+
+def test_magnet_config_wiring_in_plan() -> None:
+    """run.py's sales hook x magnet glue (CONTEXT.md §3.6/§3.7, F8/F9.1):
+    `_magnet_config` never raises on a missing/broken config and names the
+    error for the WARNING line; `_magnet_fact_names` widens to
+    `ACCOUNT_FACT_NAMES` exactly when a Live signal is `listing` or a Live
+    pair's magnet needs `listing_name`, never otherwise; `_magnet_fit_fn`
+    reads `pairs.fit` through the facts index and the candidate's own
+    `tried_magnets`."""
+    saved_import = run.importlib.import_module
+
+    def boom(name):
+        raise ImportError(f'no module named {name}')
+    run.importlib.import_module = boom
+    try:
+        cfg, err = run._magnet_config()
+        check('missing outreach_copy: cfg is None', cfg, None)
+        check('missing outreach_copy: error names the exception type', 'ImportError' in err, True)
+    finally:
+        run.importlib.import_module = saved_import
+
+    no_signal_cfg = _FakeMagnetCfg(signals=('none',),
+                                   pairs_=[_FakePair(hook_id='H90', magnet_id='90', levels=('L4', 'L3', 'L2', 'L1'))])
+    check('no listing signal, no listing_name magnet -> no extra facts asked',
+          run._magnet_fact_names(no_signal_cfg), ())
+
+    listing_signal_cfg = _FakeMagnetCfg(signals=('none', 'listing'), pairs_=[])
+    check('a Live listing signal -> ACCOUNT_FACT_NAMES',
+          run._magnet_fact_names(listing_signal_cfg), run.models.ACCOUNT_FACT_NAMES)
+
+    listing_magnet_cfg = _FakeMagnetCfg(signals=('none',),
+                                        pairs_=[_FakePair(hook_id='H90', magnet_id='91', levels=('L4',))])
+    listing_magnet_cfg._magnets['91'] = SimpleNamespace(id='91', placeholders=('first_name', 'listing_name'),
+                                                        criteria={})
+    check("no listing signal, but a Live magnet needs listing_name -> ACCOUNT_FACT_NAMES",
+          run._magnet_fact_names(listing_magnet_cfg), run.models.ACCOUNT_FACT_NAMES)
+
+    fit_cfg = _FakeMagnetCfg(signals=('none',), pairs_=[_FakePair(hook_id='H90', magnet_id='90', levels=('L4',))])
+    magnet_fit = run._magnet_fit_fn(fit_cfg, None, date(2026, 10, 26))
+    cand_l4 = SimpleNamespace(level='L4', account_id='a1', tried_magnets=frozenset())
+    cand_l1 = SimpleNamespace(level='L1', account_id='a1', tried_magnets=frozenset())
+    cand_tried = SimpleNamespace(level='L4', account_id='a1', tried_magnets=frozenset({'90'}))
+    check('magnet_fit: a live pair at this level, nothing tried yet -> True', magnet_fit(cand_l4), True)
+    check('magnet_fit: no pair reaches this level -> False', magnet_fit(cand_l1), False)
+    check('magnet_fit: the only fitting magnet was already tried -> False', magnet_fit(cand_tried), False)
+
+
+def test_plan_threads_magnet_fact_names_into_fill() -> None:
+    """engineering-spec PLN-2, M22: `run.plan()`'s node-4 call must pass
+    `magnet_fact_names`/`magnet_fit` through to `fill.fill` as named
+    kwargs — the one hop `test_magnet_config_wiring_in_plan` (the three
+    helpers, called directly, never through `plan()`) cannot see. A spy
+    wraps the REAL `fill.fill` (so the rest of the plan still runs for
+    real) over the canonical fixture.
+
+    Finding 2 (verifier, W2 fix round): this must NOT depend on whatever
+    `tools.ingest.outreach_copy` the environment happens to have. We force
+    the 'missing config' branch ourselves by making `run.importlib.import_module`
+    raise, the same technique `test_magnet_config_wiring_in_plan` already
+    uses, so the test is true whether or not W1's config module, or a real
+    exported YAML, is sitting on disk. With that forced: `magnet_fact_names`
+    becomes `models.ACCOUNT_FACT_NAMES` (CONTEXT.md §3.7) and the WARNING
+    line prints with the bare code, no detail after it."""
+    saved = (run.fill.load_persona_fn, run.fill.load_rank_fn, os.environ.get('SENDING_PROVIDER'),
+             run.fill.fill, run.importlib.import_module)
+    run.fill.load_persona_fn = lambda: (None, 'missing: test')
+    run.fill.load_rank_fn = lambda: (None, 'test stub')
+    os.environ['SENDING_PROVIDER'] = 'instantly'
+
+    def boom(name):
+        raise ImportError(f'no module named {name}')
+    run.importlib.import_module = boom
+    captured: dict = {}
+    real_fill = run.fill.fill
+
+    def spy_fill(*a, **kw):
+        captured['kwargs'] = kw
+        return real_fill(*a, **kw)
+    run.fill.fill = spy_fill
+    said: list[str] = []
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            run.plan(attio=cli._FixtureAttio(_FIXTURES), sheet=sheet.FixtureSheet(_canonical_ranges()),
+                    today=_SEP15, accounts=25, out_dir=tmp, report_dir=tmp,
+                    label='canonical-magnet', progress=said.append)
+    finally:
+        run.fill.load_persona_fn, run.fill.load_rank_fn = saved[0], saved[1]
+        run.fill.fill = saved[3]
+        run.importlib.import_module = saved[4]
+        if saved[2] is None:
+            os.environ.pop('SENDING_PROVIDER', None)
+        else:
+            os.environ['SENDING_PROVIDER'] = saved[2]
+
+    kw = captured.get('kwargs', {})
+    check('plan() calls fill.fill at all', bool(captured), True)
+    check('...with a magnet_fact_names kwarg', 'magnet_fact_names' in kw, True)
+    check('...equal to ACCOUNT_FACT_NAMES (the "missing config" branch, §3.7)',
+          kw.get('magnet_fact_names'), run.models.ACCOUNT_FACT_NAMES)
+    check('...and a magnet_fit kwarg too (None here: no config to build it from)',
+          'magnet_fit' in kw, True)
+    check('the WARNING line names the bare code, no ": <detail>" after it',
+          any(m.startswith('WARNING outreach copy: ') and m.endswith('; listing research requested for magnet rows')
+              and ': ' not in m.split('WARNING outreach copy: ', 1)[1].split(';')[0] for m in said),
+          True)
+
+
 TESTS = [
     test_canonical_fixtures_reach_route_and_research,
+    test_magnet_config_wiring_in_plan,
+    test_plan_threads_magnet_fact_names_into_fill,
 ]
 
 

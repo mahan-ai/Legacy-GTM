@@ -124,6 +124,21 @@ def test_person_pick_to_dict_is_json_safe() -> None:
                                    'persona_source', 'company_domain', 'job_title')},
           {'campaign_row': None, 'campaign_ids': [], 'use_case': None, 'needs_contact': False,
            'persona_source': 'record', 'company_domain': None, 'job_title': None})
+    # PLN-2 (sales hook x magnet, CONTEXT.md §3.7): `tried_magnets` defaults
+    # to an empty frozenset, and to_dict must leave the key OUT entirely
+    # then, byte for byte, same as every pick before this feature existed —
+    # never present-but-empty.
+    check("non-magnet pick's to_dict has no tried_magnets key at all", 'tried_magnets' in as_dict, False)
+    plain_dict = dataclasses.replace(pick, tried_magnets=frozenset()).to_dict()
+    check("byte for byte identical whether tried_magnets is explicit-empty or left at its default",
+          plain_dict, as_dict)
+
+    with_magnets = dataclasses.replace(pick, tried_magnets=frozenset({'91', '90'})).to_dict()
+    check("a magnet pick's to_dict DOES carry tried_magnets, sorted",
+          with_magnets.get('tried_magnets'), ['90', '91'])
+    check("every other key is unchanged by adding tried_magnets",
+          {k: v for k, v in with_magnets.items() if k != 'tried_magnets'}, as_dict)
+    json.dumps(with_magnets)
 
     allocated = dataclasses.replace(
         pick, campaign_row=7, campaign_id='cid-1', use_case='owner-reporting',
@@ -238,6 +253,28 @@ def test_read_demand_stops() -> None:
     check("'LinkedIn'/'LinkedIn total'/the blank row never appear in stops either",
          {'LinkedIn', 'LinkedIn total', ''} & set(stop_reasons), set())
     check("exactly seven stops (3 email + 4 LinkedIn)", len(stops), 7)
+
+
+def test_demand_line_p_cells_check() -> None:
+    """`sheet.demand_line` (F22.6, the P-CELLS shared check): the sales lane
+    on Sep 15 is row 5 (`by_lane['sales'].row` in `test_read_demand_stops`
+    terms), P column AD, E column AE."""
+    from .sheet import demand_line
+    ranges = _load('sheet_sep_2026.json')
+    client = FixtureSheet(ranges)
+    line = demand_line(client, _DAY)
+    check("the exact P-CELLS line shape", line,
+          "2026-09-15 · tab 'Sep 2026' · P cell AD5 = 10 · E cell AE5 = 0")
+    check("a lane not on the tab raises SheetError naming why",
+          _raises_sheet_error(lambda: demand_line(client, _DAY, lane='bogus-lane')), True)
+
+
+def _raises_sheet_error(fn) -> bool:
+    try:
+        fn()
+    except SheetError:
+        return True
+    return False
 
 
 def test_read_demand_linkedin_block() -> None:
@@ -1595,7 +1632,7 @@ TESTS = (
     test_vocabulary_shape,
     test_col_letter, test_month_tab, test_day_columns_hit, test_day_columns_miss,
     test_day_columns_zero_padded_header,
-    test_read_demand_stops, test_read_demand_linkedin_block,
+    test_read_demand_stops, test_demand_line_p_cells_check, test_read_demand_linkedin_block,
     test_read_demand_no_day_column, test_read_campaigns,
     test_read_campaigns_linkedin_row,
     test_read_campaigns_linkedin_use_case_falls_back_to_variant,

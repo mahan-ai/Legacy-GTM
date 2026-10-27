@@ -947,3 +947,170 @@ joel@wc-kc.com, so nothing matched and his chase kept going.
   `CAL_WEBHOOK_SECRET`). Verified 2026-10-19 12:06 UTC: a test demo booking and its cancellation each reached
   the agent once. A NEW team event type needs the same hand step; Luka's own event types are covered by his
   user-level webhook.
+
+## Lead magnets (2026-10-26)
+
+Sales email 1 can carry a lead magnet (RA-1 to RA-6, F16 to F21). A clean
+yes on a magnet campaign gets an instant reply, then a human delivers the
+magnet by hand inside the normal 5 day promise, then the normal day based
+nudges pick back up.
+
+**The flow**
+
+1. Lead replies with a clean yes (no question, no doubt) on a magnet
+   campaign. The reply agent auto sends "on it", plus a short call offer
+   when the model's `offer_times` comes back true (the Reply context's
+   own rule decides this, same as any other reply), about
+   `REPLY_SEND_DELAY_SECONDS` (default 180 seconds) after the reply, not
+   within it (the send is scheduled for that many seconds later, so it
+   goes out at least that long after, never sooner). When a call offer is
+   made, times start on or after `times_from`, the date the magnet's
+   Reply context in the sheet allows (never a code constant).
+2. The lead is added to the **Magnet needed** Attio list the same turn.
+3. Normal chase nudges pause while the magnet is open (status `needed` or
+   `drafted`).
+4. On day 3 (`draft_due`: the last workday on or before yes plus 3 days,
+   floored at the earliest workday at or after yes) the chase drafts a
+   delivery email in the lead's Slack thread with the slot `[MAGNET
+   LINK]` in place of the real link.
+5. **Send is refused** while that slot is still in the text. Luka opens
+   the draft with Edit, pastes the real link in place of `[MAGNET LINK]`,
+   and Sends.
+6. The send marks the magnet **delivered**: it leaves the Magnet needed
+   list. No new Slack message of any kind marks this (frozen, F19/A7):
+   the thread gets no "delivered" line, the delivery is read off the
+   Magnet needed list's Stage and the thread's `magnet` state instead.
+7. The 2, 5, 10 and 20 day chase nudges resume, counted from the
+   delivery date, not from the original yes.
+
+A yes plus a question, or any doubt, still registers the magnet (so steps
+2 to 7 still happen) but is drafted for Luka like a normal reply, never
+auto sent.
+
+**Thread state (`magnet` on the thread record)**
+
+`{id, name, hook_id, hook_name, config_version, source, yes_at,
+yes_message_id, times_from, draft_due, deliver_by, status, draft_id,
+drafted_at, delivered_at, delivered_via, delivered_by, cancelled_at,
+cancel_reason, person_id, replaced_drafts}`. `replaced_drafts` is a list
+of superseded draft ids, appended on a re-open (`_magnet_reconcile`).
+`status` is one of `needed`, `drafted`,
+`delivered`, `cancelled`. Only an opt out or a second no cancels an open
+magnet (the same `stop_reason` that ends the chase); a booking after the
+yes does **not** cancel it, the magnet promise still stands (F18.8). A
+reply that supersedes an open delivery draft re opens it (back to
+`needed`, `draft_id` and `drafted_at` cleared).
+
+**Dates**
+
+- `draft_due` = the last workday on or before yes plus 3 days, floored at
+  the earliest workday at or after yes. Usually that floor gives the
+  draft at least one full business day after yes, but a holiday sitting
+  inside that 3-day window can floor `draft_due` all the way down to the
+  yes day itself (for example a Thursday yes right before Thanksgiving).
+- `deliver_by` = yes plus 5 calendar days (Luka's promise, not workday
+  shifted).
+- `chase_answer_at` is re anchored to the delivery time once the magnet is
+  delivered, so the 2, 5, 10 and 20 day nudges count from delivery, not
+  from the yes.
+
+**The Magnet needed list** (Attio, slug `magnet_needed`, name "Magnet
+needed"): one row per open magnet, with Magnet, Hook, Said yes at, Draft
+due, Deliver by, Stage (`Needed` or `Draft in Slack`), Campaign, Slack
+thread. A row comes off only on delivery or cancel; nothing else in the
+codebase is allowed to delete a Magnet needed row, outside the fenced
+canary cleanup (`sales_campaigns canary-clean`, canary leads only).
+
+**CLIs** (`python3 -m tools.ingest.reply_agent ...`, `--env dev|prod` on
+every one below except `replay`, which takes `--function` instead)
+
+- `thread --lead E`: a lead's Slack thread, one line per message, read
+  only. After the messages it prints the thread's magnet line (`magnet:
+  <id> <status> yes <date> due <draft_due> by <deliver_by> via
+  <delivered_via>`) when one exists.
+- `magnet-check (--lead E... | --campaign CID...)`: each lead's hook and
+  magnet ids resolved (the enrollment's own fields first, then send_vars,
+  only when its campaign still matches this one), read only. Prints `N
+  leads · N resolved (enrollment a / send_vars b) · m missing · u unknown
+  magnet`.
+- `magnet-draft --lead E [--apply]`: the lead's delivery draft right now,
+  whatever its date. Dry by default; `--apply` invokes the agent Lambda
+  once (kind `magnet_draft`) and posts the draft.
+- `magnet-delivered --lead E --apply`: marks a magnet delivered by hand,
+  for when Luka sends the link straight from Smartlead instead of through
+  the Slack draft.
+- `chase --apply --as-of D`: dev only. Plans the chase as of day `D`
+  instead of today, so a magnet's day 3 draft or its 2, 5, 10 and 20 day
+  nudges can be tested without waiting on the calendar. In prod, `--as-of`
+  together with `--apply` is refused (exit 2); a dry `--as-of` is allowed
+  in prod.
+- `replay --lead E --draft-only [--apply]` (`--function`, not `--env`):
+  the code refuses `replay` without `--draft-only`, since a replay is
+  always a draft, never a send. When the reply agent missed a reply on a
+  magnet campaign (an invoke failure or a timeout; Luka's normal fallback
+  alert still fires as before), `replay` registers the magnet yes from
+  the original reply time (the thread record's `yes_at`; the Attio list
+  shows the same moment as "Said yes at"), so `draft_due` and
+  `deliver_by` still start from when they actually said yes, not from
+  when it was replayed (F16.19).
+
+**Dev testing by invoke:** the dev Lambda honours `DEV_FIXTURES=1` and the
+`as_of` payload field, so `magnet-draft`, `magnet-delivered`,
+`magnet-check --supersede-delivery-drafts --apply` and `chase --apply
+--as-of D` can all be rehearsed against dev fixtures (`gtm-reply-agent-dev`)
+with no live Smartlead or Slack side effect reaching a real lead. The same
+commands against `--env prod` only ever dry run or invoke the real prod
+agent; there is no prod fixture overlay.
+
+**The kill switch**
+
+`MAGNET_REPLY=on|off` (Lambda env, default on). With it off: no magnet
+content goes into a reply, no auto "on it", no new magnet gets
+registered onto the Magnet needed list, and the parent Slack card drops
+its Hook and Magnet sections entirely; the old sales playbook and the
+tour video keep working exactly as they do today, byte for byte. It also
+turns off the day-3 delivery draft for a magnet that is already open:
+`_magnet_step` logs "no delivery draft: magnet replies are off" instead
+of drafting, and leaves the row at `needed`. Chase nudges for that row
+stay paused the whole time too (step 3 above: `chase.plan` keeps reading
+"Waiting on the magnet" whether the switch is on or off), so an open
+magnet whose `deliver_by` lands while the switch is off just sits on the
+Magnet needed list: nobody drafts it until the switch is back on, or
+Luka sends the link by hand and runs `magnet-delivered --lead E --apply`
+to close the row out (that command is not gated by the switch; it is the
+one manual way to mark a magnet delivered while `MAGNET_REPLY=off`).
+(With the switch on there are no new Slack *lines* either, delivery
+included: see "the send marks the magnet delivered" above; the switch
+changes whether the card shows the Hook/Magnet sections at all, and
+whether any of the registration/draft machinery above runs.) The
+`[MAGNET LINK]` Send refusal and the draft only rule for a magnet
+campaign both stay on even with `MAGNET_REPLY=off`.
+
+**Switches survive a deploy.** `deploy-clean.sh` reads a switch's live
+value first and keeps it unless the caller sets it, for both
+`MAGNET_REPLY` and `REPLY_AUTOSEND`. "The caller sets it" means the
+variable is set on the command line, for example `MAGNET_REPLY=on
+./deploy-clean.sh <sha> prod --switch-on`; `--switch-on` alone, with no
+`MAGNET_REPLY=on` on the command line, is not enough. Turning an off
+switch back on needs both together: the deploy call refuses `on` over a
+live `off` unless `--switch-on` is also passed, and passing `--switch-on`
+without setting the variable just keeps the live value (it prints
+`MAGNET_REPLY off (kept: live value)`), so it fails safe rather than
+silently flipping on. A later deploy with no flag and no variable set
+never silently flips it back on either way.
+
+**The hard rollback order (F21.9), in this order:**
+
+1. `python3 -m tools.ingest.reply_agent magnet-check --env prod
+   --supersede-delivery-drafts --apply`: supersede every open delivery
+   draft first, so nothing holding a live `[MAGNET LINK]` slot can be
+   Sent by accident once the old code is back.
+2. `REPLY_AUTOSEND=off ./tools/ingest/deploy/deploy-clean.sh <prod-0 sha>
+   prod --rollback`: deploys the exact pre-loop tree and merges
+   `GTM_COMMIT`, `MAGNET_REPLY=off` and `REPLY_AUTOSEND=off` into both
+   functions' live env.
+3. Only if the deploy path itself is broken: pause the 4 magnet campaigns
+   in Smartlead, then `aws lambda update-function-code --zip-file
+   fileb://<saved zip>` for each Lambda, from the zip `deploy-clean.sh`
+   saved before it touched anything, and confirm each one's CodeSha256
+   matches.

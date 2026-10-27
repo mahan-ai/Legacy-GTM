@@ -1,0 +1,266 @@
+{
+ "about": "Replay index for hiring.py --fixtures (FixtureTreg). key = the request domain / company_linkedin_url / query. The three Greystar entries are the real bodies recorded in PROBE-0 line 3 (live-2026-10-26/); every other body is synthetic, in the same vendor shapes, for fictional .example firms. A request with no entry gets that endpoint's empty answer (Indeed: its block page, 0 rows).",
+ "calls": [
+  {
+   "endpoint": "blitzapi.companies.domain-to-linkedin",
+   "key": "greystar.com",
+   "file": "live-2026-10-26/domain-to-linkedin-greystar.json"
+  },
+  {
+   "endpoint": "blitzapi.jobs.company",
+   "key": "https://www.linkedin.com/company/greystar",
+   "file": "live-2026-10-26/blitz-jobs-company-greystar.json"
+  },
+  {
+   "endpoint": "crawl4ai.indeed.search.jobs",
+   "key": "Greystar leasing consultant",
+   "file": "live-2026-10-26/indeed-search-greystar.json"
+  },
+  {
+   "endpoint": "blitzapi.companies.domain-to-linkedin",
+   "key": "bayline.example",
+   "body": {
+    "found": true,
+    "company_linkedin_url": "https://www.linkedin.com/company/bayline-residential",
+    "company_name": "Bayline Residential",
+    "other": []
+   }
+  },
+  {
+   "endpoint": "blitzapi.jobs.company",
+   "key": "https://www.linkedin.com/company/bayline-residential",
+   "body": {
+    "total_results": 2,
+    "results": [
+     {
+      "date_posted": "2026-10-20 09:12:00+00",
+      "title": "Leasing Consultant - The Marlowe",
+      "url": "https://www.linkedin.com/jobs/view/4400000001",
+      "company_name": "Bayline Residential",
+      "company_linkedin_url": "https://www.linkedin.com/company/bayline-residential",
+      "location": {
+       "city": "Tampa",
+       "country_code": "US"
+      }
+     },
+     {
+      "date_posted": "2026-10-24 10:00:00+00",
+      "title": "Leasing Agent - Harbor Point",
+      "url": "https://www.linkedin.com/jobs/view/4400000002",
+      "company_name": "Bayline Construction",
+      "company_linkedin_url": "https://www.linkedin.com/company/bayline-construction",
+      "location": {
+       "city": "Tampa",
+       "country_code": "US"
+      }
+     }
+    ],
+    "results_length": 2,
+    "max_results": 3
+   }
+  },
+  {
+   "endpoint": "crawl4ai.indeed.search.jobs",
+   "key": "company:\"Bayline Residential\"",
+   "body": {
+    "meta": {
+     "blocked": [],
+     "partial": false,
+     "warnings": [
+      "module: indeed-jobs: 'company:\"Bayline Residential\"' in '' · start 1 · 1 jobs on the page, 1 returned"
+     ]
+    },
+    "recipe": "indeed-jobs",
+    "rows": [
+     {
+      "company": "Bayline Residential LLC",
+      "job_type": null,
+      "jobkey": "fx0000000000000a",
+      "location": "Tampa, FL 33602",
+      "posted": "",
+      "published": "2026-10-22T05:00:00Z",
+      "remote": false,
+      "salary": null,
+      "snippet": "",
+      "title": "Leasing Agent",
+      "url": "https://www.indeed.com/viewjob?jk=fx0000000000000a"
+     }
+    ]
+   }
+  },
+  {
+   "endpoint": "blitzapi.companies.domain-to-linkedin",
+   "key": "atrium-mgmt.example",
+   "body": {
+    "found": true,
+    "company_linkedin_url": "https://www.linkedin.com/company/atrium-management",
+    "company_name": "Atrium Management",
+    "other": []
+   }
+  },
+  {
+   "endpoint": "crawl4ai.indeed.search.jobs",
+   "key": "Atrium Management Company leasing",
+   "body": {
+    "meta": {
+     "blocked": [],
+     "partial": false,
+     "warnings": [
+      "module: indeed-jobs: 'Atrium Management Company leasing' in '' · start 1 · 2 jobs on the page, 2 returned"
+     ]
+    },
+    "recipe": "indeed-jobs",
+    "rows": [
+     {
+      "company": "Atrium Health",
+      "job_type": null,
+      "jobkey": "fx0000000000000b",
+      "location": "Charlotte, NC",
+      "posted": "",
+      "published": "2026-10-24T05:00:00Z",
+      "remote": false,
+      "salary": null,
+      "snippet": "",
+      "title": "Leasing Consultant",
+      "url": "https://www.indeed.com/viewjob?jk=fx0000000000000b"
+     },
+     {
+      "company": "Atrium Management",
+      "job_type": null,
+      "jobkey": "fx0000000000000c",
+      "location": "Glen Burnie, MD",
+      "posted": "",
+      "published": "2026-10-19T05:00:00Z",
+      "remote": false,
+      "salary": null,
+      "snippet": "",
+      "title": "Leasing Consultant - Glen Burnie",
+      "url": "https://www.indeed.com/viewjob?jk=fx0000000000000c"
+     }
+    ]
+   }
+  },
+  {
+   "endpoint": "blitzapi.companies.domain-to-linkedin",
+   "key": "cedarpoint.example",
+   "body": {
+    "found": true,
+    "company_linkedin_url": "https://www.linkedin.com/company/cedar-point-property-group",
+    "company_name": "Cedar Point Property Group",
+    "other": []
+   }
+  },
+  {
+   "endpoint": "crawl4ai.indeed.search.jobs",
+   "key": "company:\"Cedar Point Property Group\"",
+   "body": {
+    "meta": {
+     "blocked": [],
+     "partial": false,
+     "warnings": [
+      "module: indeed-jobs: 'company:\"Cedar Point Property Group\"' in '' · start 1 · 1 jobs on the page, 1 returned"
+     ]
+    },
+    "recipe": "indeed-jobs",
+    "rows": [
+     {
+      "company": "Cedar Point Property Group",
+      "job_type": null,
+      "jobkey": "fx0000000000000d",
+      "location": "Raleigh, NC",
+      "posted": "",
+      "published": "2026-09-21T05:00:00Z",
+      "remote": false,
+      "salary": null,
+      "snippet": "",
+      "title": "Leasing Consultant",
+      "url": "https://www.indeed.com/viewjob?jk=fx0000000000000d"
+     }
+    ]
+   }
+  },
+  {
+   "endpoint": "blitzapi.jobs.company",
+   "key": "https://www.linkedin.com/company/northwind-living",
+   "body": {
+    "total_results": 1,
+    "results": [
+     {
+      "date_posted": "2026-10-15 08:00:00+00",
+      "title": "Leasing Consultant - Join Our Talent Pool",
+      "url": "https://www.linkedin.com/jobs/view/4400000003",
+      "company_name": "Northwind Living",
+      "company_linkedin_url": "https://www.linkedin.com/company/northwind-living",
+      "location": {
+       "city": "Denver",
+       "country_code": "US"
+      }
+     }
+    ],
+    "results_length": 1,
+    "max_results": 3
+   }
+  },
+  {
+   "endpoint": "crawl4ai.indeed.search.jobs",
+   "key": "company:\"Northwind Living\"",
+   "body": {
+    "meta": {
+     "blocked": [],
+     "partial": false,
+     "warnings": [
+      "module: indeed-jobs: 'company:\"Northwind Living\"' in '' · start 1 · 1 jobs on the page, 1 returned"
+     ]
+    },
+    "recipe": "indeed-jobs",
+    "rows": [
+     {
+      "company": "Northwind Living",
+      "job_type": null,
+      "jobkey": "fx0000000000000e",
+      "location": "Denver, CO",
+      "posted": "",
+      "published": "2026-10-20T05:00:00Z",
+      "remote": false,
+      "salary": null,
+      "snippet": "",
+      "title": "Commercial Leasing Specialist",
+      "url": "https://www.indeed.com/viewjob?jk=fx0000000000000e"
+     }
+    ]
+   }
+  },
+  {
+   "endpoint": "blitzapi.companies.domain-to-linkedin",
+   "key": "afi.example",
+   "body": {
+    "found": true,
+    "company_linkedin_url": "https://www.linkedin.com/company/afi-residential",
+    "company_name": "AFI Residential",
+    "other": []
+   }
+  },
+  {
+   "endpoint": "blitzapi.jobs.company",
+   "key": "https://www.linkedin.com/company/afi-residential",
+   "body": {
+    "total_results": 1,
+    "results": [
+     {
+      "date_posted": "2026-10-23 14:00:00+00",
+      "title": "Leasing Agent",
+      "url": "https://www.linkedin.com/jobs/view/4400000004",
+      "company_name": "AFI Residential",
+      "company_linkedin_url": "https://www.linkedin.com/company/afi-residential",
+      "location": {
+       "city": "Wichita",
+       "country_code": "US"
+      }
+     }
+    ],
+    "results_length": 1,
+    "max_results": 3
+   }
+  }
+ ]
+}

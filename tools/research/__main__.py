@@ -20,6 +20,8 @@ Research CLI.
     python3 -m tools.research openers prepare --facts FACTS.json --people FILE --label L [--copy FILE]
     python3 -m tools.research openers ingest RESPONSES... --run RUN_ID         # sales openers, openers.py
     python3 -m tools.research openers stamp --run RUN_ID [--apply]
+    python3 -m tools.research hiring --cohort F [--cohort F ...] --label <L>-hiring [--cap-usd 0.05] [--apply]
+                                                                               # hiring signal, hiring.py (treg, PAYG)
 
 `prepare` is the only command that can start a fresh run (`--from`, no
 `--run`): it runs intake then discover over the source file, then calls the
@@ -446,7 +448,7 @@ def cmd_listings(args) -> int:
 
     if args.action == 'prepare':
         result = listings.prepare(args.accounts, args.label, args.today,
-                                  batch_size=args.batch_size)
+                                  batch_size=args.batch_size, config_path=args.config)
     else:
         result = listings.ingest(args.run, args.responses)
     text, code = listings.render(result, args.action)
@@ -470,6 +472,38 @@ def cmd_openers(args) -> int:
     text, code = openers.render(result, args.action, apply=apply)
     print(text)
     return code
+
+
+def cmd_email1(args) -> int:
+    """`email1 prepare` / `ingest` (email1.py) and `verify-prepare` /
+    `verify-ingest` (email1_verify.py). The modules write their own run dir,
+    report and verified file; this only prints. No model is called here."""
+    from . import email1
+
+    if args.action == 'prepare':
+        result = email1.prepare(args.plan, batch=args.batch, facts=args.facts,
+                                config_path=args.config, label=args.label, today=args.today,
+                                batch_size=args.batch_size)
+    elif args.action == 'ingest':
+        result = email1.ingest(args.run, args.responses)
+    else:
+        from . import email1_verify
+        if args.action == 'verify-prepare':
+            result = email1_verify.verify_prepare(args.run, batch_size=args.batch_size)
+        else:
+            result = email1_verify.verify_ingest(args.run, args.responses)
+    text, code = email1.render(result, args.action)
+    print(text)
+    return code
+
+
+def cmd_hiring(args) -> int:
+    """`hiring` (hiring.py, SIG-H2): the hiring signal through treg. Dry by
+    default (the estimate line, nothing spent); `--apply` spends up to
+    `--cap-usd`. The module writes its own facts file and report."""
+    from . import hiring
+
+    return hiring.cmd(args)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -520,6 +554,9 @@ def build_parser() -> argparse.ArgumentParser:
     lp.add_argument('--label', default=None)
     lp.add_argument('--today', default=None, help='YYYY-MM-DD, default today (rehearsals only)')
     lp.add_argument('--batch-size', type=int, default=5)
+    lp.add_argument('--config', default=None,
+                    help='outreach copy YAML for the days window (default: OUTREACH_COPY_PATH, '
+                         'else context/strategy/outreach-copy.yaml; none readable = 30/70)')
     li = lsub.add_parser('ingest')
     li.add_argument('responses', nargs='+')
     li.add_argument('--run', required=True)
@@ -544,6 +581,43 @@ def build_parser() -> argparse.ArgumentParser:
     ost.add_argument('--run', required=True)
     ost.add_argument('--apply', action='store_true')
     po.set_defaults(func=cmd_openers)
+
+    pe = sub.add_parser('email1')
+    esub = pe.add_subparsers(dest='action', required=True)
+    ep = esub.add_parser('prepare')
+    ep.add_argument('--plan', required=True, help='the final plan JSON (tools/planner/runs/...)')
+    ep.add_argument('--batch', default=None,
+                    help='the batch label (required: a missing one stops everyone email1:bad_input)')
+    ep.add_argument('--facts', action='append', default=None,
+                    help="a facts file; must be one of the final plan's facts_paths (repeatable)")
+    ep.add_argument('--config', default=None, help='outreach copy YAML (default: the committed one)')
+    ep.add_argument('--label', default=None, help='run label (default: <batch>-email1)')
+    ep.add_argument('--today', default=None, help='YYYY-MM-DD, default today (rehearsals only)')
+    ep.add_argument('--batch-size', type=int, default=10)
+    ei = esub.add_parser('ingest')
+    ei.add_argument('responses', nargs='+')
+    ei.add_argument('--run', required=True)
+    evp = esub.add_parser('verify-prepare')
+    evp.add_argument('--run', required=True)
+    evp.add_argument('--batch-size', type=int, default=10)
+    evi = esub.add_parser('verify-ingest')
+    evi.add_argument('responses', nargs='+')
+    evi.add_argument('--run', required=True)
+    pe.set_defaults(func=cmd_email1)
+
+    # inline like the others, so only `hiring` itself imports hiring.py (and treg)
+    ph = sub.add_parser('hiring', help='hiring signal facts through treg (dry unless --apply)')
+    ph.add_argument('--cohort', action='append', required=True,
+                    help="pick's cohort file(s): <record_id>\\t<domain>... per line (repeatable)")
+    ph.add_argument('--label', required=True, help='run label, e.g. <round label>-hiring')
+    ph.add_argument('--cap-usd', type=float, default=None, dest='cap_usd',
+                    help='hard spend cap for this run (default $0.05, the per-batch price: hiring.DEFAULT_CAP_USD)')
+    ph.add_argument('--today', default=None, help='YYYY-MM-DD (rehearsals and fixture replays)')
+    ph.add_argument('--config', default=None,
+                    help='outreach copy YAML (default: --fixtures DIR/outreach-copy.yaml, else the committed one)')
+    ph.add_argument('--fixtures', default=None, help='replay recorded treg and Attio answers: zero network')
+    ph.add_argument('--apply', action='store_true', help='spend: without it nothing is read or written')
+    ph.set_defaults(func=cmd_hiring)
 
     return p
 

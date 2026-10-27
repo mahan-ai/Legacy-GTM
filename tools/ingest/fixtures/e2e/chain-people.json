@@ -1,0 +1,39 @@
+{
+ "about": "TEST-1 offline chain (tools/ingest/test_sales_chain.py): 8 sales magnet picks at 4 firms, L1-L4, plus one podcast pick in the same routing. p-dover-l1 already had magnet 91 (tried_magnets, and an old Completed enrollment) so the chain must never offer it 91 again: without that exclusion it would get 91 (its colleague p-dover-l2 takes 90 first, and the hash tie-break also prefers 91), so the fixture discriminates. Config comes from tools/ingest/fixtures/outreach_copy/builder.py test_set_stage_1_2() (H90/H91 hooks, magnets 90/91, asset 90), never a hand-written YAML.",
+ "batch": "loop-oct26-chain",
+ "today": "2026-10-26",
+ "campaigns": {
+  "L4": {"id": "5001", "row": 30, "persona": "C-suite", "name": "sales/Leasing/L4/C-suite/11-250/magnet"},
+  "L3": {"id": "5002", "row": 31, "persona": "Head of leasing", "name": "sales/Leasing/L3/Head/11-250/magnet"},
+  "L2": {"id": "5003", "row": 32, "persona": "Leasing manager", "name": "sales/Leasing/L2/Manager/11-250/magnet"},
+  "L1": {"id": "5004", "row": 33, "persona": "Leasing agent", "name": "sales/Leasing/L1/Agent/11-250/magnet"},
+  "podcast": {"id": "5100", "row": 40, "persona": "C-suite", "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite"}
+ },
+ "companies": [
+  {"id": "acc-atrium", "name": "Atrium Management Company", "short": "Atrium", "domain": "atriummgmt.com", "size": "51-250"},
+  {"id": "acc-harbor", "name": "Harbor Lane Properties", "short": "Harbor Lane", "domain": "harborlane.com", "size": "51-250"},
+  {"id": "acc-bluehill", "name": "Blue Hill Property Management LLC", "short": "Blue Hill", "domain": "bluehillpm.com", "size": "11-50"},
+  {"id": "acc-dover", "name": "Dover Homes Realty", "short": "Dover", "domain": "doverhomes.com", "size": "11-50"},
+  {"id": "acc-pine", "name": "Pinecrest Living Group", "short": "Pinecrest Living", "domain": "pinecrestliving.com", "size": "51-250"}
+ ],
+ "people": [
+  {"record_id": "p-atrium-l4", "account_id": "acc-atrium", "first": "David", "last": "Barton", "email": "david@atriummgmt.com", "level": "L4", "job_title": "President"},
+  {"record_id": "p-atrium-l3", "account_id": "acc-atrium", "first": "Maria", "last": "Lopez", "email": "maria@atriummgmt.com", "level": "L3", "job_title": "Director of Leasing"},
+  {"record_id": "p-harbor-l4", "account_id": "acc-harbor", "first": "Tom", "last": "Reyes", "email": "tom@harborlane.com", "level": "L4", "job_title": "CEO"},
+  {"record_id": "p-harbor-l3", "account_id": "acc-harbor", "first": "Ana", "last": "Park", "email": "ana@harborlane.com", "level": "L3", "job_title": "Head of Leasing"},
+  {"record_id": "p-bluehill-l2", "account_id": "acc-bluehill", "first": "Joan", "last": "Kim", "email": "joan@bluehillpm.com", "level": "L2", "job_title": "Leasing Manager"},
+  {"record_id": "p-bluehill-l1", "account_id": "acc-bluehill", "first": "Sam", "last": "Ortiz", "email": "sam@bluehillpm.com", "level": "L1", "job_title": "Leasing Agent"},
+  {"record_id": "p-dover-l2", "account_id": "acc-dover", "first": "Lee", "last": "Chan", "email": "lee@doverhomes.com", "level": "L2", "job_title": "Leasing Manager"},
+  {"record_id": "p-dover-l1", "account_id": "acc-dover", "first": "Rita", "last": "Gomez", "email": "rita@doverhomes.com", "level": "L1", "job_title": "Leasing Agent", "tried_magnets": ["91"]}
+ ],
+ "podcast": {"record_id": "p-pine-pod", "account_id": "acc-pine", "first": "Grace", "last": "Hall", "email": "grace@pinecrestliving.com", "level": "L4", "job_title": "Founder", "outreach_hook": "loved your episode on running leasing in-house"},
+ "enrollments": [
+  {"person": "p-dover-l1", "campaign_id": "4999", "campaign_name": "dev-e2e/sales/magnet", "outcome": "Completed", "hook_id": "H90", "magnet_id": "91", "config_version": "oc-0000000000"}
+ ],
+ "listing_facts": [
+  {"account_id": "acc-atrium", "domain": "atriummgmt.com", "category": "with_days", "name": "1420 Maple Ave", "days": "36", "source_url": "https://www.zillow.com/homes/1420-Maple-Ave_rb/"},
+  {"account_id": "acc-harbor", "domain": "harborlane.com", "category": "with_days", "name": "88 Harbor St", "days": "44", "source_url": "https://www.zillow.com/homes/88-Harbor-St_rb/"},
+  {"account_id": "acc-bluehill", "domain": "bluehillpm.com", "category": "none"},
+  {"account_id": "acc-dover", "domain": "doverhomes.com", "category": "none"}
+ ]
+}

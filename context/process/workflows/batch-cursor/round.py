@@ -78,9 +78,10 @@ W = 'context/process/workflows/batch'
 X = 'context/process/workflows/batch-cursor'
 RUNS = 'tools/planner/runs'
 
-SUBAGENTS = {'listings': 'batch-listings', 'openers': 'batch-openers', 'identify': 'batch-identify',
+SUBAGENTS = {'listings': 'batch-listings', 'identify': 'batch-identify',
+             'email1': 'batch-email1-writer', 'verify1': 'batch-email1-verifier',
              'write': 'batch-hook-writer', 'judge': 'batch-hook-judge'}
-PRIORITY = ('listings', 'identify', 'openers', 'write', 'judge')
+PRIORITY = ('listings', 'identify', 'email1', 'write', 'verify1', 'judge')
 SPLITTABLE = ('listings', 'identify')   # openers/write/judge: one writer per batch keeps sentence shapes distinct
 IDENTIFY_MAX = 4                        # prompts per identify job
 # At most this many firms per listings subagent (a listings prompt holds up to 5
@@ -899,7 +900,8 @@ def cmd_init(a) -> int:
                 return 1
             write_pointers(rs)
             print(f'resumed round {L}' + (' (takeover)' if busy else ''))
-            asked = {'batches': batches, 'today': a.today, 'linkedin_batch': lb}
+            asked = dict({'batches': batches, 'today': a.today, 'linkedin_batch': lb},
+                         **({'accounts': a.accounts} if a.accounts is not None else {}))
             diff = [k for k, val in asked.items() if rs.get(k) != val]
             if diff:
                 print(f"note: kept the saved round's {', '.join(diff)} (a resume never changes a round)")
@@ -925,7 +927,7 @@ def cmd_init(a) -> int:
                 return 1
         rs = {'label': L, 'batches': batches, 'linkedin_batch': lb, 'plan_date': D, 'today': a.today,
               'plan_today': a.plan_today or a.today, 'max_rounds': a.max_rounds, 'budget': a.budget,
-              'max_jobs': a.max_jobs, 'sheet_snapshot': a.sheet_snapshot, 'no_push': a.no_push,
+              'max_jobs': a.max_jobs, 'accounts': a.accounts, 'sheet_snapshot': a.sheet_snapshot, 'no_push': a.no_push,
               'created': now(), 'updated': now(),
               'state_paths': {b: f'{RUNS}/{D}-{L}-{b}-cursor-state.json' for b in batches},
               'prepare_path': f'{RUNS}/{D}-{L}-round-prepare.json', 'prepare_run': {},
@@ -1133,6 +1135,7 @@ def step_check(rs: dict) -> dict:
     sheet, P for email (and LinkedIn with a LinkedIn batch) on the plan day,
     the LinkedIn engine, Apify, Exa, vendor health, the spend guard (Apify
     under $10 left this cycle stops the round here), git push."""
+    pulled = git_pull()
     cmd = py(BATCH_PY, 'check', '--plan-today', rs.get('plan_today') or rs['today'], '--out', preflight_rel(rs)) \
         + (['--linkedin'] if rs.get('linkedin_batch') else []) \
         + (['--sheet-snapshot', rs['sheet_snapshot']] if rs.get('sheet_snapshot') else [])
@@ -1143,7 +1146,7 @@ def step_check(rs: dict) -> dict:
         pre = readj(preflight_rel(rs)) or {}
     except ValueError:
         pre = {}
-    return {'preflight': preflight_rel(rs) if pre else None,
+    return {'pull': pulled, 'preflight': preflight_rel(rs) if pre else None,
             'vendor_flags': len((pre.get('vendor_health') or {}).get('flags') or [])}
 
 
@@ -1176,8 +1179,10 @@ def step_pick(rs: dict) -> dict:
         # a prepare that died right after the pick never pushed them: push now
         return {'skipped': 'every cohort file exists', 'commit': commit(rs, 'accounts picked', pick_files(rs))}
     pulled = git_pull()
-    out = prep_sh(rs, py(f'{W}/pick.py', '--label', L, '--batches', ','.join(bs), '--plan-date', D, '--apply'),
-                  'pick.py')
+    cmd = [f'{W}/pick.py', '--label', L, '--batches', ','.join(bs), '--plan-date', D, '--today', rs['today']]
+    if rs.get('accounts'):
+        cmd += ['--accounts', str(rs['accounts'])]
+    out = prep_sh(rs, py(*cmd, '--apply'), 'pick.py')
     missing = [c for c in cohorts + [find_rel(rs)] if not exists(c)]
     if missing:
         raise PrepError(f'pick.py exited 0 but wrote no {missing[0]}:\n{tail(out)}')
@@ -1254,8 +1259,31 @@ def step_bank(rs: dict) -> dict:
     return {'tail': tail(out, 3)}
 
 
+def step_hiring(rs: dict) -> dict:
+    """SIG-H2, once per round: hiring.py only when a Live sales hook's
+    signal is hiring (read from step_check's own preflight json, never
+    re-read here) and only when this round hasn't already paid for it (a
+    `*-{L}-hiring-facts.json` file is itself the lock, same idiom as
+    step_bank's). A vendor failure is a red flag on the result, never a
+    reason to stop the round (hiring.py itself still exits 0 for one)."""
+    L = rs['label']
+    if glob.glob(os.path.join(ROOT, 'tools/research/runs', f'*-{L}-hiring-facts.json')):
+        return {'skipped': 'a hiring facts file already exists'}
+    pre = readj(preflight_rel(rs)) or {}
+    live_hooks = (pre.get('outreach_copy') or {}).get('live_hooks') or []
+    if not any(h.get('signal') == 'hiring' for h in live_hooks):
+        return {'skipped': 'no Live hiring hook (H2 not Live)'}
+    cmd = ['-m', 'tools.research', 'hiring']
+    for b in rs['batches']:
+        cmd += ['--cohort', cohort_rel(rs, b)]
+    cmd += ['--label', f'{L}-hiring', '--cap-usd', str(round(0.05 * len(rs['batches']), 2)), '--apply']
+    out = prep_sh(rs, py(*cmd), 'hiring')
+    flags = [line.strip() for line in out.splitlines() if 'VENDOR FAILED' in line]
+    return {'tail': tail(out, 4), 'red_flags': flags}
+
+
 PREP_STEPS = (('check', step_check), ('sweep', step_sweep), ('pick', step_pick), ('find', step_find),
-              ('bank', step_bank))
+              ('bank', step_bank), ('hiring', step_hiring))
 
 
 def cmd_prepare_bg(a) -> int:
@@ -1285,7 +1313,7 @@ def cmd_prepare_bg(a) -> int:
             writej(pp, pf)
             steps[name] = dict(fn(rs), status='done', started=t0, at=now(), host=me)
             writej(pp, pf)
-            if name in ('pick', 'find', 'bank'):
+            if name in ('pick', 'find', 'bank', 'hiring'):
                 # the step's files and this record on GitHub first, then the Batches tab
                 log_event(rs, f"{name} done; commit: {sync_point(rs, f'{name} done', background=False)}")
         name, t0 = 'commit', now()
@@ -1402,7 +1430,43 @@ def _saver(rs: dict):
     return save
 
 
+def _dispatch_argv(a) -> list[str]:
+    """Rebuilds `dispatch`'s own argv from the parsed namespace, for
+    reexec_self: a stale VM must re-run the exact command it was given,
+    never `sys.argv` (wrong under the test harness, which calls `main()`
+    as a function, not a process)."""
+    argv = ['dispatch', '--batches', a.batches or '']
+    if (a.approval or '').strip():
+        argv += ['--approval', a.approval]
+    if a.apply:
+        argv.append('--apply')
+    if getattr(a, 'rerun', False):
+        argv.append('--rerun')
+    return argv
+
+
+def reexec_self(argv: list[str]) -> None:
+    """Replaces this process with a fresh one running the same command, so
+    a round_dispatch.py that `git_pull` just updated loads from disk fresh,
+    never the module this process already had in memory before the pull
+    (F1.8b: a stale VM must see a just-merged archive refusal). Never
+    returns in production; a test patches it instead of actually exec'ing."""
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)] + argv)
+
+
 def cmd_dispatch(a) -> int:
+    if not os.environ.get('ROUND_DISPATCH_REEXECED'):
+        pulled = git_pull()
+        print(f'pull before dispatch: {pulled}')
+        if pulled.startswith('pull failed'):
+            # A stale VM must never dispatch on old code (F1.8b): refuse
+            # rather than re-exec against a checkout that may be missing a
+            # just-merged archive refusal or gate fix.
+            print('REFUSED: dispatch needs a clean pull first; fix the pull and run dispatch again')
+            return 1
+        os.environ['ROUND_DISPATCH_REEXECED'] = '1'
+        reexec_self(_dispatch_argv(a))
+        return 1   # unreachable in prod; reexec_self never returns there
     with round_lock(600):
         rs = load_round()
         if a.apply and not (a.approval or '').strip():
@@ -1423,7 +1487,8 @@ def cmd_dispatch(a) -> int:
         if unknown:
             print(f"REFUSED: no such batch in round {L}: {', '.join(unknown)}")
             return 1
-        code = _lib('round_dispatch').dispatch(rs, _saver(rs), batches, a.apply, a.approval, ROOT)
+        code = _lib('round_dispatch').dispatch(rs, _saver(rs), batches, a.apply, a.approval, ROOT,
+                                               rerun=getattr(a, 'rerun', False))
         save_round(rs)
         print(f'commit: {commit(rs, "dispatch" if a.apply else "dispatch dry run")}')
         return code
@@ -1458,6 +1523,7 @@ def main(argv=None) -> int:
     i.add_argument('--max-rounds', type=int, default=6)
     i.add_argument('--budget', type=float, default=2.00)
     i.add_argument('--max-jobs', type=int, default=6)
+    i.add_argument('--accounts', type=int, help='accounts per batch for pick.py (default: its own 25)')
     i.add_argument('--sheet-snapshot')
     i.add_argument('--no-push', action='store_true')
     i.add_argument('--force', action='store_true', help='skip the label guard (a resume never needs it)')
@@ -1479,6 +1545,8 @@ def main(argv=None) -> int:
     d.add_argument('--approval')
     d.add_argument('--batches', help="required: exactly the batches Luka approved, e.g. b1,b2,b4")
     d.add_argument('--apply', action='store_true')
+    d.add_argument('--rerun', action='store_true',
+                   help='re-run an already-dispatched batch (a straggler Luka fixed, F23.3)')
     wb = sub.add_parser('writeback')
     wb.add_argument('--apply', action='store_true')
     cm = sub.add_parser('commit')

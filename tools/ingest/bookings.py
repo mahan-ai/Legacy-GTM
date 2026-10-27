@@ -120,28 +120,32 @@ def match_lead(booking: dict, threads: dict[str, dict]) -> tuple[str | None, str
     return None, "no thread with that address or name"
 
 
-def list_id(attio) -> str | None:
+def list_id(attio, *, slug: str = LIST_SLUG) -> str | None:
     for item in attio._request("GET", "/lists").get("data") or []:
-        if item.get("api_slug") == LIST_SLUG:
+        if item.get("api_slug") == slug:
             return (item.get("id") or {}).get("list_id")
     return None
 
 
-def ensure_list(attio, *, apply: bool) -> dict:
+def ensure_list(attio, *, apply: bool, slug: str = LIST_SLUG, name: str = LIST_NAME,
+                attributes: list[dict] | None = None) -> dict:
     """Create-only: the list, then every attribute and option (never renames
-    or archives)."""
+    or archives). `slug`/`name`/`attributes` default to today's Booked
+    conversations list, so every existing call keeps its exact shape;
+    `magnet_list.py` passes its own (RA-3)."""
+    attributes = ATTRIBUTES if attributes is None else attributes
     report = {"list": "present", "created": [], "options_created": []}
-    lid = list_id(attio)
+    lid = list_id(attio, slug=slug)
     if lid is None:
         report["list"] = "created" if apply else "would create"
         if not apply:
-            report["created"] = [a["api_slug"] for a in ATTRIBUTES]
+            report["created"] = [a["api_slug"] for a in attributes]
             return report
         lid = attio._request("POST", "/lists", {"data": {
-            "name": LIST_NAME, "api_slug": LIST_SLUG, "parent_object": "people",
+            "name": name, "api_slug": slug, "parent_object": "people",
             "workspace_access": "full-access", "workspace_member_access": []}})["data"]["id"]["list_id"]
     have = {a["api_slug"]: a for a in attio._request("GET", f"/lists/{lid}/attributes")["data"]}
-    for spec in ATTRIBUTES:
+    for spec in attributes:
         if spec["api_slug"] not in have:
             if apply:
                 attio._request("POST", f"/lists/{lid}/attributes", {"data": {
@@ -173,13 +177,16 @@ def entry_values(booking: dict, state: dict, *, lane: str | None, slack_thread: 
     return {k: v for k, v in values.items() if v}
 
 
-def sync_booking(attio, *, person_id: str, values: dict) -> str:
-    """Upsert this person's entry on the list; returns 'created' / 'updated'."""
-    lid = list_id(attio)
+def sync_booking(attio, *, person_id: str, values: dict, slug: str = LIST_SLUG,
+                 select_keys: tuple = ("booking_status",)) -> str:
+    """Upsert this person's entry on the list; returns 'created' / 'updated'.
+    `slug`/`select_keys` default to today's Booked conversations list and its
+    one select field; `magnet_list.sync` passes its own (RA-3)."""
+    lid = list_id(attio, slug=slug)
     if lid is None:
-        raise RuntimeError("Attio list booked_conversations missing (run: python3 -m tools.ingest.bookings "
-                           "schema --apply)")
-    body = {k: ([{"option": v}] if k == "booking_status" else [{"value": v}]) for k, v in values.items()}
+        raise RuntimeError(f"Attio list {slug} missing (run: python3 -m tools.ingest.bookings "
+                           "schema --apply, or the matching magnet_list schema)")
+    body = {k: ([{"option": v}] if k in select_keys else [{"value": v}]) for k, v in values.items()}
     found = [e for e in attio._request("POST", f"/lists/{lid}/entries/query", {"limit": 500}).get("data") or []
              if e.get("parent_record_id") == person_id]
     if found:
@@ -281,6 +288,50 @@ def selftest() -> list[str]:
            vals["meeting_at"] == "2026-10-20T16:20:00.000Z" and vals["booking_status"] == "Booked"
            and vals["event"] == "podcast-guest-call" and vals["booked_with"] == "joel@worcester-investments.com"
            and vals["slack_thread"] == "https://s/p1", failures)
+
+    class FakeAttio:
+        """Just enough of `attio.Attio._request` for `list_id`/`sync_booking`."""
+
+        def __init__(self, lists: list[dict]) -> None:
+            self.lists, self.entries, self.calls = lists, [], []
+
+        def _request(self, method: str, path: str, body: dict | None = None) -> dict:
+            self.calls.append((method, path))
+            if path == "/lists":
+                return {"data": self.lists}
+            if path.endswith("/entries/query"):
+                return {"data": self.entries}
+            if path.endswith("/entries") and method == "POST":
+                entry = {"id": {"entry_id": f"e{len(self.entries) + 1}"},
+                        "parent_record_id": body["data"]["parent_record_id"]}
+                self.entries.append(entry)
+                return {"data": entry}
+            if "/entries/" in path and method == "PATCH":
+                return {"data": {}}
+            raise AssertionError(f"unexpected call: {method} {path}")
+
+    booked = FakeAttio([{"api_slug": LIST_SLUG, "id": {"list_id": "lid-booked"}}])
+    _check("list_id, no slug given: today's Booked conversations list",
+           list_id(booked) == "lid-booked", failures)
+    magnet_attio = FakeAttio([{"api_slug": LIST_SLUG, "id": {"list_id": "lid-booked"}},
+                             {"api_slug": "magnet_needed", "id": {"list_id": "lid-magnet"}}])
+    _check("list_id with an explicit slug finds a different list, never the booked one",
+           list_id(magnet_attio, slug="magnet_needed") == "lid-magnet", failures)
+    created = sync_booking(magnet_attio, person_id="p1",
+                           values={"stage": "Needed", "magnet": "90 · TEST"}, slug="magnet_needed",
+                           select_keys=("stage",))
+    updated = sync_booking(magnet_attio, person_id="p1", values={"stage": "Draft in Slack"},
+                           slug="magnet_needed", select_keys=("stage",))
+    _check("sync_booking with slug/select_keys: a select field becomes an option, never a raw value; "
+           "the second call updates the same entry",
+           created == "created" and updated == "updated" and len(magnet_attio.entries) == 1
+           and all(path != "/lists/lid-booked/entries" for _, path in magnet_attio.calls), failures)
+    try:
+        sync_booking(FakeAttio([]), person_id="p1", values={}, slug="magnet_needed")
+        raised = False
+    except RuntimeError as e:
+        raised = "magnet_needed" in str(e)
+    _check("sync_booking with no such list raises, naming the slug it looked for", raised, failures)
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall bookings checks passed")
     return failures
 

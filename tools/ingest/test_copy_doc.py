@@ -12,6 +12,7 @@ failed.
 """
 from __future__ import annotations
 
+import dataclasses
 import os
 import sys
 
@@ -1174,6 +1175,83 @@ def test_copy_pending_constant_is_the_literal_string():
 # ---------------------------------------------------------------- run all
 
 
+def test_per_lead_tokens_are_known_and_match_sales_send():
+    """DS-3: the 4 per-lead Smartlead variables are known tokens, so
+    `copy_stage`'s token scan never calls `subject_1`/`email_1`/`email_2`/
+    `email_3` unmapped on the sales hook x magnet campaigns. `sales_send.
+    PER_LEAD_VARS` (W4, built in a parallel wave) is meant to pin equal to
+    this tuple; the cross-check degrades to a no-op rather than an import
+    error while that module doesn't exist yet in this worktree."""
+    check("PER_LEAD_TOKENS has exactly the 4 per-lead variables",
+          tuple(cd.PER_LEAD_TOKENS), ("subject_1", "email_1", "email_2", "email_3"))
+    check("every per-lead token is a known token",
+          set(cd.PER_LEAD_TOKENS) <= cd.KNOWN_TOKENS, True)
+    check("per-lead and per-pick token sets never collide",
+          set(cd.PER_LEAD_TOKENS) & set(cd.PICK_VAR_TOKENS), set())
+    try:
+        from tools.ingest import sales_send
+    except ImportError:
+        return
+    check("copy_doc.PER_LEAD_TOKENS == sales_send.PER_LEAD_VARS",
+          set(cd.PER_LEAD_TOKENS), set(sales_send.PER_LEAD_VARS))
+
+
+_MAGNET_SPEC = CampaignSpec(
+    name="sales/Leasing/L4/C-suite/11-250/magnet", instantly_id=None, tab_row=None,
+    status="draft", sender_count=138, bcc_list=("crm@naironai.com",), text_only=True,
+    daily_limit=10000, email_gap=12, delays=(3, 5, 0),
+    schedule_start="10:00", schedule_end="18:00", timezone="America/Detroit",
+    required_vars=("subject_1", "email_1", "email_2", "email_3"),
+    steps=(), copy_pending=False, unmapped_tokens=(), unfillable_tokens=(),
+    signature_stripped=False)
+
+
+def test_uses_per_lead_copy():
+    pick_spec = dataclasses.replace(
+        _MAGNET_SPEC, name="sales/Leasing/L4/C-suite/11-250/slow-listing",
+        required_vars=("first_name", "listing_name", "outreach_hook"))
+    check("the 4-var per-lead row reads as per-lead copy",
+          cd.uses_per_lead_copy(_MAGNET_SPEC), True)
+    check("a research-driven row (first_name/listing_name/outreach_hook) does not",
+          cd.uses_per_lead_copy(pick_spec), False)
+    check("order does not matter (a set comparison)",
+          cd.uses_per_lead_copy(dataclasses.replace(
+              _MAGNET_SPEC,
+              required_vars=("email_1", "email_3", "subject_1", "email_2"))),
+          True)
+    check("a subset (missing email_3) is not per-lead copy",
+          cd.uses_per_lead_copy(dataclasses.replace(
+              _MAGNET_SPEC, required_vars=("subject_1", "email_1", "email_2"))),
+          False)
+    check("extra vars alongside the 4 is not per-lead copy",
+          cd.uses_per_lead_copy(dataclasses.replace(
+              _MAGNET_SPEC,
+              required_vars=("subject_1", "email_1", "email_2", "email_3", "first_name"))),
+          False)
+    check("no required vars at all is not per-lead copy",
+          cd.uses_per_lead_copy(dataclasses.replace(_MAGNET_SPEC, required_vars=())),
+          False)
+
+
+def test_real_doc_four_magnet_sections_parse_as_per_lead_copy():
+    specs = cd.parse("context/strategy/campaign-copy-2026-10.md")
+    magnet_names = [n for n in specs if n.endswith("/magnet")]
+    check("4 magnet campaigns in the live copy doc",
+          sorted(magnet_names),
+          ["sales/Leasing/L1/Agent/11-250/magnet", "sales/Leasing/L2/Manager/11-250/magnet",
+           "sales/Leasing/L3/Head/11-250/magnet", "sales/Leasing/L4/C-suite/11-250/magnet"])
+    for name in magnet_names:
+        check(f"{name}: uses_per_lead_copy", cd.uses_per_lead_copy(specs[name]), True)
+        check(f"{name}: delays [3, 5, 0]", specs[name].delays, (3, 5, 0))
+        check(f"{name}: no unmapped tokens", specs[name].unmapped_tokens, ())
+        check(f"{name}: bcc crm@naironai.com", specs[name].bcc_list, ("crm@naironai.com",))
+        check(f"{name}: plain text", specs[name].text_only, True)
+    legacy_sales = [n for n in specs if n.startswith("sales/") and not n.endswith("/magnet")]
+    check("the 5 legacy sales rows are still in the doc", len(legacy_sales), 5)
+    for name in legacy_sales:
+        check(f"{name}: not per-lead copy", cd.uses_per_lead_copy(specs[name]), False)
+
+
 def test_pick_var_tokens_match_planner_and_dispatch():
     """One send-variable list, three readers: the copy parser must know every
     per-pick variable the planner writes and dispatch sends, or a campaign
@@ -1292,6 +1370,9 @@ TESTS = (
     test_var_re_matches_the_documented_shape,
     test_copy_pending_constant_is_the_literal_string,
     test_pick_var_tokens_match_planner_and_dispatch,
+    test_per_lead_tokens_are_known_and_match_sales_send,
+    test_uses_per_lead_copy,
+    test_real_doc_four_magnet_sections_parse_as_per_lead_copy,
 )
 
 

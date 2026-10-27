@@ -33,10 +33,11 @@ from .accounts import (
 from .fill import (
     FillResult, bank_candidates, fill, has_replied, last_contacted, load_persona_fn,
     UNRANKED, load_rank_fn, needs_contact, resolve_persona, screen_person, title_rank,
-    tried_use_cases,
+    tried_magnets, tried_use_cases,
 )
 from .models import (
-    STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING, AccountPick, CampaignRow,
+    ACCOUNT_FACT_NAMES, MAGNET_USE_CASE, STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING, AccountPick,
+    CampaignRow,
 )
 from .reasons import FLAGS, REASONS
 
@@ -128,7 +129,7 @@ def _person(rid: str, company: str, *, persona=None, title=None, level=None, rol
 
 
 def _enrollment(rid: str, company: str, person: str, campaign_name: str = 'x', *,
-                enrolled=None, outcome=None, replied=None, contacted=None) -> dict:
+                enrolled=None, outcome=None, replied=None, contacted=None, magnet_id=None) -> dict:
     values: dict = {'company': [{'target_record_id': company}],
                     'person': [{'target_record_id': person}],
                     'campaign_name': _val(campaign_name)}
@@ -140,6 +141,8 @@ def _enrollment(rid: str, company: str, person: str, campaign_name: str = 'x', *
         values['outcome'] = _val(outcome)
     if replied:
         values['replied_date'] = _val(replied)
+    if magnet_id:
+        values['magnet_id'] = _val(magnet_id)
     return {'id': {'record_id': rid}, 'values': values}
 
 
@@ -1107,6 +1110,100 @@ def test_tried_use_cases_mixed_history_keeps_only_the_real_one() -> None:
           tried_use_cases('p-mix', enrs), frozenset({'owner-reporting'}))
 
 
+# ------------------------------------------------- sales hook x magnet (F8, F22.8)
+
+
+def test_tried_magnets() -> None:
+    enrs = [_enrollment('e1', 'a', 'p-m', 'sales/Leasing/L4/C-suite/11-250/magnet', magnet_id='90'),
+            _enrollment('e2', 'a', 'p-m', 'sales/Leasing/L4/C-suite/11-250/magnet', magnet_id='91'),
+            _enrollment('e3', 'a', 'other', 'sales/Leasing/L4/C-suite/11-250/magnet', magnet_id='90')]
+    check('both of the person\'s magnet ids', tried_magnets('p-m', enrs), frozenset({'90', '91'}))
+    check("a stranger's id gets nothing", tried_magnets('nobody', enrs), frozenset())
+
+
+def test_tried_magnets_ignores_never_sent() -> None:
+    enrs = [_enrollment('e', 'a', 'p-ns', 'sales/Leasing/L4/C-suite/11-250/magnet', magnet_id='90',
+                        outcome='Never sent')]
+    check('Never-sent-only history: no magnet counts as tried', tried_magnets('p-ns', enrs), frozenset())
+
+
+def test_tried_magnets_blank_or_missing_id_never_counts() -> None:
+    enrs = [_enrollment('e1', 'a', 'p-b', 'sales/Leasing/L4/C-suite/11-250/magnet'),  # no magnet_id at all
+            _enrollment('e2', 'a', 'p-b', 'sales/Leasing/L4/C-suite/11-250/magnet', magnet_id='  ')]
+    check('a blank or absent magnet_id is never a tried magnet', tried_magnets('p-b', enrs), frozenset())
+
+
+def test_fill_pick_carries_tried_magnets() -> None:
+    enrs = [_enrollment('e1', 'acct-tm', 'p-tm', 'sales/Leasing/L4/C-suite/11-250/magnet', magnet_id='90')]
+    people = [_person('p-tm', 'acct-tm', persona='C-suite', level='L4')]
+    _stage, result = _fill_isolated([_account('acct-tm', people, enrollments=enrs)])
+    check('the one pick carries its tried magnet', [p.tried_magnets for p in result.picks], [frozenset({'90'})])
+
+
+def test_fill_threads_magnet_fact_names_into_allocate() -> None:
+    """engineering-spec PLN-2's 'nothing else changes' promise, and the one
+    hop `test_magnet_config_wiring_in_plan` (run.py's helpers, called in
+    isolation) and `test_allocate.py` (allocate() called directly) cannot
+    see between them: `fill()` must pass `magnet_fact_names` straight
+    through to `allocate.allocate` (mutation: fill drops the kwarg before
+    calling allocate). A Live magnet Email row, no --facts at all:
+    facts_needed lists the 3 listing names for the account, and the pick
+    is not facts_pending (PLN-2 test 1, reached through fill this time).
+    With no `magnet_fact_names` passed at all (the default), the same row
+    asks for nothing extra — the feature is opt-in all the way through."""
+    magnet_row = dataclasses.replace(
+        _row(20, 'sales', MAGNET_USE_CASE, 'L4', 50),
+        required_vars=('subject_1', 'email_1', 'email_2', 'email_3'))
+    people = [_person('p-fm', 'acct-fm', persona='C-suite', level='L4')]
+    stage = _ledger('t-magnet').stage('fill')
+    result = fill([_account('acct-fm', people)], stage, today=TODAY, rows=[magnet_row],
+                  max_per_level=1, remaining=dict(REMAINING), magnet_fact_names=ACCOUNT_FACT_NAMES)
+    stage.balance()
+    check('one pick lands on the magnet row', [p.campaign_row for p in result.picks], [20])
+    check('facts_needed lists the 3 listing names (threaded fill -> allocate -> chain_fact_names)',
+          next((fn['names'] for fn in result.facts_needed if fn['account_id'] == 'acct-fm'), None),
+          list(ACCOUNT_FACT_NAMES))
+    check('the pick is NOT facts_pending (own required_vars never name listing facts)',
+          [f.id for f in stage._flags if f.reason == 'fill:facts_pending'], [])
+
+    no_magnet_row = dataclasses.replace(magnet_row, row=21)
+    people2 = [_person('p-fm2', 'acct-fm2', persona='C-suite', level='L4')]
+    stage2 = _ledger('t-magnet2').stage('fill')
+    result2 = fill([_account('acct-fm2', people2)], stage2, today=TODAY, rows=[no_magnet_row],
+                   max_per_level=1, remaining=dict(REMAINING))   # no magnet_fact_names: default ()
+    stage2.balance()
+    check('no magnet_fact_names passed -> nothing extra asked for this account',
+          [fn for fn in result2.facts_needed if fn['account_id'] == 'acct-fm2'], [])
+
+
+def test_fill_drops_canary_company() -> None:
+    """F22.8: the canary company never arrives at `fill` at all, whatever
+    account list it is handed in — not a stop, simply absent, like
+    `pick.py`'s pool and candidates."""
+    canary_company = _company('acct-canary', 'e2e-canary.naironai.com')
+    canary_company['values']['name'] = _val('Nairon E2E Canary')
+    canary = dataclasses.replace(
+        _account('acct-canary', [_person('p-canary', 'acct-canary', persona='C-suite', level='L4')]),
+        company=canary_company)
+    real = _account('acct-real', [_person('p-real', 'acct-real', persona='C-suite', level='L4')])
+    stage, result = _fill_isolated([canary, real])
+    check('only the real account arrives', _buckets(stage), {'p-real': 'pick'})
+    check('only the real person is picked', [p.record_id for p in result.picks], ['p-real'])
+
+
+def test_fill_drops_is_e2e_email() -> None:
+    """F22.8: an is_e2e seed email never arrives at `fill`, whatever
+    account it is banked under."""
+    people = [_person('p-real', 'acct-e', persona='C-suite', level='L4', email='bob@acme.com',
+                      verification='Verified', verified_on='2026-10-01'),
+              _person('p-e2e', 'acct-e', persona='C-suite', level='L4',
+                      email='lukaeric+e2e-d1-l4@naironapp.com', verification='Verified',
+                      verified_on='2026-10-01')]
+    stage, result = _fill_isolated([_account('acct-e', people)], max_per_level=2)
+    check('only the real seed arrives (the e2e seed never does)', _buckets(stage), {'p-real': 'pick'})
+    check('only the real seed is picked', [p.record_id for p in result.picks], ['p-real'])
+
+
 # ----------------------------------------------------------- flag_unqueued
 
 
@@ -1656,6 +1753,13 @@ TESTS = [
     test_tried_use_cases_ignores_never_sent,
     test_tried_use_cases_completed_still_counts,
     test_tried_use_cases_mixed_history_keeps_only_the_real_one,
+    test_tried_magnets,
+    test_tried_magnets_ignores_never_sent,
+    test_tried_magnets_blank_or_missing_id_never_counts,
+    test_fill_pick_carries_tried_magnets,
+    test_fill_threads_magnet_fact_names_into_allocate,
+    test_fill_drops_canary_company,
+    test_fill_drops_is_e2e_email,
     test_flag_unqueued_swallows_exceptions,
     test_flag_unqueued_flags_missing,
     test_zero_writes,

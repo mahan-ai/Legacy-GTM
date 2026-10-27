@@ -17,6 +17,10 @@ follow, for tools (Cursor) that load AGENTS.md and may not load CLAUDE.md.
   batch systems (Claude Code `loop-*` rounds, Cursor `cursor-*` rounds): never
   dispatch while the other one is dispatching.
 - Never `git add -A`; commit only your own files.
+- Sales email 1 copy (the hook line and the magnet line) comes only from
+  `context/strategy/outreach-copy.yaml` plus its contract doc
+  (`context/strategy/outreach-copy-contract.md`); never hand-write or
+  improvise a hook or magnet line outside that sheet export.
 
 ## Batch rounds on Cursor
 

@@ -19,7 +19,11 @@ RESEARCH_STAGES = ('intake', 'discover', 'identify', 'tier', 'write', 'judge', '
                    'listings',
                    # The sales-opener step (openers.py): one opener per sales
                    # pick from the listing facts. Its own runs too.
-                   'openers')
+                   'openers',
+                   # Sales hook x magnet (2026-10-26): the email 1 writer
+                   # (email1.py), its verifier (email1_verify.py) and the
+                   # hiring-signal research (hiring.py). Their own runs.
+                   'email1', 'verify1', 'hiring')
 
 # Per-stage closed set of reasons a `stop()` may cite. `tier` never stops a
 # row (it only moves lanes, decisions.md "mentorship: equal split with
@@ -97,6 +101,41 @@ REASONS: dict[str, frozenset[str]] = {
         'openers:question',         # a question mark: the body asks the one question
         'openers:level_detail',     # L2/L1 opener says how long or a count (light fact only)
     }),
+    # One row = one sales magnet pick (email1.py). Passed = a hook line the
+    # writer wrote; its rule findings ride along as the verifier's required
+    # fixes (flags), the judge.py pattern.
+    'email1': frozenset({
+        'email1:bad_input',         # no record_id/account_id/level, no --batch, empty campaign_ids,
+                                    # --facts outside the plan's facts_paths, config or company unreadable
+        'email1:duplicate',         # same record_id twice in the plan (first one kept)
+        'email1:not_email',         # not an Email pick
+        'email1:no_email',          # no address yet, still needs a contact lookup
+        'email1:no_pair_fits',      # no Live hook x magnet fits (or a canary pin outside the fit)
+        'email1:config_copy',       # the pair's subject or magnet line cannot be filled for this person
+        'email1:not_in_response',   # the response's people list is shorter or longer than its prompt
+        'email1:no_response',       # person missing from every response file
+        'email1:bad_shape',         # response unparseable, conflicting, or the row breaks the schema
+        'email1:held_by_writer',    # the writer set "hold": the person gets no email
+    }),
+    # One row = one written person (email1_verify.py). Passed = verified.
+    'verify1': frozenset({
+        'verify1:not_in_response',  # the response's people list is shorter or longer than its prompt
+        'verify1:no_response',      # person missing from every verify response file
+        'verify1:bad_shape',        # unparseable, conflicting, bad verdict or a fix with no hook_line
+        'verify1:hold',             # the verifier holds the person: no email
+        'verify1:fix_failed',       # the final line still breaks a rule (a pass with an open fix too)
+    }),
+    # One row = one account (hiring.py, SIG-H2). Passed = the account was
+    # checked (a hiring_category fact written), or skipped by a failed canary
+    # (flag hiring:canary_failed, no facts: its hiring pairs are not offered).
+    'hiring': frozenset({
+        'hiring:bad_input',      # cohort line with no usable record id
+        'hiring:duplicate',      # same record id twice across the cohort files (first one kept)
+        'hiring:signal_off',     # no Live sales hook has signal hiring: nothing is read
+        'hiring:no_identity',    # no domain, no name and no LinkedIn page to search with
+        'hiring:cap_reached',    # the run's cap could not cover this account's worst case
+        'hiring:treg_refused',   # treg refused (balance, token) or no TREG_TOKEN: no more calls
+    }),
 }
 
 # Informational markers. A flag never affects balance() and a row may carry
@@ -146,6 +185,40 @@ FLAGS: dict[str, frozenset[str]] = {
     'openers': frozenset({
         'openers:same_shape',  # first 3 words identical to another opener in the batch
         'openers:no_copy',     # --copy given but no body for this person's use case / campaign
+    }),
+    # check_email1 findings (the verifier must fix each) plus notes.
+    'email1': frozenset({
+        'email1:says_ai',            # ai / a.i. / artificial intelligence in the subject or email
+        'email1:em_dash',            # an em or en dash
+        'email1:full_company_name',  # the full firm name is still there after the short-name fix
+        'email1:company_shortened',  # code swapped the full firm name for the short one
+        'email1:unfilled_variable',  # a {{x}} other than first_name
+        'email1:subject',            # empty subject, or it names the listing
+        'email1:too_long',           # hook line over 25 words or 2 sentences
+        'email1:discovery_verb',     # human-copy's banned discovery verbs
+        'email1:banned_tell',        # judge.BANNED_TELLS
+        'email1:invented_number',    # a digit not in the facts
+        'email1:missing_signal',     # the listing or the job title is not named
+        'email1:bad_join',           # a question, an ask, a greeting or sign-off, no end stop, magnet echo
+        'email1:level_detail',       # L1/L2 listing line says how long
+        'email1:same_shape',         # first 3 words shared with another line in the prompt
+        'email1:long_email',         # the whole email is over 80 words
+        'email1:pair_partial',       # a signal family was never researched: its pairs were not offered
+    }),
+    'verify1': frozenset({
+        'verify1:fixed',             # the verifier rewrote the hook line
+        'email1:long_email',         # the whole email is over 80 words
+        'email1:company_shortened',  # code swapped the full firm name in the final line
+    }),
+    'hiring': frozenset({
+        'hiring:linkedin_differs',   # Attio's company page and the domain's page differ (the domain's is used)
+        'hiring:no_linkedin',        # no company page at all: LinkedIn not read
+        'hiring:linkedin_unknown',   # the LinkedIn jobs read failed: LinkedIn not read
+        'hiring:indeed_unknown',     # every Indeed search came back empty after a retry, or failed
+        'hiring:name_dropped',       # a name too short or too generic to match on Indeed
+        'hiring:stale_only',         # only posts older than the window: category none
+        'hiring:title_rejected',     # the firm's posts all failed the title rules: category none
+        'hiring:canary_failed',      # the run's canary failed: account skipped, no facts
     }),
 }
 

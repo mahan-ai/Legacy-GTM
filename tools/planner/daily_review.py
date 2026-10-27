@@ -979,10 +979,18 @@ def attio_account_stats(attio, ids: list[str], today: date) -> dict:
     return stats
 
 
+# Sales hook x magnet canaries (CONTEXT.md §3.14, F22.11): "canaries never
+# inflate the north star." The one canary company's name, never imported
+# from `tools.ingest.canary` (W5, not merged on this branch yet) — the same
+# "copy, never import" pattern `models.MAGNET_USE_CASE` uses.
+CANARY_COMPANY_NAME = 'Nairon E2E Canary'
+
+
 def attio_conversations(attio) -> list[dict]:
     """Every person with a positive enrollment or a positive contact_status,
     dated by the enrollment's replied_date (else the person's last_replied),
-    with the company's icp_status (`north_star` filters dates and ICP)."""
+    with the company's icp_status (`north_star` filters dates and ICP).
+    F22.11: a row at the canary company is dropped, never counted."""
     from tools.ingest.attio import Attio
     from .accounts import COMPANIES, ENROLLMENTS, PEOPLE
     pos = attio.query(ENROLLMENTS, {'$or': [{'interest_status': v} for v in POSITIVE_INTEREST]
@@ -990,23 +998,35 @@ def attio_conversations(attio) -> list[dict]:
     people = attio.query(PEOPLE, {'$or': [{'contact_status': v} for v in POSITIVE_OUTCOME]})
     company_ids = {_ref(r, 'company') for r in pos + people} - {None}
     companies = attio.by_ids(COMPANIES, company_ids)
+
+    def is_canary(cid: str | None) -> bool:
+        return Attio.value(companies.get(cid, {}), 'name') == CANARY_COMPANY_NAME
+
     rows = []
     for e in pos:
+        if is_canary(_ref(e, 'company')):
+            continue
         rows.append({'person_id': _ref(e, 'person') or Attio.record_id(e),
                      'date': Attio.value(e, 'replied_date') or Attio.value(e, 'ended_date'),
                      'icp': Attio.value(companies.get(_ref(e, 'company'), {}), 'icp_status')})
     for p in people:
+        if is_canary(_ref(p, 'company')):
+            continue
         rows.append({'person_id': Attio.record_id(p), 'date': Attio.value(p, 'last_replied'),
                      'icp': Attio.value(companies.get(_ref(p, 'company'), {}), 'icp_status')})
     return rows
 
 
 def attio_enrolled(attio, since: str) -> list[dict]:
+    """F22.11: an enrollment at the canary company is dropped, never counted."""
     from tools.ingest.attio import Attio
-    from .accounts import ENROLLMENTS
+    from .accounts import COMPANIES, ENROLLMENTS
     recs = attio.query(ENROLLMENTS, {'enrolled_date': {'$gte': since}})
+    company_ids = {_ref(e, 'company') for e in recs} - {None}
+    companies = attio.by_ids(COMPANIES, company_ids)
     return [{'person_id': _ref(e, 'person') or Attio.record_id(e), 'date': Attio.value(e, 'enrolled_date'),
-             'outcome': Attio.value(e, 'outcome'), 'channel': Attio.value(e, 'channel')} for e in recs]
+             'outcome': Attio.value(e, 'outcome'), 'channel': Attio.value(e, 'channel')} for e in recs
+            if Attio.value(companies.get(_ref(e, 'company'), {}), 'name') != CANARY_COMPANY_NAME]
 
 
 # ================================================================ render

@@ -38,7 +38,8 @@ You are running one full round of Nairon's outbound batches: **4 batches of 25 a
    - `python3 -m tools.planner.daily_review`. Any paid vendor with zero finds, or with errors, goes at the top of your first message to Luka.
    - `python3 -m tools.finder.spend_guard` (free, read-only). `REFUSE` (Apify has under $10 left of its monthly cap, which the prod reply agent shares): stop and tell Luka; `find.sh` would refuse anyway. `warn Findymail has no capacity`: not a stop (the waterfall skips Findymail), but it goes at the top of your first message: every email then comes from Prospeo and Anymailfinder.
    - Prospeo's old HTTP 400 `INTERNAL_ERROR`s are fixed (10-16). A Prospeo `400 error` in a contact report's `vendor_http_status` now is a regression: report it with the file. `400 not_found` is Prospeo's normal "no match" answer, not an error.
-6. **Two batch systems share these accounts: one round at a time across both.** Cursor cloud agents run `cursor-*` rounds on the same tools (`context/process/workflows/batch-cursor/`), and the laptop may run `loop-*` rounds. Before step 1, `git pull` again so `pick.py` sees every account already used, then read the planner sheet's Batches tab: a batch whose Status is not Sent or Failed and whose Updated time is in the last 12 hours means a round is open on one of the systems. Running (Picking accounts through Writing emails, or Sending): wait. Waiting for you: start only on Luka's explicit go. Stalled: tell Luka. The full rule, and how dead batches are retired (`archived-batches.json`), is runbook "Before the round" step 2.
+6. **Outreach copy must be fresh.** `python3 -m tools.ingest.outreach_copy check` → first line `outreach copy: FRESH oc-...`. `STALE` or `ERROR`: stop and tell Luka; he runs `outreach_copy export --apply` (never you). This is sales email 1's one config, the hook x magnet sheet export; a stale or unreadable copy means the picker itself refuses before any account is pinned (runbook "Step 1 - pick").
+7. **Two batch systems share these accounts: one round at a time across both.** Cursor cloud agents run `cursor-*` rounds on the same tools (`context/process/workflows/batch-cursor/`), and the laptop may run `loop-*` rounds. Before step 1, `git pull` again so `pick.py`'s `open_ids` sees every candidates file and cohort any still-open round has pinned (any past firm from a closed round is free to re-pick; `open_ids` only holds back an open one), then read the planner sheet's Batches tab: a batch whose Status is not Sent or Failed and whose Updated time is in the last 12 hours means a round is open on one of the systems. Running (Picking accounts through Writing emails, or Sending): wait. Waiting for you: start only on Luka's explicit go. Stalled: tell Luka. The full rule, and how dead batches are retired (`archived-batches.json`), is runbook "Before the round" step 2.
 
 ## 1. Today's numbers
 
@@ -79,10 +80,13 @@ python3 $W/pick.py --label $L --batches $B --apply     # pre-check (32 at once) 
 $W/find.sh tools/planner/runs/$PD-$L-find.txt          # one job: spend guard, then 16 accounts at a time (~12 min per 100, ESTIMATE)
 python3 $W/bank.py tools/planner/runs/$PD-$L-find.txt          # dry
 python3 $W/bank.py tools/planner/runs/$PD-$L-find.txt --apply  # one bank, each company saved once (10–15 min, ESTIMATE)
+# 3b, only when the check's live_hooks has a Live hiring hook (H2): the hiring signal, before the workflows
+python3 -m tools.research hiring --cohort <cohort file> --label $L-hiring --cap-usd <0.05 x batches> --apply
 ```
 
 - **find.sh** prints a `spend guard:` line first. `REFUSE` stops it before any account: tell Luka. Never run it with `SPEND_GUARD=0` unless Luka says so. At the end read `finder: N ok / M failed`.
 - **bank.py:** read the WRITE line and `report.company_writes` in `tools/ingest/runs/<today>-$L-bank.json`: `updated` should be about the number of companies, `repeated` the saves it skipped (10-16: 24 and 207).
+- **Step 3b, hiring:** skip it with no Live hiring hook (H2), or when that batch's hiring-facts file already exists. Pass the facts file it writes (`tools/research/runs/<T>-<L>-hiring-facts.json`) to the workflow as `hiring_facts` below. A `hiring: off` line or a `VENDOR FAILED` red flag is normal, never a stop.
 
 **Workflows:** launch all four in the same message. The batch label goes in `batch`, and the first batch gets `linkedin: true`:
 
@@ -91,6 +95,7 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
   repo: '<repo>', plan_date: '2026-10-06', today: '<today>', plan_today: '<date with P>',
   batch: 'loop-oct17-b33', cohort: 'tools/planner/runs/2026-10-06-loop-oct17-b33-cohort.txt',
   skip_find: true, skip_sweep: true, linkedin: true,
+  hiring_facts: 'tools/research/runs/<T>-<L>-hiring-facts.json',   // omit, or leave blank, when step 3b was skipped
   planlock: '<repo>/context/process/workflows/batch/planlock.sh' } })
 ```
 
@@ -104,6 +109,8 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 ## 3. Quality bars and output checks
 
 The bars table (per 25-account batch, from b13–b20 on 10-09) and the five output checks (greeting names, email domains, review rows without an email, out-of-ICP accounts, copy rules) live in `context/process/batch-runbook.md`, "Steps 6–7". They are the same ones the Cursor system computes in code, so the two systems compare like for like.
+
+Two more output checks run alongside those five (checks 6 and 7, same as the runbook and the Cursor system): full company names (no firm's full legal name in any hook, opener or magnet line, short name only), and check 7, Email 1 rules, via `email1_tables.rule_hits`: the magnet line not sent word for word, a subject that does not match the hook's filled subject, or any `check_email1` finding left open.
 
 - Run every check on every batch **before** you tell Luka it is ready. List every hit; fix it or hold the pick.
 - If a batch misses a bar, say which one and why, with evidence from its run reports. Don't paper over it. An account skipped after a failed `-r2` retry is the reason for an accounts bar it misses: say so.
@@ -129,23 +136,28 @@ The bars table (per 25-account batch, from b13–b20 on 10-09) and the five outp
    - Claude Code passes that whole line as `--approval` and exactly the batches it lists: `python3 $W/approve_drafts.py $PD $L-b33 $L-b34 $L-b35 $L-b36 --approval '<the whole line>' --apply` (write any `'` inside it as `'\''`). It flips only drafts that are still drafts, then reads them back.
    - It runs Cursor's own check (`batch-cursor/round_dispatch.py`) before it touches Attio, and prints `REFUSED` and exits 1, with nothing approved, for a line in any other shape, one naming another round, a batch list that differs from the batches passed, or any hold or negation word inside his quote ("not", "hold", "except", "wait", "skip"...). A "no" passes only as part of "no changes", "no edits", "no notes" and the like, so "approved, no changes" passes and "no, changes needed" is refused (`round_dispatch.py` `NEGATION`, `APPROVING_NO`). On `REFUSED`, ask Luka for a clean approval and relay that; never reword it to get past the check.
    - Approval is never automatic (Luka 2026-10-16 on auto-approval: "not yet").
+   - **If Luka names a magnet or hook swap for a person while reviewing, run it now, before this approval line goes to `approve_drafts`:** `python3 -m tools.ingest.sales_campaigns set-magnet --person <RID> --magnet <id> [--hook <id>] --apply` (dry by default; prints every field before and after; refuses an unknown magnet id or one already sent to that person). It never touches the Subject or the body Luka wrote, so it never rewrites the magnet line itself: it rewrites send_vars `_magnet_id` (and `_hook_id` with `--hook`) and `_config_version`, refills `email_2` and `email_3` through the config, and rewrites the review_email `Pair:` header line.
 2. **Content lane:** content-lane picks (template copy, no personal line) go out with the batch once Luka approves, as in batches 1–20. Follow Luka's instruction if he says to hold them.
 3. **Dry-run gate, right after the approval:** `DRY_ONLY=1 $W/dispatch.sh $PD $L-b33 $L-b34 $L-b35 $L-b36`. This is each batch's one dry run (since 2026-10-16), and each run reads only that batch's people (`--scope batch`). Check every batch's dry run for all of these:
    - the provider is Smartlead
    - every routed campaign is Active, or Draft flagged `preflight:draft_needs_activation`: its leads wait in the Draft until it is activated, and dispatch never activates. Tell Luka by name which Draft campaigns need his go (Cursor's gate passes the same Drafts and asks the same). Any other non-Active campaign fails the gate.
    - one campaign per person
+   - every sales email pick routes to one of the 4 magnet campaigns, and the old 5 campaigns get 0
    - at most 4 people per company
    - no held surprises
    - the push count matches the approved and content counts
 4. **Apply:** only if every batch passes the gate, run `$W/dispatch.sh $PD $L-b33 $L-b34 $L-b35 $L-b36` as ONE background job, within the hour. It goes one batch at a time, sequentially. For each batch it reuses the gate's dry run when that is under 60 minutes old (it prints `one dry run per batch, the gate's: <file>`) and goes straight to the push; an older one gets a fresh dry run first, which is safe, only slower. The apply's own pre-flight still checks every person before every push. Never run two dispatches at once, on either system: right before the apply, check the Batches tab again, and no `cursor-*` batch may show Sending. A batch that fails the gate: stop and tell Luka verbatim; send nothing until he says which batches go.
 5. **Read each dispatch report** (`tools/ingest/runs/<today>-<batch>-dispatch.json`): `pushed` and the held counts, `report.scope` (`batch`), `report.throttled` (0 expected) and `report.ratelimit_min_remaining.smartlead` (80 or more; lower goes in the report).
 6. **Executed numbers:** `python3 $W/writeback.py <today> --apply`. It syncs the Batches tab and checks E against Attio for email and LinkedIn (E are SUMIFS formulas over that tab; it never writes an E value). On exit 1, report the printed mismatch lines verbatim and never write an E cell by hand.
+7. **A wrong magnet or hook caught only after this dispatch:** the same `set-magnet` command (run it the moment Luka names the swap) also updates the enrollment and the reply agent's cache, but Smartlead's `email_2`/`email_3` keep the old text regardless: that needs `sales_campaigns unpush --fix`, Luka's word for a real prospect in an ACTIVE campaign (D18). The 4 magnet campaigns themselves start Active only once a real per-lead batch has dispatched into them and a read-back shows every field equal: `python3 -m tools.ingest.sales_campaigns activate --env prod --batch <B> --apply`. Both `unpush --fix` on a real prospect and `activate` are Luka's call, never run them on your own initiative.
 
 ## 6. Never
 
 - Run `tools.ingest.fleet_order --apply`, or any sending provider other than Smartlead.
 - Approve emails on Luka's behalf. The LinkedIn judge's pass is the only standing approval.
-- Re-search an account another batch already used.
+- Re-search an account the bank already has people for. Any past firm may be
+  picked again (Luka 2026-10-25); one already in an unsent round is held
+  back; never pay to search it twice.
 - Edit the sheet's P cells.
 - Change `icp_status` on judgement alone.
 - Deploy any Lambda.

@@ -796,3 +796,194 @@ Would texts for ghosted leads, or an honest take on whether AI takes leasing job
 Best,
 Luka
 ```
+
+## Sales campaigns, per-lead copy (from 2026-10-26)
+
+The hook x magnet redesign (phase 1, `loops/sales-hook-magnet/`): email 1 carries one hook line written
+per person by a subscription agent, plus one lead-magnet line sent word for word from the Outreach Copy
+sheet, inside the fixed frame `EMAIL_1_FRAME` (`tools/ingest/outreach_copy.py`). Luka approves every
+email 1 in Attio before it sends. Emails 2 and 3 are pre-written per magnet in that same sheet and filled
+by code with no model in the loop. All four texts below arrive as per-lead Smartlead custom variables
+(`subject_1`, `email_1`, `email_2`, `email_3`; `copy_doc.PER_LEAD_TOKENS`), never as a shared campaign
+variant, so, unlike every section above, there is only ever **one** variant per step here, and that one
+variant's "copy" is nothing but the per-lead token itself. `copy_doc.uses_per_lead_copy(spec)` is how
+`campaign_reconcile` tells these four rows apart from the research-driven ones above (which fill
+`firstName`/`listing_name`/`outreach_hook` per pick, not per-lead free text): the row's required vars are
+exactly this set, so nothing in `copy_stage`'s token scan ever flags `subject_1`/`email_1`/`email_2`/
+`email_3` as unmapped. Senders are the live pool (`referrals.prod_senders(provider)`, 138 today) assigned
+at create. These four rows have no later WP13 sender pass the way a fresh content/podcast create does,
+since the loop activates them through `sales_campaigns activate`, never Luka by hand, only after READBACK
+is all equal and only after Luka's own first approved magnet dispatch (D7). Created DRAFTED; no opt-out
+line in any step, matching every other section in this doc since 2026-10-21.
+
+### sales/Leasing/L4/C-suite/11-250/magnet
+
+target_level `L4` · persona `C-suite` · use-case `magnet`
+
+| field | value |
+|---|---|
+| status | Draft (0) |
+| senders | 138 |
+| bcc_list | crm@naironai.com |
+| text_only | True |
+| daily_limit | 10000 |
+| email_gap | 12 |
+| delays per step | [3, 5, 0] |
+| schedule window / timezone | 10:00–18:00 / America/Detroit |
+| required vars (tab) | subject_1, email_1, email_2, email_3 |
+
+**Step 1** (delay 3d)
+
+_Variant 1_
+```
+Subject: {{subject_1}}
+
+{{email_1}}
+```
+
+**Step 2** (delay 5d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_2}}
+```
+
+**Step 3** (delay 0d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_3}}
+```
+
+### sales/Leasing/L3/Head/11-250/magnet
+
+target_level `L3` · persona `Head` · use-case `magnet`
+
+| field | value |
+|---|---|
+| status | Draft (0) |
+| senders | 138 |
+| bcc_list | crm@naironai.com |
+| text_only | True |
+| daily_limit | 10000 |
+| email_gap | 12 |
+| delays per step | [3, 5, 0] |
+| schedule window / timezone | 10:05–18:00 / America/Detroit |
+| required vars (tab) | subject_1, email_1, email_2, email_3 |
+
+**Step 1** (delay 3d)
+
+_Variant 1_
+```
+Subject: {{subject_1}}
+
+{{email_1}}
+```
+
+**Step 2** (delay 5d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_2}}
+```
+
+**Step 3** (delay 0d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_3}}
+```
+
+### sales/Leasing/L2/Manager/11-250/magnet
+
+target_level `L2` · persona `Manager` · use-case `magnet`
+
+| field | value |
+|---|---|
+| status | Draft (0) |
+| senders | 138 |
+| bcc_list | crm@naironai.com |
+| text_only | True |
+| daily_limit | 10000 |
+| email_gap | 12 |
+| delays per step | [3, 5, 0] |
+| schedule window / timezone | 10:10–18:00 / America/Detroit |
+| required vars (tab) | subject_1, email_1, email_2, email_3 |
+
+**Step 1** (delay 3d)
+
+_Variant 1_
+```
+Subject: {{subject_1}}
+
+{{email_1}}
+```
+
+**Step 2** (delay 5d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_2}}
+```
+
+**Step 3** (delay 0d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_3}}
+```
+
+### sales/Leasing/L1/Agent/11-250/magnet
+
+target_level `L1` · persona `Agent` · use-case `magnet`
+
+| field | value |
+|---|---|
+| status | Draft (0) |
+| senders | 138 |
+| bcc_list | crm@naironai.com |
+| text_only | True |
+| daily_limit | 10000 |
+| email_gap | 12 |
+| delays per step | [3, 5, 0] |
+| schedule window / timezone | 10:15–18:00 / America/Detroit |
+| required vars (tab) | subject_1, email_1, email_2, email_3 |
+
+**Step 1** (delay 3d)
+
+_Variant 1_
+```
+Subject: {{subject_1}}
+
+{{email_1}}
+```
+
+**Step 2** (delay 5d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_2}}
+```
+
+**Step 3** (delay 0d)
+
+_Variant 1_
+```
+Subject: 
+
+{{email_3}}
+```

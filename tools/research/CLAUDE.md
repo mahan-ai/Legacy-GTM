@@ -41,8 +41,15 @@ past-incident write-ups: `tools/research/docs/`. Ledger law
   value needs a human fix in the UI.
 - `acceptance.compare` matches by email via `acceptance._by_email`, not by
   `state['people']`'s own key (can be a record id).
-- Listings day window is 30-69 days; a 70+ day listing is `none`/`too_old`
-  even if named. Facts expire `found_at + 2 days`.
+- **Listings day window comes from the sheet, not a fixed number** (F9.5):
+  `listings.window()` reads the union of the Live listing hooks'
+  `listing_days` criteria off `outreach_copy.load()` (min, max; returned
+  max is the sheet's max plus 1, exclusive). With no Live listing hook, or
+  an unreadable config, it keeps the old default of 30-69 days
+  (`MIN_DAYS`/`MAX_DAYS`), byte for byte. A listing past the sheet's max
+  (age at or over that exclusive max) is `none`/`too_old` even if named; a
+  listing at exactly the sheet's own inclusive max is not yet too old.
+  Facts expire `found_at + 2 days`.
 
 ## Commands
 
@@ -60,6 +67,13 @@ python3 -m tools.research listings ingest RESPONSES... --run RUN_ID
 python3 -m tools.research openers prepare --facts FILE --people FILE --label L [--copy FILE] [--today DATE]
 python3 -m tools.research openers ingest RESPONSES... --run RUN_ID
 python3 -m tools.research openers stamp --run RUN_ID [--apply]
+
+python3 -m tools.research email1 prepare --plan FINAL_PLAN --batch B [--facts FILE]... [--label L]   # hook line + magnet line, sales email 1
+python3 -m tools.research email1 ingest RESPONSES... --run RUN_ID
+python3 -m tools.research email1 verify-prepare --run RUN_ID
+python3 -m tools.research email1 verify-ingest RESPONSES... --run RUN_ID
+
+python3 -m tools.research hiring --cohort FILE --label L --cap-usd X [--today D] [--fixtures DIR] [--apply]   # hiring signal (SIG-H2), prints "hiring: off" and exits 0 with no Live hiring hook
 ```
 
 Batch size defaults: identify 5, write/judge 10 — a larger identify batch
@@ -92,9 +106,11 @@ the off switches, the credits stop, the downshift lag, the 2/s limiter and
 | `judge.py` | judge | `regex_judge`, lane-aware invite check |
 | `stamp.py` | stamp | Attio write + snapshot |
 | `acceptance.py` | — | quality gate against a run |
-| `facts.py` | — | R1 facts file schema/load/write |
-| `listings.py` | listings | R5 listing researcher |
+| `facts.py` | - | R1 facts file schema/load/write; carries both fact families now, listing (existing) and hiring (new): `hiring_category`, `hiring_title`, `hiring_board`, `hiring_city`, `hiring_posted`. `facts_for` takes the hiring facts as one set, decided by the winning `hiring_category`'s `found_at` |
+| `listings.py` | listings | R5 listing researcher. Its day window is sheet-driven now, not a fixed number; see Gotchas |
 | `openers.py` | openers | sales opener write + stamp |
+| `email1.py`, `email1_verify.py` | email1 | sales email 1: writer prepare/ingest, verifier verify-prepare/verify-ingest. `prepare` needs `--batch` (never derived from `--label` or the plan file); `check_email1` is the one place every writer/verifier rule lives (em dash, says-ai, unfilled variable, invented number, missing signal, bad join, and more); `ingest`/`verify-ingest` write the state file and the verified file (`tools/research/runs/<run_id>-email1-verified.json`, always written, `people: {}` when nothing passed). Full I/O contract: `loops/sales-hook-magnet/CONTEXT.md` §3.8 |
+| `hiring.py` | hiring | SIG-H2: the hiring signal, same pattern as `presence.py` (dry by default, `--cap-usd` spends, a canary per run). Sources: a LinkedIn-jobs lookup scoped to the company's page, an Indeed search with one retry on an empty result (empty is unknown, never "not hiring"). Window (`posted_within_days`, `title_has`, `title_not`) comes from the Live hiring hooks' criteria: the minimum `posted_within_days`, the union of `title_has`, the intersection of `title_not`. Writes `tools/research/runs/<T>-<L>-hiring-facts.json`; `docs/hiring.md` has the full contract |
 | `reasons.py` | all | closed reason vocabulary |
 
 ## Gotchas

@@ -186,6 +186,16 @@ class Sim:
             return 1, 'prepare listings: 0 prompts written\n'
         if ' openers prepare ' in f' {joined} ' or ' prepare identify ' in f' {joined} ':
             return 1, 'prepare: 0 prompts written\n'
+        if ' prepare write ' in f' {joined} ' or ' prepare judge ' in f' {joined} ' or \
+                ' email1 verify-prepare ' in f' {joined} ':
+            # A real .md path, so prompt_paths/run_id see a genuine prompt (ORC-CUR
+            # email1/write/judge branch tests need a non-empty task to come back).
+            kind = 'write' if 'prepare write' in joined else 'judge' if 'prepare judge' in joined else 'verify1'
+            rid = cmd[cmd.index('--run') + 1]
+            p = self.path(f'tools/research/runs/{rid}/prompts/{kind}-01.md')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, 'w').close()
+            return 0, f'run {rid}\n{os.path.relpath(p, self.root)}\n'
         if ' tools.planner hookable ' in f' {joined} ':
             json.dump([], open(self.path(cmd[cmd.index('--out') + 1]), 'w'))
             return 0, ''
@@ -375,6 +385,31 @@ def test_round_prepare_uses_the_rounds_outputs():
         check('v1 init refuses a label with sibling cohorts', batch.cmd_init(init_args(batch='b3', force=False)), 1)
         check('round init accepts it', batch.cmd_init(init_args(batch='b3', force=False, round=True)), 0)
         check('round pointer dir created', os.path.exists(batch.POINTER), True)
+
+
+def test_round_outputs_missing_skips_finder_when_every_firm_is_a_repick():
+    """ORC-CUR, F1.8b: find.txt is the round's shared never-searched-firms
+    list. A batch whose cohort is entirely re-picked firms gets no line in
+    it, so round_outputs_missing must not wait on a finder report that was
+    never going to be written. A sibling batch that DOES have a line still
+    needs its report, and the bank report rule is unchanged."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, round=True)
+        D, L = s['plan_date'], s['label']
+        write(root, s['cohort'], 'a.com\n')
+        write(root, f'tools/ingest/runs/{D}-{L}-bank.json')
+        # No find.txt at all yet: unknown, so the finder report is still required (back-compat).
+        check('no find.txt: finder report still required', batch.round_outputs_missing(s),
+              [f'finder reports tools/finder/runs/*-{s["B"]}-find-*.json'])
+        # find.txt exists but has no line for this batch (every firm a re-pick): nothing missing.
+        write(root, f'tools/planner/runs/{D}-{L}-find.txt', f'{L}-b9 other.com\n')
+        check('a line for a sibling batch only: this batch needs nothing', batch.round_outputs_missing(s), [])
+        # A line for THIS batch, but no finder report yet: still missing.
+        write(root, f'tools/planner/runs/{D}-{L}-find.txt', f'{s["B"]} a.com\n')
+        check('a line for this batch: the finder report is required', batch.round_outputs_missing(s),
+              [f'finder reports tools/finder/runs/*-{s["B"]}-find-*.json'])
+        write(root, f'tools/finder/runs/{D}-{s["B"]}-find-a-com.json')
+        check('finder report present: nothing missing', batch.round_outputs_missing(s), [])
 
 
 def test_v1_prepare_unchanged():
@@ -653,9 +688,48 @@ def test_presence_background_read_feeds_f1_and_final_not_p2():
         for label in ('exp-b1-f1', 'exp-b1-r1', 'exp-b1-final'):
             check(f'{label} plan has the presence facts', f'--facts {PRESENCE_FACTS}' in plans.get(label, ''), True)
         check('listing facts still passed too', 'tools/research/runs/r1/facts.json' in plans['exp-b1-f1'], True)
-        openers = [x for x in sim.calls if 'openers prepare' in x]
-        check('openers read listing facts only', bool(openers) and 'presence' not in openers[0], True)
+        email1 = [x for x in sim.calls if 'email1 prepare' in x]
+        check('email1 reads listing facts only, never presence', bool(email1) and 'presence' not in email1[0], True)
         check('it took about the read time, not the 25-min cap', time.time() - t0 < 20, True)
+
+
+def test_email1_prepare_gets_batch_flag_and_hiring_and_merged_listing_facts():
+    """HIGH-1/HIGH-2 fix: `email1 prepare` always carries the required
+    `--batch B` (F11.10), and reads the merged listing facts file plus this
+    round's hiring facts (F8.8) -- the same files the final plan's
+    facts_paths holds, never the LinkedIn presence file."""
+    with tempfile.TemporaryDirectory() as root:
+        s, _ = presence_state(root, None)
+        write(root, 'tools/research/runs/2026-10-13-exp-hiring-facts.json', json.dumps({'facts': []}))
+        sim = Sim(root, s, presence_needed=[{'record_id': 'p1', 'linkedin': 'https://www.linkedin.com/in/p1'}])
+        with patched(presence_cmd=fake_bg_presence(0.05, True), PRESENCE_POLL_S=0.02):
+            write(root, 'tools/research/runs/r1/facts.json',
+                  json.dumps({'facts': [{'account_id': 'acc1', 'name': 'listing_category'}]}))
+            write(root, 'tools/research/runs/r2/facts.json',
+                  json.dumps({'facts': [{'account_id': 'acc2', 'name': 'listing_name'}]}))
+            batch.sh_code = sim
+            batch.stage_prepare(s)
+            batch.save(s)
+            s = batch.load()
+            s['facts'] = ['tools/research/runs/r1/facts.json', 'tools/research/runs/r2/facts.json']
+            batch.save(s)
+            batch.stage_contact(s)
+            s = batch.load()
+        email1 = [x for x in sim.calls if 'email1 prepare' in x]
+        check('one email1 prepare call', len(email1), 1)
+        cmd = email1[0]
+        check('--batch exp-b1 present', '--batch exp-b1' in cmd, True)
+        merged = 'tools/research/runs/2026-10-13-exp-b1-listings-all-facts.json'
+        check('merged listing facts passed, not the two originals',
+              (f'--facts {merged}' in cmd, 'r1/facts.json' in cmd, 'r2/facts.json' in cmd), (True, False, False))
+        check('merged file actually written with both facts',
+              len(batch.readj(merged, {}).get('facts') or []), 2)
+        check('hiring facts passed', '--facts tools/research/runs/2026-10-13-exp-hiring-facts.json' in cmd, True)
+        check('presence never passed to email1', 'presence' in cmd, False)
+        plans = {re.search(r'--label (\S+)', x).group(1): x for x in sim.calls if 'tools.planner plan' in x}
+        check('the final plan gets the merged listing facts too', f'--facts {merged}' in plans.get('exp-b1-final', ''), True)
+        check('the final plan gets this round\'s hiring facts too',
+              '--facts tools/research/runs/2026-10-13-exp-hiring-facts.json' in plans.get('exp-b1-final', ''), True)
 
 
 def test_presence_fallbacks():
@@ -782,7 +856,7 @@ def test_given_up_tasks_run_with_what_exists():
         rs_ = lambda kind, n: f'{hk_dir}/responses/{kind}-{n:02d}.json'
         rel_of = lambda p: os.path.relpath(p, root)
         s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pr('identify', 1), pr('identify', 2)]},
-                       'openers': {'run_id': 'o1', 'prompts': [os.path.join(root, 'tools/research/runs/o1/prompts/openers-01.md')]}}
+                       'email1': {'run_id': None, 'prompts': []}}
         batch.save(s)
         sim = Sim(root, s)
         batch.sh_code = sim
@@ -811,18 +885,18 @@ def test_given_up_tasks_run_with_what_exists():
             batch.save(s)
         check('all identify given up -> finish, no ingest', (s['next'], s['tasks'], sim.calls), ('finish', [], []))
         check('noted', any('identify' in n for n in s.get('gave_up_notes', [])), True)
-        # finish: openers and judge all given up -> skipped, render still runs, the summary says so
+        # finish: judge all given up -> skipped, render still runs, the summary says so
         s['writes']['hooks'].pop('skipped')
         s['writes']['hooks']['judge'] = [pr('judge', 1)]
         batch.save(s)
-        gave = [rel_of(pr('judge', 1)), rel_of(s['writes']['openers']['prompts'][0])]
+        gave = [rel_of(pr('judge', 1))]
         with environ(BATCH_GAVE_UP=json.dumps(gave)):
             s = batch.load()
             batch.stage_finish(s)
         joined = ' | '.join(sim.calls)
-        check('no judge or openers ingest', ('ingest judge' in joined, 'openers ingest' in joined), (False, False))
+        check('no judge ingest', 'ingest judge' in joined, False)
         check('render still ran', 'review render' in joined, True)
-        check('summary names the skips', len(s['summary'].get('gave_up') or []), 3)
+        check('summary names the skips', len(s['summary'].get('gave_up') or []), 2)
         with environ(BATCH_GAVE_UP=None):
             try:
                 batch.stage_finish(batch.load())
@@ -833,6 +907,166 @@ def test_given_up_tasks_run_with_what_exists():
         with environ(BATCH_GAVE_UP=json.dumps(['tools/research/runs/l1/prompts/listings-01.md'])):
             check('listings all given up -> None', batch.listings_ingest(
                 s, 'l1', [os.path.join(root, 'tools/research/runs/l1/prompts/listings-01.md')]), None)
+
+
+# ------------------------------------------------------------------ email1 / verify1 stage branches
+#
+# MEDIUM (verifier): every email1/verify1 branch needs its own test so the
+# verifier is never skipped (CONTEXT SS8). Spec cases: {email1, identify} ->
+# {write, verify1} -> {judge}; email1-only (no identify at all); email1
+# given up; verify1 given up; finish's order (judge, stamp, render --vars).
+
+def e1_state(root, prompts=1):
+    pr = os.path.join(root, 'tools/research/runs/e1/prompts/email1-01.md')
+    os.makedirs(os.path.dirname(pr), exist_ok=True)
+    open(pr, 'w').close()
+    return {'run_id': 'e1', 'prompts': [pr] if prompts else [], 'verify': [], 'ingested': False,
+           'verified': False, 'skipped': None}
+
+
+def test_email1_given_up_is_a_note_not_a_failure():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        pr = os.path.join(root, 'tools/research/runs/e1/prompts/email1-01.md')
+        s['writes'] = {'hooks': {'run_id': None, 'identify': []}, 'email1': e1_state(root)}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        with environ(BATCH_GAVE_UP=None):
+            try:
+                batch.stage_hooks_write(batch.load())
+                check('missing email1 response fails without a give-up', 'no raise', 'StageError')
+            except batch.StageError:
+                pass
+        with environ(BATCH_GAVE_UP=json.dumps([os.path.relpath(pr, root)])):
+            s = batch.load()
+            batch.stage_hooks_write(s)
+            batch.save(s)
+        check('no identify and email1 given up -> finish, nothing to verify',
+              (s['next'], s['tasks']), ('finish', []))
+        check('email1 marked skipped, never ingested', (s['writes']['email1']['skipped'], s['writes']['email1']['ingested']),
+              ('every email1 prompt given up', False))
+        check('noted for the summary', any('email1' in n for n in s.get('gave_up_notes', [])), True)
+        check('email1 ingest never ran', any('email1 ingest' in x for x in sim.calls), False)
+
+
+def test_verify1_given_up_is_a_note_not_a_failure():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        e1 = e1_state(root)
+        pv = os.path.join(root, 'tools/research/runs/e1/prompts/verify1-01.md')
+        os.makedirs(os.path.dirname(pv), exist_ok=True)
+        open(pv, 'w').close()
+        e1['verify'] = [pv]
+        s['writes'] = {'hooks': {'run_id': None, 'identify': [], 'write': []}, 'email1': e1}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        with environ(BATCH_GAVE_UP=None):
+            try:
+                batch.stage_hooks_judge(batch.load())
+                check('missing verify1 response fails without a give-up', 'no raise', 'StageError')
+            except batch.StageError:
+                pass
+        with environ(BATCH_GAVE_UP=json.dumps([os.path.relpath(pv, root)])):
+            s = batch.load()
+            batch.stage_hooks_judge(s)
+            batch.save(s)
+        check('next is always finish after hooks-judge', s['next'], 'finish')
+        check('verified stays False, never ingested', s['writes']['email1']['verified'], False)
+        check('noted for the summary', any('verify1' in n for n in s.get('gave_up_notes', [])), True)
+        check('verify-ingest never ran', any('verify-ingest' in x for x in sim.calls), False)
+
+
+def test_email1_only_no_identify_still_reaches_hooks_judge():
+    """Spec case: email1 alone can reach hooks-judge (no identify prompts at
+    all this batch); only the verify1 task comes back, never a write task."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        s['writes'] = {'hooks': {'run_id': None, 'identify': []}, 'email1': e1_state(root)}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        pr = s['writes']['email1']['prompts'][0]
+        write(root, 'tools/research/runs/e1/responses/email1-01.json', '{"prompt_n": 1, "people": []}')
+        s = batch.load()
+        batch.stage_hooks_write(s)
+        batch.save(s)
+        check('email1-only: one verify1 task, no write task', [t['kind'] for t in s['tasks']], ['verify1'])
+        check('next is hooks-judge, not finish', s['next'], 'hooks-judge')
+        check('email1 ingest ran, write/identify never did',
+              (any('email1 ingest' in x for x in sim.calls), any('ingest identify' in x for x in sim.calls)),
+              (True, False))
+
+
+def test_email1_and_identify_together_then_judge_and_verify_ingest():
+    """Spec case: {email1, identify} -> {write, verify1} -> {judge}. Both
+    kinds run side by side in stage_hooks_write, then stage_hooks_judge
+    ingests write's judge responses AND email1's verify1 responses."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        pid_ = os.path.join(root, 'tools/research/runs/h1/prompts/identify-01.md')
+        os.makedirs(os.path.dirname(pid_), exist_ok=True)
+        open(pid_, 'w').close()
+        s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pid_]}, 'email1': e1_state(root)}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        write(root, 'tools/research/runs/h1/responses/identify-01.json', '{}')
+        write(root, 'tools/research/runs/e1/responses/email1-01.json', '{"prompt_n": 1, "people": []}')
+        s = batch.load()
+        batch.stage_hooks_write(s)
+        batch.save(s)
+        check('both tasks come back', sorted(t['kind'] for t in s['tasks']), ['verify1', 'write'])
+        check('next is hooks-judge', s['next'], 'hooks-judge')
+        write_prompt = s['writes']['hooks']['write'][0]
+        verify_prompt = s['writes']['email1']['verify'][0]
+        write(root, 'tools/research/runs/h1/responses/write-01.json', '{}')
+        write(root, 'tools/research/runs/e1/responses/verify1-01.json', '{"stage": "verify1", "people": []}')
+        s = batch.load()
+        batch.stage_hooks_judge(s)
+        batch.save(s)
+        check('judge task comes back (write -> judge)', [t['kind'] for t in s['tasks']], ['judge'])
+        check('next is finish', s['next'], 'finish')
+        check('verify1 ingested, no further task', s['writes']['email1']['verified'], True)
+        check('both ingests ran', (any('ingest write' in x for x in sim.calls),
+                                   any('verify-ingest' in x for x in sim.calls)), (True, True))
+
+
+def test_finish_order_judge_then_stamp_then_render_with_vars_when_verified_exists():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        pj = os.path.join(root, 'tools/research/runs/h1/prompts/judge-01.md')
+        os.makedirs(os.path.dirname(pj), exist_ok=True)
+        open(pj, 'w').close()
+        e1 = e1_state(root)
+        e1['ingested'] = True
+        s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pj], 'write': [pj], 'judge': [pj]}, 'email1': e1}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        write(root, 'tools/research/runs/h1/responses/judge-01.json', '{}')
+        # no verified file on disk yet: render must carry no --vars
+        s = batch.load()
+        batch.stage_finish(s)
+        render_cmd = next(x for x in sim.calls if 'review render' in x)
+        check('no verified file yet: render has no --vars', '--vars' in render_cmd, False)
+        j, st, rv = (next(i for i, x in enumerate(sim.calls) if n in x)
+                    for n in ('ingest judge', 'tools.research stamp', 'review render'))
+        check('order is judge, then stamp, then render', j < st < rv, True)
+        # now with a verified file on disk: a fresh finish carries --vars
+        verified = f"tools/research/runs/{e1['run_id']}-email1-verified.json"
+        write(root, verified, '{"run_id": "e1", "people": {}}')
+        s2 = fresh_state(root, batch='b2')
+        s2['writes'] = {'hooks': {'run_id': None, 'identify': []}, 'email1': dict(e1)}
+        batch.save(s2)
+        sim2 = Sim(root, s2)
+        batch.sh_code = sim2
+        batch.stage_finish(batch.load())
+        render_cmd2 = next(x for x in sim2.calls if 'review render' in x)
+        has_ = lambda needle: needle in render_cmd2
+        check('a verified file on disk: render carries --vars pointing at it',
+              (has_('--vars'), has_(verified)), (True, True))
 
 
 # ------------------------------------------------------------------ LinkedIn queue
@@ -1170,6 +1404,7 @@ def test_check_writes_the_preflight():
             urllib.request.urlopen = urlopen
             with patched(sheet_status=lambda e, snap: ('fixture', True), sheet_reader=lambda e, snap: reader,
                          vendor_health=lambda e: vh, spend_check=lambda e: dict(GUARD_OK),
+                         outreach_copy_check=FRESH_OC,
                          engine_check=lambda e: batch.engine_verdict({'campaigns': [
                              {'seatId': 'luka', 'live': True, 'seatCapacity': {'canPace': True}}]})):
                 for day, want in (('2026-10-14', 0), ('2026-10-15', 1)):
@@ -1195,6 +1430,13 @@ def test_check_writes_the_preflight():
 
 
 GUARD_OK = {'ok': True, 'apify_left_usd': 36.36, 'findymail_has_capacity': True, 'refuse': [], 'warn': []}
+
+
+def FRESH_OC(e, reader):
+    """A stand-in `outreach_copy_check` for tests that are about something
+    else: FRESH, no Live hiring hook, so it never adds its own 'bad'."""
+    return 'outreach copy: FRESH oc-test (exported 2026-10-26T00:00:00Z)', \
+        {'status': 'fresh', 'version': 'oc-test', 'live_hooks': []}, 0
 
 
 def test_check_runs_the_spend_guard():
@@ -1248,6 +1490,7 @@ def test_check_runs_the_spend_guard():
                     return guard(e)
                 with patched(sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
                              spend_check=spend if name != 'broken' else batch.spend_check,
+                             outreach_copy_check=FRESH_OC,
                              code_import=batch.code_import if name != 'broken' else broken):
                     out = os.path.join(root, f'pre-{name}.json')
                     buf = io.StringIO()
@@ -1281,6 +1524,132 @@ def test_check_runs_the_spend_guard():
             check("the guard read this machine's secrets", seen, ['x', 'x', 'x'])
         finally:
             urllib.request.urlopen = real_open
+
+
+def test_check_outreach_copy_and_treg():
+    """ORC-CUR's own addition to `check`: `outreach_copy_check` runs, its
+    first line prints, a non-fresh result fails closed ('outreach copy' in
+    bad, NOT READY), and TREG_TOKEN is required only once a Live hook has
+    signal hiring (H2), never when H2 isn't Live, and never a stop by
+    itself when the token is present."""
+    import argparse
+    import urllib.request
+
+    class Answer:
+        def read(self):
+            return b'{"results": []}'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    vh = {'flags': [], 'table': ['```', 'x', '```'], 'notes': []}
+    envs = dict({k: 'x' for k in batch.REQUIRED_ENV}, SENDING_PROVIDER='smartlead', GSHEETS_BIN=None,
+                GSHEETS_REFRESH_TOKEN=None, TREG_TOKEN=None)
+    cases = (
+        ('stale, H2 not Live', lambda e, r: ('outreach copy: STALE oc-1 (sheet fingerprint differs)',
+                                             {'status': 'stale', 'live_hooks': []}, 2),
+         None, True, 'treg: not needed (H2 not Live)'),
+        ('fresh, H2 Live, no token', FRESH_OC_HIRING, None, True, 'treg: TREG_TOKEN MISSING (H2 is Live)'),
+        ('fresh, H2 Live, token set', FRESH_OC_HIRING, 'tok', False, 'treg: ok (H2 is Live)'),
+        ('fresh, H2 not Live', FRESH_OC, None, False, 'treg: not needed (H2 not Live)'),
+        ('crash, no live_hooks at all: H2 unknown, never "not Live"',
+         lambda e, r: (_ for _ in ()).throw(RuntimeError('boom')),
+         None, True, 'treg: not checked (outreach copy unreadable, H2 status unknown)'),
+    )
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
+        batch.ROOT = root
+        real_open = urllib.request.urlopen
+        try:
+            urllib.request.urlopen = lambda req, timeout=30: Answer()
+            for name, oc_fn, treg_tok, want_bad, want_line in cases:
+                with environ(TREG_TOKEN=treg_tok), patched(
+                        sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
+                        spend_check=lambda e: dict(GUARD_OK), outreach_copy_check=oc_fn):
+                    out = os.path.join(root, 'pre-oc.json')
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = batch.cmd_check(argparse.Namespace(sheet_snapshot=None, linkedin=False,
+                                                                plan_today=None, out=out))
+                    text, rec = buf.getvalue(), json.load(open(out))
+                    check(f'{name}: treg line', want_line in text, True)
+                    check(f'{name}: bad has outreach copy or TREG only as expected',
+                          'outreach copy' in rec['bad'] or 'TREG_TOKEN' in rec['bad'], want_bad)
+                    if want_bad:
+                        check(f'{name}: rc non-zero', rc != 0, True)
+        finally:
+            urllib.request.urlopen = real_open
+
+
+def test_sheet_reader_sheet_id_and_check_uses_outreach_copy_sheet():
+    """HIGH-3 fix: `SheetReader` reads whatever sheet_id it was given, never
+    always the planner's, and `cmd_check` hands `outreach_copy_check` a
+    reader pointed at `outreach_copy.SHEET_ID`, not the planner sheet
+    `demand_check` reads."""
+    seen = []
+
+    def fake_run(cmd, **kw):
+        seen.append(cmd)
+        class P:
+            returncode, stdout, stderr = 0, '[]', ''
+        return P()
+    with patched(subprocess=type('M', (), {'run': staticmethod(fake_run)})):
+        r1 = batch.SheetReader('gsheets', {})
+        r1.get('A1')
+        r2 = batch.SheetReader('gsheets', {}, sheet_id='oc-sheet-123')
+        r2.get('A1')
+    check('default reader uses the planner sheet id', seen[0][2], batch.sheet_ids()[0])
+    check('reader with sheet_id uses that id instead', seen[1][2], 'oc-sheet-123')
+
+    import argparse
+    import urllib.request
+    captured = {}
+    real_sheet_reader = batch.sheet_reader
+
+    def spy_sheet_reader(e, snap, sheet_id=None):
+        r = real_sheet_reader(e, snap, sheet_id=sheet_id)
+        captured[sheet_id or 'planner'] = r
+        return r
+    vh = {'flags': [], 'table': ['```', 'x', '```'], 'notes': []}
+    envs = dict({k: 'x' for k in batch.REQUIRED_ENV}, SENDING_PROVIDER='smartlead',
+                GSHEETS_BIN=os.path.abspath(__file__), GSHEETS_REFRESH_TOKEN='x', TREG_TOKEN=None)
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
+        batch.ROOT = root
+
+        class Answer:
+            def read(self):
+                return b'{"results": []}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+        real_open, real_urlopen = urllib.request.urlopen, None
+        try:
+            urllib.request.urlopen = lambda req, timeout=30: Answer()
+            with patched(sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
+                         spend_check=lambda e: dict(GUARD_OK), outreach_copy_check=FRESH_OC,
+                         sheet_reader=spy_sheet_reader):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    batch.cmd_check(argparse.Namespace(sheet_snapshot=None, linkedin=False, plan_today=None,
+                                                        out=os.path.join(root, 'pre-oc.json')))
+        finally:
+            urllib.request.urlopen = real_open
+    check('cmd_check built a reader for the Outreach Copy sheet', captured.get(oc_sheet_id()) is not None, True)
+    check('and a separate default reader for the planner', 'planner' in captured, True)
+
+
+def oc_sheet_id() -> str:
+    return batch.code_import('tools.ingest.outreach_copy').SHEET_ID
+
+
+def FRESH_OC_HIRING(e, reader):
+    """A Live hook with signal hiring (H2), fresh otherwise."""
+    return 'outreach copy: FRESH oc-test (exported 2026-10-26T00:00:00Z)', \
+        {'status': 'fresh', 'version': 'oc-test', 'live_hooks': [{'id': 'H2', 'signal': 'hiring'}]}, 0
 
 
 def test_first_listings_cover_the_contact_list():
@@ -1333,15 +1702,22 @@ TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rou
          test_resume_after_vm_loss_between_round_and_replan, test_resume_after_vm_loss_mid_round,
          test_batch_files_never_touch_other_files,
          test_prepare_exit_rules,
-         test_round_prepare_uses_the_rounds_outputs, test_v1_prepare_unchanged,
+         test_round_prepare_uses_the_rounds_outputs, test_round_outputs_missing_skips_finder_when_every_firm_is_a_repick,
+         test_v1_prepare_unchanged,
          test_plan_lock_serialises_processes, test_freeze_holds_the_plan_lock_once, test_commit_and_push_paths,
          test_commit_never_reverts_sibling_files,
-         test_presence_background_read_feeds_f1_and_final_not_p2, test_presence_fallbacks,
+         test_presence_background_read_feeds_f1_and_final_not_p2,
+         test_email1_prepare_gets_batch_flag_and_hiring_and_merged_listing_facts, test_presence_fallbacks,
          test_linkedin_queue_runs_once, test_sheet_source, test_presence_wait_ends_on_exit_line_and_zombies_are_dead,
          test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
+         test_email1_given_up_is_a_note_not_a_failure, test_verify1_given_up_is_a_note_not_a_failure,
+         test_email1_only_no_identify_still_reaches_hooks_judge,
+         test_email1_and_identify_together_then_judge_and_verify_ingest,
+         test_finish_order_judge_then_stamp_then_render_with_vars_when_verified_exists,
          test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
          test_log_sync_runs_in_the_background, test_apify_concurrency_field, test_demand_check, test_engine_verdict,
-         test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard)
+         test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard,
+         test_check_outreach_copy_and_treg, test_sheet_reader_sheet_id_and_check_uses_outreach_copy_sheet)
 
 
 def main() -> int:
