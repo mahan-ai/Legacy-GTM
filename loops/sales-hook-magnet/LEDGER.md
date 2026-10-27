@@ -26,3 +26,6 @@ Wave 1b W7 plumbing/deploy | PASS | ae2ef499 | - (merge waits per §7.3)
 Wave 1b W0d digest.sh | PASS | a796d6f5, merged to main 7880139f | -
 Wave 1b W5 smartlead/core | FAIL, retried | 1187b47a | 2 MEDIUM left: render-test e2e refusal untested; dev legs read Attio not the dev overlay -> wave 1c (wf_8c5626af-250)
 Note: a first 1b launch (wf_a7e2ef5d-579) was stopped: Luka's mid-turn status question was relayed into the workers, two answered it instead of fixing code; relaunched with a guard line
+Wave 1c (wf_bf9ab9d7-28b) W5 smartlead/core | PASS | 20e51c27 (W5a 72a37cf0) | -
+Wave 1 merged into sales-magnet in §7.3 order: W1 e6a2a3fc, W5a 94bc8996, W4 e9f71e95, W5 f43c4efe, W2 82febafb, W7 4a70f35a, W6 7d791332 | test_all --fast at 7d791332: 95 passed, 2 new failed (W1 IAM regex vs escaped deploy.sh quotes), 1 unexplained (test_batch_hooks DRY_ONLY vs W4's dispatch.sh review-report refusal), 14 known; test_all exits 0 on NOT GREEN | seams routed to wave-2 owners W1, W2, W5
+Wave 2 (wf_3cd3b25d-830) W1 ORC-CUR, W2 ORC-CC, W3 WV-1/2, W5 sales_campaigns rest, W6 RA-4b | running | base sales-magnet 7d791332 | TEST-1 moved to wave 3 (needs W3 merged)
