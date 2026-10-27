@@ -43,11 +43,13 @@ past-incident write-ups: `tools/research/docs/`. Ledger law
   `state['people']`'s own key (can be a record id).
 - **Listings day window comes from the sheet, not a fixed number** (F9.5):
   `listings.window()` reads the union of the Live listing hooks'
-  `listing_days` criteria off `outreach_copy.load()` (min, max). With no
-  Live listing hook, or an unreadable config, it keeps the old default of
-  30-69 days (`MIN_DAYS`/`MAX_DAYS`), byte for byte. A listing at or past
-  the max is `none`/`too_old` even if named. Facts expire `found_at + 2
-  days`.
+  `listing_days` criteria off `outreach_copy.load()` (min, max; returned
+  max is the sheet's max plus 1, exclusive). With no Live listing hook, or
+  an unreadable config, it keeps the old default of 30-69 days
+  (`MIN_DAYS`/`MAX_DAYS`), byte for byte. A listing past the sheet's max
+  (age at or over that exclusive max) is `none`/`too_old` even if named; a
+  listing at exactly the sheet's own inclusive max is not yet too old.
+  Facts expire `found_at + 2 days`.
 
 ## Commands
 
@@ -108,7 +110,7 @@ the off switches, the credits stop, the downshift lag, the 2/s limiter and
 | `listings.py` | listings | R5 listing researcher. Its day window is sheet-driven now, not a fixed number; see Gotchas |
 | `openers.py` | openers | sales opener write + stamp |
 | `email1.py`, `email1_verify.py` | email1 | sales email 1: writer prepare/ingest, verifier verify-prepare/verify-ingest. `prepare` needs `--batch` (never derived from `--label` or the plan file); `check_email1` is the one place every writer/verifier rule lives (em dash, says-ai, unfilled variable, invented number, missing signal, bad join, and more); `ingest`/`verify-ingest` write the state file and the verified file (`tools/research/runs/<run_id>-email1-verified.json`, always written, `people: {}` when nothing passed). Full I/O contract: `loops/sales-hook-magnet/CONTEXT.md` §3.8 |
-| `hiring.py` | hiring | SIG-H2: the hiring signal, same pattern as `presence.py` (dry by default, `--cap-usd` spends, a canary per run). Sources: a LinkedIn-jobs lookup scoped to the company's page, an Indeed search with one retry on an empty result (empty is unknown, never "not hiring"). Window (`posted_within_days`, `title_has`, `title_not`) comes from the union of Live hiring hooks' criteria. Writes `tools/research/runs/<T>-<L>-hiring-facts.json`; `docs/hiring.md` has the full contract |
+| `hiring.py` | hiring | SIG-H2: the hiring signal, same pattern as `presence.py` (dry by default, `--cap-usd` spends, a canary per run). Sources: a LinkedIn-jobs lookup scoped to the company's page, an Indeed search with one retry on an empty result (empty is unknown, never "not hiring"). Window (`posted_within_days`, `title_has`, `title_not`) comes from the Live hiring hooks' criteria: the minimum `posted_within_days`, the union of `title_has`, the intersection of `title_not`. Writes `tools/research/runs/<T>-<L>-hiring-facts.json`; `docs/hiring.md` has the full contract |
 | `reasons.py` | all | closed reason vocabulary |
 
 ## Gotchas
