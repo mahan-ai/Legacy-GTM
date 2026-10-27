@@ -94,6 +94,116 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # ---------------------------------------------------------------------------
+# F10.2 / F10.3 hiring-report recheck guard (W0d verifier MEDIUM findings).
+#
+# Two things the T1.x fixture rows above cannot prove, because they run a
+# hand-copied regex against a plain `echo`, never the real TSV row or a
+# real hiring-report shape:
+#
+#   1. That the REAL F10.3 row in digest_checks.tsv (not a copy of it)
+#      actually pins checked >= 1 and BOTH canary legs to 'ok' -- so a
+#      future edit that re-loosens the real row (drops the [1-9] digit
+#      class, or re-admits 'skipped'/'failed') is caught here even if
+#      nobody remembers to update the T1.x copy too. This is the exact
+#      failure mode the finding names: mutating the real row left the
+#      hand-copied T1.x tests silently green.
+#   2. That BOTH real recheck commands (extracted from the TSV, not
+#      retyped) actually work against a hiring.py-shaped report: a good
+#      report (checked>=1, canary ok/ok) reads PASS on both rows, and the
+#      exact bad shape a too-low cap / treg refusal / missing TREG_TOKEN
+#      produces (checked=0, canary skipped/skipped) reads FAIL on F10.3
+#      while still reading PASS on F10.2 (which only bounds spend, not
+#      the canary). A facts-file fixture dated a day later than the
+#      report (the UTC/local date-mismatch LOW finding) is also thrown
+#      in, to prove the '-facts.json' exclusion keeps it from being
+#      picked by sorted()[-1].
+# ---------------------------------------------------------------------------
+echo "== F10.2 / F10.3 hiring-report recheck guard (real digest_checks.tsv rows) =="
+
+F102_ROW="$(awk -F'\t' '$1=="F10.2"' "$REAL_TSV")"
+[ -n "$F102_ROW" ] || fail "F10.2 row missing from $REAL_TSV"
+F102_RECHECK="$(echo "$F102_ROW" | cut -f5)"
+F102_EXPECT="$(echo "$F102_ROW" | cut -f6)"
+
+F103_ROW="$(awk -F'\t' '$1=="F10.3"' "$REAL_TSV")"
+[ -n "$F103_ROW" ] || fail "F10.3 row missing from $REAL_TSV"
+F103_RECHECK="$(echo "$F103_ROW" | cut -f5)"
+F103_EXPECT="$(echo "$F103_ROW" | cut -f6)"
+
+echo "$F103_EXPECT" | grep -qE 'canary_indeed=ok canary_linkedin=ok\$?$' \
+  || fail "F10.3's real expect '$F103_EXPECT' no longer pins canary_indeed/canary_linkedin to 'ok' -- a skipped or failed canary must never read PASS"
+echo "$F103_EXPECT" | grep -q 'skipped' \
+  && fail "F10.3's real expect '$F103_EXPECT' still accepts 'skipped' -- a cap too low to afford the canary (or a treg refusal / missing TREG_TOKEN) must read FAIL, not PASS"
+echo "$F103_EXPECT" | grep -qE '\[1-9\]' \
+  || fail "F10.3's real expect '$F103_EXPECT' does not require checked >= 1 (a [1-9]\\d* digit class) -- checked=0 must read FAIL"
+echo "F10.3 real expect: pins checked>=1 and canary_indeed/canary_linkedin=ok, rejects 'skipped' -- $F103_EXPECT"
+
+HFIX="$TMP/hiring-fixture"
+mkdir -p "$HFIX/tools/research/runs"
+
+# A good report: checked=6, both canary legs ok, spend under the cap.
+cat > "$HFIX/tools/research/runs/2026-01-01-digestfix-good-hiring.json" <<'EOF'
+{"tool":"research","run_id":"2026-01-01-digestfix-good-hiring","label":"digestfix-good-hiring","started":"2026-01-01T00:00:00+00:00","ended":"2026-01-01T00:05:00+00:00","applied":true,"stages":{},"cost":{"spent_usd":0.0122,"calls":9,"by_endpoint":{},"total_usd":0.0122,"cap_usd":0.05},"timings":{"total_seconds":1.0,"by_stage":{}},"balanced":true,"unbalanced":[],"report":{"today":"2026-01-01","window":{},"config":"ok","canary":{"linkedin":"ok","indeed":"ok"},"counts":{"checked":6,"hiring":2,"none":4,"indeed_unknown":0,"stopped":{},"skipped_canary_failed":0},"facts_path":null,"alarms":[],"notes":[],"accounts":[]}}
+EOF
+
+# A facts-only file, dated ONE DAY LATER than the report above (the real
+# UTC-vs-local date mismatch: hiring.py's facts file is dated with local
+# date.today(), the report with the UTC 'started' field) -- must be
+# excluded by the '-facts.json' filter even though it would otherwise be
+# picked last by sorted().
+cat > "$HFIX/tools/research/runs/2026-01-02-digestfix-good-hiring-facts.json" <<'EOF'
+{"not_a_report": true, "no cost or report key here": true}
+EOF
+
+# A bad report: checked=0, both canary legs skipped, spend ~0 -- exactly
+# what a --cap-usd too low to afford the canary (or a treg refusal /
+# missing TREG_TOKEN) produces.
+cat > "$HFIX/tools/research/runs/2026-01-03-digestfix-bad-hiring.json" <<'EOF'
+{"tool":"research","run_id":"2026-01-03-digestfix-bad-hiring","label":"digestfix-bad-hiring","started":"2026-01-03T00:00:00+00:00","ended":"2026-01-03T00:00:01+00:00","applied":true,"stages":{},"cost":{"spent_usd":0.0,"calls":0,"by_endpoint":{},"total_usd":0.0,"cap_usd":0.001},"timings":{"total_seconds":0.1,"by_stage":{}},"balanced":true,"unbalanced":[],"report":{"today":"2026-01-03","window":{},"config":"ok","canary":{"linkedin":"skipped","indeed":"skipped"},"counts":{"checked":0,"hiring":0,"none":0,"indeed_unknown":0,"stopped":{},"skipped_canary_failed":0},"facts_path":null,"alarms":[],"notes":[],"accounts":[]}}
+EOF
+
+run_hiring_recheck() {
+  # $1 = L3 label, $2 = the REAL recheck command straight from the TSV
+  # (references $L3; expanded here by bash itself, exactly as digest.py's
+  # own `bash -c "set -o pipefail; " + cmd` expands it).
+  ( cd "$HFIX" && L3="$1" bash -c "set -o pipefail; $2" )
+}
+
+expect_matches() {
+  # $1 = recheck output, $2 = expect regex -- mirrors digest.py's own
+  # re.search(live_expect, out, re.MULTILINE) exactly (same engine, same
+  # flag), not a bash/grep re-approximation of it.
+  python3 -c '
+import re, sys
+out, expect = sys.argv[1], sys.argv[2]
+sys.exit(0 if re.search(expect, out, re.MULTILINE) else 1)
+' "$1" "$2"
+}
+
+GOOD_F102_OUT="$(run_hiring_recheck digestfix-good "$F102_RECHECK")"
+expect_matches "$GOOD_F102_OUT" "$F102_EXPECT" \
+  || fail "F10.2's real recheck command, run against a good hiring-report fixture (output: '$GOOD_F102_OUT'), did not match F10.2's real expect -- the real row is broken against the real report shape"
+echo "F10.2 real recheck vs good fixture (facts file present but excluded): PASS ($GOOD_F102_OUT)"
+
+GOOD_F103_OUT="$(run_hiring_recheck digestfix-good "$F103_RECHECK")"
+expect_matches "$GOOD_F103_OUT" "$F103_EXPECT" \
+  || fail "F10.3's real recheck command, run against a good hiring-report fixture (output: '$GOOD_F103_OUT'), did not match F10.3's real expect -- the real row is broken against the real report shape"
+echo "F10.3 real recheck vs good fixture (facts file present but excluded): PASS ($GOOD_F103_OUT)"
+
+BAD_F103_OUT="$(run_hiring_recheck digestfix-bad "$F103_RECHECK")"
+if expect_matches "$BAD_F103_OUT" "$F103_EXPECT"; then
+  fail "F10.3's real recheck command, run against the checked=0/canary-skipped fixture (output: '$BAD_F103_OUT'), matched F10.3's real expect -- a run where the canary never ran must read FAIL, not PASS"
+fi
+echo "F10.3 real recheck vs checked=0/skipped-canary fixture: FAIL as required ($BAD_F103_OUT)"
+
+BAD_F102_OUT="$(run_hiring_recheck digestfix-bad "$F102_RECHECK")"
+expect_matches "$BAD_F102_OUT" "$F102_EXPECT" \
+  || fail "F10.2's real recheck command, run against the near-zero-spend bad fixture (output: '$BAD_F102_OUT'), did not match F10.2's real expect -- F10.2 only bounds cost, so a 0-spend/canary-skipped run must still read PASS on F10.2 even though it reads FAIL on F10.3"
+echo "F10.2 real recheck vs checked=0/skipped-canary fixture (0 spend, within cap): PASS ($BAD_F102_OUT)"
+
+echo "F10.2 / F10.3 hiring-report recheck guard: all checks passed"
+
+# ---------------------------------------------------------------------------
 # Shared fixture: a from-scratch local git repo, no network, ever.
 #   BASE_SHA  -- the first commit.
 #   MAIN_SHA  -- a child of BASE_SHA; refs/remotes/origin/main points here.
@@ -196,8 +306,8 @@ T1.14	DS1	withdrawn	-	-	-
 T1.15	DS1	repeat	-	echo '"hello"'	"hello"
 T1.16	DS1	repeat	-	echo 0.0122	^0$|^0\.0*$|^0\.0[0-4]\d*$|^0\.05(0*)?$
 T1.17	DS1	repeat	-	echo 0.09	^0$|^0\.0*$|^0\.0[0-4]\d*$|^0\.05(0*)?$
-T1.18	DS1	repeat	-	echo "checked=6 canary_indeed=ok canary_linkedin=ok"	^checked=\d+ canary_indeed=(ok|failed|skipped) canary_linkedin=(ok|failed|skipped)$
-T1.19	DS1	repeat	-	echo "checked=6 canary_indeed=weird canary_linkedin=ok"	^checked=\d+ canary_indeed=(ok|failed|skipped) canary_linkedin=(ok|failed|skipped)$
+T1.18	DS1	repeat	-	echo "checked=6 canary_indeed=ok canary_linkedin=ok"	^checked=[1-9]\d* canary_indeed=ok canary_linkedin=ok$
+T1.19	DS1	repeat	-	echo "checked=0 canary_indeed=skipped canary_linkedin=skipped"	^checked=[1-9]\d* canary_indeed=ok canary_linkedin=ok$
 TSV
 
 cat > "$CRIT/evidence/T1.1.txt" <<'EOF'
@@ -315,13 +425,20 @@ echo "$OUT" | grep -q 'T1\.14' \
 echo "$OUT" | grep -qE '^PASS T1\.15 "hello"$' \
   || fail "T1.15 (expect starting with a literal '\"', read_tsv QUOTE_NONE fix) did not read PASS with the leading quote intact"
 
-# T1.16-T1.19 mirror the two new expect forms introduced for F10.2 and
-# F10.3 (W3 verifier findings): a bounded-number regex (several anchored
-# alternatives, no numeric comparison the regex engine can't do) and a
-# multi-field "key=value key=value" regex with an enum alternation per
-# field. Each gets one PASS case and one FAIL case so a future edit that
-# loosens either pattern (e.g. drops the 0.05 bound or the enum) is
-# actually caught, not just "prints a number" / "prints two fields".
+# T1.16-T1.19 mirror the two expect forms used by F10.2 and F10.3 (W3/W0d
+# verifier findings): a bounded-number regex (several anchored alternatives,
+# no numeric comparison the regex engine can't do) and a "checked=N
+# canary_indeed=ok canary_linkedin=ok" regex that requires checked >= 1 and
+# BOTH canary legs to read 'ok' -- it must never pass on checked=0 or a
+# skipped/failed canary (a cap too low to afford the canary, a treg
+# refusal, or a missing TREG_TOKEN all produce exactly that shape). Each
+# gets one PASS case and one FAIL case through digest.py's own regex
+# engine (re.search + MULTILINE), so a future edit that loosens either
+# pattern (e.g. drops the 0.05 bound, or re-admits 'skipped'/checked=0) is
+# actually caught here, not just "prints a number" / "prints two fields".
+# The guard further below additionally asserts these exact properties
+# against the REAL digest_checks.tsv row (not a hand-copied regex here),
+# and runs the REAL recheck commands against small hiring-report fixtures.
 echo "$OUT" | grep -qE '^PASS T1\.16 0\.0122$' \
   || fail "T1.16 (F10.2-style bounded-number expect, value under the 0.05 cap) did not read PASS"
 
@@ -329,10 +446,10 @@ echo "$OUT" | grep -qE '^FAIL T1\.17 0\.09$' \
   || fail "T1.17 (F10.2-style bounded-number expect, value OVER the 0.05 cap) did not read FAIL -- the regex must bound the value, not just check it looks numeric"
 
 echo "$OUT" | grep -qE '^PASS T1\.18 checked=6 canary_indeed=ok canary_linkedin=ok$' \
-  || fail "T1.18 (F10.3-style checked+canary expect, valid enum values) did not read PASS"
+  || fail "T1.18 (F10.3-style checked+canary expect, checked>=1 and both canary legs ok) did not read PASS"
 
-echo "$OUT" | grep -qE '^FAIL T1\.19 checked=6 canary_indeed=weird canary_linkedin=ok$' \
-  || fail "T1.19 (F10.3-style checked+canary expect, invalid canary value) did not read FAIL -- the regex must enforce the ok/failed/skipped enum"
+echo "$OUT" | grep -qE '^FAIL T1\.19 checked=0 canary_indeed=skipped canary_linkedin=skipped$' \
+  || fail "T1.19 (F10.3-style checked+canary expect, checked=0 and both canary legs skipped -- the exact shape a too-low cap/treg refusal/missing TREG_TOKEN produces) did not read FAIL -- a run where the canary never ran must never read PASS"
 
 echo "$OUT" | grep -qE '^deploy-drift PASS' \
   || fail "deploy-drift (normal path, local fixture) was not PASS"
