@@ -236,6 +236,23 @@ def test_pair_label() -> None:
     check('label shape', pairs.pair_label(CFG, 'H91', '91'), 'H91 Slow listing x 91 Listing-named')
 
 
+def test_magnet_use_case_matches_sales_send_when_merged() -> None:
+    """PLN-1 test 10: `pairs.MAGNET_USE_CASE` (a copy, never an import)
+    must equal `models.MAGNET_USE_CASE`, and, once `tools.ingest.
+    sales_send` (W4) merges onto this branch, its own `MAGNET_TOKEN` too
+    — the one string every "is this a magnet row/campaign" check in the
+    loop keys off. Skipped, not failed, while sales_send.py isn't here
+    yet."""
+    from . import models
+    check('pairs.MAGNET_USE_CASE == models.MAGNET_USE_CASE', pairs.MAGNET_USE_CASE, models.MAGNET_USE_CASE)
+    try:
+        from tools.ingest.sales_send import MAGNET_TOKEN
+    except Exception:  # noqa: BLE001 - sales_send.py is W4's, built in parallel, not merged yet
+        print('  SKIP  sales_send.MAGNET_TOKEN: tools.ingest.sales_send not merged yet')
+        return
+    check('pairs.MAGNET_USE_CASE == sales_send.MAGNET_TOKEN', pairs.MAGNET_USE_CASE, MAGNET_TOKEN)
+
+
 TESTS = [
     test_fit_no_signal_always_fits, test_fit_listing_unknown_when_never_researched,
     test_fit_listing_known_but_out_of_range, test_fit_listing_in_range_adds_the_listing_hook,
@@ -245,6 +262,7 @@ TESTS = [
     test_assign_no_options_is_skipped, test_preflight_gaps_empty_when_every_level_has_an_always_pair,
     test_preflight_gaps_flags_a_level_with_no_always_pair,
     test_preflight_gaps_skips_non_magnet_or_non_live_rows, test_pair_label,
+    test_magnet_use_case_matches_sales_send_when_merged,
 ]
 
 
