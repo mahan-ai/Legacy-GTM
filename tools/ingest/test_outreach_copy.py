@@ -9,6 +9,7 @@ read was itself produced by `dumps()` — nothing here is hand-written YAML.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 
@@ -223,6 +224,20 @@ def test_config_error_codes():
     except oc.ConfigError as e:
         check('missing code', e.code, 'config:missing')
 
+    # A hand-edited `source: {}` (fingerprint stripped out) must be a
+    # ConfigError like every other malformed record, never a raw KeyError
+    # bubbling out of loads() past the CLI's `except oc.ConfigError`.
+    broken_source = re.sub(r'^source: \{.*\}$', 'source: {}', text, count=1, flags=re.MULTILINE)
+    check_true('the substitution actually hit (test stays honest if the YAML shape changes)',
+               broken_source != text and 'source: {}' in broken_source)
+    try:
+        oc.loads(broken_source)
+        FAILURES.append('malformed source: expected ConfigError')
+    except oc.ConfigError as e:
+        check('malformed source code', e.code, 'config:invalid')
+    except KeyError as e:
+        FAILURES.append(f'malformed source: raised a raw KeyError instead of ConfigError: {e!r}')
+
 
 # -------------------------------------------------------- 5-6. version / fp
 
@@ -425,15 +440,217 @@ def test_tick_across_approach_and_asset_refs_and_promise_and_window():
                 'oc:listing_window_outside_default' not in codes(probs11))
 
 
+def test_remaining_validation_codes_fire():
+    """Closes out CONTEXT.md §3.4's validation-code list: every `oc:*` code
+    NOT already exercised by `test_every_error_code_fires_live_and_warns_idea`
+    or `test_tick_across_approach_and_asset_refs_and_promise_and_window`
+    gets its own small fixture here, so that disabling any single guard
+    (the mutation-testing shape: `oc:tick_bad`, `oc:copy_multiline`
+    included) turns at least one assertion in this file red."""
+    def sev_for(problems, code):
+        return {p.severity for p in problems if p.code == code}
+
+    base = builder.SheetBuilder()
+    base.hook('sales', 'H1', 'X', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+              signal='none')
+    raw = base.raw()
+
+    # tab_unreadable: an empty tab (no header row at all).
+    _, probs = oc.build({**raw, 'hooks': []}, oc.now_iso())
+    check_true('tab_unreadable fires on an empty tab', 'oc:tab_unreadable' in codes(probs))
+
+    # range_full: a tab at/beyond the configured row limit.
+    header = list(raw['hooks'][0])
+    raw_full_hooks = [header] + [['', ''] for _ in range(oc._RANGE_ROW_LIMIT['hooks'])]
+    _, probs = oc.build({**raw, 'hooks': raw_full_hooks}, oc.now_iso())
+    check_true('range_full fires at the configured row limit', 'oc:range_full' in codes(probs))
+
+    # header_missing / header_repeated: drop, then duplicate, a wanted column.
+    h_missing = [list(r) for r in raw['hooks']]
+    h_missing[0] = [c for c in h_missing[0] if c != 'Hook']
+    _, probs = oc.build({**raw, 'hooks': h_missing}, oc.now_iso())
+    check_true('header_missing fires when a wanted column is gone', 'oc:header_missing' in codes(probs))
+
+    h_dup = [list(r) for r in raw['hooks']]
+    h_dup[0] = h_dup[0] + ['Hook']
+    _, probs = oc.build({**raw, 'hooks': h_dup}, oc.now_iso())
+    check_true('header_repeated fires when a wanted column appears twice', 'oc:header_repeated' in codes(probs))
+
+    # id_duplicate: a warning while both copies are Idea, an error once either is Live.
+    b_dup = builder.SheetBuilder()
+    b_dup.hook('sales', 'H1', 'A', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+               signal='none')
+    b_dup.hook('sales', 'H1', 'B', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+               signal='none')
+    _, probs = oc.build(b_dup.raw(), oc.now_iso())
+    check('id_duplicate warns when both copies are Idea', sev_for(probs, 'oc:id_duplicate'), {'warning'})
+
+    b_dup2 = builder.SheetBuilder()
+    b_dup2.hook('sales', 'H90', 'A', subject='s', status='Live', signal_text='x', levels='L4', how_to_write='w',
+                signal='none', reply_notes='n')
+    b_dup2.hook('sales', 'H90', 'B', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+                signal='none')
+    _, probs = oc.build(b_dup2.raw(), oc.now_iso())
+    check_true('id_duplicate errors once either copy is Live', 'error' in sev_for(probs, 'oc:id_duplicate'))
+
+    # approach_bad: the Approach cell disagrees with the section it sits under.
+    b_app = builder.SheetBuilder()
+    b_app.hook('sales', 'H1', 'X', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+               signal='none', approach='PODCAST')
+    _, probs = oc.build(b_app.raw(), oc.now_iso())
+    check_true('approach_bad fires when the Approach cell disagrees with the section',
+               'oc:approach_bad' in codes(probs))
+
+    # criteria_bad: signal none must carry no criteria keys at all.
+    b_crit = builder.SheetBuilder()
+    b_crit.hook('sales', 'H1', 'X', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+                signal='none', criteria='listing_days: 30-69')
+    _, probs = oc.build(b_crit.raw(), oc.now_iso())
+    check_true('criteria_bad fires when signal none carries criteria keys', 'oc:criteria_bad' in codes(probs))
+
+    # signal_bad: an error on Live, a warning on Idea.
+    b_sig = builder.SheetBuilder()
+    b_sig.hook('sales', 'H90', 'X', subject='s', status='Live', signal_text='x', levels='L4', how_to_write='w',
+               signal='bogus', reply_notes='n')
+    _, probs = oc.build(b_sig.raw(), oc.now_iso())
+    check('signal_bad errors on a Live row', sev_for(probs, 'oc:signal_bad'), {'error'})
+
+    b_sig2 = builder.SheetBuilder()
+    b_sig2.hook('sales', 'H1', 'X', subject='s', status='Idea', signal_text='x', levels='L4', how_to_write='w',
+                signal='bogus')
+    _, probs = oc.build(b_sig2.raw(), oc.now_iso())
+    check('signal_bad warns on an Idea row', sev_for(probs, 'oc:signal_bad'), {'warning'})
+
+    # subject_missing / subject_placeholder (never names the listing).
+    b_subj = builder.SheetBuilder()
+    b_subj.hook('sales', 'H90', 'X', subject='', status='Live', signal_text='x', levels='L4', how_to_write='w',
+                signal='none', reply_notes='n')
+    _, probs = oc.build(b_subj.raw(), oc.now_iso())
+    check_true('subject_missing fires on a Live hook with a blank subject', 'oc:subject_missing' in codes(probs))
+
+    b_subj2 = builder.SheetBuilder()
+    b_subj2.hook('sales', 'H90', 'X', subject='Hi {{listing_name}}', status='Live', signal_text='x', levels='L4',
+                 how_to_write='w', signal='none', reply_notes='n')
+    _, probs = oc.build(b_subj2.raw(), oc.now_iso())
+    check_true('subject_placeholder fires when the subject names the listing',
+               'oc:subject_placeholder' in codes(probs))
+
+    # copy_missing / copy_multiline (the M5 mutation's second target).
+    b_copy = builder.SheetBuilder()
+    b_copy.magnet('sales', '90', 'X', status='Live', copy='', email_2=_EMAIL2, email_3=_EMAIL3,
+                  reply_context='rc', levels='L4')
+    _, probs = oc.build(b_copy.raw(), oc.now_iso())
+    check_true('copy_missing fires on a Live magnet with blank copy', 'oc:copy_missing' in codes(probs))
+
+    b_copy2 = builder.SheetBuilder()
+    b_copy2.magnet('sales', '90', 'X', status='Live', copy='line one\nline two', email_2=_EMAIL2, email_3=_EMAIL3,
+                   reply_context='rc', levels='L4')
+    _, probs = oc.build(b_copy2.raw(), oc.now_iso())
+    check('copy_multiline errors on a Live magnet whose copy has a newline',
+          sev_for(probs, 'oc:copy_multiline'), {'error'})
+
+    # email_missing
+    b_email = builder.SheetBuilder()
+    b_email.magnet('sales', '90', 'X', status='Live', copy='c', email_2='', email_3=_EMAIL3,
+                   reply_context='rc', levels='L4')
+    _, probs = oc.build(b_email.raw(), oc.now_iso())
+    check_true('email_missing fires on a Live magnet with a blank Email 2', 'oc:email_missing' in codes(probs))
+
+    # placeholder_syntax: a stray, unclosed brace.
+    b_syn = builder.SheetBuilder()
+    b_syn.hook('sales', 'H90', 'X', subject='Hi {{first_name', status='Live', signal_text='x', levels='L4',
+               how_to_write='w', signal='none', reply_notes='n')
+    _, probs = oc.build(b_syn.raw(), oc.now_iso())
+    check_true('placeholder_syntax fires on a stray brace', 'oc:placeholder_syntax' in codes(probs))
+
+    # matrix_header_bad / matrix_unknown_magnet / matrix_name_mismatch: 3
+    # broken columns in one header row.
+    b_mx = builder.SheetBuilder()
+    b_mx.magnet('sales', '90', 'Real name', status='Idea')
+    b_mx.matrix_column('sales', 'abc', 'Unreadable header')
+    b_mx.matrix_column('sales', '999', 'Ghost magnet')
+    b_mx.matrix_column('sales', '90', 'Wrong name')
+    _, probs = oc.build(b_mx.raw(), oc.now_iso())
+    check_true('matrix_header_bad fires on an unreadable column header', 'oc:matrix_header_bad' in codes(probs))
+    check_true('matrix_unknown_magnet fires on a column naming no real magnet',
+               'oc:matrix_unknown_magnet' in codes(probs))
+    check_true('matrix_name_mismatch warns when the column name disagrees with the magnet',
+               'oc:matrix_name_mismatch' in codes(probs))
+
+    # matrix_unknown_hook / tick_bad (the M5 mutation's first target).
+    b_mh = builder.SheetBuilder()
+    b_mh.hook('sales', 'H1', 'Real hook', status='Idea')
+    b_mh.magnet('sales', '90', 'Real magnet', status='Idea')
+    b_mh.matrix_column('sales', '90', 'Real magnet')
+    b_mh.matrix_row('sales', 'H999', 'Ghost hook', {'90': 'TRUE'})
+    b_mh.matrix_row('sales', 'H1', 'Real hook', {'90': 'MAYBE'})
+    _, probs = oc.build(b_mh.raw(), oc.now_iso())
+    check_true('matrix_unknown_hook fires on a row naming no real hook', 'oc:matrix_unknown_hook' in codes(probs))
+    check('tick_bad errors on a non TRUE/FALSE tick cell', sev_for(probs, 'oc:tick_bad'), {'error'})
+
+    # no_section: a guidance row above the first section row (never exported).
+    b_ns = builder.SheetBuilder()
+    b_ns.guidance_hook_row(['', 'A stray guidance note', '', '', '', '', '', '', '', '', '', '', '', ''])
+    b_ns.hook('sales', 'H1', 'X', status='Idea')
+    _, probs = oc.build(b_ns.raw(), oc.now_iso())
+    check_true('no_section fires on a guidance row above the first section', 'oc:no_section' in codes(probs))
+
+    # row_no_id: a data row below a real section, with a blank id.
+    b_noid = builder.SheetBuilder()
+    b_noid.hook('sales', 'H1', 'Real', status='Idea')
+    b_noid.hook('sales', 'H2', 'No id', status='Idea')
+    for i, entry in enumerate(b_noid._hooks):
+        if entry[0] == 'row' and entry[2][0] == 'H2':
+            row = list(entry[2])
+            row[0] = ''
+            b_noid._hooks[i] = ('row', entry[1], row)
+    _, probs = oc.build(b_noid.raw(), oc.now_iso())
+    check_true('row_no_id fires on a data row with a blank id', 'oc:row_no_id' in codes(probs))
+
+    # live_hook_unpaired / live_magnet_unpaired: Live, but ticked against nothing.
+    b_lone = builder.SheetBuilder()
+    b_lone.hook('sales', 'H5', 'Lonely hook', subject='s', status='Live', signal_text='x', levels='L4',
+                how_to_write='w', signal='none', reply_notes='n')
+    b_lone.magnet('sales', '30', 'Lonely magnet', status='Live', copy='c', email_2=_EMAIL2, email_3=_EMAIL3,
+                  reply_context='rc', levels='L4')
+    _, probs = oc.build(b_lone.raw(), oc.now_iso())
+    check_true('live_hook_unpaired fires on a Live hook with no live pair', 'oc:live_hook_unpaired' in codes(probs))
+    check_true('live_magnet_unpaired fires on a Live magnet with no live pair',
+               'oc:live_magnet_unpaired' in codes(probs))
+
+    # reply_notes_blank: always a warning, even on a Live hook.
+    b_rn = builder.SheetBuilder()
+    b_rn.hook('sales', 'H90', 'X', subject='s', status='Live', signal_text='x', levels='L4', how_to_write='w',
+              signal='none', reply_notes='')
+    _, probs = oc.build(b_rn.raw(), oc.now_iso())
+    check('reply_notes_blank is always a warning, even on a Live row', sev_for(probs, 'oc:reply_notes_blank'),
+          {'warning'})
+
+
 # --------------------------------------------------------- 8. row_removed
 
 def test_row_removed_is_a_cli_level_check_not_build():
     """`oc:row_removed` compares against the previously committed YAML, so
     it is not a code `build()` can raise on its own (CFG-3 / the CLI
-    implements it — see `test_outreach_copy_cli`). `build()` never raises
-    it even when a row is simply absent from the sheet."""
-    check_true('oc:row_removed is not in the module vocabulary build() raises alone',
-                True)   # documentary: enforced for real in test_outreach_copy_cli
+    implements it — see `test_outreach_copy_cli`). Proven here for real:
+    a sheet that simply drops a row that existed a moment ago gives
+    `build()` nothing to compare against, so it raises no problem at all,
+    on either sheet."""
+    b = builder.SheetBuilder()
+    b.magnet('sales', '90', 'Keep', status='Idea', copy='kept magnet')
+    b.magnet('sales', '77', 'About to vanish', status='Idea', copy='about to vanish')
+    _, probs_before = oc.build(b.raw(), oc.now_iso())
+    check_true('oc:row_removed never appears while both ids are still present',
+               'oc:row_removed' not in codes(probs_before))
+
+    b2 = builder.SheetBuilder()
+    b2.magnet('sales', '90', 'Keep', status='Idea', copy='kept magnet')
+    # magnet 77 is simply gone now — build() has no "previous" to compare
+    # against, so this is the exact shape oc:row_removed could fire on but
+    # must not, since that comparison is the CLI's job, never build()'s.
+    _, probs_after = oc.build(b2.raw(), oc.now_iso())
+    check_true('build() never raises oc:row_removed on its own, even once a row has vanished',
+               'oc:row_removed' not in codes(probs_after))
 
 
 # -------------------------------------------------- 9. alias / fill / unknown
@@ -525,8 +742,20 @@ def test_live_pairs_order_and_coverage_gap():
              email_3=_EMAIL3, reply_context='rc', levels='L1')  # no overlap with H2
     b.matrix_column('sales', '20', 'L2 magnet')
     b.matrix_row('sales', 'H2', 'L2 only', {'20': 'TRUE'})
-    cfg, _ = oc.build(b.raw(), oc.now_iso())
+    cfg, probs = oc.build(b.raw(), oc.now_iso())
     check('a tick with no shared level yields no pair', cfg.live_pairs(), [])
+    # A genuine gap, not just an absent one: the only tick in the whole
+    # sheet shares no level, so EVERY level (L4, L3, L2, L1 alike) has no
+    # always-fit live pair at all — `oc:coverage_gap` must actually fire,
+    # never just be implied by `live_pairs() == []`.
+    check_true('oc:coverage_gap really fires when no level has an always pair',
+               any(p.code == 'oc:coverage_gap' and p.severity == 'warning' for p in probs))
+    check_true('the gap warning names the level with no coverage (L2)',
+               any(p.code == 'oc:coverage_gap' and 'L2' in p.message for p in probs))
+    # Same fixture also proves oc:pair_no_level: H2 (Live, L2) and magnet
+    # 20 (Live, L1) are ticked together but share no level at all.
+    check_true('oc:pair_no_level fires when a ticked Live/Live pair shares no level',
+               any(p.code == 'oc:pair_no_level' for p in probs))
 
     b2 = builder.test_set_stage_1_2()
     cfg2, _ = oc.build(b2.raw(), oc.now_iso())
@@ -535,8 +764,9 @@ def test_live_pairs_order_and_coverage_gap():
     check('live_pairs sorted by hook # then magnet #', keys_in_order, sorted(keys_in_order,
           key=lambda k: (oc._id_num(k.split('x')[0]), oc._id_num(k.split('x')[1]))))
     cov = cfg2.coverage()
-    check('L1 is a gap (H91 does not reach L1 in stage 1-2)', cov['L1']['with_facts'], [])
-    check_true('L1 always pair still covers via H90', bool(cov['L1']['always']))
+    check('L1 has no with_facts pair in stage 1-2 (H91 does not reach L1)', cov['L1']['with_facts'], [])
+    check_true('L1 is NOT a coverage_gap: H90 still gives it an always pair',
+               bool(cov['L1']['always']))
 
 
 # ------------------------------------------------------------- 11. require_fresh
@@ -653,6 +883,7 @@ FAILURE_TESTS = (
     test_fingerprint_ignores_evidence_changes_on_copy_and_tick,
     test_every_error_code_fires_live_and_warns_idea,
     test_tick_across_approach_and_asset_refs_and_promise_and_window,
+    test_remaining_validation_codes_fire,
     test_row_removed_is_a_cli_level_check_not_build,
     test_alias_rewrite_unknown_placeholder_and_strict_fill,
     test_alias_rewrite_in_exported_subject_and_magnet_copy,
