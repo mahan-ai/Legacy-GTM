@@ -55,3 +55,10 @@ Wave 3c (wf_8fa5d394-dec) W3 SIG-H2 | PASS | ac46c10a, merged 39235293 | -
 Wave 3c W7 RA-5 | PASS | 2d0d3e82, merged adac2781 | -
 Wave 3c W0d digest F10.2/F10.3 rows | FAIL | f1a8c086 | the real F10.2 row's cap is untested -> rerun wf_2b4894e4-842
 sales-magnet adac2781 | test_all --fast ALL GREEN 105 passed, 0 new failed, 14 known, 112 suites; sales chain: 9 checks passed | one test_deploy_clean.sh flake at 39235293 (W7f fix pending)
+Wave 3c rerun (wf_2b4894e4-842) W0d digest F10.2/F10.3 + W7f test_deploy_clean flake | PASS | merged sales-magnet 06b6675e, main e654cb25 | -
+INT-1 gate on sales-magnet, merged to main 13d0b397 -> sha C e654cb25 | test_all full + test_sales_chain green except test_magnet_reply 5 base-compare checks | DS2 verifier wf_bdf384a9-d41 | other session's 41fbe892 (fast-reply day+window booking) changed reply_agent.py on main, so the BASE-0 byte-identity reference was stale
+Wave 3d (wf_47d4fd09-c11) W6f test_magnet_reply reference = HEAD minus the loop's commits | PASS | a829d50d, merged main 7cf855ec (sha C, same tree as a829d50d) | -
+DS2 check 1 at C 7cf855ec (fresh verifier) | ALL GREEN 124 passed, 0 new failed, 14 known, 131 suites; sales chain 9 passed | scratchpad ds2-C-check1-env.log | first run in a bare worktree failed tools/linkedin/deploy/test_deploy.sh 12x: needs gitignored .env + .env.local (same 12 fails at BASE-0 a558717d without them; 19 passed with them)
+Wave 3e (wf_ac5c3b35-4cb) W0e digest F1.2c recorded | PASS | d738bb22, merged main 008b9af2 (digest FAIL 0) | other session merged the old WIP into main (633f842b), so the DS1 point-in-time diff can't repeat
+DS3 sheet writes (structure, TEST rows Idea, flip H90 H91 90 91 asset 90 Live) | done, Luka's cells changed 0 after each | evidence/sheet-before, sheet-after-{structure,rows,flip} | 4 TEST Reply-notes cells lost a leading ' (USER_ENTERED text prefix), rewritten; compare still 0
+DS3 export | BLOCKED on code fix | - | outreach_copy.py drops the section label for matrix columns past the ragged row 1 (magnet 91 approach None, oc:tick_cross_approach); fix wave 3f W1g wf_896d3d05-97e running
