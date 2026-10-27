@@ -50,6 +50,46 @@ bash -n "$DIGEST_SH" || fail "digest.sh fails bash -n"
 python3 -c "import ast; ast.parse(open('$DIGEST_PY').read())" \
   || fail "digest.py fails to parse"
 
+# ---------------------------------------------------------------------------
+# F1.2a point-in-time guard (on the REAL digest_checks.tsv, not a fixture).
+# F1.2a's check is a snapshot: it diffs the prod zip against the shared
+# checkout's working tree at Step 0 (prd-full F1.2a: "run in the shared
+# checkout"). The first loop deploy changes the prod zip by design, so a
+# live 'repeat' recheck of that same diff fails forever afterwards -- it
+# can only ever hold at the one moment it was taken. F1.2a must stay tagged
+# 'recorded' (exactly like F1.2b), with recheck/expect left at '-' so it is
+# never re-run (F26.1's "recorded criteria ... are never re-run").
+#
+# F1.10 only diffs two fixed git shas (origin/pre-loop-prod, the committed
+# BASE-0/prod-0-sha.txt) -- neither moves after Step 0 -- so today it has
+# no live prod-zip comparison and 'repeat' is safe. If a future edit adds
+# one to F1.10's recheck (the prd-full "F1.2a diff" step), it must be
+# tagged 'recorded' too, or it will hit the exact same bug.
+# ---------------------------------------------------------------------------
+echo "== F1.2a / F1.10 point-in-time guard (digest_checks.tsv) =="
+REAL_TSV="loops/sales-hook-magnet/digest_checks.tsv"
+
+F12A_ROW="$(awk -F'\t' '$1=="F1.2a"' "$REAL_TSV")"
+[ -n "$F12A_ROW" ] || fail "F1.2a row missing from $REAL_TSV"
+F12A_TAG="$(echo "$F12A_ROW" | cut -f3)"
+[ "$F12A_TAG" = "recorded" ] \
+  || fail "F1.2a tag is '$F12A_TAG', must be 'recorded' (a live repeat recheck of the prod-zip-vs-tree diff fails forever after the first loop deploy)"
+F12A_RECHECK="$(echo "$F12A_ROW" | cut -f5)"
+[ "$F12A_RECHECK" = "-" ] \
+  || fail "F1.2a recheck is '$F12A_RECHECK', expected '-' (recorded rows are never re-run)"
+echo "F1.2a: tagged recorded, recheck '-'"
+
+F110_ROW="$(awk -F'\t' '$1=="F1.10"' "$REAL_TSV")"
+[ -n "$F110_ROW" ] || fail "F1.10 row missing from $REAL_TSV"
+F110_TAG="$(echo "$F110_ROW" | cut -f3)"
+F110_RECHECK="$(echo "$F110_ROW" | cut -f5)"
+if echo "$F110_RECHECK" | grep -qE -- 'diff -rq|/tmp/z'; then
+  [ "$F110_TAG" = "recorded" ] \
+    || fail "F1.10's recheck now carries a live prod-zip diff ('diff -rq'/'/tmp/z') but its tag is '$F110_TAG', not 'recorded' -- same point-in-time bug as F1.2a"
+else
+  echo "F1.10: recheck has no live zip-diff component (only fixed-sha comparisons) -- 'repeat' is safe"
+fi
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
