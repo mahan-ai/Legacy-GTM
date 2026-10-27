@@ -45,9 +45,10 @@ negate anything (not, hold, except, wait...) refuse it: a partial or unclear
 approval stops and asks Luka, it never sends a batch he held. The one "no"
 that approves ("approved, no changes" / "no edits") is not a hold.
 
-Before Luka approves, the runbook's four hard rule-breakers (listing gone or
-not theirs, listing over 70 days, senior/nonprofit housing, person left the
-firm; round_report.rule_breakers) get hook_status=rejected:
+Before Luka approves, the runbook's hard rule-breakers (listing gone or not
+theirs, a listing-hook email whose listing is past its pair's listing_days
+max, an opener's listing over 70 days, senior/nonprofit housing, person left
+the firm; round_report.rule_breakers) get hook_status=rejected:
 reject_rule_breakers, run by round.py when it drafts the round report, and
 again by dispatch --apply if that did not finish. It writes that one field,
 draft -> rejected, for those people only, and logs every change to
@@ -77,11 +78,23 @@ MAX_PER_COMPANY = 4
 # earlier as gate:hook_not_approved (preflight), before push:review_rejected
 # can fire; that hold counts here when the stop records Attio hook_status
 # rejected (rejected_hook_ids). A draft or blank hook does not.
-# Rev 5 (F23, CONTEXT SS3.14): push:per_lead_invalid (a structurally broken
-# approved per-lead email) and push:readback_paused (a per-push read-back
-# mismatch) are listed for Luka too -- he fixes those, never the agent.
-LUKA_HOLDS = ('push:review_rejected', 'push:per_lead_invalid', 'push:readback_paused')
+# Rev 5 (F23.3, CONTEXT SS3.14): push:per_lead_invalid (Luka's edit broke an
+# approved per-lead email's Subject split) and push:readback_paused (a
+# per-push read-back mismatch) are LISTED Luka holds: the gate passes and
+# lists them; he fixes them, never the agent (a fixed per_lead_invalid goes
+# out on `round.py dispatch --rerun`, a paused lead on `unpush --fix
+# --resume`). Both are approved in Attio when they fire (per_lead_hold
+# reaches per_lead_invalid only after hook_status == approved; a read-back
+# pause comes after the push), so approve_drafts.py's read-back counts them
+# in `approved`: the push count is approved minus these.
+LISTED_LUKA_HOLDS = ('push:per_lead_invalid', 'push:readback_paused')
+LUKA_HOLDS = ('push:review_rejected',) + LISTED_LUKA_HOLDS
 _HOOK_REJECTED = re.compile(r"""hook_status is ['"]rejected['"]""")
+# How an earlier applied run's pushes read on a later dry run of the same
+# batch: dispatch._remove_entry drops a pushed person's queue entry, so most
+# come back dispatch:not_in_queue; one whose entry is still queued reads
+# push:already_enrolled.
+PUSHED_BEFORE = ('push:already_enrolled', 'dispatch:not_in_queue')
 # Before approve_drafts --apply, every draft is held one of these two ways.
 APPROVAL_HOLDS = ('push:review_pending', 'gate:hook_not_approved')
 # Review stops that still go out (content: template copy) or go elsewhere
@@ -94,8 +107,13 @@ REVIEW_PASS_THROUGH = ('review:not_personalized',)
 # only in its cross-batch form (sv `_batch` != B): a same-batch stale pick
 # (picked into B but missing from B's own review report) is never expected,
 # and fails the gate instead (CONTEXT: "a same-batch stale pick ... fails
-# the gate").
+# the gate"). For the push count: a magnet repeat is approved in Attio
+# (per_lead_hold checks it after the approved check); a retired-campaign
+# push ("approved or not") and a cross-batch stale pick (stale comes before
+# the approved check) may or may not be, so each widens the expected count
+# by one rather than being guessed.
 EXPECTED_PER_LEAD_HOLDS = ('push:magnet_already_sent', 'push:campaign_retired')
+APPROVED_EXPECTED_HOLDS = ('push:magnet_already_sent',)
 _CROSS_BATCH_STALE = re.compile(r'send_vars _batch is ')
 
 
@@ -275,7 +293,7 @@ def attio_value(record: dict | None, slug: str):
 def reject_rule_breakers(rs: dict, root: str, apply: bool = True, as_of=None) -> dict:
     """Runbook steps 6-7 in code: before Luka approves, every hard-rule hit
     round_report finds (rule_breakers: listing gone or not theirs, listing
-    over 70 days, senior/nonprofit housing, person left the firm) whose
+    past its pair's window, senior/nonprofit housing, person left the firm) whose
     email draft is in his Attio review gets hook_status=rejected. Only that
     field, only draft -> rejected: an approved one (Luka's own click) is
     left and listed, an already rejected one skipped, and nothing else in
@@ -478,18 +496,20 @@ def would_push(rep: dict) -> int:
 
 def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | None,
          before_approval: bool, provider_env: str | None, resumed: bool = False,
-         review_problem: str | None = None, prior_pushed: int = 0) -> dict:
+         review_problem: str | None = None, prior: dict | None = None) -> dict:
     """Every Claude Code gate check that the dry-run report (plus the frozen
     plan, routing and review files) can answer. ok is False when any check
     fails; `manual` lists what only the agent can confirm. `resumed`: a lost
-    run (or an explicit --rerun) already got into dispatch.sh, so people it
+    run already got into dispatch.sh and wrote no report, so people it
     pushed read as push:already_enrolled holds; they count as pushed, not as
     surprises. `review_problem` ('missing' or 'partial', from
     sales_send.review_report): a per-lead batch's own review report is
     incomplete, which fails the gate exactly as approve_drafts.py would
-    refuse it (F23.11). `prior_pushed`: earlier applied dispatch reports for
-    this batch (report.all('dispatch', B)) on a --rerun, added to this dry
-    run's own would-push count (CONTEXT SS3.14)."""
+    refuse it (F23.11). `prior` (prior_runs: report.all('dispatch', B)):
+    who earlier applied runs of this batch pushed and read-back paused, by
+    id. On a rerun (F23.3/F23.9) those pushes read as already_enrolled or
+    not_in_queue holds; each counts once, as pushed, and an earlier paused
+    lead stays a listed Luka hold."""
     checks: list[dict] = []
 
     def add(name: str, ok: bool, detail: str) -> None:
@@ -560,63 +580,87 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
     stops = [x for st in review.get('stages') or [] for x in st.get('stopped') or []]
     unseen = {x.get('id'): x.get('reason') for x in stops if x.get('reason') not in REVIEW_PASS_THROUGH}
     rendered = {r.get('record_id') for r in ((review.get('report') or {}).get('review') or {}).get('renders') or []}
-    surprise, luka, listed, waiting, expected = [], [], [], 0, 0
+    surprise, luka, waiting, expected = [], [], 0, 0
+    listed_luka: list[str] = []       # LISTED_LUKA_HOLDS: approved in Attio, listed for Luka
+    listed: list[str] = []            # EXPECTED_PER_LEAD_HOLDS and cross-batch stale
+    minus_sure = minus_maybe = 0      # listed holds approve_drafts counts in `approved` (surely / maybe)
     holds_full = holds_detailed(rep)
-    enrolled = {pid for pid, r, _ in holds_full if resumed and r == 'push:already_enrolled'}
+    prior_pushed = set((prior or {}).get('pushed') or ())
+    prior_paused = set((prior or {}).get('paused') or ())
+    earlier = {pid for pid, r, _ in holds_full if pid in prior_pushed and r in PUSHED_BEFORE}
+    enrolled = {pid for pid, r, _ in holds_full
+                if resumed and r == 'push:already_enrolled' and pid not in earlier}
     rejected_hooks = rejected_hook_ids(rep)
-    listed_ids: set = set()
+
+    def who(pid: str) -> str:
+        return (picks.get(pid) or {}).get('name') or pid
+
     for pid, reason, detail in holds_full:
-        if pid in unseen:
+        if pid in earlier or pid in enrolled:
+            pass                      # pushed before (an earlier run, or the lost run): counted once, below
+        elif pid in unseen:
             expected += 1
-        elif pid in enrolled:
-            pass
+        elif reason in LISTED_LUKA_HOLDS or (pid in prior_paused and reason in PUSHED_BEFORE):
+            listed_luka.append(f"{who(pid)} {reason if reason in LISTED_LUKA_HOLDS else 'push:readback_paused'}"
+                               + ('' if reason in LISTED_LUKA_HOLDS else ' (an earlier run)'))
+            minus_sure += 1
         elif reason in LUKA_HOLDS or (reason == 'gate:hook_not_approved' and pid in rejected_hooks):
             luka.append(pid)
         elif reason in EXPECTED_PER_LEAD_HOLDS or (reason == 'push:per_lead_stale' and cross_batch_stale(detail)):
-            # Attio may already read this person's hook_status as approved
-            # (sales_send.per_lead_hold checks these after status ==
-            # APPROVED, or without caring about status at all for a stale
-            # pick), so approve_drafts.py's read-back can count them in
-            # `approved` without them ever being pushed this run. Treated
-            # like `enrolled`: not held for the push-count arithmetic,
-            # exactly as an already-enrolled resumed push is.
-            listed.append(f'{pid} {reason}')
-            listed_ids.add(pid)
+            listed.append(f'{who(pid)} {reason}')
+            if reason in APPROVED_EXPECTED_HOLDS:
+                minus_sure += 1
+            else:
+                minus_maybe += 1
         elif before_approval and reason in APPROVAL_HOLDS and pid in rendered:
             waiting += 1
         else:
-            surprise.append(f"{(picks.get(pid) or {}).get('name') or pid} {reason}")
+            surprise.append(f'{who(pid)} {reason}')
     add('no unexpected holds', not surprise,
         (f'unexpected: {"; ".join(surprise)[:600]}' if surprise else 'none unexpected')
         + f' ({expected} held as the review already stopped them, {len(luka)} rejected by Luka'
         + (f', {waiting} drafts awaiting approval' if before_approval else '')
+        + (f', {len(listed_luka)} listed for Luka: {"; ".join(listed_luka)[:300]}' if listed_luka else '')
         + (f', {len(listed)} expected per-lead holds (magnet repeat, retired campaign, a cross-batch stale '
            f'pick): {"; ".join(listed)[:300]}' if listed else '')
+        + (f', {len(earlier)} pushed by an earlier run of this batch' if earlier else '')
         + (f', {len(enrolled)} already pushed by the lost run' if enrolled else '') + ')')
 
     # Everyone on the allowlist is either held (a stage stop, or not in the
-    # queue) or pushed, so the pushes split by channel exactly; the email
-    # side must be the approved drafts plus the content picks.
+    # queue) or pushed (this run, or before it), so the pushes split by
+    # channel exactly; the email side must be the approved drafts, minus the
+    # listed holds approve_drafts.py still counts as approved, plus the
+    # content picks.
     content = sum(1 for x in stops if x.get('reason') == 'review:not_personalized')
     chan = routing.get('person_channel') if isinstance(routing.get('person_channel'), dict) else {}
-    held_ids = {pid for pid, _, _ in holds_full} - enrolled - listed_ids
+    pushed_before = earlier | enrolled
+    held_ids = {pid for pid, _, _ in holds_full} - pushed_before
     is_li = {p: (chan.get(p) or (picks.get(p) or {}).get('channel')) == 'LinkedIn' for p in set(people)}
     email_push = sum(1 for p, li in is_li.items() if not li and p not in held_ids)
     li_push = sum(1 for p, li in is_li.items() if li and p not in held_ids)
     li_total = sum(is_li.values())
-    n = would_push(rep) + len(enrolled) + len(listed_ids) + prior_pushed
+    n = would_push(rep) + len(pushed_before)
     if approved is None:
         add('push count = approved + content picks', False,
             f'would push {n}; the approved count is not readable from approve_drafts.py output')
     else:
-        ok = email_push + prior_pushed == approved + content and email_push + li_push + prior_pushed == n
+        hi = approved - minus_sure + content
+        lo = hi - minus_maybe
+        ok = lo <= email_push <= hi and email_push + li_push == n
         add('push count = approved + content picks', ok,
-            f'would push {n}: email {email_push}' + (f' + {prior_pushed} from earlier runs' if prior_pushed else '')
-            + f' vs approved {approved} + content {content}'
+            f'would push {n}: email {email_push}'
+            + (f' ({len(pushed_before)} of them pushed before this run)' if pushed_before else '')
+            + f' vs approved {approved}' + (f' - {minus_sure} listed holds' if minus_sure else '')
+            + (f' (- up to {minus_maybe} more, approved or not)' if minus_maybe else '')
+            + f' + content {content}'
             + (f', LinkedIn {li_push}' if li_total else '')
-            + ('' if email_push + li_push + prior_pushed == n
-               else f'; the report pushes {n}, not {email_push + li_push + prior_pushed}'))
+            + ('' if email_push + li_push == n else f'; the report pushes {n}, not {email_push + li_push}'))
     manual = [f'{content} content picks go out with this push: if Luka said to hold the content lane, stop']
+    if listed_luka:
+        manual.append(f'{len(listed_luka)} held for Luka, list each in the dispatch message: per_lead_invalid = '
+                      f'his edit broke the Subject line; once he fixes it in Attio and says so, '
+                      f'`round.py dispatch --rerun` sends it. readback_paused = Smartlead holds other text; '
+                      f'`sales_campaigns unpush --fix --resume` on his word, never a rerun')
     if drafts:
         manual.append(f'Draft campaigns: their leads wait until activated, and dispatch never activates. '
                       f'Tell Luka they need his go to activate: {", ".join(drafts)}')
@@ -624,7 +668,7 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
         manual.insert(0, f'{li_push} of {li_total} LinkedIn picks go to the engine: confirm they are the ones '
                          f'linkedin_approve_queue.py queued (the judge passed them)')
     return {'ok': all(c['ok'] for c in checks), 'checks': checks, 'would_push': n, 'manual': manual,
-            'holds': dict(Counter(r for _, r in holds(rep))), 'drafts': drafts}
+            'holds': dict(Counter(r for _, r in holds(rep))), 'drafts': drafts, 'listed_luka': listed_luka}
 
 
 def print_gate(B: str, g: dict, report: str | None) -> None:
@@ -635,26 +679,34 @@ def print_gate(B: str, g: dict, report: str | None) -> None:
         print(f'  [agent] {m}')
 
 
-def prior_pushed_count(root: str, B: str) -> int:
-    """Sum of would_push over every earlier applied dispatch report for B
-    (report.all('dispatch', B)): a --rerun's own dry check only counts what
-    is newly pushable, so an earlier run's pushes must be added back in for
-    the push-count check to balance (CONTEXT SS3.14)."""
-    total = 0
-    for p in report_mod().all('dispatch', B, directory=ingest_runs_dir(root)):
-        total += would_push(readj(root, p, {}) or {})
-    return total
+def prior_runs(root: str, B: str, people: list[str]) -> dict:
+    """Who the earlier applied dispatch runs of B pushed and read-back
+    paused, by person id (report.all('dispatch', B): applied runs only, in
+    `started` order; never a dry check). A run pushed everyone on the
+    allowlist it did not hold; a person it held push:readback_paused was
+    pushed and then paused, so is listed for Luka, never counted as a push.
+    Someone one run pushed stays pushed when a later run reads them as
+    already_enrolled or not_in_queue. Every dispatch of B gates with this
+    (empty before the first run), so an earlier push is counted exactly
+    once (F23.3, F23.9)."""
+    pushed: set[str] = set()
+    paused: set[str] = set()
+    reports = list(report_mod().all('dispatch', B, directory=ingest_runs_dir(root)))
+    for p in reports:
+        held = {pid: r for pid, r, _ in holds_detailed(readj(root, p, {}) or {})}
+        paused |= {pid for pid, r in held.items() if r == 'push:readback_paused'}
+        pushed |= {pid for pid in people if pid not in held}
+    return {'pushed': pushed - paused, 'paused': paused, 'reports': reports}
 
 
 def gate_for(rs: dict, root: str, b: str, *, approved: int | None, before_approval: bool,
-             resumed: bool = False, rerun: bool = False) -> tuple[dict, str | None]:
+             resumed: bool = False) -> tuple[dict, str | None]:
     """DRY_ONLY=1 dispatch.sh for one batch, then the gate on its report.
     In the apply run this is the batch's one dry run: dispatch.sh, called
     right after a passing gate, reuses its report rather than dry-running
-    again (DISPATCH_ONE_DRY_RUN=0: it dry-runs again). `rerun`: the batch
-    was already dispatched once and Luka asked for an explicit re-run
-    (stragglers); the gate runs resumed and adds every earlier applied
-    dispatch report's pushes back into the count (F23.3)."""
+    again (DISPATCH_ONE_DRY_RUN=0: it dry-runs again). The gate always
+    reads the batch's earlier applied dispatch runs (prior_runs): none on a
+    first dispatch; on a --rerun, the people they pushed count once (F23.3)."""
     D, L = rs['plan_date'], rs['label']
     B = f'{L}-{b}'
     s = batch_state(rs, root, b)
@@ -666,13 +718,13 @@ def gate_for(rs: dict, root: str, b: str, *, approved: int | None, before_approv
         return {'ok': False, 'checks': [{'check': 'dry-run report', 'ok': False,
                                          'detail': f'no dry-run report written (exit {code}): {tail(out, 8)}'}],
                 'would_push': None, 'manual': [], 'holds': {}}, None
+    routing = readj(root, fin.get('routing') or f'{RUNS}/{D}-{B}-final-routing.json', {}) or {}
     g = gate(readj(root, path, {}) or {},
              plan=readj(root, fin.get('plan') or f'{RUNS}/{D}-{B}-final-plan.json', {}) or {},
-             routing=readj(root, fin.get('routing') or f'{RUNS}/{D}-{B}-final-routing.json', {}) or {},
-             review=review_report(root, B), approved=approved, before_approval=before_approval,
-             provider_env=batch_mod(root).env().get('SENDING_PROVIDER'), resumed=resumed or rerun,
+             routing=routing, review=review_report(root, B), approved=approved, before_approval=before_approval,
+             provider_env=batch_mod(root).env().get('SENDING_PROVIDER'), resumed=resumed,
              review_problem=review_report_problem(root, B),
-             prior_pushed=prior_pushed_count(root, B) if rerun else 0)
+             prior=prior_runs(root, B, [str(x) for x in routing.get('people') or []]))
     return g, path
 
 
@@ -689,6 +741,12 @@ def wanted(rs: dict, batches: list[str] | None) -> tuple[list[str], list[str]]:
 def already_done(rs: dict, root: str, b: str) -> bool:
     d = (rs.get('dispatch') or {}).get(b) or {}
     return d.get('status') == 'done' and bool(d.get('report')) and os.path.exists(os.path.join(root, d['report']))
+
+
+def dispatched_before(rs: dict, root: str, b: str) -> bool:
+    """Done, or a rerun of it stopped or failed after an earlier applied run
+    (dispatch[b].runs): --rerun may name it again."""
+    return already_done(rs, root, b) or bool(((rs.get('dispatch') or {}).get(b) or {}).get('runs'))
 
 
 def dispatch(rs: dict, save, batches: list[str], apply: bool, approval: str | None, root: str,
@@ -718,7 +776,7 @@ def dispatch(rs: dict, save, batches: list[str], apply: bool, approval: str | No
         print(f'REFUSED: {why}. Dispatch needs Luka\'s approval of round {L}, relayed by Grok Bot.')
         return 1
     todo = [b for b in order if rerun or not already_done(rs, root, b)]
-    if rerun and not any(already_done(rs, root, b) for b in order):
+    if rerun and not any(dispatched_before(rs, root, b) for b in order):
         print('REFUSED: --rerun names no batch that was already dispatched; drop --rerun for a first run')
         return 1
     not_ready = [b for b in todo if not in_review(batch_state(rs, root, b))]
@@ -791,7 +849,7 @@ def dry_run(rs: dict, save, root: str, todo: list[str], rerun: bool = False) -> 
         print(f'== {B} approve (dry): exit {code}\n{tail(out, 6)}')
         approved, pending = parse_approved(out, B) if code == 0 else (None, 0)
         if gate_here:
-            g, path = gate_for(rs, root, b, approved=approved, before_approval=True, rerun=rerun)
+            g, path = gate_for(rs, root, b, approved=approved, before_approval=True)
             print_gate(B, g, path)
             if pending:
                 print(f'  [note] {pending} drafts would be approved; the apply run re-checks the gate after approving')
@@ -820,8 +878,9 @@ def dry_run(rs: dict, save, root: str, todo: list[str], rerun: bool = False) -> 
 def dispatch_one(rs: dict, save, root: str, b: str, rerun: bool = False) -> bool:
     """approve -> gate -> dispatch -> commit for one batch. False stops the round's dispatch.
     `rerun` (F23.3): an explicit re-run of an already-dispatched batch (a
-    straggler Luka fixed); the gate runs resumed and today's push count
-    folds in every earlier applied dispatch report for B."""
+    straggler Luka fixed). The gate counts the people earlier applied runs
+    pushed once, by id (prior_runs), so only the fixed straggler is new;
+    `resumed` stays for a lost run alone."""
     D, L = rs['plan_date'], rs['label']
     B = f'{L}-{b}'
     d = rs['dispatch'].setdefault(b, {})
@@ -852,8 +911,7 @@ def dispatch_one(rs: dict, save, root: str, b: str, rerun: bool = False) -> bool
     d.update(approved=approved, flipped=flipped, approved_at=now())
     # approve_drafts.py --apply wrote <T>-<B>-approved.json: on GitHub before the sheet says Sending
     sync_point(rs, save, root, b, f'{L} (cursor round): {B} drafts approved')
-    g, path = gate_for(rs, root, b, approved=approved, before_approval=False, resumed=bool(d.get('resumed')),
-                       rerun=rerun)
+    g, path = gate_for(rs, root, b, approved=approved, before_approval=False, resumed=bool(d.get('resumed')))
     print_gate(B, g, path)
     d.update(status='gate', gate=g, dry_report=path, at=now())
     sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatch gate')
