@@ -1,0 +1,2 @@
+# Approvals (one quoted line per door that ran, timed before its command)
+D14 · Luka, in the coordinator conversation, 2026-10-27T14:08:50Z (received just before this write): "Accept the 1-hour delay on paused Google leads; change nothing." · unlocks: PROBE-0 line 4 / F14.8 verdict accepted as PASS with the ~59 min Google paused-lead webhook delay; the 4 legacy campaigns (4086413, 4091651, 4091654, 4091659) and their 721 paused leads stay exactly as they are; no command runs.
