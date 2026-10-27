@@ -439,8 +439,8 @@ def _inspect_lead(provider, attio, email: str, ids_by_name: dict[str, str]) -> N
         expected = {k: "" for k in REQUIRED_VARS}
     eq = fields_equal(expected, row.get("custom_fields") or {})
     for key in REQUIRED_VARS:
-        label = "subject equal" if key == "subject_1" else f"{key} equal"
-        print(f"  {label} {eq.get(key, False)}")
+        label = "subject" if key == "subject_1" else key
+        print(f"  {label} {'equal' if eq.get(key, False) else 'differs'}")
 
 
 # ---------------------------------------------------------------- campaigns
@@ -703,13 +703,54 @@ def cmd_render_test(args) -> int:
         mismatched["email_2"] = mismatched.get("email_2", "") + " (forced mismatch)"
         provider.delete_lead(cid, final_addr)
         provider.add_lead(cid, {**payload, "custom_variables": mismatched})
-    actual = _lead_custom_fields(provider, final_addr) or {}
+    # The SAME per-lead read-back dispatch's own `_enroll_and_push` runs
+    # right after every real `add_lead` (CONTEXT.md §3.14 "Per-push
+    # read-back and pause"): `sales_send.readback_lead`, lazy import
+    # (W4's module, not always on this worktree's path), so
+    # `--force-mismatch` proves the live pause path rather than a
+    # render-test-only stand-in of it. Where `sales_send` isn't
+    # importable yet (this worktree, standalone), falls back to the
+    # local `fields_equal` comparison this command always ran before.
+    try:
+        from . import sales_send  # type: ignore
+        rb = sales_send.readback_lead(provider, final_addr, expected)
+        rb_ok, rb_field = rb["ok"], rb["field"]
+        rb_fields_equal, rb_keys, rb_underscore = rb["fields"], rb["keys"], tuple(rb["underscore_keys"])
+    except (ImportError, AttributeError):
+        actual = _lead_custom_fields(provider, final_addr) or {}
+        rb_keys, rb_underscore = _row_keys(actual)
+        rb_fields_equal = fields_equal(expected, actual)
+        rb_ok = (rb_keys == len(REQUIRED_VARS) and not rb_underscore
+                and all(rb_fields_equal.values()))
+        rb_field = next((k for k, v in rb_fields_equal.items() if not v), None)
+    # `paused_field` stays None here: a read-back MISMATCH prints the
+    # ordinary "<field> differs" line (format_readback_line already names
+    # it from `fields_equal`/`key_count`/`underscore_keys`); `paused_field`
+    # is reserved for a row this module could not even find a lead for
+    # (the `_readback_batch` "not_found" case). The pause ITSELF (the
+    # per-push action below) is reported on its own lines.
     row = ReadbackRow(email=final_addr, campaign=campaign_name, paused_field=None,
-                      fields_equal=fields_equal(expected, actual), luka_edit=False)
+                      fields_equal=rb_fields_equal, luka_edit=False,
+                      key_count=rb_keys, underscore_keys=rb_underscore)
     print(format_readback_line(row))
     from .attio import Attio
     title = Attio.value(person, "job_title") or "" if person else ""
     level = Attio.value(person, "target_level") or "" if person else ""
+    enrollment_outcome = "Active"
+    if not rb_ok:
+        # Mismatch: the real per-push pause path (CONTEXT.md §3.14),
+        # fenced to the 4 magnet names and `dev-e2e/` names, which is
+        # exactly where render-test always pushes. A failed pause call
+        # prints a line starting `!!!` and never activates or claims the
+        # lead is a clean push.
+        paused_ok = provider.pause_lead(cid, final_addr)
+        print(f"PER-LEAD paused {1 if paused_ok else 0}")
+        print(f"{final_addr}: status {'PAUSED' if paused_ok else 'PAUSE FAILED'}")
+        if not paused_ok:
+            print(f"!!! {final_addr}: pause_lead did not confirm after a read-back mismatch",
+                  file=sys.stderr)
+            return 2
+        enrollment_outcome = "Paused"
     overlay_entry = {
         "email": final_addr, "first_name": payload["first_name"], "last_name": payload["last_name"],
         "title": title, "level": level, "company": company, "send_vars": send_vars,
@@ -722,13 +763,15 @@ def cmd_render_test(args) -> int:
         # truth to repair from.
         "review_email": review_email_text,
         "enrollment": {"campaign_name": campaign_name, "smartlead_campaign_id": cid,
-                      "lane": "sales", "outcome": "Active",
+                      "lane": "sales", "outcome": enrollment_outcome,
                       "hook_id": send_vars.get("_hook_id"), "magnet_id": send_vars.get("_magnet_id"),
                       "config_version": send_vars.get("_config_version")},
     }
     write_dev_overlay_entry(overlay_entry)
     print(f"render-test: wrote the dev overlay entry for {final_addr}")
-    if _render_test_should_activate(campaign_name, args.no_activate):
+    if enrollment_outcome == "Paused":
+        print(f"{campaign_name}: left read-back-paused")
+    elif _render_test_should_activate(campaign_name, args.no_activate):
         _activate_one(provider, cid, apply=True)
     else:
         print(f"{campaign_name}: left as is (--no-activate or unpush-check)")
@@ -870,6 +913,26 @@ class ReadbackRow:
     paused_field: str | None
     fields_equal: dict[str, bool]
     luka_edit: bool
+    # The lead's ACTUAL custom-field key count and any `_`-prefixed keys
+    # among them, read off the real Smartlead lead (never assumed).
+    # Defaults match a clean push (exactly the 4 required keys, no `_`
+    # keys) so every existing call site that doesn't pass these stays
+    # correct; a caller that CAN see a stray key (readback, render-test,
+    # inspect --lead) passes the real count so a lead holding e.g.
+    # `_hook_id`/`_magnet_id` plus an extra key is never reported equal.
+    key_count: int = len(REQUIRED_VARS)
+    underscore_keys: tuple[str, ...] = ()
+
+    @property
+    def row_all_equal(self) -> bool:
+        """CONTEXT.md §3.11/§3.14: "Exactly 4 custom keys … no `_` keys"
+        AND every required field equal — not just the 4 required fields
+        on their own, which is all `fields_equal` ever checked. A lead
+        holding `_hook_id`/`_magnet_id` plus an extra key fails here even
+        when its 4 required fields read back equal."""
+        return (not self.paused_field and self.key_count == len(REQUIRED_VARS)
+                and not self.underscore_keys
+                and all(self.fields_equal.get(k, False) for k in REQUIRED_VARS))
 
 
 def fields_equal(expected: dict, actual_custom_fields: dict) -> dict[str, bool]:
@@ -884,14 +947,41 @@ def fields_equal(expected: dict, actual_custom_fields: dict) -> dict[str, bool]:
     return out
 
 
+_READBACK_LABELS = {"subject_1": "subject", "email_1": "email_1",
+                    "email_2": "email_2", "email_3": "email_3"}
+
+
+def _row_keys(actual_custom_fields: dict) -> tuple[int, tuple[str, ...]]:
+    """`(key_count, underscore_keys)` off a lead's REAL `custom_fields`
+    dict, for `ReadbackRow`'s key check (CONTEXT.md §3.11 "Exactly 4
+    custom keys … no `_` keys")."""
+    keys = list((actual_custom_fields or {}).keys())
+    return len(keys), tuple(sorted(k for k in keys if str(k).startswith("_")))
+
+
 def format_readback_line(row: ReadbackRow) -> str:
+    """CONTEXT.md §3.14 "readback": criteria grep the frozen substring
+    `keys 4 · subject equal · email_1 equal · email_2 equal · email_3
+    equal · _keys none` byte for byte, so that exact line prints ONLY
+    when the row really is all-equal (`row.row_all_equal`); any other
+    case names which field(s) differ and the real key count/`_` keys
+    instead of silently repeating the frozen text with the wrong label
+    style (the old bug printed Python's `True`/`False` here, which never
+    matches the grepped substring either way)."""
     if row.paused_field:
         return f"{row.email} · {row.campaign} · paused · {row.paused_field}"
-    parts = [f"{row.email}", row.campaign, "keys 4"]
+    if row.row_all_equal:
+        parts = [row.email, row.campaign, "keys 4"]
+        for key in REQUIRED_VARS:
+            parts.append(f"{_READBACK_LABELS[key]} equal")
+        parts.append("_keys none")
+        parts.append(f"luka_edit: {'yes' if row.luka_edit else 'no'}")
+        return " · ".join(parts)
+    parts = [row.email, row.campaign, f"keys {row.key_count}"]
     for key in REQUIRED_VARS:
-        label = "subject equal" if key == "subject_1" else f"{key} equal"
-        parts.append(f"{label} {row.fields_equal.get(key, False)}")
-    parts.append("_keys none")
+        ok = row.fields_equal.get(key, False)
+        parts.append(f"{_READBACK_LABELS[key]} {'equal' if ok else 'differs'}")
+    parts.append(f"_keys {','.join(row.underscore_keys)}" if row.underscore_keys else "_keys none")
     parts.append(f"luka_edit: {'yes' if row.luka_edit else 'no'}")
     return " · ".join(parts)
 
@@ -899,14 +989,18 @@ def format_readback_line(row: ReadbackRow) -> str:
 def readback_all_equal(rows: list[ReadbackRow], *, not_pushed: int, unpushed: int,
                        enrolled_not_in_smartlead: int, in_smartlead_not_in_report: int) -> bool:
     """CONTEXT.md §3.14's definition, verbatim: at least one lead line,
-    every line equal (no paused field and every required var equal), and
-    the last three counts 0. `not_pushed` deliberately does not gate this
-    a rejected/held pick is expected and reported separately."""
+    every line equal (no paused field, exactly 4 keys, no `_` keys, and
+    every required var equal), and the LAST THREE counts (paused,
+    enrolled-not-in-Smartlead, in-Smartlead-not-in-report) 0. `not_pushed`
+    AND `unpushed` are both information only (prd-full: "not pushed and
+    unpushed are information only") — a rejected/held pick or a lead
+    someone has since unpushed is expected and reported separately, never
+    a reason to block `activate` forever."""
     if not rows:
         return False
-    if unpushed or enrolled_not_in_smartlead or in_smartlead_not_in_report:
+    if enrolled_not_in_smartlead or in_smartlead_not_in_report:
         return False
-    return all(not r.paused_field and all(r.fields_equal.values()) for r in rows)
+    return all(r.row_all_equal for r in rows)
 
 
 def _runs_dir() -> str:
@@ -1041,9 +1135,11 @@ def _readback_one_email(args) -> int:
     except ValueError:
         expected = {k: (send_vars.get(k) or "") for k in REQUIRED_VARS}
     actual = _lead_custom_fields(provider, args.email)
+    key_count, underscore_keys = _row_keys(actual or {})
     row = ReadbackRow(email=args.email, campaign=campaign_name, paused_field=None,
                       fields_equal=fields_equal(expected, actual or {}),
-                      luka_edit=detect_luka_edit(review_email_text, send_vars))
+                      luka_edit=detect_luka_edit(review_email_text, send_vars),
+                      key_count=key_count, underscore_keys=underscore_keys)
     print(format_readback_line(row))
     return 0
 
@@ -1056,15 +1152,19 @@ def _lead_custom_fields(provider, email: str) -> dict | None:
 
 
 def _readback_batch(args) -> int:
+    from .attio import Attio
     attio = _attio_client(apply=False)
     sends = per_lead_sends_for_batch(args.batch)
     provider = _provider(args.env, apply=False)
     rows: list[ReadbackRow] = []
+    lines: list[str] = []
     paused = 0
+    unpushed = 0
     for send in sends:
         email = send.get("email", "")
         campaign = send.get("campaign", "")
-        send_vars, review_email_text = _attio_send_vars_and_review(attio, send.get("record_id"))
+        record_id = send.get("record_id")
+        send_vars, review_email_text = _attio_send_vars_and_review(attio, record_id)
         try:
             expected = per_lead_vars(review_email_text, send_vars)
         except ValueError:
@@ -1076,23 +1176,43 @@ def _readback_batch(args) -> int:
                        "email_2": "", "email_3": ""}
         actual = _lead_custom_fields(provider, email) if email else None
         if actual is None:
-            rows.append(ReadbackRow(email=email, campaign=campaign, paused_field="not_found",
-                                    fields_equal={}, luka_edit=False))
-            paused += 1
+            # Not on Smartlead any more: either someone `unpush`ed this
+            # lead (Attio enrollment outcome -> Never sent; F15.15 case 1
+            # says this is information only, never a block on `activate`)
+            # or it's genuinely missing some other way (a real paused/
+            # not_found row, which DOES block). Told apart by the
+            # enrollment's own outcome, read live, never guessed from the
+            # mere absence of a Smartlead lead.
+            cid = send.get("campaign_id")
+            enrollment = _find_enrollment(attio, record_id, cid) if record_id and cid else None
+            outcome = Attio.value(enrollment, "outcome") if enrollment else None
+            if outcome == account_state.NEVER_SENT_OUTCOME:
+                unpushed += 1
+                lines.append(f"{email} · {campaign} · unpushed (Never sent)")
+            else:
+                rows.append(ReadbackRow(email=email, campaign=campaign, paused_field="not_found",
+                                        fields_equal={}, luka_edit=False))
+                paused += 1
+                lines.append(format_readback_line(rows[-1]))
             continue
+        key_count, underscore_keys = _row_keys(actual)
         rows.append(ReadbackRow(email=email, campaign=campaign, paused_field=None,
                                 fields_equal=fields_equal(expected, actual),
-                                luka_edit=detect_luka_edit(review_email_text, send_vars)))
-    for row in rows:
-        print(format_readback_line(row))
-    all_equal = readback_all_equal(rows, not_pushed=0, unpushed=0,
+                                luka_edit=detect_luka_edit(review_email_text, send_vars),
+                                key_count=key_count, underscore_keys=underscore_keys))
+        lines.append(format_readback_line(rows[-1]))
+    for line in lines:
+        print(line)
+    all_equal = readback_all_equal(rows, not_pushed=0, unpushed=unpushed,
                                    enrolled_not_in_smartlead=0, in_smartlead_not_in_report=0)
-    # The 5 trailing counts' real cross-checks (not_pushed/unpushed/
-    # enrolled_not_in_smartlead/in_smartlead_not_in_report) need Attio-wide
-    # enumeration and W4's report.all, both wave 2 work (CONTEXT.md §7.2);
-    # `paused` is the one this module can already compute on its own.
+    # `not_pushed`/`enrolled_not_in_smartlead`/`in_smartlead_not_in_report`
+    # need Attio-wide enumeration and W4's report.all, both wave 2 work
+    # (CONTEXT.md §7.2), so they stay hard-coded 0 for now; `unpushed` and
+    # `paused` this module can already compute live off the enrollment's
+    # own outcome (F15.15 case 1: unpushed is information only and never
+    # blocks `activate`; readback_all_equal already treats it that way).
     print(f"not pushed (rejected or held): 0")
-    print(f"unpushed (Never sent): 0")
+    print(f"unpushed (Never sent): {unpushed}")
     print(f"paused: {paused}")
     print(f"enrolled, not in Smartlead: 0")
     print(f"in Smartlead, not in any report: 0")
@@ -1139,11 +1259,14 @@ def cmd_unpush(args) -> int:
 
 
 def _unpush_one_dev(args, email: str, provider) -> bool:
-    """The `--email E --env dev` form: reads the dev overlay entry
-    `render-test --apply` wrote instead of querying Attio (there is no
-    Attio person for an e2e seed, and so no enrollment row either), then
-    runs the same "no SENT row" live check and delete/fix shape
-    `_unpush_one` runs for a real lead. `True` unless this hit a
+    """The `--email E --env dev` form (and the `--lead <e2e seed> --env
+    dev` fallback `_unpush_one` hands off here, F15.11/F15.9): reads the
+    dev overlay entry `render-test --apply` wrote instead of querying
+    Attio (there is no Attio person for an e2e seed, and so no
+    enrollment row either), then runs the SAME "no SENT row" live check,
+    delete/fix shape and `--fix --resume` resume path `_unpush_one` runs
+    for a real lead, against the overlay's own `enrollment` dict in
+    place of an Attio enrollment row. `True` unless this hit a
     `REFUSED:` line."""
     entry = read_dev_overlay_entry(email)
     if entry is None:
@@ -1155,18 +1278,48 @@ def _unpush_one_dev(args, email: str, provider) -> bool:
     if not cid:
         print(f"{email} · {campaign_name or '(no campaign)'} · not a magnet campaign, skipped")
         return True
+    if not campaign_name.startswith("dev-e2e/"):
+        # Verifier LOW: nothing else fenced this form to the dev-e2e/
+        # names `_campaign_ids('dev')` ever hands out; the overlay entry
+        # is trusted data this module itself wrote, but it should never
+        # be able to point `unpush --email --env dev` at a name outside
+        # the dev-e2e/ namespace.
+        print(f"REFUSED: {campaign_name} is not a dev-e2e/ campaign; this form only "
+              f"touches dev-e2e/ campaigns", file=sys.stderr)
+        return False
+    outcome = enr.get("outcome")
+    resuming_paused = args.fix and args.resume and outcome == "Paused"
+    if args.fix and not args.resume and outcome == "Paused":
+        print(f"REFUSED: {email} is read-back-paused (outcome 'Paused'); --fix alone "
+              f"would re-add it live on Smartlead while the overlay still reads Paused. "
+              f"Pass --fix --resume.", file=sys.stderr)
+        return False
     c = provider.campaign(cid)
-    if bool(c) and c.status == "active" and not args.active_ok:
-        print(f"REFUSED: {campaign_name} is ACTIVE; pass --active-ok", file=sys.stderr)
+    is_active = bool(c) and c.status == "active"
+    if is_active and not args.active_ok and not resuming_paused:
+        print(f"REFUSED: {campaign_name} is ACTIVE; pass --active-ok (or --fix --resume "
+              f"on a read-back-paused lead)", file=sys.stderr)
+        return False
+    if args.fix and args.resume and not resuming_paused:
+        print(f"REFUSED: {email} is not read-back-paused (outcome {outcome!r}); "
+              f"--fix --resume only resumes a lead push:readback_paused left Paused",
+              file=sys.stderr)
         return False
     lead_id = provider._resolve_lead_id(email)
-    if _refuse_if_already_sent(email, campaign_name, outcome=enr.get("outcome"),
+    # Unconditional, same as `_unpush_one` (CONTEXT.md §3.14 "unpush": the
+    # 2026-10-26 ruling only accepts the small send window a lead can
+    # have slipped through before a pause was noticed; it never exempts
+    # `--fix --resume` from the check).
+    if _refuse_if_already_sent(email, campaign_name, outcome=outcome,
                                provider=provider, cid=cid, lead_id=lead_id):
         return False
     if not args.fix:
-        print(f"{'would delete' if not args.apply else 'deleting'} {email} from {campaign_name}")
+        print(f"{'would delete' if not args.apply else 'deleting (removed)'} {email} from "
+              f"{campaign_name}; overlay enrollment -> Never sent")
         if args.apply:
             provider.delete_lead(cid, email)
+            write_dev_overlay_entry({**entry, "enrollment":
+                                     {**enr, "outcome": account_state.NEVER_SENT_OUTCOME}})
         return True
     send_vars = entry.get("send_vars") or {}
     review_email = entry.get("review_email", "")
@@ -1176,7 +1329,7 @@ def _unpush_one_dev(args, email: str, provider) -> bool:
         print(f"{email} · REFUSED: {e}", file=sys.stderr)
         return False
     print(f"{'would rewrite' if not args.apply else 'rewriting'} the 4 fields for {email} "
-          f"on {campaign_name}")
+          f"on {campaign_name}" + (" and resume" if args.resume else ""))
     if not args.apply:
         return True
     provider.delete_lead(cid, email)
@@ -1189,7 +1342,10 @@ def _unpush_one_dev(args, email: str, provider) -> bool:
         print(f"{email} · REFUSED: read-back after --fix still mismatched: "
               f"{[k for k, v in eq.items() if not v]}", file=sys.stderr)
         return False
-    print(f"{email} · fixed and read back equal")
+    if args.resume:
+        provider.resume_lead(cid, email)
+        write_dev_overlay_entry({**entry, "enrollment": {**enr, "outcome": "Active"}})
+    print(f"{email} · fixed and read back equal" + (" · resumed" if args.resume else ""))
     return True
 
 
@@ -1223,12 +1379,12 @@ def _message_history(provider, cid: str, lead_id: str) -> list[dict]:
     endpoint dev_relay.py and inbox_check.py already read for their own
     reply-matching (never a page of the lead's custom fields). Returns
     `[]` on any shape Smartlead might send back for "nothing sent yet",
-    and on any request error: a read failure here must never turn into a
-    false "safe to touch"."""
-    try:
-        resp = provider._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history")
-    except Exception:
-        return []
+    but RAISES on a request error (`SmartleadError` after retries, a
+    network error, …): a read failure here must never turn into a false
+    "safe to touch" by quietly reporting an empty, assumed-clean history.
+    `_refuse_if_already_sent` is the one caller and converts this into a
+    REFUSAL, never a crash of the whole batch."""
+    resp = provider._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history")
     rows = resp.get("history") if isinstance(resp, dict) else resp
     return [r for r in rows or [] if isinstance(r, dict)]
 
@@ -1258,8 +1414,24 @@ def _refuse_if_already_sent(email: str, campaign_name: str, *, outcome, provider
     (`SmartleadProvider.delete_lead`'s own docstring), which restarts the
     sequence exactly as a bare unpush would, so a lead that already sent
     is no safer to "fix" than to pull. Prints the refusal and returns
-    True (caller returns False) when either signal fires."""
-    if outcome in _IMPLIES_SENT_OUTCOMES or _has_sent_row(provider, cid, lead_id):
+    True (caller returns False) when either signal fires. A read failure
+    on the live message-history call is a THIRD signal that refuses,
+    never a false "safe to touch" (`_message_history`'s own docstring):
+    this is the one place that error can surface, since every other
+    caller only reaches Smartlead through this function."""
+    if outcome in _IMPLIES_SENT_OUTCOMES:
+        print(f"REFUSED: {email} · {campaign_name} · a message has already sent "
+              f"(outcome {outcome!r}); unpush only touches leads with no SENT row",
+              file=sys.stderr)
+        return True
+    try:
+        sent = _has_sent_row(provider, cid, lead_id)
+    except Exception as e:
+        print(f"REFUSED: {email} · {campaign_name} · could not read Smartlead's "
+              f"message history ({e}); unpush refuses rather than risk a false "
+              f"safe-to-touch", file=sys.stderr)
+        return True
+    if sent:
         print(f"REFUSED: {email} · {campaign_name} · a message has already sent "
               f"(outcome {outcome!r}); unpush only touches leads with no SENT row",
               file=sys.stderr)
@@ -1275,6 +1447,15 @@ def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) 
     from .attio import Attio
     people = attio.query("people", filter={"email_addresses": email})
     if not people:
+        env = getattr(args, "env", "prod") or "prod"
+        if env == "dev" and canary.is_e2e(email):
+            # F15.11/F15.9: the PRD's `unpush --env dev --lead <e2e seed>
+            # --fix --resume --apply` form. An e2e seed is never an Attio
+            # person (render-test refuses any address that is one), so
+            # `--lead`/`--batch` can never resolve one through Attio —
+            # fall back to the SAME dev-overlay path `--email --env dev`
+            # uses, rather than a no-op "not an Attio person, skipped".
+            return _unpush_one_dev(args, email, provider)
         print(f"{email} · not an Attio person, skipped")
         return True
     person = people[0]
@@ -1306,14 +1487,18 @@ def _unpush_one(args, email: str, provider, attio, ids_by_name: dict[str, str]) 
               f"Pass --fix --resume.", file=sys.stderr)
         return False
     # The "only leads with no SENT row" rule (CONTEXT.md §3.14 "unpush")
-    # applies whether or not `--fix` was passed: `--fix` is still a
-    # delete-then-re-add (`SmartleadProvider.delete_lead`'s own
-    # docstring), which restarts the sequence exactly as a bare unpush
-    # would. A read-back-paused lead (`resuming_paused`) is exempt: it
-    # was paused BEFORE its own send went out, so it can never have a
-    # SENT row, and the live check below would agree anyway; skipping it
-    # just saves the call.
-    if not resuming_paused and _refuse_if_already_sent(
+    # applies UNCONDITIONALLY, `--fix --resume` on a read-back-paused
+    # lead included: `--fix` is still a delete-then-re-add
+    # (`SmartleadProvider.delete_lead`'s own docstring), which restarts
+    # the sequence exactly as a bare unpush would. "Paused" is a
+    # pre-existing schema outcome any writer (Luka included) can set, not
+    # proof the pause came from our own read-back-paused path, and the
+    # 2026-10-26 ruling ("the small send window is accepted") only
+    # accepts the window where step 1 already sent before the pause was
+    # noticed, never a silent skip of the check. `resuming_paused` never
+    # bypasses this; it only ever bypasses the ACTIVE-campaign refusal
+    # below.
+    if _refuse_if_already_sent(
             email, campaign_name, outcome=outcome, provider=provider, cid=cid, lead_id=lead_id):
         return False
     if is_active and not args.active_ok and not resuming_paused:
@@ -1772,6 +1957,14 @@ class _FakeProvider:
 
     def resume_lead(self, cid, email):
         self.calls.append(("resume", cid, email))
+        if email in self._leads:
+            self._leads[email]["status"] = "INPROGRESS"
+        return True
+
+    def pause_lead(self, cid, email):
+        self.calls.append(("pause", cid, email))
+        if email in self._leads:
+            self._leads[email]["status"] = "PAUSED"
         return True
 
     def activate(self, cid):
@@ -2085,8 +2278,9 @@ def selftest() -> list[str]:
           "INPROGRESS word and never the campaign's own status",
           "ACTIVE" in out and "INPROGRESS" not in out and "DRAFT" not in out,
           True)
-    check("_inspect_lead: prints all 4 field-equal lines, all True for a clean push",
-          (out.count("equal True"), out.count("equal False")), (4, 0))
+    check("_inspect_lead: prints all 4 field-equal lines, all equal for a clean push "
+          "(named 'equal'/'differs', never Python's True/False)",
+          (out.count(" equal"), out.count(" differs")), (4, 0))
     buf2 = io.StringIO()
     with _ctx.redirect_stdout(buf2):
         _inspect_lead(lead_provider, lead_attio, "nobody@x.com", lead_ids_by_name)
@@ -2163,10 +2357,10 @@ def selftest() -> list[str]:
 
     rc, out, fp, overlay_calls = _rt_run(approved_person)
     check("render-test --apply: an approved per-lead person pushes clean, "
-          "all 4 fields read back equal",
-          (rc, "subject equal True" in out, "email_1 equal True" in out,
-           "email_2 equal True" in out, "email_3 equal True" in out),
-          (0, True, True, True, True))
+          "the frozen all-equal line byte for byte (CONTEXT.md §3.14 'readback')",
+          (rc, "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 equal "
+               "· _keys none" in out),
+          (0, True))
     check("render-test --apply: writes exactly one dev overlay entry, by email, "
           "with the enrollment's hook_id/magnet_id/config_version",
           (len(overlay_calls), overlay_calls[0]["email"], overlay_calls[0]["enrollment"]["hook_id"],
@@ -2204,17 +2398,28 @@ def selftest() -> list[str]:
            "use a +e2e-d1-… seed" in out_attio),
           (2, True))
 
-    rc_fm, out_fm, fp_fm, _ = _rt_run(approved_person, force_mismatch=True,
-                                      campaign="readback-check")
+    rc_fm, out_fm, fp_fm, overlay_calls_fm = _rt_run(approved_person, force_mismatch=True,
+                                                     campaign="readback-check")
     check("render-test --force-mismatch: the push itself still lands the CORRECT "
           "email_1 (only email_2 is corrupted, and only AFTER the push)",
           fp_fm._leads["bob+e2e-d1-001@naironapp.com"]["custom_fields"].get("email_1"),
           html_field(approved_review.split("\n\n", 1)[1]))
     check("render-test --force-mismatch: the printed read-back line catches exactly "
-          "the corrupted field (email_2), with the others still equal",
-          ("email_2 equal False" in out_fm, "subject equal True" in out_fm,
-           "email_1 equal True" in out_fm, "email_3 equal True" in out_fm),
-          (True, True, True, True))
+          "the corrupted field (email_2 'differs'), the others still 'equal' (never "
+          "Python's True/False, and never the frozen all-equal line)",
+          ("email_2 differs" in out_fm, "subject equal" in out_fm,
+           "email_1 equal" in out_fm, "email_3 equal" in out_fm,
+           "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 equal "
+           "· _keys none" in out_fm),
+          (True, True, True, True, False))
+    check("render-test --force-mismatch: proves the live per-push pause path "
+          "(CONTEXT.md §3.14 'Per-push read-back and pause'): PER-LEAD paused 1, "
+          "the lead's own status PAUSED, and the overlay enrollment outcome set Paused",
+          (rc_fm, "PER-LEAD paused 1" in out_fm,
+           "bob+e2e-d1-001@naironapp.com: status PAUSED" in out_fm,
+           fp_fm._leads["bob+e2e-d1-001@naironapp.com"]["status"],
+           overlay_calls_fm[0]["enrollment"]["outcome"]),
+          (0, True, True, "PAUSED", "Paused"))
 
     rc_na, out_na, fp_na, _ = _rt_run(approved_person, no_activate=True)
     check("render-test --no-activate: pushes and reads back, but leaves the "
@@ -2237,10 +2442,12 @@ def selftest() -> list[str]:
     row = ReadbackRow(email="bob@acmepm.com", campaign="sales/Leasing/L4/C-suite/11-250/magnet",
                       paused_field=None, fields_equal=eq, luka_edit=False)
     rline = format_readback_line(row)
-    check("format_readback_line: one 'equal' token per required var, luka_edit no",
-          all(tok in rline for tok in ("subject equal True", "email_1 equal True", "email_2 equal True",
-                                      "email_3 equal True", "luka_edit: no")),
-          True)
+    check("format_readback_line: the frozen all-equal line, byte for byte "
+          "(CONTEXT.md §3.14 'readback': criteria grep this exact substring)",
+          rline,
+          "bob@acmepm.com · sales/Leasing/L4/C-suite/11-250/magnet · keys 4 · "
+          "subject equal · email_1 equal · email_2 equal · email_3 equal · "
+          "_keys none · luka_edit: no")
     check("readback_all_equal: one clean row, zero bad counts -> True",
           readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
                              in_smartlead_not_in_report=0),
@@ -2258,6 +2465,13 @@ def selftest() -> list[str]:
           readback_all_equal([bad_row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
                              in_smartlead_not_in_report=0),
           False)
+    check("format_readback_line: a mismatch names the differing field ('email_2 differs'), "
+          "never Python's True/False, and never the frozen all-equal line",
+          ("email_2 differs" in format_readback_line(bad_row),
+           "email_2 equal True" not in format_readback_line(bad_row),
+           "subject equal · email_1 equal · email_2 equal · email_3 equal · _keys none"
+           in format_readback_line(bad_row)),
+          (True, True, False))
     paused_row = ReadbackRow(email="x@y.com", campaign="z", paused_field="email_2",
                              fields_equal={}, luka_edit=False)
     check("format_readback_line: a paused row prints 'paused · <field>', never the 4 equal tokens",
@@ -2266,9 +2480,42 @@ def selftest() -> list[str]:
           readback_all_equal([paused_row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
                              in_smartlead_not_in_report=0),
           False)
-    check("readback_all_equal: a nonzero 'unpushed' count -> False even with clean rows",
+    # F15.15 case 1 (verifier MEDIUM): `unpushed` is information only, per
+    # prd-full ("not pushed and unpushed are information only") — the
+    # OPPOSITE of the old pinned rule here. A nonzero `unpushed` must
+    # never block `activate` on its own.
+    check("readback_all_equal: a nonzero 'unpushed' count does NOT block all-equal "
+          "(F15.15 case 1: unpushed is information only, never a gate)",
           readback_all_equal([row], not_pushed=0, unpushed=1, enrolled_not_in_smartlead=0,
                              in_smartlead_not_in_report=0),
+          True)
+    check("readback_all_equal: enrolled_not_in_smartlead/in_smartlead_not_in_report "
+          "still gate, unlike unpushed",
+          (readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=1,
+                              in_smartlead_not_in_report=0),
+           readback_all_equal([row], not_pushed=0, unpushed=0, enrolled_not_in_smartlead=0,
+                              in_smartlead_not_in_report=1)),
+          (False, False))
+    # verifier MEDIUM: "keys 4" and "_keys none" were hard-coded and never
+    # checked. A lead holding exactly the 4 required fields equal, but
+    # with a stray extra key (an underscore key included), must NOT read
+    # as all-equal: the frozen line's own claims ("keys 4", "_keys none")
+    # would otherwise be printed false.
+    extra_key_row = ReadbackRow(email="bob@acmepm.com", campaign="x", paused_field=None,
+                                fields_equal=eq, luka_edit=False,
+                                key_count=5, underscore_keys=("_hook_id",))
+    check("ReadbackRow.row_all_equal: a stray extra ('_hook_id') key fails even "
+          "though all 4 required fields read back equal",
+          extra_key_row.row_all_equal, False)
+    check("format_readback_line: the stray-key row names the real count and the "
+          "underscore key, never the frozen 'keys 4 · … · _keys none' line",
+          (("keys 5" in format_readback_line(extra_key_row)),
+           ("_keys _hook_id" in format_readback_line(extra_key_row))),
+          (True, True))
+    check("readback_all_equal: a stray-key row -> False even though every required "
+          "field is equal",
+          readback_all_equal([extra_key_row], not_pushed=0, unpushed=0,
+                             enrolled_not_in_smartlead=0, in_smartlead_not_in_report=0),
           False)
 
     # ---- detect_luka_edit (pure)
@@ -2320,11 +2567,12 @@ def selftest() -> list[str]:
             out_rb = buf.getvalue()
             check("_readback_batch: a correctly pushed lead reads all 4 fields equal "
                   "(the old bug forced email_1/2/3 to False, since the report's own "
-                  "per_lead.sends shape has no body fields at all)",
-                  (rc_rb, "email_1 equal True" in out_rb, "email_2 equal True" in out_rb,
-                   "email_3 equal True" in out_rb,
+                  "per_lead.sends shape has no body fields at all), the frozen line",
+                  (rc_rb,
+                   "keys 4 · subject equal · email_1 equal · email_2 equal · email_3 "
+                   "equal · _keys none" in out_rb,
                    "all equal" in out_rb and "NOT all equal" not in out_rb),
-                  (0, True, True, True, True))
+                  (0, True, True))
 
             rb_person2 = _fixture_person(
                 "p9", "carol@acmepm.com",
@@ -2336,6 +2584,58 @@ def selftest() -> list[str]:
             check("_readback_batch: luka_edit: yes when the stored review_email no longer "
                   "matches send_vars's own render",
                   "luka_edit: yes" in buf2.getvalue(), True)
+        finally:
+            globals()["_runs_dir"] = real_runs_dir
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client4, real_provider4
+
+    # ---- verifier repro R10: an unpushed lead (Attio enrollment outcome
+    # -> Never sent) must read as "unpushed (Never sent): 1", never a
+    # false "paused · not_found", and must NOT block "all equal" (F15.15
+    # case 1; the OLD bug printed "unpushed (Never sent): 0 · paused: 1 ·
+    # NOT all equal").
+    with _tf.TemporaryDirectory() as tmp_runs3:
+        up_report = {"applied": True, "batch": "b2", "started": "2026-10-27T00:00:00",
+                    "report": {"per_lead": {"sends": [
+                        {"record_id": "p9", "email": "carol@acmepm.com",
+                         "campaign_id": "9000001",
+                         "campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                         "hook_id": "H1", "magnet_id": "24", "config_version": "v1",
+                         "subject_1": "leasing at Atrium"},
+                        {"record_id": "p11", "email": "dave@acmepm.com",
+                         "campaign_id": "9000001",
+                         "campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                         "hook_id": "H1", "magnet_id": "24", "config_version": "v1",
+                         "subject_1": "leasing at Atrium"}]}}}
+        with open(os.path.join(tmp_runs3, "2026-10-27-b2-dispatch.json"), "w") as f:
+            json.dump(up_report, f)
+        up_person = _fixture_person("p9", "carol@acmepm.com", send_vars=rb_sv, review_email=rb_review)
+        up_person2 = _fixture_person("p11", "dave@acmepm.com", send_vars=rb_sv, review_email=rb_review)
+        up_enrollment = _fixture_enrollment("enr-dave", "p11", smartlead_campaign_id="9000001",
+                                            outcome=account_state.NEVER_SENT_OUTCOME)
+        up_provider = _FakeProvider()
+        up_provider.add_lead("9000001", {"email": "carol@acmepm.com", "custom_variables": {
+            "subject_1": rb_sv["subject_1"], "email_1": rb_sv["email_1"],
+            "email_2": rb_sv["email_2"], "email_3": rb_sv["email_3"]}})
+        # dave is NOT added: `unpush` (no --fix) already deleted him.
+        up_attio = _FakeAttio(people=[up_person, up_person2], enrollments=[up_enrollment])
+        globals()["_runs_dir"] = lambda: tmp_runs3
+        globals()["_attio_client"] = lambda **k: up_attio
+        globals()["_provider"] = lambda env, **k: up_provider
+        try:
+            buf_up = io.StringIO()
+            with _ctx.redirect_stdout(buf_up):
+                rc_up = _readback_batch(argparse.Namespace(batch="b2", env="prod"))
+            out_up = buf_up.getvalue()
+            check("_readback_batch (R10): an unpushed lead prints 'unpushed (Never "
+                  "sent)', never 'paused · not_found', and the batch's trailing "
+                  "counts read unpushed 1 / paused 0",
+                  (rc_up, "dave@acmepm.com · sales/Leasing/L4/C-suite/11-250/magnet · "
+                   "unpushed (Never sent)" in out_up,
+                   "dave@acmepm.com · sales/Leasing/L4/C-suite/11-250/magnet · paused "
+                   "· not_found" in out_up,
+                   "unpushed (Never sent): 1" in out_up, "paused: 0" in out_up,
+                   "all equal" in out_up and "NOT all equal" not in out_up),
+                  (0, True, False, True, True, True))
         finally:
             globals()["_runs_dir"] = real_runs_dir
             globals()["_attio_client"], globals()["_provider"] = real_attio_client4, real_provider4
@@ -2359,7 +2659,7 @@ def selftest() -> list[str]:
             _readback_one_email(argparse.Namespace(email="dana@acmepm.com", env="prod"))
         check("_readback_one_email: expected is per_lead_vars(review_email, send_vars), "
               "never send_vars alone (which has no subject_1 key here at all)",
-              "subject equal True" in buf3.getvalue() and "email_1 equal True" in buf3.getvalue(),
+              "subject equal" in buf3.getvalue() and "email_1 equal" in buf3.getvalue(),
               True)
     finally:
         globals()["_attio_client"], globals()["_provider"] = real_attio_client5, real_provider5
@@ -2556,6 +2856,61 @@ def selftest() -> list[str]:
     check("unpush (no --fix) also refuses on a live SENT row, outcome Active",
           (rc_up8, "REFUSED" in out_up8), (2, True))
 
+    # Verifier repro R4: `--fix --resume` on a lead OUR OWN read-back
+    # paused (outcome Paused) still has a SENT row (step 1 already went
+    # out before the pause was noticed, the "small send window" the
+    # 2026-10-26 ruling accepts as a real possibility) -> the old code's
+    # `resuming_paused` exemption skipped the SENT-row check entirely and
+    # re-added the lead, restarting its sequence. It must now refuse,
+    # live-checked, same as every other combination.
+    rc_up4r, out_up4r, fp_up4r, at_up4r = _up_run(
+        "Paused", fix=True, resume=True, campaign_active=True, sent_history=[{"type": "SENT"}])
+    check("unpush --fix --resume (R4): a read-back-paused lead whose message "
+          "history already holds a SENT row still refuses (the exemption used "
+          "to skip this check for `resuming_paused`, and the re-add would have "
+          "restarted an already-sent sequence)",
+          (rc_up4r, "stale@acmepm.com" in fp_up4r._leads, "REFUSED" in out_up4r),
+          (2, True, True))
+
+    # Verifier repro R5: a read error on the live message-history call
+    # (SmartleadError after retries, a 5xx, a network error, …) must
+    # REFUSE, never fail open to "no SENT row found, safe to touch".
+    class _RaisingHistoryProvider(_FakeProvider):
+        def _request(self, method, path, params=None, body=None):
+            if method == "GET" and path.endswith("/message-history"):
+                raise RuntimeError("Smartlead 503 after 3 retries")
+            return super()._request(method, path, params=params, body=body)
+
+    raising_person = _fixture_person("up1", "stale@acmepm.com", send_vars=up_sv,
+                                     review_email=up_review)
+    raising_enrollment = _fixture_enrollment("enr1", "up1", smartlead_campaign_id="9000001",
+                                             outcome="Active")
+    raising_provider = _RaisingHistoryProvider()
+    import dataclasses as _dc
+    raising_provider._campaigns["9000001"] = _dc.replace(
+        raising_provider._campaigns["9000001"], status="active")
+    raising_provider.add_lead("9000001", {"email": "stale@acmepm.com",
+                                          "custom_variables": {"subject_1": "old subj",
+                                                               "email_1": "old body",
+                                                               "email_2": "x", "email_3": "y"}})
+    raising_attio = _FakeAttio(people=[raising_person], enrollments=[raising_enrollment])
+    globals()["_attio_client"] = lambda **k: raising_attio
+    globals()["_provider"] = lambda env, **k: raising_provider
+    globals()["_campaign_ids"] = lambda env: {up_sv["_campaign"]: "9000001"}
+    try:
+        buf_r5 = io.StringIO()
+        with _ctx.redirect_stdout(buf_r5), _ctx.redirect_stderr(buf_r5):
+            rc_r5 = cmd_unpush(argparse.Namespace(batch=None, lead="stale@acmepm.com", env="prod",
+                                                  fix=True, resume=False, active_ok=True, apply=True))
+        out_r5 = buf_r5.getvalue()
+        check("unpush --fix --active-ok (R5): a message-history read failure REFUSES "
+              "rather than failing open to 'no SENT row' (the lead stays untouched)",
+              (rc_r5, "stale@acmepm.com" in raising_provider._leads, "REFUSED" in out_r5),
+              (2, True, True))
+    finally:
+        globals()["_attio_client"], globals()["_provider"] = real_attio_client2, real_provider2
+        globals()["_campaign_ids"] = real_campaign_ids2
+
     # The --fix re-add payload carries first_name/last_name/company_name,
     # not just the 4 custom_variables (CONTEXT.md §3.14 "rewrites the 4
     # fields from Attio"; the original push's identity fields must survive
@@ -2576,23 +2931,26 @@ def selftest() -> list[str]:
     real_provider_dev, real_read_overlay = _provider, read_dev_overlay_entry
 
     def _up_dev_run(*, email="bob+e2e-d1-002@naironapp.com", fix=False, apply=True,
-                   entry=None, provider=None):
+                   entry=None, provider=None, resume=False, active_ok=False):
         fp = provider if provider is not None else _FakeProvider()
+        overlay_writes = []
         globals()["_provider"] = lambda env, **k: fp
         globals()["read_dev_overlay_entry"] = lambda e, **k: (
             entry if entry and e == entry.get("email") else None)
+        globals()["write_dev_overlay_entry"] = lambda doc_entry, **k: overlay_writes.append(doc_entry)
         try:
             buf = io.StringIO()
             with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
                 rc = cmd_unpush(argparse.Namespace(
-                    batch=None, lead=None, email=email, env="dev", fix=fix, resume=False,
-                    active_ok=False, apply=apply))
-            return rc, buf.getvalue(), fp
+                    batch=None, lead=None, email=email, env="dev", fix=fix, resume=resume,
+                    active_ok=active_ok, apply=apply))
+            return rc, buf.getvalue(), fp, overlay_writes
         finally:
             globals()["_provider"], globals()["read_dev_overlay_entry"] = (
                 real_provider_dev, real_read_overlay)
+            globals()["write_dev_overlay_entry"] = real_overlay
 
-    rc_d0, out_d0, _ = _up_dev_run(entry=None)
+    rc_d0, out_d0, _, _ = _up_dev_run(entry=None)
     check("unpush --email --env dev: no overlay entry for this address is a plain skip "
           "(never a REFUSED), exit 0",
           (rc_d0, "REFUSED" not in out_d0), (0, True))
@@ -2608,7 +2966,7 @@ def selftest() -> list[str]:
     fp_dev = _FakeProvider()
     fp_dev.add_lead("9000003", {"email": dev_email,
                                 "custom_variables": per_lead_vars(dev_review, dev_sv)})
-    rc_d1, out_d1, fp_dev = _up_dev_run(entry=dev_entry, provider=fp_dev)
+    rc_d1, out_d1, fp_dev, ow_d1 = _up_dev_run(entry=dev_entry, provider=fp_dev)
     check("unpush --email --env dev (no --fix): removed, no Attio call needed",
           (rc_d1, dev_email in fp_dev._leads), (0, False))
 
@@ -2617,7 +2975,7 @@ def selftest() -> list[str]:
     check("...re-pushed: the lead is back on the campaign", dev_email in fp_dev._leads, True)
 
     fp_dev._leads[dev_email]["custom_fields"]["email_2"] = "corrupted between push and fix"
-    rc_d2, out_d2, fp_dev = _up_dev_run(entry=dev_entry, provider=fp_dev, fix=True)
+    rc_d2, out_d2, fp_dev, ow_d2 = _up_dev_run(entry=dev_entry, provider=fp_dev, fix=True)
     check("unpush --email --env dev --fix: fixed, rewriting the 4 fields from the dev "
           "overlay's own send_vars/review_email (never Attio, which has no record for an "
           "e2e seed), and reads back equal",
@@ -2626,11 +2984,76 @@ def selftest() -> list[str]:
            "fixed and read back equal" in out_d2),
           (0, {k: True for k in REQUIRED_VARS}, True))
 
-    rc_d3, out_d3, _ = _up_dev_run(entry=dev_entry, provider=fp_dev,
-                                   email="not-pushed@naironapp.com")
+    rc_d3, out_d3, _, _ = _up_dev_run(entry=dev_entry, provider=fp_dev,
+                                      email="not-pushed@naironapp.com")
     check("unpush --email --env dev: an overlay entry for a DIFFERENT address than the "
           "one looked up is never matched (a plain skip, not a false fix)",
           (rc_d3, "no dev overlay entry, skipped" in out_d3), (0, True))
+
+    # Verifier finding 6(b): `--email --env dev --fix --resume` used to
+    # parse and accept `--resume` but never call `resume_lead` or print
+    # '· resumed'. A read-back-paused overlay entry must now actually
+    # resume, the same as the real `--lead`/Attio path.
+    dev_entry_paused = {**dev_entry, "enrollment": {**dev_entry["enrollment"], "outcome": "Paused"}}
+    fp_dev_r = _FakeProvider()
+    fp_dev_r.add_lead("9000003", {"email": dev_email,
+                                  "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    rc_d4, out_d4, fp_dev_r, ow_d4 = _up_dev_run(entry=dev_entry_paused, provider=fp_dev_r,
+                                                fix=True, resume=True)
+    check("unpush --email --env dev --fix --resume (6b): resumes for real "
+          "(resume_lead called, '· resumed' printed, overlay outcome written back "
+          "to Active)",
+          (rc_d4, ("resume", "9000003", dev_email) in fp_dev_r.calls,
+           "· resumed" in out_d4,
+           ow_d4[-1]["enrollment"]["outcome"] if ow_d4 else None),
+          (0, True, True, "Active"))
+
+    # Verifier finding 6(b), the mirror: `--fix` alone (no --resume) on a
+    # read-back-paused overlay entry still refuses outright, same as the
+    # real `--lead`/Attio path (never silently re-adds it live while the
+    # overlay still reads Paused).
+    fp_dev_r2 = _FakeProvider()
+    fp_dev_r2.add_lead("9000003", {"email": dev_email,
+                                   "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    rc_d5, out_d5, fp_dev_r2, _ = _up_dev_run(entry=dev_entry_paused, provider=fp_dev_r2,
+                                             fix=True, resume=False)
+    check("unpush --email --env dev --fix (no --resume) on a Paused overlay entry refuses",
+          (rc_d5, "REFUSED" in out_d5, dev_email in fp_dev_r2._leads),
+          (2, True, True))
+
+    # Verifier finding 6(a): `unpush --env dev --lead <e2e seed> --apply`
+    # (the PRD's exact command shape) must fall through to the SAME
+    # dev-overlay path `--email --env dev` uses, never a no-op "not an
+    # Attio person, skipped" with the lead left live on the campaign.
+    class _EmptyAttio:
+        def query(self, *a, **k):
+            return []
+
+    fp_lead = _FakeProvider()
+    fp_lead.add_lead("9000003", {"email": dev_email,
+                                 "custom_variables": per_lead_vars(dev_review, dev_sv)})
+    real_provider_lead, real_overlay_lead_r = _provider, read_dev_overlay_entry
+    real_overlay_lead_w = write_dev_overlay_entry
+    globals()["_provider"] = lambda env, **k: fp_lead
+    globals()["read_dev_overlay_entry"] = lambda e, **k: (
+        dev_entry if e == dev_entry.get("email") else None)
+    globals()["write_dev_overlay_entry"] = lambda doc_entry, **k: None
+    try:
+        buf_lead = io.StringIO()
+        with _ctx.redirect_stdout(buf_lead), _ctx.redirect_stderr(buf_lead):
+            ok_lead = _unpush_one(argparse.Namespace(env="dev", fix=False, resume=False,
+                                                     active_ok=False, apply=True),
+                                  dev_email, fp_lead, _EmptyAttio(), {})
+        out_lead = buf_lead.getvalue()
+        check("_unpush_one (6a): `--lead` with `--env dev` on an e2e seed falls "
+              "through to the dev-overlay path, never the old no-op "
+              "'not an Attio person, skipped'",
+              (ok_lead, "not an Attio person" in out_lead, dev_email in fp_lead._leads),
+              (True, False, False))
+    finally:
+        globals()["_provider"], globals()["read_dev_overlay_entry"] = (
+            real_provider_lead, real_overlay_lead_r)
+        globals()["write_dev_overlay_entry"] = real_overlay_lead_w
 
     return failures
 
