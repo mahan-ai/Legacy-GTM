@@ -887,10 +887,224 @@ def test_f16_15_magnet_yes_flag() -> None:
           and any(g.startswith("magnet not registered") for g in r.get("gate") or []))
 
 
+
+class FakeAttio:
+    """Attio's read side, RAW records (the reply agent must read send_vars uncapped)."""
+
+    def __init__(self, records: dict, enrollments: list | None = None) -> None:
+        self.records, self.enrollments = records, list(enrollments or [])
+
+    def by_ids(self, obj, ids):
+        return {i: self.records[i] for i in ids if i in self.records}
+
+    def referencing(self, obj, attribute, ids, **kw):
+        return list(self.enrollments)
+
+
+def _raw(values: dict) -> dict:
+    return {"id": {"record_id": "r"}, "values": {k: [{"value": v}] for k, v in values.items()}}
+
+
+def test_f16_16_card() -> None:
+    print("F16.16 · the parent card's Hook and Magnet sections (sheet names); old cards byte-identical")
+    lead = {"email": "pat@slowlisting.com", "name": "Pat Testcase", "target_level": "L4",
+            "enrollment": {"hook_id": "H1", "magnet_id": "24", "config_version": "oc-test000001"}}
+    t = make(crm=fixture_lead_crm(lead))
+    run(t, "pat@slowlisting.com", MAGNET_CID, mout(text="Thanks Pat, on it."))
+    blocks = top_level(t)[0]["blocks"]
+    secs = section_texts(blocks)
+    check("H1 x 24: 'Hook: H1 · Slow listing' and 'Magnet: 24 · Get your listings leased quicker'",
+          "Hook: H1 · Slow listing" in secs and "Magnet: 24 · Get your listings leased quicker" in secs)
+    grid = next((i for i, b in enumerate(blocks) if b.get("type") == "section" and b.get("fields")), None)
+    check("the two sections sit right under the fields grid",
+          grid is not None and section_texts(blocks[grid + 1:grid + 3]) == [
+              "Hook: H1 · Slow listing", "Magnet: 24 · Get your listings leased quicker"])
+    sv = {"_campaign": CAMPAIGNS[MAGNET_CID], "_hook_id": "H91", "_magnet_id": "90",
+          "_config_version": "oc-test000001", "_batch": "e2e-ra", "subject_1": "leasing calls",
+          "email_1": "Hi Quinn,\n\n" + "A long approved email line. " * 85 + "\n\nBest,\nLuka",
+          "email_2": "Quinn, one more note on the walkthrough.", "email_3": "Quinn, last note."}
+    person = _raw({"send_vars": json.dumps(sv), "name": "Quinn Testcase"})
+    enr_ids = _raw({"hook_id": "H90", "magnet_id": "91", "config_version": "oc-test000001"})
+    ev = event(L4, MAGNET_CID)
+    fa = FakeAttio({"dev-person-0": person, "dev-enrollment-0": enr_ids})
+    Mods().install()
+    out = ra.attio_crm(ev, attio=fa)
+    check("enrollment H90 x 91 beats send_vars H91 x 90 (enrollment first)",
+          (out.get("magnet_ref") or {}).get("hook_id") == "H90" and out["magnet_ref"]["magnet_id"] == "91"
+          and out["magnet_ref"]["source"] == "enrollment")
+    out2 = ra.attio_crm(ev, attio=FakeAttio({"dev-person-0": person, "dev-enrollment-0": _raw({"outcome": "Active"})}))
+    check("a 2,400-char send_vars resolves from the RAW record (flatten caps it at 1500)",
+          len(json.dumps(sv)) > 2400 and len(str((out2.get("person") or {}).get("send_vars"))) == 1500
+          and (out2.get("magnet_ref") or {}).get("source") == "send_vars"
+          and out2["magnet_ref"]["magnet_id"] == "90")
+    out3 = ra.attio_crm({**ev, "campaign_name": "dev-fastreply/sales/slow-listing"},
+                        attio=FakeAttio({"dev-person-0": person, "dev-enrollment-0": _raw({"outcome": "Active"})}))
+    check("send_vars for another campaign never count", "magnet_ref" not in out3)
+    replay_ev = {k: v for k, v in ev.items() if k != "enrollment_id"}
+    row = _raw({"smartlead_campaign_id": MAGNET_CID, "hook_id": "H91", "magnet_id": "91"})
+    out4 = ra.attio_crm(replay_ev, attio=FakeAttio({"dev-person-0": person}, [row]))
+    check("a replay (no enrollment id): the person's enrollment in this campaign is found",
+          (out4.get("magnet_ref") or {}).get("magnet_id") == "91" and out4["magnet_ref"]["source"] == "enrollment")
+    base = base_module()
+    if base is not None:
+        same = True
+        for email, cid in ((SAM, OLD_CID), (DANA, POD_CID), (MORGAN, ADV_CID), (DANA, CON_CID)):
+            e = event(email, cid)
+            lead_x = ra.fixture_crm(e)
+            same = same and json.dumps(ra.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True) == \
+                json.dumps(base.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True) and \
+                json.dumps(ra.parent_blocks(e, lead_x, "Sounds good.", magnet_pair=None), sort_keys=True) == \
+                json.dumps(base.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True)
+        check("old sales, podcast, advice, content: parent_blocks byte-identical to BASE-0", same)
+
+
+def test_f16_17_stores() -> None:
+    print("F16.17 · the reply stores read the YAML as text")
+    try:
+        from . import outreach_copy as oc
+        text = oc.dumps(oc.load())
+        source = "outreach_copy.dumps(load())"
+    except Exception:
+        text = ('# GENERATED: never edit\nschema: 1\nversion: "oc-3f9a1c2e7d"\nhooks:\n  - id: "H90"\n'
+                '    name: "TEST · Direct"\n    reply_notes: |-\n      Who are you? Luka, café owner.\n')
+        source = "a sample export (outreach_copy not merged here)"
+    mem = ra.MemoryStore()
+    mem.texts["dev/outreach-copy/latest.yaml"] = text
+    check(f"MemoryStore.get_text: byte-equal ({source}), missing -> None",
+          mem.get_text("dev/outreach-copy/latest.yaml") == text and mem.get_text("dev/nope.yaml") is None)
+    mem.fail_reads = True
+    try:
+        mem.get_text("dev/outreach-copy/latest.yaml")
+        raised = False
+    except Exception:
+        raised = True
+    check("MemoryStore.get_text: an unreadable store raises", raised)
+    handler, client_error, fake_s3 = load_reply_handler()
+    if handler is None:
+        check("deploy/reply_handler.py loads with stub boto3", False)
+        return
+    fs = fake_s3()
+    fs.objects["prod/outreach-copy/latest.yaml"] = text.encode("utf-8")
+    store = handler.S3Store("bucket", client=fs)
+    check("S3Store.get_text: byte-equal, never JSON-parsed",
+          store.get_text("prod/outreach-copy/latest.yaml") == text)
+    check("S3Store.get_text: a missing key is None", store.get_text("prod/outreach-copy/none.yaml") is None)
+    fs.deny.add("prod/outreach-copy/latest.yaml")
+    try:
+        store.get_text("prod/outreach-copy/latest.yaml")
+        raised = False
+    except client_error:
+        raised = True
+    check("S3Store.get_text: any other error raises", raised)
+    t = make()
+    real = handler.reply_agent.Agent.from_env
+    handler.reply_agent.Agent.from_env = classmethod(lambda cls, store, **kw: t.agent)
+    try:
+        got = handler._handle({"kind": "outreach_copy"}, None)
+        t.store.texts.clear()
+        miss = handler._handle({"kind": "outreach_copy"}, None)
+    finally:
+        handler.reply_agent.Agent.from_env = real
+    check("reply_handler kind outreach_copy: ok, key, the loaded version, live pairs, magnets missing a Reply context",
+          got.get("ok") is True and got.get("key") == COPY_KEY and got.get("version") == "oc-test000001"
+          and got.get("live_pairs") == ["H90x90", "H90x91", "H91x90", "H91x91"]
+          and got.get("live_magnets_missing_reply_context") == ["92"])
+    check("kind outreach_copy with no export: ok false", miss.get("ok") is False and miss.get("key") == COPY_KEY)
+
+
+def load_reply_handler():
+    """deploy/reply_handler.py with stub boto3/botocore and the `ingest`
+    package pointed at this tree; every global it touches restored."""
+    import importlib.util
+
+    class ClientError(Exception):
+        def __init__(self, response, operation_name="GetObject") -> None:
+            super().__init__(str(response))
+            self.response = response
+
+    class Body:
+        def __init__(self, data: bytes) -> None:
+            self.data = data
+
+        def read(self) -> bytes:
+            return self.data
+
+    class FakeS3:
+        def __init__(self) -> None:
+            self.objects: dict = {}
+            self.deny: set = set()
+            members = {"IfMatch": 1, "IfNoneMatch": 1}
+            self.meta = NS(service_model=NS(operation_model=lambda name: NS(input_shape=NS(members=members))),
+                           events=None)
+
+        def get_object(self, Bucket, Key):
+            if Key in self.deny:
+                raise ClientError({"Error": {"Code": "AccessDenied"}, "ResponseMetadata": {"HTTPStatusCode": 403}})
+            if Key not in self.objects:
+                raise ClientError({"Error": {"Code": "NoSuchKey"}, "ResponseMetadata": {"HTTPStatusCode": 404}})
+            return {"Body": Body(self.objects[Key]), "ETag": '"e1"'}
+
+    names = ("boto3", "botocore", "botocore.exceptions", "ingest")
+    saved = {n: sys.modules.get(n) for n in names}
+    kept = (getattr(ra, "PHONE_FIND_TRIGGER", None), dev_fixtures.OVERLAY_READER)
+    boto3 = types.ModuleType("boto3")
+    boto3.client = lambda name, **kw: FakeS3()
+    botocore, exc = types.ModuleType("botocore"), types.ModuleType("botocore.exceptions")
+    exc.ClientError = ClientError
+    botocore.exceptions = exc
+    ingest = types.ModuleType("ingest")
+    ingest.reply_agent, ingest.dev_fixtures = ra, dev_fixtures
+    sys.modules.update({"boto3": boto3, "botocore": botocore, "botocore.exceptions": exc, "ingest": ingest})
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "_reply_handler_under_test", os.path.join(HERE, "deploy", "reply_handler.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    except Exception as e:
+        print(f"  (reply_handler failed to load: {type(e).__name__}: {e})")
+        mod = None
+    finally:
+        for n, v in saved.items():
+            if v is None:
+                sys.modules.pop(n, None)
+            else:
+                sys.modules[n] = v
+        ra.PHONE_FIND_TRIGGER, dev_fixtures.OVERLAY_READER = kept
+    return mod, ClientError, FakeS3
+
+
+def test_f16_19_replay() -> None:
+    print("F16.19 · a missed yes, replayed: registered from the original reply time, still a draft")
+    orig = datetime(2026, 10, 5, 14, 0, tzinfo=timezone.utc)     # Mon Oct 5
+    t = make(dev_fixtures=False, crm=fixture_lead_crm(dict(dev_fixtures.lookup(L4))))
+    t.agent._attio_factory = lambda: object()
+    r = run(t, L4, MAGNET_CID, mout(times_from="2026-10-10"), reply_at=orig, replay=True, force_draft=True,
+            reply_class=None)
+    rec = state(t, L4).get("magnet") or {}
+    synced = t.mods.ml.synced
+    check("a draft (replay: draft only), never an auto-send",
+          r.get("decision") == "draft" and ra.REPLAY_DRAFT_REASON in (r.get("gate") or [])
+          and send_bodies(t) == [] and not state(t, L4).get("auto_sends"))
+    check("registered from the original reply time: yes_at Oct 5, draft due Oct 8, deliver by Oct 10",
+          rec.get("yes_at") == ra._iso(orig) and rec.get("draft_due") == "2026-10-08"
+          and rec.get("deliver_by") == "2026-10-10" and rec.get("status") == "needed")
+    check("a Magnet needed entry, dated from the original reply",
+          synced and synced[-1][1].get("said_yes_at") == ra._iso(orig)
+          and synced[-1][1].get("deliver_by") == "2026-10-10")
+    sl = NS(_call=lambda method, path, params=None: {"id": 77, "lead_campaign_data": [
+                {"campaign_id": 11}, {"campaign_id": 12}]},
+            history=lambda cid, lid: {"11": [{"type": "REPLY", "time": "2026-10-05T10:00:00Z"}],
+                                      "12": [{"type": "REPLY", "time": "2026-10-06T09:00:00Z"},
+                                             {"type": "SENT", "time": "2026-10-07T09:00:00Z"}]}[cid])
+    check("replay with no --campaign: the campaign of their newest REPLY",
+          ra.latest_reply_campaign(sl, "x@y.com") == "12")
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
-         test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag]
+         test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag, test_f16_16_card,
+         test_f16_17_stores, test_f16_19_replay]
 
 
 def main() -> int:
