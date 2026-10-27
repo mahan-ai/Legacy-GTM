@@ -1,0 +1,19 @@
+DS1 checks 1-10, run 2026-10-26 ~14:05 UTC from the shared checkout after git fetch (coordinator W0)
+## 1 base sha
+a558717df5e2585431bb70237d4e0e11b777457d
+a558717d 2026-10-26T17:40:06+04:00 Commit the 10-24 prod WIP as-is (call-prep, phone-find, linkedin-find)
+## 2 LinkedIn fixes below base (no convex deploy ran)
+3a43e75b 2026-10-26T17:39:58+04:00 LinkedIn engine: commit the 10-23 fixes as-is (no Convex deploy)
+0
+below-base
+## 3a prod zip vs shared tree (packaging-only lines)
+Only in tools/ingest: bench_models.py / deploy / docs / fleet_credentials.csv ; lambda_handler.py, reply_handler.py, observe.py, finder/* (7 files), reply_context all same
+## 3b F1.1 paths: 15 of 15 byte-equal (git show a558717d:<p> | cmp - <p>); `git diff <base> -- <paths>` lists the 8 untracked-in-shared-index files as deletions only (an index artifact), never a content change
+## 3c first-deploy-delta.txt: tools/ingest/{dispatch.py,icp.json,qualify.py,report.py,size_rule.py}, tools/observe.py, tools/finder/config.json (+ finder config.py/contact.py/find.py/identity.py/reasons.py, CLAUDE.md files, tests)
+## 4 rollback zips: 2 local ($HOME/gtm-hub-rollback/BASE-0, 1475402 bytes each), 2 in s3 rollback/BASE-0/, 0 zips in git
+## 5 origin/pre-loop-prod = prod-0-sha.txt = 58e180d3fa64965d99a20671a988e7e576559ed3; its tree vs prod zip: packaging-only (bench_models.py, deploy, docs)
+## 6 ['cursor-oct23a-b1', 'cursor-oct23a-b2', 'cursor-oct23a-b3', 'cursor-oct23a-b4']
+## 7 loop folder on main; pause report commit d03cba27
+## 8 origin/main, env-linked
+## 9 pin: base a558717d, 14 known labels (test_channels, test_planner surfaced line, 4 test_copy_doc LinkedIn counts, 2 test_fleet, test_render_linkedin, 4 test_evidence mirror lines, test_backup crash); vitest at base 1328 passed 0 failed
+## 10 8 banner files each 2
