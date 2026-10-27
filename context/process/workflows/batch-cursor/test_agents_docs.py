@@ -3,7 +3,7 @@
 files it names, and AGENT-round.md's rule 6 (the one place a human/Grok
 reads "which subagents may I launch") must all agree, and every subagent
 pins the one approved model (`model: grok-4.7[fast=false]`, never
-`inherit`, which bills at 2x on this plan — 2026-10-24 cost research).
+`inherit`, which bills at 2x on this plan: 2026-10-24 cost research).
 
 Run as a script, not pytest (CONTEXT.md §8, "batch-cursor tests run as
 scripts only"): `python3 context/process/workflows/batch-cursor/test_agents_docs.py`.

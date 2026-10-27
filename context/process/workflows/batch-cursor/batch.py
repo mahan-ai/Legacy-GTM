@@ -937,7 +937,7 @@ def stage_contact2(s: dict) -> None:
 
 def _hooks_write(s: dict) -> list[dict]:
     """The old stage_hooks_write body: ingest identify, prepare write. Never
-    touches s['tasks'] / s['next'] — the caller combines this with
+    touches s['tasks'] / s['next']: the caller combines this with
     _email1_to_verify's task. [] with no identify prompts at all (email1
     alone can now reach this stage)."""
     hk = s['writes']['hooks']

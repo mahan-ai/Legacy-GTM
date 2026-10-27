@@ -38,9 +38,9 @@ report at the end.** You do not decide what runs next, ever.
    model when you launch one. Only launch the six `batch-*` subagents this file names
    (`batch-listings`, `batch-identify`, `batch-email1-writer`, `batch-email1-verifier`,
    `batch-hook-writer`, `batch-hook-judge`). `batch-openers` is retired (2026-10-26: sales
-   email 1 now comes from email1-writer/email1-verifier) — never launch it. Never the
-   built-in subagents (explore, browser) for batch work — another model bills outside the
-   plan's Grok pool.
+   email 1 now comes from email1-writer/email1-verifier), never launch it. Never the
+   built-in subagents (explore, browser) for batch work either, since another model bills
+   outside the plan's Grok pool.
 
 ## The loop
 
@@ -124,12 +124,12 @@ The `NEXT:` lines:
     `python3 X/round.py retry prepare`, then `round.py next`, only when a follow-up message
     says Luka has done it. The retry runs only the prepare steps not yet done: a pick
     already made is kept.
-  - `outreach copy: STALE ...` or `outreach copy: ERROR ...` — the committed Outreach Copy
+  - `outreach copy: STALE ...` or `outreach copy: ERROR ...`: the committed Outreach Copy
     export no longer matches the live sheet (or can't be read). Luka's fix is
     `python3 -m tools.ingest.outreach_copy export --apply` on the laptop, never yours.
     Run `python3 X/round.py retry prepare`, then `round.py next`, only after a follow-up
     message says he's done it.
-  - `treg: TREG_TOKEN MISSING (H2 is Live)` — a Live hook's signal is hiring, but this VM
+  - `treg: TREG_TOKEN MISSING (H2 is Live)`: a Live hook's signal is hiring, but this VM
     has no `TREG_TOKEN` secret. Reply that Luka (or whoever set up this VM's Cursor
     Secrets) needs to add it; never guess a value, never skip the hiring step yourself.
     `python3 X/round.py retry prepare`, then `round.py next`, once it's set.

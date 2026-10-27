@@ -37,7 +37,7 @@ through the subagents in `.cursor/agents/batch-*.md`, and you write the final re
 6. Every subagent you start uses the model its file pins (`model: grok-4.7[fast=false]`,
    standard-tier Grok). Never pick another model for any subagent, and never use the built-in subagents (explore, browser) for
    batch work: other models bill outside the plan's Grok pool. `batch-openers` is retired
-   (2026-10-26) — never launch it; sales email 1 now comes from `batch-email1-writer` /
+   (2026-10-26): never launch it. Sales email 1 now comes from `batch-email1-writer` /
    `batch-email1-verifier`.
 
 ## The loop
@@ -77,7 +77,7 @@ names the exact response path to write; every response must be valid JSON.
 |---|---|---|
 | listings | `batch-listings` | split the prompt files into up to 3 groups, one subagent per group, all at once |
 | email1 | `batch-email1-writer` | one subagent, every email1 prompt (keeps sentence shapes distinct across the batch) |
-| identify | `batch-identify` | one subagent per 3–4 prompt files, all at once, in parallel with email1 |
+| identify | `batch-identify` | one subagent per 3 to 4 prompt files, all at once, in parallel with email1 |
 | write | `batch-hook-writer` | one subagent, every write prompt |
 | verify1 | `batch-email1-verifier` | one subagent, every verify1 prompt (the one check on email1) |
 | judge | `batch-hook-judge` | one subagent, every judge prompt (the one verifier) |

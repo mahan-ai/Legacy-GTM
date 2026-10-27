@@ -917,7 +917,7 @@ def test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error():
 def test_dispatch_pulls_then_reexecs_before_loading_round_dispatch():
     """F1.8b: a stale VM's cmd_dispatch must see a just-merged archive
     refusal, so it pulls and replaces itself with a fresh process before
-    round_dispatch.py is ever loaded — never dispatching in the same
+    round_dispatch.py is ever loaded, never dispatching in the same
     process that was already running when the merge landed."""
     with repo() as (root, rp):
         init(rp, 'b1,b2')

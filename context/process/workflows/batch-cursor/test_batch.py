@@ -1360,7 +1360,7 @@ def test_check_outreach_copy_and_treg():
     """ORC-CUR's own addition to `check`: `outreach_copy_check` runs, its
     first line prints, a non-fresh result fails closed ('outreach copy' in
     bad, NOT READY), and TREG_TOKEN is required only once a Live hook has
-    signal hiring (H2) — never when H2 isn't Live, and never a stop by
+    signal hiring (H2), never when H2 isn't Live, and never a stop by
     itself when the token is present."""
     import argparse
     import urllib.request
