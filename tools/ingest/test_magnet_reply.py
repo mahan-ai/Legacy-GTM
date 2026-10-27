@@ -404,7 +404,7 @@ def model_bodies(t: NS) -> list[dict]:
 
 def prompt(t: NS, n: int = -1) -> str:
     bodies = model_bodies(t)
-    return json.dumps(bodies[n]["messages"]) if bodies else ""
+    return "\n".join(str(m.get("content") or "") for m in bodies[n].get("messages") or []) if bodies else ""
 
 
 def send_bodies(t: NS) -> list[dict]:
@@ -422,3 +422,169 @@ def draft(t: NS, result: dict) -> dict:
 
 def section_texts(blocks: list) -> list[str]:
     return [str((b.get("text") or {}).get("text") or "") for b in blocks or [] if b.get("type") == "section"]
+
+
+def dated_link(day: str) -> str:
+    return f"{SALES_LINK}?month={day[:7]}&date={day}"
+
+
+def top_level(t: NS) -> list[dict]:
+    return [p for p in posts(t) if not p["thread_ts"]]
+
+
+# ──────────────────────────────────────────────────────────── spec RA-2 1-11
+
+def test_1_clean_yes() -> None:
+    print("1 · a clean magnet yes (F16.3): 'on it' plus times at +180 s, registered, no magnet emoji")
+    m = Mods()
+    t = make(mods=m)
+    r = run(t, L4, MAGNET_CID, mout())
+    st, send = state(t, L4), (send_bodies(t) or [{}])[-1]
+    rec, text = st.get("magnet") or {}, sent_text(t)
+    check("auto-sent, scheduled at their reply + 180 s",
+          r.get("decision") == "auto_sent" and r.get("scheduled")
+          and send.get("scheduled_time") == ra._iso(REPLY_AT + timedelta(seconds=180)))
+    check("registered this turn: thread magnet 90 needed, yes_at = the reply, due/by from chase.magnet_dates",
+          rec.get("id") == "90" and rec.get("status") == "needed" and rec.get("hook_id") == "H90"
+          and rec.get("yes_at") == ra._iso(REPLY_AT) and rec.get("draft_due") == DRAFT_DUE
+          and rec.get("deliver_by") == DELIVER_BY and rec.get("name") == "TEST · Walkthrough link"
+          and rec.get("config_version") == "oc-test000001" and st.get("magnets_done") == [])
+    check("times_from stored on the record and on the offered times; auto_sends 1",
+          rec.get("times_from") == DELIVER_BY and (st.get("offered") or {}).get("times_from") == DELIVER_BY
+          and st.get("auto_sends") == 1)
+    first = cal_mod.first_offered_start(st.get("offered"))
+    check("the first offered start is on or after times_from",
+          first is not None and cal_mod.to_local(first).date().isoformat() >= DELIVER_BY)
+    check("magnet_ref cached on the thread: enrollment ids, this campaign",
+          (st.get("magnet_ref") or {}).get("source") == "enrollment"
+          and st["magnet_ref"].get("hook_id") == "H90" and st["magnet_ref"].get("magnet_id") == "90"
+          and st["magnet_ref"].get("campaign_id") == MAGNET_CID)
+    body = (model_bodies(t) or [{}])[-1]
+    schema = ((body.get("response_format") or {}).get("json_schema") or {}).get("schema") or {}
+    words = prompt(t)
+    check("the prompt holds the magnet block (Reply context, Reply notes, named asset with its link)",
+          "LEAD MAGNET CAMPAIGN" in words and HOOK_NOTES["H90"] in words
+          and "TEST · Demo walkthrough (https://naironai.com/demo)" in words and "[asset" not in words)
+    check("the schema is MAGNET_OUTPUT_SCHEMA (magnet_yes, magnet_promised_by, times_from required)",
+          {"magnet_yes", "magnet_promised_by", "times_from"} <= set(schema.get("required") or []))
+    check("no tour video in a magnet thread's prompt", VIDEO not in words)
+    links = {mt.group(0).rstrip(".,;:!?") for mt in ra._URL.finditer(text)}
+    check("sent text: their 'on it' lines, then times, the one link dated month= and date=",
+          "on it" in text and cal_mod.ASK_LINE in text and links == {dated_link(DELIVER_BY)}
+          and "Oct 13" in text)
+    check("no 'whenever works best' line, never 'attached'",
+          cal_mod.HOSPITABLE_LINE not in text and "attached" not in text.lower())
+    sched = [p for p in posts(t) if ra.slack_kind(p) == "scheduled"]
+    check("the dates ride inside the existing Scheduled notice, in the thread",
+          len(sched) == 1 and sched[0]["thread_ts"]
+          and f"deliver by {DELIVER_BY}" in json.dumps(sched[0]["blocks"])
+          and f"draft due {DRAFT_DUE}" in json.dumps(sched[0]["blocks"]))
+    check("no magnet emoji line anywhere in Slack", "\U0001F9F2" not in json.dumps(posts(t)))
+    tops = top_level(t)
+    check("one parent card, with the Hook and Magnet sections (sheet names)",
+          len(tops) == 1 and "Hook: H90 · TEST · Direct" in section_texts(tops[0]["blocks"])
+          and "Magnet: 90 · TEST · Walkthrough link" in section_texts(tops[0]["blocks"]))
+    yes = logged(t, "magnet_yes")
+    check("logged magnet_yes (registered) and magnet_list (dev: skipped, no Attio)",
+          yes and yes[-1].get("registered") is True
+          and any(x.get("result") == "skipped: no Attio" for x in logged(t, "magnet_list")))
+    check("magnet_context.load asked for <prefix>outreach-copy/latest.yaml (F16.17)",
+          m.mc.keys and set(m.mc.keys) == {COPY_KEY})
+
+
+def test_2_yes_plus_question() -> None:
+    print("2 · a yes plus a question: a draft for Luka, the magnet still registered")
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout("question", False, "Happy to send it over. On weekends it covers every call.",
+                                     reason="yes, plus a question about weekends"),
+            text="Yes please. Does it cover weekends too?")
+    rec = state(t, L4).get("magnet") or {}
+    check("a draft (Send, Edit), nothing sent", r.get("decision") == "draft" and send_bodies(t) == [])
+    check("registered: magnet 90 needed, deliver by +5 days",
+          rec.get("id") == "90" and rec.get("status") == "needed" and rec.get("deliver_by") == DELIVER_BY)
+
+
+def test_3_late_promise() -> None:
+    print("3 · a promise after the deliver-by date: a draft")
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout(promised="2026-10-20"))
+    check("draft, noting the late promise",
+          r.get("decision") == "draft" and send_bodies(t) == []
+          and any("promises the magnet by 2026-10-20" in g for g in r.get("gate") or []))
+
+
+def test_4_unreadable_config() -> None:
+    print("4 · an unreadable copy: a draft, magnet_config_failed, the card shows the ids alone")
+    t = make(copy=False)
+    r = run(t, L4, MAGNET_CID, old_out(f"Thanks Quinn, on it.\n\nGrab a time: {SALES_LINK}"))
+    tops = top_level(t)
+    check("draft only, with the note", r.get("decision") == "draft" and send_bodies(t) == []
+          and ra.MAGNET_CONFIG_NOTE in (r.get("gate") or []))
+    check("magnet_config_failed logged", bool(logged(t, "magnet_config_failed")))
+    check("parent card: 'Hook: H90' and 'Magnet: 90', no failure",
+          tops and "Hook: H90" in section_texts(tops[0]["blocks"])
+          and "Magnet: 90" in section_texts(tops[0]["blocks"]))
+    t2 = make()
+    t2.store.texts[COPY_KEY] = "not: [valid"
+    r2 = run(t2, L4, MAGNET_CID, old_out("Thanks Quinn, on it."))
+    check("an unparseable copy: the same draft and log",
+          r2.get("decision") == "draft" and bool(logged(t2, "magnet_config_failed")))
+    m3 = Mods()
+    m3.mc.configs[COPY_TEXT].magnets["90"].reply_context = ""
+    t3 = make(mods=m3)
+    r3 = run(t3, L4, MAGNET_CID, mout())
+    check("an empty Reply context: draft only",
+          r3.get("decision") == "draft" and any("has no Reply context" in g for g in r3.get("gate") or []))
+
+
+def test_5_no_ref() -> None:
+    print("5 · a magnet campaign with no ids: draft only, magnet_ref_failed (also with MAGNET_REPLY=off)")
+    for label, flag in (("on", True), ("off", False)):
+        t = make(magnet_reply=flag)
+        r = run(t, SAM, MAGNET_CID, old_out(f"Thanks Sam.\n\nGrab a time: {SALES_LINK}"))
+        check(f"MAGNET_REPLY={label}: draft with '{ra.MAGNET_NO_REF_NOTE}', magnet_ref_failed logged",
+              r.get("decision") == "draft" and ra.MAGNET_NO_REF_NOTE in (r.get("gate") or [])
+              and bool(logged(t, "magnet_ref_failed")) and send_bodies(t) == [])
+    t = make(magnet_reply=False)
+    r = run(t, L4, MAGNET_CID, old_out(f"Thanks Quinn.\n\nGrab a time: {SALES_LINK}"))
+    tops = top_level(t)
+    check("MAGNET_REPLY=off with ids: no magnet content, draft only, the card as before",
+          r.get("decision") == "draft" and ra.MAGNET_OFF_NOTE in (r.get("gate") or [])
+          and "LEAD MAGNET CAMPAIGN" not in prompt(t) and tops
+          and not any(s.startswith(("Hook:", "Magnet:")) for s in section_texts(tops[0]["blocks"]))
+          and not state(t, L4).get("magnet"))
+
+
+TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
+         test_5_no_ref]
+
+
+def main() -> int:
+    real_urlopen, real_request = urllib.request.urlopen, attio_mod.Attio._request
+
+    def blocked(*a, **k):
+        raise RuntimeError("network blocked in test_magnet_reply")
+    urllib.request.urlopen = blocked
+    attio_mod.Attio._request = blocked
+    saved = dict(ra.MAGNET_MODULES)
+    try:
+        for test in TESTS:
+            try:
+                test()
+            except Exception as e:  # a crash is a failure, never a skip
+                import traceback
+                traceback.print_exc()
+                check(f"{test.__name__} ran without crashing ({type(e).__name__}: {e})", False)
+    finally:
+        urllib.request.urlopen, attio_mod.Attio._request = real_urlopen, real_request
+        ra.MAGNET_MODULES.clear()
+        ra.MAGNET_MODULES.update(saved)
+    if FAILURES:
+        print(f"\n{len(FAILURES)} of {PASSED[0] + len(FAILURES)} magnet reply tests failed")
+        return 1
+    print(f"\nall {PASSED[0]} magnet reply tests passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

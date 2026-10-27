@@ -3039,11 +3039,8 @@ class LeadMagnets:
                               email: str) -> dict | None:
         campaign, cid = ctx.get("campaign_name"), ctx.get("campaign_id")
         magnet_campaign = is_magnet_campaign(campaign)
-        if not self.config.magnet_reply:
-            if not magnet_campaign:
-                return None
-            self.log(kind="magnet_off", lead=email, campaign=cid)
-            return {"active": False, "notes": [MAGNET_OFF_NOTE]}
+        if not self.config.magnet_reply and not magnet_campaign:
+            return None
         ref = self._magnet_ref(ev, state, lead, campaign, cid)
         if not ref:
             if not magnet_campaign:
@@ -3051,6 +3048,9 @@ class LeadMagnets:
             # Always on, whatever the switch says (F16.7).
             self.log(kind="magnet_ref_failed", lead=email, campaign=cid)
             return {"active": False, "notes": [MAGNET_NO_REF_NOTE]}
+        if not self.config.magnet_reply:
+            self.log(kind="magnet_off", lead=email, campaign=cid)
+            return {"active": False, "notes": [MAGNET_OFF_NOTE]}
         self._remember_magnet_ref(state, ref, cid)
         cfg, error = self._magnet_cfg()
         if cfg is None:
