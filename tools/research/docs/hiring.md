@@ -41,7 +41,10 @@ python3 -m tools.research hiring --cohort F [--cohort F ...] --label <L>-hiring 
 
 1. `hiring: N accounts, estimate $x, cap $y (treg PAYG)`: before any spend.
 2. Alarms, each starting `!!!` and containing `VENDOR FAILED` (round.py
-   lifts those lines into the round's red flags):
+   lifts those lines into the round's red flags). They come first after
+   the price line, not first overall: SIG-H2 puts the price before any
+   spend, and the canary is spend. PRD F10.3 "the first line starts with
+   !!!" reads as "the first line after the price line".
    - `!!! HIRING CANARY FAILED: <sources> ...`
    - `!!! treg refused (<status> <kind>) ...`
    - `!!! treg: TREG_TOKEN MISSING (a hiring hook is Live) ...`
@@ -53,7 +56,10 @@ With no Live sales hook of signal hiring in a live pair (or no readable
 outreach copy config), the only lines are `hiring: off (<why>) ...` and the
 ledger: nothing is read, nothing written, $0, exit 0.
 
-Files (all under `tools/research/runs/`):
+Files (all under `tools/research/runs/`; `<T>` on the facts file is the
+run day, `--today` when given; on the report and the call log it is the
+real clock's date, `ingest/report.py`'s rule, so a `--today` replay can
+write `2026-10-26-...-facts.json` next to `2026-10-27-...-hiring.json`):
 - `<T>-<L>-hiring-facts.json`: the R1 facts (the planner's `--facts`, in
   every plan call of the round). It is also the round's lock: a second run
   with the same label exits 2.
@@ -90,7 +96,9 @@ reads `DIR/outreach-copy.yaml` first): every Live sales hook with signal
    `max_results 3`, title include = `title_has`, exclude = `title_not`,
    `date_posted.last_days` = the window ($0.000495 a row, $0 empty). A row
    from another company page is dropped. A failed read is
-   `hiring:linkedin_unknown`, never "no posts".
+   `hiring:linkedin_unknown`, never "no posts". (This flag is registered
+   in `reasons.py` but is not yet in CONTEXT §3.12's frozen list; the
+   docs pass adds it there.)
 4. **Indeed.** `crawl4ai.indeed.search.jobs` ($0.00015, a block page $0):
    `company:"<name>"` for the first 2 names, then `<name> leasing`. A row
    counts only when its employer equals one of the firm's names after
@@ -113,6 +121,9 @@ reads `DIR/outreach-copy.yaml` first): every Live sales hook with signal
    `hiring`. Nothing kept: `none`, plus `hiring:stale_only` (matching
    posts, all too old) and/or `hiring:title_rejected`. `none` means no
    fresh post was found, never "not hiring"; the copy never says either.
+   It is written even when Indeed was unknown (`hiring:indeed_unknown`):
+   `pairs.fit` offers no hiring pair on `none` or on a missing fact, so the
+   outcome is the same, and the flag keeps the doubt visible.
 
 ## The canary
 
@@ -141,6 +152,13 @@ Scope account, `found_at` = the run day, `expires_at` = found_at + 2 days.
 | `hiring_city` | the city only, when known | the post |
 | `hiring_posted` | YYYY-MM-DD; never in any copy (F10.7) | the post |
 
+Evidence: every row names the board, the raw post title, the city and the
+page or employer; only `hiring_posted`'s evidence adds `posted
+<YYYY-MM-DD>`. email1 hides the `hiring_posted` row from the writer but
+prints every other row's evidence and allows its digits in the number
+check, so the date on any other row would reach the writer and pass the
+check (HIR-24).
+
 `facts.facts_for` / `facts_for_files` take these as ONE set: the winning
 `hiring_category` (latest found_at) decides, and the other four come only
 from that same pass. Yes/no plus the newest post, never job counts.
@@ -161,7 +179,7 @@ from that same pass. Yes/no plus the newest post, never job counts.
 
 ## Testing
 
-`python3 -m tools.research.test_hiring`: 23 cases, fixtures only, sockets
+`python3 -m tools.research.test_hiring`: 25 cases, fixtures only, sockets
 patched to raise. `fixtures/hiring/`:
 - `live-2026-10-26/`: the three real bodies PROBE-0 recorded (the canary's).
 - `calls.json`: the replay index (`endpoint` + `key` = the request's domain,

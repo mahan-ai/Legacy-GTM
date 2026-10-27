@@ -64,7 +64,6 @@ an Attio file: zero network, spend $0.0000. Spec: `tools/research/docs/hiring.md
 """
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import re
@@ -895,24 +894,10 @@ def _finish(*, ledger, results, canary, alarms, notes, client, cap_usd, label, t
 
 
 def main(argv: list[str] | None = None) -> int:
-    """`python3 -m tools.research hiring` (the `hiring` subparser in
-    __main__.py hands its args here)."""
-    parser = argparse.ArgumentParser(prog='python3 -m tools.research hiring')
-    add_arguments(parser)
-    return cmd(parser.parse_args(argv))
-
-
-def add_arguments(p: argparse.ArgumentParser) -> None:
-    p.add_argument('--cohort', action='append', required=True,
-                   help="pick's cohort file(s): <record_id>\\t<domain>... per line (repeatable)")
-    p.add_argument('--label', required=True, help='run label, e.g. <round label>-hiring')
-    p.add_argument('--cap-usd', type=float, default=DEFAULT_CAP_USD, dest='cap_usd',
-                   help=f'hard spend cap for this run (default ${DEFAULT_CAP_USD}, the per-batch price)')
-    p.add_argument('--today', default=None, help='YYYY-MM-DD (rehearsals and fixture replays)')
-    p.add_argument('--config', default=None,
-                   help='outreach copy YAML (default: --fixtures DIR/outreach-copy.yaml, else the committed one)')
-    p.add_argument('--fixtures', default=None, help='replay recorded treg and Attio answers: zero network')
-    p.add_argument('--apply', action='store_true', help='spend: without it nothing is read or written')
+    """`python3 -m tools.research.hiring ...` is `python3 -m tools.research
+    hiring ...`: the arguments live once, in __main__.py's `hiring` subparser."""
+    from .__main__ import main as research_main
+    return research_main(['hiring', *(sys.argv[1:] if argv is None else argv)])
 
 
 def cmd(args) -> int:
@@ -922,10 +907,11 @@ def cmd(args) -> int:
         except ValueError:
             print(f'[hiring] --today must be YYYY-MM-DD, got {args.today!r}', file=sys.stderr)
             return 2
-    if args.cap_usd is None or args.cap_usd < 0:
+    cap = DEFAULT_CAP_USD if args.cap_usd is None else args.cap_usd
+    if cap < 0:
         print('[hiring] --cap-usd must be 0 or more', file=sys.stderr)
         return 2
-    code, _ = run_hiring(cohorts=args.cohort, label=args.label, cap_usd=args.cap_usd, today=args.today,
+    code, _ = run_hiring(cohorts=args.cohort, label=args.label, cap_usd=cap, today=args.today,
                          apply=args.apply, config_path=args.config, fixtures_dir=args.fixtures)
     return code
 

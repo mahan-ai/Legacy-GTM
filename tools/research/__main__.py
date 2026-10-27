@@ -605,9 +605,18 @@ def build_parser() -> argparse.ArgumentParser:
     evi.add_argument('--run', required=True)
     pe.set_defaults(func=cmd_email1)
 
-    from . import hiring
+    # inline like the others, so only `hiring` itself imports hiring.py (and treg)
     ph = sub.add_parser('hiring', help='hiring signal facts through treg (dry unless --apply)')
-    hiring.add_arguments(ph)
+    ph.add_argument('--cohort', action='append', required=True,
+                    help="pick's cohort file(s): <record_id>\\t<domain>... per line (repeatable)")
+    ph.add_argument('--label', required=True, help='run label, e.g. <round label>-hiring')
+    ph.add_argument('--cap-usd', type=float, default=None, dest='cap_usd',
+                    help='hard spend cap for this run (default $0.05, the per-batch price: hiring.DEFAULT_CAP_USD)')
+    ph.add_argument('--today', default=None, help='YYYY-MM-DD (rehearsals and fixture replays)')
+    ph.add_argument('--config', default=None,
+                    help='outreach copy YAML (default: --fixtures DIR/outreach-copy.yaml, else the committed one)')
+    ph.add_argument('--fixtures', default=None, help='replay recorded treg and Attio answers: zero network')
+    ph.add_argument('--apply', action='store_true', help='spend: without it nothing is read or written')
     ph.set_defaults(func=cmd_hiring)
 
     return p
