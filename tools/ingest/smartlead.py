@@ -228,6 +228,10 @@ _ALLOWED_WARMUP_FIELDS = frozenset({"warmup_enabled", "total_warmup_per_day",
 # Server errors a GET retries with backoff (a write never retries them).
 RETRY_GET_STATUSES = frozenset({500, 502, 503, 504})
 
+# A 2xx non-JSON body on one of these means the write landed (see
+# `SmartleadProvider._parse_body`); on a GET it is an error.
+WRITE_METHODS = frozenset({"POST", "PATCH", "PUT", "DELETE"})
+
 
 class SmartleadError(RuntimeError):
     """Raised on any non-429 HTTP error, and on a write whose read-back
@@ -1103,7 +1107,9 @@ class SmartleadProvider:
         errors (timeouts, dropped connections); then raises. A write is
         never retried on a 5xx or a network error: it may have landed. Every other `HTTPError` raises `SmartleadError` with a
         REDACTED url. Returns the parsed JSON — a dict OR a bare list,
-        since Smartlead returns bare lists from several endpoints."""
+        since Smartlead returns bare lists from several endpoints. A 2xx
+        non-JSON body goes through `_parse_body`: a write returns
+        `{"ok": True, "raw": ...}`, a GET raises `SmartleadError`."""
         query = dict(params or {})
         query["api_key"] = self.api_key
         url = self.base_url + path + "?" + urllib.parse.urlencode(query)
@@ -1121,8 +1127,9 @@ class SmartleadProvider:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     self._record_rate_limit_headers(r.headers)
                     raw = r.read()
+                    status = getattr(r, "status", None)
                     self.throttled += throttled_here
-                    return json.loads(raw) if raw else {}
+                    return self._parse_body(method, url, raw, status)
             except urllib.error.HTTPError as e:
                 self._record_rate_limit_headers(getattr(e, "headers", None))
                 # 5xx is retried on a GET only: a write that errored may
@@ -1154,6 +1161,36 @@ class SmartleadProvider:
                     f"smartlead {method} {redact(url)} -> network error after "
                     f"{attempt} retries: {type(e).__name__}"
                 ) from None
+
+    def _parse_body(self, method: str, url: str, raw: bytes, status=None):
+        """A 2xx body -> what `_request` returns. Empty -> `{}`; JSON -> the
+        parsed dict or bare list. A 2xx body that is NOT JSON (2026-10-27,
+        DS4 step 8: `DELETE /campaigns/{cid}/leads/{id}` answered 200 with
+        plain text, PROBE-0 saw the same on reply-email-thread):
+        - a write (POST/PATCH/PUT/DELETE) LANDED, so it returns
+          `{"ok": True, "raw": <text, at most 500 chars>}` instead of
+          raising. Raising there left callers half-done (the lead was gone
+          but unpush never set the enrollment to Never sent).
+        - a GET has no usable answer, so it raises `SmartleadError` naming
+          the redacted URL and the status. Never a bare JSONDecodeError.
+        The key is scrubbed from the body text too, in case a vendor page
+        ever echoes the request URL back."""
+        if not raw:
+            return {}
+        try:
+            return json.loads(raw)
+        except ValueError:      # JSONDecodeError, and UnicodeDecodeError on bytes
+            pass
+        text = raw.decode("utf-8", errors="replace")
+        if self.api_key:
+            text = text.replace(self.api_key, "***")
+        text = redact(text)
+        if method.upper() in WRITE_METHODS:
+            return {"ok": True, "raw": text[:500]}
+        raise SmartleadError(
+            f"smartlead {method} {redact(url)} -> {status or '2xx'} "
+            f"with a non-JSON body: {text[:200]!r}"
+        )
 
     def _get_404_none(self, path: str, params: dict | None = None):
         try:

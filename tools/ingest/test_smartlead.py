@@ -1862,6 +1862,89 @@ def test_writes_are_never_retried_on_network_errors_or_5xx():
         check(f"POST {label}: exactly one attempt", attempts["n"], 1)
 
 
+def test_write_with_a_non_json_2xx_body_returns_ok_raw():
+    """2026-10-27, DS4 step 8: `DELETE /campaigns/{cid}/leads/{id}` answered
+    200 'Lead deleted' (plain text). The delete LANDED, but `_request`
+    raised JSONDecodeError, so `unpush` never set the enrollment to Never
+    sent. A write with a non-JSON 2xx body now returns ok/raw."""
+    calls = []
+
+    def fake(req, timeout=None):
+        calls.append(req.get_method())
+        if req.get_method() == "GET":
+            return _FakeResponse(b'{"data": [{"id": 555, "email": "bob@examplepm.com"}]}')
+        return _FakeResponse(b"Lead deleted")
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False, sleep=lambda s: None)
+    try:
+        got = _with_urlopen(fake, lambda: p._request("DELETE", "/campaigns/cid-1/leads/555"))
+    except Exception as e:      # noqa: BLE001 - the regression IS a raise
+        got = f"raised {type(e).__name__}"
+    check("DELETE with a plain-text 200 returns ok/raw", got, {"ok": True, "raw": "Lead deleted"})
+
+    calls.clear()
+    try:
+        deleted = _with_urlopen(fake, lambda: p.delete_lead("cid-1", "bob@examplepm.com"))
+    except Exception as e:      # noqa: BLE001
+        deleted = f"raised {type(e).__name__}"
+    check("delete_lead returns True on a plain-text 200", deleted, True)
+    check("delete_lead made exactly one DELETE (no retry)", calls, ["GET", "DELETE"])
+
+    # Every write method, a long body capped at 500 chars, and the key
+    # scrubbed if a vendor page ever echoes the request URL.
+    long_body = ("x" * 600).encode()
+    for method in ("POST", "PATCH", "PUT", "DELETE"):
+        try:
+            r = _with_urlopen(lambda req, timeout=None: _FakeResponse(long_body),
+                              lambda: p._request(method, "/campaigns/1/leads", {"a": 1}))
+            got = (r.get("ok"), len(r.get("raw", "")))
+        except Exception as e:      # noqa: BLE001
+            got = f"raised {type(e).__name__}"
+        check(f"{method} non-JSON body capped at 500 chars", got, (True, 500))
+    echoed = b"<html>see https://server.smartlead.ai/api/v1/x?api_key=test-key</html>"
+    try:
+        r = _with_urlopen(lambda req, timeout=None: _FakeResponse(echoed),
+                          lambda: p._request("POST", "/campaigns/1/status", {"status": "PAUSED"}))
+        leaked = "test-key" in r["raw"]
+    except Exception as e:      # noqa: BLE001
+        leaked = f"raised {type(e).__name__}"
+    check("the key never appears in a write's raw text", leaked, False)
+
+
+def test_get_with_a_non_json_2xx_body_raises_redacted_smartlead_error():
+    """A GET has no usable answer without JSON: it fails loudly, as a
+    SmartleadError naming the path and status, never the key."""
+    resp = _FakeResponse(b"<html>gateway says hi, api_key=test-key</html>")
+    resp.status = 200
+    p = SmartleadProvider(api_key="test-key", dry_run=False, sleep=lambda s: None)
+    try:
+        _with_urlopen(lambda req, timeout=None: resp,
+                      lambda: p._request("GET", "/campaigns/9/leads", params={"limit": 1}))
+        check("GET non-JSON 200 raises", "no raise", "SmartleadError")
+    except SmartleadError as e:
+        msg = str(e)
+        check("the error names the path", "/campaigns/9/leads" in msg, True)
+        check("the error names the status", "-> 200" in msg, True)
+        check("the error never carries the key", "test-key" in msg, False)
+        check("the key is shown redacted", "api_key=***" in msg, True)
+    except Exception as e:      # noqa: BLE001
+        check("GET non-JSON 200 raises SmartleadError", type(e).__name__, "SmartleadError")
+
+
+def test_empty_and_json_2xx_bodies_are_unchanged():
+    p = SmartleadProvider(api_key="test-key", dry_run=False, sleep=lambda s: None)
+    for method in ("GET", "POST", "DELETE"):
+        got = _with_urlopen(lambda req, timeout=None: _FakeResponse(b""),
+                            lambda: p._request(method, "/campaigns/1"))
+        check(f"{method} empty 2xx body returns {{}}", got, {})
+    got = _with_urlopen(lambda req, timeout=None: _FakeResponse(b'{"id": 7, "name": "c"}'),
+                        lambda: p._request("POST", "/campaigns/create", {"name": "c"}))
+    check("a JSON dict body is returned as parsed", got, {"id": 7, "name": "c"})
+    got = _with_urlopen(lambda req, timeout=None: _FakeResponse(b'[{"id": 1}, {"id": 2}]'),
+                        lambda: p._request("GET", "/campaigns"))
+    check("a bare JSON list is returned as parsed", got, [{"id": 1}, {"id": 2}])
+
+
 # ---------------------------------------------------------------- run all
 
 def test_enrich_warmup():
@@ -1948,6 +2031,9 @@ TESTS = (
     test_get_retries_network_errors_and_5xx,
     test_get_network_error_exhausted_raises_smartlead_error,
     test_writes_are_never_retried_on_network_errors_or_5xx,
+    test_write_with_a_non_json_2xx_body_returns_ok_raw,
+    test_get_with_a_non_json_2xx_body_raises_redacted_smartlead_error,
+    test_empty_and_json_2xx_bodies_are_unchanged,
 )
 
 
