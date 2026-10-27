@@ -242,6 +242,53 @@ def test_report_fake_round():
         has('no exa log: per-batch sentence says not logged', text,
             f'Listing research Exa calls from subagents: not logged (exa_cli.py logging started '
             f'{rr.EXA_LOGGING_STARTED}).')
+        has('hook x magnet section before listing groups', text, '### Hook x magnet (round)')
+        check('hook x magnet comes before listing groups', text.index('### Hook x magnet (round)')
+              < text.index('### Listing groups (round)'), True)
+        has('config line, no preflight read this fixture', text, 'Config: outreach copy unknown version (not checked)')
+        has('H2 not Live with no preflight', text, 'H2 (hiring): not Live.')
+        has('check 7 degrades gracefully with no email1_tables.py yet', text,
+            'email1_tables.py is not built yet')
+
+
+def test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables():
+    """ORC-CUR check 7 / Config line / H2 row, with a fake email1_tables.py
+    (W2's module, built in parallel: CONTEXT says fake it in tests) so the
+    found-module path renders too, not just the graceful fallback."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        L = rs['label']
+        w(root, f'{RUNS}/{rs["plan_date"]}-{L}-preflight.json',
+          {'at': '2026-10-26T12:00:00Z',
+           'outreach_copy': {'status': 'fresh', 'version': 'oc-test-9', 'live_hooks': [
+               {'id': 'H1', 'signal': 'listing'}, {'id': 'H2', 'signal': 'hiring'}]}})
+        w(root, f'tools/research/runs/2026-10-13-{L}-hiring-facts.json', {'facts': []})
+
+        class FakeET:
+            @staticmethod
+            def load_rows(B):
+                return [{'record_id': f'{B}-p1', 'hook_id': 'H2', 'magnet_id': '24'}]
+
+            @staticmethod
+            def rule_hits(B):
+                return {'email1:em_dash': 1, 'email1:banned_tell': 2}
+
+            @staticmethod
+            def pair_table(rows):
+                return ['| Pair | People |', '|---|---|', f'| H2 x 24 | {len(rows)} |']
+        real = rr.email1_tables_mod
+        rr.email1_tables_mod = lambda: FakeET()
+        try:
+            path = rr.draft(rs, root)
+            text = open(os.path.join(root, path)).read()
+        finally:
+            rr.email1_tables_mod = real
+        has('config line shows the real version and status', text, 'Config: outreach copy oc-test-9 (fresh), '
+            '2 live hook(s).')
+        has('H2 row says Live and that hiring.py ran', text, 'H2 (hiring): Live, hiring.py ran this round.')
+        has('the fake pair table rendered', text, '| H2 x 24 | 2 |')
+        has('check 7 sums hits across both batches', text,
+            'Check 7 (email1 rules, 6 hit(s) across 2 email(s)): email1:banned_tell 4, email1:em_dash 2')
 
 
 def test_subagent_exa_spend():
@@ -1270,7 +1317,8 @@ def test_reject_rule_breakers():
             rd.attio_client = real
 
 
-TESTS = [test_report_fake_round, test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
+TESTS = [test_report_fake_round, test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables,
+        test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
          test_approval_refusals, test_not_in_review_refusal, test_gate_stop_holds_later_batches,

@@ -30,6 +30,7 @@ from __future__ import annotations
 import csv
 import glob
 import importlib
+import importlib.util
 import json
 import os
 import re
@@ -997,6 +998,70 @@ def preflight(rs: dict, root: str) -> dict:
     return readj(root, f"{RUNS}/{rs['plan_date']}-{rs['label']}-preflight.json", {}) or {}
 
 
+def email1_tables_mod():
+    """context/process/workflows/batch/email1_tables.py (W2, built in
+    parallel with or after this file): load_rows, pair_table, rule_hits.
+    Lazy, by path like batch.py's own siblings, and fault tolerant -- a
+    round report must still render when that module, or any email1 run,
+    doesn't exist yet. None when it can't be loaded at all."""
+    path = os.path.join(HERE, '..', 'batch', 'email1_tables.py')
+    if not os.path.exists(path):
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location('batch_cursor_email1_tables', path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:  # noqa: BLE001 - never fail the round report over this
+        return None
+
+
+def hook_magnet_section(rs: dict, root: str, facts: list[dict], pre: dict) -> list[str]:
+    """Hook x magnet (round): the Config line (outreach copy version and
+    status) and the H2 row (whether the hiring-signal hook is Live, and
+    whether hiring.py actually ran this round), then the pair table and
+    check 7 (email1 rule hits, via email1_tables.rule_hits -- imports
+    email1.check_email1, no copied regexes, and never LISTING_MAX_DAYS: the
+    listing window for a listing-hook draft is the sheet's own, F9.6).
+    Before '### Listing groups (round)' (CONTEXT SS4.2)."""
+    L = rs['label']
+    oc = pre.get('outreach_copy') or {}
+    live_hooks = oc.get('live_hooks') or []
+    h2 = next((h for h in live_hooks if h.get('signal') == 'hiring'), None)
+    lines = ['', '### Hook x magnet (round)', '',
+            f"Config: outreach copy {oc.get('version') or 'unknown version'} "
+            f"({oc.get('status') or 'not checked'}), {len(live_hooks)} live hook(s)."]
+    hiring_ran = bool(glob.glob(os.path.join(root, 'tools/research/runs', f'*-{L}-hiring-facts.json')))
+    lines.append(f"H2 (hiring): {'Live' if h2 else 'not Live'}"
+                 + (f", hiring.py {'ran' if hiring_ran else 'did not run'} this round" if h2 else '') + '.')
+    et = email1_tables_mod()
+    if et is None:
+        lines += ['', 'Pair table and check 7 (email1 rule hits): email1_tables.py is not built yet.', '']
+        return lines
+    rows: list = []
+    hits: Counter = Counter()
+    for f in facts:
+        try:
+            rows += list(et.load_rows(f['B']) or [])
+        except Exception:  # noqa: BLE001 - no email1 run for this batch: skip it, never fail the report
+            continue
+        try:
+            for code, n in dict(et.rule_hits(f['B']) or {}).items():
+                hits[code] += n
+        except Exception:  # noqa: BLE001
+            pass
+    if not rows:
+        lines += ['', 'No email1 run for any batch this round.', '']
+        return lines
+    try:
+        lines += [''] + list(et.pair_table(rows) or [])
+    except Exception:  # noqa: BLE001 - the pair table is a nicety; check 7's count still renders
+        pass
+    lines += ['', f"Check 7 (email1 rules, {sum(hits.values())} hit(s) across {len(rows)} email(s)): "
+                  + (', '.join(f'{code} {n}' for code, n in sorted(hits.items())) if hits else 'none'), '']
+    return lines
+
+
 def render_vendor(rs: dict, root: str) -> list[str]:
     """The vendor health batch.py check read before the round (the daily
     review's red flags), first in the report: Luka 10-08, a paid vendor
@@ -1158,6 +1223,7 @@ def render(rs: dict, root: str, facts: list[dict], bank: dict) -> str:
         lines += table(('Batch', 'Status', 'Pushed', 'Held', 'Report'),
                        [(b, d.get('status'), d.get('pushed', '-'), d.get('held', '-'), d.get('report') or '-')
                         for b, d in sorted(rs['dispatch'].items())])
+    lines += hook_magnet_section(rs, root, facts, preflight(rs, root))
     lines += ['', '### Listing groups (round)', '']
     allg: dict[str, list[str]] = {}
     for f in facts:

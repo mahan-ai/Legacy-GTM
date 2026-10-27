@@ -109,7 +109,7 @@ and the run reports (re-verify numbers from the files, never from subagent notes
    borderline accounts with evidence ("Luka decides"; never change icp_status); copy rules
    (no em or en dashes, no "came across / saw / noticed", no explaining their business to
    them); full company names; email 1 rules (the magnet line not sent word for word, or a
-   subject repeating the hook's own filled subject).
+   subject that does not match the hook's own filled subject).
 5. Table "Group | Accounts": 1 · Listing with days / 2 · Listing, no days / 3 · No listing of
    their own / Not researched.
 6. Table "Level | Lane | Use case | People" (the plan by campaign) and the lane totals.
