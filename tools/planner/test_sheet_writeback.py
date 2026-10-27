@@ -124,6 +124,21 @@ def test_person_pick_to_dict_is_json_safe() -> None:
                                    'persona_source', 'company_domain', 'job_title')},
           {'campaign_row': None, 'campaign_ids': [], 'use_case': None, 'needs_contact': False,
            'persona_source': 'record', 'company_domain': None, 'job_title': None})
+    # PLN-2 (sales hook x magnet, CONTEXT.md §3.7): `tried_magnets` defaults
+    # to an empty frozenset, and to_dict must leave the key OUT entirely
+    # then, byte for byte, same as every pick before this feature existed —
+    # never present-but-empty.
+    check("non-magnet pick's to_dict has no tried_magnets key at all", 'tried_magnets' in as_dict, False)
+    plain_dict = dataclasses.replace(pick, tried_magnets=frozenset()).to_dict()
+    check("byte for byte identical whether tried_magnets is explicit-empty or left at its default",
+          plain_dict, as_dict)
+
+    with_magnets = dataclasses.replace(pick, tried_magnets=frozenset({'91', '90'})).to_dict()
+    check("a magnet pick's to_dict DOES carry tried_magnets, sorted",
+          with_magnets.get('tried_magnets'), ['90', '91'])
+    check("every other key is unchanged by adding tried_magnets",
+          {k: v for k, v in with_magnets.items() if k != 'tried_magnets'}, as_dict)
+    json.dumps(with_magnets)
 
     allocated = dataclasses.replace(
         pick, campaign_row=7, campaign_id='cid-1', use_case='owner-reporting',
