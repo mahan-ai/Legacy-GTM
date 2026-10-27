@@ -257,6 +257,72 @@ for fn in $FUNCTIONS; do
   fi
 done
 
+# The import smoke's stand-in for the two modules the Lambda Python runtime
+# ships (boto3, botocore) and nothing else. Inert: no attribute talks to AWS.
+# Enough for what the handlers touch at import (boto3.client(...) at module
+# level, `from botocore.exceptions import ClientError`), plus Session,
+# resource() and botocore.config.Config so an ordinary new use of the
+# runtime's own SDK never trips the smoke on a laptop.
+write_runtime_stub() {  # dir
+  local d="$1"
+  mkdir -p "$d/boto3" "$d/botocore"
+  cat > "$d/boto3/__init__.py" <<'PY'
+"""deploy-clean.sh import-smoke stub; the Lambda runtime ships the real boto3."""
+
+
+class _Inert:
+    def __init__(self, *args, **kwargs):
+        pass
+
+    def __getattr__(self, name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        return _Inert()
+
+    def __call__(self, *args, **kwargs):
+        return _Inert()
+
+
+class Session(_Inert):
+    pass
+
+
+def client(*args, **kwargs):
+    return _Inert()
+
+
+def resource(*args, **kwargs):
+    return _Inert()
+PY
+  cat > "$d/botocore/__init__.py" <<'PY'
+"""deploy-clean.sh import-smoke stub; the Lambda runtime ships the real botocore."""
+PY
+  cat > "$d/botocore/exceptions.py" <<'PY'
+class BotoCoreError(Exception):
+    pass
+
+
+class ClientError(Exception):
+    def __init__(self, error_response=None, operation_name=None):
+        self.response = error_response or {}
+        self.operation_name = operation_name
+        super().__init__(f"stub ClientError ({operation_name})")
+
+
+def __getattr__(name):  # any other botocore exception: a BotoCoreError subclass
+    if name.startswith("__"):
+        raise AttributeError(name)
+    cls = type(name, (BotoCoreError,), {})
+    globals()[name] = cls
+    return cls
+PY
+  cat > "$d/botocore/config.py" <<'PY'
+class Config:
+    def __init__(self, *args, **kwargs):
+        self.args, self.kwargs = args, kwargs
+PY
+}
+
 # ── step 7: build the zip from the worktree, smoke-test the import ──────────
 # `deploy.sh` rebuilds this same package at step 10 (the forward path; it
 # has no standalone "build only" mode), so this pre-build exists only to
@@ -296,10 +362,40 @@ else
   echo "package $(du -h "$EXPECTED_ZIP" 2>/dev/null | cut -f1)"
   SMOKE_DIR="$(mktemp -d)"
   unzip -q "$EXPECTED_ZIP" -d "$SMOKE_DIR"
-  (cd "$SMOKE_DIR" && python3 -c 'import ingest.reply_agent, ingest.events, lambda_handler, reply_handler') \
-    && echo "import smoke: ok" \
-    || { echo "REFUSED: the zip's import smoke failed" >&2; rm -rf "$SMOKE_DIR"; exit 1; }
-  rm -rf "$SMOKE_DIR"
+  # The smoke proves OUR code and the deps we package import. Two things the
+  # Lambda itself provides are not in the zip, so a laptop must not fail the
+  # smoke for lacking them (DS5a step 1, 2026-10-27: /opt/homebrew python3
+  # had no boto3, and a sound tree was refused with ModuleNotFoundError):
+  #   - boto3/botocore ship with the Lambda Python runtime. Stubbed ONLY when
+  #     this python can't import them, and nothing else is ever stubbed:
+  #     every other missing module or import error still refuses. Nothing is
+  #     ever installed.
+  #   - lambda_handler.py reads os.environ["INGEST_BUCKET"] and
+  #     ["APP_PASSWORD"] at import; deploy.sh sets both on the Lambda on every
+  #     deploy (INGEST_BUCKET is computed there, never in .env). Unset here,
+  #     they get placeholders, never real values, and are never printed.
+  STUB_DIR=""
+  SMOKE_PYTHONPATH="${PYTHONPATH:-}"
+  if ! (cd "$SMOKE_DIR" && python3 -c 'import boto3, botocore.exceptions') >/dev/null 2>&1; then
+    STUB_DIR="$(mktemp -d)"
+    write_runtime_stub "$STUB_DIR"
+    SMOKE_PYTHONPATH="$STUB_DIR${PYTHONPATH:+:$PYTHONPATH}"
+    echo "import smoke: boto3 stubbed (runtime-provided)"
+  fi
+  PLACEHOLDERED=""
+  [ -n "${INGEST_BUCKET:-}" ] || PLACEHOLDERED="$PLACEHOLDERED INGEST_BUCKET"
+  [ -n "${APP_PASSWORD:-}" ] || PLACEHOLDERED="$PLACEHOLDERED APP_PASSWORD"
+  [ -z "$PLACEHOLDERED" ] || echo "import smoke: placeholder env for${PLACEHOLDERED} (deploy.sh sets them on the Lambda)"
+  if (cd "$SMOKE_DIR" && PYTHONPATH="$SMOKE_PYTHONPATH" AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-$REGION}" \
+      INGEST_BUCKET="${INGEST_BUCKET:-smoke-placeholder}" APP_PASSWORD="${APP_PASSWORD:-smoke-placeholder}" \
+      python3 -c 'import ingest.reply_agent, ingest.events, lambda_handler, reply_handler'); then
+    echo "import smoke: ok"
+  else
+    echo "REFUSED: the zip's import smoke failed" >&2
+    rm -rf "$SMOKE_DIR" ${STUB_DIR:+"$STUB_DIR"}
+    exit 1
+  fi
+  rm -rf "$SMOKE_DIR" ${STUB_DIR:+"$STUB_DIR"}
 fi
 
 # ── step 10: run the real deploy from the worktree ───────────────────────────
