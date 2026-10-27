@@ -1504,7 +1504,7 @@ class _FakeProvider:
                 text_only=True, schedule=Schedule(timezone="America/Detroit", start="10:00", end="18:00"),
                 raw={"created_at": "2026-10-26T00:00:00Z", "lead_count": 1}),
         }
-        self._leads = {}  # email -> {"id": str, "custom_fields": dict}
+        self._leads = {}  # email -> {"id": str, "custom_fields": dict, "cid": str, "status": str}
         self.calls = []
         self.dry_run = False
         self.api_key = "fake"
@@ -1520,7 +1520,11 @@ class _FakeProvider:
         self.calls.append((method, path, params, body))
         if method == "GET" and path == "/leads/":
             row = self._leads.get((params or {}).get("email"))
-            return {"data": [row]} if row else {"data": []}
+            if not row:
+                return {"data": []}
+            return {"data": [{"id": row["id"], "custom_fields": row["custom_fields"],
+                              "campaign_lead_map": [{"campaign_id": row["cid"],
+                                                     "status": row["status"]}]}]}
         return {"ok": True}
 
     def add_lead(self, cid, lead):
@@ -1528,12 +1532,28 @@ class _FakeProvider:
         cf = {}
         for k, v in cv.items():
             cf[k] = html_field(v) if k in ("email_1", "email_2", "email_3") else v
-        self._leads[lead["email"]] = {"id": f"lead-{len(self._leads) + 1}", "custom_fields": cf}
+        self._leads[lead["email"]] = {"id": f"lead-{len(self._leads) + 1}", "custom_fields": cf,
+                                      "cid": str(cid), "status": "INPROGRESS"}
         return True
 
     def delete_lead(self, cid, email):
         self._leads.pop(email, None)
         return True
+
+    def campaigns_holding(self, emails):
+        out = {}
+        for e in emails:
+            row = self._leads.get(e)
+            if row:
+                out[e.strip().lower()] = {row["cid"]}
+        return out
+
+    def lead_status_counts(self, cid):
+        counts: dict[str, int] = {}
+        for row in self._leads.values():
+            if row["cid"] == str(cid):
+                counts[row["status"]] = counts.get(row["status"], 0) + 1
+        return counts
 
     def resume_lead(self, cid, email):
         self.calls.append(("resume", cid, email))
@@ -1543,6 +1563,76 @@ class _FakeProvider:
         c = self._campaigns[str(cid)]
         import dataclasses
         self._campaigns[str(cid)] = dataclasses.replace(c, status="active")
+
+
+class _FakeAttio:
+    """A tiny stand-in for `attio.Attio`, enough for this module's own
+    `--selftest` coverage of inspect/unpush/readback/render-test: never a
+    network call, never requires `ATTIO_API_KEY`. `people`/`enrollments`
+    are plain Attio-shaped records; `query`/`by_ids` read them, `merge`
+    mutates them in place and is recorded onto `.merges`."""
+
+    def __init__(self, people=(), enrollments=()):
+        self.people = [dict(p) for p in people]
+        self.enrollments = [dict(e) for e in enrollments]
+        self.merges = []
+        self.dry_run = False
+
+    def query(self, object_name, filter=None, limit=None):
+        from .attio import Attio
+        filt = filter or {}
+        if object_name == "people":
+            email = str(filt.get("email_addresses") or "").strip().lower()
+            if not email:
+                return list(self.people)
+            return [p for p in self.people if Attio.value(p, "email_addresses") == email]
+        if object_name == "campaign_enrollments":
+            person_ref = (filt.get("person") or {}).get("target_record_id")
+            return [e for e in self.enrollments
+                   if ((e.get("values") or {}).get("person") or [{}])[0].get("target_record_id")
+                   == person_ref]
+        return []
+
+    def by_ids(self, object_name, ids):
+        from .attio import Attio
+        wanted = set(ids)
+        source = self.people if object_name == "people" else self.enrollments
+        return {Attio.record_id(r): r for r in source if Attio.record_id(r) in wanted}
+
+    def merge(self, object_name, record_id, values):
+        self.merges.append((object_name, record_id, dict(values)))
+        target = self.enrollments if object_name == "campaign_enrollments" else self.people
+        for r in target:
+            if r.get("id", {}).get("record_id") == record_id:
+                r.setdefault("values", {})
+                for k, v in values.items():
+                    r["values"][k] = [{"value": v, "option": {"title": v}}]
+
+
+def _fixture_person(rid: str, email: str, *, send_vars: dict | None = None,
+                    review_email: str = "", job_title: str = "", target_level: str = "",
+                    hook_status: str = "") -> dict:
+    values = {
+        "email_addresses": [{"email_address": email}],
+        "send_vars": [{"value": json.dumps(send_vars or {})}],
+        "review_email": [{"value": review_email}],
+    }
+    if job_title:
+        values["job_title"] = [{"value": job_title}]
+    if target_level:
+        values["target_level"] = [{"option": {"title": target_level}}]
+    if hook_status:
+        values["hook_status"] = [{"option": {"title": hook_status}}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _fixture_enrollment(rid: str, person_id: str, *, smartlead_campaign_id: str,
+                        outcome: str = "Active") -> dict:
+    return {"id": {"record_id": rid}, "values": {
+        "person": [{"target_record_id": person_id}],
+        "smartlead_campaign_id": [{"value": smartlead_campaign_id}],
+        "outcome": [{"option": {"title": outcome}}],
+    }}
 
 
 def _fake_sales_send_module():
@@ -1607,6 +1697,26 @@ def selftest() -> list[str]:
     check("status: the untouched Planning magnet row needs no write at all "
           "(status_updates never emits a no-op)",
           status_updates(live_grid, to="Planning", archive_legacy=False), [])
+    check("LEGACY_ARCHIVE_NAMES is the 5 legacy rows, listing-named included "
+          "(the PRD: 'the 5 legacy email sales rows go to Archived')",
+          sorted(LEGACY_ARCHIVE_NAMES),
+          sorted(["sales/Leasing/L4/C-suite/11-250/slow-listing",
+                 "sales/Leasing/L4/C-suite/11-250/listing-named",
+                 "sales/Leasing/L3/Head/11-250/slow-listing",
+                 "sales/Leasing/L2/Manager/11-250/slow-listing",
+                 "sales/Leasing/L1/Agent/11-250/intro"]))
+    # The base fixture grid has only 4 legacy rows; add the 5th
+    # (listing-named) by hand so the fix actually gets exercised, not
+    # just the 4 the fixture happened to already carry (the bug this
+    # catches: a fixture with only 4 legacy rows can "pass" either way).
+    five_legacy_grid = [list(r) for r in live_grid]
+    five_legacy_grid.append(["sales/Leasing/L4/C-suite/11-250/listing-named", "Live"] + [""] * 13)
+    five_updates = status_updates(five_legacy_grid, to="Live", archive_legacy=True)
+    five_touched = {five_legacy_grid[row_num - 1][idx["name"]] for row_num, _, _ in five_updates}
+    check("status --archive-legacy archives listing-named too, not just its 4 siblings",
+          "sales/Leasing/L4/C-suite/11-250/listing-named" in five_touched, True)
+    check("status --archive-legacy archives all 5 legacy rows when all 5 are on the tab",
+          sum(1 for _, _, v in five_updates if v == "Archived"), 5)
 
     # ---- cmd_rows / cmd_status end to end, against a _FakeSheet (read-back included)
     real_sheet_client = _sheet_client
@@ -1655,6 +1765,49 @@ def selftest() -> list[str]:
                                  "window 10:00-18:00 America/Detroit")),
           True)
 
+    # ---- _inspect_lead: the lead's OWN campaign, never the first in dict order
+    lead_provider = _FakeProvider()
+    lead_review = "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    lead_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+              "subject_1": "leasing at Atrium",
+              "email_1": "Hi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka",
+              "email_2": "", "email_3": ""}
+    lead_person = _fixture_person("p1", "bob@acmepm.com", send_vars=lead_sv, review_email=lead_review)
+    lead_attio = _FakeAttio(people=[lead_person])
+    # ids_by_name deliberately puts the OTHER campaign (4086413, where this
+    # lead is NOT) first: the old bug read whichever name came first in
+    # dict order, since `provider._resolve_lead_id(email)` alone proves
+    # only that the lead exists SOMEWHERE, not in which named campaign.
+    lead_ids_by_name = {"sales/Leasing/L4/C-suite/11-250/slow-listing": "4086413",
+                       "sales/Leasing/L4/C-suite/11-250/magnet": "9000001"}
+    lead_provider.add_lead("9000001", {"email": "bob@acmepm.com",
+                                       "custom_variables": {"subject_1": lead_sv["subject_1"],
+                                                            "email_1": lead_sv["email_1"],
+                                                            "email_2": "", "email_3": ""}})
+    import io
+    import contextlib as _ctx
+    buf = io.StringIO()
+    with _ctx.redirect_stdout(buf):
+        _inspect_lead(lead_provider, lead_attio, "bob@acmepm.com", lead_ids_by_name)
+    out = buf.getvalue()
+    check("_inspect_lead: names the campaign the lead is ACTUALLY in "
+          "(sales/.../magnet), not the first id in ids_by_name's dict order "
+          "(sales/.../slow-listing)",
+          "sales/Leasing/L4/C-suite/11-250/magnet" in out
+          and "slow-listing" not in out,
+          True)
+    check("_inspect_lead: prints ACTIVE (our vocabulary), never Smartlead's own "
+          "INPROGRESS word and never the campaign's own status",
+          "ACTIVE" in out and "INPROGRESS" not in out and "DRAFT" not in out,
+          True)
+    check("_inspect_lead: prints all 4 field-equal lines, all True for a clean push",
+          (out.count("equal True"), out.count("equal False")), (4, 0))
+    buf2 = io.StringIO()
+    with _ctx.redirect_stdout(buf2):
+        _inspect_lead(lead_provider, lead_attio, "nobody@x.com", lead_ids_by_name)
+    check("_inspect_lead: an unknown email reports plainly, not found in any named campaign",
+          buf2.getvalue(), "nobody@x.com · not found in any named campaign\n")
+
     # ---- per_lead_vars / render-test, with and without a fake sales_send
     review = "Campaign: sales/Leasing/L4/C-suite/11-250/magnet\nPair: H1 x 24\nVerifier: pass\n\n" \
             "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
@@ -1685,6 +1838,107 @@ def selftest() -> list[str]:
           (payload["email"], payload["first_name"], payload["company_name"],
            set(payload["custom_variables"])),
           ("bob+e2e-d1-001@naironapp.com", "E2E", "Acme PM", set(REQUIRED_VARS)))
+
+    # ---- cmd_render_test --apply: per_lead_hold, the frozen Attio-person refusal
+    # (F26.4's mutation-check target), --force-mismatch timing, the dev overlay
+    # write, and --no-activate/unpush-check, all through monkeypatched factories
+    # (never a real Attio/Smartlead/S3 call).
+    real_attio_client, real_provider, real_campaign_ids, real_overlay = (
+        _attio_client, _provider, _campaign_ids, write_dev_overlay_entry)
+
+    def _rt_run(person, *, campaign="magnet", allow_draft=False, no_activate=False,
+               force_mismatch=False, to="bob+e2e-d1-001@naironapp.com",
+               extra_people=(), cid="9000001"):
+        fake_provider = _FakeProvider()
+        fake_attio = _FakeAttio(people=[person, *extra_people])
+        overlay_calls = []
+        globals()["_attio_client"] = lambda **k: fake_attio
+        globals()["_provider"] = lambda env, **k: fake_provider
+        globals()["_campaign_ids"] = lambda env: {_RENDER_TEST_CAMPAIGNS[campaign]: cid}
+        globals()["write_dev_overlay_entry"] = lambda entry, **k: overlay_calls.append(entry)
+        try:
+            buf = io.StringIO()
+            with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
+                rc = cmd_render_test(argparse.Namespace(
+                    person="p1", fixture=None, to=to, campaign=campaign,
+                    allow_draft=allow_draft, no_activate=no_activate,
+                    force_mismatch=force_mismatch, apply=True))
+            return rc, buf.getvalue(), fake_provider, overlay_calls
+        finally:
+            globals()["_attio_client"], globals()["_provider"] = real_attio_client, real_provider
+            globals()["_campaign_ids"] = real_campaign_ids
+            globals()["write_dev_overlay_entry"] = real_overlay
+
+    approved_sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+                  "_hook_id": "H1", "_magnet_id": "24", "_config_version": "v1",
+                  "email_2": "Bob, one more thing.", "email_3": "Last note."}
+    approved_review = "Subject: leasing at Atrium\n\nHi Bob,\n\nhook line. magnet line.\n\nBest,\nLuka"
+    approved_person = _fixture_person("p1", "bob@acmepm.com", send_vars=approved_sv,
+                                      review_email=approved_review, hook_status="approved")
+
+    rc, out, fp, overlay_calls = _rt_run(approved_person)
+    check("render-test --apply: an approved per-lead person pushes clean, "
+          "all 4 fields read back equal",
+          (rc, "subject equal True" in out, "email_1 equal True" in out,
+           "email_2 equal True" in out, "email_3 equal True" in out),
+          (0, True, True, True, True))
+    check("render-test --apply: writes exactly one dev overlay entry, by email, "
+          "with the enrollment's hook_id/magnet_id/config_version",
+          (len(overlay_calls), overlay_calls[0]["email"], overlay_calls[0]["enrollment"]["hook_id"],
+           overlay_calls[0]["enrollment"]["magnet_id"]),
+          (1, "bob+e2e-d1-001@naironapp.com", "H1", "24"))
+    check("render-test --apply: a magnet-campaign push activates the dev campaign "
+          "(it started DRAFT)",
+          fp.campaign("9000001").status, "active")
+
+    draft_person = _fixture_person("p1", "bob@acmepm.com", send_vars=approved_sv,
+                                   review_email=approved_review, hook_status="draft")
+    rc_draft, out_draft, _, _ = _rt_run(draft_person, allow_draft=False)
+    check("render-test --apply: a draft (unapproved) pick refuses without --allow-draft",
+          (rc_draft, "REFUSED" in out_draft), (2, True))
+    rc_allowed, out_allowed, _, _ = _rt_run(draft_person, allow_draft=True)
+    check("render-test --apply: --allow-draft lets a review_pending (draft) pick through",
+          rc_allowed, 0)
+    rejected_person = _fixture_person("p1", "bob@acmepm.com", send_vars=approved_sv,
+                                      review_email=approved_review, hook_status="rejected")
+    rc_rejected, out_rejected, _, _ = _rt_run(rejected_person, allow_draft=True)
+    check("render-test --apply: --allow-draft never lets a REJECTED pick through "
+          "(only review_pending is 'draft')",
+          rc_rejected, 2)
+
+    # The mutation-check target (F26.4): the exact frozen refusal string,
+    # ellipsis character included, the record id included. A mutation that
+    # drops the (<rid>) or swaps the ellipsis for three dots must make this
+    # fail.
+    existing = _fixture_person("existing-1", "bob+e2e-d1-001@naironapp.com")
+    rc_attio, out_attio, _, _ = _rt_run(approved_person, extra_people=[existing])
+    check("render-test --apply: REFUSED, byte for byte, when the final address is "
+          "already an Attio person (F26.4 mutation-check target)",
+          (rc_attio,
+           "REFUSED: bob+e2e-d1-001@naironapp.com is an Attio person (existing-1): "
+           "use a +e2e-d1-… seed" in out_attio),
+          (2, True))
+
+    rc_fm, out_fm, fp_fm, _ = _rt_run(approved_person, force_mismatch=True,
+                                      campaign="readback-check")
+    check("render-test --force-mismatch: the push itself still lands the CORRECT "
+          "email_1 (only email_2 is corrupted, and only AFTER the push)",
+          fp_fm._leads["bob+e2e-d1-001@naironapp.com"]["custom_fields"].get("email_1"),
+          html_field(approved_review.split("\n\n", 1)[1]))
+    check("render-test --force-mismatch: the printed read-back line catches exactly "
+          "the corrupted field (email_2), with the others still equal",
+          ("email_2 equal False" in out_fm, "subject equal True" in out_fm,
+           "email_1 equal True" in out_fm, "email_3 equal True" in out_fm),
+          (True, True, True, True))
+
+    rc_na, out_na, fp_na, _ = _rt_run(approved_person, no_activate=True)
+    check("render-test --no-activate: pushes and reads back, but leaves the "
+          "campaign exactly as it found it",
+          fp_na.campaign("9000001").status, "draft")
+    rc_uc, out_uc, fp_uc, _ = _rt_run(approved_person, campaign="unpush-check")
+    check("render-test: unpush-check never activates, even without --no-activate "
+          "(CONTEXT.md §3.11: it stays DRAFTED on purpose)",
+          fp_uc.campaign("9000001").status, "draft")
 
     # ---- readback
     fake_provider = _FakeProvider()
