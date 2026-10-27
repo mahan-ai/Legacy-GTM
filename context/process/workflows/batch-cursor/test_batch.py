@@ -1170,6 +1170,7 @@ def test_check_writes_the_preflight():
             urllib.request.urlopen = urlopen
             with patched(sheet_status=lambda e, snap: ('fixture', True), sheet_reader=lambda e, snap: reader,
                          vendor_health=lambda e: vh, spend_check=lambda e: dict(GUARD_OK),
+                         outreach_copy_check=FRESH_OC,
                          engine_check=lambda e: batch.engine_verdict({'campaigns': [
                              {'seatId': 'luka', 'live': True, 'seatCapacity': {'canPace': True}}]})):
                 for day, want in (('2026-10-14', 0), ('2026-10-15', 1)):
@@ -1195,6 +1196,13 @@ def test_check_writes_the_preflight():
 
 
 GUARD_OK = {'ok': True, 'apify_left_usd': 36.36, 'findymail_has_capacity': True, 'refuse': [], 'warn': []}
+
+
+def FRESH_OC(e, reader):
+    """A stand-in `outreach_copy_check` for tests that are about something
+    else: FRESH, no Live hiring hook, so it never adds its own 'bad'."""
+    return 'outreach copy: FRESH oc-test (exported 2026-10-26T00:00:00Z)', \
+        {'status': 'fresh', 'version': 'oc-test', 'live_hooks': []}, 0
 
 
 def test_check_runs_the_spend_guard():
@@ -1248,6 +1256,7 @@ def test_check_runs_the_spend_guard():
                     return guard(e)
                 with patched(sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
                              spend_check=spend if name != 'broken' else batch.spend_check,
+                             outreach_copy_check=FRESH_OC,
                              code_import=batch.code_import if name != 'broken' else broken):
                     out = os.path.join(root, f'pre-{name}.json')
                     buf = io.StringIO()
@@ -1281,6 +1290,65 @@ def test_check_runs_the_spend_guard():
             check("the guard read this machine's secrets", seen, ['x', 'x', 'x'])
         finally:
             urllib.request.urlopen = real_open
+
+
+def test_check_outreach_copy_and_treg():
+    """ORC-CUR's own addition to `check`: `outreach_copy_check` runs, its
+    first line prints, a non-fresh result fails closed ('outreach copy' in
+    bad, NOT READY), and TREG_TOKEN is required only once a Live hook has
+    signal hiring (H2) — never when H2 isn't Live, and never a stop by
+    itself when the token is present."""
+    import argparse
+    import urllib.request
+
+    class Answer:
+        def read(self):
+            return b'{"results": []}'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    vh = {'flags': [], 'table': ['```', 'x', '```'], 'notes': []}
+    envs = dict({k: 'x' for k in batch.REQUIRED_ENV}, SENDING_PROVIDER='smartlead', GSHEETS_BIN=None,
+                GSHEETS_REFRESH_TOKEN=None, TREG_TOKEN=None)
+    cases = (
+        ('stale, H2 not Live', lambda e, r: ('outreach copy: STALE oc-1 (sheet fingerprint differs)',
+                                             {'status': 'stale', 'live_hooks': []}, 2),
+         None, True, 'treg: not needed (H2 not Live)'),
+        ('fresh, H2 Live, no token', FRESH_OC_HIRING, None, True, 'treg: TREG_TOKEN MISSING (H2 is Live)'),
+        ('fresh, H2 Live, token set', FRESH_OC_HIRING, 'tok', False, 'treg: ok (H2 is Live)'),
+        ('fresh, H2 not Live', FRESH_OC, None, False, 'treg: not needed (H2 not Live)'),
+    )
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
+        batch.ROOT = root
+        real_open = urllib.request.urlopen
+        try:
+            urllib.request.urlopen = lambda req, timeout=30: Answer()
+            for name, oc_fn, treg_tok, want_bad, want_line in cases:
+                with environ(TREG_TOKEN=treg_tok), patched(
+                        sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
+                        spend_check=lambda e: dict(GUARD_OK), outreach_copy_check=oc_fn):
+                    out = os.path.join(root, 'pre-oc.json')
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = batch.cmd_check(argparse.Namespace(sheet_snapshot=None, linkedin=False,
+                                                                plan_today=None, out=out))
+                    text, rec = buf.getvalue(), json.load(open(out))
+                    check(f'{name}: treg line', want_line in text, True)
+                    check(f'{name}: bad has outreach copy or TREG only as expected',
+                          'outreach copy' in rec['bad'] or 'TREG_TOKEN' in rec['bad'], want_bad)
+                    if want_bad:
+                        check(f'{name}: rc non-zero', rc != 0, True)
+        finally:
+            urllib.request.urlopen = real_open
+
+
+def FRESH_OC_HIRING(e, reader):
+    """A Live hook with signal hiring (H2), fresh otherwise."""
+    return 'outreach copy: FRESH oc-test (exported 2026-10-26T00:00:00Z)', \
+        {'status': 'fresh', 'version': 'oc-test', 'live_hooks': [{'id': 'H2', 'signal': 'hiring'}]}, 0
 
 
 def test_first_listings_cover_the_contact_list():
@@ -1341,7 +1409,8 @@ TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rou
          test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
          test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
          test_log_sync_runs_in_the_background, test_apify_concurrency_field, test_demand_check, test_engine_verdict,
-         test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard)
+         test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard,
+         test_check_outreach_copy_and_treg)
 
 
 def main() -> int:

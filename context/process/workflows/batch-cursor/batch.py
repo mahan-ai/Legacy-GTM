@@ -53,6 +53,7 @@ import argparse
 import contextlib
 import fcntl
 import glob
+import io
 import json
 import math
 import os
@@ -62,6 +63,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import date, datetime, timedelta, timezone
 
@@ -1258,6 +1260,37 @@ def code_import(name: str):
     return importlib.import_module(name)
 
 
+def outreach_copy_check(e: dict, reader) -> tuple[str, dict, int]:
+    """Runs CFG-3's own `outreach_copy_cli check --json` in process (loaded
+    from the real code root via `code_import`, so it works whatever
+    `batch.ROOT` a test points at). `reader` is this call's own sheet
+    client (None with no sheet source: that alone makes it ERROR
+    config:sheet_unreadable, same as every other sheet-backed check here).
+    Returns (first printed line, the --json record, exit code); a test
+    patches this one function rather than faking a subprocess."""
+    oc_cli = code_import('tools.ingest.outreach_copy_cli')
+
+    def _run(args, input_text=None):
+        p = subprocess.run(args, cwd=ROOT, env=e, capture_output=True, text=True, timeout=120, input=input_text)
+        return oc_cli._Result(p.returncode, p.stdout, p.stderr)
+    deps = oc_cli.Deps(run=_run, sheet_client=reader)
+    fd, out_path = tempfile.mkstemp(suffix='.json')
+    os.close(fd)
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = oc_cli.main(['check', '--json', out_path], deps=deps)
+        rec = readj(out_path, {})
+    finally:
+        try:
+            os.unlink(out_path)
+        except OSError:
+            pass
+    text = buf.getvalue().strip()
+    first = text.splitlines()[0] if text else 'outreach copy: not read (no output)'
+    return first, rec, rc
+
+
 def sheet_ids() -> tuple[str, str]:
     """The planner's sheet id and Campaigns range."""
     sheet_mod = code_import('tools.planner.sheet')
@@ -1507,8 +1540,25 @@ def cmd_check(a) -> int:
     print(f'sheet: {where}')
     if not ok:
         bad.append('sheet')
+    reader = sheet_reader(e, a.sheet_snapshot) if ok else None
+    try:
+        oc_line, oc_rec, oc_rc = outreach_copy_check(e, reader)
+    except Exception as ex:  # noqa: BLE001 - fail closed: a crash is still 'bad', never a stop
+        oc_line, oc_rec, oc_rc = f'outreach copy: not read ({type(ex).__name__}: {redact(str(ex))})', {}, 1
+    print(oc_line)
+    rec['outreach_copy'] = oc_rec
+    if oc_rc != 0:
+        bad.append('outreach copy')
+    live_hooks = oc_rec.get('live_hooks') or []
+    h2_live = any(h.get('signal') == 'hiring' for h in live_hooks)
+    if h2_live and not e.get('TREG_TOKEN'):
+        print('treg: TREG_TOKEN MISSING (H2 is Live)')
+        bad.append('TREG_TOKEN')
+    elif h2_live:
+        print('treg: ok (H2 is Live)')
+    else:
+        print('treg: not needed (H2 not Live)')
     if plan_today:
-        reader = sheet_reader(e, a.sheet_snapshot) if ok else None
         if reader is None:
             print(f'plan day {plan_today}: not checked (no sheet source)')
             lines, miss, d = [], ['sheet'], {'error': 'no sheet source'}
