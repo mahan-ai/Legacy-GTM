@@ -995,6 +995,26 @@ def test_commit_pick_git():
         check('commit_pick: no upstream -> nothing committed, loud line',
               (out.startswith('on branch side, upstream is not origin/main'), r.g(r.work, 'rev-parse', 'HEAD'),
                printed.startswith('!!! PICK FILES NOT ON GITHUB')), (True, head, True))
+
+        # Finding 4 (verifier, W2 fix round): the contract names this case
+        # explicitly ("a cursor/... branch tracking some other remote
+        # branch and must stay excluded"), and M19 (`_tracks_origin_main`
+        # loosened to `returncode == 0`, so ANY upstream counts) survived
+        # mutation because only the "no upstream at all" shape was tested.
+        # Here HEAD has a real upstream, just not origin/main.
+        r.g(r.work, 'checkout', '-q', 'main')
+        r.g(r.work, 'branch', 'cursor/x')
+        r.g(r.work, 'push', '-q', 'origin', 'cursor/x')
+        r.g(r.work, 'checkout', '-q', '-b', 'cursor/y')
+        r.g(r.work, 'branch', '--set-upstream-to=origin/cursor/x', 'cursor/y')
+        files6 = [r.write('tools/planner/runs/2026-10-06-gt6-b1-cohort.txt', 'c6')]
+        head = r.g(r.work, 'rev-parse', 'HEAD')
+        out, printed = run('gt6', files6)
+        check('commit_pick: upstream tracks another remote branch (origin/cursor/x, not origin/main) -> excluded',
+              (out.startswith('on branch cursor/y, upstream is not origin/main'), r.g(r.work, 'rev-parse', 'HEAD'),
+               printed.startswith('!!! PICK FILES NOT ON GITHUB')), (True, head, True))
+        check('commit_pick: that upstream rejection never reaches origin',
+              'gt6: accounts picked' in r.g(r.bare, 'log', '--format=%s', 'main'), False)
         r.g(r.work, 'checkout', '-q', 'main')
 
     saved = pk._GIT, pk.CURSOR_BATCH_PY

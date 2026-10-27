@@ -375,7 +375,17 @@ def test_walk_magnet_fit_false_falls_back() -> None:
     check("a fit -> stays on the magnet row", assignment2.row.row, magnet_row.row)
     assignment3, _ = walk(cand, chain, {})  # magnet_fit=None: never skip on it
     check("magnet_fit=None never skips the magnet row", assignment3.row.row, magnet_row.row)
-    check("a failing magnet_fit still names why", 'no fitting hook x magnet pair' in why or why == '', True)
+    check("the fallback case names NO reason (it landed on a real row)", why, '')
+    # Finding 5 (verifier, W2 fix round): the assertion above this comment
+    # used to read `'no fitting hook x magnet pair' in why or why == ''`,
+    # which is true of ANY string — `walk` always clears `why` to '' once
+    # it returns an Assignment, so that check could never fail. With no
+    # Fallback row at all, nothing can be assigned, and `why` is the real
+    # per-row reason text `walk` accumulated.
+    no_fallback_assignment, no_fallback_why = walk(cand, [magnet_row], {}, magnet_fit=lambda c: False)
+    check("no Fallback row + no fit -> nothing assigned", no_fallback_assignment, None)
+    check("...and why names the real reason for row 20",
+          no_fallback_why, 'row 20 no fitting hook x magnet pair for this person right now')
 
 
 def test_walk_magnet_fit_only_applies_to_live_email_magnet_rows() -> None:

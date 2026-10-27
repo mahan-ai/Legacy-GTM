@@ -171,6 +171,23 @@ def test_fit_magnet_needs_listing_name_even_under_the_direct_hook() -> None:
           {('H90', '90'), ('H90', '91')})
 
 
+def test_fit_magnet_withholds_listing_name_when_category_is_none() -> None:
+    """Rule 4's category half (CONTEXT.md §3.6 rule 4: a magnet needing
+    `listing_name` is available only when `listing_category` in
+    {with_days, no_days}). `listing_category == 'none'` is a KNOWN fact
+    (never unknown/unresearched), so a stray non-blank `listing_name`
+    alongside it must still withhold magnet 91 — this is the case
+    mutation M26 (dropping the category check in `_magnet_met`) needs to
+    be caught by: without the check, a non-blank name alone would satisfy
+    the placeholder regardless of category."""
+    facts = {'listing_category': 'none', 'listing_name': 'should not happen but is present'}
+    f = pairs.fit(CFG, 'L3', facts, frozenset(), TODAY)
+    check('H90x91 withheld: category is none, not with_days/no_days', ('H90', '91') in f.options, False)
+    check('H90 (no listing_name placeholder) still fits', ('H90', '90') in f.options, True)
+    check('listing itself is known (category present) -> only hiring stays unknown',
+          set(f.unknown), {'hiring'})
+
+
 def test_fit_hiring_signal() -> None:
     old = {'hiring_category': 'hiring', 'hiring_title': 'Leasing Agent', 'hiring_posted': '2026-08-01'}
     fresh = {'hiring_category': 'hiring', 'hiring_title': 'Leasing Agent', 'hiring_posted': '2026-10-20'}
@@ -374,7 +391,8 @@ TESTS = [
     test_fit_no_signal_always_fits, test_fit_listing_unknown_when_never_researched,
     test_fit_listing_known_but_out_of_range, test_fit_listing_in_range_adds_the_listing_hook,
     test_fit_listing_days_boundaries, test_fit_hiring_window_boundary,
-    test_fit_magnet_needs_listing_name_even_under_the_direct_hook, test_fit_hiring_signal,
+    test_fit_magnet_needs_listing_name_even_under_the_direct_hook,
+    test_fit_magnet_withholds_listing_name_when_category_is_none, test_fit_hiring_signal,
     test_fit_tried_magnets_excluded, test_assign_colleague_variety,
     test_assign_colleague_variety_hooks_cross_group, test_assign_colleague_variety_magnets_cross_group,
     test_assign_even_split_over_hooks,
