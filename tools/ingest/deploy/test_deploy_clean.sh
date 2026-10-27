@@ -347,6 +347,19 @@ check "refused, non-zero, and no aws call" \
   $([ $RC -ne 0 ] && grep -q 'is not on origin/main' "$OUT" && [ ! -s "$STATE.log" ] && echo 0 || echo 1)
 
 # ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: the dev gate — any sha on a remote branch, never an unpushed one"
+OUT="$(mktemp)"; STATE="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry )
+RC=$?
+check "a sha pushed to origin/main is accepted for dev" \
+  $([ $RC -eq 0 ] && echo 0 || echo 1)
+OUT="$(mktemp)"; STATE="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$WORKER_SHA" dev --dry )
+RC=$?
+check "a commit-tree sha on no remote branch is refused for dev too, non-zero, no aws call" \
+  $([ $RC -ne 0 ] && grep -q 'is not on any remote branch' "$OUT" && [ ! -s "$STATE.log" ] && echo 0 || echo 1)
+
+# ════════════════════════════════════════════════════════════════════════
 echo "deploy-clean: --rollback accepts only the prod-0 sha"
 OUT="$(mktemp)"; STATE="$(mktemp)"
 ( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" prod --rollback --dry )
@@ -421,6 +434,25 @@ RC=$?
 check "...with --switch-on: allowed" \
   $([ $RC -eq 0 ] && grep -q 'MAGNET_REPLY on (set on the command line)' "$OUT" && echo 0 || echo 1)
 
+echo "...a transient read failure on an EXISTING function refuses rather than defaulting to on"
+OUT="$(mktemp)"
+( cd "$REPO" && unset MAGNET_REPLY; export FAKE_FAIL_GET_CONFIG_FOR=gtm-reply-agent-dev
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry
+  rc=$?; unset FAKE_FAIL_GET_CONFIG_FOR; exit $rc )
+RC=$?
+check "refused, non-zero, never silently falls to the on default" \
+  $([ $RC -ne 0 ] && grep -q "REFUSED: could not read gtm-reply-agent-dev's live MAGNET_REPLY" "$OUT" \
+    && ! grep -q 'MAGNET_REPLY on (default' "$OUT" && echo 0 || echo 1)
+
+echo "...a brand-new function (ResourceNotFoundException) is a real 'no live value', not a refusal"
+FRESH_STATE="$(mktemp)"
+OUT="$(mktemp)"
+( cd "$REPO" && unset MAGNET_REPLY
+  run "$OUT" "$FRESH_STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" dev --dry )
+RC=$?
+check "no live value yet: defaults to on, not refused" \
+  $([ $RC -eq 0 ] && grep -q 'MAGNET_REPLY on (default: no live value yet)' "$OUT" && echo 0 || echo 1)
+
 # ════════════════════════════════════════════════════════════════════════
 echo "deploy-clean: the dev rollback rehearsal end to end (F21.9, F21.13)"
 STATE="$(mktemp)"
@@ -475,6 +507,98 @@ OUT="$(mktemp)"
 RC=$?
 check "exits non-zero, refuses on a CodeSha256 mismatch between the two functions" \
   $([ $RC -ne 0 ] && grep -qi 'different CodeSha256' "$OUT" && echo 0 || echo 1)
+check "DEV_FIXTURES_OVERLAY_KEY lands on the reply agent only, never gtm-ingest-dev (RA-6)" \
+  $(FAKE_AWS_STATE="$STATE" python3 -c '
+import json, os
+s = json.load(open(os.environ["FAKE_AWS_STATE"]))
+ingest = s["functions"]["gtm-ingest-dev"]["Environment"]["Variables"]
+agent = s["functions"]["gtm-reply-agent-dev"]["Environment"]["Variables"]
+ok = "DEV_FIXTURES_OVERLAY_KEY" not in ingest and agent.get("DEV_FIXTURES_OVERLAY_KEY") == "dev/e2e/leads.json"
+print(0 if ok else 1)')
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: a forward (non-dry) PROD deploy — the real path to prod, end to end"
+# FAST_REPLY is off in the common .env stub (dev tests never need the reply
+# role); prod's own post-check needs both gtm-ingest and gtm-reply-agent, so
+# turn it on for this one test and restore it straight after — no other test
+# in this file runs prod forward, so nothing else is affected either way.
+sed -i '' 's/^FAST_REPLY=off$/FAST_REPLY=on/' "$REPO/.env"
+DEPLOYS_TXT="$REPO/loops/sales-hook-magnet/evidence/deploys.txt"
+rm -f "$DEPLOYS_TXT"
+STATE="$(mktemp)"
+FAKE_AWS_STATE="$STATE" FAKE_AWS_LOG=/dev/null python3 - "$NEW_SHA" <<'PYEOF'
+import json, os, sys
+sha = sys.argv[1]
+state = {"functions": {
+    "gtm-ingest-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+    "gtm-reply-agent-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+}}
+json.dump(state, open(os.environ["FAKE_AWS_STATE"], "w"))
+PYEOF
+OUT="$(mktemp)"
+( cd "$REPO" && run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$NEW_SHA" prod )
+RC=$?
+check "exits 0" $([ $RC -eq 0 ] && echo 0 || echo 1)
+check "prints 'is live on prod'" \
+  $(grep -q "deploy-clean: $NEW_SHA is live on prod" "$OUT" && echo 0 || echo 1)
+check "both functions' CodeSha256 agree with each other and with the built zip (the HIGH bug, 2026-10-27: the EXIT traps deleted GTM_ZIP before this check could even run)" \
+  $(grep -q 'gtm-ingest: GTM_COMMIT=' "$OUT" && grep -q 'gtm-reply-agent: GTM_COMMIT=' "$OUT" \
+    && ! grep -qi 'MISMATCH\|does not match the built zip' "$OUT" && echo 0 || echo 1)
+check "appends one line to evidence/deploys.txt" \
+  $([ -f "$DEPLOYS_TXT" ] && [ "$(wc -l < "$DEPLOYS_TXT" | tr -d ' ')" = 1 ] \
+    && grep -q " prod $NEW_SHA forward$" "$DEPLOYS_TXT" && echo 0 || echo 1)
+
+echo "...a corrupted CodeSha256 on one PROD function fails the post-check (catches a disabled/mutated hash check, deploy-clean.sh's WANT_HASH comparison)"
+STATE2="$(mktemp)"
+FAKE_AWS_STATE="$STATE2" FAKE_AWS_LOG=/dev/null python3 - "$NEW_SHA" <<'PYEOF'
+import json, os, sys
+sha = sys.argv[1]
+state = {"functions": {
+    "gtm-ingest-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+    "gtm-reply-agent-dev": {"Environment": {"Variables": {"GTM_COMMIT": sha}}, "CodeSha256": "x"},
+}}
+json.dump(state, open(os.environ["FAKE_AWS_STATE"], "w"))
+PYEOF
+rm -f "$DEPLOYS_TXT"
+OUT="$(mktemp)"
+( cd "$REPO" && export FAKE_CORRUPT_SHA256_FOR=gtm-ingest
+  run "$OUT" "$STATE2" bash "$DEPLOY_CLEAN" "$NEW_SHA" prod
+  rc=$?; unset FAKE_CORRUPT_SHA256_FOR; exit $rc )
+RC=$?
+check "exits non-zero, refuses naming the built-zip mismatch" \
+  $([ $RC -ne 0 ] && grep -qi 'does not match the built zip' "$OUT" && echo 0 || echo 1)
+check "never writes evidence/deploys.txt on a refusal" \
+  $([ ! -f "$DEPLOYS_TXT" ] && echo 0 || echo 1)
+sed -i '' 's/^FAST_REPLY=on$/FAST_REPLY=off/' "$REPO/.env"
+rm -f "$DEPLOYS_TXT"
+
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: --rollback's env merge refuses rather than wiping secrets on a failed read"
+# prod-0's own (stand-in) deploy-dev.sh create-functions both functions
+# fresh at step 10 regardless of any fixture seeded here, so the proof is
+# NOT "a pre-seeded secret survives" — it's that the one function whose read
+# fails is never update-function-configuration'd at all (no REPLACE with a
+# partial map), while the other function's merge still goes through
+# (the failure is per-function, never a blanket abort).
+STATE="$(mktemp)"
+OUT="$(mktemp)"
+rm -f /tmp/gtm-ingest.zip /tmp/gtm-ingest-src/*
+( cd "$REPO" && export REPLY_AUTOSEND=off FAKE_FAIL_GET_CONFIG_FOR=gtm-ingest-dev
+  run "$OUT" "$STATE" bash "$DEPLOY_CLEAN" "$PROD0_SHA" dev --rollback
+  rc=$?; unset REPLY_AUTOSEND FAKE_FAIL_GET_CONFIG_FOR; exit $rc )
+RC=$?
+check "exits non-zero (the deploy itself still ran; only the merge failed)" \
+  $([ $RC -ne 0 ] && echo 0 || echo 1)
+check "refuses by name, never falls back to an empty env" \
+  $(grep -q "REFUSED: could not read gtm-ingest-dev's current env" "$OUT" && echo 0 || echo 1)
+check "never calls update-function-configuration for the function it couldn't read" \
+  $(! grep -q 'update-function-configuration --function-name gtm-ingest-dev' "$STATE.log" && echo 0 || echo 1)
+check "the OTHER function's merge still goes through (per-function, not a blanket abort)" \
+  $(FAKE_AWS_STATE="$STATE" python3 -c '
+import json, os
+s = json.load(open(os.environ["FAKE_AWS_STATE"]))
+print(s["functions"]["gtm-reply-agent-dev"]["Environment"]["Variables"].get("GTM_COMMIT"))' \
+    | grep -qx "$PROD0_SHA" && echo 0 || echo 1)
 
 # ════════════════════════════════════════════════════════════════════════
 echo "deploy-clean / deploy.sh: a stale /tmp/gtm-ingest.zip never reaches the uploaded zip (F21.13)"

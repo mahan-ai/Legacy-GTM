@@ -369,11 +369,18 @@ def dated_link(link: str, day) -> str:
     """`link` with Cal.com's date query appended (`?month=YYYY-MM&date=
     YYYY-MM-DD`), so the page opens on that day instead of today (F16.12,
     PROBE-0 line 5: Cal.com honours the query). `day` is a `date` or a
-    'YYYY-MM-DD'-prefixed string; an empty `link` or `day` is returned
-    unchanged. Never used outside a magnet thread with a `times_from`."""
+    'YYYY-MM-DD'-prefixed string; an empty, unparseable, or missing `day`
+    (same graceful-degradation contract as `_day_floor`/`to_utc`: never
+    crash the caller on bad input) returns `link` unchanged."""
     if not link or not day:
         return link
-    value = day if isinstance(day, date) else date.fromisoformat(str(day)[:10])
+    if isinstance(day, date):
+        value = day
+    else:
+        try:
+            value = date.fromisoformat(str(day)[:10])
+        except (TypeError, ValueError):
+            return link
     return f"{link}?month={value.strftime('%Y-%m')}&date={value.isoformat()}"
 
 
@@ -781,6 +788,10 @@ def _magnet_times_checks(check, r, team: dict, now: datetime) -> None:
           dated_link(link, date(2026, 10, 30)) == link + "?month=2026-10&date=2026-10-30"
           and dated_link(link, "2026-10-30T00:00:00Z") == link + "?month=2026-10&date=2026-10-30"
           and dated_link(link, None) == link and dated_link("", date(2026, 10, 30)) == "")
+    check("an unparseable not_before/day is handled the same way by both: _day_floor and dated_link "
+          "both degrade gracefully (link/floor unchanged), neither crashes the caller",
+          dated_link(link, "garbage") == link
+          and pick_days(parse_ranges(team), now, not_before="garbage") == pick_days(parse_ranges(team), now))
 
     days = pick_days(parse_ranges(team), now)
     check("block/block_text default hospitable=True: byte-identical to the plain call (outside a magnet thread)",

@@ -193,7 +193,10 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "OPENROUTER_API_K
         "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK", "SMARTLEAD_CATEGORY_WRITES",
         "APIFY_TOKEN", "REPLY_CC", "INBOXKIT_API_KEY", "INBOX_CHECK_MAILBOXES",
         "INBOX_CHECK_CAMPAIGNS", "INBOX_CHECK_PREFIX", "REPLY_POINTER",
-        "GTM_COMMIT", "MAGNET_REPLY", "DEV_FIXTURES_OVERLAY_KEY"]
+        "GTM_COMMIT", "MAGNET_REPLY"]
+        # DEV_FIXTURES_OVERLAY_KEY is deliberately NOT in this list (RA-6:
+        # "on the dev reply Lambda only"): added to a second, agent-only env
+        # file below instead, so gtm-ingest-dev never carries it.
 env = {k: os.environ.get(k, "") for k in keys}
 # Cal.com bookings of the lead (read-only GET /v2/bookings, Bearer CAL_API_KEY):
 # booking fixes check them before any auto-booking, the chase before any touch
@@ -213,8 +216,19 @@ assert env["SLACK_ALERTS_CHANNEL"] != "C0C3ZNSAL91", "dev must never post to #al
 json.dump({"Variables": env}, sys.stdout)
 ' > "$ENVFILE"
 
-deploy_fn() {  # name handler timeout memory
-  local name="$1" handler="$2" timeout="$3" memory="$4"
+# DEV_FIXTURES_OVERLAY_KEY, agent-only (RA-6): a copy of ENVFILE's own JSON
+# plus that one key, never written into $ENVFILE itself (gtm-ingest-dev's).
+AGENT_ENVFILE="$WORK/agent-env.json"
+DEV_FIXTURES_OVERLAY_KEY="${DEV_FIXTURES_OVERLAY_KEY:-dev/e2e/leads.json}" \
+ENVFILE="$ENVFILE" AGENT_ENVFILE_OUT="$AGENT_ENVFILE" python3 -c '
+import json, os
+doc = json.load(open(os.environ["ENVFILE"]))
+doc["Variables"]["DEV_FIXTURES_OVERLAY_KEY"] = os.environ["DEV_FIXTURES_OVERLAY_KEY"]
+json.dump(doc, open(os.environ["AGENT_ENVFILE_OUT"], "w"))
+'
+
+deploy_fn() {  # name handler timeout memory envfile
+  local name="$1" handler="$2" timeout="$3" memory="$4" envfile="${5:-$ENVFILE}"
   if aws lambda get-function --function-name "$name" --region "$REGION" >/dev/null 2>&1; then
     echo "updating $name"
     aws lambda update-function-code --function-name "$name" --region "$REGION" \
@@ -222,14 +236,14 @@ deploy_fn() {  # name handler timeout memory
     aws lambda wait function-updated --function-name "$name" --region "$REGION"
     aws lambda update-function-configuration --function-name "$name" --region "$REGION" \
       --role "arn:aws:iam::$ACCOUNT:role/$ROLE" --handler "$handler" --runtime python3.12 \
-      --timeout "$timeout" --memory-size "$memory" --environment "file://$ENVFILE" >/dev/null
+      --timeout "$timeout" --memory-size "$memory" --environment "file://$envfile" >/dev/null
   else
     echo "creating $name"
     local tries=0
     until aws lambda create-function --function-name "$name" --region "$REGION" \
         --runtime python3.12 --handler "$handler" --role "arn:aws:iam::$ACCOUNT:role/$ROLE" \
         --timeout "$timeout" --memory-size "$memory" \
-        --zip-file "fileb://$ZIP" --environment "file://$ENVFILE" >/dev/null 2>"$WORK/create.err"; do
+        --zip-file "fileb://$ZIP" --environment "file://$envfile" >/dev/null 2>"$WORK/create.err"; do
       tries=$((tries + 1))
       # A brand-new role takes a few seconds before Lambda can assume it.
       if [ "$tries" -ge 6 ] || ! grep -q "cannot be assumed" "$WORK/create.err"; then
@@ -241,8 +255,8 @@ deploy_fn() {  # name handler timeout memory
   aws lambda wait function-updated --function-name "$name" --region "$REGION"
 }
 
-deploy_fn "$INGEST_FN" lambda_handler.handler 120 512
-deploy_fn "$AGENT_FN" reply_handler.handler 300 512
+deploy_fn "$INGEST_FN" lambda_handler.handler 120 512 "$ENVFILE"
+deploy_fn "$AGENT_FN" reply_handler.handler 300 512 "$AGENT_ENVFILE"
 aws lambda put-function-event-invoke-config --function-name "$AGENT_FN" --region "$REGION" \
   --maximum-retry-attempts 0 --maximum-event-age-in-seconds 3600 >/dev/null
 echo "lambdas ready: $INGEST_FN, $AGENT_FN (async retries 0)"

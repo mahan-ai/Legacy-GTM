@@ -1229,8 +1229,15 @@ def _pure_selftest(failures: list[str]) -> None:
            and prev_workday(date(2026, 11, 26)) == date(2026, 11, 25)
            and prev_workday(date(2026, 10, 14)) == date(2026, 10, 14), failures)
     _check("magnet_dates: draft_due is the last workday on or before yes+3, never before next_workday(yes); "
-           "deliver_by is yes+5 calendar days, not workday-shifted",
-           magnet_dates(date(2026, 10, 26)) == {"draft_due": "2026-10-29", "deliver_by": "2026-10-31"}
+           "deliver_by is yes+5 calendar days, not workday-shifted. The full Mon-Fri-plus-Thanksgiving table "
+           "(RA-4a): Tue/Wed/Thu were hand-checked 2026-10-27, now pinned here",
+           magnet_dates(date(2026, 10, 26)) == {"draft_due": "2026-10-29", "deliver_by": "2026-10-31"}  # Mon
+           # Tue: yes+3 is Fri (already a workday)
+           and magnet_dates(date(2026, 10, 27)) == {"draft_due": "2026-10-30", "deliver_by": "2026-11-01"}
+           # Wed: yes+3 is Sat -> back to Fri
+           and magnet_dates(date(2026, 10, 28)) == {"draft_due": "2026-10-30", "deliver_by": "2026-11-02"}
+           # Thu: yes+3 is Sun -> back to Fri
+           and magnet_dates(date(2026, 10, 29)) == {"draft_due": "2026-10-30", "deliver_by": "2026-11-03"}
            # a Friday yes: yes+3 is Monday (already a workday), still never before next_workday(Fri)=Mon
            and magnet_dates(date(2026, 10, 30)) == {"draft_due": "2026-11-02", "deliver_by": "2026-11-04"}
            # yes on Thanksgiving Thursday: yes+3 is Sunday -> back to Friday Nov 27, still after next_workday(Thu)=Fri
@@ -1286,6 +1293,27 @@ def _pure_selftest(failures: list[str]) -> None:
            and finish_delivery("") == "", failures)
     _check("MAGNET_DELIVERY_SCHEMA names exactly reply_text, offer_times, why",
            set(MAGNET_DELIVERY_SCHEMA["required"]) == {"reply_text", "offer_times", "why"}, failures)
+
+    print("chase: AwsCliStore.get_text (RA-1: every reply-agent store reads text the same way)")
+
+    class _FakeProc:
+        def __init__(self, returncode: int, stdout: str = "", stderr: str = "") -> None:
+            self.returncode, self.stdout, self.stderr = returncode, stdout, stderr
+
+    missing = AwsCliStore("b", run=lambda args: _FakeProc(
+        1, stderr="An error occurred (404) when calling the GetObject operation: Not Found"))
+    denied = AwsCliStore("b", run=lambda args: _FakeProc(
+        1, stderr="An error occurred (AccessDenied) when calling the GetObject operation: Access Denied"))
+    ok = AwsCliStore("b", run=lambda args: _FakeProc(0, stdout="outreach-copy: yaml body"))
+    denied_raised = False
+    try:
+        denied.get_text("k")
+    except RuntimeError:
+        denied_raised = True
+    _check("a missing key (404) returns None; AccessDenied raises (never confused with 'missing'); "
+           "a real body comes back as-is, never json.loads-ed",
+           missing.get_text("k") is None and denied_raised and ok.get_text("k") == "outreach-copy: yaml body",
+           failures)
 
 
 def selftest() -> list[str]:
