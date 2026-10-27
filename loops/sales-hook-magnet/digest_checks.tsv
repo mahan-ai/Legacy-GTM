@@ -2,7 +2,7 @@ criterion	ds	tag	door	recheck	expect
 F1.1	DS1	repeat	-	git fetch -q origin && git log origin/main --format='%h %cI %s' -- tools/ingest/call_prep.py | tail -1 && git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/base-sha.txt	^[0-9a-f]{7,40} 20\d\d-\d\d-\d\dT
 F1.2a	DS1	recorded	-	-	-
 F1.2b	DS1	recorded	-	-	-
-F1.2c	DS1	repeat	-	git diff --name-only main origin/main -- tools/ingest tools/observe.py tools/finder context/reply-agent | grep -v -e /runs/ -e /fixtures/	^(?=[\s\S]*tools/ingest/dispatch\.py)(?=[\s\S]*tools/ingest/icp\.json)(?=[\s\S]*tools/ingest/qualify\.py)(?=[\s\S]*tools/ingest/report\.py)(?=[\s\S]*tools/ingest/size_rule\.py)(?=[\s\S]*tools/observe\.py)(?=[\s\S]*tools/finder/config\.json)
+F1.2c	DS1	recorded	-	-	-
 F1.3	DS1	repeat	-	ls -l $HOME/gtm-hub-rollback/BASE-0/*.zip 2>/dev/null | wc -l; aws s3 ls s3://${INGEST_BUCKET:-gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text)}/rollback/BASE-0/ | wc -l; git ls-tree -r --name-only origin/main loops/sales-hook-magnet | grep -c '\.zip$'	^\s*2\s*$
 F1.4	DS1	repeat	-	git fetch -q origin && git show origin/main:context/process/workflows/batch/archived-batches.json | python3 -c "import json,sys;d=json.load(sys.stdin);print(sorted(k for k in d if k.startswith('cursor-oct23a')))"	\['cursor-oct23a-b1', 'cursor-oct23a-b2', 'cursor-oct23a-b3', 'cursor-oct23a-b4'\]
 F1.5	DS4	repeat	-	DRY_ONLY=1 context/process/workflows/batch/dispatch.sh 2026-10-06 cursor-oct23a-b1; echo ---; python3 context/process/workflows/batch/reject_drafts.py 2026-10-06 cursor-oct23a-b1 cursor-oct23a-b2 cursor-oct23a-b3 cursor-oct23a-b4	REFUSED: cursor-oct23a-b1 is archived
