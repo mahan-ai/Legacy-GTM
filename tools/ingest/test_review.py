@@ -908,7 +908,7 @@ def test_cap_writes_10_of_25_new_drafts_round_robin_by_level() -> None:
     held = [rid for rid in CAP_LEVEL if rid not in CAP_FIRST_10]
     check("cap: the other 15 stop review:over_cap", sorted(_over_cap(led)), sorted(held))
     check("cap: an over_cap stop says why",
-          next(s["detail"] for s in stage["stopped"] if s["id"] == "a12"),
+          next((s["detail"] for s in stage["stopped"] if s["id"] == "a12"), None),
           "a12: past the 10-draft cap of this run")
     check("cap: held rows are not in renders (approve_drafts and dispatch see them as stale)",
           sorted(r["record_id"] for r in result["renders"]), sorted(CAP_FIRST_10))
