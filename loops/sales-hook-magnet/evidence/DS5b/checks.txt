@@ -14,3 +14,4 @@ DS5b checks · coordinator · 2026-10-28
 3 invoke {kind:outreach_copy}: 200 {ok: True, version: oc-2468ec81e7}; show --version-only: oc-2468ec81e7
 4 health after: errors 24h 0, no *_failed kind; open drafts 8 (unchanged)
   digest deploy-drift: FAIL by parser bug (reads the timestamp as sha) -> W0f fix in wave 4h
+  digest after W0f merge (f3ec4677, pushed 5d438e5b): deploy-drift PASS gtm-ingest=c0a41431… · gtm-reply-agent=c0a41431… · expected=c0a41431…

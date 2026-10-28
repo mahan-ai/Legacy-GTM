@@ -8,7 +8,7 @@ Done when ALL of these are true. Only a passing check flips a box, never your ju
 - [x] DS2 Code on main sha C; test_all 0 new failed vs the BASE-0 pin; guard mutants fail; no new API calls. Depends on 1.
 - [x] DS3 Config FRESH on TEST rows only (H90-H93, magnets 90-91); Luka's cells changed 0; S3 matches; L4-L1 covered. Depends on 2.
 - [x] DS4 4 campaigns DRAFTED; legacy baseline; dev legs pass; cursor-oct23a cleared. Depends on 2.
-- [ ] DS5 Deploys rehearsed in dev; both prod Lambdas on the dev-run main sha. Depends on 2 and 4.
+- [x] DS5 Deploys rehearsed in dev; both prod Lambdas on the dev-run main sha. Depends on 2 and 4.
 - [ ] DS6 Stage 1: one dev Claude Code batch of 10; every Live pair verified and threaded; 0 prospect sends; archived. Depends on 3, 4 and 5.
 - [ ] DS7 Stage 2a: prod Claude Code round of 10; one dispatch after Luka's approval; READBACK equal; campaigns ACTIVE. Depends on 6.
 - [ ] DS8 Stage 2b: canary yes gets "on it" SENT; the alert card shows Hook and Magnet; Magnet needed; delivery Send refused, then sent; canaries cleaned. Depends on 7.
