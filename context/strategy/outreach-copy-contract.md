@@ -60,8 +60,9 @@ from content; never pick a different one because it "reads better."
   editing it.
 - The subject is the hook's `subject` cell. It is never invented and
   never names the listing (`oc:subject_placeholder`).
-- Never the word "ai" in any form, anywhere in the email
-  (`oc:says_ai`, `(?i)\b(ai|a\.i\.)\b`).
+- Never the word "ai" added by the writer. Luka's own sheet copy may say
+  it and is kept as written (Luka 2026-10-28; `oc:says_ai` is a warning,
+  `(?i)\b(ai|a\.i\.)\b`).
 - No em or en dashes. 1-2 sentences, 25 words at most, no `?` and no ask
   (the magnet line carries the ask).
 
