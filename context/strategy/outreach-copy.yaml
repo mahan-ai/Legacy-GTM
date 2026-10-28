@@ -2,13 +2,15 @@
 # Contract: context/strategy/outreach-copy-contract.md
 
 schema: 1
-version: "oc-2468ec81e7"
-exported_at: "2026-10-27T18:14:49Z"
-source: {"sheet_id": "1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8", "fingerprint": "sha256:696646a61c431f285f49cde22af4da2c53966a34331fe940f7498b85ffcdb81b"}
+version: "oc-15db7f13c6"
+exported_at: "2026-10-28T16:15:47Z"
+source: {"sheet_id": "1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8", "fingerprint": "sha256:55af4e3adf22eec6216358a952b8298a196bc0a483d9def42d44f9d64f90e80d"}
 email_1_frame: |-
   Hi {{first_name}},
 
-  {{hook}} {{magnet}}
+  {{hook}}
+
+  {{magnet}}
 
   Best,
   Luka
@@ -86,11 +88,16 @@ hooks:
     subject: "cold email"
     signal: "none"
     signal_text: "None, fits everyone"
-    levels: ["L4", "L3", "L2", "L1"]
+    levels: ["L4", "L3"]
     criteria: {}
     criteria_text: ""
     how_to_write: "Say it's a cold email, then one plain sentence on what we do, framed as the calls they can't get to from their seat: L4 and L3 the after-hours calls nobody picks up, L2 the calls the team can't cover, L1 the calls that ring while they're out on a showing. Then straight into the magnet."
-    example: "This is a cold email, so I'll be direct. My company picks up the leasing calls your team can't get to and books tours."
+    example: |-
+      This is a cold email, so I'll be direct.
+
+      Most heads of leasing tell me they want to implement AI to lower days on market for their listings.
+
+      But they don't have the time or expertise to work with someone to implement it.
     reply_notes: |-
       'Who are you?': Luka. He runs a small property management company for his family's units, and a company that answers leasing calls and books tours for property managers.
       'Is this a sales email?': yes, say it plainly and thank them for reading it, then the offer again in one line.
@@ -107,7 +114,7 @@ hooks:
     criteria: {"listing_days": [30, 69]}
     criteria_text: "listing_days: 30-69"
     how_to_write: "Name the listing (address or community) and the month it went up, plainly, then one short sentence on who's writing so they don't take us for a renter. L2 gets the listing only, no month and no day count. Never read their rent or a price cut back to them, and never say why it hasn't leased."
-    example: "Your townhome at Willow Creek has been up since mid September. I run a company that answers leasing calls and books tours."
+    example: "Your townhome at Willow Creek has been up since mid September."
     reply_notes: |-
       'That's not our listing' or 'it's already leased': thank them in one line, say our listing research got it wrong (or congratulate them on leasing it), and keep the offer, which never depended on that listing.
       'How did you find our listing?': on the rental listing site where it's posted. Use the source in the lead's facts when there is one.
@@ -115,7 +122,7 @@ hooks:
       'Why does it matter how long it's been up?': no dig intended. Never say why a listing sits, just restate the offer.
       'Who are you?': same answer as 'Are you looking to rent?'.
   - id: "H92"
-    name: "TEST · Hiring leasing agents"
+    name: "TEST · Direct Hiring leasing agents"
     approach: "sales"
     status: "idea"
     subject: "leasing calls while you hire"
@@ -127,7 +134,10 @@ hooks:
       posted_within_days: 30
       title_has: leasing agent, leasing consultant
     how_to_write: "Name the role and the job board, plainly, with the firm's short name. Then say we pick up the calls nobody gets to while they hire. Never say we replace the hire, and never sound like an applicant."
-    example: "Pure has a leasing agent role up on Indeed, and while you hire, my company can pick up the calls nobody gets to."
+    example: |-
+      I'll be honest, this is a cold email.
+
+      I saw Pure is hiring a leasing agent.
     reply_notes: |-
       'Are you applying for the job?': no. Luka runs a company that picks up the leasing calls nobody gets to and books tours, and he's not an applicant.
       'We already filled it': congratulate them and keep the offer. Their new hire still runs every tour.
@@ -137,7 +147,7 @@ hooks:
   - id: "H93"
     name: "TEST · Who I am"
     approach: "sales"
-    status: "idea"
+    status: "dropped"
     subject: "leasing calls"
     signal: "none"
     signal_text: "None, fits everyone"
@@ -297,7 +307,7 @@ magnets:
   - id: "90"
     name: "TEST · Walkthrough link"
     approach: "sales"
-    status: "live"
+    status: "dropped"
     what_they_get: "They reply yes, then we send the link to a sample 2-bed listing where they play the renter and get our call back. Nothing to build: the page already exists (follow-up asset 90)."
     copy: "I set up a sample 2-bed listing where you play the renter and hear how we handle the call, and it only takes a few minutes. Just say yes and I'll send the link."
     email_2: |-
@@ -327,7 +337,7 @@ magnets:
   - id: "91"
     name: "TEST · Custom after-hours check"
     approach: "sales"
-    status: "live"
+    status: "dropped"
     what_they_get: "They reply yes, then we call their leasing line once at 8pm as a renter and send them a link with exactly what a renter hears, within 5 days."
     copy: "I can call your leasing line at 8pm as a renter and send you a link with exactly what happens, within 5 days. Just say yes and I'll make the call."
     email_2: |-
@@ -354,6 +364,77 @@ magnets:
     criteria_text: ""
     placeholders: ["first_name", "company"]
     assets: ["90"]
+  - id: "92"
+    name: "TEST · Direct Pitch + Video"
+    approach: "sales"
+    status: "live"
+    what_they_get: "They reply yes, and our reply carries the link to a short video of how it works, right away. Nothing to build: the video already exists."
+    copy: |-
+      That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.
+
+      I can share a video of how it works if you are interested.
+    email_2: |-
+      {{first_name}}, one more thing.
+
+      When a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?
+
+      We answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.
+
+      Want me to send the video?
+    email_3: |-
+      Hi {{first_name}},
+
+      Last note from me.
+
+      A renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.
+
+      My team makes sure those calls get answered and booked as tours.
+
+      Want the short video, or is there someone else on your team I should send it to?
+    reply_context: |-
+      How we deliver: the video is a link, and it goes out inside the reply to their yes, right away, on its own line: https://naironai.com/voice-agent#video
+      On a yes: thank them in one line, give the link, then offer a short call to talk it through. They get the video now, so never say it's on its way and never give a delivery date. Offer call times from today on.
+      Who: whoever said yes, L4 or L3. No hand-off ask: we never ask them to pass it to someone else. If they name a colleague, thank them, ask for that person's email or a quick intro.
+      Likely questions: 'Is it a real person? Who picks up?' no, our AI leasing assistant picks up, and Luka's team of property managers is responsible for the result. Every renter question on screening, eligibility, deposits, pricing or policy goes to their team. 'Who are you? What is Nairon?' Luka runs Nairon, a leasing service for property managers: we take responsibility for leasing their listings, answering the calls and booking the tours. He also runs a small property management company for his family's units. 'How much is it? How does pay work?' the video is free. For the service: if we don't make them money, we don't get paid. For anything past that, use the standard sales answer. Never any other price, fee or percentage. 'Do you replace our leasing team?' no. Their team keeps every tour and sees every conversation, and we can cover only the calls nobody gets to: nights, weekends and overflow. 'Can I see it working on our listings?' Luka will check and come back; offer the short call meanwhile. 'Does it work with AppFolio, Yardi or RealPage?' Luka will check and come back.
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["first_name", "company"]
+    assets: []
+  - id: "93"
+    name: "TEST · Direct Question + Video"
+    approach: "sales"
+    status: "live"
+    what_they_get: "They reply yes to leasing quicker, or to the video the follow-ups offer, and our reply carries the link to a short video of how it works, right away. Nothing to build: the video already exists."
+    copy: "How you like to lease this property quicker?"
+    email_2: |-
+      {{first_name}}, one more thing.
+
+      When a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?
+
+      My team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.
+
+      Want me to send a short video of how it works?
+    email_3: |-
+      Hi {{first_name}},
+
+      Last note from me.
+
+      A renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.
+
+      My team makes sure those calls get answered and booked as tours.
+
+      Want the short video of how it works, or is there someone else on your team I should send it to?
+    reply_context: |-
+      How we deliver: the video is a link, and it goes out inside the reply to their yes, right away, on its own line: https://naironai.com/voice-agent#video
+      On a yes to leasing their listings quicker: thank them in one line, say in one line that we take responsibility for leasing their listings and only get paid if we make them money, give the link, then offer a short call to talk it through. On a yes to the video a follow-up offered: thank them in one line, give the link, then offer a short call to talk it through. They get the video now, so never say it's on its way and never give a delivery date. Offer call times from today on.
+      Who: whoever said yes, L4 or L3. No hand-off ask: we never ask them to pass it to someone else. If they name a colleague, thank them, ask for that person's email or a quick intro.
+      Likely questions: 'Which property?' the listing named in the first email when there was one, otherwise their listings in general. 'Is it a real person? Who picks up?' no, our AI leasing assistant picks up, and Luka's team of property managers is responsible for the result. Every renter question on screening, eligibility, deposits, pricing or policy goes to their team. 'Who are you? What is Nairon?' Luka runs Nairon, a leasing service for property managers: we take responsibility for leasing their listings, answering the calls and booking the tours. He also runs a small property management company for his family's units. 'How much is it? How does pay work?' the video is free. For the service: if we don't make them money, we don't get paid. For anything past that, use the standard sales answer. Never any other price, fee or percentage. 'Do you replace our leasing team?' no. Their team keeps every tour and sees every conversation, and we can cover only the calls nobody gets to: nights, weekends and overflow. 'Can I see it working on our listings?' Luka will check and come back; offer the short call meanwhile. 'Does it work with AppFolio, Yardi or RealPage?' Luka will check and come back.
+    levels: ["L4", "L3"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["first_name", "company"]
+    assets: []
 
 follow_up_assets:
   - id: "3"
@@ -417,36 +498,41 @@ ticks:
   - ["H1", "24"]
   - ["H90", "90"]
   - ["H90", "91"]
+  - ["H90", "92"]
+  - ["H90", "93"]
   - ["H91", "90"]
   - ["H91", "91"]
+  - ["H91", "92"]
+  - ["H91", "93"]
   - ["H92", "90"]
   - ["H92", "91"]
+  - ["H92", "92"]
   - ["H93", "90"]
   - ["H93", "91"]
 
 live_pairs:
-  - key: "H90x90"
+  - key: "H90x92"
     hook: "H90"
-    magnet: "90"
-    levels: ["L4", "L3", "L2", "L1"]
+    magnet: "92"
+    levels: ["L4", "L3"]
     always: true
-  - key: "H90x91"
+  - key: "H90x93"
     hook: "H90"
-    magnet: "91"
-    levels: ["L4", "L3", "L2", "L1"]
+    magnet: "93"
+    levels: ["L4", "L3"]
     always: true
-  - key: "H91x90"
+  - key: "H91x92"
     hook: "H91"
-    magnet: "90"
-    levels: ["L4", "L3", "L2"]
+    magnet: "92"
+    levels: ["L4", "L3"]
     always: false
-  - key: "H91x91"
+  - key: "H91x93"
     hook: "H91"
-    magnet: "91"
-    levels: ["L4", "L3", "L2"]
+    magnet: "93"
+    levels: ["L4", "L3"]
     always: false
 
-coverage: {"L4": {"always": ["H90x90", "H90x91"], "with_facts": ["H91x90", "H91x91"]}, "L3": {"always": ["H90x90", "H90x91"], "with_facts": ["H91x90", "H91x91"]}, "L2": {"always": ["H90x90", "H90x91"], "with_facts": ["H91x90", "H91x91"]}, "L1": {"always": ["H90x90", "H90x91"], "with_facts": []}}
+coverage: {"L4": {"always": ["H90x92", "H90x93"], "with_facts": ["H91x92", "H91x93"]}, "L3": {"always": ["H90x92", "H90x93"], "with_facts": ["H91x92", "H91x93"]}, "L2": {"always": [], "with_facts": []}, "L1": {"always": [], "with_facts": []}}
 
 warnings:
   - "oc:subject_missing: required on a Live row"
@@ -483,7 +569,10 @@ warnings:
   - "oc:email_missing: required on a Live row"
   - "oc:reply_context_missing: required on a Live row"
   - "oc:placeholder_unknown: ['metro'] not in ['company', 'first_name', 'listing_name']"
+  - "oc:says_ai: copy says \"ai\""
   - "oc:asset_status_unknown: status outside idea/live/dropped: 'only after a pilot'"
   - "oc:row_no_id: row has no id"
   - "oc:row_no_id: row has no id"
   - "oc:matrix_name_mismatch: column says 'Get your listings leased quicker', magnet 24 is named 'Get your listings leased quicker (Tim-style yes)'"
+  - "oc:coverage_gap: L2 has no always-fit live pair"
+  - "oc:coverage_gap: L1 has no always-fit live pair"
