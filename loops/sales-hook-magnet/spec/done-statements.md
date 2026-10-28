@@ -122,7 +122,7 @@ Exactly 2 TEST hooks and 2 TEST magnets are Live at any time, and every level ha
   - `syntax-ok` and a count of at least 2; `1`; the fast-reply.md replay line; the CLAUDE.md Deploy and Rollback lines naming deploy-clean.sh;
   - `[]`; a count of at least 2;
   - `0` for the digest grep;
-  - an `oc:says_ai` error table (tab, row, column, fix), `exit=1`, and `No such file`;
+  - an `oc:em_dash` error table (tab, row, column, fix), `exit=1`, and `No such file` (2026-10-28: oc:says_ai is a warning on Live rows now, never this blocker);
   - an empty chase diff (or only canary lines).
 - **Covers:** F1.8 (b), F3.2, F3.6 (fake-git), F3.7, F3.9, F3.10, F3.11, F4.2, F4.3, F5.3, F5.4, F5.5, F5.6, F6.1, F6.6 (withdrawn, nothing to prove), F6.7, F6.8 (test), F6.9 (tests), F7.1, F7.3, F8.1, F8.2, F8.4, F8.5, F8.6, F8.7, F8.8 (tests), F9.1 (PLN-2 cases), F9.4, F9.5, F9.6, F10.4, F10.8, F11.1, F11.6, F11.8, F11.9, F11.10 (tests), F12.1, F12.2, F13.5, F13.6, F13.7, F13.8 (tests), F13.9, F13.10, F13.11, F13.12 (selftest), F14.4 (selftest), F15.5, F15.8, F15.9 (selftest), F15.11 (tests), F15.12, F15.13, F15.14 (tests), F15.15 (selftest), F16.6, F16.7 (tests), F16.8, F16.10, F16.11, F16.12 (tests, grep), F16.13, F16.14 (tests), F16.15, F16.16 (tests), F16.17 (tests), F16.18 (tests), F16.19, F17.5, F18.1, F18.5, F18.8, F18.9, F18.10 (test), F18.11, F18.12 (tests), F19.1, F19.3, F19.5, F20.1, F20.2, F20.3, F21.1, F21.5, F21.6, F21.11, F21.12, F21.13 (tests), F22.1 (tests), F22.7 (selftest), F22.8, F22.9, F22.11 (tests), F22.12 (tests), F22.13 (selftest), F23.1, F23.2, F23.3, F23.4, F23.5, F23.7, F23.8, F23.9 (tests), F23.10 (tests), F23.11, F24.1, F24.2, F24.3, F26.1 (grep), F26.4.
 
