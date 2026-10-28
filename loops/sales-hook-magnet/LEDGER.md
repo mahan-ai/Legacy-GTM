@@ -107,3 +107,7 @@ DS6 P-CELLS | no change needed | 2026-10-28 P BD5 = 226 (E BE5 = 0); plan date 2
 DS6 pick | done | pick.py --label sm-s1 --batches b1 --accounts 10 --apply: outreach copy FRESH oc-2468ec81e7, held back 0, b1 10 accounts (5/5, all re-picked, bank reused), committed 07fb1889; find list empty; hiring: off | -
 DS6 batch workflow | running | batch-to-review-v5 wf_aff10d12-777 (sm-s1-b1, linkedin false, plan 2026-10-06, plan_today 2026-10-28) | -
 Wave 3k (wf_a4c57451-7d8) W5j exerciser levels from each pair's own fit | running | - | exercise-plan s1 put H91x91 on L1 but H91 fits L4-L2 only (email1:no_pair_fits)
+Wave 3k (wf_a4c57451-7d8) W5j exerciser levels from each pair's fit | PASS | 70ae4e60, merged 0e6d6e87 | s1: H90x90 L4, H90x91 L1, H91x90 L3, H91x91 L2
+Wave 3l (wf_ffb67682-4a8) W5k canary company niche as a list | PASS | 482739bb, merged e5cdb393 | live: Attio 400 "Multi-select attribute 'niche' expects an array"
+DS6 exerciser | partial | exercise-plan --stage s1 --apply: 4 canaries created (ec473d2f, ce5df697, 170f5a58, 937c0cc5), plan/facts/routing written; email1 prepare FAILED (no --plan); by hand with --plan/--facts: 4 email1:bad_input (facts missing source_url, evidence) | wave 3m W5l wf_52b4a8a9-c89 fixes both
+DS6 batch sm-s1-b1 | running | listings 9 accts (2 with days); contact 7 rounds, 33 picks, 32 with email, $0.02; email1 21 written, 1 held (commercial leasing); hooks 4/5 judged (1 out of ICP) | -
