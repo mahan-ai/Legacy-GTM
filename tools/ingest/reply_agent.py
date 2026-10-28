@@ -2805,17 +2805,17 @@ class MemoryStore(ConditionalStore):
 #   names a time is booked by hand);
 # - a clean magnet yes (intent yes, magnet_yes, registered THIS turn) drafts
 #   "on it" plus call times from `times_from` (the Reply context's rule, read
-#   by the model; no timing rule lives in code); the thread `magnet` record
-#   and the Attio "Magnet needed" entry are made first;
-# - a LINK magnet (http(s) links in its Reply context, Luka 2026-10-28): the
+#   by the model; no timing rule lives in code). The thread `magnet` record and
+#   the Attio "Magnet needed" entry are made first;
+# - everything else (a question, a yes plus a question, a hook reaction, any
+#   doubt, a repeat yes) is a draft too (Send, Edit), with its own notes;
+# - a link magnet (http(s) links in its Reply context, Luka 2026-10-28): its
 #   clean yes drafts exactly those links (no other link passes the guards);
 #   Send on that draft delivers it (via send, by Luka) and takes its Magnet
 #   needed entry off. A magnet with no link: the flow above;
-# - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt
-#   never asks the model to lead into it, and a last sentence that only
-#   announces the times is dropped (`drop_times_lead_in`);
-# - a question, a yes plus a question, a hook reaction, any doubt and a
-#   repeat yes are drafts the same way (Send, Edit), with their own notes;
+# - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt never
+#   asks the model to lead into it, and a last sentence that only announces
+#   the times is dropped from the model's lines;
 # - the parent card names the pair (Hook and Magnet sections, `parent_blocks`).
 #
 # No new Slack message of any kind (Luka, 2026-10-26). MAGNET_REPLY=off turns
