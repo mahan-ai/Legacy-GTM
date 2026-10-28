@@ -94,7 +94,25 @@ EXPORTED = ('sales',)
 # height might have more rows truncated beyond it (`oc:range_full`).
 _RANGE_ROW_LIMIT = {'hooks': 300, 'magnets': 300, 'matrix': 300, 'assets': 100}
 
+# Id formats: hook ids are `^H\d+$`, magnet and follow-up-asset ids are
+# `^\d+$`. **Magnet ids alone also accept one optional leading 'M'/'m'**
+# (Luka renamed the sheet's TEST magnets 90-93 to M90-M93, 2026-10-28):
+# `_normalize_magnet_id` strips it at parse time, so 'M92' and '92' both
+# become the magnet id '92' everywhere downstream (the exported YAML, the
+# Hook x magnet matrix, pick/send vars, Attio `_magnet_id`, Reply context
+# lookups). Hook ids and asset ids take no such prefix.
 _ID_RE = {'hooks': re.compile(r'^H\d+$'), 'magnets': re.compile(r'^\d+$'), 'assets': re.compile(r'^\d+$')}
+_MAGNET_ID_INPUT_RE = re.compile(r'^[Mm]?(\d+)$')
+
+
+def _normalize_magnet_id(raw: str) -> str:
+    """Strip an optional leading 'M'/'m' from a magnet id as read off the
+    sheet ('M92' -> '92', '92' -> '92'). Returns `raw` unchanged when it
+    doesn't match this shape at all (blank, 'M', 'MX1', ...), so
+    `oc:id_bad` still reports the exact bad text the sheet held, against
+    `_ID_RE['magnets']` same as before."""
+    m = _MAGNET_ID_INPUT_RE.match(raw)
+    return m.group(1) if m else raw
 
 # Normalised header -> field, per tab. Matching is by NAME (never position):
 # lowercase, drop any "(...)", collapse whitespace/underscore/hyphen, strip
@@ -692,7 +710,7 @@ def _parse_magnets(rows):
         if warn:
             problems.append(warn)
             continue
-        magnet_id = str(_cell(row, cols['id'])).strip()
+        magnet_id = _normalize_magnet_id(str(_cell(row, cols['id'])).strip())
         name = str(_cell(row, cols['name'])).strip()
         status_raw = str(_cell(row, cols['status'])).strip().lower()
         status = status_raw
@@ -877,7 +895,10 @@ def _parse_matrix(rows, hooks_by_id: dict, magnets_by_id: dict):
         cell = str(_cell(header, i) or '').strip()
         if not cell:
             continue
-        m = re.match(r'^(\d+)\s*(?:·|-|:)?\s*(.*)$', cell)
+        # Leading 'M'/'m' accepted and dropped here too (same normalisation
+        # as `_normalize_magnet_id`): a header like 'M92 · TEST · ...' must
+        # resolve to magnet 92, same as '92 · ...'.
+        m = re.match(r'^[Mm]?(\d+)\s*(?:·|-|:)?\s*(.*)$', cell)
         if not m:
             problems.append(Problem('error', 'oc:matrix_header_bad', 'Hook x magnet', header_idx + 1,
                                      _col_letter(i), f'unreadable column header: {cell!r}'))

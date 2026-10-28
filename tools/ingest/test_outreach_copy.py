@@ -482,6 +482,72 @@ def test_every_error_code_fires_live_and_warns_idea():
     check_true('tick_cross_approach always an error', sev_for(probs8, 'oc:tick_cross_approach') == {'error'})
 
 
+def test_magnet_id_accepts_leading_m_prefix():
+    """Luka renamed the TEST magnet ids on the Outreach Copy sheet from
+    90/91/92/93 to M90/M91/M92/M93 (2026-10-28), which used to fail export
+    with `oc:id_bad: bad magnet id: 'M92'`. 'M92' and '92' must both
+    normalise to the magnet id '92' at parse time: in the row id itself,
+    in a Hook x magnet column header, and in the duplicate-id check. Hook
+    ids (H\\d+) and asset ids (\\d+) take no such prefix."""
+    # M-prefixed ids parse clean and export as plain numbers.
+    b = builder.SheetBuilder()
+    b.magnet('sales', 'M92', 'TEST magnet', status='Live', copy='Here is the thing you asked about.',
+              email_2=_EMAIL2, email_3=_EMAIL3, reply_context='Send it by email.', levels='L4')
+    cfg, problems = build_errors(b.raw())
+    check_true('M92 magnet builds with 0 errors', cfg is not None)
+    check_true('no oc:id_bad on M92', 'oc:id_bad' not in codes(problems))
+    check_true('no oc:id_duplicate on a single M92 row', 'oc:id_duplicate' not in codes(problems))
+    check('M92 normalises to the plain magnet id "92"', cfg.magnet('92').id, '92')
+    check('M92 is not a separate id', cfg.magnet('M92'), None)
+    text = oc.dumps(cfg)
+    check_true('exported YAML carries the plain id', '- id: "92"' in text)
+    check_true('exported YAML never carries the M prefix', 'M92' not in text)
+    back = oc.loads(text)
+    check('round trip keeps the plain id', back.magnet('92').id, '92')
+
+    # An M-prefixed Hook x magnet column header resolves to the same magnet,
+    # same as a plain header.
+    b2 = builder.SheetBuilder()
+    b2.hook('sales', 'H1', 'Sales hook', subject='s', status='Live', signal_text='x', levels='L4',
+            how_to_write='w', signal='none')
+    b2.magnet('sales', '92', 'TEST magnet', status='Live', copy='c', email_2=_EMAIL2,
+               email_3=_EMAIL3, reply_context='rc', levels='L4')
+    b2.matrix_column('sales', '92', 'TEST magnet')
+    b2.matrix_row('sales', 'H1', 'Sales hook', {'92': 'TRUE'})
+    raw2 = b2.raw()
+    for row in raw2['matrix']:
+        if row and str(row[0]).strip() == '#':
+            for i, cell in enumerate(row):
+                if str(cell or '').startswith('92 ·'):
+                    row[i] = 'M' + str(cell)
+    cfg2, problems2 = build_errors(raw2)
+    check_true('M-prefixed matrix header builds with 0 errors', cfg2 is not None)
+    check_true('no oc:matrix_unknown_magnet on an M-prefixed header',
+                'oc:matrix_unknown_magnet' not in codes(problems2))
+    check_true('no oc:matrix_header_bad on an M-prefixed header',
+                'oc:matrix_header_bad' not in codes(problems2))
+    check('the tick resolves against the plain magnet id', cfg2.ticks, frozenset({('H1', '92')}))
+
+    # A plain-id row and an M-prefixed row for the same number are a
+    # duplicate, exactly like two plain-id rows would be.
+    b3 = builder.SheetBuilder()
+    b3.magnet('sales', '90', 'Plain ninety', status='Live', copy='c', email_2=_EMAIL2,
+               email_3=_EMAIL3, reply_context='rc', levels='L4')
+    b3.magnet('sales', 'M90', 'M ninety', status='Live', copy='c', email_2=_EMAIL2,
+               email_3=_EMAIL3, reply_context='rc', levels='L4')
+    _, probs3 = oc.build(b3.raw(), oc.now_iso())
+    check_true("'90' + 'M90' is a duplicate id", 'oc:id_duplicate' in codes(probs3))
+
+    # A bad id that merely starts with M/m is still oc:id_bad, never
+    # silently accepted.
+    for bad_id in ('MX1', 'M'):
+        b4 = builder.SheetBuilder()
+        b4.magnet('sales', bad_id, 'Bad id', status='Live', copy='c', email_2=_EMAIL2,
+                   email_3=_EMAIL3, reply_context='rc', levels='L4')
+        _, probs4 = oc.build(b4.raw(), oc.now_iso())
+        check_true(f'{bad_id!r} is still oc:id_bad', 'oc:id_bad' in codes(probs4))
+
+
 def test_tick_across_approach_and_asset_refs_and_promise_and_window():
     # asset_unknown / asset_not_sales / asset_dropped / asset_no_link
     b = builder.SheetBuilder()
@@ -1211,6 +1277,7 @@ FAILURE_TESTS = (
     test_version_ignores_exported_at_changes_on_content,
     test_fingerprint_ignores_evidence_changes_on_copy_and_tick,
     test_every_error_code_fires_live_and_warns_idea,
+    test_magnet_id_accepts_leading_m_prefix,
     test_tick_across_approach_and_asset_refs_and_promise_and_window,
     test_matrix_ragged_row1_last_section_inherits_its_label,
     test_matrix_label_once_in_a_middle_section_is_unaffected,
