@@ -1,0 +1,16 @@
+DS5b checks · coordinator · 2026-10-28
+1 health before (14:5xZ): last fastreply 9:00 AM EDT chase · last reply 10-27 9:21 AM EDT · open drafts 8 in 8 threads · errors 24h 0
+  uncommitted shared-checkout edits (10-27 20:49) reverse-apply inside c0a41431 except reply_handler.py context; its kill/jev_corrections lines are at c0a41431:reply_handler.py 28,29,265-271
+  deploy-clean c0a41431 prod --dry: dev runs c0a41431 ok x2; MAGNET_REPLY on (default: no live value yet); REPLY_AUTOSEND on (kept); no AWS write
+  deploy-clean c0a41431 prod: rollback zips 20261028T145803Z (local + s3), import smoke ok, CodeSha256 1JaR5rTQoVbJXDgy/uI+rD9NJ+T4s75hXFHiojGJhhs= both, 'is live on prod'
+2 LAMBDA
+  gtm-ingest {"mod":"2026-10-28T14:58:58.000+0000","sha":"1JaR5rTQoVbJXDgy/uI+rD9NJ+T4s75hXFHiojGJhhs=","magnet":"on","autosend":null,"commit":"c0a414315fb194e705eba897f6657972ea46122f","call_prep":null}
+  gtm-reply-agent {"mod":"2026-10-28T14:58:39.000+0000","sha":"1JaR5rTQoVbJXDgy/uI+rD9NJ+T4s75hXFHiojGJhhs=","magnet":"on","autosend":"on","commit":"c0a414315fb194e705eba897f6657972ea46122f","call_prep":"on"}
+  gtm-ingest-dev {"mod":"2026-10-28T14:54:26.000+0000","sha":"X26F/OMjV1sBv0dpvrriWlbCIkJYG886H83S9GOE4Io=","magnet":"on","autosend":"on","commit":"c0a414315fb194e705eba897f6657972ea46122f","call_prep":null}
+  gtm-reply-agent-dev {"mod":"2026-10-28T14:54:34.000+0000","sha":"X26F/OMjV1sBv0dpvrriWlbCIkJYG886H83S9GOE4Io=","magnet":"on","autosend":"on","commit":"c0a414315fb194e705eba897f6657972ea46122f","call_prep":null}
+  deployed gtm-reply-agent zip: call_prep.py count 2; sha256 b64 1JaR5rTQoVbJXDgy/uI+rD9NJ+T4s75hXFHiojGJhhs= (= CodeSha256)
+  c0a41431 on origin/main: yes; gtm-reply-agent LastModified 14:58:39Z > C commit 2026-10-27T18:46:59Z
+  rollback: ~/gtm-hub-rollback/20261028T145803Z/{gtm-ingest,gtm-reply-agent}.zip 1485284 B; s3 rollback/20261028T145803Z/ same; 0 rollback zips in git
+3 invoke {kind:outreach_copy}: 200 {ok: True, version: oc-2468ec81e7}; show --version-only: oc-2468ec81e7
+4 health after: errors 24h 0, no *_failed kind; open drafts 8 (unchanged)
+  digest deploy-drift: FAIL by parser bug (reads the timestamp as sha) -> W0f fix in wave 4h
