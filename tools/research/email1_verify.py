@@ -1,11 +1,18 @@
 """
 Sales email 1, the verifier (loops/sales-hook-magnet CONTEXT.md §3.8,
-engineering spec WV-2; PRD F11.5 to F11.8).
+engineering spec WV-2; PRD F11.5 to F11.8), NEAR-VERBATIM since Luka's
+2026-10-28 ruling (see email1.py).
 
-A fresh agent, never the writer, reads each finished email 1 as the person
-it goes to and passes it, fixes the hook line itself, or holds the person.
-Code then re-checks the final line (`email1.check_email1`) and stops any
-email that still breaks a rule. Python never calls a model.
+A fresh agent, never the writer, gets each person's sheet texts (the hook's
+Example, the magnet's Copy), the writer's final texts and its `changes`
+list. It rejects every change whose reason (facts, grammar, logic) is not
+true, reads the email as the person it goes to, and passes it, fixes it, or
+holds the person. A fix returns the whole final hook and magnet texts and
+the whole change list from the sheet text; the verifier may itself only make
+grammar or logic changes (a facts change of its own stops
+`verify1:fix_not_allowed`). Code then re-checks the final texts
+(`email1.verbatim_problems` + `email1.check_text`) and stops any email that
+still breaks a rule (`verify1:fix_failed`). Python never calls a model.
 
     python3 -m tools.research email1 verify-prepare --run RUN [--batch-size 10]
         one prompt per chunk of up to 10 written people at
@@ -27,8 +34,9 @@ import json
 import os
 
 from ..ingest.report import now_iso, write_report
-from .email1 import (STAGE as EMAIL1, SKILLS_LINE, arriving, assemble, check_email1, chunk_fate,
-                     email1_path, fact_line, firm_line, quote, read_responses)
+from .email1 import (STAGE as EMAIL1, SKILLS_LINE, arriving, chunk_fate, changes_error, check_text,
+                     email1_path, fact_line, firm_line, fixed_changes, quote, read_responses, set_texts,
+                     sheet_lines, verbatim_problems)
 from .openers import _collect, _run_label, _text
 from .reasons import ledger as new_ledger
 from .state import RunDir, find_run
@@ -36,31 +44,39 @@ from .state import RunDir, find_run
 STAGE = 'verify1'
 DEFAULT_BATCH_SIZE = 10
 VERDICTS = ('pass', 'fix', 'hold')
+# The only reasons the verifier's OWN changes may give.
+VERIFIER_REASONS = ('grammar', 'logic')
 NOTE_MAX = 200
 # The verified row, exactly (CONTEXT §3.8): review render's whole input.
 VERIFIED_KEYS = ('campaign_id', 'campaign_name', 'subject_1', 'email_1', 'email_2_template',
                  'email_3_template', 'values', 'hook_id', 'magnet_id', 'config_version',
                  'pair_label', 'verifier_note')
 # Flags verify-ingest may carry from the code re-check.
-_RECHECK_FLAGS = ('email1:long_email', 'email1:company_shortened')
+_RECHECK_FLAGS = ('email1:company_shortened',)
 
-VERIFIER_TASK = """You are the last reader before Luka, and you did not write these emails. Read each one as the person it goes to, in their own inbox, and judge:
+VERIFIER_TASK = """You are the last reader before Luka, and you did not write these emails. Each email was built from Luka's own words in the sheet (the hook's Example and the magnet's Copy, both shown) plus a list of changes the writer made. Luka's rule: "I don't want it to change much about the example unless there is a grammatical or logical reason to change it." A word may change only for:
+- facts: the facts the hook's "how to write it" names, for THIS person, from the facts listed (the listing's name, the month it went up, the firm's short name, the role they hire for);
+- grammar: a real typo or grammar slip in the sheet text, or an em or en dash;
+- logic: the hook and the magnet do not connect as one email without it (e.g. "That's why" after a hook that gives no reason; "property managers" -> "leasing agents" after a hiring hook; the audience word for this person's level), fixed with the smallest change.
 
-1. Who is writing and why they are writing to me is clear by the end of the hook line.
-2. Renter or job-applicant confusion: 6 of 19 past sales repliers took us for a renter, and a hiring hook can read as someone applying for the job. If it could, fix it.
-3. It reads as one email: grammar, tense, "I" throughout, no idea said twice, no second ask, and the subject fits.
-4. True and fair: every claim is in the facts, no dig at their team, never explaining their business to them.
+First check every listed change: is its reason true, and is it the smallest change that reason needs? Reject every change whose reason is not true: put Luka's words back. Then read the email as the person it goes to, in their own inbox, and judge:
+
+1. Who is writing and why they are writing to me is clear.
+2. Renter or job-applicant confusion: 6 of 19 past sales repliers took us for a renter, and a hiring hook can read as someone applying for the job.
+3. It reads as one email: grammar, tense, "I" throughout, no idea said twice, the hook leads into the magnet, and the subject fits.
+4. True and fair: every fact is this person's listed fact (no sample fact from the Example left in), no dig at their team, never explaining their business to them.
 5. Luka would send it from his own account.
 
 Every required fix listed for a person must be fixed. Your verdict per person:
-- "pass": the email goes as it is. Never pass while a required fix is still open.
-- "fix": rewrite ONLY the hook line and put the new line in "hook_line". The subject, the greeting, the magnet line and the sign-off never change. The new line keeps every hook-line rule: one or two sentences, 25 words at most, no question mark and no ask, never "ai" in any form, no em or en dashes, no discovery verbs or AI tells, only the listed facts and their numbers, the short firm name only, no greeting or sign-off, it names the signal, and it ends with a full stop.
-- "hold": the person gets no email.
+- "pass": the email goes as it is, every listed change is true. Never pass while a required fix is still open or a change is untrue.
+- "fix": return the WHOLE final "hook_text" and "magnet_text" (paragraph breaks exactly as the sheet has them, as \\n\\n) and the WHOLE "changes" list from the sheet text to your final text: keep the writer's true changes, drop each rejected one (its words back as the sheet has them), and add your own changes ONLY for grammar or logic (never a facts change of your own), each with from, to, reason and why. Code checks your texts against the sheet word by word, exactly as it checked the writer's.
+- "hold": the person gets no email (a wrong fact you may not fix, the wrong person, or an email that cannot be made right this way).
 
-Always give your reasons, also on a pass. Leave "hook_line" empty on a pass or a hold."""
+Always give your reasons, also on a pass; name each rejected change. Leave "hook_text", "magnet_text" and "changes" empty on a pass or a hold."""
 
 _SCHEMA = ('{"stage": "verify1", "prompt_n": __N__, "people": [{"record_id": "", "verdict": "pass", '
-           '"reasons": [""], "hook_line": ""}]}')
+           '"reasons": [""], "hook_text": "", "magnet_text": "", '
+           '"changes": [{"from": "", "to": "", "reason": "grammar", "why": ""}]}]}')
 
 
 # ----------------------------------------------------------------- prompt
@@ -70,8 +86,14 @@ def _written(state: dict) -> list[str]:
     return [rid for rid, p in state.get('people', {}).items() if p.get('writer_line')]
 
 
+def change_line(c: dict) -> str:
+    return f"  - \"{c['from']}\" -> \"{c['to']}\" · {c['reason'] or '(no reason)'} · {c['why'] or '(no why)'}"
+
+
 def person_block(p: dict) -> str:
     hook, magnet = p['hook'], p['magnet']
+    written = p.get('written') or {}
+    changes = written.get('changes', p.get('changes') or [])
     fixes = p.get('required_fixes') or []
     lines = [
         f"### {p['record_id']}",
@@ -82,14 +104,17 @@ def person_block(p: dict) -> str:
         "- facts:" if p['facts'] else "- facts: none (this hook needs no research fact)",
     ]
     lines += [fact_line(n, p['facts'][n]) for n in sorted(p['facts'])]
-    lines += [
-        f"- magnet {p['magnet_id']} · {magnet['name']} · what they get: {magnet['what_they_get']}",
-        f"- the writer's facts_used: {', '.join(p.get('facts_used') or []) or 'none'}",
-        "- required fixes:" if fixes else "- required fixes: none",
-    ]
+    lines += [f"- magnet {p['magnet_id']} · {magnet['name']} · what they get: {magnet['what_they_get']}",
+              f"- the writer's facts_used: {', '.join(p.get('facts_used') or []) or 'none'}"]
+    lines += sheet_lines(p)
+    lines += ["- the writer's changes (from -> to · reason · why):" if changes
+              else "- the writer's changes: none (the sheet text as typed)"]
+    lines += [change_line(c) for c in changes]
+    lines += ["- required fixes:" if fixes else "- required fixes: none"]
     lines += [f"  - {f['code']}: {f['detail']}" for f in fixes]
     lines += ["- the email exactly as it will arrive:", "",
-              quote(arriving(p, p.get('written_line') or p['hook_line'])), ""]
+              quote(arriving(p, written.get('hook_text', p['hook_line']),
+                             written.get('magnet_text', p['magnet_line']))), ""]
     return '\n'.join(lines)
 
 
@@ -178,11 +203,19 @@ def verifier_row_error(row) -> str | None:
     reasons = row.get('reasons')
     if not isinstance(reasons, list) or not all(isinstance(r, str) for r in reasons):
         return 'reasons is not a list of strings'
-    if not isinstance(row.get('hook_line', ''), str):
-        return 'hook_line is not a string'
-    if row['verdict'] == 'fix' and not _text(row.get('hook_line')):
-        return 'a fix with no hook_line'
-    return None
+    for key in ('hook_text', 'magnet_text'):
+        if not isinstance(row.get(key, ''), str):
+            return f'{key} is not a string'
+        if row['verdict'] == 'fix' and not _text(row.get(key)):
+            return f'a fix with no {key}'
+    return changes_error(row.get('changes', [])) if row['verdict'] == 'fix' else None
+
+
+def own_changes(final: list[dict], writer: list[dict]) -> list[dict]:
+    """The verifier's own changes: those in its final list that the writer
+    never listed (matched on from and to)."""
+    had = {(c['from'], c['to']) for c in writer}
+    return [c for c in final if (c['from'], c['to']) not in had]
 
 
 def verified_row(person: dict) -> dict:
@@ -266,20 +299,35 @@ def verify_ingest(run, responses: list[str], *, root: str | None = None) -> dict
                 if verdict == 'hold':
                     stop(rid, 'verify1:hold', '; '.join(reasons) or 'held, no reason given')
                     continue
-                written_line = person.get('written_line') or person['hook_line']
-                final = row['hook_line'].strip() if verdict == 'fix' else written_line
-                line, findings, notes = check_email1(final, person)
-                if findings:
-                    stop(rid, 'verify1:fix_failed', ', '.join(c for c, _ in findings))
-                    person['verdict'] = verdict
+                was = person.get('written') or {'hook_text': person['hook_line'],
+                                                'magnet_text': person['magnet_line'],
+                                                'changes': person.get('changes') or []}
+                person['verdict'] = verdict
+                if verdict == 'fix':
+                    hook_in, magnet_in = row['hook_text'], row['magnet_text']
+                    changes = fixed_changes(row.get('changes', []), person.get('company_full') or '')
+                    wrong = [c for c in own_changes(changes, was['changes'])
+                             if c['reason'] not in VERIFIER_REASONS]
+                    if wrong:
+                        stop(rid, 'verify1:fix_not_allowed', '; '.join(
+                            f"\"{c['from']}\" -> \"{c['to']}\" is {c['reason'] or 'unreasoned'}, "
+                            'the verifier may only fix grammar or logic' for c in wrong))
+                        continue
+                else:
+                    hook_in, magnet_in, changes = was['hook_text'], was['magnet_text'], was['changes']
+                hook, magnet, findings, notes = check_text(person, hook_in, magnet_in)
+                broken = verbatim_problems(person, hook, magnet, changes) + findings
+                if broken:
+                    stop(rid, 'verify1:fix_failed', ', '.join(dict.fromkeys(c for c, _ in broken)))
                     continue
                 for code, detail in notes:
                     if code in _RECHECK_FLAGS:
                         stage.flag(rid, code, detail)
-                if line != written_line:
-                    stage.flag(rid, 'verify1:fixed', f'{written_line!r} -> {line!r}')
-                person.update({'status': 'verified', 'stop': None, 'verdict': verdict,
-                               'hook_line': line, 'email_1': assemble(person, line),
+                if (hook, magnet) != (was['hook_text'], was['magnet_text']):
+                    stage.flag(rid, 'verify1:fixed', f"{len(own_changes(changes, was['changes']))} own "
+                               f"change(s), {len(own_changes(was['changes'], changes))} writer change(s) dropped")
+                set_texts(person, hook, magnet, changes)
+                person.update({'status': 'verified', 'stop': None,
                                'verifier_note': verifier_note(verdict, reasons)})
                 stage.pass_on(rid)
                 verified[rid] = verified_row(person)
