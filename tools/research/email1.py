@@ -686,6 +686,8 @@ _FIRST_VARS = ('first_name', 'firstName')
 _ASKS = ('would you', 'want me to', 'interested in', 'just say yes', 'let me know', 'can i')
 _GREETING = re.compile(r'(?i)^\W*(?:hi|hey|hello|dear|greetings|good\s+(?:morning|afternoon|evening))\b')
 _SIGN_OFF = re.compile(r'(?i)\bbest,|\bluka\b')
+# L1/L2: a day, week or month count (the light-fact rule, openers.py).
+_DAY_COUNT = re.compile(r'(?i)\b\d+\s+(?:days?|weeks?|months?)\b')
 # Words a job title shares with every post: the signal is the rest.
 _TITLE_GENERIC = frozenset({
     'a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'at', 'with', 'on', 'job', 'role',
@@ -795,9 +797,11 @@ def check_text(person: dict, hook_text: str, magnet_text: str | None = None) -> 
         joins.append('empty magnet text')
     if joins:
         findings.append(('email1:bad_join', '; '.join(joins)))
-    if level in LIGHT_LEVELS and signal == 'listing' and \
-            _count(_HOW_LONG, hook) > _count(_HOW_LONG, clean(person.get('hook_example'))):
-        findings.append(('email1:level_detail', f'{level}: added how-long detail to the hook'))
+    example = clean(person.get('hook_example'))
+    if level in LIGHT_LEVELS and signal == 'listing' and any(
+            _count(rx, hook) > _count(rx, example) for rx in (_HOW_LONG, _DAY_COUNT)):
+        findings.append(('email1:level_detail', f'{level}: added how-long detail (a day or week count, '
+                                                'a month) to the hook'))
     return hook, magnet, findings, flags
 
 

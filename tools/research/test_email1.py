@@ -732,3 +732,293 @@ def test_luka_hiring_email() -> None:
               ('written', False, 'Harbor', True))
 
 
+# ------------------------------------------------------------- check_text
+
+def people_of(tmp: str) -> dict:
+    return prep(tmp)['run'].load()['people']
+
+
+def codes(person: dict, hook: str, magnet: str | None = None) -> list[str]:
+    _h, _m, findings, _flags = email1.check_text(person, hook, magnet)
+    return sorted(c for c, _ in findings)
+
+
+def test_check_codes() -> None:
+    """One case per check_text code, each alone (no false positives). Hard
+    rules hold for every word; voice rules count only added words."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        people = people_of(tmp)
+    p = people['p-atrium-l4']           # L4, H91 x M92, Willow Creek, 36 days
+    h, m = H91_EXAMPLE, LUKA_M92
+    check("CHK Luka's email: no findings, no flags", email1.check_text(p, h, m), (h, m, [], []))
+    check("CHK Luka's own 'AI' (sheet text) is never says_ai", codes(p, h, M92_COPY), [])
+    cases = [
+        ('em_dash', h.replace('has been', '— has been'), m),
+        ('em_dash', h, m.replace(', we', ' – we')),
+        ('says_ai', h, m.replace('my team', 'my AI team')),
+        ('says_ai', h.replace('townhome', 'A.I. townhome'), m),
+        ('says_ai', h, m.replace('a video', 'an artificial intelligence video')),
+        ('unfilled_variable', h, m.replace('your listings', 'your listings at {{company}}')),
+        ('discovery_verb', 'I noticed your townhome at Willow Creek has been up since mid September.', m),
+        ('discovery_verb', h, m.replace('I can share', 'I came across this, so I can share')),
+        ('banned_tell', h, m.replace('take responsibility for', 'streamline')),
+        ('invented_number', h.replace('mid September', '40 days'), m),
+        ('missing_signal', h.replace('Willow Creek', 'your community'), m),
+        ('bad_join', h, m.replace('if you are interested.', 'if you are interested?')),
+        ('bad_join', h, m.replace('I can share', 'Would you like me to share').replace('if you are interested.', '')),
+        ('bad_join', 'Hi David, ' + h, m),
+        ('bad_join', h, m + '\n\nBest, Luka'),
+    ]
+    for code, hook, magnet in cases:
+        check(f'CHK {code}: {(hook + " | " + magnet)[:60]!r}', codes(p, hook, magnet), [f'email1:{code}'])
+    for word in ('said', 'aim', 'email', 'Thai'):
+        check(f'CHK says_ai never matches {word!r}', codes(p, h, m.replace('a video', f'a {word} video')), [])
+    check('CHK weeks from listing_days are allowed (36 // 7 = 5)',
+          codes(p, h.replace('since mid September', 'for 5 weeks'), m), [])
+    check('CHK a number in the sheet text is never invented (M91: 8pm, 5 days)',
+          codes(people['p-blue-l2'], H90_EXAMPLE, people['p-blue-l2']['magnet_copy']), [])
+    check('CHK {{first_name}} is not an unfilled variable', codes(p, '{{first_name}}, ' + h, m), [])
+    hire = dict(p, hook=dict(p['hook'], signal='hiring'), hiring_title='Leasing Agent', listing_name='',
+                hook_example=H92_EXAMPLE, allowed_numbers=[])
+    hire_hook = H92_EXAMPLE.replace('Pure', 'Harbor').replace('tend come to use', 'tend to come to us')
+    check("CHK Luka's own 'I saw' in H92 is never a discovery verb", codes(hire, hire_hook, m), [])
+    check('CHK missing_signal hiring: the title named (a plural counts)',
+          codes(hire, hire_hook.replace('a leasing agent', 'leasing agents'), m), [])
+    check('CHK missing_signal hiring: title left out',
+          codes(hire, hire_hook.replace('a leasing agent', 'staff'), m), ['email1:missing_signal'])
+
+    check('CHK subject empty', codes(dict(p, subject_1=''), h, m), ['email1:subject'])
+    check('CHK subject names the listing', codes(dict(p, subject_1='Willow Creek'), h, m), ['email1:subject'])
+    check('CHK full_company_name in the subject', codes(dict(p, subject_1='Atrium Management Company leasing'), h, m),
+          ['email1:full_company_name'])
+    hook, magnet, findings, flags = email1.check_text(p, h, m.replace('your listings', 'Atrium Management '
+                                                                       'Company listings'))
+    check('CHK company_shortened: fixed and flagged, not a finding',
+          ('Atrium listings' in magnet, findings, [c for c, _ in flags]), (True, [], ['email1:company_shortened']))
+    light = dict(p, level='L2')
+    check('CHK level_detail: L2 listing hook with added days',
+          codes(light, h.replace('since mid September', 'for 36 days'), m), ['email1:level_detail'])
+    check("CHK level_detail: L2 keeps the Example's own 'since mid September'", codes(light, h, m), [])
+    check('CHK level_detail: L2 swaps the month for another month, fine',
+          codes(light, h.replace('mid September', 'early October'), m), [])
+    check('CHK caught my eye is a discovery verb and a banned tell',
+          codes(p, h, m.replace('I can share', 'It caught my eye, so I can share')),
+          ['email1:banned_tell', 'email1:discovery_verb'])
+    check('CHK an empty magnet is a bad join', codes(p, h, ''), ['email1:bad_join'])
+    check('CHK never short-circuits: several findings at once',
+          codes(p, 'I noticed — an AI tool for 1420 Maple Ave at 99 days?', m),
+          sorted(['email1:em_dash', 'email1:says_ai', 'email1:discovery_verb', 'email1:invented_number',
+                  'email1:bad_join', 'email1:missing_signal']))
+    check('CHK every code is a registered email1 flag',
+          {f'email1:{c}' for c, _h, _m in cases} | {'email1:subject', 'email1:full_company_name',
+                                                     'email1:level_detail', 'email1:company_shortened'}
+          <= FLAGS['email1'], True)
+    check('CHK check_email1 (the report tables\' shape) = check_text with the current magnet',
+          email1.check_email1(h, dict(p, magnet_line=m)), (h, [], []))
+
+
+def test_verbatim_unit() -> None:
+    """verbatim_problems on its own: punctuation, curly quotes, a pure
+    insertion and deletion, one change covering a phrase used twice."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        p = people_of(tmp)['p-atrium-l4']
+    vp = email1.verbatim_problems
+    check('VB nothing changed, nothing listed', vp(p, H91_EXAMPLE, M92_COPY, []), [])
+    check('VB a full stop next to a listed phrase still matches',
+          vp(p, H91_EXAMPLE.replace('mid September.', 'early October.'), M92_COPY,
+             [{'from': 'mid September', 'to': 'early October', 'reason': 'facts', 'why': 'listed date'}]), [])
+    check('VB curly apostrophes are the same word', vp(p, H91_EXAMPLE, M92_COPY.replace("'", '’'), []), [])
+    check('VB a pure deletion with from only',
+          vp(p, H91_EXAMPLE, M92_COPY.replace(' of how it works', ''),
+             [{'from': ' of how it works', 'to': '', 'reason': 'logic', 'why': 'x'}]), [])
+    check('VB a pure insertion with to only',
+          vp(p, H91_EXAMPLE, M92_COPY.replace('a video', 'a short video'),
+             [{'from': '', 'to': 'short', 'reason': 'grammar', 'why': 'x'}]), [])
+    check('VB a change that changes nothing', vp(p, H91_EXAMPLE, M92_COPY,
+                                                 [{'from': 'video', 'to': 'video', 'reason': 'grammar', 'why': 'x'}]),
+          [('email1:change_not_made', '"video" -> "video": changes nothing')])
+    check('VB "from" not in the sheet text',
+          [c for c, _ in vp(p, H91_EXAMPLE, M92_COPY, [{'from': 'Oak Court', 'to': 'Willow Creek',
+                                                        'reason': 'facts', 'why': 'x'}])],
+          ['email1:change_not_made'])
+    check('VB a change mark only covers its own words',
+          [c for c, _ in vp(p, H91_EXAMPLE.replace('townhome', 'home'), M92_COPY.replace('video', 'demo'),
+                            [{'from': 'video', 'to': 'demo', 'reason': 'logic', 'why': 'x'}])],
+          ['email1:change_unlisted'])
+
+
+# ----------------------------------------------------------------- ingest
+
+def test_ingest_fixture() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = prep(tmp)
+        out = email1.ingest(res['run'], [WRITER_FIX], root=tmp)
+        check('ING no error', out['error'], None)
+        check('ING written', out['written'], WRITTEN)
+        check('ING balanced', out['report']['balanced'], True)
+        check('ING prepare stops carried', len(stage_of(out['report'])['stopped']), 7)
+        state = res['run'].load()
+        check('ING status written', {state['people'][r]['status'] for r in WRITTEN}, {'written'})
+        check('ING the fixture texts are clean', {r: state['people'][r]['required_fixes'] for r in WRITTEN},
+              {r: [] for r in WRITTEN})
+        p = state['people']['p-oak-l1']
+        check("ING a grammar fix in the Copy (Oak Rentals's -> Oak Rentals')",
+              (p['magnet_line'].startswith("I can call Oak Rentals' leasing line"), p['changes'][0]['reason']),
+              (True, 'grammar'))
+        check('ING the written answer is kept for the verifier', sorted(p['written']),
+              ['changes', 'hook_text', 'magnet_text'])
+        check('ING frame follows the current magnet', p['frame'],
+              'Hi {{first_name}},\n\n{{hook}}\n\n' + p['magnet_line'] + '\n\nBest,\nLuka')
+        check('ING the sheet texts never change', (p['hook_example'], p['magnet_copy']),
+              (H90_EXAMPLE, M91_COPY.replace('{{company}}', 'Oak Rentals')))
+        text, code = email1.render(out, 'ingest')
+        check('ING render exit 0', code, 0)
+
+
+def test_ingest_stops() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        rows = fixture_rows()
+
+        res = prep(tmp)
+        out = email1.ingest(res['run'], [write_resp(tmp, rows[:4])], root=tmp)
+        check('ING a response one person short: the chunk stops not_in_response',
+              {r: stops(out['report'])[r] for r in WRITTEN}, {r: 'email1:not_in_response' for r in WRITTEN})
+        check('ING not_in_response balanced', out['report']['balanced'], True)
+
+        res = prep(tmp)
+        extra = dict(copy.deepcopy(rows[0]), record_id='p-extra')
+        out = email1.ingest(res['run'], [write_resp(tmp, rows + [extra])], root=tmp)
+        check('ING a response one person long: the chunk stops not_in_response too',
+              {r: stops(out['report'])[r] for r in WRITTEN}, {r: 'email1:not_in_response' for r in WRITTEN})
+        check('ING one person long: nobody written', out['written'], [])
+
+        bad = copy.deepcopy(rows)
+        bad[0]['magnet_text'] = LUKA_M92.replace('I can share', 'I noticed you, and I can share')
+        bad[0]['changes'] = [LOGIC, GRAMMAR, {'from': '', 'to': 'noticed you, and I', 'reason': 'logic',
+                                              'why': 'a bridge'}]
+        bad[1] = {'record_id': 'p-atrium-l3', 'hook_text': '', 'magnet_text': '', 'changes': [],
+                  'facts_used': [], 'hold': 'left the firm'}
+        bad[2] = {'record_id': 'p-blue-l2', 'hook_text': '', 'magnet_text': '', 'changes': [], 'hold': ''}
+        bad[3]['record_id'] = 'p-nobody'
+        bad[4]['changes'] = 'none'
+        out, people = ingest_rows(tmp, bad)
+        got = stops(out['report'])
+        check('ING held_by_writer', got.get('p-atrium-l3'), 'email1:held_by_writer')
+        check('ING empty texts with no hold is bad_shape', got.get('p-blue-l2'), 'email1:bad_shape')
+        check('ING a person missing from a full-length response: no_response', got.get('p-oak-l1'),
+              'email1:no_response')
+        check('ING changes not a list: bad_shape', got.get('p-hire-l3'), 'email1:bad_shape')
+        check('ING a listed change with a rule finding passes as a required fix',
+              ('p-atrium-l4' in out['written'], [f['code'] for f in people['p-atrium-l4']['required_fixes']]),
+              (True, ['email1:discovery_verb']))
+        check('ING findings are flags in the report',
+              ('p-atrium-l4', 'email1:discovery_verb') in flag_pairs(out['report']), True)
+        check('ING stopped people carry the stop', people['p-atrium-l3']['stop']['reason'], 'email1:held_by_writer')
+        check('ING mixed: balanced', out['report']['balanced'], True)
+        check('ING every stop is registered', set(got.values()) <= REASONS['email1'], True)
+
+        res = prep(tmp)
+        broken = os.path.join(tmp, 'email1-01.json')
+        with open(broken, 'w') as f:
+            f.write('{not json')
+        out = email1.ingest(res['run'], [broken], root=tmp)
+        check('ING unreadable response: the chunk is bad_shape', set(stops(out['report'])[r] for r in WRITTEN),
+              {'email1:bad_shape'})
+        res = prep(tmp)
+        out = email1.ingest(res['run'], [], root=tmp)
+        check('ING no response file: no_response', set(stops(out['report'])[r] for r in WRITTEN),
+              {'email1:no_response'})
+        res = prep(tmp)
+        other = copy.deepcopy(rows)
+        other[0]['hook_text'] = H91_EXAMPLE.replace('mid', 'early')
+        out = email1.ingest(res['run'], [write_resp(tmp, rows), write_resp(tmp, other, name='x-01.json')], root=tmp)
+        check('ING conflicting answers: bad_shape', stops(out['report']).get('p-atrium-l4'), 'email1:bad_shape')
+
+
+def test_vocabulary_and_no_api() -> None:
+    for code in ('bad_input', 'duplicate', 'not_email', 'no_email', 'no_pair_fits', 'config_copy',
+                 'not_in_response', 'no_response', 'bad_shape', 'held_by_writer', 'change_no_reason',
+                 'change_not_made', 'change_unlisted'):
+        check(f'VOC stop email1:{code}', f'email1:{code}' in REASONS['email1'], True)
+    for code in ('says_ai', 'em_dash', 'full_company_name', 'company_shortened', 'unfilled_variable', 'subject',
+                 'discovery_verb', 'banned_tell', 'invented_number', 'missing_signal', 'bad_join',
+                 'level_detail', 'pair_partial'):
+        check(f'VOC flag email1:{code}', f'email1:{code}' in FLAGS['email1'], True)
+        check(f'VOC email1:{code} is not a stop', f'email1:{code}' in REASONS['email1'], False)
+    for code in ('too_long', 'same_shape', 'long_email'):
+        check(f'VOC the one-fresh-line check email1:{code} is gone',
+              f'email1:{code}' in FLAGS['email1'] | FLAGS['verify1'] | REASONS['email1'], False)
+    for code in ('not_in_response', 'no_response', 'bad_shape', 'hold', 'fix_failed', 'fix_not_allowed'):
+        check(f'VOC stop verify1:{code}', f'verify1:{code}' in REASONS['verify1'], True)
+    check('VOC verify1 flags', FLAGS['verify1'], frozenset({'verify1:fixed', 'email1:company_shortened'}))
+    for code in ('bad_input', 'duplicate', 'signal_off', 'no_identity', 'cap_reached', 'treg_refused'):
+        check(f'VOC stop hiring:{code}', f'hiring:{code}' in REASONS['hiring'], True)
+    for code in ('linkedin_differs', 'no_linkedin', 'indeed_unknown', 'name_dropped', 'stale_only',
+                 'title_rejected', 'canary_failed'):
+        check(f'VOC flag hiring:{code}', f'hiring:{code}' in FLAGS['hiring'], True)
+    for name in ('email1.py', 'email1_verify.py'):
+        path = os.path.join(HERE, name)
+        if os.path.exists(path):
+            with open(path) as f:
+                src = f.read()
+            for word in ('anthropic', 'openrouter', 'api.openai', 'complete_json', 'messages.create'):
+                check(f'F11.1 {name} never names {word}', word in src.lower(), False)
+            check(f'{name} never hard-codes the frame', ('Hi {{first_name}}' in src, 'Best,\\nLuka' in src),
+                  (False, False))
+
+
+def test_cli_round_trip() -> None:
+    from . import state as state_mod
+    from .__main__ import main as cli
+
+    saved = (state_mod._default_root, email1._default_attio)
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        state_mod._default_root = lambda: tmp
+        email1._default_attio = FakeAttio
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['email1', 'prepare', '--plan', PLAN, '--batch', BATCH, '--config', config(tmp),
+                          '--today', TODAY, '--facts', 'tools/research/fixtures/email1/hiring.json'])
+            out = buf.getvalue().splitlines()
+            check('CLI prepare exit 0', rc, 0)
+            check('CLI prepare prints run, then the prompt', (out[0].startswith('run '),
+                  out[1].endswith('/prompts/email1-01.md')), (True, True))
+            run_id = out[0].split()[1]
+            check('CLI run label from the batch', run_id.endswith(f'{BATCH}-email1'), True)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['email1', 'ingest', WRITER_FIX, '--run', run_id])
+            check('CLI ingest exit 0', rc, 0)
+            check('CLI ingest balanced', 'email1  arrived 12  passed 5  stopped 7  BALANCED' in buf.getvalue(), True)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['email1', 'prepare', '--plan', PLAN, '--config', config(tmp), '--today', TODAY])
+            check('CLI no --batch: exit 1 with 0 prompts', (rc, '0 prompts written' in buf.getvalue()), (1, True))
+        finally:
+            state_mod._default_root, email1._default_attio = saved
+
+
+TESTS = [test_prepare_stops, test_prepare_texts, test_prepare_inputs, test_prompt, test_fill_split,
+         test_pin_pair, test_case_i_listing_filled, test_case_ii_unlisted, test_case_iii_luka_email,
+         test_case_iv_paragraphs, test_luka_hiring_email, test_check_codes, test_verbatim_unit,
+         test_ingest_fixture, test_ingest_stops, test_vocabulary_and_no_api, test_cli_round_trip]
+
+
+def main() -> int:
+    for fn in TESTS:
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
+            FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    if FAILURES:
+        print(f'{len(FAILURES)} FAILED')
+        for f in FAILURES:
+            print(f'  - {f}')
+        return 1
+    print(f'all email1 tests passed ({len(TESTS)} test functions)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
