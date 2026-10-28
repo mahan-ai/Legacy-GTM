@@ -962,3 +962,4 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
   - TEST set (phase 1): H90 Direct (L4, L3 only), H91 Slow listing (L4-L2), H92 Direct hiring (stage 3), magnet M92 Direct pitch + video ("If we don't make you money, we don't get paid."). Pairs H90xM92, H91xM92, later H92xM92. Production gets more hooks/magnets later.
   - M92: on a yes they get a link, which Luka puts in M92's Reply context.
   - "moving forward maximum of 10 drafts. no need for more" — at most 10 drafts per round (test rounds pick 4 accounts; review render hard-caps at 10).
+  - (Luka, 2026-10-28, AskUserQuestion) Test levels: "L4 + L3 only" (L2/L1 magnet campaign rows back to Planning for the test). M92 link: "Auto-reply sends the link" (only the URL(s) in M92's Reply context; everything else blocked; the magnet counts as delivered). M92 follow-ups: "i'll do follow ups later but focus on the plumbing for now please". H92 x M92: "Stage 3".
