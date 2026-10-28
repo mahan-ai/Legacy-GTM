@@ -378,6 +378,11 @@ def test_s3_upload_failure_exits_4():
 # --------------------------------------------------- 5. a Live error (F3.2)
 
 def test_live_row_error_exits_1_and_writes_no_file():
+    """BAD_AI_FIXTURE's Hooks row 3 Subject still says "ai" (2026-10-28
+    ruling: that's only ever a warning now, oc:says_ai, never the blocker
+    here) but also carries an em dash, which stays an error on a Live row
+    (oc:em_dash) -- so the fixture still proves "a Live-row error blocks
+    the export and writes nothing" (F3.2) without relying on "ai" text."""
     with _tmpdir() as tmp, _scratch_yaml_path(), _report('cfgtest-badai') as report_path:
         out_path = os.path.join(tmp, 'bad-ai.yaml')
         rc = cli.main(['export', '--fixtures', BAD_AI_FIXTURE, '--out', out_path, '--label', 'cfgtest-badai'],
@@ -388,7 +393,9 @@ def test_live_row_error_exits_1_and_writes_no_file():
         report = _read_report(report_path)
         check('bad-ai report applied', report['applied'], False)
         check('bad-ai report ok', report['ok'], False)
-        check_true('bad-ai report names oc:says_ai', any(e['code'] == 'oc:says_ai' for e in report['errors']))
+        check_true('bad-ai report names oc:em_dash', any(e['code'] == 'oc:em_dash' for e in report['errors']))
+        check_true('bad-ai report never names oc:says_ai as an error',
+                    not any(e['code'] == 'oc:says_ai' for e in report['errors']))
 
 
 # --------------------------------------------- 6. fixtures + apply refused

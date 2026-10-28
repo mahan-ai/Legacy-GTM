@@ -50,7 +50,7 @@ specially.
 |---|---|---|
 | `#` | id | `^H\d+$` |
 | `hook` | name | |
-| `subject` | subject | Required on Live. Placeholders ⊆ `{first_name, company}`. Never names the listing. No "ai". |
+| `subject` | subject | Required on Live. Placeholders ⊆ `{first_name, company}`. Never names the listing. "ai" is allowed when the sheet's own subject says it — see `oc:says_ai` below. |
 | `approach` | approach | Must equal the section |
 | `status` | status | idea / live / dropped, case-insensitive |
 | `signal research must find` | signal_text | prose, given to agents |
@@ -67,11 +67,11 @@ Ignored: Evidence, Luka call.
 
 | Normalised header | Field | Rule (Live) |
 |---|---|---|
-| `#` | id | `^\d+$` |
+| `#` | id | `^\d+$`, plus an optional leading `M`/`m` accepted and dropped (`M92` -> `92`) |
 | `lead magnet` | name | |
 | `status` | status | |
 | `what they get` | what_they_get | |
-| `copy` | copy | Required, one line, sent word for word, no "ai" |
+| `copy` | copy | Required, one line, sent word for word; "ai" is allowed when the sheet's own copy says it — see `oc:says_ai` below |
 | `email 2` | email_2 | Required, ≥40 chars, ends `.`/`?`/`!` |
 | `email 3` | email_3 | same as email 2 |
 | `reply context` | reply_context | Required |
@@ -89,7 +89,9 @@ Ignored: Who it's for, Evidence, Source, Luka call.
 Row 1 (the row above the header) holds approach group labels
 (`SALES`/`PODCAST`/…), forward-filled across columns. In the header row,
 columns C onward are `<magnet id> · <name>`; the id is the leading
-digits, a name that doesn't match the magnet's own name is
+digits, with an optional leading `M`/`m` accepted and dropped the same
+way as the `#` column (`M92 · TEST` -> magnet id `92`); a name that
+doesn't match the magnet's own name is
 `oc:matrix_name_mismatch` (warning). Each data row's column A is a hook
 id; each cell under a magnet column is `TRUE`/`FALSE`/blank
 (`oc:tick_bad` if anything else). A tick between a sales row and a
@@ -161,10 +163,12 @@ about one row's own content:
   `oc:reply_notes_blank`, `oc:matrix_name_mismatch`,
   `oc:asset_status_unknown`, `oc:live_hook_unpaired`,
   `oc:live_magnet_unpaired`, `oc:coverage_gap`, `oc:pair_no_level`,
-  `oc:promise_over_5_days`, `oc:listing_window_outside_default`.
+  `oc:promise_over_5_days`, `oc:listing_window_outside_default`,
+  `oc:says_ai` (Luka, 2026-10-28: the sheet's own words win — the writer
+  never adds "ai" itself, so this never blocks a Live row's export).
 - **Everything else** (`oc:id_bad`, `oc:id_duplicate`, `oc:status_bad`,
   `oc:approach_bad`, `oc:levels_bad`, `oc:criteria_bad`, `oc:signal_bad`,
-  `oc:subject_missing`, `oc:subject_placeholder`, `oc:says_ai`,
+  `oc:subject_missing`, `oc:subject_placeholder`,
   `oc:em_dash`, `oc:copy_missing`, `oc:copy_multiline`,
   `oc:email_missing`, `oc:email_looks_like_note`,
   `oc:reply_context_missing`, `oc:placeholder_unknown`,
@@ -173,7 +177,11 @@ about one row's own content:
   live/idea/dropped status.
 
 `oc:says_ai` is `(?i)\b(ai|a\.i\.)\b`: matches "our ai", "AI-powered";
-never "said", "maintain", "email", "Thai". `oc:promise_over_5_days` is
+never "said", "maintain", "email", "Thai". It is always a warning, never
+an error, even on a Live row (Luka, 2026-10-28, M92: the sheet owner's
+own words win — the email 1 writer only ever echoes the sheet's text and
+never adds "ai" on its own, so this check can only ever flag text Luka
+already chose to put there). `oc:promise_over_5_days` is
 `\b([6-9]|[1-9]\d)[- ]?days?\b|\bweeks?\b` on a Live magnet's `copy` or
 `reply_context` — note it matches `weeks?` **anywhere**, so "next week" or
 "this week" in otherwise-fine copy trips it; it is only a warning, never

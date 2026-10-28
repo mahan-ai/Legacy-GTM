@@ -482,6 +482,38 @@ def test_every_error_code_fires_live_and_warns_idea():
     check_true('tick_cross_approach always an error', sev_for(probs8, 'oc:tick_cross_approach') == {'error'})
 
 
+def test_says_ai_is_always_a_warning_never_an_error():
+    """Luka's 2026-10-28 ruling (decisions.md, last entry): M92's own sheet
+    copy may say "AI" — the sheet owner's words win. The email 1 writer
+    never ADDS "ai" itself, so `oc:says_ai` only ever catches text already
+    in the sheet, and it must never block a Live row's export. A Live
+    magnet whose Copy says 'our proprietary AI' exports clean (0 errors)
+    with exactly one oc:says_ai warning; a Live hook whose Subject says
+    'AI' gets the same treatment."""
+    # Lead magnets: Live, Copy says "our proprietary AI". Use oc.build()
+    # directly (not the build_errors() helper, which strips warnings) so we
+    # can see the oc:says_ai warning survive alongside a clean (non-None) cfg.
+    b = builder.SheetBuilder()
+    b.magnet('sales', '92', 'TEST magnet', status='Live',
+              copy='Here is our proprietary AI doing the work for you.',
+              email_2=_EMAIL2, email_3=_EMAIL3, reply_context='Send it by email.', levels='L4')
+    cfg, problems = oc.build(b.raw(), oc.now_iso())
+    check_true('Live magnet with "AI" in Copy still exports (0 errors)', cfg is not None)
+    says_ai_problems = [p for p in problems if p.code == 'oc:says_ai']
+    check('exactly one oc:says_ai problem on the magnet', len(says_ai_problems), 1)
+    check("magnet's oc:says_ai is a warning, never an error", says_ai_problems[0].severity, 'warning')
+
+    # Hooks: Live, Subject says "AI".
+    b2 = builder.SheetBuilder()
+    b2.hook('sales', 'H1', 'X', subject='Meet our new AI assistant', status='Live', signal_text='x', levels='L4',
+            how_to_write='w', signal='none')
+    cfg2, problems2 = oc.build(b2.raw(), oc.now_iso())
+    check_true('Live hook with "AI" in Subject still exports (0 errors)', cfg2 is not None)
+    says_ai_problems2 = [p for p in problems2 if p.code == 'oc:says_ai']
+    check('exactly one oc:says_ai problem on the hook', len(says_ai_problems2), 1)
+    check("hook's oc:says_ai is a warning, never an error", says_ai_problems2[0].severity, 'warning')
+
+
 def test_magnet_id_accepts_leading_m_prefix():
     """Luka renamed the TEST magnet ids on the Outreach Copy sheet from
     90/91/92/93 to M90/M91/M92/M93 (2026-10-28), which used to fail export
@@ -505,6 +537,18 @@ def test_magnet_id_accepts_leading_m_prefix():
     back = oc.loads(text)
     check('round trip keeps the plain id', back.magnet('92').id, '92')
 
+    # Lowercase 'm92' normalises the same way as 'M92' — proves the regex
+    # is [Mm], not just M.
+    b_lower = builder.SheetBuilder()
+    b_lower.magnet('sales', 'm92', 'TEST magnet lowercase', status='Live',
+                    copy='Here is the thing you asked about.',
+                    email_2=_EMAIL2, email_3=_EMAIL3, reply_context='Send it by email.', levels='L4')
+    cfg_lower, problems_lower = build_errors(b_lower.raw())
+    check_true('lowercase m92 magnet builds with 0 errors', cfg_lower is not None)
+    check_true('no oc:id_bad on lowercase m92', 'oc:id_bad' not in codes(problems_lower))
+    if cfg_lower is not None:
+        check('lowercase m92 normalises to the plain magnet id "92"', cfg_lower.magnet('92').id, '92')
+
     # An M-prefixed Hook x magnet column header resolves to the same magnet,
     # same as a plain header.
     b2 = builder.SheetBuilder()
@@ -527,6 +571,24 @@ def test_magnet_id_accepts_leading_m_prefix():
     check_true('no oc:matrix_header_bad on an M-prefixed header',
                 'oc:matrix_header_bad' not in codes(problems2))
     check('the tick resolves against the plain magnet id', cfg2.ticks, frozenset({('H1', '92')}))
+
+    # A lowercase 'm'-prefixed Hook x magnet column header resolves the
+    # same way -- proves the matrix header regex is [Mm], not just M.
+    raw3 = b2.raw()
+    for row in raw3['matrix']:
+        if row and str(row[0]).strip() == '#':
+            for i, cell in enumerate(row):
+                if str(cell or '').startswith('92 ·'):
+                    row[i] = 'm' + str(cell)
+    cfg3, problems3 = build_errors(raw3)
+    check_true('lowercase-m-prefixed matrix header builds with 0 errors', cfg3 is not None)
+    check_true('no oc:matrix_unknown_magnet on a lowercase-m-prefixed header',
+                'oc:matrix_unknown_magnet' not in codes(problems3))
+    check_true('no oc:matrix_header_bad on a lowercase-m-prefixed header',
+                'oc:matrix_header_bad' not in codes(problems3))
+    if cfg3 is not None:
+        check('the tick resolves against the plain magnet id (lowercase m)', cfg3.ticks,
+              frozenset({('H1', '92')}))
 
     # A plain-id row and an M-prefixed row for the same number are a
     # duplicate, exactly like two plain-id rows would be.
@@ -1277,6 +1339,7 @@ FAILURE_TESTS = (
     test_version_ignores_exported_at_changes_on_content,
     test_fingerprint_ignores_evidence_changes_on_copy_and_tick,
     test_every_error_code_fires_live_and_warns_idea,
+    test_says_ai_is_always_a_warning_never_an_error,
     test_magnet_id_accepts_leading_m_prefix,
     test_tick_across_approach_and_asset_refs_and_promise_and_window,
     test_matrix_ragged_row1_last_section_inherits_its_label,
