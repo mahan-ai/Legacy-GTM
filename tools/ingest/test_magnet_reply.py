@@ -13,6 +13,9 @@ of HEAD, removed afterwards). Other sessions' changes to reply_agent.py stay
 in the reference; uncommitted edits to reply_agent.py are what gets tested.
 If the reference can't be built, the named check `loop-reverted reference`
 fails and every byte-identity check fails with it (no weaker fallback).
+Wave 4b's no-link check (W4b-3) uses the same machinery on a smaller set:
+HEAD's reply_agent.py with only wave 4b's own commits reverted (the
+`wave-4b-reverted reference`, failing the same way).
 
     python3 -m tools.ingest.test_magnet_reply
 """
@@ -296,19 +299,24 @@ def _git(*args: str, cwd: str = ROOT, check: bool = True) -> subprocess.Complete
     return subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, timeout=45, check=check)
 
 
-def loop_commits(base: str) -> list[str]:
-    """Every non-merge commit in base..HEAD that touched reply_agent.py and
+def trailered_commits(rev_range: str) -> list[str]:
+    """Every non-merge commit in `rev_range` that touched reply_agent.py and
     carries the trailer `Loop: sales-hook-magnet`, newest first (a child
     always before its parent)."""
     out = _git("log", "--no-merges", "--full-history", "--topo-order",
                "--format=%H%x00%(trailers:key=Loop,valueonly,separator=%x2C)%x1e",
-               f"{base}..HEAD", "--", RA_PATH).stdout
+               rev_range, "--", RA_PATH).stdout
     found = []
     for rec in out.split("\x1e"):
         sha, _, values = rec.strip().partition("\x00")
         if sha and LOOP_TRAILER in [v.strip() for v in values.split(",")]:
             found.append(sha)
     return found
+
+
+def loop_commits(base: str) -> list[str]:
+    """The loop's own reply_agent.py commits since BASE-0, newest first."""
+    return trailered_commits(f"{base}..HEAD")
 
 
 def _reset_to_head(wt: str, path: str) -> None:
@@ -320,22 +328,16 @@ def _reset_to_head(wt: str, path: str) -> None:
         _git("rm", "-q", "-f", "--", path, cwd=wt)
 
 
-def loop_reverted_source() -> tuple[str, list[str], list[str]]:
-    """(reply_agent.py source, reverted shas, other paths reset to HEAD).
-    In a temporary detached worktree of HEAD, `git revert --no-commit` each
-    loop commit newest first, then read reply_agent.py. Raises
-    ReferenceBuildError when a revert doesn't apply cleanly to reply_agent.py
-    or loop code survives. The worktree is removed on every path."""
-    try:
-        with open(BASE_SHA_FILE) as f:
-            base = f.read().strip()
-    except OSError as e:
-        raise ReferenceBuildError(f"no BASE-0 sha: {e}") from e
-    if not base:
-        raise ReferenceBuildError(f"empty BASE-0 sha file {BASE_SHA_FILE}")
-    commits = loop_commits(base)
+def reverted_source(commits: list[str], code_re: re.Pattern, what: str) -> tuple[str, list[str]]:
+    """(reply_agent.py source, other paths reset to HEAD): HEAD's
+    reply_agent.py with `commits` reverted. In a temporary detached worktree
+    of HEAD, `git revert --no-commit` each commit in the order given (newest
+    first), then read reply_agent.py. Raises ReferenceBuildError when there is
+    nothing to revert, a revert doesn't apply cleanly to reply_agent.py, or
+    `code_re` (the reverted code's identifiers) still matches. The worktree is
+    removed on every path."""
     if not commits:
-        raise ReferenceBuildError(f"no `Loop: {LOOP_TRAILER}` commit touched {RA_PATH} since {base[:8]}")
+        raise ReferenceBuildError(f"no {what} commit touched {RA_PATH}")
     tmp = os.path.realpath(tempfile.mkdtemp(prefix="w6-ref-"))
     wt, reset = os.path.join(tmp, "wt"), []
     try:
@@ -361,11 +363,30 @@ def loop_reverted_source() -> tuple[str, list[str], list[str]]:
             if wt in _git("worktree", "list", "--porcelain", check=False).stdout:
                 _git("worktree", "prune", check=False)
         shutil.rmtree(tmp, ignore_errors=True)
-    leaked = LOOP_CODE_RE.search(src)
+    leaked = code_re.search(src)
     if leaked:
         line = src.count("\n", 0, leaked.start()) + 1
-        raise ReferenceBuildError(f"loop code survives the reverts ({leaked.group(0)!r} at line {line}): "
-                                  "a loop change to reply_agent.py outside a trailered commit")
+        raise ReferenceBuildError(f"{what} code survives the reverts ({leaked.group(0)!r} at line {line}): "
+                                  f"a {what} change to {RA_PATH} outside the reverted (trailered) commits")
+    return src, reset
+
+
+def loop_reverted_source() -> tuple[str, list[str], list[str]]:
+    """(reply_agent.py source, reverted shas, other paths reset to HEAD):
+    HEAD's reply_agent.py with every loop commit since BASE-0 reverted.
+    Raises ReferenceBuildError when a revert doesn't apply cleanly to
+    reply_agent.py or loop code survives."""
+    try:
+        with open(BASE_SHA_FILE) as f:
+            base = f.read().strip()
+    except OSError as e:
+        raise ReferenceBuildError(f"no BASE-0 sha: {e}") from e
+    if not base:
+        raise ReferenceBuildError(f"empty BASE-0 sha file {BASE_SHA_FILE}")
+    commits = loop_commits(base)
+    if not commits:
+        raise ReferenceBuildError(f"no `Loop: {LOOP_TRAILER}` commit touched {RA_PATH} since {base[:8]}")
+    src, reset = reverted_source(commits, LOOP_CODE_RE, "loop")
     return src, commits, reset
 
 
@@ -1993,8 +2014,18 @@ M92_CONTEXT = (f"They get the video in the reply, right away: {M92_VIDEO}. "
 LINK_YES = f"Thanks Quinn, here it is:\n{M92_VIDEO}\nWould a short call to walk through it help?"
 EXTRA_LINE = "Pricing is here too: https://example.com/pricing"
 SENT_AT = ra._iso(REPLY_AT + timedelta(seconds=180))      # the scheduled send (send_delay_seconds 180)
-# "Today" for the no-link flow (F16/F18 as built): origin/main before wave 4b.
-W4B_BASE = "d20cab3c89f4a265ec6de9fc8e2028fd6833e1d4"
+# "Today" for the no-link flow (F16/F18 as built) is the wave-4b-reverted
+# reference: HEAD's reply_agent.py with wave 4b's own commits reverted (the
+# trailered commits that touched it, reachable from the merge of sm/W6h's
+# second parent and not from its first). Other changes to reply_agent.py since
+# (the 2026-10-27 Kill / Not a real reply buttons) stay in the reference, so
+# only wave 4b's own change is compared; never a pinned sha (a pin breaks on
+# every later non-loop change).
+W4B_MERGE = "815bf87311a16b056a73d104d9bb186bd77f5f8b"     # Merge sm/W6h (wave 4b, verified PASS)
+W4B_SUBJECT_RE = re.compile(r"link magnet|wave 4b|\bW4b\b", re.I)
+W4B_CODE_RE = re.compile(r"magnet_reply_links|MAGNET_TIMES_RULE|drop_times_lead_in|LINK MAGNET|times_lead_in")
+W4B_REFERENCE_CHECK = ("wave-4b-reverted reference: HEAD's reply_agent.py with wave 4b's own commits "
+                       "reverted (git revert --no-commit, temp worktree)")
 
 
 def link_mods(context: str = M92_CONTEXT) -> Mods:
@@ -2131,22 +2162,44 @@ def _no_link_flow(mod) -> dict:
     return json.loads(json.dumps(out, sort_keys=True, default=str).replace(did or "\0", "<draft>"))
 
 
+def w4b_commits() -> list[str]:
+    """Wave 4b's own commits that touched reply_agent.py, newest first: the
+    trailered non-merge commits reachable from W4B_MERGE's second parent
+    (sm/W6h) and not from its first. Raises ReferenceBuildError when the merge
+    isn't in HEAD's history, it finds none, or one isn't a wave 4b commit."""
+    if _git("merge-base", "--is-ancestor", W4B_MERGE, "HEAD", check=False).returncode != 0:
+        raise ReferenceBuildError(f"wave 4b's merge {W4B_MERGE[:8]} is not in HEAD's history")
+    commits = trailered_commits(f"{W4B_MERGE}^1..{W4B_MERGE}^2")
+    if not commits:
+        raise ReferenceBuildError(f"no `Loop: {LOOP_TRAILER}` commit of {W4B_MERGE[:8]}^2 touched {RA_PATH}")
+    for sha in commits:
+        subject = _git("log", "-1", "--format=%s", sha).stdout.strip()
+        if not W4B_SUBJECT_RE.search(subject):
+            raise ReferenceBuildError(f"{sha[:8]} is not a wave 4b commit: {subject[:120]!r}")
+    return commits
+
+
 def today_module():
-    """reply_agent.py at W4B_BASE, loaded beside this tree's modules (None
-    when git can't show it: the check below then fails)."""
+    """The wave-4b-reverted reference reply_agent (built once), loaded beside
+    this tree's modules. When it can't be built, W4B_REFERENCE_CHECK fails
+    loudly and this returns None, so the equality check fails too."""
     name = "tools.ingest._reply_agent_w4b_today"
     if name in sys.modules:
         return sys.modules[name]
     try:
-        src = _git("show", f"{W4B_BASE}:{RA_PATH}").stdout
+        commits = w4b_commits()
+        src, reset = reverted_source(commits, W4B_CODE_RE, "wave 4b")
         mod = types.ModuleType(name)
         mod.__package__, mod.__file__ = "tools.ingest", ra.__file__
         sys.modules[name] = mod
-        exec(compile(src, f"<{W4B_BASE[:8]}:{RA_PATH}>", "exec"), mod.__dict__)
+        exec(compile(src, f"<HEAD minus {len(commits)} wave 4b commits:{RA_PATH}>", "exec"), mod.__dict__)
+        print(f"  (today: HEAD's {RA_PATH} minus wave 4b's {len(commits)} commits "
+              f"{' '.join(c[:8] for c in commits)}; temp worktree removed"
+              + (f"; unread paths reset to HEAD: {', '.join(reset)}" if reset else "") + ")")
         return mod
     except Exception as e:
         sys.modules.pop(name, None)
-        print(f"  (today's reply_agent at {W4B_BASE[:8]} not loaded: {type(e).__name__}: {e})")
+        check(f"{W4B_REFERENCE_CHECK}: built ({type(e).__name__}: {e})", False)
         return None
 
 
@@ -2158,8 +2211,8 @@ def test_w4b_3_no_link_unchanged() -> None:
           [ra.magnet_reply_links(cfg.magnets[i]) for i in ("90", "91", "24")] == [[], [], []])
     today = today_module()
     now_flow = _no_link_flow(ra)
-    check(f"the M90 yes, day-3 draft and refused Send equal reply_agent at {W4B_BASE[:8]} (sends, Slack, "
-          "thread record, draft, refusal, Magnet needed)",
+    check("the M90 yes, day-3 draft and refused Send equal HEAD's reply_agent minus wave 4b's own commits "
+          "(sends, Slack, thread record, draft, refusal, Magnet needed)",
           today is not None and json.dumps(now_flow, sort_keys=True) == json.dumps(_no_link_flow(today), sort_keys=True))
     rec = now_flow["magnet"] or {}
     check("the record: drafted, no `links`, never delivered; the draft holds the slot; Send refused",

@@ -625,7 +625,7 @@ def plan_backfill(*, since: date, sheet_rows: list, threads: dict, smartlead: li
             if not answer:
                 left_out.append({"email": email, "why": "unclassified (no Jev answer), check by hand"})
                 continue
-            if answer.get("type") in ("out_of_office", "left_company", "bounce_or_block") and \
+            if answer.get("type") in ("out_of_office", "left_company", "bounce_or_block", "auto_response") and \
                     float(answer.get("confidence") or 0) >= 0.6:
                 left_out.append({"email": email, "why": f"auto-reply (Jev: {answer.get('type')})"})
                 continue

@@ -51,6 +51,9 @@ const ACTION_IDS = new Set([
   'fastreply_unsub',
   'fastreply_unsub_no',
   'fastreply_edit',
+  // Kill / Not a real reply on every draft (2026-10-27).
+  'fastreply_kill',
+  'fastreply_not_real',
 ])
 const EDIT_ACTION_ID = 'fastreply_edit'
 const EDIT_CALLBACK_ID = 'fastreply_edit'
