@@ -1,0 +1,144 @@
+  [batch allowlist: 1 people from the plan's picks]
+{
+ "applied": false,
+ "provider": "smartlead",
+ "routed": 0,
+ "pushed": 0,
+ "exhausted_use_cases": 0,
+ "already_enrolled": 0,
+ "unrouted_people": 1,
+ "by_campaign": {},
+ "unrouted_segments": [],
+ "unknown_campaign_ids": [],
+ "campaigns_missing_bcc": [],
+ "missing_variables": {},
+ "held_missing_variables": 0,
+ "held_preflight": 0,
+ "already_in_instantly": 0,
+ "held_fact_expired": 0,
+ "held_review": 0,
+ "batch": "e2e-s2-canary",
+ "held_per_lead_invalid": 0,
+ "held_magnet_repeat": 0,
+ "held_per_lead_stale": 0,
+ "held_campaign_retired": 0,
+ "per_lead": {
+  "campaigns": [],
+  "review_report": null,
+  "sends": [],
+  "held": {},
+  "paused": [],
+  "pause_failed": []
+ },
+ "pushed_by_lane": {},
+ "batch_people": 1,
+ "not_in_batch": 0,
+ "picks_not_in_queue": [],
+ "scope": "batch",
+ "preflight": {
+  "ok": true,
+  "campaigns": {},
+  "leads": {
+   "checked": 0,
+   "skipped": "no campaign passed pre-flight; queue not read",
+   "failures": [],
+   "flags": [],
+   "membership_checked": false,
+   "lead_cap": null,
+   "gates_checked": false
+  },
+  "lead_cap": null,
+  "capacity": {
+   "checked": true,
+   "inboxes": 143,
+   "healthy": 143,
+   "paused": 0,
+   "errored": 0,
+   "daily_send_capacity": 990,
+   "all_healthy_capacity": 1030,
+   "healthy_in_live_campaigns": 139
+  },
+  "seats": null
+ },
+ "failures": [],
+ "campaign_channel_conflicts": {},
+ "needs_activation": [],
+ "rollbacks": {
+  "enrollments_closed": 0,
+  "accounts_restored": 0,
+  "failures": []
+ },
+ "max_push": null,
+ "capped": 0,
+ "enrollments_created": 0,
+ "invitations_sent": 0,
+ "suppression_push": null,
+ "note": "no campaign passed pre-flight; queue not read",
+ "planner_writeback": {
+  "called": false,
+  "reason": "no campaign passed pre-flight"
+ },
+ "ledger": [
+  {
+   "name": "dispatch",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7a9a0164-2c81-475f-8895-1fd179d80594",
+     "reason": "route:campaign_failed_preflight",
+     "detail": "no campaigns routed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "stages": [
+  {
+   "name": "dispatch",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7a9a0164-2c81-475f-8895-1fd179d80594",
+     "reason": "route:campaign_failed_preflight",
+     "detail": "no campaigns routed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "balanced": true,
+ "unbalanced": [],
+ "ledger_rendered": "dispatch  arrived 1  passed 1  stopped 0  BALANCED\nroute  arrived 1  passed 0  stopped 1  BALANCED\n-- route stopped, by reason --\n  route:campaign_failed_preflight  (1)  7a9a0164-2c81-475f-8895-1fd179d80594",
+ "already_in_campaign": 0,
+ "throttled": {
+  "smartlead": 0
+ },
+ "ratelimit_min_remaining": {
+  "smartlead": 165
+ },
+ "run_report": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/ingest/runs/2026-10-28-e2e-s2-canary-dispatch-probe.json"
+}
+
+DRY RUN — 0 Attio writes and 0 Smartlead pushes suppressed. Re-run with --apply to commit.

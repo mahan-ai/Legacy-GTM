@@ -1,0 +1,69 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-28-e2e-s2-canary-review",
+ "label": "e2e-s2-canary-review",
+ "started": "2026-10-28T18:04:31Z",
+ "ended": "2026-10-28T18:04:39Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.222
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 8.222,
+  "by_stage": {
+   "review": 8.222
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 1,
+   "rendered": 1,
+   "written": 1,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "luka_edit_kept": 0,
+   "batch": "e2e-s2-canary",
+   "by_reason": {},
+   "renders": [
+    {
+     "record_id": "7a9a0164-2c81-475f-8895-1fd179d80594",
+     "campaign_id": "4253751",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/magnet",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "92",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "e2e-s2-canary",
+      "subject_1": "cold email",
+      "email_1": "Hi Casey,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+      "email_2": "Casey, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Nairon E2E Canary pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+      "email_3": "Hi Casey,\n\nLast note from me.\n\nA renter who calls Nairon E2E Canary and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 92 TEST \u00b7 Direct Pitch + Video\nVerifier: pass: Both changes true and minimal; the hook's reason leads into \"That's why\" and the offer, a clear sales email from Luka to an L4 CEO.; \"heads of leasing\" -> \"CEOs\" is true logic: Jonathan is Chair\n\nSubject: cold email\n\nHi Casey,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+     "outcome": "rendered",
+     "hook_id": "H90",
+     "magnet_id": "92"
+    }
+   ],
+   "max_drafts": 10,
+   "drafts_written": 1,
+   "drafts_held": 0
+  }
+ },
+ "partial": false
+}

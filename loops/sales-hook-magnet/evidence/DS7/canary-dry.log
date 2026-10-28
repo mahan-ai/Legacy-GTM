@@ -1,0 +1,4 @@
+  canary company: found ee5f22e8-b619-4a70-a80b-afe7d7ab571e
+  canary person: found lukaeric+e2e-s2-canary-l4-92@naironapp.com (7a9a0164-2c81-475f-8895-1fd179d80594)
+  would render donor 244ff0f6-f6d4-408b-b589-f0d497ffbb68 onto it with _batch=e2e-s2-canary, write the e2e-s2-canary-review report, approve and enqueue it
+DRY RUN: nothing written. With --apply: the steps above, then dispatch execute <routing people=[canary]> --batch e2e-s2-canary --label e2e-s2-canary-dispatch dry (must show 'PER-LEAD 1 would push', 0 other pushes and lukaeric+e2e-s2-canary-l4-92@naironapp.com), then the same with --apply

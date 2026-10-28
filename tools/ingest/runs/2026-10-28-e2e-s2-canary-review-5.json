@@ -1,0 +1,69 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-28-e2e-s2-canary-review-5",
+ "label": "e2e-s2-canary-review",
+ "started": "2026-10-28T19:20:24Z",
+ "ended": "2026-10-28T19:20:31Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.702
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 7.702,
+  "by_stage": {
+   "review": 7.702
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 1,
+   "rendered": 1,
+   "written": 1,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "luka_edit_kept": 0,
+   "batch": "e2e-s2-canary",
+   "by_reason": {},
+   "renders": [
+    {
+     "record_id": "30b725e7-5399-4441-8700-090706bcb22e",
+     "campaign_id": "4253753",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L3/Head/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "93",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "e2e-s2-canary",
+      "subject_1": "cold email",
+      "email_1": "Hi Drew,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+      "email_2": "Drew, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Nairon E2E Canary pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+      "email_3": "Hi Drew,\n\nLast note from me.\n\nA renter who calls Nairon E2E Canary and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 93 TEST \u00b7 Direct Question + Video\nVerifier: pass: All 3 changes true and minimal; reads as one clear cold sales email to an L3 head of operations.; \"heads of leasing\" -> \"heads of operations\" is true logic: Riley is EVP Operations, so the audie\n\nSubject: cold email\n\nHi Drew,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "outcome": "rendered",
+     "hook_id": "H90",
+     "magnet_id": "93"
+    }
+   ],
+   "max_drafts": 10,
+   "drafts_written": 1,
+   "drafts_held": 0
+  }
+ },
+ "partial": false
+}
