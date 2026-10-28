@@ -2901,6 +2901,21 @@ def canary_dispatch_check(out: str, *, returncode: int, apply: bool, seed: str) 
     return res
 
 
+#: `_run_dispatch`'s subprocess timeouts (DS7 bug #2, 2026-10-28). A live
+# prod dispatch of ONE canary measured ~120s by hand (`exit=0 secs=120`,
+# printing `PER-LEAD 1 would push`): the CRM/queue load alone takes that
+# long. The old 60s dry / 120s apply timeouts left no margin, so a real
+# canary run routinely hit `TimeoutExpired`, which `_run_dispatch` could
+# only report as `(-1, "(dispatch could not run: ...)")` and
+# `canary_dispatch_check` then surfaced as the misleading "could not
+# parse". Raised well past that 120s measurement for headroom. `cmd_canary`
+# (dry then --apply) is the only caller today, so an agent running
+# `canary --apply` can now block for up to ~(900 + 1800)s = 45 min; run it
+# under `nohup ... &` and poll the log, never inline in a short-lived call.
+DISPATCH_DRY_TIMEOUT_SECS = 900
+DISPATCH_APPLY_TIMEOUT_SECS = 1800
+
+
 def _run_dispatch(routing: dict, *, batch: str, label: str, apply: bool) -> tuple[int, str]:
     """`dispatch execute <routing> --batch B --label L [--apply]` (the CLI
     CONTEXT.md §3.14 freezes) as a subprocess; `(returncode, stdout +
@@ -2908,13 +2923,16 @@ def _run_dispatch(routing: dict, *, batch: str, label: str, apply: bool) -> tupl
     `--selftest` always replaces: the selftest never spawns a process."""
     import subprocess
     import tempfile
+    timeout = DISPATCH_APPLY_TIMEOUT_SECS if apply else DISPATCH_DRY_TIMEOUT_SECS
     fd, path = tempfile.mkstemp(suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(routing, f)
         cmd = [sys.executable, "-m", "tools.ingest.dispatch", "execute", path,
                "--batch", batch, "--label", label] + (["--apply"] if apply else [])
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120 if apply else 60)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return -1, f"(dispatch could not run: TimeoutExpired after {timeout} s)"
     except Exception as e:
         return -1, f"(dispatch could not run: {type(e).__name__}: {e})"
     finally:
@@ -2923,6 +2941,19 @@ def _run_dispatch(routing: dict, *, batch: str, label: str, apply: bool) -> tupl
         except OSError:
             pass
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+
+
+def dispatch_failure_cause(returncode: int, out: str) -> str:
+    """PURE: the real cause behind a dispatch run `canary_dispatch_check`
+    could not parse, or that `_run_dispatch` itself could not even start
+    (`returncode == -1`): the returncode plus the last ~5 non-empty lines
+    of what dispatch actually printed (DS7 bug #2, 2026-10-28). A
+    `_run_dispatch` failure's `out` IS its own cause line (e.g. "(dispatch
+    could not run: TimeoutExpired after 900 s)"), so this always turns up
+    something readable in place of the bare 'could not parse' message."""
+    lines = [ln for ln in (out or "").splitlines() if ln.strip()][-5:]
+    tail = " | ".join(lines) if lines else "(no output)"
+    return f"rc={returncode}: {tail}"
 
 
 #: Single-word first name per level, distinct so several canaries in one
@@ -3071,6 +3102,18 @@ def _canary_prepare_person(*, attio, apply: bool, seed: str, level: str, label: 
 
 
 def cmd_canary(args) -> int:
+    """F22.7's canary push (CONTEXT.md §3.14). `--apply` runs a dry dispatch
+    then a live one, each under `DISPATCH_DRY_TIMEOUT_SECS`/
+    `DISPATCH_APPLY_TIMEOUT_SECS` (900s / 1800s, DS7 bug #2) — up to ~45 min
+    total, so run it under `nohup python3 -m tools.ingest.sales_campaigns
+    canary ... --apply > <log> 2>&1 &` and poll the log, never inline in a
+    call with a short timeout. If it prints `FAILED: canary push` with a
+    `TimeoutExpired` cause, `_run_dispatch` killed the subprocess mid-run;
+    it never surfaces whatever partial stdout/stderr the subprocess had
+    printed before the kill, so the cause can only say the dispatch timed
+    out, not whether the push already landed: read back
+    `e2e-{stage}-canary` (e.g. `e2e-s2-canary`) in Smartlead/Attio before
+    any retry, never retry blind."""
     stage = args.stage
     label = f"e2e-{stage}-canary"
     dispatch_label = f"{label}-dispatch"
@@ -3134,7 +3177,11 @@ def cmd_canary(args) -> int:
                            address_is_e2e=dry["addr_ok"], push_count=dry["per_lead"],
                            other_pushes=dry["other"])
     if not dry["ok"] or not ok:
-        print(f"REFUSED: dry dispatch: {dry['msg']}" if not dry["ok"] else msg, file=sys.stderr)
+        if not dry["ok"] and (rc == -1 or dry["msg"].startswith("could not parse")):
+            print(f"REFUSED: dry dispatch: {dry['msg']} ({dispatch_failure_cause(rc, out)})",
+                  file=sys.stderr)
+        else:
+            print(f"REFUSED: dry dispatch: {dry['msg']}" if not dry["ok"] else msg, file=sys.stderr)
         return 2
     print(f"dry: PER-LEAD {dry['per_lead']} would push · {dry['other']} other")
     rc, out = _run_dispatch(routing, batch=label, label=dispatch_label, apply=True)
@@ -3143,7 +3190,10 @@ def cmd_canary(args) -> int:
         if ln.startswith("!!!") or ln.startswith("PER-LEAD"):
             print(f"  {ln}")
     if not live["ok"] or live["per_lead"] != 1 or not live["addr_ok"] or live["other"] != 0:
-        print(f"FAILED: canary push: {live['msg'] or 'not exactly the canary pushed'}",
+        cause = ""
+        if not live["ok"] and (rc == -1 or live["msg"].startswith("could not parse")):
+            cause = f" ({dispatch_failure_cause(rc, out)})"
+        print(f"FAILED: canary push: {live['msg'] or 'not exactly the canary pushed'}{cause}",
               file=sys.stderr)
         return 1
     enrollment = _find_enrollment(attio, canary_rid, live["campaign_id"])
@@ -6133,12 +6183,120 @@ def _selftest_checks() -> list[str]:
         check(f"cmd_canary --apply: refused on {why} in the dry dispatch, and the apply "
               f"dispatch never runs (the canary apply gate)",
               (rc_r, needle in out_r, applies_r), (2, True, [False]))
+    # DS7 bug #2 (2026-10-28): `_run_dispatch` timing out used to come back
+    # as the bare, misleading "could not parse" with no clue it was ever a
+    # timeout. A fake `_run_dispatch` returning (-1, "(dispatch could not
+    # run: TimeoutExpired ...)"), same as a REAL timeout, must now make
+    # `cmd_canary` print that real cause too, not only "could not parse".
+    rc_cn_to, out_cn_to, applies_cn_to = _cn_refused(
+        dry_rc=-1, dry_out="(dispatch could not run: TimeoutExpired after 900 s)")
+    check("cmd_canary --apply: a `_run_dispatch` timeout (rc=-1) is refused with the real "
+          "cause (the TimeoutExpired line), not only 'could not parse'",
+          (rc_cn_to, "could not parse" in out_cn_to, "TimeoutExpired after 900 s" in out_cn_to,
+           applies_cn_to),
+          (2, True, True, [False]))
+    # Verifier gap (2026-10-28, follow-up on W5q): every check above that
+    # pins the real cause onto the dry REFUSED line uses rc=-1 (the
+    # `_run_dispatch`-could-not-even-start case). dispatch can also RUN and
+    # CRASH (a real traceback, rc=1, nothing parseable). The dry cause
+    # condition is `rc == -1 or dry["msg"].startswith("could not parse")` --
+    # an OR -- so this must also carry the cause even though rc != -1.
+    # Mutating that condition down to `rc == -1` alone would still pass
+    # every check above (they're all rc=-1), so it needs its own pin.
+    rc_cn_crash, out_cn_crash, applies_cn_crash = _cn_refused(
+        dry_rc=1, dry_out="...\nTraceback (most recent call last):\n  File x\nKeyError: x")
+    check("cmd_canary --apply: a `_run_dispatch` that RAN but crashed (rc=1, output ending "
+          "in a traceback, no parseable report) is refused with the real cause too -- the "
+          "dry cause condition must check dry['msg'], not only rc == -1",
+          (rc_cn_crash, "could not parse" in out_cn_crash, "rc=1:" in out_cn_crash,
+           "KeyError: x" in out_cn_crash, applies_cn_crash),
+          (2, True, True, True, [False]))
+    check("dispatch_failure_cause: returncode plus the last non-empty lines of dispatch's "
+          "output, never empty even on a one-line cause",
+          dispatch_failure_cause(-1, "(dispatch could not run: TimeoutExpired after 900 s)"),
+          "rc=-1: (dispatch could not run: TimeoutExpired after 900 s)")
+    check("dispatch_failure_cause: exactly the last 5 NON-EMPTY lines, joined by ' | ' -- "
+          "blank lines are dropped BEFORE the slice, so they never count toward the 5 "
+          "(pins both the [-5:] slice width and the blank-line filter at once: slicing to "
+          "only the last line, or counting blanks toward the 5, each give a different tail)",
+          dispatch_failure_cause(1, "\n".join(["L1", "", "L2", "L3", "", "L4", "L5", "L6", ""])),
+          "rc=1: L2 | L3 | L4 | L5 | L6")
+    check("DISPATCH_DRY_TIMEOUT_SECS/DISPATCH_APPLY_TIMEOUT_SECS: raised well past the ~120s "
+          "measured live canary dispatch, dry >= 600s and apply >= 1200s",
+          (DISPATCH_DRY_TIMEOUT_SECS >= 600, DISPATCH_APPLY_TIMEOUT_SECS >= 1200), (True, True))
+
+    # ---- the REAL `_run_dispatch` seam itself (DS7 bug #2 verifier MEDIUM:
+    # every other check here fakes `_run_dispatch` wholesale, so putting the
+    # pre-fix `timeout=120 if apply else 60` straight back, or hard-coding
+    # `timeout = 60`, still passed every check above with exit 0). Mirrors
+    # the `_run_email1_prepare` real-seam check (wave 3m): the real function
+    # off `_SELFTEST_REAL`, `subprocess.run` faked for this one block only.
+    import subprocess as _sp_rd
+    real_sp_run_rd = _sp_rd.run
+    sp_timeouts_rd: list = []
+    _sp_rd.run = lambda argv, **kw: (sp_timeouts_rd.append(kw.get("timeout")),
+                                     _sp_rd.CompletedProcess(argv, 0, "ok\n", ""))[1]
+    try:
+        _SELFTEST_REAL["_run_dispatch"]({"people": {}}, batch="b", label="l", apply=False)
+        _SELFTEST_REAL["_run_dispatch"]({"people": {}}, batch="b", label="l", apply=True)
+    finally:
+        _sp_rd.run = real_sp_run_rd
+    check("_run_dispatch: passes DISPATCH_DRY_TIMEOUT_SECS to subprocess.run's own timeout= "
+          "when apply=False and DISPATCH_APPLY_TIMEOUT_SECS when apply=True (the real call "
+          "site LIVE BUG #2 lives in; a 60s/120s regression here must fail even though the "
+          "named constants alone still read >= 600/1200)",
+          sp_timeouts_rd, [DISPATCH_DRY_TIMEOUT_SECS, DISPATCH_APPLY_TIMEOUT_SECS])
+
+    def _sp_raise_timeout_rd(argv, **kw):
+        raise _sp_rd.TimeoutExpired(argv, kw.get("timeout"))
+    _sp_rd.run = _sp_raise_timeout_rd
+    try:
+        rc_rd_to, out_rd_to = _SELFTEST_REAL["_run_dispatch"]({"people": {}}, batch="b",
+                                                               label="l", apply=False)
+    finally:
+        _sp_rd.run = real_sp_run_rd
+    check("_run_dispatch: a REAL subprocess.TimeoutExpired (not a faked caller) comes back "
+          "as (-1, '(dispatch could not run: TimeoutExpired after <n> s)') naming the actual "
+          "timeout it ran with, the exact line `dispatch_failure_cause` then surfaces",
+          (rc_rd_to, out_rd_to),
+          (-1, f"(dispatch could not run: TimeoutExpired after {DISPATCH_DRY_TIMEOUT_SECS} s)"))
+
     rc_cn_bang, out_cn_bang, _, _ = _cn_run(stage_rows=stage_rows_exact, apply=True,
                                             apply_out=_cn_out(apply=True, bang=True), apply_rc=1)
     check("cmd_canary --apply: a failed push ('!!!', non-zero exit) is FAILED, exit 1, never "
           "'enrolled'",
           (rc_cn_bang, "FAILED: canary push" in out_cn_bang, "enrolled" in out_cn_bang),
           (1, True, False))
+    # DS7 bug #2: the apply-side FAILED line gets the same real cause as
+    # the dry-side REFUSED line (dropping `cause` there, mutation M3,
+    # must fail this check even though 'FAILED: canary push' and exit 1
+    # are already pinned above).
+    rc_cn_faprc, out_cn_faprc, _, _ = _cn_run(
+        stage_rows=stage_rows_exact, apply=True, apply_rc=-1,
+        apply_out="(dispatch could not run: TimeoutExpired after 1800 s)")
+    check("cmd_canary --apply: a `_run_dispatch` timeout at push time (rc=-1) is FAILED with "
+          "the real cause (the TimeoutExpired line), never silently just 'not exactly the "
+          "canary pushed'",
+          (rc_cn_faprc, "FAILED: canary push" in out_cn_faprc,
+           "TimeoutExpired after 1800 s" in out_cn_faprc, "enrolled" in out_cn_faprc),
+          (1, True, True, False))
+    # Verifier gap (2026-10-28, follow-up on W5q): `rc_cn_bang` above (a
+    # real-shaped report, rc=1, bangs) and `rc_cn_faprc` above (rc=-1,
+    # unparseable) each flip only ONE half of the apply cause's OR
+    # condition. Neither pins the crashed-but-RAN case: rc=1 (not -1) AND
+    # an unparseable report (a real traceback, no JSON, no 'PER-LEAD n
+    # pushed' line) -- the other half of `rc == -1 or
+    # live["msg"].startswith("could not parse")`. Mutating that condition
+    # down to `rc == -1` alone would still pass both checks above.
+    rc_cn_acrash, out_cn_acrash, _, _ = _cn_run(
+        stage_rows=stage_rows_exact, apply=True, apply_rc=1,
+        apply_out="...\nTraceback (most recent call last):\n  File y\nKeyError: y")
+    check("cmd_canary --apply: a `_run_dispatch` that RAN but crashed at push time (rc=1, "
+          "output ending in a traceback, no parseable report) is FAILED with the real cause "
+          "too -- the apply cause condition must check live['msg'], not only rc == -1",
+          (rc_cn_acrash, "FAILED: canary push" in out_cn_acrash, "rc=1:" in out_cn_acrash,
+           "KeyError: y" in out_cn_acrash, "enrolled" in out_cn_acrash),
+          (1, True, True, True, False))
     rc_cn_pz, out_cn_pz, _, _ = _cn_run(
         stage_rows=stage_rows_exact, apply=True,
         apply_out=_cn_out(apply=True, emails=(), paused=[{"email": cn_seed, "field": "email_2"}]))
