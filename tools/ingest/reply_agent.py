@@ -2757,6 +2757,14 @@ class MemoryStore(ConditionalStore):
 #   by the model; no timing rule lives in code) 3 minutes after their reply,
 #   inside the existing scheduled-send notice; the thread `magnet` record and
 #   the Attio "Magnet needed" entry are made first;
+# - a LINK magnet (http(s) links in its Reply context, Luka 2026-10-28): the
+#   clean yes auto-sends exactly those links (no other link passes the
+#   guards) and the thread `magnet` is delivered via auto at the send time,
+#   so the chase drafts no day-3 delivery; Send on a draft carrying the
+#   links delivers it via send. A magnet with no link: the flow above;
+# - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt
+#   never asks the model to lead into it, and a last sentence that only
+#   announces the times is dropped (`drop_times_lead_in`);
 # - everything else (a question, a yes plus a question, a hook reaction, any
 #   doubt, a repeat yes) is a draft for Luka (Send, Edit);
 # - the parent card names the pair (Hook and Magnet sections, `parent_blocks`).
@@ -2801,8 +2809,26 @@ MAGNET_FIELDS = (
     "- times_from: the earliest day call times may start (YYYY-MM-DD), read from the Reply context; "
     "when it names no rule, today's date. Code builds the times from it and appends them after "
     "your lines.")
+# The times block brings its own lead-in (`cal.ASK_LINE`). Luka 2026-10-28:
+# an auto reply read "Here are a few times that work:" straight above "Would
+# any of these times work for you?". Magnet threads only (the user message
+# and the system rules): every other lane's prompt stays byte-identical.
+MAGNET_TIMES_RULE = (f'The times open with their own question ("{cal_mod.ASK_LINE}"): never introduce or '
+                     'announce them (no "here are a few times that work:", no line ending in a colon); '
+                     'end your lines on your own point.')
 MAGNET_AVAILABILITY = ("(lead magnet thread: code builds the times from your times_from and appends "
-                       "them after your lines; never write times or the link)")
+                       "them after your lines; never write times or the calendar link. "
+                       + MAGNET_TIMES_RULE + ")")
+_LEAD_IN_RULE = "Lead into it naturally and never repeat or summarize it."
+MAGNET_INSTRUCTIONS = INSTRUCTIONS.replace(_LEAD_IN_RULE, MAGNET_TIMES_RULE + " Never repeat or summarize it.")
+# What the model wrote above the times anyway: the last sentence of its lines
+# when it only announces them ("Here are a few times that work:", "Some
+# options:"). Never a question, never a line with a link.
+_TIMES_WORD = re.compile(r"(?i)\b(?:times?|slots?|openings?|options|availability|available|free|windows?)\b")
+_TIMES_ANNOUNCE = re.compile(r"(?i)^(?:here(?:'s|’s| is| are)|below (?:is|are)|these are|see below)\b"
+                             r"|\btimes (?:that|which) (?:work|suit)"
+                             r"|\b(?:a few|some|a couple of) (?:\w+ )?(?:times|slots|options|openings)\b")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 # Test seam: {"magnet_context": module, "magnet_list": ..., "chase": ..., "sales_send": ...}.
 MAGNET_MODULES: dict = {}
@@ -2903,6 +2929,74 @@ def fixture_magnet_ref(ev: dict, lead: dict) -> dict | None:
 def magnet_link(link: str, day: str) -> str:
     """The sales calendar opened on `day` (Cal.com's own date query)."""
     return f"{link}{'&' if '?' in link else '?'}month={day[:7]}&date={day}"
+
+
+def _urls(text) -> set[str]:
+    """Every link in `text`, the way `text_guards` reads them."""
+    return {m.group(0).rstrip(".,;:!?") for m in _URL.finditer(str(text or ""))}
+
+
+def magnet_reply_links(magnet) -> list[str]:
+    """The http(s) links written in a magnet's Reply context, in order, once
+    each (Luka 2026-10-28: "on reply they get a link that will be in the lead
+    magnet tab under the reply context"; he chose "Auto-reply sends the
+    link"). Any: a LINK magnet, whose clean yes auto-sends exactly these and
+    is delivered at send. None: today's flow (on it, then the day-3 delivery
+    draft with `chase.MAGNET_SLOT`). An `[asset N]` token is no link here: it
+    names a follow-up asset, never the magnet itself."""
+    out: list[str] = []
+    for m in _URL.finditer(str(getattr(magnet, "reply_context", "") or "")):
+        url = m.group(0).rstrip(".,;:!?")
+        if url not in out:
+            out.append(url)
+    return out
+
+
+def magnet_link_rule(links) -> str:
+    """The prompt rule of a link magnet ('' for any other magnet)."""
+    if not links:
+        return ""
+    return ("LINK MAGNET (Luka 2026-10-28): this magnet is a link and goes out in this reply. On a yes, "
+            f"write it in your lines exactly as given, on its own line: {' and '.join(links)}. This "
+            "overrides every rule above that says never to write a link: 1 to 2 lines (thanks, here it "
+            "is) and the link, then the short call offer as above. Never \"on it\" or a delivery "
+            "date: they get it now. Never any other link or URL.")
+
+
+def magnet_links_sent(state: dict | None, text) -> bool:
+    """True when `text` carries every link of the thread's open link magnet
+    (`magnet.links`, set only for a link magnet): that email delivers it."""
+    rec = _magnet_record(state)
+    links = list((rec or {}).get("links") or [])
+    if not links or rec.get("status") not in ("needed", "drafted"):
+        return False
+    found = _urls(text)
+    return all(link in found for link in links)
+
+
+def is_times_lead_in(sentence: str) -> bool:
+    """A sentence that only announces the times code appends after it."""
+    s = str(sentence or "").strip()
+    if not s or s.endswith("?") or _URL.search(s) or not _TIMES_WORD.search(s):
+        return False
+    return s.endswith(":") or bool(_TIMES_ANNOUNCE.search(s))
+
+
+def drop_times_lead_in(opening: str) -> tuple[str, str]:
+    """(opening, dropped): the model's lines without a last sentence that
+    only announces the times (`is_times_lead_in`), since the appended block
+    opens with its own `cal.ASK_LINE` (Luka 2026-10-28). Nothing to drop:
+    `opening` unchanged and ''."""
+    lines = strip_signoff(opening).splitlines()
+    while lines and not lines[-1].strip():
+        lines.pop()
+    if not lines:
+        return opening, ""
+    parts = _SENTENCE_END.split(lines[-1].strip())
+    if not is_times_lead_in(parts[-1]):
+        return opening, ""
+    rest = " ".join(parts[:-1]).strip()
+    return "\n".join(lines[:-1] + ([rest] if rest else [])), parts[-1].strip()
 
 
 def _without_hospitable(block_text: str) -> str:
@@ -3180,11 +3274,14 @@ class LeadMagnets:
         if _ASSET_TOKEN.search(str(block)):
             notes.append("an [asset N] token is left in the magnet block: draft only")
         sales = cal_mod.lane_link(self.config.assets, "sales")
-        links = {sales} | {str(getattr(a, "link", "") or "").strip() for a in named}
+        # A link magnet's own links (Luka 2026-10-28) join the allowed links;
+        # any other link still makes a draft.
+        reply_links = magnet_reply_links(magnet)
+        links = {sales} | {str(getattr(a, "link", "") or "").strip() for a in named} | set(reply_links)
         return {"active": True, "ref": ref, "cfg": cfg, "magnet": magnet, "hook": hook, "record": rec,
                 "draft_due": due, "deliver_by": shown, "moment": moment, "block": str(block),
                 "extra": str(getattr(mc, "MAGNET_EXTRA", "") or ""), "notes": notes,
-                "links": {link for link in links if link.startswith("http")}}
+                "links": {link for link in links if link.startswith("http")}, "reply_links": reply_links}
 
     def _magnet_draft_notes(self, ev: dict, state: dict, ctx: dict | None) -> list[str]:
         """The notes that keep a turn outside the magnet reply a draft: a
@@ -3274,6 +3371,7 @@ class LeadMagnets:
         first = _first_name(name)
         email = state["lead_email"]
         magnet, hook = mag["magnet"], mag["hook"]
+        reply_links = list(mag.get("reply_links") or [])
         ctx["lead_tz"] = cal_mod.lead_zone(lead)
         assets = self._magnet_assets()
         try:
@@ -3282,8 +3380,9 @@ class LeadMagnets:
                 asset=lane_asset("sales", assets), campaign_name=ctx["campaign_name"], lead=lead or {},
                 thread=ctx["thread"], reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"),
                 now=self.now(), availability=MAGNET_AVAILABILITY, tour_video="",
+                instructions=MAGNET_INSTRUCTIONS,
                 extra="\n\n".join(p for p in (extra, mag["block"], mag["extra"] or MAGNET_FIELDS,
-                                              ctx.get("writer_note")) if p),
+                                              magnet_link_rule(reply_links), ctx.get("writer_note")) if p),
                 companies=turn_companies(ev, state, lead))
             out, usage = self.model.complete(messages, schema=MAGNET_OUTPUT_SCHEMA)
             self._row["company_names"] = turn_companies(ev, state, lead)
@@ -3329,7 +3428,16 @@ class LeadMagnets:
         mine = strip_signoff(out["reply_text"])
         if _ATTACHED.search(mine):
             mnotes.append('says "attached": a magnet is a link, never an attachment')
-        if registered and _URL.search(mine):
+        if registered and reply_links:
+            # A link magnet (Luka 2026-10-28): its yes carries exactly the
+            # Reply context's links, written by the model.
+            found = _urls(mine)
+            if any(link not in found for link in reply_links):
+                mnotes.append("the magnet's link is missing from the model's lines")
+            if found - set(reply_links):
+                mnotes.append("a link in the model's own lines that is not in the magnet's Reply context")
+            ctx["magnet_links"] = reply_links
+        elif registered and _URL.search(mine):
             mnotes.append("a link in the model's own lines on a magnet yes")
         offer = out["offer_times"]
         avail = self._magnet_availability(email, ctx["lead_tz"], floor)
@@ -3349,12 +3457,22 @@ class LeadMagnets:
                 # A time on or after times_from may book as today (F16.13).
                 turn = self._autobook_route(ev, state, ctx, out, avail, base, first, name)
                 if turn is not None:
+                    self._magnet_link_sent(state, turn)
                     self._log_magnet_yes(email, out, magnet, hook, registered, turn, floor)
                     return turn
             else:
                 mnotes.append(f"they named a time before the magnet's call date {floor_text}: needs Luka")
 
-        text = compose(out["reply_text"], avail["block"] if offer and avail["link"] else "")
+        opening = out["reply_text"]
+        if offer and avail["link"]:
+            # The block brings its own lead-in (cal.ASK_LINE, Luka 2026-10-28).
+            opening, dropped = drop_times_lead_in(opening)
+            if dropped:
+                self.log(kind="times_lead_in_dropped", lead=email, dropped=dropped[:120])
+                if not opening.strip():
+                    opening = out["reply_text"]
+                    mnotes.append("the model's lines only announce the times: needs Luka")
+        text = compose(opening, avail["block"] if offer and avail["link"] else "")
         notes = list(ctx["guard_notes"])
         if _CLOCK.search(mine):
             notes.append("a time in the model's own lines")
@@ -3374,6 +3492,8 @@ class LeadMagnets:
                             state=state, allowed_links=links, notes=notes, text=text)
         dates = (f"magnet {magnet.id} · draft due {rec.get('draft_due')} · deliver by {rec.get('deliver_by')}"
                  if registered else "")
+        if registered and reply_links:
+            dates = f"magnet {magnet.id} · link in this reply"
         turn = self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
                              reasons=reasons, base=base, first=first, name=name,
                              follow_up=out["follow_up_date"],
@@ -3381,8 +3501,20 @@ class LeadMagnets:
                              row_notes=(f"magnet {magnet.id} yes · {dates.split(' · ', 1)[1]}"
                                         if registered else ""),
                              send_note=dates)
+        self._magnet_link_sent(state, turn)
         self._log_magnet_yes(email, out, magnet, hook, registered, turn, floor)
         return turn
+
+    def _magnet_link_sent(self, state: dict, turn: dict) -> None:
+        """A link magnet's yes went out carrying its links (auto-sent, or
+        auto-booked with the confirmation): delivered via auto at the send
+        time (Luka 2026-10-28), so the chase drafts no day-3 delivery and its
+        MAGNET track never fires. Any other turn: nothing."""
+        if turn.get("decision") != "auto_sent" or not magnet_links_sent(state, self._row.get("ours")):
+            return
+        at = str(turn.get("send_at") or _iso(self.now()))
+        if self._magnet_delivered(state, None, at=at, via="auto", by=None):
+            self.store.put(self.thread_key(state["lead_email"]), state)
 
     def _log_magnet_yes(self, email: str, out: dict, magnet, hook, registered: bool, turn: dict,
                         floor: date | None) -> None:
@@ -3413,6 +3545,9 @@ class LeadMagnets:
                "status": "needed", "draft_id": None, "drafted_at": None, "delivered_at": None,
                "delivered_via": None, "delivered_by": None, "cancelled_at": None, "cancel_reason": None,
                "person_id": ev.get("person_id")}
+        if mag.get("reply_links"):
+            # A link magnet: the email carrying these delivers it (Luka 2026-10-28).
+            rec["links"] = list(mag["reply_links"])
         state["magnet"] = rec
         state.setdefault("magnets_done", [])
         self.store.put(self.thread_key(email), state)
@@ -6850,7 +6985,8 @@ class Agent(LeadMagnets):
             reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
         reasons += list(ctx.get("guard_notes") or [])
         return reasons + text_guards(text, intent="later", asset_value="",
-                                     allowed_links=lane_allowed_links(ctx.get("lane"), self.config.assets),
+                                     allowed_links=lane_allowed_links(ctx.get("lane"), self.config.assets)
+                                     | set(ctx.get("magnet_links") or ()),
                                      company_names=self._row.get("company_names"))
 
     def _autobook_route(self, ev: dict, state: dict, ctx: dict, out: dict, avail: dict, base: dict,
@@ -8757,9 +8893,10 @@ class Agent(LeadMagnets):
             follow = thread.get("follow_up") or {}
             if follow.get("draft_id") == draft_id and not follow.get("sent_at"):
                 follow["sent_at"] = _iso(self.now())
-            if draft.get("magnet_delivery"):
+            if draft.get("magnet_delivery") or magnet_links_sent(thread, draft.get("reply_text")):
                 # The magnet went out (RA-4b): delivered via send, the 2/5/10/20
-                # nudges count from now, its Magnet needed entry comes off.
+                # nudges count from now, its Magnet needed entry comes off. A
+                # link magnet's draft carrying its links delivers it too.
                 self._magnet_delivered(thread, draft_id, at=_iso(when), via="send", by=user)
             self._supersede_open(thread, keep=None, header=REPLACED_BY_SEND)
             self.store.put(self.thread_key(draft["lead_email"]), thread)

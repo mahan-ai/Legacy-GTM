@@ -1978,6 +1978,240 @@ def test_reply_handler_kinds() -> None:
           and "unknown magnet_draft op" in str(bad.get("error")))
 
 
+# ─────────────────────── wave 4b: link magnets and the times lead-in (Luka 2026-10-28)
+#
+# (A) A magnet whose Reply context holds a link is a LINK magnet (TEST M92,
+# "Direct pitch + video"): the clean yes auto-sends exactly that link and is
+# delivered via auto at the send time, so the chase drafts no day-3 delivery.
+# (B) The model never announces the times: cal.ASK_LINE is the block's own
+# lead-in ("Here are a few times that work:" then "Would any of these times
+# work for you?" went out).
+
+M92_VIDEO = "https://www.loom.com/share/e2e-m92-walkthrough"
+M92_CONTEXT = (f"They get the video in the reply, right away: {M92_VIDEO}. "
+               "Offer call times from the deliver-by date on.")
+LINK_YES = f"Thanks Quinn, here it is:\n{M92_VIDEO}\nWould a short call to walk through it help?"
+EXTRA_LINE = "Pricing is here too: https://example.com/pricing"
+SENT_AT = ra._iso(REPLY_AT + timedelta(seconds=180))      # the scheduled send (send_delay_seconds 180)
+# "Today" for the no-link flow (F16/F18 as built): origin/main before wave 4b.
+W4B_BASE = "d20cab3c89f4a265ec6de9fc8e2028fd6833e1d4"
+
+
+def link_mods(context: str = M92_CONTEXT) -> Mods:
+    """M92's shape: the video's URL in its Reply context; the L4 seed's ids
+    (H90 x 90) are read as H90 x 92, through the fixture and the CRM ref."""
+    m = Mods()
+    m.mc.configs[COPY_TEXT].magnets["92"] = _magnet("92", "TEST · Direct pitch + video", context)
+    for name in ("ref_from_fixture", "ref_from_records"):
+        real = getattr(m.mc, name)
+
+        def swapped(*a, _real=real):
+            got = _real(*a)
+            return {**got, "magnet_id": "92"} if got and got.get("magnet_id") == "90" else got
+        setattr(m.mc, name, swapped)
+    return m
+
+
+def prod_yes(mod=None, *, mods: Mods | None = None, outs=None, config: dict | None = None,
+             **kw) -> tuple[NS, dict]:
+    """(agent, result): a prod-shaped L4 magnet yes (an Attio seam, the fake
+    Magnet needed list), like `magnet_yes`, on `mod` (this tree by default)."""
+    mod = mod or ra
+    lead = dict(dev_fixtures.lookup(L4))
+    t = make(mod, mods=mods, dev_fixtures=False, crm=fixture_lead_crm(lead), **(config or {}))
+    if mod is not ra:
+        mod.MAGNET_MODULES.clear()
+        mod.MAGNET_MODULES.update(ra.MAGNET_MODULES)
+    t.agent._attio_factory = lambda: object()
+    r = run(t, L4, MAGNET_CID, outs or mout(), **kw)
+    return t, r
+
+
+def delivery_drafts(t: NS) -> list[dict]:
+    return [d for k, d in t.store.data.items() if "draft" in k and isinstance(d, dict) and d.get("magnet_delivery")]
+
+
+def test_w4b_1_link_magnet_yes() -> None:
+    print("W4b-1 · a link magnet's clean yes auto-sends its Reply-context link, delivered via auto at the "
+          "send time; no day-3 delivery draft")
+    check("magnet_reply_links: the Reply context's own URL, trailing full stop off",
+          ra.magnet_reply_links(link_mods().mc.configs[COPY_TEXT].magnets["92"]) == [M92_VIDEO])
+    m = link_mods()
+    t, r = prod_yes(mods=m, outs=mout(text=LINK_YES))
+    st, text = state(t, L4), sent_text(t)
+    rec = st.get("magnet") or {}
+    check("auto-sent, scheduled at their reply + 180 s",
+          r.get("decision") == "auto_sent" and (send_bodies(t) or [{}])[-1].get("scheduled_time") == SENT_AT)
+    check("the email: the Reply-context link exactly, then the times and the dated calendar link; no [MAGNET LINK]",
+          ra._urls(text) == {M92_VIDEO, dated_link(DELIVER_BY)} and SLOT not in text
+          and text.index(M92_VIDEO) < text.index(cal_mod.ASK_LINE))
+    check("thread: magnet 92 delivered via auto, delivered_at = the send time, chase_answer_at = it",
+          rec.get("id") == "92" and rec.get("status") == "delivered" and rec.get("delivered_via") == "auto"
+          and rec.get("delivered_at") == SENT_AT and st.get("chase_answer_at") == SENT_AT
+          and rec.get("delivered_by") is None and st.get("magnets_done") == ["92"] and rec.get("links") == [M92_VIDEO])
+    check("registered first (Magnet needed synced), then the entry comes off; magnet_delivered logged via auto",
+          m.ml.synced and m.ml.removed == [(PERSON, "magnet_needed")]
+          and any(x.get("via") == "auto" and x.get("at") == SENT_AT for x in logged(t, "magnet_delivered")))
+    words = prompt(t)
+    check("the prompt: the LINK MAGNET rule naming the link", "LINK MAGNET" in words
+          and ra.magnet_link_rule([M92_VIDEO]) in words)
+    sched = [p for p in posts(t) if ra.slack_kind(p) == "scheduled"]
+    check("the Scheduled notice says the link is in this reply (no draft-due date)",
+          len(sched) == 1 and "magnet 92 · link in this reply" in json.dumps(sched[0]["blocks"], ensure_ascii=False)
+          and "draft due" not in json.dumps(sched[0]["blocks"]))
+    calls = len(model_bodies(t))
+    c = chase_run(t, DUE_RUN, [dout()])
+    check("the next chase on draft_due: no delivery draft, no model call, the listing shows it delivered via auto",
+          not drafted_id(c, L4) and delivery_drafts(t) == [] and len(model_bodies(t)) == calls
+          and str(item_for(c, L4).get("magnet") or "").startswith("magnet: 92 delivered 2026-10-08 via auto"))
+    check("the chase MAGNET track never fires for it",
+          ra.chase_mod.plan(state(t, L4), DUE_RUN)["status"] != ra.chase_mod.MAGNET
+          and not ra.chase_mod.magnet_open(state(t, L4)))
+    late = {"kind": "new_time_with_tz", "start_local": "2026-10-13T10:00", "tz": "America/New_York"}
+    tb, rb = prod_yes(mods=link_mods(), outs=mout(text=LINK_YES, booking=late), config={"autobook": True},
+                      text="Yes please, and Tuesday Oct 13 at 10am ET works for a call")
+    recb, sentb = state(tb, L4).get("magnet") or {}, sent_text(tb)
+    check("a yes naming Tue Oct 13 10am (on times_from): booked, the confirmation carries the link, delivered via auto",
+          len(tb.fakes.bookings) == 1 and rb.get("decision") == "auto_sent" and M92_VIDEO in sentb
+          and "Booked" in sentb and recb.get("status") == "delivered" and recb.get("delivered_via") == "auto"
+          and recb.get("delivered_at") == rb.get("send_at"))
+
+
+def test_w4b_2_extra_link() -> None:
+    print("W4b-2 · a link magnet yes with a link not in its Reply context: a draft; Luka's Send delivers it")
+    m = link_mods()
+    t, r = prod_yes(mods=m, outs=mout(text=f"{LINK_YES}\n{EXTRA_LINE}"))
+    gate, rec = r.get("gate") or [], state(t, L4).get("magnet") or {}
+    check("refused to a draft: nothing sent", r.get("decision") == "draft" and send_bodies(t) == [])
+    check("the text guard names it (a link that is not a configured asset)",
+          "contains a link that is not a configured asset" in gate)
+    check("the magnet check names it (a link not in the magnet's Reply context)",
+          "a link in the model's own lines that is not in the magnet's Reply context" in gate)
+    check("still registered, not delivered", rec.get("id") == "92" and rec.get("status") == "needed"
+          and rec.get("delivered_via") is None and not logged(t, "magnet_delivered"))
+    t2, r2 = prod_yes(mods=link_mods(), outs=mout(text=f"{LINK_YES}\nA quick tour: {VIDEO}"))
+    check("the sales tour video (allowed in sales, not in this Reply context): a draft too",
+          r2.get("decision") == "draft" and send_bodies(t2) == []
+          and "a link in the model's own lines that is not in the magnet's Reply context" in (r2.get("gate") or []))
+    t3, r3 = prod_yes(mods=link_mods(), outs=mout())
+    check("'on it' without the link: a draft, the link named missing",
+          r3.get("decision") == "draft" and send_bodies(t3) == []
+          and "the magnet's link is missing from the model's lines" in (r3.get("gate") or []))
+    did = r.get("draft_id")
+    body = ra.edit_body(draft(t, r).get("reply_text") or "").replace(f"\n\n{EXTRA_LINE}", "")
+    with contextlib.redirect_stdout(io.StringIO()):
+        t.agent.handle_action({"type": "view_submission", "user": {"name": "luka"}, "draft_id": did, "text": body})
+    sent = click_send(t, did)
+    st = state(t, L4)
+    rec = st.get("magnet") or {}
+    check("Luka edits the extra link out and taps Send: the link goes out, delivered via send by luka",
+          sent.get("action") == "sent" and M92_VIDEO in sent_text(t) and "example.com" not in sent_text(t)
+          and rec.get("status") == "delivered" and rec.get("delivered_via") == "send"
+          and rec.get("delivered_by") == "luka" and st.get("chase_answer_at") == rec.get("delivered_at"))
+    c = chase_run(t, DUE_RUN, [dout()])
+    check("the next chase drafts no delivery", not drafted_id(c, L4) and delivery_drafts(t) == [])
+
+
+def _no_link_flow(mod) -> dict:
+    """The M90 (no link in its Reply context) flow on `mod`: the clean yes,
+    the day-3 chase, Send on the delivery draft. Everything a lead, Luka or
+    Attio sees; the model request is left out (wave 4b changes the magnet
+    prompt's times rule on purpose)."""
+    m = Mods()
+    t, r = prod_yes(mod, mods=m)
+    yes = {"decision": r.get("decision"), "gate": r.get("gate"), "sends": send_bodies(t), "posts": posts(t),
+           "magnet": state(t, L4).get("magnet"), "synced": list(m.ml.synced)}
+    c = chase_run(t, DUE_RUN, [dout()])
+    did = drafted_id(c, L4)
+    d = t.store.data.get(t.agent.draft_key(did or "x")) or {}
+    refused = click_send(t, did)
+    out = {"yes": yes, "chase": item_for(c, L4), "draft": {k: d.get(k) for k in ("reply_text", "gate", "status")},
+           "delivery_refusal": mod.delivery_refusal(d), "send": refused, "magnet": state(t, L4).get("magnet"),
+           "posts": posts(t), "sends": len(send_bodies(t)), "removed": list(m.ml.removed)}
+    return json.loads(json.dumps(out, sort_keys=True, default=str).replace(did or "\0", "<draft>"))
+
+
+def today_module():
+    """reply_agent.py at W4B_BASE, loaded beside this tree's modules (None
+    when git can't show it: the check below then fails)."""
+    name = "tools.ingest._reply_agent_w4b_today"
+    if name in sys.modules:
+        return sys.modules[name]
+    try:
+        src = _git("show", f"{W4B_BASE}:{RA_PATH}").stdout
+        mod = types.ModuleType(name)
+        mod.__package__, mod.__file__ = "tools.ingest", ra.__file__
+        sys.modules[name] = mod
+        exec(compile(src, f"<{W4B_BASE[:8]}:{RA_PATH}>", "exec"), mod.__dict__)
+        return mod
+    except Exception as e:
+        sys.modules.pop(name, None)
+        print(f"  (today's reply_agent at {W4B_BASE[:8]} not loaded: {type(e).__name__}: {e})")
+        return None
+
+
+def test_w4b_3_no_link_unchanged() -> None:
+    print("W4b-3 · a magnet with no link in its Reply context: today's flow, byte for byte (on it, day-3 "
+          "draft with [MAGNET LINK], Send refused until replaced)")
+    cfg = Mods().mc.configs[COPY_TEXT]
+    check("M90 ([asset 90] only), M91 and M24: no link, so no link magnet",
+          [ra.magnet_reply_links(cfg.magnets[i]) for i in ("90", "91", "24")] == [[], [], []])
+    today = today_module()
+    now_flow = _no_link_flow(ra)
+    check(f"the M90 yes, day-3 draft and refused Send equal reply_agent at {W4B_BASE[:8]} (sends, Slack, "
+          "thread record, draft, refusal, Magnet needed)",
+          today is not None and json.dumps(now_flow, sort_keys=True) == json.dumps(_no_link_flow(today), sort_keys=True))
+    rec = now_flow["magnet"] or {}
+    check("the record: drafted, no `links`, never delivered; the draft holds the slot; Send refused",
+          rec.get("status") == "drafted" and "links" not in rec and rec.get("delivered_via") is None
+          and SLOT in str(now_flow["draft"]["reply_text"]) and now_flow["delivery_refusal"] == ra.MAGNET_LINK_MISSING
+          and now_flow["send"].get("status") == ra.MAGNET_LINK_MISSING)
+    t = make()
+    run(t, L4, MAGNET_CID, mout())
+    check("no LINK MAGNET rule in an M90 prompt", "LINK MAGNET" not in prompt(t))
+
+
+LEAD_IN = "Thanks Quinn, on it. It'll be with you in the next few days.\nHere are a few times that work:"
+PLAIN = "Thanks Quinn, on it. It'll be with you in the next few days."
+
+
+def test_w4b_4_times_lead_in() -> None:
+    print("W4b-4 · the reply never announces the times above cal.ASK_LINE (cleaned, or a draft)")
+    t = make()
+    r = run(t, L4, MAGNET_CID, mout(text=LEAD_IN))
+    text = sent_text(t)
+    plain = make()
+    run(plain, L4, MAGNET_CID, mout(text=PLAIN))
+    check("cleaned: still auto-sent, no 'times that work' anywhere, ASK_LINE right after their lines",
+          r.get("decision") == "auto_sent" and "times that work" not in text.lower()
+          and f"next few days.\n\n{cal_mod.ASK_LINE}" in text)
+    check("the email equals the one without the lead-in, byte for byte; the drop is logged",
+          send_bodies(t) == send_bodies(plain)
+          and any(x.get("dropped") == "Here are a few times that work:" for x in logged(t, "times_lead_in_dropped")))
+    tl, rl = prod_yes(mods=link_mods(), outs=mout(text=f"{LINK_YES} Here are some times:"))
+    check("a link magnet too: auto-sent with the link, the lead-in gone",
+          rl.get("decision") == "auto_sent" and "Here are some times" not in sent_text(tl)
+          and M92_VIDEO in sent_text(tl) and (state(tl, L4).get("magnet") or {}).get("delivered_via") == "auto")
+    t2 = make()
+    r2 = run(t2, L4, MAGNET_CID, mout(text="Here are a few times that work:"))
+    check("lines that only announce the times: refused to a draft, nothing sent",
+          r2.get("decision") == "draft" and send_bodies(t2) == []
+          and "the model's lines only announce the times: needs Luka" in (r2.get("gate") or []))
+    keep = ["Would a short call help?", "Happy to find a time that works.", f"Here's the video: {M92_VIDEO}",
+            "It'll be with you in the next few days."]
+    check("kept: a question, 'a time that works', a line with a link, a delivery line",
+          all(ra.drop_times_lead_in(s) == (s, "") for s in keep))
+    check("dropped: 'Some options:', 'Here's when I'm free:', the lead-in after a question",
+          ra.drop_times_lead_in("Thanks. Some options:") == ("Thanks.", "Some options:")
+          and ra.drop_times_lead_in("Here's when I'm free:") == ("", "Here's when I'm free:")
+          and ra.drop_times_lead_in("Would a call help? Here are a few times that work.")
+          == ("Would a call help?", "Here are a few times that work."))
+    words = prompt(t)
+    check("the magnet prompt: the times rule, never 'Lead into it naturally'",
+          ra.MAGNET_TIMES_RULE in words and "Lead into it naturally" not in words
+          and cal_mod.ASK_LINE in ra.MAGNET_TIMES_RULE and "Lead into it naturally" in ra.INSTRUCTIONS)
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
@@ -1987,7 +2221,8 @@ TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4
          test_f18_5_placeholder_rule,
          test_f18_10_open_draft, test_f18_11_reconcile, test_f18_8_edges, test_f18_9_plans_unchanged,
          test_f21_9_rollback_supersede, test_f19_5_delivery_posts, test_magnet_check,
-         test_magnet_draft_and_delivered, test_reply_handler_kinds]
+         test_magnet_draft_and_delivered, test_reply_handler_kinds, test_w4b_1_link_magnet_yes,
+         test_w4b_2_extra_link, test_w4b_3_no_link_unchanged, test_w4b_4_times_lead_in]
 
 
 def main() -> int:
