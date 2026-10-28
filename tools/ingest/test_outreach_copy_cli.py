@@ -443,6 +443,42 @@ def test_fixtures_apply_with_out_writes_only_to_out_and_never_shells_out():
             check('fixture-apply report names the --out path', report['fixture_out'], out_path)
 
 
+def test_export_multi_paragraph_copy_writes_and_reloads_byte_identical():
+    """Wave 4a (Luka 2026-10-28), through the CLI: a sheet whose H90
+    Example is 3 paragraphs and whose Live magnet 92 Copy is 2 paragraphs
+    (raw cells with a trailing space at each line end) exports with 0
+    errors; the written file keeps every blank line, reloads byte-identical,
+    carries the separate-paragraph frame, and `check` on it is FRESH."""
+    raw = builder.test_set_wave_4a().raw()
+    run = FakeRun()
+    with _tmpdir() as tmp:
+        fixture_path = os.path.join(tmp, 'wave-4a-fixture.json')
+        out_path = os.path.join(tmp, 'wave-4a-out.yaml')
+        _write_fixture_file(raw, fixture_path)
+        with _scratch_yaml_path(), _report('cfgtest-paragraphs'):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(['export', '--fixtures', fixture_path, '--apply', '--out', out_path,
+                               '--label', 'cfgtest-paragraphs'], deps=_deps(run=run))
+            check('multi-paragraph export exit code', rc, 0)
+            check('multi-paragraph export never shells out', run.calls, [])
+            with open(out_path, encoding='utf-8') as f:
+                text = f.read()
+            back = oc.loads(text)
+            check('written H90 example keeps its 3 paragraphs', back.hook('H90').example, builder.H90_EXAMPLE)
+            check('written magnet 92 copy keeps its 2 paragraphs', back.magnet('92').copy, builder.MAGNET_92_COPY)
+            check('written frame is the wave-4a frame', back.email_1_frame,
+                  'Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka')
+            check('reload then dump is byte-identical to the written file', oc.dumps(back), text)
+
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                rc2 = cli.main(['check', '--path', out_path], deps=_deps(run=FakeRun(), raw=raw))
+            check('check on the multi-paragraph export exit code', rc2, 0)
+            check_true(f'check says FRESH ({buf2.getvalue().splitlines()[:1]})',
+                       buf2.getvalue().startswith(f'outreach copy: FRESH {back.version}'))
+
+
 # ------------------------------------------------- 7. the --apply guard (F3.6)
 
 def test_apply_guard_refuses_behind_ahead_and_dirty():
@@ -901,6 +937,7 @@ FAILURE_TESTS = (
     test_deploy_sh_names_outreach_copy_once_ra6_merges,
     test_default_client_lazily_binds_the_outreach_copy_sheet,
     test_scratch_yaml_path_ignores_ambient_outreach_copy_path_env_var,
+    test_export_multi_paragraph_copy_writes_and_reloads_byte_identical,
 )
 
 
