@@ -145,7 +145,7 @@ sheet (SALES tabs) -> export --apply -> YAML on main + S3
 
 | Id | Must hold | Check | Evidence |
 |---|---|---|---|
-| F3.2 | A Live-row error blocks and writes nothing | export a bad fixture | `oc:em_dash` table with fix; `exit=1`; no file (2026-10-28: `oc:says_ai` is a warning now, never the blocker; the fixture's "ai" text stays, its em dash is the error) |
+| F3.2 | A Live-row error blocks and writes nothing | export a bad fixture | `oc:says_ai` table with fix; `exit=1`; no file |
 | F3.3 | Git and both S3 copies byte-equal | 3 sha256 hashes | three equal hashes, commit `outreach copy export oc-...` |
 | F3.6 | Apply refuses when behind or dirty | fake-git tests; live run against a nonexistent bucket | refusal with `git pull --ff-only`; S3 unchanged |
 | F3.5, F3.7, F3.9, F3.10 | Hand edit caught; version and fingerprint rules; asset tokens; deleted-row refusal | `check --path` on an edited copy; the two outreach_copy suites | `ERROR config:tampered`; both pass lines |

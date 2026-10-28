@@ -586,7 +586,7 @@
     - LastModified unchanged from before the run.
 - **F3.2** A Live-row error blocks the export and writes nothing.
   - Check: `python3 -m tools.ingest.outreach_copy export --fixtures tools/ingest/fixtures/outreach_copy/<bad-ai-fixture> --out /tmp/oc-bad.yaml; echo exit=$?; ls /tmp/oc-bad.yaml`
-  - Evidence: an error table naming `oc:em_dash` with tab, row, column and fix; `exit=1`; no file. (2026-10-28: `oc:says_ai` is a warning on Live rows now, never the F3.2 blocker; the bad fixture keeps its "ai" text — it warns, not blocks — and its em dash is what still blocks.)
+  - Evidence: an error table naming `oc:says_ai` with tab, row, column and fix; `exit=1`; no file.
 - **F3.3** After `--apply`, git and both S3 copies are byte-equal.
   - Check: `git log -1 --format=%s origin/main -- context/strategy/outreach-copy.yaml; git show origin/main:context/strategy/outreach-copy.yaml | shasum -a 256; for p in dev prod; do aws s3 cp s3://<bucket>/$p/outreach-copy/latest.yaml - | shasum -a 256; done`
   - Evidence: the subject `outreach copy export oc-…` and three equal hashes.
