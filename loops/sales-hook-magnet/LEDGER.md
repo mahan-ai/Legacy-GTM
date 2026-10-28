@@ -116,3 +116,8 @@ DS6 batch sm-s1-b1 | at review | wf_aff10d12-777: 33 picks, 25 rendered to Attio
 DS6 seed threads | pushed | 10 (level, pair) seeds lukaeric+e2e-d1-<lvl>-<pair>-b1 into dev-e2e/sales/magnet 4253789 (ACTIVE), READBACK keys 4 all equal each | '-b1' suffix: the spec's batch-seed address equals the exerciser's seed address for 4 combos
 DS6 exerciser | prepare ok | exercise-plan --stage s1 --apply: 4 canaries reused, email1 arrived 4 passed 4 (run 2026-10-28-e2e-s1-x-email1); writer/verifier wf_01c0b1d7-35c running | facts TTL 48 h: later legs by 2026-10-30
 DS6 SLACK reads | blocked on Luka | dev reply threads post to a Slack DM (D0C49NXN9UL); bot scopes lack im:history (has channels:history), so reply_agent thread fails missing_scope | ask: add im:history (+ groups:history) to the Nairon AI agent Slack app and reinstall
+DS6 exerciser | rendered | writer+verifier wf_01c0b1d7-35c: email1 4/4, verify 1 pass 3 fix; review render --apply 4 written; email1_tables --batch e2e-s1-x: H90x90 L4, H90x91 L1, H91x90 L3, H91x91 L2 (1 each), Email 1 rules: 0 hits | -
+DS6 set-magnet | done | canary ec473d2f H90x90 -> magnet 91: dry, --apply, read back _magnet_id 91 + Pair line, PERSON hook_status draft unchanged, send_vars 9 keys | email 1's magnet line stays (Luka edits it by hand when he swaps, by design)
+DS6 exerciser seeds | pushed | 4 seeds lukaeric+e2e-d1-<lvl>-<pair> into 4253789, READBACK keys 4 all equal | 14 seed threads queued
+DS6 dev sender cap | changed | luka.e@getnairon.com (acct 23437550, dev-only, in no prod campaign) 10 -> 50/day | evidence/dev-changes.md; restore after DS6
+DS6 dev relay | running | dev_relay --campaigns 4253789 --interval 30 (loop) | -
