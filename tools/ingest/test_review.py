@@ -10,8 +10,13 @@ its own `__main__` guard), as test_dispatch_cap.py does.
 """
 from __future__ import annotations
 
+import collections
+import copy
 import json
+import os
+import subprocess
 import sys
+import types
 from datetime import datetime, timezone
 
 from . import review
@@ -771,6 +776,370 @@ def test_v2_cli_vars_and_label() -> None:
         check("CLI: --vars files of two batches stop", (code, "different batches" in out.getvalue()), (1, True))
 
 
+# ------------------------------------------- the draft cap (Luka 2026-10-28)
+#
+# "moving forward maximum of 10 drafts. no need for more": one render run
+# writes at most review.MAX_DRAFTS NEW drafts, round-robin across levels
+# L4, L3, L2, L1, then across campaigns / hook x magnet pairs, then plan
+# order; the rest stop review:over_cap, nothing written. A final gate on
+# new drafts only: every other outcome is written exactly as origin/main
+# (BASE_SHA) writes it, which the tests below check by running BASE_SHA's
+# own review.py on the same fixture.
+
+BASE_SHA = "dfb4e16f"   # origin/main before the cap (wave 4b merged)
+_BASE: list = []
+
+
+def _base_review():
+    """BASE_SHA's review.py loaded beside the current one (same package,
+    same dispatch), or None when git can't serve it (a shallow clone): the
+    pinned literals below still hold the line then."""
+    if not _BASE:
+        mod = None
+        try:
+            src = subprocess.run(["git", "show", f"{BASE_SHA}:tools/ingest/review.py"],
+                                 capture_output=True, text=True, timeout=30, check=True,
+                                 cwd=os.path.dirname(os.path.abspath(__file__))).stdout
+            mod = types.ModuleType("tools.ingest._review_base")
+            mod.__package__ = "tools.ingest"
+            exec(compile(src, f"review.py@{BASE_SHA}", "exec"), mod.__dict__)
+            if hasattr(mod, "MAX_DRAFTS"):
+                mod = None          # not the pre-cap module: never compare against it
+        except (OSError, subprocess.SubprocessError, SyntaxError):
+            mod = None
+        if mod is None:
+            print(f"(review.py@{BASE_SHA} not available: checked against the pinned literals only)")
+        _BASE.append(mod)
+    return _BASE[0]
+
+
+CAP_NAMES = {"L4": MAG_NAME, "L3": "sales/Leasing/L3/Head/11-250/magnet",
+             "L2": "sales/Leasing/L2/Manager/11-250/magnet",
+             "L1": "sales/Leasing/L1/Agent/11-250/magnet"}
+CAP_CIDS = {"L4": "cid-mag", "L3": "cid-mag-l3", "L2": "cid-mag-l2", "L1": "cid-mag-l1"}
+CAP_CAMPAIGNS = {**PL_CAMPAIGNS, **{
+    CAP_CIDS[lv]: _campaign(id=CAP_CIDS[lv], name=CAP_NAMES[lv],
+                            sequences=copy.deepcopy(MAG["sequences"]))
+    for lv in ("L3", "L2", "L1")}}
+# 25 new per-lead candidates in plan order, skewed the way a real round is:
+# (rid prefix, level, hook, how many).
+CAP_PLAN = (("a", "L4", "H90", 12), ("b", "L4", "H91", 5), ("c", "L3", "H90", 4),
+            ("d", "L2", "H91", 2), ("e", "L1", "H91", 2))
+CAP_LEVEL = {f"{prefix}{i}": lv for prefix, lv, _, n in CAP_PLAN for i in range(1, n + 1)}
+CAP_FIRST_10 = ["a1", "a2", "b1", "c1", "c2", "c3", "d1", "d2", "e1", "e2"]
+
+
+class _Cap:
+    """A render fixture: people, companies, routing, verified rows."""
+
+    def __init__(self):
+        self.people, self.companies, self.rows = [], [], {}
+        self.routing = {PERSON_CAMPAIGN_KEY: {}, PERSON_VARS_KEY: {}, PERSON_VARS_EXPIRE_KEY: {}}
+
+    def add(self, person, cid, company=None, row=None, facts=None, expires=None):
+        rid = person["id"]["record_id"]
+        self.people.append(person)
+        self.companies.append(company or _company(f"co-{rid}", name="Atrium Management Company"))
+        self.routing[PERSON_CAMPAIGN_KEY][rid] = cid
+        if row is not None:
+            self.rows[rid] = row
+        if facts is not None:
+            self.routing[PERSON_VARS_KEY][rid] = facts
+            self.routing[PERSON_VARS_EXPIRE_KEY][rid] = expires or FUTURE
+        return self
+
+    def new_drafts(self):
+        """The 25 new per-lead candidates (CAP_PLAN), no Attio state."""
+        for prefix, lv, hook, n in CAP_PLAN:
+            for i in range(1, n + 1):
+                rid = f"{prefix}{i}"
+                self.add(_pl_person(rid, company=f"co-{rid}"), CAP_CIDS[lv],
+                         row=_vrow(campaign_id=CAP_CIDS[lv], campaign_name=CAP_NAMES[lv],
+                                   hook_id=hook, magnet_id="92"))
+        return self
+
+    def render(self, *, max_drafts=review.MAX_DRAFTS, module=None, dry_run=False):
+        attio = _FakeAttio(self.people, self.companies, [], dry_run=dry_run)
+        led = Ledger("ingest", REVIEW_REASONS, REVIEW_FLAGS)
+        kw = {} if module is not None else {"max_drafts": max_drafts}
+        result = (module or review).render(self.routing, attio, _Provider(CAP_CAMPAIGNS), led,
+                                           now=NOW, email_vars=self.rows, batch=BATCH, **kw)
+        return result, attio, led
+
+
+def _by_rid(result, attio, led, rids) -> dict:
+    """Everything a run did to these people: merges, render rows, flags, stops."""
+    stage = _stage(led)
+    return {rid: {"merges": [m for m in attio.merges if m[1] == rid],
+                  "renders": [r for r in result["renders"] if r["record_id"] == rid],
+                  "flags": [(f["reason"], f.get("detail")) for f in stage["flags"] if f["id"] == rid],
+                  "stops": [(s["reason"], s.get("detail")) for s in stage["stopped"] if s["id"] == rid]}
+            for rid in rids}
+
+
+def _over_cap(led) -> list[str]:
+    return [s["id"] for s in _stage(led)["stopped"] if s["reason"] == "review:over_cap"]
+
+
+def test_cap_order_round_robins_levels_then_groups_then_plan() -> None:
+    keys = [("L4", "A")] * 3 + [("L4", "B")] * 2 + [("L3", "C")] * 2 + [("", "X")] + [("L1", "E")]
+    check("cap_order: L4, L3, L1, then a level-less pick; inside L4 pair A, pair B, A, ...",
+          review.cap_order(keys), [0, 5, 8, 7, 3, 6, 1, 4, 2])
+    check("cap_order: an empty list", review.cap_order([]), [])
+    check("draft_level: the token wherever it sits",
+          [review.draft_level(n) for n in (MAG_NAME, "podcast/L4/Owner/11-250/guest-invite",
+                                          "content/advice", None)], ["L4", "L4", "", ""])
+
+
+def test_cap_writes_10_of_25_new_drafts_round_robin_by_level() -> None:
+    result, attio, led = _Cap().new_drafts().render()
+    stage = _stage(led)
+    check("cap: the first 10 by level, then pair, then plan order are written (plan order)",
+          [m[1] for m in attio.merges], CAP_FIRST_10)
+    check("cap: level spread of the 10 written",
+          collections.Counter(CAP_LEVEL[m[1]] for m in attio.merges),
+          collections.Counter({"L4": 3, "L3": 3, "L2": 2, "L1": 2}))
+    check("cap: inside L4 both pairs get a draft before pair H90 gets a second",
+          sorted(json.loads(m[2]["send_vars"])["_hook_id"] for m in attio.merges
+                 if CAP_LEVEL[m[1]] == "L4"), ["H90", "H90", "H91"])
+    check("cap: every written row is a full new draft",
+          {(tuple(sorted(m[2])), m[2]["hook_status"]) for m in attio.merges},
+          {(("hook_status", "review_email", "send_vars"), "draft")})
+    held = [rid for rid in CAP_LEVEL if rid not in CAP_FIRST_10]
+    check("cap: the other 15 stop review:over_cap", sorted(_over_cap(led)), sorted(held))
+    check("cap: an over_cap stop says why",
+          next(s["detail"] for s in stage["stopped"] if s["id"] == "a12"),
+          "a12: past the 10-draft cap of this run")
+    check("cap: held rows are not in renders (approve_drafts and dispatch see them as stale)",
+          sorted(r["record_id"] for r in result["renders"]), sorted(CAP_FIRST_10))
+    check("cap: counts", (result["written"], result["rendered"], result["drafts_written"],
+                          result["drafts_held"], result["max_drafts"]), (10, 10, 10, 15, 10))
+    check("cap: balanced, 25 arrive, 10 pass", (led.balanced(), stage["arrived"], stage["passed"]),
+          (True, 25, 10))
+
+    for n, want in ((1, ["a1"]), (4, ["a1", "c1", "d1", "e1"]),
+                    (5, ["a1", "b1", "c1", "d1", "e1"])):
+        _, attio, _ = _Cap().new_drafts().render(max_drafts=n)
+        check(f"cap {n}: one per level first, then L4's second pair", [m[1] for m in attio.merges],
+              want)
+
+    result, attio, led = _Cap().new_drafts().render(dry_run=True)
+    check("cap, dry: 10 would write, 15 held, nothing written",
+          (result["would_write"], result["drafts_held"], attio.writes_skipped, attio.merges),
+          (10, 15, 10, []))
+
+
+def test_cap_zero_writes_every_new_draft() -> None:
+    result, attio, led = _Cap().new_drafts().render(max_drafts=0)
+    check("--max-drafts 0: all 25 written, none held",
+          (len(attio.merges), result["drafts_written"], result["drafts_held"], _over_cap(led)),
+          (25, 25, 0, []))
+    result, attio, _ = _Cap().new_drafts().render(max_drafts=None)
+    check("max_drafts=None is the default cap, never no cap", len(attio.merges), review.MAX_DRAFTS)
+    check("MAX_DRAFTS is 10 (Luka 2026-10-28)", review.MAX_DRAFTS, 10)
+    try:
+        _Cap().new_drafts().render(max_drafts=-1)
+        raised = False
+    except ValueError:
+        raised = True
+    check("a negative cap raises", raised, True)
+
+
+def _drafted_once(rid: str, **row_kw) -> dict:
+    """A per-lead person as Attio holds them after one apply render of BATCH."""
+    person = _pl_person(rid, company=f"co-{rid}")
+    _, attio, _ = _Cap().add(person, "cid-mag", row=_vrow(**row_kw)).render()
+    w = attio.merges[0][2]
+    return _status(person, status=w["hook_status"], text=w["review_email"],
+                   sv=json.loads(w["send_vars"]))
+
+
+def _with_kept_rows(fx: _Cap) -> dict:
+    """Rows the cap never counts or touches, FIRST in plan order and at L4,
+    so a cap that counted them would admit them before any new draft.
+    Returns {rid: the outcome origin/main gives it}."""
+    appr = _status(_drafted_once("k-appr"), status="approved")
+    fx.add(appr, "cid-mag", row=_vrow(email_1=EMAIL_1.replace("small", "tiny")))
+    edit = _drafted_once("k-edit")
+    _status(edit, text=edit["values"]["review_email"][0]["value"].replace(HOOK_LINE, "Edited by Luka."))
+    fx.add(edit, "cid-mag", row=_vrow(email_1=EMAIL_1.replace("small", "tiny")))
+    fx.add(_drafted_once("k-same"), "cid-mag", row=_vrow())
+    co = _company("co-r-appr")
+    r_appr = approve(_person("r-appr", "Mia", "Ruiz", "r-appr@x.example", company="co-r-appr",
+                             hook=None), co, send_vars(expires="2026-10-07"))
+    fx.add(r_appr, "cid-slow", company=co, facts={**LISTING, "listing_days": "76"},
+           expires="2026-10-08")
+    for rid, sv, expires in (("r-same", send_vars(), FUTURE),
+                             ("r-fresh", send_vars(expires="2026-10-07"), "2026-10-08")):
+        person = _status(_person(rid, "Mia", "Ruiz", f"{rid}@x.example", company=f"co-{rid}",
+                                 hook=None), status="approved", text=SLOW_TEXT, sv=sv)
+        fx.add(person, "cid-slow", company=_company(f"co-{rid}"), facts=LISTING, expires=expires)
+    fx.add(_status(_person("h-same", "Eve", "Ng", "h-same@x.example", company="co-h-same",
+                           hook="loved your episode", hook_status="draft"), text=HOOK_TEXT),
+           "cid-hook")
+    return {"k-appr": "approval_kept", "k-edit": "luka_edit_kept", "k-same": "unchanged",
+            "r-appr": "approval_kept", "r-same": "unchanged", "r-fresh": "unchanged",
+            "h-same": "unchanged"}
+
+
+def test_cap_never_counts_or_touches_kept_rows() -> None:
+    fx = _Cap()
+    kept = _with_kept_rows(fx)
+    result, attio, led = fx.new_drafts().render()
+    check("kept rows: each passes with origin/main's outcome",
+          {r["record_id"]: r["outcome"] for r in result["renders"] if r["record_id"] in kept}, kept)
+    check("kept rows: none stopped (never review:over_cap)",
+          [s for s in _stage(led)["stopped"] if s["id"] in kept], [])
+    check("kept rows: nothing written but r-fresh's fresher send_vars (as on origin/main)",
+          [m for m in attio.merges if m[1] in kept],
+          [("people", "r-fresh", {"send_vars": json.dumps(send_vars(expires="2026-10-08"),
+                                                          sort_keys=True)})])
+    check("kept rows: uncounted, the 10 new drafts are still written",
+          ([m[1] for m in attio.merges if m[1] not in kept], result["drafts_written"],
+           result["drafts_held"]), (CAP_FIRST_10, 10, 15))
+    check("kept rows: counts", (result["approval_kept"], result["luka_edit_kept"],
+                                result["unchanged"], result["written"]), (2, 1, 4, 11))
+    base = _base_review()
+    if base is not None:
+        fx_base = _Cap()
+        _with_kept_rows(fx_base)
+        b = _by_rid(*fx_base.new_drafts().render(module=base), kept)
+        check(f"kept rows: merges, renders, flags and stops identical to review.py@{BASE_SHA}",
+              _by_rid(result, attio, led, kept), b)
+
+
+def _with_guard_rows(fx: _Cap) -> dict:
+    """Hook-only picks FIRST in plan order at L4: the 2026-10-06 first
+    render of an old verdict (approved / rejected, no review_email: reset to
+    draft), and hook-only re-renders. Returns {rid: (writes, outcome)}, what
+    origin/main does with each."""
+    def eve(rid, status, text=None):
+        person = _person(rid, "Eve", "Ng", f"{rid}@x.example", company=f"co-{rid}",
+                         hook="loved your episode", hook_status=status)
+        fx.add(_status(person, text=text), "cid-hook")
+    eve("g-appr", "approved")
+    eve("g-rej", "rejected")
+    eve("h-stale", "draft", "an older hook text")
+    eve("h-appr", "approved", "an older hook text")
+    eve("h-none", None)
+    reset = {"review_email": HOOK_TEXT, "hook_status": "draft"}
+    text_only = {"review_email": HOOK_TEXT}
+    return {"g-appr": (reset, "reset_to_draft"), "g-rej": (reset, "reset_to_draft"),
+            "h-stale": (text_only, "rendered"), "h-appr": (text_only, "rendered"),
+            "h-none": (text_only, "rendered")}
+
+
+def test_cap_leaves_the_2026_10_06_hook_only_guard_as_on_origin_main() -> None:
+    fx = _Cap()
+    guard = _with_guard_rows(fx)
+    result, attio, led = fx.new_drafts().render()
+    got = _by_rid(result, attio, led, guard)
+    check("guard: each hook-only row written exactly as origin/main writes it",
+          {rid: ([m[2] for m in g["merges"]], [r["outcome"] for r in g["renders"]])
+           for rid, g in got.items()},
+          {rid: ([w], [o]) for rid, (w, o) in guard.items()})
+    check("guard: the old approval / rejection is flagged reset_to_draft, first render",
+          (got["g-appr"]["flags"], got["g-rej"]["flags"]),
+          ([("review:reset_to_draft", "g-appr was approved, first render")],
+           [("review:reset_to_draft", "g-rej was rejected, first render")]))
+    check("guard: never stopped, never review:over_cap", [g["stops"] for g in got.values()],
+          [[]] * len(guard))
+    check("guard: uncounted, the 10 new drafts are still written",
+          ([m[1] for m in attio.merges if m[1] not in guard], result["drafts_written"],
+           result["drafts_held"]), (CAP_FIRST_10, 10, 15))
+    base = _base_review()
+    if base is not None:
+        fx_base = _Cap()
+        _with_guard_rows(fx_base)
+        check(f"guard: merges, renders, flags and stops identical to review.py@{BASE_SHA}",
+              got, _by_rid(*fx_base.new_drafts().render(module=base), guard))
+
+
+def test_cap_counts_hook_only_first_renders_and_research_drafts_alike() -> None:
+    """Every lane's new drafts share the one cap: hook-only FIRST renders at
+    draft (podcast, L4), research drafts (slow listing, L4) and per-lead
+    drafts (L3). 14 new: 10 written, 4 held, nothing written for those."""
+    fx = _Cap()
+    for i in range(1, 7):
+        fx.add(_person(f"h{i}", "Eve", "Ng", f"h{i}@x.example", company=f"co-h{i}",
+                       hook="loved your episode", hook_status="draft"), "cid-hook")
+    for i in (1, 2):
+        fx.add(_person(f"r{i}", "Mia", "Ruiz", f"r{i}@x.example", company=f"co-r{i}", hook=None,
+                       hook_status=None), "cid-slow", company=_company(f"co-r{i}"), facts=LISTING)
+    for i in range(1, 7):
+        fx.add(_pl_person(f"c{i}", company=f"co-c{i}"), CAP_CIDS["L3"],
+               row=_vrow(campaign_id=CAP_CIDS["L3"], campaign_name=CAP_NAMES["L3"],
+                         hook_id="H90", magnet_id="92"))
+    result, attio, led = fx.render()
+    check("lanes: L4 hook-only and research round-robin with L3 per-lead; plan order written",
+          [m[1] for m in attio.merges], ["h1", "h2", "h3", "r1", "r2", "c1", "c2", "c3", "c4", "c5"])
+    check("lanes: a hook-only first render writes review_email only (status stays draft)",
+          [m[2] for m in attio.merges if m[1] == "h1"], [{"review_email": HOOK_TEXT}])
+    check("lanes: a research draft writes all three fields",
+          [sorted(m[2]) for m in attio.merges if m[1] == "r1"],
+          [["hook_status", "review_email", "send_vars"]])
+    check("lanes: the rest stop review:over_cap, no review_email for approve_drafts to flip",
+          (sorted(_over_cap(led)), sorted(r["record_id"] for r in result["renders"])),
+          (["c6", "h4", "h5", "h6"], ["c1", "c2", "c3", "c4", "c5", "h1", "h2", "h3", "r1", "r2"]))
+    check("lanes: balanced", led.balanced(), True)
+
+
+def test_cap_is_per_run_a_rerun_writes_up_to_10_more() -> None:
+    """No state across runs (documented): a re-run of the same batch finds
+    the first run's drafts unchanged (uncounted) and writes up to 10 more."""
+    fx = _Cap().new_drafts()
+    people = {p["id"]["record_id"]: p for p in fx.people}
+    _, attio, _ = fx.render()
+    for _, rid, w in attio.merges:
+        _status(people[rid], status=w["hook_status"], text=w["review_email"],
+                sv=json.loads(w["send_vars"]))
+    result, attio, led = fx.render()
+    check("re-run: the first run's 10 come back unchanged, nothing written for them",
+          (result["unchanged"], [m[1] for m in attio.merges if m[1] in CAP_FIRST_10]), (10, []))
+    check("re-run: up to 10 more written, by level then pair",
+          [m[1] for m in attio.merges],
+          ["a3", "a4", "a5", "a6", "a7", "b2", "b3", "b4", "b5", "c4"])
+    check("re-run: the last 5 held", sorted(_over_cap(led)), ["a10", "a11", "a12", "a8", "a9"])
+
+
+def test_cap_cli_flag_and_line() -> None:
+    import contextlib as _cl
+    import io as _io
+    import tempfile as _tf
+    from .test_ingest import _attio_class, _swap
+
+    class _SP:
+        @staticmethod
+        def get(**kw):
+            return _Provider(CAP_CAMPAIGNS)
+    fx = _Cap().new_drafts()
+    with _tf.TemporaryDirectory() as d, isolated_runs():
+        rpath = os.path.join(d, "routing.json")
+        json.dump(fx.routing, open(rpath, "w"))
+        vpath = os.path.join(d, "a-email1-verified.json")
+        json.dump({"run_id": "a", "batch": BATCH, "people": fx.rows}, open(vpath, "w"))
+        for extra, line, merges in (
+                (["--apply"], "cap 10: 10 written, 15 held review:over_cap", 10),
+                (["--apply", "--max-drafts", "3"], "cap 3: 3 written, 22 held review:over_cap", 3),
+                (["--apply", "--max-drafts", "0"], "cap off: 25 written, 0 held review:over_cap", 25),
+                ([], "cap 10: 10 would write, 15 held review:over_cap", 0)):
+            attio = _FakeAttio(fx.people, fx.companies, [], dry_run="--apply" not in extra)
+            out = _io.StringIO()
+            with _swap(review, Attio=_attio_class(attio), sending_provider=_SP), \
+                    _cl.redirect_stdout(out):
+                code = review.main(["render", rpath, "--vars", vpath, *extra])
+            check(f"CLI {extra}: exit 0, the cap line, {merges} merges",
+                  (code, line in out.getvalue().splitlines(), len(attio.merges)), (0, True, merges))
+        err = _io.StringIO()
+        try:
+            with _cl.redirect_stderr(err):
+                review.main(["render", rpath, "--vars", vpath, "--max-drafts", "-1"])
+            code = None
+        except SystemExit as e:
+            code = e.code
+        check("CLI --max-drafts -1 is refused before anything runs", code, 2)
+
+
 def main() -> int:
     for fn in (
         test_render_dry_writes_nothing_and_accounts_for_everyone,
@@ -797,6 +1166,14 @@ def main() -> int:
         test_v2_podcast_pick_in_the_same_routing_is_unchanged,
         test_v2_partial_report_on_a_crash,
         test_v2_cli_vars_and_label,
+        test_cap_order_round_robins_levels_then_groups_then_plan,
+        test_cap_writes_10_of_25_new_drafts_round_robin_by_level,
+        test_cap_zero_writes_every_new_draft,
+        test_cap_never_counts_or_touches_kept_rows,
+        test_cap_leaves_the_2026_10_06_hook_only_guard_as_on_origin_main,
+        test_cap_counts_hook_only_first_renders_and_research_drafts_alike,
+        test_cap_is_per_run_a_rerun_writes_up_to_10_more,
+        test_cap_cli_flag_and_line,
     ):
         fn()
     if FAILURES:
