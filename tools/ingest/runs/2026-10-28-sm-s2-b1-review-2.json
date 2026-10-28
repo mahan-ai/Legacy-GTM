@@ -1,0 +1,177 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-28-sm-s2-b1-review-2",
+ "label": "sm-s2-b1-review",
+ "started": "2026-10-28T17:21:33Z",
+ "ended": "2026-10-28T17:21:45Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "3f9d2124-5be8-43c7-8a62-77a7fc478c79",
+     "reason": "review:unchanged",
+     "detail": "3f9d2124-5be8-43c7-8a62-77a7fc478c79 kept draft"
+    },
+    {
+     "id": "80afbcaf-69ba-471f-b3c9-17ffcb1ed259",
+     "reason": "review:unchanged",
+     "detail": "80afbcaf-69ba-471f-b3c9-17ffcb1ed259 kept draft"
+    },
+    {
+     "id": "84b5e093-0e8c-4ffd-8bee-05b7dcac604d",
+     "reason": "review:unchanged",
+     "detail": "84b5e093-0e8c-4ffd-8bee-05b7dcac604d kept draft"
+    }
+   ],
+   "seconds": 12.23
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 12.23,
+  "by_stage": {
+   "review": 12.23
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 5,
+   "rendered": 5,
+   "written": 2,
+   "unchanged": 3,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "luka_edit_kept": 0,
+   "batch": "sm-s2-b1",
+   "by_reason": {},
+   "renders": [
+    {
+     "record_id": "3f9d2124-5be8-43c7-8a62-77a7fc478c79",
+     "campaign_id": "4253751",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/magnet",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "93",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "sm-s2-b1",
+      "subject_1": "cold email",
+      "email_1": "Hi John,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+      "email_2": "John, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Continental pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+      "email_3": "Hi John,\n\nLast note from me.\n\nA renter who calls Continental and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 93 TEST \u00b7 Direct Question + Video\nVerifier: pass: All 3 changes true and minimal; reads as one clear cold sales email to an L4 president.; \"heads of leasing\" -> \"CEOs\" is true logic: John is President (C-suite, L4), and CEOs names peers in his\n\nSubject: cold email\n\nHi John,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "outcome": "unchanged",
+     "hook_id": "H90",
+     "magnet_id": "93"
+    },
+    {
+     "record_id": "80afbcaf-69ba-471f-b3c9-17ffcb1ed259",
+     "campaign_id": "4253753",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L3/Head/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "93",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "sm-s2-b1",
+      "subject_1": "cold email",
+      "email_1": "Hi Katie,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+      "email_2": "Katie, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at First Amherst Development pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+      "email_3": "Hi Katie,\n\nLast note from me.\n\nA renter who calls First Amherst Development and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 93 TEST \u00b7 Direct Question + Video\nVerifier: pass: Both changes true and minimal; the Example's \"heads of leasing\" already fits a Director of Leasing, so it rightly stays as Luka typed it.; \"How you like\" -> \"How'd you like\" is a true grammar fi\n\nSubject: cold email\n\nHi Katie,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "outcome": "unchanged",
+     "hook_id": "H90",
+     "magnet_id": "93"
+    },
+    {
+     "record_id": "84b5e093-0e8c-4ffd-8bee-05b7dcac604d",
+     "campaign_id": "4253753",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L3/Head/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "92",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "sm-s2-b1",
+      "subject_1": "cold email",
+      "email_1": "Hi Amanda,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+      "email_2": "Amanda, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Home Leasing pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+      "email_3": "Hi Amanda,\n\nLast note from me.\n\nA renter who calls Home Leasing and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 92 TEST \u00b7 Direct Pitch + Video\nVerifier: pass: Both changes true and minimal; the hook's reason leads into \"That's why\" and the offer, a clear sales email to an L3 operations leader.; \"heads of leasing\" -> \"heads of operations\" is true logic\n\nSubject: cold email\n\nHi Amanda,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+     "outcome": "unchanged",
+     "hook_id": "H90",
+     "magnet_id": "92"
+    },
+    {
+     "record_id": "15b25bdb-cf50-49a2-8d4e-de9d9de29f78",
+     "campaign_id": "4253753",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L3/Head/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "93",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "sm-s2-b1",
+      "subject_1": "cold email",
+      "email_1": "Hi Riley,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+      "email_2": "Riley, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at JL pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+      "email_3": "Hi Riley,\n\nLast note from me.\n\nA renter who calls JL and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 93 TEST \u00b7 Direct Question + Video\nVerifier: pass: All 3 changes true and minimal; reads as one clear cold sales email to an L3 head of operations.; \"heads of leasing\" -> \"heads of operations\" is true logic: Riley is EVP Operations, so the audie\n\nSubject: cold email\n\nHi Riley,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "outcome": "rendered",
+     "hook_id": "H90",
+     "magnet_id": "93"
+    },
+    {
+     "record_id": "244ff0f6-f6d4-408b-b589-f0d497ffbb68",
+     "campaign_id": "4253751",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/magnet",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/magnet",
+      "_hook_id": "H90",
+      "_magnet_id": "92",
+      "_config_version": "oc-15db7f13c6",
+      "_batch": "sm-s2-b1",
+      "subject_1": "cold email",
+      "email_1": "Hi Jonathan,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+      "email_2": "Jonathan, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at JL pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+      "email_3": "Hi Jonathan,\n\nLast note from me.\n\nA renter who calls JL and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/magnet\nPair: H90 TEST \u00b7 Direct x 92 TEST \u00b7 Direct Pitch + Video\nVerifier: pass: Both changes true and minimal; the hook's reason leads into \"That's why\" and the offer, a clear sales email from Luka to an L4 CEO.; \"heads of leasing\" -> \"CEOs\" is true logic: Jonathan is Chair\n\nSubject: cold email\n\nHi Jonathan,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+     "outcome": "rendered",
+     "hook_id": "H90",
+     "magnet_id": "92"
+    }
+   ],
+   "max_drafts": 10,
+   "drafts_written": 2,
+   "drafts_held": 0
+  }
+ },
+ "partial": false
+}
