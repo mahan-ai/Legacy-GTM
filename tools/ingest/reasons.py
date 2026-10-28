@@ -634,6 +634,8 @@ REVIEW_REASONS = {'review': frozenset({
     # Review render v2 (sales hook x magnet, F13): a per-lead campaign pick.
     'review:no_email1',           # no row for the person in the --vars verified file(s): the writer or verifier stopped them, or --vars was not given
     'review:campaign_mismatch',   # the verified row's campaign id or name is not the routed campaign's (the provider's name)
+    # Review render cap (Luka 2026-10-28: "moving forward maximum of 10 drafts. no need for more").
+    'review:over_cap',            # a NEW draft past this run's cap (review.MAX_DRAFTS, --max-drafts): nothing written to Attio; the first N went round-robin by level, then campaign/pair, then plan order
 })}
 REVIEW_FLAGS = {'review': frozenset({
     'review:unchanged',           # Attio already holds this exact text; its hook_status (approved/rejected/draft) is kept
