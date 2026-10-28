@@ -3537,9 +3537,10 @@ def cmd_exercise_plan(args) -> int:
 
     # ---- the in-scope part: one canary person per Live pair, the
     # synthetic final plan/facts/routing fixtures, and the one deterministic
-    # pipeline step (`email1 prepare --batch <label>`) this CLI can itself
-    # attempt. The writer, verifier, render, render-test and reply steps
-    # that follow are live subagent calls this stdlib module never makes.
+    # pipeline step (`email1 prepare --plan .. --facts .. --batch <label>`)
+    # this CLI can itself attempt. The writer, verifier, render, render-test
+    # and reply steps that follow are live subagent calls this stdlib module
+    # never makes.
     attio = _attio_client(apply=True)
     try:
         company_id = _ensure_canary_company(attio)
