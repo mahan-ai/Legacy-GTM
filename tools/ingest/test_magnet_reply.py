@@ -2012,12 +2012,13 @@ def link_mods(context: str = M92_CONTEXT) -> Mods:
     return m
 
 
-def prod_yes(mod=None, *, mods: Mods | None = None, outs=None, **kw) -> tuple[NS, dict]:
+def prod_yes(mod=None, *, mods: Mods | None = None, outs=None, config: dict | None = None,
+             **kw) -> tuple[NS, dict]:
     """(agent, result): a prod-shaped L4 magnet yes (an Attio seam, the fake
     Magnet needed list), like `magnet_yes`, on `mod` (this tree by default)."""
     mod = mod or ra
     lead = dict(dev_fixtures.lookup(L4))
-    t = make(mod, mods=mods, dev_fixtures=False, crm=fixture_lead_crm(lead))
+    t = make(mod, mods=mods, dev_fixtures=False, crm=fixture_lead_crm(lead), **(config or {}))
     if mod is not ra:
         mod.MAGNET_MODULES.clear()
         mod.MAGNET_MODULES.update(ra.MAGNET_MODULES)
@@ -2066,6 +2067,14 @@ def test_w4b_1_link_magnet_yes() -> None:
     check("the chase MAGNET track never fires for it",
           ra.chase_mod.plan(state(t, L4), DUE_RUN)["status"] != ra.chase_mod.MAGNET
           and not ra.chase_mod.magnet_open(state(t, L4)))
+    late = {"kind": "new_time_with_tz", "start_local": "2026-10-13T10:00", "tz": "America/New_York"}
+    tb, rb = prod_yes(mods=link_mods(), outs=mout(text=LINK_YES, booking=late), config={"autobook": True},
+                      text="Yes please, and Tuesday Oct 13 at 10am ET works for a call")
+    recb, sentb = state(tb, L4).get("magnet") or {}, sent_text(tb)
+    check("a yes naming Tue Oct 13 10am (on times_from): booked, the confirmation carries the link, delivered via auto",
+          len(tb.fakes.bookings) == 1 and rb.get("decision") == "auto_sent" and M92_VIDEO in sentb
+          and "Booked" in sentb and recb.get("status") == "delivered" and recb.get("delivered_via") == "auto"
+          and recb.get("delivered_at") == rb.get("send_at"))
 
 
 def test_w4b_2_extra_link() -> None:

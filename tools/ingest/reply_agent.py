@@ -2757,6 +2757,14 @@ class MemoryStore(ConditionalStore):
 #   by the model; no timing rule lives in code) 3 minutes after their reply,
 #   inside the existing scheduled-send notice; the thread `magnet` record and
 #   the Attio "Magnet needed" entry are made first;
+# - a LINK magnet (http(s) links in its Reply context, Luka 2026-10-28): the
+#   clean yes auto-sends exactly those links (no other link passes the
+#   guards) and the thread `magnet` is delivered via auto at the send time,
+#   so the chase drafts no day-3 delivery; Send on a draft carrying the
+#   links delivers it via send. A magnet with no link: the flow above;
+# - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt
+#   never asks the model to lead into it, and a last sentence that only
+#   announces the times is dropped (`drop_times_lead_in`);
 # - everything else (a question, a yes plus a question, a hook reaction, any
 #   doubt, a repeat yes) is a draft for Luka (Send, Edit);
 # - the parent card names the pair (Hook and Magnet sections, `parent_blocks`).
