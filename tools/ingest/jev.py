@@ -73,6 +73,16 @@ REPLY_TYPES: dict[str, str] = {
     "left_company": "says this person no longer works there, or the inbox is closed or unmonitored "
                     "(the contact itself is out of date)",
     "bounce_or_block": "delivery failure, blocked or rejected message, mailbox full",
+    # Luka, 2026-10-27 (Erum: "When you like to tour this property. I have sent
+    # you a text message." read meeting_request 0.45): "obviously a auto reply
+    # or similar ... i want jev to learn to disregard these". Jev can't be
+    # fine-tuned; this rubric is the lever, tuned from `reply_agent
+    # jev-corrections`. Live 2026-10-27: Erum auto_response 0.96, a listing
+    # bot 1.0; Alejandra ("are you interested in the unit?") still question.
+    "auto_response": "an automatic or templated response not written to this email personally: "
+                     "a listing or rental autoresponder (\"thanks for your interest in the property\", "
+                     "\"when would you like to tour\", \"I have sent you a text\", \"apply on our "
+                     "website\"), a ticket or CRM acknowledgement",
     "other_human": "anything else written by a person",
 }
 
@@ -255,9 +265,9 @@ def selftest() -> list[str]:
     _check("model jev-latest by default", body["model"] == "jev-latest", failures)
     _check("one choice question, reply_type, never yes/no",
            list(body["questions"]) == [QUESTION] and question["type"] == "choice", failures)
-    _check("the eleven options, each with its rubric (wrong_person since 2026-10-12)",
-           list(question["criteria"]) == list(REPLY_TYPES) and len(REPLY_TYPES) == 11
-           and "wrong_person" in REPLY_TYPES
+    _check("the twelve options, each with its rubric (wrong_person 2026-10-12, auto_response 2026-10-27)",
+           list(question["criteria"]) == list(REPLY_TYPES) and len(REPLY_TYPES) == 12
+           and "wrong_person" in REPLY_TYPES and "auto_response" in REPLY_TYPES
            and all(question["criteria"].values()), failures)
     _check(f"state truncated to {MAX_STATE_CHARS} characters",
            len(body["state"]) == MAX_STATE_CHARS and body["state"].startswith("Thanks, try back"),

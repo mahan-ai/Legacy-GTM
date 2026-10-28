@@ -120,7 +120,8 @@ JEV_TYPE_LABELS = {"out_of_office": "out of office", "left_company": "left compa
                    "bounce_or_block": "bounce", "not_interested": "not interested",
                    "unsubscribe": "not interested", "referral": "referral",
                    "interested": "yes", "meeting_request": "yes", "question": "question",
-                   "wrong_person": "wrong person", "other_human": "other"}
+                   "wrong_person": "wrong person", "other_human": "other",
+                   "auto_response": "auto-response"}
 EXA_URL = "https://api.exa.ai/search"
 REF_APPROVE_ACTION_ID = "fastreply_ref_approve"
 REF_SKIP_ACTION_ID = "fastreply_ref_skip"
@@ -194,6 +195,12 @@ OPEN_ACTION_ID = "fastreply_open"
 # `reply-edits/` so Luka's changes can be read in bulk ("so we can get a
 # feel for how i like to change content").
 EDIT_ACTION_ID = "fastreply_edit"
+# Kill / Not a real reply on every draft (Luka 2026-10-27: "kill the chase";
+# Erum's canned "When you like to tour this property. I have sent you a text
+# message." read meeting_request by Jev: "we need a button on slack to
+# override the jev classification and go kill this response").
+KILL_ACTION_ID = "fastreply_kill"
+NOT_REAL_ACTION_ID = "fastreply_not_real"
 EDIT_CALLBACK_ID = "fastreply_edit"
 EDIT_BLOCK_ID, EDIT_INPUT_ID = "draft_text", "text"
 EDIT_MAX_CHARS = 3000
@@ -923,7 +930,7 @@ def human_no_thread(ev: dict) -> bool:
     return not is_machine_reply(ev)
 
 
-MACHINE_TYPES = frozenset({"out_of_office", "bounce_or_block"})
+MACHINE_TYPES = frozenset({"out_of_office", "bounce_or_block", "auto_response"})
 
 
 def is_machine_reply(ev: dict) -> bool:
@@ -1252,12 +1259,52 @@ def draft_blocks(intent: str, reason: str, text: str, draft_id: str | None,
     if draft_id:
         elements.append({"type": "button", "action_id": EDIT_ACTION_ID, "value": draft_id,
                          "text": {"type": "plain_text", "text": "Edit"}})
+        elements.append({
+            "type": "button", "action_id": KILL_ACTION_ID, "value": draft_id, "style": "danger",
+            "text": {"type": "plain_text", "text": "Kill"},
+            "confirm": {"title": {"type": "plain_text", "text": "Kill this thread?"},
+                        "text": {"type": "mrkdwn",
+                                 "text": f"Nothing goes to {events_mod._mrkdwn(first)}, the chase stops. "
+                                         "A new reply from them opens it again."},
+                        "confirm": {"type": "plain_text", "text": "Kill"},
+                        "deny": {"type": "plain_text", "text": "Cancel"}}})
+        elements.append({
+            "type": "button", "action_id": NOT_REAL_ACTION_ID, "value": draft_id,
+            "text": {"type": "plain_text", "text": "Not a real reply"},
+            "confirm": {"title": {"type": "plain_text", "text": "Not a real reply?"},
+                        "text": {"type": "mrkdwn",
+                                 "text": "Killed like Kill, and Jev's read is logged as wrong "
+                                         "(an auto-response) so its question can be tuned."},
+                        "confirm": {"type": "plain_text", "text": "Not real"},
+                        "deny": {"type": "plain_text", "text": "Cancel"}}})
     if app_url:
         elements.append({"type": "button", "action_id": OPEN_ACTION_ID, "url": app_url,
                          "text": {"type": "plain_text", "text": "Open in Smartlead"}})
     if elements:
         blocks.append({"type": "actions", "elements": elements})
     return "Draft reply needs your OK", blocks
+
+
+def parent_jev_and_words(state: dict) -> tuple[str, str]:
+    """(Jev's label, their words) off the thread's parent card: the "*Jev*"
+    field ("meeting_request (0.44)") and the "*Name:* ..." quote."""
+    texts: list[str] = []
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k == "text" and isinstance(v, str):
+                    texts.append(v)
+                else:
+                    walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(state.get("parent_blocks"))
+    jev = next((t.split("\n", 1)[1].strip() for t in texts if t.startswith("*Jev*\n")), "")
+    words = next((re.sub(r"^\*[^*\n]{1,80}:\*\s*", "", t) for t in texts
+                  if re.match(r"^\*[^*\n]{1,80}:\* ", t)), "")
+    return jev, words
 
 
 def edit_body(reply_text: str) -> str:
@@ -6665,6 +6712,74 @@ class Agent:
             except ReplyAgentError as e:
                 self.log(kind="slack_error", lead=lead, error=str(e))
 
+    def kill_thread(self, draft_id: str | None, user: str, *, email: str | None = None,
+                    not_real: bool = False, apply: bool = True) -> dict:
+        """Kill (Luka 2026-10-27; "kill jaazy" 2026-10-12 by hand): every
+        open draft greyed with its buttons off (a later click is a no-op),
+        `killed` on the thread (⚪ until they write again), chase Stopped, the
+        Attio lists follow, one line in the thread. Not a real reply also
+        keeps `jev_correction` on the thread (Jev's label, their words, read
+        as an auto-response): Jev can't be fine-tuned, so `reply_agent
+        jev-corrections` lists them for tuning its question (jev.py). From a
+        button (`draft_id`) or `reply_agent kill --lead` (`email`). A second
+        kill is a no-op."""
+        if draft_id:
+            try:
+                draft = self.store.get(self.draft_key(draft_id)) or {}
+            except Exception as e:
+                return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+            email = draft.get("lead_email")
+            if not email:
+                return {"ok": False, "action": "unknown_draft"}
+        email = str(email or "").strip().lower()
+        key = self.thread_key(email)
+        try:
+            state = self.store.get(key) if email else None
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+        if not state:
+            return {"ok": False, "action": "unknown_thread", "lead": email}
+        killed = str((state.get("killed") or {}).get("at") or "")
+        if killed and killed >= str(state.get("last_reply_at") or "") and not state.get("open_drafts") \
+                and (state.get("jev_correction") or not not_real):
+            return {"ok": True, "action": "noop", "lead": email}
+        why = "not a real reply" if not_real else "killed"
+        jev, words = parent_jev_and_words(state)
+        result = {"ok": True, "action": "not_real" if not_real else "killed", "lead": email,
+                  "drafts": list(state.get("open_drafts") or []), "jev": jev, "apply": apply}
+        if not apply:
+            return result
+        header = (f"\U0001F6AB Not a real reply (by {user}): closed, nothing sent, Jev's read logged"
+                  if not_real else f"\U0001F5D1\uFE0F Killed by {user}: nothing sent, chase stopped")
+        for open_id in list(state.get("open_drafts") or []):
+            self._mark_superseded(open_id, header, delete=False)
+        now = _iso(self.now())
+        state["open_drafts"] = []
+        state["killed"] = {"at": now, "by": user, "why": why}
+        if not_real:
+            state["jev_correction"] = {"at": now, "by": user, "jev": jev, "corrected": "auto_response",
+                                       "reply": words[:1000]}
+        state.update(chase_status=chase_mod.STOPPED, chase_reason=f"{why} ({user})")
+        self.store.put(key, state)
+        self._chase_refresh(state, force=True)
+        self._lead_lists(state, email)
+        self._post_in_thread(state, header, [_section(header)])
+        self._sync_thread_reaction(state)
+        return result
+
+    def jev_corrections(self) -> list[dict]:
+        """Every Not a real reply, newest first: Jev's read and their words."""
+        out = []
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            try:
+                state = self.store.get(key) or {}
+            except Exception:
+                continue
+            fix = state.get("jev_correction")
+            if isinstance(fix, dict):
+                out.append({"lead": state.get("lead_email"), "campaign": state.get("campaign_name"), **fix})
+        return sorted(out, key=lambda r: str(r.get("at") or ""), reverse=True)
+
     def _handle_unsub_action(self, kind: str, value: str | None, user: str) -> dict:
         """An old card's buttons (none are posted since 2026-10-09; value =
         the lead's address). Unsubscribe: the opt-out by `user`, the card
@@ -6990,6 +7105,8 @@ class Agent:
                 result = self._handle_referral_action(kind, value, user)
             elif kind in ("unsub", "unsub_no"):
                 result = self._handle_unsub_action(kind, value, user)
+            elif kind in ("kill", "not_real"):
+                result = self.kill_thread(value, user, not_real=kind == "not_real")
             else:
                 result = {"ok": True, "action": "ignored"}
         except StateConflict as e:
@@ -7001,7 +7118,7 @@ class Agent:
             crash_event = {"kind": "slack_action", "payload": payload}
             lead, label = self.crash_target(crash_event)
             self.crash_alert(lead, self.crash_reason(e, crash_event), lead_name=label)
-        if kind in ("send", "ref_approve", "ref_skip", "ref_level", "unsub", "unsub_no"):
+        if kind in ("send", "ref_approve", "ref_skip", "ref_level", "unsub", "unsub_no", "kill", "not_real"):
             self.refresh_digest()
         self.log(kind="action", action_kind=kind, target=value, user=user,
                  seconds=round(time.monotonic() - started, 2), **result)
@@ -7435,6 +7552,7 @@ class Agent:
 
 
 ACTION_KINDS = {SEND_ACTION_ID: "send", BOOK_ACTION_ID: "send", EDIT_ACTION_ID: "edit_open",
+                KILL_ACTION_ID: "kill", NOT_REAL_ACTION_ID: "not_real",
                 REF_APPROVE_ACTION_ID: "ref_approve",
                 REF_SKIP_ACTION_ID: "ref_skip", REF_LEVEL_ACTION_ID: "ref_level"}
 # The "Unsubscribe?" card (2026-10-09): Unsubscribe / Not an opt-out. No new
@@ -9589,6 +9707,26 @@ def selftest() -> list[str]:
                                            intent="question", auto_send_ok=False),
                                       text="Monday morning? Does it work with Yardi?")
         draftW4 = sW4.data.get(aW4.draft_key(rW4.get("draft_id") or "x")) or {}
+        # ---- Kill / Not a real reply (Luka 2026-10-27, Jennifer's chase, Erum's canned reply)
+        aK, fK, sK, rK = book_run(booking_out("new_time_no_tz", "2026-10-12T09:30"), text="Monday 9:30 works.")
+        kill_key = aK.thread_key("lukaeric@naironapp.com")
+        sK.data[kill_key]["parent_blocks"] = [
+            {"type": "section", "fields": [{"type": "mrkdwn", "text": "*Jev*\nmeeting_request (0.44)"}]},
+            {"type": "section", "text": {"type": "mrkdwn", "text": "*Erum:* When you like to tour this property."}}]
+        kill_updates_before = len(fK.slack("chat.update"))
+        clickK = aK.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                   "actions": [{"action_id": NOT_REAL_ACTION_ID, "value": rK.get("draft_id")}]})
+        stateK = sK.data.get(kill_key) or {}
+        draftK = sK.data.get(aK.draft_key(rK.get("draft_id") or "x")) or {}
+        sendK = aK.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                  "actions": [{"action_id": BOOK_ACTION_ID, "value": rK.get("draft_id")}]})
+        againK = aK.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                   "actions": [{"action_id": KILL_ACTION_ID, "value": rK.get("draft_id")}]})
+        fixesK = aK.jev_corrections()
+        aK2, fK2, sK2, rK2 = book_run(booking_out("new_time_no_tz", "2026-10-12T09:30"), text="Monday 9:30 works.")
+        dryK2 = aK2.kill_thread(None, "luka (cli)", email="LukaEric@naironapp.com", apply=False)
+        cliK2 = aK2.kill_thread(None, "luka (cli)", email="lukaeric@naironapp.com")
+        stateK2 = sK2.data.get(aK2.thread_key("lukaeric@naironapp.com")) or {}
 
         # ---- booking fixes (2026-10-09)
         def fix_run(out, text, *, cfg=None, existing=None, **extra):
@@ -10832,8 +10970,8 @@ def selftest() -> list[str]:
            failures)
     _check("buttons: Send (fastreply_send) + Edit (fastreply_edit, 2026-10-13) + Open in Smartlead (url)",
            draft_posts and [e.get("action_id") for e in draft_posts[0]["body"]["blocks"][-1]["elements"]]
-           == [SEND_ACTION_ID, EDIT_ACTION_ID, OPEN_ACTION_ID]
-           and draft_posts[0]["body"]["blocks"][-1]["elements"][2].get("url"), failures)
+           == [SEND_ACTION_ID, EDIT_ACTION_ID, KILL_ACTION_ID, NOT_REAL_ACTION_ID, OPEN_ACTION_ID]
+           and draft_posts[0]["body"]["blocks"][-1]["elements"][4].get("url"), failures)
     _check("nothing sent to Smartlead for a question", sends_after_r2 == 0, failures)
 
     print("follow-up reply in an existing thread")
@@ -11028,6 +11166,24 @@ def selftest() -> list[str]:
            rW4.get("decision") == "draft" and fW4.bookings == []
            and (draftW4.get("book") or {}).get("start") == "2026-10-12T12:30:00.000Z"
            and not (draftW4.get("book") or {}).get("override"), failures)
+    _check("Not a real reply: draft greyed (not deleted), killed, chase Stopped, Jev's read + their words kept",
+           clickK.get("action") == "not_real" and draftK.get("status") == "superseded" and not draftK.get("deleted")
+           and stateK.get("open_drafts") == [] and (stateK.get("killed") or {}).get("by") == "luka"
+           and stateK.get("chase_status") == chase_mod.STOPPED
+           and (stateK.get("jev_correction") or {}).get("jev") == "meeting_request (0.44)"
+           and (stateK.get("jev_correction") or {}).get("reply") == "When you like to tour this property."
+           and len(fK.slack("chat.update")) > kill_updates_before
+           and any("Not a real reply (by luka)" in c["body"]["text"] for c in fK.slack("chat.postMessage")),
+           failures)
+    _check("after a kill: Book it books and sends nothing, a second Kill is a no-op",
+           fK.bookings == [] and fK.sends() == [] and againK.get("action") == "noop", failures)
+    _check("jev-corrections lists the Not a real reply",
+           len(fixesK) == 1 and fixesK[0].get("lead") == "lukaeric@naironapp.com"
+           and fixesK[0].get("corrected") == "auto_response", failures)
+    _check("reply_agent kill --lead: dry changes nothing; applied kills (no Jev correction)",
+           dryK2.get("action") == "killed" and dryK2.get("apply") is False
+           and cliK2.get("action") == "killed" and stateK2.get("chase_status") == chase_mod.STOPPED
+           and "jev_correction" not in stateK2 and stateK2.get("open_drafts") == [], failures)
     _check("a new time, no zone: a draft with Book it (read as ET), nothing booked yet",
            rB8.get("decision") == "draft" and booked_before_B8 == 0 and BOOK_ACTION_ID in buttonsB8
            and (draftB8.get("book") or {}).get("start") == "2026-10-12T13:30:00.000Z", failures)
@@ -15071,6 +15227,13 @@ def main(argv: list[str] | None = None) -> int:
     fu = sub.add_parser("followups", help="draft due follow-ups now (dry unless --apply)")
     fu.add_argument("--env", choices=("dev", "prod"), required=True)
     fu.add_argument("--apply", action="store_true")
+    kl = sub.add_parser("kill", help="kill a thread: drafts greyed, chase stopped (dry unless --apply)")
+    kl.add_argument("--env", choices=("dev", "prod"), required=True)
+    kl.add_argument("--lead", required=True)
+    kl.add_argument("--not-real", action="store_true", help="also log Jev's read as wrong (auto-response)")
+    kl.add_argument("--apply", action="store_true")
+    jc = sub.add_parser("jev-corrections", help="every Not a real reply: Jev's read and their words")
+    jc.add_argument("--env", choices=("dev", "prod"), required=True)
     dg = sub.add_parser("digest", help="the morning digest of drafts waiting on Luka (dry unless --apply)")
     dg.add_argument("--env", choices=("dev", "prod"), required=True)
     dg.add_argument("--apply", action="store_true")
@@ -15098,6 +15261,17 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_followups(args)
     if args.cmd == "digest":
         return cmd_digest(args)
+    if args.cmd == "kill":
+        r = _invoke(_agent_function(args.env), {"kind": "kill", "lead": args.lead,
+                                                "not_real": bool(args.not_real), "apply": bool(args.apply)})
+        print(json.dumps(r, indent=1))
+        return 0 if r.get("ok") else 1
+    if args.cmd == "jev-corrections":
+        r = _invoke(_agent_function(args.env), {"kind": "jev_corrections"})
+        for c in r.get("corrections") or []:
+            print(f"{c.get('at')} {c.get('lead')} · Jev said {c.get('jev') or '?'} · {c.get('by')}\n"
+                  f"    {str(c.get('reply') or '').replace(chr(10), ' ')[:300]}")
+        return 0 if r.get("ok") else 1
     if args.cmd == "add-followup":
         return cmd_add_followup(args)
     if args.cmd == "backfill-categories":

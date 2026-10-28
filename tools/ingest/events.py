@@ -1157,7 +1157,7 @@ def _reply_sentiment(payload: dict, interest: str | None = None) -> str | None:
 # human: no classifier installed, no answer, no reply text, a low-confidence
 # answer. Fail open — a missed reply costs more than one extra ping.
 AUTO_REPLY_CATEGORIES = frozenset({"out of office", "sender originated bounce"})
-AUTO_REPLY_TYPES = frozenset({"out_of_office", "left_company", "bounce_or_block"})
+AUTO_REPLY_TYPES = frozenset({"out_of_office", "left_company", "bounce_or_block", "auto_response"})
 # A spam filter's challenge ("verify you are human", sender verification)
 # is a machine, not the person (J Ryan Harvey, 2026-10-15: a Sendio "Sender
 # Address Verification" notice 2 s after our bump sat 4 days as a pending

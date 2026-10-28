@@ -138,6 +138,7 @@ Rules
 - Do what the CHASE TOUCH section of the user message says this touch brings, exactly; code chose it.
 - The only link you may write is the one the CHASE TOUCH section gives, exactly as given. No link when it gives none.
 - Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link.
+- Never open with a made-up question about their job or a hypothetical to "engage" them ("when you get sent in to fix a struggling property, what's the first thing you look at?"). Say plainly, in Luka's own words, why you're writing again (Luka, 2026-10-27: "i hate the fake question in the beginning. need to be more authentic"). The only question is the ask.
 - Never mention AI drafting or that you are an assistant.
 
 reply_text: your lines only, plain text, line breaks as newlines.
@@ -551,7 +552,10 @@ def touch_brief(touch: int | None, key: str | None, url: str, *, with_url: bool 
         return (f"touch 2: something new, {label}{link}" if url
                 else "touch 2: something new (no unused asset set: one new fact from the pack)") + times
     if touch == 3:
-        return "touch 3: one question" + times
+        # Luka 2026-10-27 (Clint's touch 3 opened "when you get sent in to fix a
+        # property that's struggling, what's the first thing you look at?"): "i
+        # hate the fake question in the beginning. need to be more authentic".
+        return "touch 3: one honest line on why you're writing again, no quiz question" + times
     return f"touch 4: the last email, ends \"{STOP_LINE}\""
 
 
