@@ -245,7 +245,7 @@ Inside Luka's "Claude creates the test rows in the sheet, flips them Live and ru
 
 ## 3. Canonical contracts
 
-This is engineering-spec.md §2, copied, with every revision-5 clarification from prd-full.md applied inline. Lines starting **Rev 5** are the patches, each with its feature or A-number. §3.14 adds the interfaces prd-full.md freezes outside spec §2. Build against this section.
+This is engineering-spec.md §2, copied, with every revision-5 clarification from prd-full.md applied inline. Lines starting **Rev 5** are the patches, each with its feature or A-number. **Rev 6** lines are Luka's 2026-10-28 rulings (says_ai downgraded to a warning; magnet ids accept an optional leading M/m, dropped on input). §3.14 adds the interfaces prd-full.md freezes outside spec §2. Build against this section.
 
 ### 3.1 Single-source names (spec §2.1)
 
@@ -613,6 +613,7 @@ A family whose category fact is absent is "unknown". Pairs needing it are not of
 Findings:
 - `em_dash`
 - `says_ai`: whole-word ai, a.i. or "artificial intelligence" in subject plus assembled email. 'said', 'aim', 'email' and 'Thai' never match.
+  - **Rev 6 (2026-10-28, Luka):** counts only ai/a.i./artificial intelligence the writer added beyond the sheet text (`_count(_SAYS_AI, final) > _count(_SAYS_AI, sheet)`, `tools/research/email1.py`); Luka's own sheet copy saying "ai" (e.g. a magnet's name) is never this finding.
 - `full_company_name`: checked after `reply_text.fix_company_names`, which also flags `email1:company_shortened`.
 - `unfilled_variable`: any `{{x}}` other than first_name/firstName.
 - `subject`: empty, or names the listing.
