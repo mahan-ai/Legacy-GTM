@@ -1,8 +1,11 @@
 """
 Tests for the sales email 1 verifier stage (email1_verify.py, WV-2; PRD
-F11.5 to F11.8, F11.10). Builds on test_email1's fixtures and harness: the
-final plan, the facts, the writer response, a builder-made config, a fake
-Attio. Plus fixtures/email1/responses/verify1-01.json.
+F11.5 to F11.8, F11.10), near-verbatim since Luka's 2026-10-28 ruling: the
+verifier sees each person's Example, Copy, final texts and changes, rejects
+any change whose reason is not true, and may itself only fix grammar or
+logic. Builds on test_email1's fixtures and harness: the final plan, the
+facts, the writer response (Luka's H91 x M92 email among them), a
+builder-made config, a fake Attio. Plus fixtures/email1/responses/verify1-01.json.
 
     python3 -m tools.research.test_email1_verify
 
@@ -20,12 +23,14 @@ from contextlib import redirect_stdout
 
 from . import email1, email1_verify
 from .reasons import FLAGS, REASONS
-from .test_email1 import (BATCH, FIX, PLAN, TODAY, WRITTEN, FakeAttio, config, fixture_rows, no_network,
-                          prep, stage_of, stops)
+from .test_email1 import (BATCH, FIX, GRAMMAR, H90_EXAMPLE, H91_EXAMPLE, LOGIC, LUKA_M92, M91_COPY, PLAN, TODAY,
+                          WRITTEN, FakeAttio, config, fixture_rows, no_network, prep, stage_of, stops,
+                          write_resp)
 
 FAILURES: list[str] = []
 VERIFY_FIX = os.path.join(FIX, 'responses', 'verify1-01.json')
 WRITER_FIX = os.path.join(FIX, 'responses', 'email1-01.json')
+ATRIUM_M91 = M91_COPY.replace('{{company}}', 'Atrium')
 
 
 def check(label: str, got, want) -> None:
@@ -33,10 +38,11 @@ def check(label: str, got, want) -> None:
         FAILURES.append(f'{label}: got {got!r}, want {want!r}')
 
 
-def written_run(tmp: str, **kw):
-    """prepare + the fixture writer response + verify-prepare."""
+def written_run(tmp: str, rows: list | None = None, **kw):
+    """prepare + the writer response (the fixture by default) + verify-prepare."""
     res = prep(tmp, **kw)
-    email1.ingest(res['run'], [WRITER_FIX], root=tmp)
+    path = WRITER_FIX if rows is None else write_resp(tmp, rows)
+    email1.ingest(res['run'], [path], root=tmp)
     vp = email1_verify.verify_prepare(res['run'], root=tmp)
     return res['run'], vp
 
@@ -44,6 +50,10 @@ def written_run(tmp: str, **kw):
 def verify_rows() -> list:
     with open(VERIFY_FIX) as f:
         return json.load(f)['people']
+
+
+def row_of(rows: list, rid: str) -> dict:
+    return next(r for r in rows if r['record_id'] == rid)
 
 
 def write_verify(tmp: str, people: list, n: int = 1, name: str | None = None) -> str:
@@ -57,6 +67,10 @@ def flags_of(report: dict) -> list[tuple[str, str]]:
     return [(f['id'], f['reason']) for f in stage_of(report, 'verify1')['flags']]
 
 
+def details(report: dict) -> dict:
+    return {s['id']: (s['reason'], s['detail']) for s in stage_of(report, 'verify1')['stopped']}
+
+
 def test_verify_prompt() -> None:
     with tempfile.TemporaryDirectory() as tmp, no_network():
         run, vp = written_run(tmp)
@@ -68,33 +82,42 @@ def test_verify_prompt() -> None:
         check('VP skills line', ('.claude/skills/human-copy/SKILL.md' in first, '~/.claude' in text), (True, False))
         check('VP header', f'# Sales email 1 · verifier · prompt 1 of 1 · run {run.run_id}' in text, True)
         for needle in ('You are the last reader before Luka', 'did not write these',
+                       "I don't want it to change much about the example unless there is a grammatical or "
+                       'logical reason to change it.', 'Reject every change whose reason is not true',
                        '6 of 19 past sales repliers took us for a renter', 'applying for the job',
-                       'Never pass while a required fix is still open', 'rewrite ONLY the hook line',
-                       'Always give your reasons, also on a pass'):
-            check(f'VP task says {needle!r}', needle in text, True)
-        check('VP schema has stage and prompt_n, no batch',
-              ('"stage": "verify1", "prompt_n": 1' in text, '"batch"' in text), (True, False))
+                       'no sample fact from the Example left in',
+                       'Never pass while a required fix is still open', 'add your own changes ONLY for grammar or '
+                       'logic (never a facts change of your own)', 'Always give your reasons, also on a pass'):
+            check(f'VP task says {needle[:40]!r}', needle in text, True)
+        check('VP schema has stage, prompt_n, the texts and changes, no batch',
+              ('"stage": "verify1", "prompt_n": 1' in text, '"hook_text": ""' in text, '"magnet_text": ""' in text,
+               '"changes": [{' in text, '"batch"' in text), (True, True, True, True, False))
         state = run.load()['people']
         p = state['p-atrium-l4']
-        check('VP the whole email as it will arrive',
-              f"> {p['hook_line']} {p['magnet_line']}" in text and f"> Subject: {p['subject_1']}" in text, True)
-        check('VP required fixes: none on a clean line', '- required fixes: none' in text, True)
+        b = text[text.index('### p-atrium-l4'):text.index('### p-atrium-l3')]
+        check('VP the Example and the Copy as typed', (email1.quote(H91_EXAMPLE) in b,
+                                                       email1.quote(p['magnet_copy']) in b), (True, True))
+        check("VP the writer's changes, one per line",
+              ('  - "That\'s why" -> "I help PM firms lower days on market. I would like to" · logic · '
+               'the hook gives no reason' in b, '"for your leasing your listings" -> "for leasing your listings" · '
+               'grammar' in b), (True, True))
+        check('VP the whole email as it will arrive, paragraphs kept',
+              email1.quote('Subject: leasing calls\n\nHi {{first_name}},\n\n' + H91_EXAMPLE + '\n\n' + LUKA_M92 +
+                           '\n\nBest,\nLuka') in b, True)
+        check('VP required fixes: none on a clean email', '- required fixes: none' in b, True)
+        check('VP no changes shown as none', "- the writer's changes: none (the sheet text as typed)" in text, True)
         check('VP count assertion', 'exactly 5 entries' in text, True)
         check('VP response path', f"Write the JSON to: {run.response_path('verify1', 1)}" in text, True)
 
     with tempfile.TemporaryDirectory() as tmp, no_network():
-        res = prep(tmp)
         rows = fixture_rows()
-        rows[0]['hook_line'] = 'I noticed an AI tool for 1420 Maple Ave.'
-        path = os.path.join(tmp, 'email1-01.json')
-        with open(path, 'w') as f:
-            json.dump({'prompt_n': 1, 'people': rows}, f)
-        email1.ingest(res['run'], [path], root=tmp)
-        vp = email1_verify.verify_prepare(res['run'], root=tmp)
+        row_of(rows, 'p-atrium-l3')['magnet_text'] = ATRIUM_M91.replace('I can call', 'I noticed you, so I can call')
+        row_of(rows, 'p-atrium-l3')['changes'] = [{'from': 'I can call', 'to': 'I noticed you, so I can call',
+                                                   'reason': 'logic', 'why': 'a bridge'}]
+        run, vp = written_run(tmp, rows)
         with open(vp['prompts'][0]) as f:
             text = f.read()
-        check('VP a writer finding is listed as a required fix',
-              '- required fixes:\n  - email1:says_ai:' in text or '  - email1:says_ai:' in text, True)
+        check('VP a writer finding is listed as a required fix', '  - email1:discovery_verb:' in text, True)
 
 
 def test_verdicts() -> None:
@@ -105,41 +128,66 @@ def test_verdicts() -> None:
         check('VI pass and fix verified', sorted(out['verified']),
               sorted(['p-atrium-l4', 'p-atrium-l3', 'p-blue-l2', 'p-hire-l3']))
         check('VI hold stops verify1:hold', stops(out['report'], 'verify1'), {'p-oak-l1': 'verify1:hold'})
-        check('VI a clean fix is flagged verify1:fixed',
+        check('VI the rejected change is flagged verify1:fixed',
               [r for r, c in flags_of(out['report']) if c == 'verify1:fixed'], ['p-atrium-l3'])
-        fixed = out['verified']['p-atrium-l3']['email_1']
-        check('VI the fix replaced the hook line',
-              fixed.startswith('Hi {{first_name}},\n\nI run a company that answers leasing calls, so this'), True)
-        check('VI balanced', out['report']['balanced'], True)
         state = run.load()['people']
+        check("VI the reject put Luka's words back, changes now empty",
+              (state['p-atrium-l3']['magnet_line'], state['p-atrium-l3']['changes']), (ATRIUM_M91, []))
+        check('VI the fixed email_1', out['verified']['p-atrium-l3']['email_1'],
+              'Hi {{first_name}},\n\n' + H90_EXAMPLE + '\n\n' + ATRIUM_M91 + '\n\nBest,\nLuka')
+        check("VI a pass keeps the writer's texts (Luka's H91 x M92 email)", out['verified']['p-atrium-l4']['email_1'],
+              'Hi {{first_name}},\n\n' + H91_EXAMPLE + '\n\n' + LUKA_M92 + '\n\nBest,\nLuka')
+        check('VI balanced', out['report']['balanced'], True)
         check('VI statuses', {r: state[r]['status'] for r in WRITTEN},
               {'p-atrium-l4': 'verified', 'p-atrium-l3': 'verified', 'p-blue-l2': 'verified',
                'p-oak-l1': 'stopped', 'p-hire-l3': 'verified'})
 
+        # the verifier's own grammar fix (a dash) is allowed; its own facts change is not
         run, _vp = written_run(tmp)
         rows = verify_rows()
-        rows[1]['hook_line'] = 'I run an AI company that answers leasing calls, so this is a cold email.'
-        rows[2] = {'record_id': 'p-blue-l2', 'verdict': 'fix', 'reasons': ['tighter'],
-                   'hook_line': 'I noticed you, and I answer leasing calls.'}
+        blue = row_of(rows, 'p-blue-l2')
+        blue.update(verdict='fix', reasons=['"Blue Hill\'s" reads fine; "a renter and" kept'],
+                    hook_text=H90_EXAMPLE.replace("I'll be honest, this", "I'll be honest: this"),
+                    magnet_text=M91_COPY.replace('{{company}}', 'Blue Hill'),
+                    changes=[{'from': "honest, this", 'to': 'honest: this', 'reason': 'grammar', 'why': 'a colon'}])
+        atrium = row_of(rows, 'p-atrium-l4')
+        atrium.update(verdict='fix', reasons=['the month is wrong'],
+                      hook_text=H91_EXAMPLE.replace('mid September', 'late September'), magnet_text=LUKA_M92,
+                      changes=[LOGIC, GRAMMAR, {'from': 'mid September', 'to': 'late September', 'reason': 'facts',
+                                                'why': 'listed 2026-09-20'}])
         out = email1_verify.verify_ingest(run, [write_verify(tmp, rows)], root=tmp)
-        detail = {s['id']: (s['reason'], s['detail']) for s in stage_of(out['report'], 'verify1')['stopped']}
-        check('VI a fix saying AI: verify1:fix_failed email1:says_ai', detail.get('p-atrium-l3'),
+        got = details(out['report'])
+        check('VI a verifier grammar fix of its own passes', 'p-blue-l2' in out['verified'], True)
+        check('VI a verifier facts change of its own: fix_not_allowed', got.get('p-atrium-l4', ('',))[0],
+              'verify1:fix_not_allowed')
+        check('VI fix_not_allowed names the change', 'the verifier may only fix grammar or logic' in
+              got.get('p-atrium-l4', ('', ''))[1], True)
+
+        # a fix that changes a word it never lists, or adds "ai": fix_failed with the codes
+        run, _vp = written_run(tmp)
+        rows = verify_rows()
+        row_of(rows, 'p-atrium-l3').update(magnet_text=ATRIUM_M91.replace('renter', 'tenant'))
+        row_of(rows, 'p-blue-l2').update(verdict='fix', reasons=['x'], hook_text=H90_EXAMPLE,
+                                         magnet_text=M91_COPY.replace('{{company}}', 'Blue Hill').replace(
+                                             'as a renter', 'as an AI renter'),
+                                         changes=[{'from': 'as a renter', 'to': 'as an AI renter',
+                                                   'reason': 'logic', 'why': 'x'}])
+        out = email1_verify.verify_ingest(run, [write_verify(tmp, rows)], root=tmp)
+        got = details(out['report'])
+        check('VI an unlisted word in a fix: fix_failed email1:change_unlisted', got.get('p-atrium-l3'),
+              ('verify1:fix_failed', 'email1:change_unlisted'))
+        check('VI a fix adding "ai": fix_failed email1:says_ai', got.get('p-blue-l2'),
               ('verify1:fix_failed', 'email1:says_ai'))
-        check('VI a fix with a discovery verb fails too', detail.get('p-blue-l2'),
-              ('verify1:fix_failed', 'email1:discovery_verb'))
 
     with tempfile.TemporaryDirectory() as tmp, no_network():
-        res = prep(tmp)
         rows = fixture_rows()
-        rows[0]['hook_line'] = 'I noticed 1420 Maple Ave has been up 36 days, and I answer leasing calls.'
-        path = os.path.join(tmp, 'email1-01.json')
-        with open(path, 'w') as f:
-            json.dump({'prompt_n': 1, 'people': rows}, f)
-        email1.ingest(res['run'], [path], root=tmp)
-        email1_verify.verify_prepare(res['run'], root=tmp)
-        out = email1_verify.verify_ingest(res['run'], [VERIFY_FIX], root=tmp)
-        detail = {s['id']: (s['reason'], s['detail']) for s in stage_of(out['report'], 'verify1')['stopped']}
-        check('VI a pass with an open required fix is fix_failed', detail.get('p-atrium-l4'),
+        row_of(rows, 'p-atrium-l4')['hook_text'] = 'I noticed your townhome at Willow Creek has been up since mid ' \
+                                                   'September.'
+        row_of(rows, 'p-atrium-l4')['changes'] = [LOGIC, GRAMMAR, {'from': 'Your', 'to': 'I noticed your',
+                                                                   'reason': 'logic', 'why': 'x'}]
+        run, _vp = written_run(tmp, rows)
+        out = email1_verify.verify_ingest(run, [VERIFY_FIX], root=tmp)
+        check('VI a pass with an open required fix is fix_failed', details(out['report']).get('p-atrium-l4'),
               ('verify1:fix_failed', 'email1:discovery_verb'))
         check('VI fix_failed balanced', out['report']['balanced'], True)
         check('VI every verify1 stop is registered',
@@ -165,13 +213,15 @@ def test_shapes() -> None:
         run, _vp = written_run(tmp)
         rows = verify_rows()
         rows[0]['verdict'] = 'maybe'
-        rows[1]['hook_line'] = ''
+        rows[1]['magnet_text'] = ''
         rows[2]['record_id'] = 'p-nobody'
+        rows[4].update(verdict='fix', hook_text=H90_EXAMPLE, magnet_text='x', changes='none')
         out = email1_verify.verify_ingest(run, [write_verify(tmp, rows)], root=tmp)
         got = stops(out['report'], 'verify1')
         check('VI bad verdict: bad_shape', got.get('p-atrium-l4'), 'verify1:bad_shape')
-        check('VI a fix with no line: bad_shape', got.get('p-atrium-l3'), 'verify1:bad_shape')
+        check('VI a fix with no magnet text: bad_shape', got.get('p-atrium-l3'), 'verify1:bad_shape')
         check('VI a person missing: no_response', got.get('p-blue-l2'), 'verify1:no_response')
+        check('VI a fix whose changes is not a list: bad_shape', got.get('p-hire-l3'), 'verify1:bad_shape')
 
         run, _vp = written_run(tmp)
         out = email1_verify.verify_ingest(run, [], root=tmp)
@@ -186,8 +236,9 @@ def test_shapes() -> None:
 
 
 def test_verified_file() -> None:
-    """§3.8 keys exactly, the magnet line verbatim, {{first_name}} kept,
-    top-level batch (F11.10), the run balances (F11.7)."""
+    """§3.8 keys exactly, email_1 = the config frame with the final hook and
+    magnet texts (paragraphs kept), {{first_name}} kept, top-level batch
+    (F11.10), the run balances (F11.7)."""
     with tempfile.TemporaryDirectory() as tmp, no_network():
         run, _vp = written_run(tmp)
         out = email1_verify.verify_ingest(run, [VERIFY_FIX], root=tmp)
@@ -202,13 +253,14 @@ def test_verified_file() -> None:
             s = state['people'][rid]
             check(f'VF {rid} keys exactly', sorted(row), sorted(email1_verify.VERIFIED_KEYS))
             check(f'VF {rid} no batch on the row', 'batch' in row, False)
-            check(f'VF {rid} magnet line once, verbatim', row['email_1'].count(s['magnet_line']), 1)
-            check(f'VF {rid} greeting keeps {{{{first_name}}}}', row['email_1'].startswith('Hi {{first_name}},\n\n'),
-                  True)
-            check(f'VF {rid} frame', row['email_1'].endswith(s['magnet_line'] + '\n\nBest,\nLuka'), True)
+            check(f'VF {rid} email_1 = frame with the final texts', row['email_1'],
+                  'Hi {{first_name}},\n\n' + s['hook_line'] + '\n\n' + s['magnet_line'] + '\n\nBest,\nLuka')
+            check(f'VF {rid} the magnet text once', row['email_1'].count(s['magnet_line']), 1)
             check(f'VF {rid} subject is the hook subject', row['subject_1'], s['subject_1'])
-            check(f'VF {rid} no ai, no dashes', bool(re.search(r'(?i)\bai\b|[—–]',
-                                                                row['subject_1'] + row['email_1'])), False)
+            check(f'VF {rid} no dashes', bool(re.search(r'[—–]', row['subject_1'] + row['email_1'])), False)
+            check(f'VF {rid} no "ai" beyond the sheet text',
+                  len(re.findall(r'(?i)\bai\b', row['email_1'])),
+                  len(re.findall(r'(?i)\bai\b', s['magnet_copy'] + s['hook_example'])))
             check(f'VF {rid} one-line note', '\n' in row['verifier_note'], False)
         check('VF note: verdict then reasons', doc['people']['p-blue-l2']['verifier_note'],
               'pass: plain and honest; reads as one email with the offer')
@@ -217,21 +269,22 @@ def test_verified_file() -> None:
               (counts['arrived'], counts['verified'] + counts['stopped'], counts['balanced']), (12, 12, True))
         check('F11.7 report balanced', out['report']['balanced'], True)
 
-        res = prep(tmp, batch='loop-empty')
         rows = fixture_rows()
         for r in rows:
             r['hold'] = 'left the firm'
-        path = os.path.join(tmp, 'email1-01.json')
-        with open(path, 'w') as f:
-            json.dump({'prompt_n': 1, 'people': rows}, f)
-        email1.ingest(res['run'], [path], root=tmp)
-        vp = email1_verify.verify_prepare(res['run'], root=tmp)
+        run, vp = written_run(tmp, rows, batch='loop-empty')
         check('VF nobody written: 0 verify prompts', vp['prompts'], [])
-        out = email1_verify.verify_ingest(res['run'], [], root=tmp)
+        out = email1_verify.verify_ingest(run, [], root=tmp)
         with open(out['verified_path']) as f:
             doc = json.load(f)
         check('VF an empty run writes people {}', (doc['people'], doc['batch']), ({}, 'loop-empty'))
         check('VF empty run balanced', out['report']['balanced'], True)
+
+        run, _vp = written_run(tmp, config_path=config(tmp, name='old.yaml',
+                                                       frame='Hi {{first_name}},\n\n{{hook}} {{magnet}}\n\nBest,\nLuka'))
+        out = email1_verify.verify_ingest(run, [VERIFY_FIX], root=tmp)
+        check('VF the frame is the config\'s (one-paragraph frame here)', out['verified']['p-atrium-l4']['email_1'],
+              'Hi {{first_name}},\n\n' + H91_EXAMPLE + ' ' + LUKA_M92 + '\n\nBest,\nLuka')
 
 
 def test_note() -> None:
@@ -241,13 +294,12 @@ def test_note() -> None:
     check('F11.8 joined with "; "', note.startswith('fix: first reason; second reason on two lines; xxx'), True)
     check('F11.8 at most 200 characters', len(note) <= 200, True)
     check('F11.8 a pass with no reasons is the verdict', email1_verify.verifier_note('pass', []), 'pass')
-    check('verify1 flags registered', {'verify1:fixed', 'email1:long_email'} <= FLAGS['verify1'], True)
+    check('verify1 flags registered', {'verify1:fixed', 'email1:company_shortened'} <= FLAGS['verify1'], True)
     # The PRD check's shape: 3 reasons, one holding a newline, through verify-ingest.
     with tempfile.TemporaryDirectory() as tmp, no_network():
         run, _vp = written_run(tmp)
         rows = verify_rows()
-        blue = next(r for r in rows if r['record_id'] == 'p-blue-l2')
-        blue['reasons'] = ['plain and honest', 'reads as one email\nwith the offer', 'y' * 300]
+        row_of(rows, 'p-blue-l2')['reasons'] = ['plain and honest', 'reads as one email\nwith the offer', 'y' * 300]
         out = email1_verify.verify_ingest(run, [write_verify(tmp, rows)], root=tmp)
         with open(out['verified_path']) as f:
             note = json.load(f)['people']['p-blue-l2']['verifier_note']
