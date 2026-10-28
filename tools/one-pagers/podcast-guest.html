@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ground Truth · Guest one-pager</title>
+<!-- Ground Truth guest one-pager, sent to people who reply yes to a podcast invite. A4 (794 x 1122 CSS px), one page.
+     Build: tools/one-pagers/build.sh podcast-guest a b c  (one PDF per About variant; see CLAUDE.md).
+     Top: dark stage (img/stage-podcast-guest.png, drawn by hero.html from the meta below), title, one line,
+     then one panel: hosts (photo, name, title) and About us. Bottom: the three steps, the three deliverables, the next step.
+     Positioning (Luka, 2026-10-28): Luka and Mahan as property management operators with a tech and AI background;
+     the page never says what Nairon sells. -->
+<meta name="stage" content="w=794&amp;h=566&amp;cx=1000&amp;top=120&amp;d=1100&amp;sw=90%25%2080%25&amp;sx=95%25&amp;sy=55%25">
+<style>
+  @font-face { font-family: Geist; font-weight: 400; src: url(img/geist-sans-latin-400-normal.woff2); }
+  @font-face { font-family: Geist; font-weight: 500; src: url(img/geist-sans-latin-500-normal.woff2); }
+  @font-face { font-family: Geist; font-weight: 600; src: url(img/geist-sans-latin-600-normal.woff2); }
+  @page { size: A4; margin: 0; }
+  :root {
+    --paper: #fbfaf6; --ink: #14171f; --lapis: #0f6bd4; --lapis-300: #4a9cff; --ice: #9ccbff; --wash: #e9f1fc;
+    --dark: #0a1322; --stage-h: 566px; --side: 56px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 794px; height: 1122px; }
+  body { font-family: Geist, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .page { width: 794px; height: 1122px; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* ---- Stage ---- */
+  .stage { position: relative; height: var(--stage-h); flex: none; color: #fff; padding: 46px var(--side) 0;
+    background: #07080C url(img/stage-podcast-guest.png) center / 794px var(--stage-h) no-repeat; }
+  .logo { position: relative; width: 92px; aspect-ratio: 952 / 229; }
+  .logo i { position: absolute; inset: 0; background: #fff; -webkit-mask: url(img/nairon-logo.png) center / 100% 100% no-repeat; }
+  .logo b { position: absolute; left: 94.96%; top: 76.42%; width: 4.94%; height: 21.4%; background: var(--lapis-300); }
+  h1 { margin-top: 62px; font-size: 80px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.94; color: #fff; }
+  .sub { margin-top: 24px; font-size: 22px; font-weight: 500; line-height: 1.38; letter-spacing: -0.022em; color: #fff; }
+
+  .panel { position: absolute; left: var(--side); right: var(--side); bottom: 34px; padding: 18px 24px 20px;
+    border-radius: 18px; background: rgb(8 12 24 / 0.7); border: 1px solid rgb(255 255 255 / 0.13); }
+  .hosts { display: grid; grid-template-columns: 1fr 1fr; }
+  .host { display: flex; align-items: center; gap: 14px; }
+  .host + .host { border-left: 1px solid rgb(255 255 255 / 0.12); padding-left: 24px; }
+  .host img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 22%;
+    border: 1.5px solid rgb(255 255 255 / 0.22); flex: none; }
+  .host .name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+  .host .role { font-size: 12px; font-weight: 500; color: var(--ice); margin-top: 3px; }
+  .about { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .about .h { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+  .about p { font-size: 13px; line-height: 1.6; letter-spacing: -0.005em; }
+
+  /* ---- Paper ---- */
+  .paper { flex: 1; display: flex; flex-direction: column; padding: 50px var(--side) 0; }
+  h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .sec { margin-top: 48px; }
+
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step .n { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .step .n::before { content: attr(data-n); display: flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--lapis); color: #fff; font-size: 12px; font-weight: 600; flex: none; }
+  .step .n::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgb(15 107 212 / 0.4), rgb(15 107 212 / 0)); }
+  .ico { width: 34px; height: 34px; border-radius: 10px; background: var(--wash); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: var(--lapis); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 5px; }
+  .row3 p { font-size: 12.5px; line-height: 1.55; }
+
+  .cta { margin: auto calc(-1 * var(--side)) 0; padding: 26px var(--side); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: radial-gradient(55% 160% at 100% 40%, rgb(15 107 212 / 0.55), rgb(15 107 212 / 0) 70%), var(--dark); }
+  .cta .t { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+  .cta .s { font-size: 12.5px; margin-top: 5px; }
+  .pill { flex: none; display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 6px 6px 6px 18px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .pill .disc { width: 30px; height: 30px; border-radius: 50%; background: var(--lapis); display: flex; align-items: center; justify-content: center; }
+  .pill svg { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="stage">
+    <div class="logo"><i></i><b></b></div>
+    <h1>Ground Truth</h1>
+    <p class="sub">A podcast on AI and property management<br>with the leading voices in the space.</p>
+
+    <div class="panel">
+    <div class="hosts">
+      <div class="host">
+        <img src="img/luka-eric.webp" alt="Luka Erić">
+        <div><div class="name">Luka Erić</div><div class="role">Host · Founder &amp; CEO, Nairon</div></div>
+      </div>
+      <div class="host">
+        <img src="img/mahan-javaheri.webp" alt="Mahan Javaheri">
+        <div><div class="name">Mahan Javaheri</div><div class="role">Producer · Founder &amp; CMO, Nairon</div></div>
+      </div>
+    </div>
+    <!-- About variants, picked with ?v= (a when absent). a: we, family portfolio. b: we, no family. c: third person. -->
+    <div class="about" data-v="a">
+      <div class="h">About us</div>
+      <p>We&rsquo;re property management operators with over 7&nbsp;years of experience in tech and AI. We started by managing our family&rsquo;s portfolio and are now expanding. On Ground Truth, we learn from experienced operators and share what we know about AI.</p>
+    </div>
+    <div class="about" data-v="b">
+      <div class="h">About us</div>
+      <p>We&rsquo;re new property management operators with over 7&nbsp;years of experience in tech and AI. We started with our own portfolio and are now growing. Ground Truth is where we learn from the operators who know the industry best and share what we&rsquo;ve learned about AI.</p>
+    </div>
+    <div class="about" data-v="c">
+      <div class="h">About the hosts</div>
+      <p>Luka and Mahan are property management operators with over 7&nbsp;years of experience in tech and AI. They started by managing a family portfolio and are now expanding. On Ground Truth, they learn from experienced operators and share what they know about AI.</p>
+    </div>
+    </div>
+  </header>
+
+  <main class="paper">
+    <h2>How it works</h2>
+    <div class="row3">
+      <div class="step"><div class="n" data-n="1"></div><h3>Introductory call</h3><p>20 minutes with us to get to know each other better.</p></div>
+      <div class="step"><div class="n" data-n="2"></div><h3>Preparation</h3><p>We research you and your company before the recording.</p></div>
+      <div class="step"><div class="n" data-n="3"></div><h3>Recording</h3><p>A dedicated hour on video with Luka and Mahan.</p></div>
+    </div>
+
+    <h2 class="sec">What you receive</h2>
+    <div class="row3">
+      <div>
+        <div class="ico"><svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="9.5" height="8" rx="2"/><path d="M11 7l3.5-2v6L11 9"/></svg></div>
+        <h3>The full raw recording</h3><p>The complete conversation in video and audio, yours to keep.</p>
+      </div>
+      <div>
+        <div class="ico"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7.2 6.2v3.6L10 8z"/></svg></div>
+        <h3>3 to 5 short-form clips</h3><p>Edited and captioned for LinkedIn, Instagram and YouTube Shorts.</p>
+      </div>
+      <div>
+        <div class="ico"><svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></div>
+        <h3>Published and promoted</h3><p>Released on YouTube and naironai.com, and shared on LinkedIn with you tagged.</p>
+      </div>
+    </div>
+
+    <section class="cta">
+      <div>
+        <div class="t">Next step: a 20-minute introductory call</div>
+        <div class="s">Pick a time that works for you, or reply to the email.</div>
+      </div>
+      <a class="pill" href="https://cal.com/luka-eric-vuqogn/podcast-guest-call">Book a call<span class="disc"><svg viewBox="0 0 12 12"><path d="M2.5 6h7M6.5 3l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </section>
+  </main>
+
+</div>
+<script>
+  // Keep only the About block that ?v= names (a when absent).
+  const v = new URLSearchParams(location.search).get('v') || 'a';
+  document.querySelectorAll('.about[data-v]').forEach((el) => el.dataset.v === v || el.remove());
+</script>
+</body>
+</html>

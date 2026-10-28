@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- The one-pager's header art: dark ground + the site's sphere as a planet rising from the lower
+     right (statics layout C, scaled to an 816 x H band). No words here; the PDF draws those as text. -->
+<style>
+  html, body { margin: 0; width: var(--w); height: var(--h); overflow: hidden; background: #07080C; }
+  .band { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+  .scrim { position: absolute; inset: 0; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.14; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 360px 360px; }
+</style>
+</head>
+<body>
+<div class="band" id="band"></div>
+<script src="sphere.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const H = +(q.get('h') || 300), cx = +(q.get('cx') || 800), y0 = +(q.get('top') || 120), d = +(q.get('d') || 1500);
+document.documentElement.style.setProperty('--h', H + 'px');
+document.documentElement.style.setProperty('--w', (+(q.get('w') || 816)) + 'px');
+const k = d / 3000;  // the statics planet is tuned at d = 3000; scale its rim light and dimming
+const px = (n) => Math.round(n * k);
+const planet = `
+  <div style="position:absolute;left:${cx - d / 2 - px(120)}px;top:${y0 - px(120)}px;width:${d + 2 * px(120)}px;height:${d + 2 * px(120)}px;border-radius:50%;background:radial-gradient(closest-side, rgb(74 156 255 / 0.55) ${Math.round(d / (d + 2 * px(120)) * 100) - 2}%, rgb(19 120 230 / 0.18) ${Math.round(d / (d + 2 * px(120)) * 100) + 1}%, transparent 100%);filter:blur(${px(20)}px)"></div>
+  <div style="position:absolute;left:${cx - d / 2}px;top:${y0}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden">
+    <canvas data-sphere width="${Math.min(d * 2, 2400)}" height="${Math.min(d * 2, 2400)}" style="width:100%;height:100%;filter:saturate(1.35) contrast(1.08)"></canvas>
+    <div style="position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 ${px(14)}px ${px(30)}px -${px(6)}px rgb(220 236 255 / 0.85), inset 0 ${px(60)}px ${px(120)}px -${px(40)}px rgb(160 205 255 / 0.5)"></div>
+    <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side, rgb(7 8 12 / 0.5) calc(100% - ${px(420)}px), rgb(7 8 12 / 0) calc(100% - ${px(120)}px))"></div>
+  </div>`;
+const band = document.getElementById('band');
+band.innerHTML = `<div class="scrim" style="background:radial-gradient(${q.get('sw') || '120% 140%'} at ${q.get('sx') || '85%'} ${q.get('sy') || '100%'}, #10203F 0%, #0A0F1C 45%, #07080C 80%)"></div>${planet}<div class="grain"></div>`;
+band.querySelectorAll('canvas[data-sphere]').forEach((c) => drawSphere(c, { clean: false, t: 11.5 }));
+</script>
+</body>
+</html>
