@@ -51,6 +51,25 @@ same read pre-flight judges. Dispatch's gate is `push_hold`, which renders
 the same way from the judged campaign's `steps`. The send never uses the
 review text.
 
+The cap (Luka 2026-10-28: "moving forward maximum of 10 drafts. no need
+for more"): one render run writes at most `MAX_DRAFTS` (10) NEW drafts,
+`--max-drafts N` to change it, `--max-drafts 0` (explicit only) for no cap.
+A new draft is a row this run puts in Luka's Attio review as a fresh
+personalised email at `hook_status = draft`: a per-lead or research pick
+whose outcome is `rendered` or `reset_to_draft` (send_vars, review_email
+and draft written), and a hook-only pick's FIRST render (no review_email
+stored) at draft. The first N, round-robin across levels L4, L3, L2, L1,
+then across campaigns / hook x magnet pairs, then the plan's order, are
+written; the rest stop `review:over_cap` with no Attio write. It is a
+final gate on new drafts only: unchanged, approval_kept, luka_edit_kept,
+a hook-only re-render (no text gate at dispatch, so it is never held
+stale) and the 2026-10-06 first-render reset of an old hook approval are
+written exactly as before, never counted, never held. Per run only, no
+state across runs: a test round renders each batch once, and rounds are
+sized by `context/process/workflows/batch/pick.py --accounts 4`; a re-run
+of the same batch can write up to N more (this run's earlier drafts come
+back `unchanged` and are not counted).
+
 One ledger stage, `review` (`reasons.REVIEW_REASONS`). Every run writes
 `tools/ingest/runs/<date>-<label>.json`, renders included (each with its
 `outcome`), in a `finally` block: a render that crashes after some Attio
@@ -61,6 +80,7 @@ that batch (F23.11). Dry by default. With `--vars` the default label is
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import os
 import re
@@ -71,11 +91,18 @@ from . import dispatch, preflight, sales_send
 from . import provider as sending_provider
 from .attio import Attio, AttioError
 from .ledger import Ledger, LedgerError
+from .outreach_copy import LEVELS
 from .reasons import REVIEW_FLAGS, REVIEW_REASONS
 from .reply_text import short_company_name
 from .report import now_iso, write_report
 
 PEOPLE = "people"
+
+# Luka 2026-10-28: "moving forward maximum of 10 drafts. no need for more."
+# The most NEW drafts one render run writes (`--max-drafts`; 0 = no cap).
+MAX_DRAFTS = 10
+# The outcomes that write a fresh review_email at hook_status draft.
+NEW_DRAFT_OUTCOMES = ("rendered", "reset_to_draft")
 
 # `{{name}}` with nothing else inside, the only shape a lead variable takes.
 # Spintax and platform tokens (`{{RANDOM | a | b}}`) never match and are left
@@ -205,6 +232,33 @@ def luka_edited(review_email, send_vars: dict) -> bool:
             or _norm(parsed[1]) != _norm(send_vars.get("email_1")))
 
 
+def draft_level(campaign_name) -> str:
+    """The level token (`outreach_copy.LEVELS`) in a `/`-separated campaign
+    name, wherever it sits (`sales/Leasing/L4/...`, `podcast/L4/...`); ''
+    when the name has none."""
+    for part in str(campaign_name or "").split("/"):
+        if part.strip() in LEVELS:
+            return part.strip()
+    return ""
+
+
+def _round_robin(queues: list[list[int]]) -> list[int]:
+    return [i for tier in itertools.zip_longest(*queues) for i in tier if i is not None]
+
+
+def cap_order(keys: list[tuple]) -> list[int]:
+    """The order the cap writes new drafts in. `keys[i]` is (level, group)
+    of the i-th new draft in plan order; returns every index once:
+    round-robin across levels L4, L3, L2, L1 (then any other level, first
+    seen first), inside a level round-robin across its groups (campaign,
+    hook x magnet pair; first seen first), inside a group the plan's order."""
+    by_level: dict = {}
+    for i, (level, group) in enumerate(keys):
+        by_level.setdefault(level, {}).setdefault(group, []).append(i)
+    levels = [lv for lv in LEVELS if lv in by_level] + [lv for lv in by_level if lv not in LEVELS]
+    return _round_robin([_round_robin(list(by_level[lv].values())) for lv in levels])
+
+
 def load_email_vars(paths) -> tuple[dict, str | None]:
     """({record_id: verified row}, batch) from the `--vars` file(s)
     (`tools/research/runs/<run>-email1-verified.json`). The batch is the
@@ -226,7 +280,7 @@ def load_email_vars(paths) -> tuple[dict, str | None]:
 
 def render(routing: dict, attio, provider, ledger, *, now: datetime | None = None,
            email_vars: dict | None = None, batch: str | None = None,
-           renders: list | None = None) -> dict:
+           renders: list | None = None, max_drafts: int | None = MAX_DRAFTS) -> dict:
     """Stage `review`: one row per person in `routing["person_campaign"]`,
     in that map's order. A pass is a person whose render Attio holds after
     this run (or would, dry). Every other row stops with a code from
@@ -235,7 +289,15 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
     fields must change, a no-op in a dry run. `now` judges expiry (default:
     the clock). `email_vars` ({record_id: verified row}) and `batch` feed
     the per-lead branch; `renders`, when given, is filled as the run goes
-    (the caller's report keeps what was written before a crash)."""
+    (the caller's report keeps what was written before a crash).
+    `max_drafts` caps this run's NEW drafts (module docstring; None is the
+    default 10, 0 is no cap): they are held as the loop classifies them,
+    then the final gate after the loop writes the first N in `cap_order`
+    and stops the rest `review:over_cap`. Every other row is written in the
+    loop exactly as before the cap existed."""
+    cap = MAX_DRAFTS if max_drafts is None else int(max_drafts)
+    if cap < 0:
+        raise ValueError(f"max_drafts must be 0 (no cap) or more, got {max_drafts}")
     now = now or datetime.now(timezone.utc)
     stage = ledger.stage("review")
     picks = dispatch.routing_person_campaigns(routing)
@@ -249,6 +311,7 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
     renders = renders if renders is not None else []
     counts = {"written": 0, "rendered": 0, "unchanged": 0, "approval_kept": 0,
               "reset_to_draft": 0, "luka_edit_kept": 0}
+    pending: list[dict] = []    # new drafts, plan order, for the cap's final gate
 
     def stop(rid: str, code: str, detail: str) -> None:
         stage.stop(rid, code, detail=detail)
@@ -324,6 +387,12 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             if row is None:
                 continue
             outcome, writes, flag = row["outcome"], row.pop("writes"), row.pop("flag")
+            if outcome in NEW_DRAFT_OUTCOMES:
+                # A new draft: written (or stopped review:over_cap) by the
+                # cap's final gate after this loop.
+                pending.append({"rid": rid, "writes": writes, "outcome": outcome,
+                                "flag": flag, "unfilled": [], "row": row})
+                continue
             if writes:
                 try:
                     attio.merge(PEOPLE, rid, writes)
@@ -400,6 +469,21 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             # dispatch would hold it push:missing_variable anyway (2026-10-06).
             stop(rid, "review:missing_variable", f"{rid} {', '.join(unfilled)}")
             continue
+        if (outcome in NEW_DRAFT_OUTCOMES if researched else
+                outcome == "rendered" and not stored_text and status_after == dispatch.DRAFT):
+            # A new draft: written (or stopped review:over_cap) by the cap's
+            # final gate after this loop. Hook-only counts only its FIRST
+            # render at draft: its dispatch gate is the bare hook_status (no
+            # text match), so a re-render is never held (Luka's view would go
+            # stale while the live hook sends), and the 2026-10-06 reset of
+            # an old approval (outcome reset_to_draft) is never held either.
+            pending.append({"rid": rid, "writes": writes, "outcome": outcome, "flag": flag,
+                            "unfilled": unfilled,
+                            "row": {"record_id": rid, "campaign_id": cid, "campaign_name": name,
+                                    "status_before": status_before, "status_after": status_after,
+                                    "send_vars": sv, "unfilled": unfilled, "text": text,
+                                    "outcome": outcome}})
+            continue
         if writes:
             try:
                 attio.merge(PEOPLE, rid, writes)
@@ -418,12 +502,42 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
                         "send_vars": sv, "unfilled": unfilled, "text": text,
                         "outcome": outcome})
 
+    # The cap's final gate (Luka 2026-10-28), new drafts only: the first
+    # `cap` in `cap_order` are written in plan order, the rest stop
+    # review:over_cap with nothing written. 0 = no cap.
+    order = cap_order([(draft_level(p["row"]["campaign_name"]),
+                        (p["row"]["campaign_id"], p["row"].get("hook_id"), p["row"].get("magnet_id")))
+                       for p in pending])
+    admitted = set(order[:cap] if cap else order)
+    drafts_written = 0
+    for i, p in enumerate(pending):
+        rid = p["rid"]
+        if i not in admitted:
+            stop(rid, "review:over_cap", f"{rid}: past the {cap}-draft cap of this run")
+            continue
+        try:
+            attio.merge(PEOPLE, rid, p["writes"])
+        except Exception as e:      # noqa: BLE001
+            stop(rid, "review:failed", f"{rid}: {e}"[:160])
+            continue
+        counts["written"] += 1
+        counts[p["outcome"]] += 1
+        drafts_written += 1
+        if p["flag"]:
+            stage.flag(rid, *p["flag"])
+        if p["unfilled"]:
+            stage.flag(rid, "review:unfilled_variable", f"{rid} {', '.join(p['unfilled'])}")
+        stage.pass_on(rid)
+        renders.append(p["row"])
+
     done_key = "would_write" if attio.dry_run else "written"
     return {"picks": len(picks), "rendered": len(renders), done_key: counts["written"],
             "unchanged": counts["unchanged"], "approval_kept": counts["approval_kept"],
             "reset_to_draft": counts["reset_to_draft"],
             "luka_edit_kept": counts["luka_edit_kept"], "batch": batch,
-            "by_reason": by_reason, "renders": renders}
+            "by_reason": by_reason, "renders": renders,
+            "max_drafts": cap, "drafts_written": drafts_written,
+            "drafts_held": len(pending) - len(admitted)}
 
 
 def per_lead_render(rid: str, cid: str, person: dict, company: dict | None, campaign,
@@ -496,7 +610,8 @@ def per_lead_render(rid: str, cid: str, person: dict, company: dict | None, camp
 
 
 def run(routing: dict, attio, provider, *, label: str, apply: bool,
-        email_vars: dict | None = None, batch: str | None = None) -> dict:
+        email_vars: dict | None = None, batch: str | None = None,
+        max_drafts: int | None = MAX_DRAFTS) -> dict:
     """Render, print a summary, persist the run report. Returns the report
     (`run_report` holds its path); the caller exits 1 when it is not
     balanced. The report is written in a `finally` block: a render that
@@ -511,7 +626,7 @@ def run(routing: dict, attio, provider, *, label: str, apply: bool,
     path = report = None
     try:
         result = render(routing, attio, provider, led, email_vars=email_vars, batch=batch,
-                        renders=renders)
+                        renders=renders, max_drafts=max_drafts)
     except LedgerError as e:
         ledger_errors.append(str(e))
     finally:
@@ -533,6 +648,9 @@ def run(routing: dict, attio, provider, *, label: str, apply: bool,
               f"{result['approval_kept']} approval kept, "
               f"{result['reset_to_draft']} reset to draft, "
               f"{result['luka_edit_kept']} Luka edit kept")
+        cap_name = f"cap {result['max_drafts']}" if result["max_drafts"] else "cap off"
+        print(f"{cap_name}: {result['drafts_written']} {verb}, "
+              f"{result['drafts_held']} held review:over_cap")
         for code, n in sorted(result["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"         {n:6}  {code}")
     if not apply:
@@ -544,6 +662,13 @@ def run(routing: dict, attio, provider, *, label: str, apply: bool,
         for e in report["unbalanced"]:
             print(e, file=sys.stderr)
     return report
+
+
+def _cap_arg(text: str) -> int:
+    n = int(text)
+    if n < 0:
+        raise argparse.ArgumentTypeError(f"0 (no cap) or more, got {n}")
+    return n
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -561,6 +686,11 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--vars", action="append", default=[], metavar="FILE",
                    help="a verified email 1 file (tools/research/runs/<run>-email1-verified.json) "
                         "for the per-lead picks; repeatable, one batch")
+    r.add_argument("--max-drafts", type=_cap_arg, default=MAX_DRAFTS, metavar="N",
+                   help=f"most NEW drafts this run writes (default {MAX_DRAFTS}, Luka 2026-10-28; "
+                        "0 = no cap, only when passed). Per run, no state across runs: a re-run "
+                        "of the same batch can write up to N more; rounds are sized by "
+                        "pick.py --accounts 4")
     args = p.parse_args(argv)
 
     with open(args.routing) as f:
@@ -580,7 +710,8 @@ def main(argv: list[str] | None = None) -> int:
     label = args.label or (f"{batch}-review" if batch else
                            "review-" + os.path.splitext(os.path.basename(args.routing))[0])
     report = run(routing, attio, provider, label=label, apply=args.apply,
-                 email_vars=email_vars if args.vars else None, batch=batch)
+                 email_vars=email_vars if args.vars else None, batch=batch,
+                 max_drafts=args.max_drafts)
     return 0 if report["balanced"] else 1
 
 

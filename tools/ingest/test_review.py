@@ -139,14 +139,15 @@ def test_render_apply_writes_send_vars_text_and_draft() -> None:
     people, routing = _six()
     result, attio, led = _render(people, routing, dry_run=False)
     check("apply: the listing pick gets send_vars, review_email and hook_status draft; "
-          "the hook pick's first render resets its older approval to draft",
-          attio.merges,
+          "the hook pick's first render resets its older approval to draft "
+          "(the cap writes new drafts after the loop, so compare per person)",
+          sorted(attio.merges, key=lambda m: m[1]),
           [("people", "p1", {"send_vars": json.dumps(send_vars(), sort_keys=True),
                              "review_email": SLOW_TEXT, "hook_status": "draft"}),
            ("people", "p5", {"review_email": HOOK_TEXT, "hook_status": "draft"})])
     check("apply: written counted", result["written"], 2)
     check("send_vars carry the facts, the campaign row and the expiry",
-          json.loads(attio.merges[0][2]["send_vars"]), send_vars())
+          json.loads(next(m for m in attio.merges if m[1] == "p1")[2]["send_vars"]), send_vars())
 
 
 def test_unchanged_render_keeps_the_status_and_a_changed_one_resets_it() -> None:
