@@ -2799,21 +2799,23 @@ class MemoryStore(ConditionalStore):
 #   person's send_vars when `_campaign` is this campaign (the RAW Attio
 #   records: `flatten_record` caps values at 1500 chars), cached on the thread
 #   as `magnet_ref`;
-# - a clean magnet yes (intent yes, magnet_yes, registered THIS turn) auto-sends
+# - every reply on a magnet thread is a Slack draft Luka sends with Send
+#   (Luka 2026-10-28, "Draft in Slack, I send"): `MAGNET_ONLY_YES_NOTE`
+#   gates each turn, so nothing here auto-sends or auto-books (a yes that
+#   names a time is booked by hand);
+# - a clean magnet yes (intent yes, magnet_yes, registered THIS turn) drafts
 #   "on it" plus call times from `times_from` (the Reply context's rule, read
-#   by the model; no timing rule lives in code) 3 minutes after their reply,
-#   inside the existing scheduled-send notice; the thread `magnet` record and
+#   by the model; no timing rule lives in code). The thread `magnet` record and
 #   the Attio "Magnet needed" entry are made first;
-# - a LINK magnet (http(s) links in its Reply context, Luka 2026-10-28): the
-#   clean yes auto-sends exactly those links (no other link passes the
-#   guards) and the thread `magnet` is delivered via auto at the send time,
-#   so the chase drafts no day-3 delivery; Send on a draft carrying the
-#   links delivers it via send. A magnet with no link: the flow above;
-# - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt
-#   never asks the model to lead into it, and a last sentence that only
-#   announces the times is dropped (`drop_times_lead_in`);
 # - everything else (a question, a yes plus a question, a hook reaction, any
-#   doubt, a repeat yes) is a draft for Luka (Send, Edit);
+#   doubt, a repeat yes) is a draft too (Send, Edit), with its own notes;
+# - a link magnet (http(s) links in its Reply context, Luka 2026-10-28): its
+#   clean yes drafts exactly those links (no other link passes the guards);
+#   Send on that draft delivers it (via send, by Luka) and takes its Magnet
+#   needed entry off. A magnet with no link: the flow above;
+# - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt never
+#   asks the model to lead into it, and a last sentence that only announces
+#   the times is dropped from the model's lines;
 # - the parent card names the pair (Hook and Magnet sections, `parent_blocks`).
 #
 # No new Slack message of any kind (Luka, 2026-10-26). MAGNET_REPLY=off turns
@@ -2827,7 +2829,7 @@ MAGNET_NO_REF_NOTE = "magnet campaign: no hook/magnet id found"
 MAGNET_OFF_NOTE = "magnet replies are off (MAGNET_REPLY=off): draft only"
 MAGNET_CONFIG_NOTE = "magnet copy unreadable (magnet_config_failed): draft only"
 MAGNET_NOT_YES_NOTE = "yes without magnet_yes: check what they said yes to"
-MAGNET_ONLY_YES_NOTE = "magnet thread: only a clean magnet yes auto-sends"
+MAGNET_ONLY_YES_NOTE = "magnet thread: Luka sends every reply (draft only)"
 _ASSET_TOKEN = re.compile(r"(?i)\[asset\s*\d+\]")
 _ON_IT = re.compile(r"(?i)\bon it\b")
 _ATTACHED = re.compile(r"(?i)\battach(?:ed|ment|ing)?\b")
@@ -3464,10 +3466,9 @@ class LeadMagnets:
                 mnotes.append(f"magnet not registered ({why}): draft only")
         elif out["intent"] == "yes":
             mnotes.append(MAGNET_NOT_YES_NOTE)
-        if out["intent"] in AUTO_INTENTS and not mnotes and (not registered or out["intent"] != "yes"):
-            # A clean magnet yes is intent yes; a magnet yes with intent
-            # "later" still registers, as a draft.
-            mnotes.append(MAGNET_ONLY_YES_NOTE)
+        # Luka 2026-10-28: every reply on a magnet thread is a Slack draft he
+        # sends; nothing here auto-sends or auto-books.
+        mnotes.append(MAGNET_ONLY_YES_NOTE)
         deadline = (rec or {}).get("deliver_by") or mag.get("deliver_by")
         promised = out.get("magnet_promised_by")
         if promised and deadline and promised > deadline:

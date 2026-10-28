@@ -564,24 +564,23 @@ def top_level(t: NS) -> list[dict]:
 # ──────────────────────────────────────────────────────────── spec RA-2 1-11
 
 def test_1_clean_yes() -> None:
-    print("1 · a clean magnet yes (F16.3): 'on it' plus times at +180 s, registered, no magnet emoji")
+    print("1 · a clean magnet yes (F16.3): 'on it' plus times as a draft Luka sends, registered, no magnet emoji")
     m = Mods()
     t = make(mods=m)
     r = run(t, L4, MAGNET_CID, mout())
-    st, send = state(t, L4), (send_bodies(t) or [{}])[-1]
-    rec, text = st.get("magnet") or {}, sent_text(t)
-    check("auto-sent, scheduled at their reply + 180 s",
-          r.get("decision") == "auto_sent" and r.get("scheduled")
-          and send.get("scheduled_time") == ra._iso(REPLY_AT + timedelta(seconds=180)))
+    st, d = state(t, L4), draft(t, r)
+    rec, text = st.get("magnet") or {}, d.get("reply_text") or ""
+    check(f"a draft (Luka 2026-10-28), nothing sent, gated by '{ra.MAGNET_ONLY_YES_NOTE}'",
+          r.get("decision") == "draft" and send_bodies(t) == [] and not st.get("auto_sends")
+          and ra.MAGNET_ONLY_YES_NOTE in (r.get("gate") or []) and d.get("status") == "pending")
     check("registered this turn: thread magnet 90 needed, yes_at = the reply, due/by from chase.magnet_dates",
           rec.get("id") == "90" and rec.get("status") == "needed" and rec.get("hook_id") == "H90"
           and rec.get("yes_at") == ra._iso(REPLY_AT) and rec.get("draft_due") == DRAFT_DUE
           and rec.get("deliver_by") == DELIVER_BY and rec.get("name") == "TEST · Walkthrough link"
           and rec.get("config_version") == "oc-test000001" and st.get("magnets_done") == [])
-    check("times_from stored on the record and on the offered times; auto_sends 1",
-          rec.get("times_from") == DELIVER_BY and (st.get("offered") or {}).get("times_from") == DELIVER_BY
-          and st.get("auto_sends") == 1)
-    first = cal_mod.first_offered_start(st.get("offered"))
+    check("times_from stored on the record and on the draft's offered times",
+          rec.get("times_from") == DELIVER_BY and (d.get("offered") or {}).get("times_from") == DELIVER_BY)
+    first = cal_mod.first_offered_start(d.get("offered"))
     check("the first offered start is on or after times_from",
           first is not None and cal_mod.to_local(first).date().isoformat() >= DELIVER_BY)
     check("magnet_ref cached on the thread: enrollment ids, this campaign",
@@ -598,16 +597,16 @@ def test_1_clean_yes() -> None:
           {"magnet_yes", "magnet_promised_by", "times_from"} <= set(schema.get("required") or []))
     check("no tour video in a magnet thread's prompt", VIDEO not in words)
     links = {mt.group(0).rstrip(".,;:!?") for mt in ra._URL.finditer(text)}
-    check("sent text: their 'on it' lines, then times, the one link dated month= and date=",
+    check("draft text: their 'on it' lines, then times, the one link dated month= and date=",
           "on it" in text and cal_mod.ASK_LINE in text and links == {dated_link(DELIVER_BY)}
           and "Oct 13" in text)
     check("no 'whenever works best' line, never 'attached'",
           cal_mod.HOSPITABLE_LINE not in text and "attached" not in text.lower())
-    sched = [p for p in posts(t) if ra.slack_kind(p) == "scheduled"]
-    check("the dates ride inside the existing Scheduled notice, in the thread",
-          len(sched) == 1 and sched[0]["thread_ts"]
-          and f"deliver by {DELIVER_BY}" in json.dumps(sched[0]["blocks"])
-          and f"draft due {DRAFT_DUE}" in json.dumps(sched[0]["blocks"]))
+    c = card(t, r.get("draft_id"))
+    check("the draft card sits in the thread with Send; no Scheduled notice; the dates go on the sheet row",
+          c.get("thread_ts") == st.get("thread_ts") and "Send" in ra.slack_buttons(c)
+          and not [p for p in posts(t) if ra.slack_kind(p) == "scheduled"]
+          and f"draft due {DRAFT_DUE} · deliver by {DELIVER_BY}" in str(t.agent._row.get("notes")))
     check("no magnet emoji line anywhere in Slack", "\U0001F9F2" not in json.dumps(posts(t)))
     tops = top_level(t)
     check("one parent card, with the Hook and Magnet sections (sheet names)",
@@ -750,8 +749,9 @@ def test_8_l1_l2_on_it() -> None:
     t = make(exa_key="exa-test-SECRET", apify_token="apify-test-SECRET")
     r = run(t, L2, MAGNET_CID, mout(text="Thanks Riley, on it. It'll be with you in the next few days."))
     st = state(t, L2)
-    check("L2 (send_vars ids): auto-sent 'on it', magnet 91 registered",
-          r.get("decision") == "auto_sent" and (st.get("magnet") or {}).get("id") == "91"
+    check("L2 (send_vars ids): 'on it' as a draft, nothing sent, magnet 91 registered",
+          r.get("decision") == "draft" and send_bodies(t) == [] and "on it" in draft(t, r).get("reply_text", "")
+          and (st.get("magnet") or {}).get("id") == "91"
           and (st.get("magnet_ref") or {}).get("source") == "send_vars")
     check("L2: 0 pointer research calls (no Exa query, one model call, no pointer log), no INTRO_ASK_NOTE",
           t.fakes.exa_queries == [] and len(t.fakes.model_calls()) == 1 and not logged(t, "pointer")
@@ -759,8 +759,9 @@ def test_8_l1_l2_on_it() -> None:
     lead_l1 = lambda ev: {**ra.fixture_crm(ev), "target_level": "L1", "job_title": "Leasing Agent"}  # noqa: E731
     t1 = make(crm=lead_l1, exa_key="exa-test-SECRET")
     r1 = run(t1, L4, MAGNET_CID, mout())
-    check("L1: auto-sent 'on it', no pointer research",
-          r1.get("decision") == "auto_sent" and t1.fakes.exa_queries == [] and not logged(t1, "pointer"))
+    check("L1: 'on it' as a draft, no pointer research",
+          r1.get("decision") == "draft" and "on it" in draft(t1, r1).get("reply_text", "")
+          and t1.fakes.exa_queries == [] and not logged(t1, "pointer"))
     t2 = make()
     r2 = run(t2, L2, OLD_CID, old_out("Thanks Riley.", intent="question", ok=False))
     check("control: the same L2 in an old sales campaign still gets the pointer intro ask",
@@ -797,17 +798,20 @@ def _second_reply_history(first_mid: str = "<r1@mail.com>") -> list[dict]:
 def test_10_repeat_yes() -> None:
     print("10 · a repeat yes never gets a second 'on it' (F16.18)")
     t = make()
-    run(t, L4, MAGNET_CID, mout())
+    first = run(t, L4, MAGNET_CID, mout())
+    sent = click_send(t, first.get("draft_id") or "x")
     before = dict(state(t, L4).get("magnet") or {})
     r = run(t, L4, MAGNET_CID, mout(text="Great, talk soon."), mid="<r2@mail.com>", text="yes thanks!",
             reply_at=NOW - timedelta(seconds=5), before=_second_reply_history())
     st = state(t, L4)
     rec = st.get("magnet") or {}
+    check("the first yes: a draft, Luka's Send sends it",
+          first.get("decision") == "draft" and sent.get("action") == "sent")
     check(f"a draft with 'magnet already needed (deliver by {DELIVER_BY})'",
           r.get("decision") == "draft" and f"magnet already needed (deliver by {DELIVER_BY})" in (r.get("gate") or []))
-    check("auto_sends stays 1; yes_at, draft_due and deliver_by unchanged",
-          st.get("auto_sends") == 1 and all(rec.get(k) == before.get(k)
-                                           for k in ("yes_at", "draft_due", "deliver_by", "times_from")))
+    check("manual_sends stays 1, no auto-send; yes_at, draft_due and deliver_by unchanged",
+          st.get("manual_sends") == 1 and not st.get("auto_sends")
+          and all(rec.get(k) == before.get(k) for k in ("yes_at", "draft_due", "deliver_by", "times_from")))
     check("the block shows the registered deliver_by, never a fresh date",
           "already needed" in prompt(t) and f"Deliver by, if they say yes now: {DELIVER_BY}" in prompt(t))
     st["magnet"] = {**rec, "status": "delivered", "delivered_at": "2026-10-12T15:00:00.000Z"}
@@ -820,8 +824,8 @@ def test_10_repeat_yes() -> None:
           and 'says "on it" after the magnet was delivered' in (r3.get("gate") or [])
           and "already delivered on 2026-10-12" in prompt(t)
           and "Deliver by, if they say yes now: 2026-10-12" in prompt(t))
-    check("a first yes still auto-sends (case 1), and only once in this thread",
-          state(t, L4).get("auto_sends") == 1 and len(send_bodies(t)) == 1)
+    check("only the first yes went out (Luka's Send), once in this thread; nothing auto-sent",
+          state(t, L4).get("manual_sends") == 1 and not state(t, L4).get("auto_sends") and len(send_bodies(t)) == 1)
 
 
 def test_11_canary() -> None:
@@ -918,8 +922,9 @@ def test_f16_10_referral() -> None:
     check_real_bank_referral(real, seen[-1] if seen else None)
     r = run(t, y, REF_CID, mout(text="Thanks Yara, on it. It'll be with you in the next few days."))
     st = state(t, y)
-    check("Y's yes (referral campaign, enrollment ids): auto 'on it', magnet 91 registered",
-          r.get("decision") == "auto_sent" and (st.get("magnet") or {}).get("id") == "91"
+    check("Y's yes (referral campaign, enrollment ids): 'on it' as a draft, nothing sent, magnet 91 registered",
+          r.get("decision") == "draft" and send_bodies(t) == [] and "on it" in draft(t, r).get("reply_text", "")
+          and (st.get("magnet") or {}).get("id") == "91"
           and (st.get("magnet_ref") or {}).get("source") == "enrollment")
     synced = t.mods.ml.synced
     check("Y lands on Magnet needed (magnet_list.sync, entry_values with the sheet names)",
@@ -960,16 +965,19 @@ def test_f16_12_times() -> None:
     print("F16.12 · call times follow the Reply context's times_from; no timing rule in code")
     t = make()
     r = run(t, L4, MAGNET_CID, mout(times_from="2026-10-08"))
-    st, text = state(t, L4), sent_text(t)
-    first = cal_mod.first_offered_start(st.get("offered"))
-    check("a Reply context with no rule (times_from today): today's window, link dated today",
-          r.get("decision") == "auto_sent" and dated_link("2026-10-08") in text
+    d = draft(t, r)
+    text = d.get("reply_text") or ""
+    first = cal_mod.first_offered_start(d.get("offered"))
+    check("a Reply context with no rule (times_from today): today's window, link dated today (in the draft)",
+          r.get("decision") == "draft" and dated_link("2026-10-08") in text
           and cal_mod.HOSPITABLE_LINE not in text and first is not None
           and first >= NOW + timedelta(hours=20))
     for label, value in (("missing", None), ("before today", "2026-10-01"), ("unparseable", "Oct 13")):
         t2 = make()
         r2 = run(t2, L4, MAGNET_CID, mout(times_from=value))
-        check(f"times_from {label}: a draft", r2.get("decision") == "draft" and send_bodies(t2) == [])
+        check(f"times_from {label}: a draft noting the times are not floored",
+              r2.get("decision") == "draft" and send_bodies(t2) == []
+              and any(g.startswith("times_from missing, unparseable or past") for g in r2.get("gate") or []))
     seen: list = []
     real = cal_mod.Cal.days
 
@@ -983,7 +991,7 @@ def test_f16_12_times() -> None:
     finally:
         cal_mod.Cal.days = real
     check("Cal.days is asked with not_before = times_from",
-          r3.get("decision") == "auto_sent" and date(2026, 10, 13) in seen)
+          r3.get("decision") == "draft" and date(2026, 10, 13) in seen)
     t4 = make()
     t4.fakes.cal_ranges = {"2026-10-09": t4.fakes.cal_ranges["2026-10-09"]}
     r4 = run(t4, L4, MAGNET_CID, mout())
@@ -1009,34 +1017,41 @@ def test_f16_12_times() -> None:
 
 
 def test_f16_13_named_times() -> None:
-    print("F16.13 · a named time before times_from never books; a later one may; always registered")
-    # Fri Oct 9 09:00 ET is an OPEN fake Cal.com slot, past the 20 h cutoff
-    # and before times_from (Oct 13): only the times_from guard stops the
-    # booking, so dropping `>= floor` fails this check.
+    print("F16.13 · a named time on a magnet thread never books (Luka 2026-10-28: he sends and books); "
+          "always registered")
+    # Fri Oct 9 09:00 ET and Tue Oct 13 10:00 ET are OPEN fake Cal.com slots
+    # past the 20 h cutoff, before and on times_from (Oct 13), with
+    # REPLY_AUTOBOOK on: only the magnet thread's draft rule stops the booking.
     early = {"kind": "new_time_with_tz", "start_local": "2026-10-09T09:00", "tz": "America/New_York"}
     t = make(autobook=True)
     r = run(t, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.", booking=early),
             text="Yes please, Friday at 9am ET works")
     check("Fri 9am (an open slot before Oct 13): a draft, registered, no Cal.com booking",
-          r.get("decision") == "draft" and t.fakes.bookings == []
+          r.get("decision") == "draft" and t.fakes.bookings == [] and send_bodies(t) == []
           and (state(t, L4).get("magnet") or {}).get("status") == "needed")
-    check("the draft notes the time before the magnet's call date",
-          "they named a time before the magnet's call date 2026-10-13: needs Luka" in (r.get("gate") or []))
+    check("the draft notes the booking for Luka and the magnet thread's draft rule",
+          {"booking a time needs Luka", ra.MAGNET_ONLY_YES_NOTE} <= set(r.get("gate") or []))
+    on_date = {**early, "start_local": "2026-10-13T10:00"}
     t1 = make(autobook=True)
-    run(t1, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.",
-                                 booking={**early, "start_local": "2026-10-13T10:00"}),
+    r1 = run(t1, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.", booking=on_date),
+             text="Yes please, Tuesday Oct 13 at 10am ET works")
+    check("an open slot on times_from: no booking either, a draft noting 'booking a time needs Luka'",
+          t1.fakes.bookings == [] and r1.get("decision") == "draft" and send_bodies(t1) == []
+          and "booking a time needs Luka" in (r1.get("gate") or []))
+    t3 = make(autobook=True)
+    run(t3, SAM, OLD_CID, {**old_out("Thanks Sam, Tuesday works."), "booking": on_date},
         text="Yes please, Tuesday Oct 13 at 10am ET works")
-    check("control: the same harness books an open slot on times_from",
-          len(t1.fakes.bookings) == 1)
+    check("control: the same harness still books that slot for an old sales lead",
+          len(t3.fakes.bookings) == 1)
     late = {"kind": "new_time_with_tz", "start_local": "2026-10-13T10:00", "tz": "America/New_York"}
     lead = dict(dev_fixtures.lookup(L4))
     t2 = make(autobook=True, dev_fixtures=False, crm=fixture_lead_crm(lead))
     t2.agent._attio_factory = lambda: object()
     r2 = run(t2, L4, MAGNET_CID, mout(text="Thanks Quinn, on it.", booking=late),
              text="Yes please, Tuesday Oct 13 at 10am ET works")
-    check("Tue Oct 13 10am (on times_from): booked, registered, a Magnet needed entry",
-          len(t2.fakes.bookings) == 1 and (state(t2, L4).get("magnet") or {}).get("id") == "90"
-          and bool(t2.mods.ml.synced) and r2.get("decision") in ("auto_sent", "booked"))
+    check("Tue Oct 13 10am (on times_from, prod shaped): no booking, a draft, registered, a Magnet needed entry",
+          t2.fakes.bookings == [] and r2.get("decision") == "draft" and send_bodies(t2) == []
+          and (state(t2, L4).get("magnet") or {}).get("id") == "90" and bool(t2.mods.ml.synced))
 
 
 def test_f16_15_magnet_yes_flag() -> None:
@@ -1296,9 +1311,9 @@ def test_f19_5_no_new_posts() -> None:
     kinds = {ra.slack_kind(p) for p in ps if p["thread_ts"]}
     check("3 threads, 3 top-level posts (the parent cards), nothing else top-level",
           len(tops) == 3 and {p["ts"] for p in tops} == threads)
-    check("every other post sits in a lead thread, of today's kinds (draft, scheduled, their reply)",
+    check("every other post sits in a lead thread, of today's kinds (draft, their reply); no Scheduled notice",
           all(p["thread_ts"] in threads for p in ps if p["thread_ts"])
-          and kinds <= {"draft", "scheduled", "their_reply", "warning"} and {"draft", "scheduled"} <= kinds)
+          and kinds <= {"draft", "their_reply", "warning"} and "draft" in kinds)
     check("no magnet emoji, no 'Magnet needed' or 'deliver by' line of its own",
           "\U0001F9F2" not in json.dumps(ps, ensure_ascii=False)
           and not any(ra.slack_kind(p) == "other" for p in ps if p["thread_ts"]))
@@ -1308,7 +1323,6 @@ def test_f19_5_no_new_posts() -> None:
     lines = ra.thread_lines(t.agent, L4) or []
     check("thread reader: one line per message, the parent card first (ts · thread_ts · kind · text · buttons)",
           len(lines) == len(mine) and lines[0].startswith(f"{st['thread_ts']} · - · parent · ")
-          and any(" · scheduled · " in x for x in lines)
           and any(" · draft · " in x and x.rsplit(" · ", 1)[1] != "-" and "Send" in x.rsplit(" · ", 1)[1]
                   for x in lines))
     check("thread reader: a lead with no thread gives None", ra.thread_lines(t.agent, "nobody@x.com") is None)
@@ -1414,14 +1428,15 @@ def test_probe0_send_body() -> None:
         return status, data
     ra._Fakes.opener = plain
     try:
+        # The old sales campaign still auto-sends (a magnet thread is a draft
+        # Luka sends, 2026-10-28): the auto-send path is probed there.
         for label, delay in (("scheduled (+180 s)", 180), ("sent now (delay 0)", 0)):
             t = make(send_delay_seconds=delay)
-            r = run(t, L4, MAGNET_CID, mout())
-            st = state(t, L4)
-            check(f"{label}: auto-sent on the plain-text 200, counted, magnet registered, no send failure",
+            r = run(t, SAM, OLD_CID, old_out(f"Thanks Sam, here's a quick tour: {VIDEO}"))
+            st = state(t, SAM)
+            check(f"{label}: old sales auto-sent on the plain-text 200, counted, no send failure",
                   r.get("decision") == "auto_sent" and len(send_bodies(t)) == 1
-                  and st.get("auto_sends") == 1 and (st.get("magnet") or {}).get("status") == "needed"
-                  and not logged(t, "send_failed") and not r.get("error"))
+                  and st.get("auto_sends") == 1 and not logged(t, "send_failed") and not r.get("error"))
         t = make()
         with contextlib.redirect_stdout(io.StringIO()):
             got = t.agent.smartlead.reply(MAGNET_CID, {"email_stats_id": "st-1", "email_body": "<p>x</p>"})
@@ -1445,12 +1460,15 @@ def dout(text: str = "Hi Quinn, the walkthrough is ready for you, as promised.",
 
 def magnet_yes(email: str = L4, *, dev: bool = False, outs=None, **kw) -> NS:
     """A thread right after a magnet yes (a clean one unless `outs`), prod
-    shaped unless `dev`: an Attio seam and the fake Magnet needed list."""
+    shaped unless `dev`: an Attio seam and the fake Magnet needed list. A
+    clean yes is a draft (Luka 2026-10-28): Luka's Send sends its "on it"."""
     lead = dict(dev_fixtures.lookup(email))
     t = make(**({} if dev else {"dev_fixtures": False, "crm": fixture_lead_crm(lead)}))
     if not dev:
         t.agent._attio_factory = lambda: object()
-    run(t, email, MAGNET_CID, outs or mout(), **kw)
+    r = run(t, email, MAGNET_CID, outs or mout(), **kw)
+    if outs is None:
+        click_send(t, r.get("draft_id") or "x")
     return t
 
 
@@ -1551,10 +1569,11 @@ def test_ra4b_draft_refuse_deliver() -> None:
     check("F18.6: Send delivers in the same thread: one more send, the link in it, no slot",
           sent.get("action") == "sent" and len(sends) == 2 and DEMO in ra.html_to_text(sends[-1].get("email_body"))
           and SLOT not in sends[-1].get("email_body", ""))
-    check("thread: delivered via send by luka, chase_answer_at == delivered_at, auto_sends stays 1",
+    check("thread: delivered via send by luka, chase_answer_at == delivered_at, no auto-send; manual_sends 2 "
+          "(the yes, then the delivery)",
           rec.get("status") == "delivered" and rec.get("delivered_via") == "send" and rec.get("delivered_by") == "luka"
           and rec.get("delivered_at") and st.get("chase_answer_at") == rec.get("delivered_at")
-          and st.get("auto_sends") == 1 and st.get("magnets_done") == ["90"])
+          and not st.get("auto_sends") and st.get("manual_sends") == 2 and st.get("magnets_done") == ["90"])
     lines = ra.magnet_state_lines(st)
     check("the THREAD print: `magnet: 90 delivered … via send` and `answer==delivered: True`",
           lines and lines[0].startswith("magnet: 90 delivered yes ") and lines[0].endswith(" via send")
@@ -1832,9 +1851,10 @@ def test_f19_5_delivery_posts() -> None:
           and any(x.get("op") == "remove" and x.get("result") == "skipped: no Attio" for x in logged(t, "magnet_list")))
     check("one top-level post (the parent card), every other post in that thread",
           len(tops) == 1 and all(p["thread_ts"] == tops[0]["ts"] for p in ps if p["thread_ts"]))
-    check("in-thread kinds only as today: scheduled, draft, warning, sent",
-          set(kinds) <= {"scheduled", "draft", "warning", "sent"} and kinds.count("draft") == 1
-          and kinds.count("warning") == 1)
+    check("in-thread kinds only as today: draft, warning, sent (the yes draft and its Sent line, then the "
+          "delivery's); no Scheduled notice",
+          set(kinds) <= {"draft", "warning", "sent"} and kinds.count("draft") == 2
+          and kinds.count("sent") == 2 and kinds.count("warning") == 1)
     check("no magnet emoji, no 'Magnet delivered' or 'Magnet needed' line",
           "\U0001F9F2" not in words and "Magnet delivered" not in words and "Magnet needed" not in words)
 
@@ -2002,8 +2022,9 @@ def test_reply_handler_kinds() -> None:
 # ─────────────────────── wave 4b: link magnets and the times lead-in (Luka 2026-10-28)
 #
 # (A) A magnet whose Reply context holds a link is a LINK magnet (TEST M92,
-# "Direct pitch + video"): the clean yes auto-sends exactly that link and is
-# delivered via auto at the send time, so the chase drafts no day-3 delivery.
+# "Direct pitch + video"): the clean yes is a draft carrying exactly that link
+# (Luka 2026-10-28: "Draft in Slack, I send"); his Send delivers it, so the
+# chase drafts no day-3 delivery.
 # (B) The model never announces the times: cal.ASK_LINE is the block's own
 # lead-in ("Here are a few times that work:" then "Would any of these times
 # work for you?" went out).
@@ -2013,7 +2034,6 @@ M92_CONTEXT = (f"They get the video in the reply, right away: {M92_VIDEO}. "
                "Offer call times from the deliver-by date on.")
 LINK_YES = f"Thanks Quinn, here it is:\n{M92_VIDEO}\nWould a short call to walk through it help?"
 EXTRA_LINE = "Pricing is here too: https://example.com/pricing"
-SENT_AT = ra._iso(REPLY_AT + timedelta(seconds=180))      # the scheduled send (send_delay_seconds 180)
 # "Today" for the no-link flow (F16/F18 as built) is the wave-4b-reverted
 # reference: HEAD's reply_agent.py with wave 4b's own commits reverted (the
 # trailered commits that touched it, reachable from the merge of sm/W6h's
@@ -2063,49 +2083,59 @@ def delivery_drafts(t: NS) -> list[dict]:
 
 
 def test_w4b_1_link_magnet_yes() -> None:
-    print("W4b-1 · a link magnet's clean yes auto-sends its Reply-context link, delivered via auto at the "
-          "send time; no day-3 delivery draft")
+    print("W4b-1 · a link magnet's clean yes is a draft carrying its Reply-context link (Luka 2026-10-28, "
+          "'Draft in Slack, I send'); Send delivers it via send; no day-3 delivery draft")
     check("magnet_reply_links: the Reply context's own URL, trailing full stop off",
           ra.magnet_reply_links(link_mods().mc.configs[COPY_TEXT].magnets["92"]) == [M92_VIDEO])
     m = link_mods()
     t, r = prod_yes(mods=m, outs=mout(text=LINK_YES))
-    st, text = state(t, L4), sent_text(t)
+    st, text = state(t, L4), draft(t, r).get("reply_text") or ""
     rec = st.get("magnet") or {}
-    check("auto-sent, scheduled at their reply + 180 s",
-          r.get("decision") == "auto_sent" and (send_bodies(t) or [{}])[-1].get("scheduled_time") == SENT_AT)
-    check("the email: the Reply-context link exactly, then the times and the dated calendar link; no [MAGNET LINK]",
+    check("a draft, nothing sent, never auto-sent",
+          r.get("decision") == "draft" and send_bodies(t) == [] and not st.get("auto_sends")
+          and ra.MAGNET_ONLY_YES_NOTE in (r.get("gate") or []))
+    check("the draft: the Reply-context link exactly, then the times and the dated calendar link; no [MAGNET LINK]",
           ra._urls(text) == {M92_VIDEO, dated_link(DELIVER_BY)} and SLOT not in text
           and text.index(M92_VIDEO) < text.index(cal_mod.ASK_LINE))
-    check("thread: magnet 92 delivered via auto, delivered_at = the send time, chase_answer_at = it",
-          rec.get("id") == "92" and rec.get("status") == "delivered" and rec.get("delivered_via") == "auto"
-          and rec.get("delivered_at") == SENT_AT and st.get("chase_answer_at") == SENT_AT
-          and rec.get("delivered_by") is None and st.get("magnets_done") == ["92"] and rec.get("links") == [M92_VIDEO])
-    check("registered first (Magnet needed synced), then the entry comes off; magnet_delivered logged via auto",
-          m.ml.synced and m.ml.removed == [(PERSON, "magnet_needed")]
-          and any(x.get("via") == "auto" and x.get("at") == SENT_AT for x in logged(t, "magnet_delivered")))
+    check("thread: magnet 92 needed with its links, not delivered; Magnet needed synced, not removed",
+          rec.get("id") == "92" and rec.get("status") == "needed" and rec.get("links") == [M92_VIDEO]
+          and rec.get("delivered_via") is None and bool(m.ml.synced) and m.ml.removed == []
+          and not logged(t, "magnet_delivered"))
     words = prompt(t)
     check("the prompt: the LINK MAGNET rule naming the link", "LINK MAGNET" in words
           and ra.magnet_link_rule([M92_VIDEO]) in words)
-    sched = [p for p in posts(t) if ra.slack_kind(p) == "scheduled"]
-    check("the Scheduled notice says the link is in this reply (no draft-due date)",
-          len(sched) == 1 and "magnet 92 · link in this reply" in json.dumps(sched[0]["blocks"], ensure_ascii=False)
-          and "draft due" not in json.dumps(sched[0]["blocks"]))
+    check("no Scheduled notice; the sheet row says the link is in this reply (no draft-due date)",
+          not [p for p in posts(t) if ra.slack_kind(p) == "scheduled"]
+          and "magnet 92 yes · link in this reply" in str(t.agent._row.get("notes"))
+          and "draft due" not in str(t.agent._row.get("notes")))
+    sent = click_send(t, r.get("draft_id") or "x")
+    st = state(t, L4)
+    rec = st.get("magnet") or {}
+    check("Luka's Send: the link goes out, magnet 92 delivered via send by luka, chase_answer_at = it",
+          sent.get("action") == "sent" and len(send_bodies(t)) == 1 and M92_VIDEO in sent_text(t)
+          and rec.get("status") == "delivered" and rec.get("delivered_via") == "send"
+          and rec.get("delivered_by") == "luka" and st.get("chase_answer_at") == rec.get("delivered_at")
+          and st.get("magnets_done") == ["92"] and st.get("manual_sends") == 1 and not st.get("auto_sends"))
+    check("the Magnet needed entry comes off; magnet_delivered logged via send",
+          m.ml.removed == [(PERSON, "magnet_needed")]
+          and any(x.get("via") == "send" for x in logged(t, "magnet_delivered")))
     calls = len(model_bodies(t))
     c = chase_run(t, DUE_RUN, [dout()])
-    check("the next chase on draft_due: no delivery draft, no model call, the listing shows it delivered via auto",
+    check("the next chase on draft_due: no delivery draft, no model call, the listing shows it delivered via send",
           not drafted_id(c, L4) and delivery_drafts(t) == [] and len(model_bodies(t)) == calls
-          and str(item_for(c, L4).get("magnet") or "").startswith("magnet: 92 delivered 2026-10-08 via auto"))
+          and str(item_for(c, L4).get("magnet") or "").startswith("magnet: 92 delivered 2026-10-08 via send"))
     check("the chase MAGNET track never fires for it",
           ra.chase_mod.plan(state(t, L4), DUE_RUN)["status"] != ra.chase_mod.MAGNET
           and not ra.chase_mod.magnet_open(state(t, L4)))
     late = {"kind": "new_time_with_tz", "start_local": "2026-10-13T10:00", "tz": "America/New_York"}
     tb, rb = prod_yes(mods=link_mods(), outs=mout(text=LINK_YES, booking=late), config={"autobook": True},
                       text="Yes please, and Tuesday Oct 13 at 10am ET works for a call")
-    recb, sentb = state(tb, L4).get("magnet") or {}, sent_text(tb)
-    check("a yes naming Tue Oct 13 10am (on times_from): booked, the confirmation carries the link, delivered via auto",
-          len(tb.fakes.bookings) == 1 and rb.get("decision") == "auto_sent" and M92_VIDEO in sentb
-          and "Booked" in sentb and recb.get("status") == "delivered" and recb.get("delivered_via") == "auto"
-          and recb.get("delivered_at") == rb.get("send_at"))
+    recb = state(tb, L4).get("magnet") or {}
+    check("a yes naming Tue Oct 13 10am (on times_from), REPLY_AUTOBOOK on: no booking, a draft with the link, "
+          "not delivered",
+          tb.fakes.bookings == [] and rb.get("decision") == "draft" and send_bodies(tb) == []
+          and M92_VIDEO in (draft(tb, rb).get("reply_text") or "") and recb.get("status") == "needed"
+          and "booking a time needs Luka" in (rb.get("gate") or []))
 
 
 def test_w4b_2_extra_link() -> None:
@@ -2144,14 +2174,17 @@ def test_w4b_2_extra_link() -> None:
 
 
 def _no_link_flow(mod) -> dict:
-    """The M90 (no link in its Reply context) flow on `mod`: the clean yes,
-    the day-3 chase, Send on the delivery draft. Everything a lead, Luka or
+    """The M90 (no link in its Reply context) flow on `mod`: the clean yes
+    (a draft, then Luka's Send), the day-3 chase, Send on the delivery draft
+    (draft ids normalised). Everything a lead, Luka or
     Attio sees; the model request is left out (wave 4b changes the magnet
     prompt's times rule on purpose)."""
     m = Mods()
     t, r = prod_yes(mod, mods=m)
+    yes_id = r.get("draft_id") or ""
+    yes_sent = click_send(t, yes_id) if yes_id else None     # the yes is a draft Luka sends (2026-10-28)
     yes = {"decision": r.get("decision"), "gate": r.get("gate"), "sends": send_bodies(t), "posts": posts(t),
-           "magnet": state(t, L4).get("magnet"), "synced": list(m.ml.synced)}
+           "magnet": state(t, L4).get("magnet"), "synced": list(m.ml.synced), "send": yes_sent}
     c = chase_run(t, DUE_RUN, [dout()])
     did = drafted_id(c, L4)
     d = t.store.data.get(t.agent.draft_key(did or "x")) or {}
@@ -2159,7 +2192,8 @@ def _no_link_flow(mod) -> dict:
     out = {"yes": yes, "chase": item_for(c, L4), "draft": {k: d.get(k) for k in ("reply_text", "gate", "status")},
            "delivery_refusal": mod.delivery_refusal(d), "send": refused, "magnet": state(t, L4).get("magnet"),
            "posts": posts(t), "sends": len(send_bodies(t)), "removed": list(m.ml.removed)}
-    return json.loads(json.dumps(out, sort_keys=True, default=str).replace(did or "\0", "<draft>"))
+    text = json.dumps(out, sort_keys=True, default=str).replace(did or "\0", "<draft>")
+    return json.loads(text.replace(yes_id or "\0", "<yes-draft>"))
 
 
 def w4b_commits() -> list[str]:
@@ -2232,19 +2266,20 @@ def test_w4b_4_times_lead_in() -> None:
     print("W4b-4 · the reply never announces the times above cal.ASK_LINE (cleaned, or a draft)")
     t = make()
     r = run(t, L4, MAGNET_CID, mout(text=LEAD_IN))
-    text = sent_text(t)
+    text = draft(t, r).get("reply_text") or ""
     plain = make()
-    run(plain, L4, MAGNET_CID, mout(text=PLAIN))
-    check("cleaned: still auto-sent, no 'times that work' anywhere, ASK_LINE right after their lines",
-          r.get("decision") == "auto_sent" and "times that work" not in text.lower()
+    rp = run(plain, L4, MAGNET_CID, mout(text=PLAIN))
+    check("cleaned: the draft has no 'times that work' anywhere, ASK_LINE right after their lines",
+          r.get("decision") == "draft" and "times that work" not in text.lower()
           and f"next few days.\n\n{cal_mod.ASK_LINE}" in text)
-    check("the email equals the one without the lead-in, byte for byte; the drop is logged",
-          send_bodies(t) == send_bodies(plain)
+    check("the draft equals the one without the lead-in, byte for byte; the drop is logged",
+          text == draft(plain, rp).get("reply_text") and send_bodies(t) == send_bodies(plain) == []
           and any(x.get("dropped") == "Here are a few times that work:" for x in logged(t, "times_lead_in_dropped")))
     tl, rl = prod_yes(mods=link_mods(), outs=mout(text=f"{LINK_YES} Here are some times:"))
-    check("a link magnet too: auto-sent with the link, the lead-in gone",
-          rl.get("decision") == "auto_sent" and "Here are some times" not in sent_text(tl)
-          and M92_VIDEO in sent_text(tl) and (state(tl, L4).get("magnet") or {}).get("delivered_via") == "auto")
+    tl_text = draft(tl, rl).get("reply_text") or ""
+    check("a link magnet too: a draft with the link, the lead-in gone",
+          rl.get("decision") == "draft" and "Here are some times" not in tl_text
+          and M92_VIDEO in tl_text and (state(tl, L4).get("magnet") or {}).get("status") == "needed")
     t2 = make()
     r2 = run(t2, L4, MAGNET_CID, mout(text="Here are a few times that work:"))
     check("lines that only announce the times: refused to a draft, nothing sent",
@@ -2265,6 +2300,35 @@ def test_w4b_4_times_lead_in() -> None:
           and cal_mod.ASK_LINE in ra.MAGNET_TIMES_RULE and "Lead into it naturally" in ra.INSTRUCTIONS)
 
 
+def test_m92_yes_is_a_draft() -> None:
+    print("M92 · Luka 2026-10-28 'Draft in Slack, I send': a clean yes on a link magnet thread is 1 draft, "
+          "0 auto-sends; Send delivers it and takes the Magnet needed entry off")
+    m = link_mods()
+    t, r = prod_yes(mods=m, outs=mout(text=LINK_YES))
+    st = state(t, L4)
+    drafts = [d for k, d in t.store.data.items() if k.startswith(t.agent.draft_key("").rsplit("/", 1)[0] + "/")]
+    text = (drafts[0].get("reply_text") or "") if len(drafts) == 1 else ""
+    check("0 auto-sends: nothing went to Smartlead, no auto_sends, no Scheduled notice",
+          send_bodies(t) == [] and not st.get("auto_sends") and r.get("decision") == "draft"
+          and not [p for p in posts(t) if ra.slack_kind(p) == "scheduled"])
+    check("1 draft, posted in the thread with Send, holding exactly the Reply-context link (once) beside the "
+          "calendar link of the times",
+          len(drafts) == 1 and drafts[0].get("id") == r.get("draft_id") and st.get("open_drafts") == [r.get("draft_id")]
+          and [ra.slack_kind(p) for p in posts(t)].count("draft") == 1
+          and "Send" in ra.slack_buttons(card(t, r.get("draft_id")))
+          and ra._urls(text) - {dated_link(DELIVER_BY)} == {M92_VIDEO} and text.count(M92_VIDEO) == 1)
+    check("registered, not delivered: magnet 92 needed, its Magnet needed entry synced",
+          (st.get("magnet") or {}).get("status") == "needed" and bool(m.ml.synced) and m.ml.removed == [])
+    sent = click_send(t, r.get("draft_id") or "x")
+    st = state(t, L4)
+    rec = st.get("magnet") or {}
+    check("after Send: the link went out, delivered via send by luka, the Magnet needed entry removed",
+          sent.get("action") == "sent" and len(send_bodies(t)) == 1 and M92_VIDEO in sent_text(t)
+          and rec.get("status") == "delivered" and rec.get("delivered_via") == "send"
+          and rec.get("delivered_by") == "luka" and m.ml.removed == [(PERSON, "magnet_needed")]
+          and st.get("manual_sends") == 1 and not st.get("auto_sends"))
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
@@ -2275,7 +2339,8 @@ TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4
          test_f18_10_open_draft, test_f18_11_reconcile, test_f18_8_edges, test_f18_9_plans_unchanged,
          test_f21_9_rollback_supersede, test_f19_5_delivery_posts, test_magnet_check,
          test_magnet_draft_and_delivered, test_reply_handler_kinds, test_w4b_1_link_magnet_yes,
-         test_w4b_2_extra_link, test_w4b_3_no_link_unchanged, test_w4b_4_times_lead_in]
+         test_w4b_2_extra_link, test_w4b_3_no_link_unchanged, test_w4b_4_times_lead_in,
+         test_m92_yes_is_a_draft]
 
 
 def main() -> int:

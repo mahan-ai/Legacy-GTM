@@ -955,6 +955,8 @@ yes on a magnet campaign gets an instant reply, then a human delivers the
 magnet by hand inside the normal 5 day promise, then the normal day based
 nudges pick back up.
 
+**Rule (Luka 2026-10-28, on M92/M93 yes replies: "Draft in Slack, I send"):** every reply on a magnet thread is a Slack draft Luka sends with Send, never auto sent or auto booked (`MAGNET_ONLY_YES_NOTE`); a clean yes still registers the magnet (Magnet needed), a link magnet's draft carries exactly its Reply-context link, and his Send delivers it. Where the flow below says "auto sends", read "drafts for his Send".
+
 **The flow**
 
 1. Lead replies with a clean yes (no question, no doubt) on a magnet
