@@ -2638,6 +2638,145 @@ def _campaign_name_for_level(level: str) -> str:
     return PROD_CAMPAIGN_NAMES[idx] if idx is not None else ""
 
 
+def _level_of_campaign_name(name: str | None) -> str:
+    """The level (`L4`..`L1`) whose prod magnet campaign is `name`, else
+    `""`. The inverse of `_campaign_name_for_level`."""
+    name = (name or "").strip()
+    return next((lv for lv in LEVELS_IN_ORDER if _campaign_name_for_level(lv) == name), "")
+
+
+#: The segment key the canary's own Attio facts give under
+# `segment.key_and_facts`: the company `_ensure_canary_company` writes
+# (niche Property Management, no sub-niche, 11-50) and a person
+# `_create_canary_person` writes with no seniority, role_type or
+# outreach_track. Only used when the live records cannot be read; dispatch
+# still routes a person pinned by `person_campaign` whose live key differs,
+# re-keyed onto the segment carrying the pinned campaign
+# (`route:segment_rekeyed`, dispatch.py 2026-10-06).
+CANARY_SEGMENT_KEY_FALLBACK = ("Property Management / no-sub / 11-50 / no-seniority / "
+                               "no-role / no-track")
+
+
+def _canary_segment_key(attio, record_id: str) -> str:
+    """The canary's routing segment key exactly as dispatch computes it:
+    `segment.key_and_facts` on the person and their company, both read by
+    id the way `Dispatcher._load_queued` reads them. Read-only.
+    `CANARY_SEGMENT_KEY_FALLBACK` when either read fails."""
+    try:
+        from .segment import key_and_facts
+        person = (attio.by_ids("people", [record_id]) or {}).get(record_id)
+        if person is None:
+            return CANARY_SEGMENT_KEY_FALLBACK
+        ref = (person.get("values") or {}).get("company") or []
+        company_id = ref[0].get("target_record_id") if ref else None
+        company = (attio.by_ids("companies", [company_id]) or {}).get(company_id) if company_id else None
+        return key_and_facts(person, company)[0] or CANARY_SEGMENT_KEY_FALLBACK
+    except Exception:
+        return CANARY_SEGMENT_KEY_FALLBACK
+
+
+def canary_routing_doc(*, record_id: str, campaign_id: str, segment_key: str) -> dict:
+    """PURE: the routing `dispatch execute` needs to push ONE per-lead
+    sales person, in the real `<date>-<batch>-final-routing.json` shape the
+    planner writes for a sales batch (`tools.planner.route`; e.g.
+    2026-10-06-sm-s2-b1-final-routing.json): the person's segment key
+    mapping to `{campaigns: [cid], require, require_by_campaign: {cid:
+    require}}` with `require` the sorted per-lead tokens (`email_1`,
+    `email_2`, `email_3`, `subject_1`), plus the reserved keys
+    `exercise_plan_routing_doc` already builds for one pick (`people`,
+    `person_campaign`, `channels`/`person_channel` all Email, empty
+    `person_vars`/`person_vars_expire`).
+
+    DS7 (2026-10-28): the canary used to pass `{"people": [rid]}` alone.
+    Dispatch routes by segment entry, so with none it judged no campaign
+    (preflight `campaigns: {}`, `route:campaign_failed_preflight`), never
+    printed a `PER-LEAD` line, and the canary refused 'could not parse'.
+    Raises `ValueError` rather than ever returning that people-only shape:
+    a blank record id, campaign id or segment key, or a segment key that is
+    not dispatch's six-part form (it could collide with a reserved key)."""
+    if not (record_id and campaign_id and segment_key):
+        raise ValueError(f"canary routing needs a record id, a campaign id and a segment key "
+                         f"(got {record_id!r}, {campaign_id!r}, {segment_key!r})")
+    if segment_key.count(" / ") != 5:
+        raise ValueError(f"not a dispatch segment key (six ' / '-joined parts): {segment_key!r}")
+    require = sorted(REQUIRED_VARS)
+    out: dict = {segment_key: {"campaigns": [campaign_id], "require": list(require),
+                               "require_by_campaign": {campaign_id: list(require)}}}
+    out.update(exercise_plan_routing_doc([{"record_id": record_id,
+                                           "campaign_ids": [campaign_id]}]))
+    return out
+
+
+def canary_routing_problems(routing: dict, *, record_id: str, campaign_id: str) -> list[str]:
+    """What dispatch would do with `routing`, judged by dispatch's OWN
+    routing parsers (`normalize_routing`, `routing_people`,
+    `routing_person_campaigns`, `routing_channels`,
+    `routing_person_channels`, `routing_person_vars(_expire)`,
+    `narrow_to_person`), never a re-implementation. `[]` = dispatch offers
+    exactly this one person exactly `campaign_id`, on Email, under the
+    per-lead require set; otherwise one line per broken part of the
+    contract. `cmd_canary` refuses on any line before dispatch runs."""
+    from . import dispatch as _d
+    problems: list[str] = []
+    plan = _d.normalize_routing(routing)
+    carrying = {k: e for k, e in plan.items() if campaign_id in e["campaigns"]}
+    if not carrying:
+        problems.append(f"no segment entry routes campaign {campaign_id} (dispatch would route "
+                        f"nothing: 'no campaigns routed')")
+    others = sorted({c for e in plan.values() for c in e["campaigns"]} - {campaign_id})
+    if others:
+        problems.append(f"segment entries also route {others}")
+    want = sorted(REQUIRED_VARS)
+    for key, entry in carrying.items():
+        got = (entry.get("require_by_campaign") or {}).get(campaign_id, entry["require"])
+        if sorted(got) != want:
+            problems.append(f"segment {key!r} requires {sorted(got)} for {campaign_id}, not {want}")
+    people = _d.routing_people(routing)
+    if people != {record_id}:
+        problems.append(f"people is {sorted(people) if people is not None else None}, "
+                        f"not [{record_id}]")
+    person_campaigns = _d.routing_person_campaigns(routing)
+    if person_campaigns != {record_id: campaign_id}:
+        problems.append(f"person_campaign is {person_campaigns}, not {{{record_id}: {campaign_id}}}")
+    if _d.routing_channels(routing) != {campaign_id: "Email"}:
+        problems.append(f"channels is {_d.routing_channels(routing)}, not {{{campaign_id}: Email}}")
+    if _d.routing_person_channels(routing) != {record_id: "Email"}:
+        problems.append(f"person_channel is {_d.routing_person_channels(routing)}, "
+                        f"not {{{record_id}: Email}}")
+    if _d.routing_person_vars(routing) or _d.routing_person_vars_expire(routing):
+        problems.append("person_vars/person_vars_expire are not empty (the copy comes from "
+                        "the person's approved send_vars, never routing vars)")
+    for key, entry in carrying.items():
+        offered = _d.narrow_to_person(entry["campaigns"], record_id, person_campaigns)
+        if offered != [campaign_id]:
+            problems.append(f"dispatch would offer {record_id} {offered} under {key!r}, "
+                            f"not [{campaign_id}]")
+    return problems
+
+
+def canary_campaign_refusal(*, level: str, campaign_id: str, donor: dict | None) -> str | None:
+    """PURE: the canary's campaign is the prod magnet campaign for
+    `--level` (its id off the Campaigns tab, `_campaign_ids('prod')`), and
+    the donor row must have been verified for that same campaign: the
+    render writes send_vars `_campaign` = the donor's campaign, and
+    dispatch sends only send_vars written for the campaign it routes to
+    (`send_vars_for`), so a donor from another level's campaign would be
+    held `push:review_pending` after the person exists. `None` = ok."""
+    name = _campaign_name_for_level(level)
+    if not name:
+        return f"REFUSED: unknown --level {level!r} (one of {', '.join(LEVELS_IN_ORDER)})"
+    if not campaign_id:
+        return (f"REFUSED: no Smartlead id for {name} on the {CAMPAIGNS_TAB} tab; nothing "
+                f"created")
+    donor_cid = str((donor or {}).get("campaign_id") or "")
+    if donor_cid != campaign_id:
+        return (f"REFUSED: donor {(donor or {}).get('record_id')} was verified for campaign "
+                f"{donor_cid or '(none)'} ({(donor or {}).get('campaign_name') or '?'}), not the "
+                f"--level {level} campaign {campaign_id} ({name}); the render and the dispatch "
+                f"must name the same campaign. Nothing created")
+    return None
+
+
 def _canary_verified_glob(pattern: str) -> list[str]:
     """Best-effort: every path under `tools/research/runs/` matching
     `pattern` (a glob), oldest to newest. Research's own naming for a
@@ -2681,6 +2820,12 @@ def _load_verified_rows(path: str | None) -> list[dict]:
                 row = dict(fields)
                 row.setdefault("record_id", rid)
                 row.setdefault("pair", f"{row.get('hook_id', '')}x{row.get('magnet_id', '')}")
+                # The real rows carry no `level` (live sm-s2-b1, 2026-10-28):
+                # without it "same level where possible" never matched and
+                # a canary took the first same-pair row at ANY level, whose
+                # campaign then differs from the --level campaign.
+                if not row.get("level"):
+                    row["level"] = _level_of_campaign_name(row.get("campaign_name"))
                 out.append(row)
             return out
         for key in ("rows", "verified", "picks"):
@@ -2946,6 +3091,15 @@ def cmd_canary(args) -> int:
                                address_is_e2e=True, push_count=1)
         print(msg, file=sys.stderr)
         return 2
+    # The canary's one campaign: the prod magnet campaign for --level, its
+    # id read off the Campaigns tab (never hard-coded), and the donor must
+    # have been verified for it (see canary_campaign_refusal).
+    campaign_name = _campaign_name_for_level(args.level)
+    campaign_id = cids_by_name.get(campaign_name, "")
+    refusal = canary_campaign_refusal(level=args.level, campaign_id=campaign_id, donor=donor)
+    if refusal:
+        print(refusal, file=sys.stderr)
+        return 2
     seed = canary_seed_address(stage, level=args.level, magnet_id=args.magnet)
     attio = _attio_client(apply=args.apply)
     canary_rid, prep_lines = _canary_prepare_person(attio=attio, apply=args.apply, seed=seed,
@@ -2955,15 +3109,25 @@ def cmd_canary(args) -> int:
     if not args.apply:
         # Dry: a dry Attio client, nothing created, nothing dispatched.
         print(f"DRY RUN: nothing written. With --apply: the steps above, then dispatch execute "
-              f"<routing people=[canary]> --batch {label} --label {dispatch_label} dry (must "
-              f"show 'PER-LEAD 1 would push', 0 other pushes and {seed}), then the same with "
-              f"--apply")
+              f"<one-person routing: canary -> {campaign_name} ({campaign_id}), Email, require "
+              f"{', '.join(sorted(REQUIRED_VARS))}> --batch {label} --label {dispatch_label} dry "
+              f"(must show 'PER-LEAD 1 would push', 0 other pushes and {seed}), then the same "
+              f"with --apply")
         return 0
     if not canary_rid:
         print("REFUSED: the canary person could not be prepared; nothing dispatched",
               file=sys.stderr)
         return 2
-    routing = {"people": [canary_rid]}
+    segment_key = _canary_segment_key(attio, canary_rid)
+    routing = canary_routing_doc(record_id=canary_rid, campaign_id=campaign_id,
+                                 segment_key=segment_key)
+    problems = canary_routing_problems(routing, record_id=canary_rid, campaign_id=campaign_id)
+    if problems:
+        print(f"REFUSED: canary routing breaks dispatch's contract: {'; '.join(problems)}",
+              file=sys.stderr)
+        return 2
+    print(f"  routing: {canary_rid} -> {campaign_name} ({campaign_id}) under segment "
+          f"{segment_key!r}")
     rc, out = _run_dispatch(routing, batch=label, label=dispatch_label, apply=False)
     dry = canary_dispatch_check(out, returncode=rc, apply=False, seed=seed)
     ok, msg = canary_guard(has_approved_magnet_dispatch=has_proof, donor_found=True,
@@ -2989,8 +3153,7 @@ def cmd_canary(args) -> int:
         print(f"FAILED: {seed} pushed but no enrollment on campaign {live['campaign_id']} "
               f"read back", file=sys.stderr)
         return 1
-    campaign_name = live["campaign"] or _campaign_name_for_level(args.level)
-    print(f"canary {seed} → {campaign_name} enrolled {enrollment_id}")
+    print(f"canary {seed} → {live['campaign'] or campaign_name} enrolled {enrollment_id}")
     return 0
 
 
@@ -5786,9 +5949,13 @@ def _selftest_checks() -> list[str]:
     check("canary_seed_address: matches canary.is_e2e by construction",
           canary.is_e2e(canary_seed_address("s2")), True)
 
-    stage_rows_exact = [{"record_id": "rid-s-exact", "pair": "H90x90", "level": "L2"}]
-    stage_rows_other_level = [{"record_id": "rid-s-other-level", "pair": "H90x90", "level": "L4"}]
-    exerciser_rows_exact = [{"record_id": "rid-x-exact", "pair": "H90x90", "level": "L2"}]
+    # campaign ids as `_cn_run`'s `_campaign_ids` stub names them (L4 cid-0 .. L1 cid-3).
+    stage_rows_exact = [{"record_id": "rid-s-exact", "pair": "H90x90", "level": "L2",
+                         "campaign_id": "cid-2"}]
+    stage_rows_other_level = [{"record_id": "rid-s-other-level", "pair": "H90x90", "level": "L4",
+                               "campaign_id": "cid-0"}]
+    exerciser_rows_exact = [{"record_id": "rid-x-exact", "pair": "H90x90", "level": "L2",
+                             "campaign_id": "cid-2"}]
     check("select_canary_donor: an exact (pair, level) match in the STAGE file wins outright",
           select_canary_donor(stage_rows_exact, exerciser_rows_exact,
                               hook_id="H90", magnet_id="90", level="L2")["record_id"],
@@ -5925,13 +6092,29 @@ def _selftest_checks() -> list[str]:
           (rc_cn_ap, "dry: PER-LEAD 1 would push · 0 other" in out_cn_ap,
            f"canary {cn_seed} → {cn_l2} enrolled enr-999" in out_cn_ap),
           (0, True, True))
-    check("cmd_canary --apply: routes ONLY the created canary person (never the donor), dry "
-          "first then --apply, both with --batch e2e-s2-canary --label e2e-s2-canary-dispatch",
+    # DS7 (2026-10-28): this check used to pin `{"people": [rid]}` itself,
+    # the routing dispatch cannot route (no segment entry), so the stubbed
+    # seam hid the live 'could not parse' refusal. It now pins the REAL
+    # builder's output (the fake Attio holds no canary record, so the
+    # fallback segment key) AND judges each routing cmd_canary handed the
+    # dispatch seam with dispatch's own parsers.
+    cn_routing = canary_routing_doc(record_id="canary-rid-xyz", campaign_id="cid-2",
+                                    segment_key=CANARY_SEGMENT_KEY_FALLBACK)
+    check("cmd_canary --apply: routes ONLY the created canary person (never the donor) to its "
+          "--level campaign, dry first then --apply, both with --batch e2e-s2-canary --label "
+          "e2e-s2-canary-dispatch",
           calls_cn_ap["dispatch"],
-          [({"people": ["canary-rid-xyz"]}, {"batch": "e2e-s2-canary",
-                                             "label": "e2e-s2-canary-dispatch", "apply": False}),
-           ({"people": ["canary-rid-xyz"]}, {"batch": "e2e-s2-canary",
-                                             "label": "e2e-s2-canary-dispatch", "apply": True})])
+          [(cn_routing, {"batch": "e2e-s2-canary", "label": "e2e-s2-canary-dispatch",
+                         "apply": False}),
+           (cn_routing, {"batch": "e2e-s2-canary", "label": "e2e-s2-canary-dispatch",
+                         "apply": True})])
+    check("cmd_canary --apply: every routing it hands dispatch passes dispatch's own routing "
+          "contract (a segment entry for cid-2 with the per-lead require, people/"
+          "person_campaign/channels for the canary) and is never the people-only shape",
+          [(sorted(r) != ["people"],
+            canary_routing_problems(r, record_id="canary-rid-xyz", campaign_id="cid-2"))
+           for r, _ in calls_cn_ap["dispatch"]],
+          [(True, []), (True, [])])
     check("cmd_canary: passes the donor through for render rather than routing to it",
           calls_cn_ap["prep_kw"]["donor"]["record_id"], "rid-s-exact")
 
@@ -6019,6 +6202,133 @@ def _selftest_checks() -> list[str]:
             os.unlink(path_vf)
         except OSError:
             pass
+    fd_vl, path_vl = _tmp.mkstemp(suffix=".json")
+    try:
+        with os.fdopen(fd_vl, "w", encoding="utf-8") as f:
+            json.dump({"people": {
+                "rid-l4": {"campaign_id": "4253751", "campaign_name": PROD_CAMPAIGN_NAMES[0],
+                           "hook_id": "H90", "magnet_id": "92"},
+                "rid-l3": {"campaign_id": "4253753", "campaign_name": PROD_CAMPAIGN_NAMES[1],
+                           "hook_id": "H90", "magnet_id": "92"}}}, f)
+        rows_vl = _load_verified_rows(path_vl)
+        check("_load_verified_rows: a real row with no `level` gets its level from its own "
+              "campaign_name, so an L3 canary takes the L3 donor, not the first same-pair row "
+              "(DS7 live rows carry no level)",
+              ([r["level"] for r in rows_vl],
+               select_canary_donor(rows_vl, [], hook_id="H90", magnet_id="92",
+                                   level="L3")["record_id"]),
+              (["L4", "L3"], "rid-l3"))
+    finally:
+        try:
+            os.unlink(path_vl)
+        except OSError:
+            pass
+
+    # ---- canary routing (DS7 live bug, 2026-10-28): the REAL builder,
+    # judged by dispatch's OWN routing parsers, never the stubbed seam.
+    from . import dispatch as _dsp
+    rt_rid, rt_cid = "7a9a0164-canary", "4253751"
+    rt_key = "Property Management / no-sub / 11-50 / no-seniority / no-role / no-track"
+    rt = canary_routing_doc(record_id=rt_rid, campaign_id=rt_cid, segment_key=rt_key)
+    per_lead_require = ["email_1", "email_2", "email_3", "subject_1"]
+    check("canary_routing_doc: the real final-routing shape for one per-lead sales person "
+          "(segment -> campaigns/require/require_by_campaign, people, channels, "
+          "person_channel, person_campaign, empty person_vars/person_vars_expire)",
+          rt,
+          {rt_key: {"campaigns": [rt_cid], "require": per_lead_require,
+                    "require_by_campaign": {rt_cid: per_lead_require}},
+           "person_campaign": {rt_rid: rt_cid}, "people": [rt_rid],
+           "channels": {rt_cid: "Email"}, "person_channel": {rt_rid: "Email"},
+           "person_vars": {}, "person_vars_expire": {}})
+    check("canary_routing_doc: carries exactly the reserved keys a planner final-routing "
+          "carries (2026-10-06-sm-s2-b1-final-routing.json), plus one segment key",
+          sorted(k for k in rt if k != rt_key),
+          sorted([_dsp.PEOPLE_KEY, _dsp.CHANNELS_KEY, _dsp.PERSON_CHANNEL_KEY,
+                  _dsp.PERSON_CAMPAIGN_KEY, _dsp.PERSON_VARS_KEY, _dsp.PERSON_VARS_EXPIRE_KEY]))
+    rt_plan = _dsp.normalize_routing(rt)
+    check("canary routing vs dispatch.normalize_routing: one segment routing the level "
+          "campaign under the per-lead require set (what dispatch's preflight judges)",
+          rt_plan, {rt_key: {"campaigns": [rt_cid], "require": per_lead_require,
+                             "require_by_campaign": {rt_cid: per_lead_require}}})
+    check("canary routing vs dispatch's people/person_campaign/channel parsers and "
+          "narrow_to_person: dispatch offers the canary exactly its one campaign, on Email",
+          (_dsp.routing_people(rt), _dsp.routing_person_campaigns(rt),
+           _dsp.routing_channels(rt), _dsp.routing_person_channels(rt),
+           _dsp.routing_person_vars(rt), _dsp.routing_person_vars_expire(rt),
+           _dsp.narrow_to_person(rt_plan[rt_key]["campaigns"], rt_rid,
+                                 _dsp.routing_person_campaigns(rt))),
+          ({rt_rid}, {rt_rid: rt_cid}, {rt_cid: "Email"}, {rt_rid: "Email"}, {}, {}, [rt_cid]))
+    check("canary_routing_problems: the real builder's routing passes dispatch's contract",
+          canary_routing_problems(rt, record_id=rt_rid, campaign_id=rt_cid), [])
+    people_only = canary_routing_problems({"people": [rt_rid]}, record_id=rt_rid,
+                                          campaign_id=rt_cid)
+    check("canary_routing_problems: the old people-only routing (the DS7 'could not parse' "
+          "bug: dispatch routes nothing) is caught, before any dispatch would run",
+          (bool(people_only), any("no segment entry routes campaign" in p for p in people_only),
+           _dsp.normalize_routing({"people": [rt_rid]})),
+          (True, True, {}))
+    check("canary_routing_problems: a routing that offers another campaign, or another "
+          "person, is caught",
+          [bool(canary_routing_problems(
+              canary_routing_doc(record_id=rt_rid, campaign_id="4253753", segment_key=rt_key),
+              record_id=rt_rid, campaign_id=rt_cid)),
+           bool(canary_routing_problems(
+               canary_routing_doc(record_id="someone-else", campaign_id=rt_cid,
+                                  segment_key=rt_key),
+               record_id=rt_rid, campaign_id=rt_cid))],
+          [True, True])
+    rt_raises = []
+    for kw in ({"record_id": rt_rid, "campaign_id": "", "segment_key": rt_key},
+               {"record_id": rt_rid, "campaign_id": rt_cid, "segment_key": ""},
+               {"record_id": "", "campaign_id": rt_cid, "segment_key": rt_key},
+               {"record_id": rt_rid, "campaign_id": rt_cid, "segment_key": "people"}):
+        try:
+            canary_routing_doc(**kw)
+            rt_raises.append(False)
+        except ValueError:
+            rt_raises.append(True)
+    check("canary_routing_doc: never produces a people-only (or reserved-key) routing: a "
+          "blank campaign/segment/record id or a non-segment key raises",
+          rt_raises, [True, True, True, True])
+
+    seg_attio = _FakeAttio(
+        people=[_fixture_person("p-seg", "lukaeric+e2e-s2-canary-l4-92@naironapp.com",
+                                company_id="co-seg")],
+        companies=[{"id": {"record_id": "co-seg"}, "values": {
+            "niche": [{"option": {"title": "Property Management"}}],
+            "employee_range": [{"option": {"title": "51-250"}}]}}])
+    check("_canary_segment_key: the canary's key exactly as dispatch computes it "
+          "(segment.key_and_facts on the person and their company); the fallback when the "
+          "person cannot be read",
+          (_canary_segment_key(seg_attio, "p-seg"), _canary_segment_key(_FakeAttio(), "nobody")),
+          ("Property Management / no-sub / 51-250 / no-seniority / no-role / no-track",
+           CANARY_SEGMENT_KEY_FALLBACK))
+    check("CANARY_SEGMENT_KEY_FALLBACK: is the key segment.key_and_facts gives the canary "
+          "company `_ensure_canary_company` writes and a canary person",
+          _canary_segment_key(_FakeAttio(
+              people=[_fixture_person("p-c", "x+e2e-s2-canary@naironapp.com", company_id="co-c")],
+              companies=[{"id": {"record_id": "co-c"}, "values": {
+                  "niche": [{"option": {"title": "Property Management"}}],
+                  "employee_range": [{"option": {"title": "11-50"}}]}}]), "p-c"),
+          CANARY_SEGMENT_KEY_FALLBACK)
+
+    check("canary_campaign_refusal: the donor's campaign must be the --level campaign; a "
+          "blank tab id or an unknown level refuses; a match clears",
+          [bool(canary_campaign_refusal(level="L2", campaign_id="cid-2",
+                                        donor={"record_id": "d", "campaign_id": "cid-0"})),
+           bool(canary_campaign_refusal(level="L2", campaign_id="",
+                                        donor={"record_id": "d", "campaign_id": "cid-2"})),
+           bool(canary_campaign_refusal(level="L9", campaign_id="cid-2",
+                                        donor={"record_id": "d", "campaign_id": "cid-2"})),
+           canary_campaign_refusal(level="L2", campaign_id="cid-2",
+                                   donor={"record_id": "d", "campaign_id": "cid-2"})],
+          [True, True, True, None])
+    rc_cn_xl, out_cn_xl, calls_cn_xl, _ = _cn_run(stage_rows=stage_rows_other_level, apply=True)
+    check("cmd_canary --apply: a donor verified for another level's campaign is refused "
+          "before any canary person is prepared or dispatched",
+          (rc_cn_xl, "must name the same campaign" in out_cn_xl, "prep_kw" in calls_cn_xl,
+           calls_cn_xl["dispatch"]),
+          (2, True, False, []))
 
     # ---- canary-clean (F22.9): canary_clean_targets, then cmd_canary_clean
     # end to end through monkeypatched factories.
