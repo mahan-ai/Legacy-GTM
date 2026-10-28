@@ -577,11 +577,9 @@ def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path
 #    The old one-fresh-line rules are gone: the 25-word / 2-sentence cap,
 #    the end-stop and magnet-echo joins, the same-shape and 80-word flags.
 
-_PARA, _LINE = '¶', '↵'
+_PARA, _LINE = '\u00b6', '\u21b5'
 _BREAKS = (_PARA, _LINE)
-_QUOTES = str.maketrans({'’': "'", '‘': "'", '“': '"', '”': '"'})
-
-
+_QUOTES = str.maketrans({'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"'})
 _TOKEN = re.compile(r"[\w']+|[^\w\s]")
 
 
