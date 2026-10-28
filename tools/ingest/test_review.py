@@ -479,7 +479,25 @@ MAG2 = _campaign(id="cid-mag2", name=MAG_NAME, sequences=[{"steps": [
     {"delay": 5, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_2}}"}]},
     {"delay": 0, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_3}}"}]},
 ]}])
-PL_CAMPAIGNS = {**CAMPAIGNS, "cid-mag": MAG, "cid-mag2": MAG2}
+# One magnet campaign per level (WAVE 4a draft cap, F26): same single-variant
+# shape as MAG, so the cap's level round-robin has somewhere to draw from.
+MAG_CIDS = {"L4": "cid-mag", "L3": "cid-mag-l3", "L2": "cid-mag-l2", "L1": "cid-mag-l1"}
+MAG_NAMES = {lvl: f"sales/Leasing/{lvl}/C-suite/11-250/magnet" for lvl in MAG_CIDS}
+MAG_NAMES["L4"] = MAG_NAME
+
+
+def _mag_campaign(cid: str, name: str):
+    return _campaign(id=cid, name=name, sequences=[{"steps": [
+        {"type": "email", "delay": 3, "delay_unit": "days",
+         "variants": [{"subject": "{{subject_1}}", "body": "{{email_1}}"}]},
+        {"delay": 5, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_2}}"}]},
+        {"delay": 0, "delay_unit": "days", "variants": [{"subject": "", "body": "{{email_3}}"}]},
+    ]}])
+
+
+PL_CAMPAIGNS = {**CAMPAIGNS, "cid-mag": MAG, "cid-mag2": MAG2,
+                **{MAG_CIDS[lvl]: _mag_campaign(MAG_CIDS[lvl], MAG_NAMES[lvl])
+                   for lvl in ("L3", "L2", "L1")}}
 BATCH = "loop-oct26-b1"
 HOOK_LINE = "I run a small property management company for my family's units."
 MAGNET_LINE = "I recorded a short walkthrough of how we answer leasing calls, just say yes and I'll send it."
@@ -505,13 +523,13 @@ def _pl_person(rid="m1", first="Mia", last="Ruiz", company="co-m1", **kw) -> dic
 
 
 def _pl_render(people, rows, *, batch=BATCH, dry_run=False, company_name="Atrium Management Company",
-               routing=None, fail_merge_ids=(), attio=None):
+               routing=None, fail_merge_ids=(), attio=None, max_drafts=review.MAX_DRAFTS):
     companies = [_company(f"co-{p['id']['record_id']}", name=company_name) for p in people]
     routing = routing or {PERSON_CAMPAIGN_KEY: {p["id"]["record_id"]: "cid-mag" for p in people}}
     attio = attio or _FakeAttio(people, companies, [], dry_run=dry_run, fail_merge_ids=fail_merge_ids)
     led = Ledger("ingest", REVIEW_REASONS, REVIEW_FLAGS)
     result = review.render(routing, attio, _Provider(PL_CAMPAIGNS), led, now=NOW,
-                           email_vars=rows, batch=batch)
+                           email_vars=rows, batch=batch, max_drafts=max_drafts)
     return result, attio, led
 
 
@@ -599,8 +617,9 @@ def test_v2_stops() -> None:
 
 def _rendered_once(rid="m1", **row_kw):
     """The person as Attio holds them after one apply render of this batch."""
-    person = _pl_person(rid)
-    _, attio, _ = _pl_render([person], {rid: _vrow(**row_kw)})
+    person = _pl_person(rid, company=f"co-{rid}")
+    _, attio, _ = _pl_render([person], {rid: _vrow(**row_kw)},
+                             routing={PERSON_CAMPAIGN_KEY: {rid: "cid-mag"}})
     w = attio.merges[0][2]
     return _status(person, status=w["hook_status"], text=w["review_email"], sv=json.loads(w["send_vars"]))
 
@@ -770,6 +789,142 @@ def test_v2_cli_vars_and_label() -> None:
         check("CLI: --vars files of two batches stop", (code, "different batches" in out.getvalue()), (1, True))
 
 
+# ------------------------------------------------------- draft cap (WAVE 4a)
+#
+# Luka 2026-10-28: "moving forward maximum of 10 drafts. no need for more."
+
+def test_fair_admit_order_round_robins_levels_then_groups() -> None:
+    """A pure trace of `_fair_admit_order`, no Attio involved: levels in
+    L4,L3,L2,L1 order (L2 absent here), and within a level, round-robin
+    across its groups before the plan's own order ever breaks a tie."""
+    keys = [("L4", "a"), ("L4", "a"), ("L3", "a"), ("L4", "b"), ("L3", "a"), ("L1", "a")]
+    order = review._fair_admit_order(keys)
+    check("round robin: L4/a, L3/a, L1/a, L4/b, L3/a(2nd), L4/a(2nd)",
+          order, [0, 2, 5, 3, 4, 1])
+
+
+def _cap_people(counts: dict[str, int]):
+    """`counts` e.g. `{'L4': 7, 'L3': 6, 'L2': 6, 'L1': 6}`: that many fresh
+    per-lead picks per level, each its own hook x magnet pair, in the plan's
+    own order (level by level, as `counts` iterates). Returns (people,
+    person_campaign, email_vars) for `_pl_render`."""
+    people, person_campaign, rows = [], {}, {}
+    for lvl, n in counts.items():
+        cid, name = MAG_CIDS[lvl], MAG_NAMES[lvl]
+        for i in range(1, n + 1):
+            rid = f"{lvl.lower()}-{i}"
+            people.append(_pl_person(rid, company=f"co-{rid}"))
+            person_campaign[rid] = cid
+            rows[rid] = _vrow(campaign_id=cid, campaign_name=name,
+                              hook_id=f"H{90 + i}", magnet_id=str(90 + i))
+    return people, person_campaign, rows
+
+
+def test_draft_cap_spreads_fairly_and_holds_the_rest() -> None:
+    """25 fresh per-lead picks, the default cap (10): exactly 10 written,
+    15 held `review:over_cap`, untouched; the 10 written spread across
+    every level rather than draining L4 first."""
+    from collections import Counter
+    people, person_campaign, rows = _cap_people({"L4": 7, "L3": 6, "L2": 6, "L1": 6})
+    result, attio, led = _pl_render(people, rows, routing={PERSON_CAMPAIGN_KEY: person_campaign})
+    check("balanced", led.balanced(), True)
+    check("25 arrive", _stage(led)["arrived"], 25)
+    check("cap counters: 10 written, 15 held", (result["max_drafts"], result["drafts_written"],
+                                                result["drafts_held"]), (10, 10, 15))
+    check("exactly 10 render rows, 10 Attio writes, all hook_status draft",
+          (len(result["renders"]), len(attio.merges),
+           all(w[2].get("hook_status") == "draft" for w in attio.merges)),
+          (10, 10, True))
+    held = [r for r in _stage(led)["stopped"] if r["reason"] == "review:over_cap"]
+    check("the other 15 stop review:over_cap, nothing else does", len(held), 15)
+    levels = Counter(r["record_id"].split("-")[0].upper() for r in result["renders"])
+    check("fair spread: every level represented, round-robin by level first",
+          dict(levels), {"L4": 3, "L3": 3, "L2": 2, "L1": 2})
+
+
+def test_draft_cap_never_holds_an_approval_or_luka_edit() -> None:
+    """25 fresh picks (over the cap) alongside a person Luka already
+    approved and a person Luka already edited, both from this batch: the
+    cap counts them first (they are never drafts) and never holds them."""
+    people, person_campaign, rows = _cap_people({"L4": 7, "L3": 6, "L2": 6, "L1": 6})
+
+    approved = _rendered_once("appr-1")
+    _status(approved, status="approved")
+    edited = _rendered_once("edit-1")
+    _status(edited, text=edited["values"]["review_email"][0]["value"].replace(
+        HOOK_LINE, "A line Luka actually wrote."))
+
+    people += [approved, edited]
+    person_campaign["appr-1"] = person_campaign["edit-1"] = "cid-mag"
+    rows["appr-1"] = _vrow()
+    rows["edit-1"] = _vrow(email_1=EMAIL_1.replace("small", "tiny"))
+
+    result, attio, led = _pl_render(people, rows, routing={PERSON_CAMPAIGN_KEY: person_campaign})
+    check("27 arrive; the cap still only ever means 10 NEW drafts",
+          (_stage(led)["arrived"], result["drafts_written"]), (27, 10))
+    outcomes = {r["record_id"]: r["outcome"] for r in result["renders"]
+               if r["record_id"] in ("appr-1", "edit-1")}
+    check("the approval and the edit are both kept outside the cap",
+          outcomes, {"appr-1": "approval_kept", "edit-1": "luka_edit_kept"})
+    check("nothing written for either of them",
+          [m for m in attio.merges if m[1] in ("appr-1", "edit-1")], [])
+    check("12 render rows total: 10 new drafts + the approval + the edit",
+          len(result["renders"]), 12)
+    check("still 15 held review:over_cap among the 25 fresh picks",
+          len([r for r in _stage(led)["stopped"] if r["reason"] == "review:over_cap"]), 15)
+
+
+def test_max_drafts_zero_writes_everything() -> None:
+    """`--max-drafts 0`, only on an explicit flag: no cap at all."""
+    people, person_campaign, rows = _cap_people({"L4": 7, "L3": 6, "L2": 6, "L1": 6})
+    result, attio, led = _pl_render(people, rows, routing={PERSON_CAMPAIGN_KEY: person_campaign},
+                                    max_drafts=0)
+    check("no cap: all 25 written, none held", (len(result["renders"]), len(attio.merges),
+                                                result["drafts_held"]), (25, 25, 0))
+    check("no over_cap stop exists", any(r["reason"] == "review:over_cap"
+                                        for r in _stage(led)["stopped"]), False)
+    check("balanced", led.balanced(), True)
+    check("cap is falsy, so run() prints no cap line for this report", result["max_drafts"], 0)
+
+
+def test_cli_max_drafts_flag() -> None:
+    """The CLI wiring end to end: the default caps at `MAX_DRAFTS`
+    (printed as a `cap N:` line) and an explicit `--max-drafts 0` lifts it,
+    over the same 25-pick batch."""
+    import contextlib as _cl
+    import io as _io
+    import os as _os
+    import tempfile as _tf
+    from .test_ingest import _attio_class, _swap
+    people, person_campaign, rows = _cap_people({"L4": 7, "L3": 6, "L2": 6, "L1": 6})
+    companies = [_company(f"co-{p['id']['record_id']}", name="Atrium Management Company")
+                for p in people]
+
+    class _SP:
+        @staticmethod
+        def get(**kw):
+            return _Provider(PL_CAMPAIGNS)
+    with _tf.TemporaryDirectory() as d, isolated_runs():
+        rpath = _os.path.join(d, "routing.json")
+        json.dump({PERSON_CAMPAIGN_KEY: person_campaign}, open(rpath, "w"))
+        vpath = _os.path.join(d, "a-email1-verified.json")
+        json.dump({"run_id": "a", "batch": BATCH, "people": rows}, open(vpath, "w"))
+
+        attio = _FakeAttio(people, companies, [], dry_run=True)
+        out = _io.StringIO()
+        with _swap(review, Attio=_attio_class(attio), sending_provider=_SP), _cl.redirect_stdout(out):
+            code = review.main(["render", rpath, "--vars", vpath])
+        check("CLI default: exit 0, cap 10 line printed, nothing applied (dry run)",
+              (code, "cap 10: 10 written, 15 held review:over_cap" in out.getvalue()), (0, True))
+
+        attio2 = _FakeAttio(people, companies, [], dry_run=True)
+        out = _io.StringIO()
+        with _swap(review, Attio=_attio_class(attio2), sending_provider=_SP), _cl.redirect_stdout(out):
+            code = review.main(["render", rpath, "--vars", vpath, "--max-drafts", "0"])
+        check("CLI --max-drafts 0: exit 0, 25 personalized rendered, no cap line",
+              (code, "25 personalized" in out.getvalue(), "cap " in out.getvalue()), (0, True, False))
+
+
 def main() -> int:
     for fn in (
         test_render_dry_writes_nothing_and_accounts_for_everyone,
@@ -796,6 +951,11 @@ def main() -> int:
         test_v2_podcast_pick_in_the_same_routing_is_unchanged,
         test_v2_partial_report_on_a_crash,
         test_v2_cli_vars_and_label,
+        test_fair_admit_order_round_robins_levels_then_groups,
+        test_draft_cap_spreads_fairly_and_holds_the_rest,
+        test_draft_cap_never_holds_an_approval_or_luka_edit,
+        test_max_drafts_zero_writes_everything,
+        test_cli_max_drafts_flag,
     ):
         fn()
     if FAILURES:
