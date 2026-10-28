@@ -45,8 +45,9 @@ NAMES = {'acc-atrium': 'Atrium Management Company', 'acc-blue': 'Blue Hill Prope
          'acc-oak': 'Oak Rentals Inc', 'acc-hire': 'Harbor Homes Realty',
          'acc-canary': 'Nairon E2E Canary', 'acc-blank': ''}
 
-# W1 changes cfg.email_1_frame to this in wave 4a; tests set it on the
-# built config so they never depend on the constant (email1 reads the cfg).
+# The wave-4a frame (W1i, integrated): hook and magnet as separate
+# paragraphs. Tests set it on the built config so email1 is proven to read
+# the cfg, never the constant; test_prepare_texts pins that the two agree.
 FRAME = 'Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka'
 OLD_FRAME = 'Hi {{first_name}},\n\n{{hook}} {{magnet}}\n\nBest,\nLuka'
 # Luka's texts, 2026-10-28 (decisions.md): H90 Direct, H91 Slow listing,
@@ -282,6 +283,12 @@ def test_prepare_texts() -> None:
         res = prep(tmp, config_path=config(tmp, name='old-frame.yaml', frame=OLD_FRAME))
         p = res['run'].load()['people']['p-atrium-l4']
         check('TXT the frame is read from the config, never hard-coded', p['email_1_frame'], OLD_FRAME)
+
+        # Integrated (W1i + W3j): the frame these tests set is the code's,
+        # and a config built from the sheet carries it, with no override.
+        check("TXT the tests' FRAME is the code's EMAIL_1_FRAME", FRAME, oc.EMAIL_1_FRAME)
+        built, _problems = oc.build(luka_sheet().raw(), '2026-10-26T00:00:00Z')
+        check('TXT a config built from the sheet carries that frame', getattr(built, 'email_1_frame', None), FRAME)
 
         res = prep(tmp, config_path=config(tmp, name='no-example.yaml',
                                            texts={**LUKA_TEXTS, ('hook', 'H90'): {'example': ''}}))
