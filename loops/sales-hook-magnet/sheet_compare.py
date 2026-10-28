@@ -38,8 +38,15 @@ Keying (never by position — see CONTEXT.md §2.4, §3.2, §9.2):
     silently skipped just because it has no name to key by.
 
 A TEST row/column is one whose id is >= 90 (hooks 'H90'.., magnets and
-assets '90'..). Every TEST row's name cell (column B) must start
-'TEST · ' — a TEST-numbered row that doesn't is a hard error (exit 1).
+assets '90'..). A magnet id (a Lead magnets row id or a Hook x magnet
+column id) also accepts one optional leading 'M'/'m' ('M90' same as
+'90') — Luka renamed the sheet's TEST magnets 90-93 to M90-M93,
+2026-10-28, the same normalisation tools/ingest/outreach_copy.py applies
+at parse time — so a TEST magnet keyed '90' in one snapshot and 'M90' in
+another both read as magnet id 90, a TEST id either way. Hook ids and
+asset ids take no such prefix. Every TEST row's name cell (column B)
+must start 'TEST · ' — a TEST-numbered row that doesn't is a hard error
+(exit 1).
 
 Every cell of every non-TEST row counts as Luka's (including his cells in
 a newly appended column, such as Signal on Hooks or Link on Follow-up
@@ -74,11 +81,16 @@ TEST_NAME_PREFIX = f'TEST {MIDDOT} '
 
 # The id pattern per tab/label, used both to recognise a TEST id (number
 # >= 90) and to require its name cell when scanning rows. The matrix tab's
-# own rows are hook rows, so it uses the Hooks pattern.
+# own rows are hook rows, so it uses the Hooks pattern. 'Lead magnets'
+# accepts one optional leading 'M'/'m' before the digits (M90 -> 90): Luka
+# renamed the sheet's TEST magnets 90-93 to M90-M93, 2026-10-28, and this
+# is a Lead magnets row id, so it takes the same optional prefix as
+# `_normalize_magnet_id` in tools/ingest/outreach_copy.py. 'Follow-up
+# assets' ids take no such prefix.
 ID_PATTERN = {
     'Hooks': r'H(\d+)',
     MATRIX_TAB: r'H(\d+)',
-    'Lead magnets': r'(\d+)',
+    'Lead magnets': r'[Mm]?(\d+)',
     'Follow-up assets': r'(\d+)',
 }
 
@@ -140,17 +152,29 @@ def is_test_id(label: str, key: str):
 
 
 def is_test_magnet_col(colkey: str) -> bool:
-    return bool(re.fullmatch(r'\d+', colkey)) and int(colkey) >= 90
+    """True for a magnet column keyed by a TEST id (number >= 90), with an
+    optional leading 'M'/'m' accepted and ignored ('M90' same as '90') —
+    same normalisation as `magnet_col_id` and `ID_PATTERN['Lead
+    magnets']`, so this stays correct even if ever called directly on an
+    unnormalised key."""
+    m = re.fullmatch(r'[Mm]?(\d+)', colkey)
+    return bool(m) and int(m.group(1)) >= 90
 
 
 def magnet_col_id(label) -> str:
-    """The id from a matrix column header like '90 · TEST · Walkthrough
-    link': the text before the first middle dot, or the leading digits if
-    there is no middle dot."""
+    """The normalised id from a matrix column header like '90 · TEST ·
+    Walkthrough link' or 'M90 · TEST · Walkthrough link': the digits
+    before the first middle dot (or the leading digits with no middle
+    dot), with an optional leading 'M'/'m' stripped first. Luka renamed
+    the sheet's TEST magnets 90-93 to M90-M93, 2026-10-28; stripping the
+    'M' here means a TEST magnet column headed '90 · ...' in one snapshot
+    and 'M90 · ...' in another key identically, so a rename alone is a
+    TEST-column change, never a Luka-cell change (same normalisation as
+    `_normalize_magnet_id` in tools/ingest/outreach_copy.py)."""
     s = str(label).strip()
     if MIDDOT in s:
-        return s.split(MIDDOT, 1)[0].strip()
-    m = re.match(r'^(\d+)', s)
+        s = s.split(MIDDOT, 1)[0].strip()
+    m = re.match(r'^[Mm]?(\d+)', s)
     return m.group(1) if m else s
 
 

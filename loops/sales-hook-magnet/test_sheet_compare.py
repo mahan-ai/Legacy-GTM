@@ -454,6 +454,82 @@ def test_duplicate_header_is_error():
     )
 
 
+def test_magnet_m_rename_zero_luka_changes():
+    """Luka renamed the sheet's TEST magnet ids 90/91 to M90/M91 and added
+    two more, M92/M93 (2026-10-28, CONTEXT.md decisions). An old snapshot
+    keyed 90/91 and a new one keyed M90/M91/M92/M93 — same TEST rows, same
+    TEST matrix columns and headers, just renamed/grown — must still
+    report 0 Luka cells changed: a TEST id's rename is a TEST-row/column
+    change, never a Luka-cell change."""
+    live = load_live()
+    before = build_full_test_after(live)  # magnets 90/91, matrix cols '90 · ...' / '91 · ...'
+
+    after = copy.deepcopy(before)
+    magnets = after['Lead magnets']
+    for row in magnets:
+        if row and row[0] == '90':
+            row[0] = 'M90'
+        elif row and row[0] == '91':
+            row[0] = 'M91'
+    magnets.append(['M92', 'TEST · Direct Pitch + Video', 'Live', 'A short AI pitch video',
+                     'I made a short video pitch for {{company}}. Want me to send it?',
+                     'Following up, want the pitch video for {{company}}?',
+                     'Last note, want the pitch video?',
+                     'Names [asset 90]. Offer call times from the deliver by date on.',
+                     'L4, L3, L2, L1', 'L4, L3, L2, L1'])
+    magnets.append(['M93', 'TEST · Direct Question + Video', 'Live', 'A short AI question video',
+                     'I made a short video on a question for {{company}}. Want me to send it?',
+                     'Following up, still want the question video for {{company}}?',
+                     'Last note, want the question video?',
+                     'Names [asset 90]. Offer call times from the deliver by date on.',
+                     'L4, L3, L2, L1', 'L4, L3, L2, L1'])
+    after['Lead magnets'] = magnets
+
+    matrix = after[sc.MATRIX_TAB]
+    old_90 = f'90 {sc.MIDDOT} TEST {sc.MIDDOT} Walkthrough link'
+    old_91 = f'91 {sc.MIDDOT} TEST {sc.MIDDOT} Custom after-hours check'
+    header = [
+        f'M90 {sc.MIDDOT} TEST {sc.MIDDOT} Walkthrough link' if c == old_90 else
+        f'M91 {sc.MIDDOT} TEST {sc.MIDDOT} Custom after-hours check' if c == old_91 else c
+        for c in matrix[1]
+    ]
+    header = header + [f'M92 {sc.MIDDOT} TEST {sc.MIDDOT} Direct Pitch + Video',
+                        f'M93 {sc.MIDDOT} TEST {sc.MIDDOT} Direct Question + Video']
+    check_true('fixture sanity: 90/91 headers found to rename', old_90 in matrix[1] and old_91 in matrix[1], matrix[1])
+    matrix[1] = header
+    matrix[0] = matrix[0] + ['', '']  # M92/M93 sit under the same TEST SALES label, no new section cell needed
+    after[sc.MATRIX_TAB] = matrix
+
+    lines, code = run_compare(before, after)
+    check('magnet M-rename: exit code', code, 0)
+    check_true(
+        'magnet M-rename: 0 Luka cells changed',
+        first_line(lines).startswith("Luka's cells changed: 0 "),
+        first_line(lines),
+    )
+    check('magnet M-rename: last line is PASS', lines[-1], "PASS: Luka's cells unchanged")
+
+
+def test_luka_magnet_row_edit_is_still_luka():
+    """Regression guard for the M-prefix widening: Luka's own numbered
+    magnet rows (1-24) must still classify as his, not get swept up by
+    the widened 'Lead magnets' id pattern."""
+    live = load_live()
+    after = copy.deepcopy(live)
+    magnets = after['Lead magnets']
+    row7 = next(r for r in magnets if r and r[0] == '7')
+    check_true('fixture sanity: row is magnet 7', row7[0] == '7', row7)
+    row7[3] = 'A different thing they get entirely.'  # 'What they get' column
+    lines, code = run_compare(live, after)
+    check('edit magnet 7: changed count', first_line(lines).split(f' {sc.MIDDOT} ')[0], "Luka's cells changed: 1")
+    check('edit magnet 7: exit code', code, 1)
+    check_true(
+        'edit magnet 7: detail line names magnet 7, class LUKA',
+        any(ln.startswith(f'Lead magnets {sc.MIDDOT} 7 {sc.MIDDOT}') and ln.endswith(f'{sc.MIDDOT} LUKA') for ln in lines[1:-1]),
+        lines,
+    )
+
+
 def test_missing_tab_file_is_error():
     live = load_live()
     before_dir = write_dir(live)
@@ -480,6 +556,8 @@ TESTS = (
     test_norm_header_drops_parens_and_collapses_separators,
     test_duplicate_header_is_error,
     test_test_numbered_row_without_prefix_is_error,
+    test_magnet_m_rename_zero_luka_changes,
+    test_luka_magnet_row_edit_is_still_luka,
     test_missing_tab_file_is_error,
 )
 
