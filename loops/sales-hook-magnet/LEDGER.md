@@ -143,3 +143,8 @@ DS6 archive | done | Luka AskUserQuestion "Yes, archive it"; archived-batches.js
 DS6 exerciser routing seam | data patched for this run; code fix wave 4f W5n wf_0e8d8a90-a5f | exerciser wrote <date>-<label>-routing.json {person_campaign}; batch tools read -final-routing.json {people} | -
 Review page v3 | published | dev threads with replies, on-it and delivery | -
 Wave 4f (wf_0e8d8a90-a5f) W5n exerciser final-routing.json | PASS | da3ef4df, merged | -
+Dev redeploy on main 5225c421 | done | both dev functions commit 5225c421, magnet on, autosend on, import smoke ok | -
+DS6 seed threads | WAITING | 7 b1 threads stalled: getnairon dev sender back at 10/day (a mailbox ramp job ran 2026-10-28 ~11:00Z, runs/2026-10-28-limits-ramp-1028-1500.json, reset my 300) and sent 10/10; naironsystems senders 6-9/10 | complete when caps reset (UTC day)
+Prod edits commit (Luka "you do it for me") | committed as-is | prod-wip-1027 236ff1e7 on 633f842b: 6 shipped files byte-identical to the prod gtm-reply-agent zip + slack-action.ts ids (Kill / Not a real reply on every draft); no Loop trailer (not loop code) | -
+Integration sm/int-prodwip = main 5225c421 + prod-wip-1027 | 76e0c622 | merge clean; fast suite 1 of 215 test_magnet_reply fails: W4B_BASE pinned to d20cab3c sees the new Kill/Not-real buttons -> wave 4g W6 reference fix wf_4f7e6d4d-574 | -
+DS6 verifier | running | fresh read-only agent | -
