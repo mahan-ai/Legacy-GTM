@@ -3306,7 +3306,8 @@ def exercise_plan_assignment(stage: str, live_pairs) -> tuple[list[tuple[str, st
     runnable = [(h, m, lvl) for (h, m), (_key, lvl) in zip(pairs, levels) if lvl]
     unfit = [(h, m, f"no L1-L4 level in its fit ({','.join(fits[(h, m)]) or 'none'})")
              for (h, m), (_key, lvl) in zip(pairs, levels) if not lvl]
-    missing = [(h, m, "not Live right now") for h, m in exercise_plan_not_exercised(stage, list(fits))]
+    missing = [(h, m, "not a Live pair right now: unticked, a side not Live, or no shared level")
+               for h, m in exercise_plan_not_exercised(stage, list(fits))]
     return runnable, unfit + missing
 
 
@@ -3408,8 +3409,8 @@ def cmd_exercise_plan(args) -> int:
     for hook_id, magnet_id, reason in missing:
         print(f"  {hook_id}x{magnet_id}: not exercised ({reason})", file=sys.stderr)
     if pairs and not any(level in _EXERCISE_LOW_LEVELS for _h, _m, level in pairs):
-        print(f"  note: no exercised pair fits L1 or L2 in this config (DS6 wants at least "
-              f"one on an L1 or L2 seed)", file=sys.stderr)
+        print("  note: no exercised pair fits L1 or L2 in this config (DS6 wants at least "
+              "one on an L1 or L2 seed)", file=sys.stderr)
     if not pairs:
         print(f"REFUSED: no Live pair for stage {args.stage} could be resolved "
               f"(outreach copy config unreadable, or nothing Live yet)", file=sys.stderr)
@@ -6104,7 +6105,8 @@ def _selftest_checks() -> list[str]:
           ([("H90x90", "L4"), ("H90x91", "L1"), ("H91x90", "L3"), ("H91x91", "L2")], []))
     check("exercise_plan_assignment: a wanted pair that isn't Live is listed with its reason",
           exercise_plan_assignment("s1", real_s1_pairs[:3])[1],
-          [("H91", "91", "not Live right now")])
+          [("H91", "91", "not a Live pair right now: unticked, a side not Live, or no shared "
+                          "level")])
     globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(real_s1_pairs)
     try:
         buf_rl = io.StringIO()
