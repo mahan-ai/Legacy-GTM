@@ -134,3 +134,6 @@ Wave 4a W4k 10-draft cap | FAIL after retry | 771d6c50 | cross-run counting frag
 Integration branch sm/int4a = main dfb4e16f + W1i + W3j | 705a7fc2 | wave 4d wf_cd0c3eda-e69: Wint (align frame-pinned tests + check uses stale_reason) and W4l (per-run cap 10, guards byte-identical) | -
 DS6 dev replies (cont.) | PASS | l3-h91x90 (L3, M90) "Yes please" 13:39:45 -> card Hook H91 + Magnet 90, Scheduled ~4 min, magnet 90 needed; l2-h91x91 (H91) "That's not our listing." -> draft (other: wrong person, ask who handles leasing), no magnet registered | smoke "yes + question" sent 13:39:58 to the slow dev mailbox, not yet relayed
 Wave 4c (wf_adfe84fa-53f) W7h delivery copy | FAIL after retry | 5040c66d | times-question strip also deleted call-offer questions -> wave 4e W7i (narrow patterns) wf_ffbb1204-ca4
+Wave 4d (wf_cd0c3eda-e69) Wint integration (frame + aligned tests + check uses stale_reason) | PASS | 34acb260 | -
+Wave 4d W4l review cap 10 per run | PASS | 8533f289 | -
+main after merges int4a + W4l | a4786a6c | committed export now STALE (old frame) until re-export; re-export waits for Luka's M92 follow-ups + link
