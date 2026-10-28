@@ -136,17 +136,24 @@ def test_render_dry_writes_nothing_and_accounts_for_everyone() -> None:
 
 
 def test_render_apply_writes_send_vars_text_and_draft() -> None:
+    """p5's hook-only first-render reset is a safety demotion the cap never
+    holds (HIGH, WAVE 4a): it writes inline as the main loop reaches it,
+    BEFORE p1's researched draft (held for the cap, written after the main
+    loop) — so the two merges land in reverse-of-pick order. The write
+    content, not its position, is what this pins; `by_id` makes the check
+    order-independent."""
     people, routing = _six()
     result, attio, led = _render(people, routing, dry_run=False)
+    by_id = {m[1]: m for m in attio.merges}
     check("apply: the listing pick gets send_vars, review_email and hook_status draft; "
           "the hook pick's first render resets its older approval to draft",
-          attio.merges,
-          [("people", "p1", {"send_vars": json.dumps(send_vars(), sort_keys=True),
-                             "review_email": SLOW_TEXT, "hook_status": "draft"}),
-           ("people", "p5", {"review_email": HOOK_TEXT, "hook_status": "draft"})])
+          by_id,
+          {"p1": ("people", "p1", {"send_vars": json.dumps(send_vars(), sort_keys=True),
+                                   "review_email": SLOW_TEXT, "hook_status": "draft"}),
+           "p5": ("people", "p5", {"review_email": HOOK_TEXT, "hook_status": "draft"})})
     check("apply: written counted", result["written"], 2)
     check("send_vars carry the facts, the campaign row and the expiry",
-          json.loads(attio.merges[0][2]["send_vars"]), send_vars())
+          json.loads(by_id["p1"][2]["send_vars"]), send_vars())
 
 
 def test_unchanged_render_keeps_the_status_and_a_changed_one_resets_it() -> None:
@@ -914,8 +921,8 @@ def test_cli_max_drafts_flag() -> None:
         out = _io.StringIO()
         with _swap(review, Attio=_attio_class(attio), sending_provider=_SP), _cl.redirect_stdout(out):
             code = review.main(["render", rpath, "--vars", vpath])
-        check("CLI default: exit 0, cap 10 line printed, nothing applied (dry run)",
-              (code, "cap 10: 10 written, 15 held review:over_cap" in out.getvalue()), (0, True))
+        check("CLI default: exit 0, cap 10 line printed with the dry verb, nothing applied",
+              (code, "cap 10: 10 would write, 15 held review:over_cap" in out.getvalue()), (0, True))
 
         attio2 = _FakeAttio(people, companies, [], dry_run=True)
         out = _io.StringIO()
@@ -923,6 +930,94 @@ def test_cli_max_drafts_flag() -> None:
             code = review.main(["render", rpath, "--vars", vpath, "--max-drafts", "0"])
         check("CLI --max-drafts 0: exit 0, 25 personalized rendered, no cap line",
               (code, "25 personalized" in out.getvalue(), "cap " in out.getvalue()), (0, True, False))
+
+
+def test_cli_max_drafts_rejects_negative() -> None:
+    """LOW (verifier, 2026-10-28): a negative cap has no sane meaning (it
+    would admit all-but-|N| and report a held count past what is pending);
+    the CLI stops before it ever opens the routing file or Attio."""
+    import contextlib as _cl
+    import io as _io
+    out = _io.StringIO()
+    with _cl.redirect_stdout(out):
+        code = review.main(["render", "/does/not/exist.json", "--max-drafts", "-1"])
+    check("STOP, exit 1, routing file never opened", (code, "must be 0 or more" in out.getvalue()),
+          (1, True))
+
+
+def test_draft_cap_never_holds_a_hook_only_reset() -> None:
+    """HIGH (verifier, 2026-10-28): a hook-only pick's FIRST render that
+    resets an older decided `hook_status` to draft is the 2026-10-06
+    safety guard ("a verdict given before Luka ever saw an email does not
+    cover this one"), never a new draft to ration. Holding it over the cap
+    would leave `hook_status: approved` with no `review_email` ever shown
+    — and a hook-only pick's ONLY dispatch gate is pre-flight's bare
+    `gate:hook_not_approved`, so dispatch would then send an email Luka
+    never saw. 25 other picks sit well over the cap in the same run."""
+    people, person_campaign, rows = _cap_people({"L4": 7, "L3": 6, "L2": 6, "L1": 6})
+    eve = _person("eve-h", "Eve", "Ng", "eve-h@x.example", company="co-eve-h",
+                  hook="loved your episode")   # hook_status defaults "approved"
+    people.append(eve)
+    person_campaign["eve-h"] = "cid-hook"
+
+    result, attio, led = _pl_render(people, rows, routing={PERSON_CAMPAIGN_KEY: person_campaign})
+    eve_write = next((m for m in attio.merges if m[1] == "eve-h"), None)
+    check("the hook-only reset is written even though the batch is over the cap",
+          eve_write[2] if eve_write else None,
+          {"review_email": HOOK_TEXT, "hook_status": "draft"})
+    check("eve never stops review:over_cap",
+          any(r["id"] == "eve-h" for r in _stage(led)["stopped"]), False)
+    check("eve is in renders with outcome reset_to_draft, flagged",
+          next(r["outcome"] for r in result["renders"] if r["record_id"] == "eve-h"),
+          "reset_to_draft")
+    check("the 25 per-lead picks are capped exactly as before: 10 written, 15 held",
+          (result["drafts_written"], result["drafts_held"]), (10, 15))
+    check("26 arrive, 11 pass (10 capped drafts + eve's safety reset)",
+          (_stage(led)["arrived"], _stage(led)["passed"]), (26, 11))
+
+
+def test_draft_cap_counts_across_reruns_of_the_same_batch() -> None:
+    """MEDIUM (verifier, 2026-10-28): decisions.md 2026-10-28's "at most 10
+    drafts per round" is the whole batch, not one `render` invocation —
+    dispatch.sh and approve_drafts tell the operator to re-run
+    `review render --apply` on a missing or partial report, so a second
+    run over the same batch is a normal path and must not draft 10 more
+    on top of the first 10 (repro B: the newest report would otherwise
+    hold 20 renders, which approve_drafts flips together)."""
+    import contextlib as _cl
+    import io as _io
+    people, person_campaign, rows = _cap_people({"L4": 7, "L3": 6, "L2": 6, "L1": 6})
+    routing = {PERSON_CAMPAIGN_KEY: person_campaign}
+    companies = [_company(f"co-{p['id']['record_id']}", name="Atrium Management Company")
+                for p in people]
+    with isolated_runs():
+        attio1 = _FakeAttio(people, companies, [], dry_run=False)
+        with _cl.redirect_stdout(_io.StringIO()):
+            rep1 = review.run(routing, attio1, _Provider(PL_CAMPAIGNS), label=f"{BATCH}-review",
+                              apply=True, email_vars=rows, batch=BATCH)
+        check("run 1: applied, 10 written", (rep1["applied"], rep1["report"]["review"]["drafts_written"]),
+              (True, 10))
+
+        # A second run over the SAME batch (e.g. a re-run after a missing
+        # or partial report): the budget is already spent, even though
+        # this fixture's Attio reports all 25 fresh again.
+        attio2 = _FakeAttio(people, companies, [], dry_run=False)
+        with _cl.redirect_stdout(_io.StringIO()):
+            rep2 = review.run(routing, attio2, _Provider(PL_CAMPAIGNS), label=f"{BATCH}-review",
+                              apply=True, email_vars=rows, batch=BATCH)
+        check("run 2 on the same batch: nothing new written",
+              (rep2["report"]["review"]["drafts_written"], len(attio2.merges)), (0, 0))
+        check("run 2: all 25 stop review:over_cap, the budget is 0",
+              len([s for s in rep2["stages"][0]["stopped"] if s["reason"] == "review:over_cap"]),
+              25)
+
+        # A different batch gets its own fresh budget.
+        attio3 = _FakeAttio(people, companies, [], dry_run=False)
+        with _cl.redirect_stdout(_io.StringIO()):
+            rep3 = review.run(routing, attio3, _Provider(PL_CAMPAIGNS), label="other-b2-review",
+                              apply=True, email_vars=rows, batch="other-b2")
+        check("a different batch is unaffected: a fresh 10-draft budget",
+              rep3["report"]["review"]["drafts_written"], 10)
 
 
 def main() -> int:
@@ -956,6 +1051,9 @@ def main() -> int:
         test_draft_cap_never_holds_an_approval_or_luka_edit,
         test_max_drafts_zero_writes_everything,
         test_cli_max_drafts_flag,
+        test_cli_max_drafts_rejects_negative,
+        test_draft_cap_never_holds_a_hook_only_reset,
+        test_draft_cap_counts_across_reruns_of_the_same_batch,
     ):
         fn()
     if FAILURES:

@@ -29,7 +29,12 @@ For every person in the routing file's `person_campaign`:
   listing re-renders every run and can never be sent.
 - **Hook-only** (the copy uses {{outreach_hook}} and no per-pick variable):
   today's rule. `review_email` is written for Luka to read; `hook_status`
-  is never touched, so a render never resets a hook approval.
+  is never touched, so a render never resets a hook approval — except a
+  FIRST render of an older decided status with no stored `review_email`
+  (2026-10-06): a verdict given before Luka ever saw an email does not
+  cover this one, so it resets to draft and is always written, cap or not
+  (there is no per-lead/researched-style text-match gate behind a hook-only
+  pick, only pre-flight's bare `gate:hook_not_approved`).
 - **Per-lead** (sales hook x magnet, 2026-10-26; the copy carries
   {{subject_1}}/{{email_1}}/{{email_2}}/{{email_3}},
   `sales_send.uses_per_lead_copy`): the person's verified email 1 comes
@@ -52,11 +57,16 @@ the same way from the judged campaign's `steps`. The send never uses the
 review text.
 
 A batch's new drafts are capped at `MAX_DRAFTS` (`--max-drafts`, Luka
-2026-10-28: "moving forward maximum of 10 drafts. no need for more"): over
-the cap, the first `MAX_DRAFTS` go out round-robin by level then by
-campaign/pair, the plan's own order breaking ties; the rest stop
-`review:over_cap`, never written (no `hook_status`). Approvals, rejections
-and Luka's own edits are never drafts and are never held by the cap.
+2026-10-28: "moving forward maximum of 10 drafts. no need for more"), counted
+across every applied render of the same batch, not just this run (a re-run
+after a missing or partial report drafts no more on top of what an earlier
+run already wrote): over the cap, the first `MAX_DRAFTS` go out round-robin
+by level then by campaign/pair, the plan's own order breaking ties; the rest
+stop `review:over_cap`, never written (no `hook_status`). Approvals,
+rejections and Luka's own edits are never drafts and are never held by the
+cap — nor is the hook-only first-render safety demotion (below): it is a
+one-way-door guard, not a new draft to ration, and holding it would leave an
+`approved` status standing with no `review_email` ever shown.
 
 One ledger stage, `review` (`reasons.REVIEW_REASONS`). Every run writes
 `tools/ingest/runs/<date>-<label>.json`, renders included (each with its
@@ -76,6 +86,7 @@ from datetime import datetime, timezone
 
 from . import dispatch, preflight, sales_send
 from . import provider as sending_provider
+from . import report as report_mod
 from .attio import Attio, AttioError
 from .ledger import Ledger, LedgerError
 from .reasons import REVIEW_FLAGS, REVIEW_REASONS
@@ -289,6 +300,34 @@ def _fair_admit_order(keys: list[tuple[str, str]]) -> list[int]:
     return out
 
 
+def _batch_drafted_ids(batch: str | None) -> set[str]:
+    """Record ids already given a NEW `hook_status: draft` (outcome
+    `rendered` or `reset_to_draft`) by an earlier APPLIED review run of
+    this same batch. MEDIUM (verifier, 2026-10-28): decisions.md
+    2026-10-28's "at most 10 drafts per round" is the whole batch, not one
+    `render` invocation — dispatch.sh and approve_drafts tell the operator
+    to re-run `review render --apply` on a missing or partial report, so a
+    second run over the same batch is a normal path and must not draft
+    `MAX_DRAFTS` more on top of what an earlier run already wrote. Reads
+    every applied `<batch>-review` report on disk (`report.all`); a dry
+    run never counts here since it writes no such report, exactly as it
+    writes nothing to Attio."""
+    if not batch:
+        return set()
+    ids: set[str] = set()
+    for path in report_mod.all("review", batch):
+        try:
+            renders = report_mod.load(path)["report"]["review"]["renders"]
+        except (KeyError, TypeError, OSError, ValueError):
+            continue
+        for r in renders:
+            if isinstance(r, dict) and r.get("outcome") in ("rendered", "reset_to_draft"):
+                rid = r.get("record_id")
+                if rid:
+                    ids.add(rid)
+    return ids
+
+
 def load_email_vars(paths) -> tuple[dict, str | None]:
     """({record_id: verified row}, batch) from the `--vars` file(s)
     (`tools/research/runs/<run>-email1-verified.json`). The batch is the
@@ -323,12 +362,18 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
 
     `max_drafts` (WAVE 4a, Luka 2026-10-28): a batch's new drafts — every
     pick about to get `hook_status: draft` written — are capped at this
-    many; 0 means no cap. Approvals, rejections and Luka's own edits are
-    written immediately, never held by the cap. Over the cap, the first
-    `max_drafts` write in a stable, fair order (round-robin across levels
-    L4,L3,L2,L1, then across campaigns/pairs, then the plan's own order —
-    `_fair_admit_order`); the rest stop `review:over_cap`, untouched in
-    Attio (no `hook_status` written)."""
+    many ACROSS the whole batch (`_batch_drafted_ids` reads every earlier
+    applied review report for this `batch` and shrinks this run's budget
+    by what it already drafted — a re-run over the same batch, the normal
+    path after a missing or partial report, never drafts more on top); 0
+    means no cap. Approvals, rejections and Luka's own edits are written
+    immediately, never held by the cap, and neither is the hook-only
+    first-render safety demotion (`bypass_cap` above — a one-way-door
+    guard, not a new draft). Over the cap, the first (budget) write in a
+    stable, fair order (round-robin across levels L4,L3,L2,L1, then across
+    campaigns/pairs, then the plan's own order — `_fair_admit_order`); the
+    rest stop `review:over_cap`, untouched in Attio (no `hook_status`
+    written)."""
     now = now or datetime.now(timezone.utc)
     stage = ledger.stage("review")
     picks = dispatch.routing_person_campaigns(routing)
@@ -449,6 +494,17 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         status_before = Attio.value(person, dispatch.HOOK_STATUS)
         stored_text = _norm(Attio.value(person, dispatch.REVIEW_EMAIL))
         status_after, sv, outcome, flag = status_before, None, "rendered", None
+        # HIGH (verifier, 2026-10-28): set True only for the hook-only
+        # first-render safety demotion below. That write is the 2026-10-06
+        # guard ("a verdict given before Luka ever saw an email does not
+        # cover this one") undoing a stale `hook_status: approved` — the
+        # ONLY gate a hook-only pick gets at dispatch is pre-flight's
+        # `gate:hook_not_approved` (a bare status check, no text match like
+        # `push_hold` or per-lead's `push:per_lead_stale`/`rendered_ids`).
+        # Holding this write over the cap would leave the person approved
+        # with no `review_email` ever shown, and dispatch would then send
+        # an email Luka never saw. It must always be written, cap or not.
+        bypass_cap = False
 
         if researched:
             sv = {**person_vars.get(rid, {}), dispatch.SV_CAMPAIGN: name}
@@ -489,11 +545,13 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             elif not stored_text and status_before in decided:
                 # First render for this person: a verdict given before Luka
                 # ever saw an email (e.g. a September hook approved for
-                # another lane) does not cover this one (2026-10-06).
+                # another lane) does not cover this one (2026-10-06). Never
+                # held by the cap (see `bypass_cap` above).
                 writes[dispatch.HOOK_STATUS] = dispatch.DRAFT
                 status_after = dispatch.DRAFT
                 outcome = "reset_to_draft"
                 flag = ("review:reset_to_draft", f"{rid} was {status_before}, first render")
+                bypass_cap = True
 
         if unfilled and outcome != "approval_kept":
             # A pick missing a variable (no listing researched yet, no opener
@@ -504,7 +562,7 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         row = {"record_id": rid, "campaign_id": cid, "campaign_name": name,
               "status_before": status_before, "status_after": status_after,
               "send_vars": sv, "unfilled": unfilled, "text": text, "outcome": outcome}
-        if dispatch.HOOK_STATUS in writes:
+        if dispatch.HOOK_STATUS in writes and not bypass_cap:
             # A new draft: held for the cap, never written here.
             pending.append({"rid": rid, "writes": writes, "outcome": outcome, "flag": flag,
                             "row": row, "level": _draft_level(name),
@@ -526,16 +584,22 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         renders.append(row)
 
     # The draft cap (WAVE 4a): decide, over every pick that would get a NEW
-    # `hook_status: draft` written this run, which `max_drafts` go out —
-    # round-robin by level then by campaign/pair, the plan's own order as
-    # the tiebreak within one group (`_fair_admit_order`) — then write
-    # exactly those and stop the rest `review:over_cap`, untouched.
+    # `hook_status: draft` written this run, which go out — round-robin by
+    # level then by campaign/pair, the plan's own order as the tiebreak
+    # within one group (`_fair_admit_order`) — then write exactly those and
+    # stop the rest `review:over_cap`, untouched. The budget is
+    # `max_drafts` MINUS whatever this batch has already drafted in an
+    # earlier applied run (`_batch_drafted_ids`, MEDIUM): the cap is per
+    # batch, not per invocation.
     admitted = set(range(len(pending)))
     held = 0
-    if max_drafts and len(pending) > max_drafts:
-        keys = [(p["level"], p["group"]) for p in pending]
-        admitted = set(_fair_admit_order(keys)[:max_drafts])
-        held = len(pending) - max_drafts
+    if max_drafts:
+        budget = max(0, max_drafts - len(_batch_drafted_ids(batch)))
+        if len(pending) > budget:
+            keys = [(p["level"], p["group"]) for p in pending]
+            admitted = set(_fair_admit_order(keys)[:budget])
+            held = len(pending) - len(admitted)
+    drafts_ok = 0
     for i, p in enumerate(pending):
         rid, writes = p["rid"], p["writes"]
         if i not in admitted:
@@ -554,6 +618,7 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             stage.flag(rid, "review:unfilled_variable", f"{rid} {', '.join(p['row']['unfilled'])}")
         stage.pass_on(rid)
         renders.append(p["row"])
+        drafts_ok += 1
 
     done_key = "would_write" if attio.dry_run else "written"
     return {"picks": len(picks), "rendered": len(renders), done_key: counts["written"],
@@ -561,7 +626,7 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             "reset_to_draft": counts["reset_to_draft"],
             "luka_edit_kept": counts["luka_edit_kept"], "batch": batch,
             "by_reason": by_reason, "renders": renders,
-            "max_drafts": max_drafts, "drafts_written": len(admitted), "drafts_held": held}
+            "max_drafts": max_drafts, "drafts_written": drafts_ok, "drafts_held": held}
 
 
 def per_lead_render(rid: str, cid: str, person: dict, company: dict | None, campaign,
@@ -673,7 +738,9 @@ def run(routing: dict, attio, provider, *, label: str, apply: bool,
               f"{result['reset_to_draft']} reset to draft, "
               f"{result['luka_edit_kept']} Luka edit kept")
         if result.get("max_drafts"):
-            print(f"cap {result['max_drafts']}: {result['drafts_written']} written, "
+            # LOW (verifier, 2026-10-28): the same written/would-write verb
+            # as the REVIEW line above, so a dry run never claims it wrote.
+            print(f"cap {result['max_drafts']}: {result['drafts_written']} {verb}, "
                   f"{result['drafts_held']} held review:over_cap")
         for code, n in sorted(result["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"         {n:6}  {code}")
@@ -708,6 +775,12 @@ def main(argv: list[str] | None = None) -> int:
                         f"campaign/pair (default {MAX_DRAFTS}; 0 = no cap, only on an "
                         f"explicit --max-drafts 0; Luka 2026-10-28)")
     args = p.parse_args(argv)
+    if args.max_drafts < 0:
+        # LOW (verifier, 2026-10-28): a negative cap admits all-but-|N| and
+        # mis-reports `drafts_held` past the pending count; 0 (no cap) is
+        # the only way down from the default.
+        print(f"\nSTOP: --max-drafts must be 0 or more, got {args.max_drafts}")
+        return 1
 
     with open(args.routing) as f:
         routing = json.load(f)
