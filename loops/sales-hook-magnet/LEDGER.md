@@ -137,3 +137,8 @@ Wave 4c (wf_adfe84fa-53f) W7h delivery copy | FAIL after retry | 5040c66d | time
 Wave 4d (wf_cd0c3eda-e69) Wint integration (frame + aligned tests + check uses stale_reason) | PASS | 34acb260 | -
 Wave 4d W4l review cap 10 per run | PASS | 8533f289 | -
 main after merges int4a + W4l | a4786a6c | committed export now STALE (old frame) until re-export; re-export waits for Luka's M92 follow-ups + link
+DS6 replies complete | PASS | smoke "Yes, sounds good. Does it work if we already use an answering service after hours?" -> draft (question) + magnet 90 needed; l3-h91x90 on-it SENT 13:44:49 (REPLY 13:39:45); duplicates skipped by the agent (duplicate: true) | dev_relay skips a reply on a lead first seen COMPLETED and quiet (dev-tool gap; one-off pass with fresh state relayed it)
+Wave 4e (wf_ffbb1204-ca4) W7i delivery copy (narrow strip) | PASS | 7f91eb4a, merged 3f42f358 | -
+DS6 archive | done | Luka AskUserQuestion "Yes, archive it"; archived-batches.json += sm-s1-b1, e2e-s1-x (c167f7b7); reject_drafts --apply: sm-s1-b1 cleared 25, read-back none 33; e2e-s1-x cleared 4 (after the routing-file seam fix, see W5n); --unqueue: sm-s1-b1 removed 33, read-back Email 0 of 33; e2e-s1-x Email 0 of 4; DRY_ONLY dispatch.sh on both -> REFUSED archived, exit 2; no real dispatch.sh and no linkedin_approve_queue --apply ran | To approve count read by the loop from Attio before archiving: sm-s1-b1 25 draft, e2e-s1-x 4 draft (Luka read them on the review page, not Attio)
+DS6 exerciser routing seam | data patched for this run; code fix wave 4f W5n wf_0e8d8a90-a5f | exerciser wrote <date>-<label>-routing.json {person_campaign}; batch tools read -final-routing.json {people} | -
+Review page v3 | published | dev threads with replies, on-it and delivery | -
