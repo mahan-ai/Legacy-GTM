@@ -1,0 +1,120 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-28-sm-s2-precheck",
+ "label": "sm-s2-precheck",
+ "started": "2026-10-28T16:54:04Z",
+ "ended": "2026-10-28T16:54:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.362
+  },
+  {
+   "name": "icp",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:jlproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:homeleasing.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:phillipsmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hometeamproperties.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:firstamherst.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:continentalrealestate.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hajjarmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:silverheelspm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "llm_usd": 0.0,
+  "accounts": 8
+ },
+ "timings": {
+  "total_seconds": 4.362,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.362,
+   "icp": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/finder/runs/2026-10-28-sm-s2-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 8
+   },
+   "linkedin_actions": {
+    "keep": 8
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 8
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 0,
+   "verdicts": {},
+   "not_asked": {
+    "icp_status set": 8
+   },
+   "out": [],
+   "usd": 0.0,
+   "cap_usd": 0.5
+  }
+ }
+}
