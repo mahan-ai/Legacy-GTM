@@ -582,10 +582,15 @@ _BREAKS = (_PARA, _LINE)
 _QUOTES = str.maketrans({'’': "'", '‘': "'", '“': '"', '”': '"'})
 
 
+_TOKEN = re.compile(r"[\w']+|[^\w\s]")
+
+
 def tokens(text) -> list[str]:
-    """Words (split on spaces, punctuation kept on the word, curly quotes
-    made straight) plus a ¶ token per paragraph break and a ↵ token per
-    single line break, so a moved break is a changed token."""
+    """Words (an apostrophe stays inside its word) and each punctuation mark
+    as its own token, curly quotes made straight, plus a ¶ token per
+    paragraph break and a ↵ token per single line break, so a moved break is
+    a changed token and a listed phrase matches with or without its full
+    stop."""
     out: list[str] = []
     text = clean(text).translate(_QUOTES)
     if not text:
@@ -596,7 +601,7 @@ def tokens(text) -> list[str]:
         for k, line in enumerate(para.split('\n')):
             if k:
                 out.append(_LINE)
-            out += line.split()
+            out += _TOKEN.findall(line)
     return out
 
 
