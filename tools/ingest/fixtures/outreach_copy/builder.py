@@ -273,6 +273,63 @@ def test_set_stage_1_2() -> SheetBuilder:
     return b
 
 
+# Wave 4a (Luka 2026-10-28): his new TEST copy is multi-paragraph. The raw
+# cells are what `gsheets get` hands back for an Alt+Enter paragraph break
+# typed after a space: a trailing space at each line end, blank lines
+# between paragraphs, and a trailing space at the very end. The `*_RAW`
+# strings are the sheet cells; the bare names are what the export must hold
+# (line-end and outer whitespace gone, every blank line kept).
+H90_EXAMPLE_RAW = (
+    "This is a cold email, so I'll be direct. \n\n"
+    "Most heads of leasing tell me their team can't pick up every call, so renters who ring after hours "
+    "end up leasing someone else's listings. \n\n"
+    "But they don't have the time to find a fix and implement it. ")
+H90_EXAMPLE = (
+    "This is a cold email, so I'll be direct.\n\n"
+    "Most heads of leasing tell me their team can't pick up every call, so renters who ring after hours "
+    "end up leasing someone else's listings.\n\n"
+    "But they don't have the time to find a fix and implement it.")
+MAGNET_92_COPY_RAW = (
+    "I recorded our leasing assistant answering a renter's call at 9pm and booking the tour, "
+    "it takes two minutes to hear. \n\n"
+    "Want me to send you the link? ")
+MAGNET_92_COPY = (
+    "I recorded our leasing assistant answering a renter's call at 9pm and booking the tour, "
+    "it takes two minutes to hear.\n\n"
+    "Want me to send you the link?")
+
+
+def test_set_wave_4a() -> SheetBuilder:
+    """`test_set_stage_1_2()` with Luka's 2026-10-28 multi-paragraph TEST
+    copy: H90's Example is 3 paragraphs, and a new Live magnet 92 (L4, L3,
+    ticked with H90) has 2-paragraph Copy and the link in its Reply
+    context. Every other row is unchanged."""
+    b = test_set_stage_1_2()
+    for i, entry in enumerate(b._hooks):
+        if entry[0] == 'row' and entry[2][0] == 'H90':
+            row = list(entry[2])
+            row[9] = H90_EXAMPLE_RAW
+            b._hooks[i] = ('row', entry[1], row)
+    m92 = ['92', 'TEST · After-hours call recording', 'Live',
+           'A link to a 2-minute recording of a renter calling after hours and getting the tour booked.',
+           MAGNET_92_COPY_RAW,
+           '{{first_name}}, happy to send that recording over whenever you want to hear it.',
+           'Last note on this, the recording is ready whenever you want the link.',
+           'On a yes, send the recording link: https://naironai.com/demo \n\n'
+           'Offer call times from the next working day on. ',
+           '', 'L4, L3', '']
+    at = next(i for i, e in enumerate(b._magnets) if e[0] == 'row' and e[2][0] == '91')
+    b._magnets.insert(at + 1, ('row', 'sales', m92))
+    col = next(i for i, c in enumerate(b._matrix_cols) if c[1] == '91')
+    b._matrix_cols.insert(col + 1, ('sales', '92', 'TEST · After-hours call recording'))
+    for i, entry in enumerate(b._matrix_hooks):
+        if entry[0] == 'row' and entry[2] == 'H90':
+            ticks = dict(entry[4])
+            ticks['92'] = 'TRUE'
+            b._matrix_hooks[i] = ('row', entry[1], entry[2], entry[3], ticks)
+    return b
+
+
 def swap_to_stage_3(b: SheetBuilder) -> SheetBuilder:
     """Flips H90/H91 to Idea and H92/H93 to Live in place, mutating the
     already-built rows (the F2.6 swap: never more than 2 hooks Live)."""

@@ -66,7 +66,13 @@ YAML_PATH = 'context/strategy/outreach-copy.yaml'
 CONTRACT_DOC = 'context/strategy/outreach-copy-contract.md'
 S3_LATEST = 'outreach-copy/latest.yaml'
 
-EMAIL_1_FRAME = 'Hi {{first_name}},\n\n{{hook}} {{magnet}}\n\nBest,\nLuka'
+# Email 1's fixed frame: greeting, the hook, the magnet copy, sign-off. Hook
+# and magnet are SEPARATE paragraphs (Luka 2026-10-28, wave 4a: his TEST
+# copy is multi-paragraph, so the magnet can no longer ride on the end of
+# the hook's last line). Part of the version canon: a change here changes
+# every export's `version`, and `stale_reason` reports a committed export
+# whose frame differs from this constant as stale until it is re-exported.
+EMAIL_1_FRAME = 'Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka'
 
 MAGNET_PLACEHOLDERS = frozenset({'first_name', 'company', 'listing_name'})
 SUBJECT_PLACEHOLDERS = frozenset({'first_name', 'company'})
@@ -328,6 +334,16 @@ def _normalize_cell_text(value) -> str:
 def _cell(row, idx):
     raw = row[idx] if 0 <= idx < len(row) else ''
     return _normalize_cell_text(raw)
+
+
+def _line_break_inside_paragraph(text: str) -> bool:
+    """True when two non-blank lines sit next to each other: a single line
+    break inside a paragraph (usually a paste artifact). Paragraphs split
+    by a blank line are fine: a magnet's copy is its own paragraph block in
+    `EMAIL_1_FRAME`, and Luka's copy can run to several paragraphs
+    (`oc:copy_multiline`, wave 4a). `text` is already `_cell`-normalised."""
+    lines = (text or '').split('\n')
+    return any(a and b for a, b in zip(lines, lines[1:]))
 
 
 def _rewrite_alias_placeholders(text: str) -> str:
@@ -700,8 +716,10 @@ def _parse_magnets(rows):
         copy = _rewrite_alias_placeholders(str(_cell(row, cols['copy'])).strip())
         if sales and not copy:
             problems.append(Problem(sev, 'oc:copy_missing', 'Lead magnets', r + 1, 'Copy', 'required on a Live row'))
-        if sales and '\n' in copy:
-            problems.append(Problem(sev, 'oc:copy_multiline', 'Lead magnets', r + 1, 'Copy', 'copy must be one line'))
+        if sales and _line_break_inside_paragraph(copy):
+            problems.append(Problem(sev, 'oc:copy_multiline', 'Lead magnets', r + 1, 'Copy',
+                                     'line break inside a paragraph: put a blank line between paragraphs, '
+                                     'or join the lines'))
         if sales and copy:
             if _SAYS_AI_RE.search(copy):
                 problems.append(Problem(sev, 'oc:says_ai', 'Lead magnets', r + 1, 'Copy', 'copy says "ai"'))
@@ -1384,6 +1402,22 @@ def load(path: str | None = None) -> OutreachCopy:
     return loads(text)
 
 
+def stale_reason(cfg: OutreachCopy, live_fingerprint: str) -> str | None:
+    """`None` when the committed export `cfg` is what an export would write
+    today, else why not. Two inputs feed an export: the sheet cells the
+    code reads (the fingerprint) and the code's `EMAIL_1_FRAME` (in the
+    version, never in the fingerprint, so the fingerprint stays "sheet
+    cells only"). A frame changed in code leaves the sheet fingerprint
+    equal, but the committed file still carries the old frame, and every
+    email 1 is built from the file's frame: that export is stale too."""
+    if live_fingerprint != cfg.fingerprint:
+        return f'sheet fingerprint {live_fingerprint} != committed {cfg.fingerprint}'
+    if cfg.email_1_frame != EMAIL_1_FRAME:
+        return (f'committed email_1_frame {cfg.email_1_frame!r} != code EMAIL_1_FRAME {EMAIL_1_FRAME!r} '
+                f'(re-export to apply the new frame)')
+    return None
+
+
 def require_fresh(client, path: str | None = None) -> OutreachCopy:
     cfg = load(path)
     try:
@@ -1392,9 +1426,9 @@ def require_fresh(client, path: str | None = None) -> OutreachCopy:
         raise
     except Exception as e:
         raise ConfigError('config:sheet_unreadable', str(e))
-    fp = fingerprint(raw)
-    if fp != cfg.fingerprint:
-        raise ConfigError('config:stale', f'sheet fingerprint {fp} != committed {cfg.fingerprint}')
+    reason = stale_reason(cfg, fingerprint(raw))
+    if reason:
+        raise ConfigError('config:stale', reason)
     return cfg
 
 
