@@ -27,6 +27,7 @@ import shutil
 import sys
 import tempfile
 import types
+from dataclasses import replace
 from datetime import datetime, timezone
 
 from . import outreach_copy as oc
@@ -691,6 +692,146 @@ def test_behind_origin_hint_never_crashes_when_local_canonical_file_is_missing()
                    hint is not None and 'git pull --ff-only' in hint)
 
 
+# ------------------------------- 10b. a frame changed in code (wave 4a, Luka 2026-10-28)
+
+# The email 1 frame before wave 4a: hook and magnet joined in one paragraph.
+OLD_FRAME = 'Hi {{first_name}},\n\n{{hook}} {{magnet}}\n\nBest,\nLuka'
+
+
+def _old_frame_export(cfg: 'oc.OutreachCopy') -> str:
+    """`cfg` (built from the sheet today) as a committed export made before
+    the frame changed: the same rows and the same sheet fingerprint, the old
+    frame, and the version recomputed the way `loads` recomputes it, so the
+    file loads (it is not tampered) and only the frame is behind the code."""
+    version = 'oc-' + hashlib.sha256(
+        oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks, OLD_FRAME).encode()).hexdigest()[:10]
+    return oc.dumps(replace(cfg, email_1_frame=OLD_FRAME, version=version))
+
+
+def test_check_old_frame_export_with_unchanged_sheet_is_stale():
+    """`check` says STALE and exits 2 exactly when `require_fresh` would
+    refuse: an export whose email_1_frame is not the code's EMAIL_1_FRAME
+    is stale even though the sheet (and so the fingerprint) never changed.
+    The control, the same sheet exported with today's frame, is FRESH."""
+    raw = builder.test_set_stage_1_2().raw()
+    cfg, _ = oc.build(raw, oc.now_iso())
+    check_true('the code frame is the wave-4a frame (else this test proves nothing)', oc.EMAIL_1_FRAME != OLD_FRAME)
+    old_text = _old_frame_export(cfg)
+    old = oc.loads(old_text)
+    check('the old-frame export loads with its own frame', old.email_1_frame, OLD_FRAME)
+    check('same sheet: the fingerprint is equal', old.fingerprint, oc.fingerprint(raw))
+    with _tmpdir() as tmp, _scratch_yaml_path():
+        old_path = os.path.join(tmp, 'old-frame.yaml')
+        new_path = os.path.join(tmp, 'new-frame.yaml')
+        json_path = os.path.join(tmp, 'check.json')
+        with open(old_path, 'w', encoding='utf-8') as f:
+            f.write(old_text)
+        with open(new_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg))
+
+        # require_fresh refuses the old-frame file on this unchanged sheet ...
+        try:
+            oc.require_fresh(_FakeSheetClient(raw), old_path)
+            refused = None
+        except oc.ConfigError as e:
+            refused = e.code
+        check('require_fresh refuses the old-frame export', refused, 'config:stale')
+
+        # ... so check says STALE, exits 2, and its --json says stale.
+        run = FakeRun()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(['check', '--path', old_path, '--json', json_path], deps=_deps(run=run, raw=raw))
+        out = buf.getvalue()
+        check('old-frame check exit code', rc, 2)
+        first = out.splitlines()[0] if out else ''
+        check_true(f'old-frame check first line is STALE ({first!r})',
+                   first.startswith(f'outreach copy: STALE {old.version} '))
+        check_true(f'the STALE line names the frame ({first!r})', 'email_1_frame' in first)
+        check_true('no FRESH line anywhere', 'FRESH' not in out)
+        with open(json_path, encoding='utf-8') as f:
+            check('old-frame --json status', json.load(f)['status'], 'stale')
+
+        # The control: today's frame on the same sheet passes both.
+        check('require_fresh passes the new-frame export',
+              oc.require_fresh(_FakeSheetClient(raw), new_path).version, cfg.version)
+        buf2 = io.StringIO()
+        with contextlib.redirect_stdout(buf2):
+            rc2 = cli.main(['check', '--path', new_path, '--json', json_path], deps=_deps(run=FakeRun(), raw=raw))
+        check('new-frame check exit code', rc2, 0)
+        check_true('new-frame check first line is FRESH',
+                   buf2.getvalue().startswith(f'outreach copy: FRESH {cfg.version}'))
+        with open(json_path, encoding='utf-8') as f:
+            check('new-frame --json status', json.load(f)['status'], 'fresh')
+
+
+def test_behind_origin_hint_on_a_frame_only_change():
+    """F5.6 on a frame change: local canonical file has the old frame, the
+    sheet is unchanged. origin/main holding the re-export (today's frame,
+    same fingerprint) means a pull fixes it: the behind hint, no STALE.
+    origin/main holding the same old-frame file: a pull would not help, so
+    STALE."""
+    raw = builder.test_set_stage_1_2().raw()
+    cfg, _ = oc.build(raw, oc.now_iso())
+    old_text = _old_frame_export(cfg)
+    with _scratch_yaml_path() as yaml_path:
+        with open(os.path.join(cli.ROOT, yaml_path), 'w', encoding='utf-8') as f:
+            f.write(old_text)
+
+        run = FakeRun()
+        run.show_map[yaml_path] = oc.dumps(cfg)          # origin/main: re-exported with the new frame
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(['check'], deps=_deps(run=run, raw=raw))
+        check('frame-only, origin re-exported: exit code', rc, 2)
+        check_true(f'frame-only, origin re-exported: the behind hint ({buf.getvalue()[:120]!r})',
+                   'git pull --ff-only' in buf.getvalue())
+        check_true('frame-only, origin re-exported: no STALE line', 'STALE' not in buf.getvalue())
+
+        run2 = FakeRun()
+        run2.show_map[yaml_path] = old_text               # origin/main: the same old-frame file
+        buf2 = io.StringIO()
+        with contextlib.redirect_stdout(buf2):
+            rc2 = cli.main(['check'], deps=_deps(run=run2, raw=raw))
+        check('frame-only, origin also old: exit code', rc2, 2)
+        check_true(f'frame-only, origin also old: STALE ({buf2.getvalue()[:120]!r})',
+                   buf2.getvalue().startswith('outreach copy: STALE '))
+        check_true('frame-only, origin also old: no behind hint', 'git pull' not in buf2.getvalue())
+
+
+def test_export_dry_run_diff_prints_a_frame_change():
+    """A re-export whose only change is the frame (code, not sheet) must say
+    so in the dry-run diff: no row moved, yet every email 1 changes. The
+    control, a committed file already on today's frame, prints no frame
+    line."""
+    raw = builder.test_set_stage_1_2().raw()
+    cfg, _ = oc.build(raw, oc.now_iso())
+    for label, committed, want_line in (('old frame committed', _old_frame_export(cfg), True),
+                                        ('new frame committed', oc.dumps(cfg), False)):
+        with _scratch_yaml_path() as yaml_path, _report('cfgtest-framediff') as report_path:
+            with open(os.path.join(cli.ROOT, yaml_path), 'w', encoding='utf-8') as f:
+                f.write(committed)
+            run = FakeRun()
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(['export', '--label', 'cfgtest-framediff'], deps=_deps(run=run, raw=raw))
+            out = buf.getvalue()
+            check(f'{label}: dry run exit code', rc, 0)
+            check(f'{label}: dry run never shells out', run.calls, [])
+            frame_lines = [ln for ln in out.splitlines() if 'email_1_frame' in ln]
+            if want_line:
+                check(f'{label}: one diff line names the frame change', frame_lines,
+                      [f'  ~ email_1_frame {OLD_FRAME!r}->{oc.EMAIL_1_FRAME!r}'])
+                check_true(f'{label}: the dry run says changed', '(changed)' in out)
+                check_true(f'{label}: no row diff (only the frame moved)', not re.search(r'^  [~+-] (hook|magnet|asset) ',
+                                                                                        out, re.M))
+            else:
+                check(f'{label}: no frame line', frame_lines, [])
+                check_true(f'{label}: the dry run says unchanged', '(unchanged)' in out)
+            check(f'{label}: report state', _read_report(report_path)['state'],
+                  'changed' if want_line else 'unchanged')
+
+
 # --------------------------------------------------------------- 11. show
 
 def test_show_is_offline_and_respects_level_and_version_only():
@@ -938,6 +1079,9 @@ FAILURE_TESTS = (
     test_default_client_lazily_binds_the_outreach_copy_sheet,
     test_scratch_yaml_path_ignores_ambient_outreach_copy_path_env_var,
     test_export_multi_paragraph_copy_writes_and_reloads_byte_identical,
+    test_check_old_frame_export_with_unchanged_sheet_is_stale,
+    test_behind_origin_hint_on_a_frame_only_change,
+    test_export_dry_run_diff_prints_a_frame_change,
 )
 
 
