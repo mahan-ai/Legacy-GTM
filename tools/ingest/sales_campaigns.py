@@ -2908,8 +2908,10 @@ def canary_dispatch_check(out: str, *, returncode: int, apply: bool, seed: str) 
 # canary run routinely hit `TimeoutExpired`, which `_run_dispatch` could
 # only report as `(-1, "(dispatch could not run: ...)")` and
 # `canary_dispatch_check` then surfaced as the misleading "could not
-# parse". Raised well past that 120s measurement for headroom; every
-# other `_run_dispatch` caller keeps working, just with a longer ceiling.
+# parse". Raised well past that 120s measurement for headroom. `cmd_canary`
+# (dry then --apply) is the only caller today, so an agent running
+# `canary --apply` can now block for up to ~(900 + 1800)s = 45 min; run it
+# under `nohup ... &` and poll the log, never inline in a short-lived call.
 DISPATCH_DRY_TIMEOUT_SECS = 900
 DISPATCH_APPLY_TIMEOUT_SECS = 1800
 
@@ -3100,6 +3102,17 @@ def _canary_prepare_person(*, attio, apply: bool, seed: str, level: str, label: 
 
 
 def cmd_canary(args) -> int:
+    """F22.7's canary push (CONTEXT.md §3.14). `--apply` runs a dry dispatch
+    then a live one, each under `DISPATCH_DRY_TIMEOUT_SECS`/
+    `DISPATCH_APPLY_TIMEOUT_SECS` (900s / 1800s, DS7 bug #2) — up to ~45 min
+    total, so run it under `nohup python3 -m tools.ingest.sales_campaigns
+    canary ... --apply > <log> 2>&1 &` and poll the log, never inline in a
+    call with a short timeout. If it prints `FAILED: canary push` with a
+    `TimeoutExpired` cause, `_run_dispatch` killed the subprocess mid-run
+    and its partial output is gone, so the cause can only say the dispatch
+    timed out, not whether the push already landed: read back
+    `e2e-{stage}-canary` (e.g. `e2e-s2-canary`) in Smartlead/Attio before
+    any retry, never retry blind."""
     stage = args.stage
     label = f"e2e-{stage}-canary"
     dispatch_label = f"{label}-dispatch"
@@ -6188,12 +6201,62 @@ def _selftest_checks() -> list[str]:
     check("DISPATCH_DRY_TIMEOUT_SECS/DISPATCH_APPLY_TIMEOUT_SECS: raised well past the ~120s "
           "measured live canary dispatch, dry >= 600s and apply >= 1200s",
           (DISPATCH_DRY_TIMEOUT_SECS >= 600, DISPATCH_APPLY_TIMEOUT_SECS >= 1200), (True, True))
+
+    # ---- the REAL `_run_dispatch` seam itself (DS7 bug #2 verifier MEDIUM:
+    # every other check here fakes `_run_dispatch` wholesale, so putting the
+    # pre-fix `timeout=120 if apply else 60` straight back, or hard-coding
+    # `timeout = 60`, still passed every check above with exit 0). Mirrors
+    # the `_run_email1_prepare` real-seam check (wave 3m): the real function
+    # off `_SELFTEST_REAL`, `subprocess.run` faked for this one block only.
+    import subprocess as _sp_rd
+    real_sp_run_rd = _sp_rd.run
+    sp_timeouts_rd: list = []
+    _sp_rd.run = lambda argv, **kw: (sp_timeouts_rd.append(kw.get("timeout")),
+                                     _sp_rd.CompletedProcess(argv, 0, "ok\n", ""))[1]
+    try:
+        _SELFTEST_REAL["_run_dispatch"]({"people": {}}, batch="b", label="l", apply=False)
+        _SELFTEST_REAL["_run_dispatch"]({"people": {}}, batch="b", label="l", apply=True)
+    finally:
+        _sp_rd.run = real_sp_run_rd
+    check("_run_dispatch: passes DISPATCH_DRY_TIMEOUT_SECS to subprocess.run's own timeout= "
+          "when apply=False and DISPATCH_APPLY_TIMEOUT_SECS when apply=True (the real call "
+          "site LIVE BUG #2 lives in; a 60s/120s regression here must fail even though the "
+          "named constants alone still read >= 600/1200)",
+          sp_timeouts_rd, [DISPATCH_DRY_TIMEOUT_SECS, DISPATCH_APPLY_TIMEOUT_SECS])
+
+    def _sp_raise_timeout_rd(argv, **kw):
+        raise _sp_rd.TimeoutExpired(argv, kw.get("timeout"))
+    _sp_rd.run = _sp_raise_timeout_rd
+    try:
+        rc_rd_to, out_rd_to = _SELFTEST_REAL["_run_dispatch"]({"people": {}}, batch="b",
+                                                               label="l", apply=False)
+    finally:
+        _sp_rd.run = real_sp_run_rd
+    check("_run_dispatch: a REAL subprocess.TimeoutExpired (not a faked caller) comes back "
+          "as (-1, '(dispatch could not run: TimeoutExpired after <n> s)') naming the actual "
+          "timeout it ran with, the exact line `dispatch_failure_cause` then surfaces",
+          (rc_rd_to, out_rd_to),
+          (-1, f"(dispatch could not run: TimeoutExpired after {DISPATCH_DRY_TIMEOUT_SECS} s)"))
+
     rc_cn_bang, out_cn_bang, _, _ = _cn_run(stage_rows=stage_rows_exact, apply=True,
                                             apply_out=_cn_out(apply=True, bang=True), apply_rc=1)
     check("cmd_canary --apply: a failed push ('!!!', non-zero exit) is FAILED, exit 1, never "
           "'enrolled'",
           (rc_cn_bang, "FAILED: canary push" in out_cn_bang, "enrolled" in out_cn_bang),
           (1, True, False))
+    # DS7 bug #2: the apply-side FAILED line gets the same real cause as
+    # the dry-side REFUSED line (dropping `cause` there, mutation M3,
+    # must fail this check even though 'FAILED: canary push' and exit 1
+    # are already pinned above).
+    rc_cn_faprc, out_cn_faprc, _, _ = _cn_run(
+        stage_rows=stage_rows_exact, apply=True, apply_rc=-1,
+        apply_out="(dispatch could not run: TimeoutExpired after 1800 s)")
+    check("cmd_canary --apply: a `_run_dispatch` timeout at push time (rc=-1) is FAILED with "
+          "the real cause (the TimeoutExpired line), never silently just 'not exactly the "
+          "canary pushed'",
+          (rc_cn_faprc, "FAILED: canary push" in out_cn_faprc,
+           "TimeoutExpired after 1800 s" in out_cn_faprc, "enrolled" in out_cn_faprc),
+          (1, True, True, False))
     rc_cn_pz, out_cn_pz, _, _ = _cn_run(
         stage_rows=stage_rows_exact, apply=True,
         apply_out=_cn_out(apply=True, emails=(), paused=[{"email": cn_seed, "field": "email_2"}]))
