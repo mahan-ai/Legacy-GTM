@@ -3108,9 +3108,10 @@ def cmd_canary(args) -> int:
     total, so run it under `nohup python3 -m tools.ingest.sales_campaigns
     canary ... --apply > <log> 2>&1 &` and poll the log, never inline in a
     call with a short timeout. If it prints `FAILED: canary push` with a
-    `TimeoutExpired` cause, `_run_dispatch` killed the subprocess mid-run
-    and its partial output is gone, so the cause can only say the dispatch
-    timed out, not whether the push already landed: read back
+    `TimeoutExpired` cause, `_run_dispatch` killed the subprocess mid-run;
+    it never surfaces whatever partial stdout/stderr the subprocess had
+    printed before the kill, so the cause can only say the dispatch timed
+    out, not whether the push already landed: read back
     `e2e-{stage}-canary` (e.g. `e2e-s2-canary`) in Smartlead/Attio before
     any retry, never retry blind."""
     stage = args.stage
@@ -6194,10 +6195,32 @@ def _selftest_checks() -> list[str]:
           (rc_cn_to, "could not parse" in out_cn_to, "TimeoutExpired after 900 s" in out_cn_to,
            applies_cn_to),
           (2, True, True, [False]))
+    # Verifier gap (2026-10-28, follow-up on W5q): every check above that
+    # pins the real cause onto the dry REFUSED line uses rc=-1 (the
+    # `_run_dispatch`-could-not-even-start case). dispatch can also RUN and
+    # CRASH (a real traceback, rc=1, nothing parseable). The dry cause
+    # condition is `rc == -1 or dry["msg"].startswith("could not parse")` --
+    # an OR -- so this must also carry the cause even though rc != -1.
+    # Mutating that condition down to `rc == -1` alone would still pass
+    # every check above (they're all rc=-1), so it needs its own pin.
+    rc_cn_crash, out_cn_crash, applies_cn_crash = _cn_refused(
+        dry_rc=1, dry_out="...\nTraceback (most recent call last):\n  File x\nKeyError: x")
+    check("cmd_canary --apply: a `_run_dispatch` that RAN but crashed (rc=1, output ending "
+          "in a traceback, no parseable report) is refused with the real cause too -- the "
+          "dry cause condition must check dry['msg'], not only rc == -1",
+          (rc_cn_crash, "could not parse" in out_cn_crash, "rc=1:" in out_cn_crash,
+           "KeyError: x" in out_cn_crash, applies_cn_crash),
+          (2, True, True, True, [False]))
     check("dispatch_failure_cause: returncode plus the last non-empty lines of dispatch's "
           "output, never empty even on a one-line cause",
           dispatch_failure_cause(-1, "(dispatch could not run: TimeoutExpired after 900 s)"),
           "rc=-1: (dispatch could not run: TimeoutExpired after 900 s)")
+    check("dispatch_failure_cause: exactly the last 5 NON-EMPTY lines, joined by ' | ' -- "
+          "blank lines are dropped BEFORE the slice, so they never count toward the 5 "
+          "(pins both the [-5:] slice width and the blank-line filter at once: slicing to "
+          "only the last line, or counting blanks toward the 5, each give a different tail)",
+          dispatch_failure_cause(1, "\n".join(["L1", "", "L2", "L3", "", "L4", "L5", "L6", ""])),
+          "rc=1: L2 | L3 | L4 | L5 | L6")
     check("DISPATCH_DRY_TIMEOUT_SECS/DISPATCH_APPLY_TIMEOUT_SECS: raised well past the ~120s "
           "measured live canary dispatch, dry >= 600s and apply >= 1200s",
           (DISPATCH_DRY_TIMEOUT_SECS >= 600, DISPATCH_APPLY_TIMEOUT_SECS >= 1200), (True, True))
@@ -6257,6 +6280,23 @@ def _selftest_checks() -> list[str]:
           (rc_cn_faprc, "FAILED: canary push" in out_cn_faprc,
            "TimeoutExpired after 1800 s" in out_cn_faprc, "enrolled" in out_cn_faprc),
           (1, True, True, False))
+    # Verifier gap (2026-10-28, follow-up on W5q): `rc_cn_bang` above (a
+    # real-shaped report, rc=1, bangs) and `rc_cn_faprc` above (rc=-1,
+    # unparseable) each flip only ONE half of the apply cause's OR
+    # condition. Neither pins the crashed-but-RAN case: rc=1 (not -1) AND
+    # an unparseable report (a real traceback, no JSON, no 'PER-LEAD n
+    # pushed' line) -- the other half of `rc == -1 or
+    # live["msg"].startswith("could not parse")`. Mutating that condition
+    # down to `rc == -1` alone would still pass both checks above.
+    rc_cn_acrash, out_cn_acrash, _, _ = _cn_run(
+        stage_rows=stage_rows_exact, apply=True, apply_rc=1,
+        apply_out="...\nTraceback (most recent call last):\n  File y\nKeyError: y")
+    check("cmd_canary --apply: a `_run_dispatch` that RAN but crashed at push time (rc=1, "
+          "output ending in a traceback, no parseable report) is FAILED with the real cause "
+          "too -- the apply cause condition must check live['msg'], not only rc == -1",
+          (rc_cn_acrash, "FAILED: canary push" in out_cn_acrash, "rc=1:" in out_cn_acrash,
+           "KeyError: y" in out_cn_acrash, "enrolled" in out_cn_acrash),
+          (1, True, True, True, False))
     rc_cn_pz, out_cn_pz, _, _ = _cn_run(
         stage_rows=stage_rows_exact, apply=True,
         apply_out=_cn_out(apply=True, emails=(), paused=[{"email": cn_seed, "field": "email_2"}]))
