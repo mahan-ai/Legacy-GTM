@@ -157,3 +157,4 @@ DS5b prod deploy c0a41431 | done, checks pass except digest deploy-drift (parser
 - 7 dev seed threads (l1-h90x90-b1, l1-h90x91-b1, l2-h90x90-b1, l2-h91x91-b1, l3-h90x90-b1, l3-h90x91-b1, l3-h91x90-b1) are INPROGRESS with 1-2 of 3 sent; no send since 13:38Z.
 - How computed: campaign 4253789 schedule tz Etc/GMT 00:00-23:59, so the day resets 00:00Z. Sender getnairon (23437550) is at cap 10, sent_today 10. The naironsystems senders have room (6/6/9 of 10), but Smartlead keeps a thread on its first sender.
 - Resumes: 11 sends in total; after the reset, re-run dev_hist for 3 SENT per seed. DS6 is ticked after that and after Luka's To approve count.
+Stage 2a sheet structure (TEST rows only) | applied 16 cells: H90 Levels L4, L3; H93/M90/M91 Dropped; M92/M93 Levels L4, L3; matrix Q=M92 (H90,H91,H92 TRUE), R=M93 (H90,H91 TRUE); read-back 'nothing to write' | evidence/sheet-before-s2/ + scratchpad ds7_sheet.py | -
