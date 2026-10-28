@@ -517,7 +517,7 @@
     4. The same reads again, then the F2.7 compare, then the STALE check (F5.2), then `export --apply`.
   - Evidence: the first read (TEST rows Idea), the write, the second read (the 5 TEST rows Live, H92 and H93 still Idea), the compare line, STALE, and the export commit `outreach copy export oc-…`.
 - **F2.5** Live copy obeys the hard rules:
-  - no "ai" in subjects or magnet lines;
+  - no "ai" in subjects or magnet lines; (Luka 2026-10-28: the sheet's own copy may say AI — oc:says_ai is a warning, not an error; the writer never adds it.)
   - no em or en dashes in subjects, magnet lines or emails 2-3;
   - the magnet line is one line;
   - emails 2-3 are at least 40 characters and end in `.`, `?` or `!`;
@@ -586,7 +586,7 @@
     - LastModified unchanged from before the run.
 - **F3.2** A Live-row error blocks the export and writes nothing.
   - Check: `python3 -m tools.ingest.outreach_copy export --fixtures tools/ingest/fixtures/outreach_copy/<bad-ai-fixture> --out /tmp/oc-bad.yaml; echo exit=$?; ls /tmp/oc-bad.yaml`
-  - Evidence: an error table naming `oc:says_ai` with tab, row, column and fix; `exit=1`; no file.
+  - Evidence: an error table naming `oc:em_dash` with tab, row, column and fix; `exit=1`; no file. (2026-10-28: oc:says_ai is a warning on Live rows now, never this blocker)
 - **F3.3** After `--apply`, git and both S3 copies are byte-equal.
   - Check: `git log -1 --format=%s origin/main -- context/strategy/outreach-copy.yaml; git show origin/main:context/strategy/outreach-copy.yaml | shasum -a 256; for p in dev prod; do aws s3 cp s3://<bucket>/$p/outreach-copy/latest.yaml - | shasum -a 256; done`
   - Evidence: the subject `outreach copy export oc-…` and three equal hashes.
@@ -973,7 +973,7 @@
   - 2026-10-25: "The magnet line is sent word for word from the sheet; the model writes only the hook so it joins it."
   - 2026-10-25: "When the verifier fails an email 1, the verifier fixes it itself… and code re-checks it; Luka still approves every email."
   - 2026-10-25: "the hook must join the magnet grammatically and in voice: the hook writer sees the whole email around a {{hook}} slot, and the verifier checks the join."
-  - 2026-10-25: "Email 1 never says 'ai'."
+  - 2026-10-25: "Email 1 never says 'ai'." (Luka 2026-10-28: the sheet's own copy may say AI — oc:says_ai is a warning; the writer never adds it.)
   - 2026-10-25: "Researched hooks… are not used for sales." "Luka prefers the provenance style ('I was googling...', 'chatgpt...')": where a hook line says how we found them, it names the plain, real source, per the human-copy provenance rule the writer reads; the banned discovery verbs (saw, noticed, came across) stay banned.
   - 2026-10-25: "the writer and the verifier run only as subscription agents… never as API model calls."
   - 2026-10-26: Email 1 frame: "Hi {{first_name}}," / hook line + magnet line in one paragraph / "Best," / "Luka", with no opt-out line.
