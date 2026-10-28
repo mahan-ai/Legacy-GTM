@@ -3186,11 +3186,49 @@ def exercise_plan_not_exercised(stage: str, live_pairs) -> list[tuple[str, str]]
 # hook's own criteria is the only way this fixture goes stale.
 H91_LISTING_DAYS_RANGE: tuple[int, int] = (30, 69)
 H92_TITLE_HAS: tuple[str, ...] = ("leasing agent", "leasing consultant")
-# One level per pair, in `exercise_plan_pairs`'s own fixed order
-# (always-fit-hook x magnet1, always-fit-hook x magnet2, signal-hook x
-# magnet1, signal-hook x magnet2): L1-L4 all fit the always-fit hook,
-# so this spread is never invalid for the pairs that actually run.
+# The level PREFERENCE order `exercise_pair_levels` breaks ties with,
+# never a positional spread: a signal hook's pairs fit fewer levels than
+# the always-fit hook's (live s1 config oc-2468ec81e7: H91x90/H91x91
+# fit L4,L3,L2 only, so a positional L1 on H91x91 would be stopped by
+# email1 prepare as `email1:no_pair_fits` and never exercised; the same
+# holds for H92 in s3). Each pair's level comes from its OWN fit.
 EXERCISE_PAIR_LEVELS: tuple[str, str, str, str] = ("L4", "L3", "L2", "L1")
+_EXERCISE_LOW_LEVELS = frozenset({"L1", "L2"})
+
+
+def exercise_pair_levels(pairs_with_levels) -> list[tuple[str, str | None]]:
+    """PURE: one canary level per pair, each chosen from that pair's OWN
+    fitting levels (the exported config's `Pair.levels`, i.e. hook.levels
+    ∩ magnet.levels), never by position. `pairs_with_levels` is
+    `[(pair_key, levels), ...]` in `exercise_plan_pairs`'s fixed order;
+    returns `[(pair_key, level | None), ...]` in that same order, None for
+    a pair no L1-L4 level fits (the caller lists it "not exercised").
+
+    Among every assignment where each pair sits on a level it fits, the
+    one picked is the minimum of, in order: (1) no pair on L1 or L2 (DS6:
+    "at least one on an L1 or L2 seed"); (2) fewer distinct levels; (3) a
+    higher top count on any one level (evenness); (4) the levels'
+    positions in EXERCISE_PAIR_LEVELS, pair by pair (deterministic: when
+    every pair fits all 4 levels this is L4, L3, L2, L1). A stage has at
+    most 2 hooks x 2 magnets, so the search is at most 4^4 = 256 tuples."""
+    from itertools import product
+    order = {lvl: i for i, lvl in enumerate(EXERCISE_PAIR_LEVELS)}
+    items = [(str(key), tuple(sorted({str(l) for l in (levels or ()) if str(l) in order},
+                                     key=order.__getitem__)))
+             for key, levels in pairs_with_levels]
+    runnable = [(key, fits) for key, fits in items if fits]
+    best: tuple = ()
+    best_score = None
+    for combo in product(*(fits for _key, fits in runnable)):
+        counts: dict[str, int] = {}
+        for lvl in combo:
+            counts[lvl] = counts.get(lvl, 0) + 1
+        score = (0 if _EXERCISE_LOW_LEVELS & set(combo) else 1, -len(counts),
+                 max(counts.values(), default=0), tuple(order[l] for l in combo))
+        if best_score is None or score < best_score:
+            best, best_score = combo, score
+    chosen = dict(zip((key for key, _fits in runnable), best))
+    return [(key, chosen.get(key)) for key, _fits in items]
 
 
 def exercise_plan_listing_days() -> int:
@@ -3251,7 +3289,28 @@ def exercise_seed_address(stage: str, level: str, pair_key: str) -> str:
     return f"lukaeric+e2e-d{stage[-1]}-{level.lower()}-{pair_key.lower()}@naironapp.com"
 
 
-def exercise_plan_picks(pairs: list[tuple[str, str]], *, account_id: str,
+def exercise_plan_assignment(stage: str, live_pairs) -> tuple[list[tuple[str, str, str]],
+                                                              list[tuple[str, str, str]]]:
+    """PURE: `(runnable, not_exercised)` for this stage, the ONE place the
+    dry print and the pick builder both take their levels from.
+    `live_pairs` is `cfg.live_pairs()` (items with `.hook_id`,
+    `.magnet_id`, `.levels`). `runnable` is `[(hook_id, magnet_id,
+    level)]` in `exercise_plan_pairs` order, each level from
+    `exercise_pair_levels`; `not_exercised` is `[(hook_id, magnet_id,
+    reason)]` for every wanted pair that isn't Live or that no level fits,
+    never silently dropped."""
+    live = list(live_pairs or [])
+    fits = {(p.hook_id, p.magnet_id): tuple(getattr(p, "levels", ()) or ()) for p in live}
+    pairs = exercise_plan_pairs(stage, list(fits))
+    levels = exercise_pair_levels([(f"{h}x{m}", fits[(h, m)]) for h, m in pairs])
+    runnable = [(h, m, lvl) for (h, m), (_key, lvl) in zip(pairs, levels) if lvl]
+    unfit = [(h, m, f"no L1-L4 level in its fit ({','.join(fits[(h, m)]) or 'none'})")
+             for (h, m), (_key, lvl) in zip(pairs, levels) if not lvl]
+    missing = [(h, m, "not Live right now") for h, m in exercise_plan_not_exercised(stage, list(fits))]
+    return runnable, unfit + missing
+
+
+def exercise_plan_picks(assigned: list[tuple[str, str, str]], *, account_id: str,
                         people_by_pair: dict[str, dict],
                         row_by_name: dict[str, int]) -> list[dict]:
     """PURE: one pick per Live pair (CONTEXT.md §3.14 "exercise-plan": "one
@@ -3259,11 +3318,12 @@ def exercise_plan_picks(pairs: list[tuple[str, str]], *, account_id: str,
     real final-plan pick shape: `channel` Email, `use_case` magnet,
     `campaign_row` the int row index the plan's `allocation.groups[].rows`
     carry (`row_by_name`), `campaign_ids`, `lane`, `level`, `persona`.
-    Levels spread across the 4 slots. A pair with no canary person yet
-    still gets a pick (blank `record_id`/`email`), never silently dropped."""
+    `assigned` is `[(hook_id, magnet_id, level)]` from
+    `exercise_plan_assignment` (each level inside its pair's own fit). A
+    pair with no canary person yet still gets a pick (blank
+    `record_id`/`email`), never silently dropped."""
     picks = []
-    for i, (hook_id, magnet_id) in enumerate(pairs):
-        level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
+    for hook_id, magnet_id, level in assigned:
         pair_key = f"{hook_id}x{magnet_id}"
         person = people_by_pair.get(pair_key) or {}
         name = _campaign_name_for_level(level)
@@ -3334,21 +3394,22 @@ def _run_email1_prepare(label: str) -> tuple[int, str]:
 def cmd_exercise_plan(args) -> int:
     label = exercise_label(args.stage)
     cfg = _load_outreach_copy_config()
-    live_pairs = [(p.hook_id, p.magnet_id) for p in cfg.live_pairs()] if cfg is not None else []
-    pairs = exercise_plan_pairs(args.stage, live_pairs)
-    missing = exercise_plan_not_exercised(args.stage, live_pairs)
+    pairs, missing = exercise_plan_assignment(args.stage,
+                                              cfg.live_pairs() if cfg is not None else [])
     print(f"exercise-plan --stage {args.stage}: label {label}")
     plan_rows = []
-    for i, (hook_id, magnet_id) in enumerate(pairs):
-        level = EXERCISE_PAIR_LEVELS[i % len(EXERCISE_PAIR_LEVELS)]
+    for hook_id, magnet_id, level in pairs:
         pair_key = f"{hook_id}x{magnet_id}"
         plan_rows.append((pair_key, level, exercise_canary_address(args.stage, level, pair_key),
                           exercise_seed_address(args.stage, level, pair_key)))
     for pair_key, level, person_addr, seed in plan_rows:
         print(f"  {pair_key}: pin_pair={pair_key} {level} -> canary {person_addr} · "
               f"render-test seed {seed}")
-    for hook_id, magnet_id in missing:
-        print(f"  {hook_id}x{magnet_id}: not exercised (not Live right now)", file=sys.stderr)
+    for hook_id, magnet_id, reason in missing:
+        print(f"  {hook_id}x{magnet_id}: not exercised ({reason})", file=sys.stderr)
+    if pairs and not any(level in _EXERCISE_LOW_LEVELS for _h, _m, level in pairs):
+        print(f"  note: no exercised pair fits L1 or L2 in this config (DS6 wants at least "
+              f"one on an L1 or L2 seed)", file=sys.stderr)
     if not pairs:
         print(f"REFUSED: no Live pair for stage {args.stage} could be resolved "
               f"(outreach copy config unreadable, or nothing Live yet)", file=sys.stderr)
@@ -5997,6 +6058,67 @@ def _selftest_checks() -> list[str]:
     check("cmd_exercise_plan: refuses when no Live pair at all can be resolved for this stage",
           (rc_ep2, "REFUSED" in out_ep2), (2, True))
 
+    # ---- exercise_pair_levels with REALISTIC fits (wave 3k): the signal
+    # hook (H91 listing in s1, H92 hiring in s3) fits L4,L3,L2 only, the
+    # always-fit hook fits all 4 (live config oc-2468ec81e7). A positional
+    # L4,L3,L2,L1 spread puts the signal hook's 2nd pair on L1, outside its
+    # fit, so email1 prepare would stop it (`email1:no_pair_fits`).
+    all4 = ("L4", "L3", "L2", "L1")
+    sig3 = ("L4", "L3", "L2")
+    for stage_rl, (hook_a, hook_s) in (("s1", ("H90", "H91")), ("s3", ("H93", "H92"))):
+        fits_rl = {f"{h}x{m}": (all4 if h == hook_a else sig3)
+                   for h in (hook_a, hook_s) for m in ("90", "91")}
+        got_rl = exercise_pair_levels(list(fits_rl.items()))
+        check(f"exercise_pair_levels {stage_rl} realistic fits ({hook_s} L4-L2 only): every pair "
+              f"on a level inside its OWN fit (positional spread puts {hook_s}x91 on L1)",
+              [(k, lvl in fits_rl[k]) for k, lvl in got_rl], [(k, True) for k in fits_rl])
+        check(f"exercise_pair_levels {stage_rl} realistic fits: the 4 levels covered, one each, "
+              f"L1 included (DS6 'at least one on an L1 or L2 seed')",
+              sorted(lvl or "" for _k, lvl in got_rl), ["L1", "L2", "L3", "L4"])
+        check(f"exercise_pair_levels {stage_rl} realistic fits: deterministic, the exact spread",
+              (got_rl, exercise_pair_levels(list(fits_rl.items()))),
+              ([(f"{hook_a}x90", "L4"), (f"{hook_a}x91", "L1"), (f"{hook_s}x90", "L3"),
+                (f"{hook_s}x91", "L2")],) * 2)
+    check("exercise_pair_levels: every pair fits all 4 levels -> the L4, L3, L2, L1 spread",
+          [lvl for _k, lvl in exercise_pair_levels([(k, all4) for k in
+                                                     ("H90x90", "H90x91", "H91x90", "H91x91")])],
+          ["L4", "L3", "L2", "L1"])
+    check("exercise_pair_levels: only signal-hook pairs Live (L4-L2) -> still one on L1 or L2, "
+          "distinct levels",
+          exercise_pair_levels([("H91x90", sig3), ("H91x91", sig3)]),
+          [("H91x90", "L4"), ("H91x91", "L2")])
+    check("exercise_pair_levels: a pair no L1-L4 level fits gets None (listed 'not exercised' "
+          "by the caller); the lone runnable pair still lands on L1/L2 (L2 first)",
+          exercise_pair_levels([("H90x90", all4), ("H91x91", ()), ("H91x90", ("L9",))]),
+          [("H90x90", "L2"), ("H91x91", None), ("H91x90", None)])
+    real_s1_pairs = [_OCPair(hook_id="H90", magnet_id="90", levels=all4, always=True),
+                     _OCPair(hook_id="H90", magnet_id="91", levels=all4, always=True),
+                     _OCPair(hook_id="H91", magnet_id="90", levels=sig3, always=False),
+                     _OCPair(hook_id="H91", magnet_id="91", levels=sig3, always=False)]
+    run_rl, miss_rl = exercise_plan_assignment("s1", real_s1_pairs)
+    picks_rl = exercise_plan_picks(run_rl, account_id="co-rl", people_by_pair={},
+                                   row_by_name={})
+    check("exercise_plan_assignment s1 realistic: the pick builder carries the SAME levels the "
+          "dry print shows, each inside its pair's fit, nothing not-exercised",
+          ([(p["pin_pair"], p["level"]) for p in picks_rl], miss_rl),
+          ([("H90x90", "L4"), ("H90x91", "L1"), ("H91x90", "L3"), ("H91x91", "L2")], []))
+    check("exercise_plan_assignment: a wanted pair that isn't Live is listed with its reason",
+          exercise_plan_assignment("s1", real_s1_pairs[:3])[1],
+          [("H91", "91", "not Live right now")])
+    globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(real_s1_pairs)
+    try:
+        buf_rl = io.StringIO()
+        with _ctx.redirect_stdout(buf_rl), _ctx.redirect_stderr(buf_rl):
+            rc_rl = _ep_cmd(False)
+        out_rl = buf_rl.getvalue()
+    finally:
+        globals()["_load_outreach_copy_config"] = real_load_cfg_ep
+    check("cmd_exercise_plan --stage s1 dry, realistic fits: H91x91 never on L1; each pair's "
+          "printed level sits in its fit; L1 goes to an H90 pair",
+          (rc_rl, [ln.split("pin_pair=")[1].split(" -> ")[0] for ln in out_rl.splitlines()
+                   if "pin_pair=" in ln]),
+          (0, ["H90x90 L4", "H90x91 L1", "H91x90 L3", "H91x91 L2"]))
+
     check("exercise_plan_listing_days: the middle of H91's 30-69 range (CONTEXT.md §3.14 "
          "'listing days in the middle of H91's range')",
           exercise_plan_listing_days(), 49)
@@ -6013,7 +6135,7 @@ def _selftest_checks() -> list[str]:
           (facts_by_name_ep["hiring_posted"]["value"], facts_by_name_ep["hiring_title"]["value"]),
           ("2026-10-24", "Leasing Agent"))
     rows_ep = {n: 40 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
-    picks_ep = exercise_plan_picks([("H90", "90"), ("H91", "91")], account_id="co-ep",
+    picks_ep = exercise_plan_picks([("H90", "90", "L4"), ("H91", "91", "L3")], account_id="co-ep",
                                    people_by_pair={"H90x90": {"record_id": "p1", "email": "a@x",
                                                              "campaign_id": "c1"}},
                                    row_by_name=rows_ep)
