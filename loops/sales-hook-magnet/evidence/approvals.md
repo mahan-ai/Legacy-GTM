@@ -1,2 +1,7 @@
 # Approvals (one quoted line per door that ran, timed before its command)
 D14 · Luka, in the coordinator conversation, 2026-10-27T14:08:50Z (received just before this write): "Accept the 1-hour delay on paused Google leads; change nothing." · unlocks: PROBE-0 line 4 / F14.8 verdict accepted as PASS with the ~59 min Google paused-lead webhook delay; the 4 legacy campaigns (4086413, 4091651, 4091654, 4091659) and their 721 paused leads stay exactly as they are; no command runs.
+D8 · Luka, in the coordinator conversation, 2026-10-28T07:49Z (received just before 07:50:07Z), answering "what do you need from me?" (the 4 lines listed: D8, "Luka launches round sm-s1", cursor-oct23a agent stopped, commit the 16:54 prod edits): "you do it for me. i'll fund openrouter" · unlocks: `sales_campaigns status --to Live --archive-legacy --apply` (4 magnet rows Live, 5 legacy rows Archived)
+D9 · same message, 2026-10-28T07:49Z: "you do it for me" read as "Luka launches round sm-s1" · unlocks: stage 1 (DS6), the 10-account dev Claude Code batch sm-s1 on the 4 TEST pairs, nothing to prospects
+F1.8 (a) · same message, 2026-10-28T07:49Z: "you do it for me" · unlocks: the loop stops the cursor-oct23a Cursor agent on Luka's behalf
+Prod-edits commit · same message, 2026-10-28T07:49Z: "you do it for me" · unlocks: before DS5b, commit the prod-running uncommitted edits (16:54Z 2026-10-27 deploy) as-is, in their own commit
+OpenRouter · same message: "i'll fund openrouter" (Luka tops up the $1.96 balance himself)
