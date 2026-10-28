@@ -333,6 +333,8 @@ Ignored: Evidence, Luka call.
 
 `placeholders` is derived from copy + email_2 + email_3, and must be ⊆ MAGNET_PLACEHOLDERS after aliases.
 
+**Rev 6 (2026-10-28, Luka):** a Lead magnets `#` id (and a Hook x magnet column id) also accepts one optional leading `M`/`m`, dropped on input (`M92` -> `92`; Luka renamed the sheet's TEST magnets 90-93 to M90-M93). Output is unaffected: the stored id, the YAML and every downstream reference stay unprefixed, so the output contract is unchanged.
+
 **Rev 5 · asset references (F3, A21).**
 - A Reply context names an asset with the token `[asset <id>]`: case-insensitive, regex `\[asset\s+(\d+)\]`, any number of times, placed where the prose says when to use the asset. Bare numbers ("5 days", "18 units") are never read as ids.
 - Each magnet gains a derived `assets: ["12", …]`.
@@ -473,6 +475,7 @@ Errors on Live rows. The same check on an Idea or Dropped row is only a warning:
 - `oc:matrix_header_bad`, `oc:matrix_unknown_hook`, `oc:matrix_unknown_magnet`
 - `oc:tick_bad`, `oc:tick_cross_approach`
 - **Rev 5:** `oc:asset_unknown`, `oc:asset_not_sales`, `oc:asset_dropped`, `oc:asset_no_link` (Live magnets); `oc:row_removed` (always an error, compared with the committed YAML)
+- **Rev 6 (2026-10-28, Luka):** `oc:says_ai` (listed above) is a warning now, on every row including Live, never an error — "the sheet's own words win"; the email 1 writer still never adds "ai" itself. Output contract unchanged.
 
 Warnings:
 - `oc:no_section`, `oc:row_no_id`
