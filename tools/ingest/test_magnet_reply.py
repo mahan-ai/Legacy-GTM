@@ -1569,10 +1569,11 @@ def test_ra4b_draft_refuse_deliver() -> None:
     check("F18.6: Send delivers in the same thread: one more send, the link in it, no slot",
           sent.get("action") == "sent" and len(sends) == 2 and DEMO in ra.html_to_text(sends[-1].get("email_body"))
           and SLOT not in sends[-1].get("email_body", ""))
-    check("thread: delivered via send by luka, chase_answer_at == delivered_at, auto_sends stays 1",
+    check("thread: delivered via send by luka, chase_answer_at == delivered_at, no auto-send; manual_sends 2 "
+          "(the yes, then the delivery)",
           rec.get("status") == "delivered" and rec.get("delivered_via") == "send" and rec.get("delivered_by") == "luka"
           and rec.get("delivered_at") and st.get("chase_answer_at") == rec.get("delivered_at")
-          and st.get("auto_sends") == 1 and st.get("magnets_done") == ["90"])
+          and not st.get("auto_sends") and st.get("manual_sends") == 2 and st.get("magnets_done") == ["90"])
     lines = ra.magnet_state_lines(st)
     check("the THREAD print: `magnet: 90 delivered … via send` and `answer==delivered: True`",
           lines and lines[0].startswith("magnet: 90 delivered yes ") and lines[0].endswith(" via send")
@@ -1850,9 +1851,10 @@ def test_f19_5_delivery_posts() -> None:
           and any(x.get("op") == "remove" and x.get("result") == "skipped: no Attio" for x in logged(t, "magnet_list")))
     check("one top-level post (the parent card), every other post in that thread",
           len(tops) == 1 and all(p["thread_ts"] == tops[0]["ts"] for p in ps if p["thread_ts"]))
-    check("in-thread kinds only as today: scheduled, draft, warning, sent",
-          set(kinds) <= {"scheduled", "draft", "warning", "sent"} and kinds.count("draft") == 1
-          and kinds.count("warning") == 1)
+    check("in-thread kinds only as today: draft, warning, sent (the yes draft and its Sent line, then the "
+          "delivery's); no Scheduled notice",
+          set(kinds) <= {"draft", "warning", "sent"} and kinds.count("draft") == 2
+          and kinds.count("sent") == 2 and kinds.count("warning") == 1)
     check("no magnet emoji, no 'Magnet delivered' or 'Magnet needed' line",
           "\U0001F9F2" not in words and "Magnet delivered" not in words and "Magnet needed" not in words)
 
