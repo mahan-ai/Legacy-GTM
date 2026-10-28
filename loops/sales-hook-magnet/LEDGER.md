@@ -88,7 +88,7 @@ F14.6 smoke thread | waiting | step 1 SENT 18:19:34Z; step 2 not scheduled by Sm
 ## DONE (was WAITING: Smartlead until 2026-10-27T22:00Z) (F14.6: steps 2-3 of the dev magnet thread to lukaeric+e2e-d1-smoke@naironapp.com)
 - Step 1 SENT 18:19:34Z (InboxKit thread 1a17e96d20aaa669, clean text). Delays are [0,0,0], 24/7; the same setup sent rb's step 2 after 35 min, so 20:45Z = step 1 + 2.5 h, generous. Resume: dev_hist.py + InboxKit get_email_thread, then the DS4 VERIFY re-check and tick DS4. If still stuck at 20:45Z: report it with PROBE-0 line 1 (3 steps threaded, same lead_body/html_field path) and rb's 2 threaded steps as the evidence, and ask Luka.
 
-## BLOCKED: waiting on Luka for D8, D9 and F1.8 (a) (stage 1 entry, DS6)
+## UNBLOCKED 2026-10-28T07:49Z (was BLOCKED: waiting on Luka for D8, D9 and F1.8 (a))
 - Done: DS1, DS2 (C c2a6e78f), DS3 checked off; DS4 all but the F14.6 thread; DS5a verified PASS (dev on e7915c32).
 - Need, in one message:
   1. D8: "Set the 4 magnet rows Live and archive the 5 legacy rows" (runs `sales_campaigns status --to Live --archive-legacy --apply`).
@@ -100,3 +100,10 @@ F14.6 smoke thread | waiting | step 1 SENT 18:19:34Z; step 2 not scheduled by Sm
 F14.6 smoke step 2 SENT 20:02:37Z (103 min after step 1); WAITING moved to 22:00Z for step 3 | dev_hist.py | Smartlead's follow-up scheduling on delay-0 steps is 35-105 min
 DS4 | CHECKED OFF | evidence/DS4/verify.txt (2 fresh verifiers PASS; F14.6 3 steps threaded 18:19/20:02/20:38Z) | WAITING cleared
 Stage-1 readiness (dry, no writes) | D8 dry: 9 cells (rows 2,3,7,9,11 -> Archived; 69-72 -> Live); pick.py --label sm-s1 --batches b1 --accounts 10 dry: outreach copy FRESH oc-2468ec81e7, held back 0, b1 10 accounts (5/5), pre-check 16/16 $0.00 | scratchpad/pick-dry-s1.log | only Luka's D8/D9/F1.8a lines remain
+DS6 entry | Luka 2026-10-28T07:49Z "you do it for me. i'll fund openrouter" (D8, D9 sm-s1, F1.8a, prod-edits commit) | evidence/approvals.md | -
+DS6 D8 | done | status --to Live --archive-legacy --apply: 9 cells flipped + read back; rows 69-72 Live, 2/3/7/9/11 Archived | -
+DS6 F1.8 (a) | done | Grok (relayed by Luka): "cursor-oct23a agent stopped at 07:56 UTC — cancelled its run and archived the takeover agent bc-ba430d55 ... also archived bc-2ae92175" | Luka 10-28: Cursor agent actions = a prompt for Grok Bot, never driven by the loop
+DS6 P-CELLS | no change needed | 2026-10-28 P BD5 = 226 (E BE5 = 0); plan date 2026-10-06 P L5 = 260 | evidence/P-changes.md stays empty
+DS6 pick | done | pick.py --label sm-s1 --batches b1 --accounts 10 --apply: outreach copy FRESH oc-2468ec81e7, held back 0, b1 10 accounts (5/5, all re-picked, bank reused), committed 07fb1889; find list empty; hiring: off | -
+DS6 batch workflow | running | batch-to-review-v5 wf_aff10d12-777 (sm-s1-b1, linkedin false, plan 2026-10-06, plan_today 2026-10-28) | -
+Wave 3k (wf_a4c57451-7d8) W5j exerciser levels from each pair's own fit | running | - | exercise-plan s1 put H91x91 on L1 but H91 fits L4-L2 only (email1:no_pair_fits)
