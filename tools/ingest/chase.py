@@ -588,42 +588,63 @@ Return only the JSON object."""
 
 # A times question in the model's own lines (e.g. "Which of these times
 # works best for you?", "Here are a few times that work:"): the appended
-# ASK_LINE block (cal.ASK_LINE) already asks this, so a second one in the
-# opening reads as two questions (DS6, 2026-10-28). Matched per sentence,
-# never per line, since the model sometimes tacks the question onto the
-# call-ask sentence rather than giving it its own line.
+# ASK_LINE block (cal.ASK_LINE) already asks this and lists the times, so a
+# second one in the opening reads as two questions (DS6, 2026-10-28).
+# Matched per sentence, never per line, since the model sometimes tacks the
+# question onto the call-ask sentence rather than giving it its own line.
 #
-# The lead-in words alone ("Here's...", "What...") are not enough: an
-# ordinary statement that merely mentions a time word reads the same way
-# ("Here's what a renter hears every time they call after 6pm." is the
-# magnet's own description; "What it takes from you is about an hour of
-# your time..." answers an open question). A sentence is only ever a times
-# QUESTION ("?") or a times OFFER list ("Here are a few times that work:"),
-# so it must end in one of those two marks before the lead-in matters.
-_TIMES_WORD = re.compile(r"(?i)\btimes?\b")
-_TIMES_LEADIN = re.compile(r"(?i)^\s*(here(?:'s| is| are)|what|which|when)\b")
+# Narrow on purpose: only the two shapes that duplicate the times block are
+# stripped, never "any sentence with 'time' and a '?'". The call-offer
+# sentence the instructions ask for ("Do you have time for a quick call to
+# go through it together?", "Want to find a time to walk through it
+# together?") mentions time too, and is the one ask the draft must keep.
+#
+# 1. A times lead-in: "Here are / Here is / Here's (straight or curly
+#    apostrophe) [a few / some / my ...] times" followed by a scheduling
+#    tail ("that work", "I'm free", "this week", ":" or the end), so a
+#    frequency statement ("Here are a few times renters reached voicemail")
+#    is kept.
+# 2. A times-choice question, ending in "?": "Which (of these) time(s)...",
+#    "What time(s) works...", "Would/Do any of these times...", "When is a
+#    good time...".
+#
+# Whatever matches, a sentence that mentions the call or walk-through itself
+# ("call", "walk through", "go through it", "chat") is never stripped.
+_TIMES_FILLER = r"^\s*(?:(?:so|and|also|then|just|great|perfect|ok(?:ay)?)[,!]?\s+)?"
+_TIMES_LEADIN = re.compile(
+    _TIMES_FILLER
+    + r"here(?:\s+are|\s+is|['\u2019]s)\s+"
+    r"(?:(?:a|the|few|couple|of|some|several|my|our|two|three|four|open|free|available|possible|good)\s+){0,4}"
+    r"times\b"
+    r"(?:\s*[:.!]?\s*$|\s*:|\s+(?:that|which)\s+(?:work|works|suit|suits|fit|fits|might|could|would|should)\b"
+    r"|\s+(?:i|i['\u2019]m|we|luka)\b|\s+(?:this|next|on|to|for)\b)",
+    re.I)
+_TIMES_CHOICE = re.compile(
+    _TIMES_FILLER
+    + r"(?:which\s+(?:(?:one\s+)?of\s+(?:these|those|the)\s+)?(?:days?\s+(?:and|or|&)\s+)?times?\b"
+    r"|what\s+(?:days?\s+(?:and|or|&)\s+)?times?\s+(?:works?|would|suits?|fits?|is|are|do|does|could|should)\b"
+    r"|(?:would|will|do|does|can|could)\s+(?:any|one|either)\s+of\s+(?:these|those|the)\s+times?\b"
+    r"|when\s+(?:is|would\s+be|works?\s+as)\s+(?:a\s+)?(?:good|best|convenient)\s+time\b)",
+    re.I)
+_CALL_MENTION = re.compile(
+    r"(?i)\bcall(?:s|ed|ing)?\b|\bwalk(?:ing)?\s+(?:\w+\s+)?through\b|\bgo(?:ing)?\s+through\s+it\b|\bchat\b")
+
+
+def _is_times_ask(sentence: str) -> bool:
+    """True when `sentence` is a times lead-in or a times-choice question
+    (see above) and does not mention the call or walk-through itself."""
+    s = sentence.strip()
+    if not s or _CALL_MENTION.search(s):
+        return False
+    return bool(_TIMES_LEADIN.match(s) or (s.endswith("?") and _TIMES_CHOICE.match(s)))
 
 
 def _drop_times_question(line: str) -> str:
-    """`line` with any sentence that asks or offers times removed, the rest
-    kept as-is. A sentence counts as a times question/offer only when it
-    mentions "time(s)" AND ends in "?" (any question), or ends in ":" while
-    opening with a times-offering lead-in ("Here are a few times that
-    work:"). A statement that merely mentions time duration or frequency,
-    with no "?" or ":", is never touched, no matter how it opens."""
+    """`line` with any sentence that asks or offers times removed (a times
+    lead-in or a times-choice question, never one that mentions the call),
+    the rest kept as-is."""
     sentences = re.split(r"(?<=[.!?])\s+", line.strip())
-    kept = []
-    for s in sentences:
-        if not s:
-            continue
-        stripped = s.rstrip()
-        is_times_hit = _TIMES_WORD.search(s) and (
-            stripped.endswith("?")
-            or (stripped.endswith(":") and _TIMES_LEADIN.match(s))
-        )
-        if not is_times_hit:
-            kept.append(s)
-    return " ".join(kept).strip()
+    return " ".join(s for s in sentences if s and not _is_times_ask(s)).strip()
 
 
 # voice.md rule 3 allows opening on just the lead's first name ("Riley,")
@@ -1396,6 +1417,44 @@ def _pure_selftest(failures: list[str]) -> None:
                MAGNET_SLOT,
                "Glad to hop on a call to go through it.",
            ], failures)
+    intro = ("Riley, your after-hours check is ready. Here's what a renter hears when they call "
+             "your leasing line in the evening.")
+    offers = ("Do you have time for a quick call to go through it together?",
+              "Want to find a time to walk through it together?")
+    _check("finish_delivery (W7h verifier, 2026-10-28): the call-offer sentence the delivery "
+           "instructions ask for survives, even though it mentions 'time' and ends in '?'",
+           all(finish_delivery(intro + "\n" + o).splitlines() == [intro, MAGNET_SLOT, o]
+               for o in offers), failures)
+    _check("finish_delivery: a times lead-in with a curly apostrophe ('Here’s a few times "
+           "that work:') is stripped, on its own line or after a sentence on the same line",
+           finish_delivery("It's ready.\nHere’s a few times that work:\nTalk soon!").splitlines()
+           == ["It's ready.", MAGNET_SLOT, "Talk soon!"]
+           and finish_delivery("It's ready. Here’s a few times that work:") ==
+           "It's ready.\n" + MAGNET_SLOT, failures)
+    _check("finish_delivery: every times-choice question shape is stripped (incl. cal.ASK_LINE "
+           "itself), and a frequency statement opening 'Here are a few times' is kept",
+           all(finish_delivery("It's ready.\nTalk soon. " + q).splitlines()
+               == ["It's ready.", MAGNET_SLOT, "Talk soon."]
+               for q in ("Which of these times works best for you?", "Which time works for you?",
+                         "What time works for you?", cal_mod.ASK_LINE,
+                         "When is a good time for you?"))
+           and "Here are a few times renters reached voicemail." in finish_delivery(
+               "It's ready.\nHere are a few times renters reached voicemail.").splitlines(),
+           failures)
+    import random
+    rng = random.Random(20261028)
+    pool = ["Riley,", intro, offers[0], offers[1], "Here’s a few times that work:",
+            "Which of these times works best for you?", cal_mod.ASK_LINE, MAGNET_SLOT,
+            "Glad you're up for a short call to go through it together.", "", "  ",
+            "Best,\nLuka", "Talk soon!", "x " + MAGNET_SLOT + " y", "What time works?"]
+    fuzz_bad = 0
+    for _ in range(20000):
+        sep = rng.choice(("\n", " ", "\n\n"))
+        out = finish_delivery(sep.join(rng.choice(pool) for _ in range(rng.randint(0, 6))))
+        if out and out.splitlines().count(MAGNET_SLOT) != 1 or out.count(MAGNET_SLOT) > 1:
+            fuzz_bad += 1
+    _check("finish_delivery: 20k seeded fuzz drafts each come back empty or with exactly one "
+           "slot line (never zero, never two)", fuzz_bad == 0, failures)
     _check("MAGNET_DELIVERY_SCHEMA names exactly reply_text, offer_times, why",
            set(MAGNET_DELIVERY_SCHEMA["required"]) == {"reply_text", "offer_times", "why"}, failures)
 
