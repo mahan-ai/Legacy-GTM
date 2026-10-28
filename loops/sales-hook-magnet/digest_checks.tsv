@@ -20,7 +20,7 @@ F2.5	DS3	repeat	-	python3 -m tools.ingest.outreach_copy export; echo exit=$?	exi
 F2.6	DS9	repeat	-	python3 -m tools.ingest.outreach_copy export; echo exit=$?	live: 2 hooks · 2 magnets[\s\S]*H93x90[\s\S]*H93x91[\s\S]*H92x90[\s\S]*H92x91[\s\S]*exit=0
 F2.7	DS3	repeat	-	python3 loops/sales-hook-magnet/sheet_compare.py evidence/sheet-before evidence/sheet-after	Luka's cells changed: 0
 F3.1	DS3	repeat	-	python3 -m tools.ingest.outreach_copy export; echo exit=$?; git status --porcelain context/strategy/outreach-copy.yaml	DRY RUN: would write context/strategy/outreach-copy.yaml[\s\S]*exit=0
-F3.2	DS2	repeat	-	python3 -m tools.ingest.outreach_copy export --fixtures tools/ingest/fixtures/outreach_copy/bad-ai --out /tmp/oc-bad.yaml; echo exit=$?; ls /tmp/oc-bad.yaml 2>&1	oc:says_ai[\s\S]*exit=1[\s\S]*No such file
+F3.2	DS2	repeat	-	python3 -m tools.ingest.outreach_copy export --fixtures tools/ingest/fixtures/outreach_copy/bad-ai.json --out /tmp/oc-bad.yaml; echo exit=$?; ls /tmp/oc-bad.yaml 2>&1	oc:em_dash[\s\S]*exit=1[\s\S]*No such file
 F3.3	DS3	repeat	-	git log -1 --format=%s origin/main -- context/strategy/outreach-copy.yaml; git show origin/main:context/strategy/outreach-copy.yaml | shasum -a 256; for p in dev prod; do aws s3 cp s3://${INGEST_BUCKET}/$p/outreach-copy/latest.yaml - | shasum -a 256; done	outreach copy export oc-
 F3.4	DS3	repeat	-	python3 -m tools.ingest.outreach_copy export; echo exit=$?	unchanged
 F3.5	DS3	repeat	-	cp context/strategy/outreach-copy.yaml /tmp/x.yaml && sed -i '' 's/Best,/Best./' /tmp/x.yaml && python3 -m tools.ingest.outreach_copy check --path /tmp/x.yaml; echo exit=$?	ERROR config:tampered[\s\S]*exit=1
