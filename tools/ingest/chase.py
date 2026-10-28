@@ -575,7 +575,7 @@ Rules
 - Say it is ready, in their own terms: what they said yes to, what our first email offered. Never repeat the magnet line word for word, never re-pitch.
 - Code adds the link placeholder as its own line, directly after the line that says what it is: never write a link, a URL or the word "attached" yourself (a magnet is a link, never a file), and never put anything before that line but the one that says what it is.
 - Answer any open question from their last reply if the brief carries one.
-- offer_times: true only when the Reply context says to offer call times now; then end on exactly one short sentence offering a call, nothing else -- never ask what times work or list times yourself (code adds that question and the times). Otherwise end warmly, with no ask and no mention of times.
+- offer_times: true only when the Reply context says to offer call times now; then end on exactly one short sentence offering a call, nothing else: never ask what times work or list times yourself (code adds that question and the times). Otherwise end warmly, with no ask and no mention of times.
 - Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link.
 - Never mention AI drafting or that you are an assistant.
 
@@ -592,20 +592,45 @@ Return only the JSON object."""
 # opening reads as two questions (DS6, 2026-10-28). Matched per sentence,
 # never per line, since the model sometimes tacks the question onto the
 # call-ask sentence rather than giving it its own line.
+#
+# The lead-in words alone ("Here's...", "What...") are not enough: an
+# ordinary statement that merely mentions a time word reads the same way
+# ("Here's what a renter hears every time they call after 6pm." is the
+# magnet's own description; "What it takes from you is about an hour of
+# your time..." answers an open question). A sentence is only ever a times
+# QUESTION ("?") or a times OFFER list ("Here are a few times that work:"),
+# so it must end in one of those two marks before the lead-in matters.
 _TIMES_WORD = re.compile(r"(?i)\btimes?\b")
 _TIMES_LEADIN = re.compile(r"(?i)^\s*(here(?:'s| is| are)|what|which|when)\b")
 
 
 def _drop_times_question(line: str) -> str:
     """`line` with any sentence that asks or offers times removed, the rest
-    kept as-is. A sentence counts as a times question only when it mentions
-    "time(s)" AND either ends in "?" or opens with a times-offering lead-in
-    ("Here are...", "What/Which/When..."); a plain call-ask sentence with no
-    "time" word is never touched."""
+    kept as-is. A sentence counts as a times question/offer only when it
+    mentions "time(s)" AND ends in "?" (any question), or ends in ":" while
+    opening with a times-offering lead-in ("Here are a few times that
+    work:"). A statement that merely mentions time duration or frequency,
+    with no "?" or ":", is never touched, no matter how it opens."""
     sentences = re.split(r"(?<=[.!?])\s+", line.strip())
-    kept = [s for s in sentences
-            if s and not (_TIMES_WORD.search(s) and (s.rstrip().endswith("?") or _TIMES_LEADIN.match(s)))]
+    kept = []
+    for s in sentences:
+        if not s:
+            continue
+        stripped = s.rstrip()
+        is_times_hit = _TIMES_WORD.search(s) and (
+            stripped.endswith("?")
+            or (stripped.endswith(":") and _TIMES_LEADIN.match(s))
+        )
+        if not is_times_hit:
+            kept.append(s)
     return " ".join(kept).strip()
+
+
+# voice.md rule 3 allows opening on just the lead's first name ("Riley,")
+# with nothing else on the line. That line never says what the magnet is,
+# so the slot has to skip past it rather than landing right after it.
+# Narrow on purpose: one bare word plus a comma, nothing else on the line.
+_GREETING_ONLY = re.compile(r"^[A-Za-z][\w'-]*,\s*$")
 
 
 def finish_delivery(text: str) -> str:
@@ -624,7 +649,8 @@ def finish_delivery(text: str) -> str:
     lines = [ln for ln in lines if ln]
     if not lines:
         return ""
-    lines.insert(1, MAGNET_SLOT)
+    insert_at = 2 if len(lines) > 1 and _GREETING_ONLY.match(lines[0]) else 1
+    lines.insert(min(insert_at, len(lines)), MAGNET_SLOT)
     return "\n".join(lines).strip()
 
 
@@ -1344,6 +1370,32 @@ def _pure_selftest(failures: list[str]) -> None:
            "it is the whole line",
            finish_delivery("It's ready.\nHere are a few times that work:\nTalk soon!").splitlines()
            == ["It's ready.", MAGNET_SLOT, "Talk soon!"], failures)
+    freq = finish_delivery("Here's what a renter hears every time they call after 6pm.\n"
+                            "Glad to walk through it on a quick call.")
+    _check("finish_delivery: a lead-in word on an ordinary statement that only mentions time "
+           "frequency, with no '?' or ':', is kept whole, not mistaken for a times question",
+           freq.splitlines() == [
+               "Here's what a renter hears every time they call after 6pm.", MAGNET_SLOT,
+               "Glad to walk through it on a quick call.",
+           ], failures)
+    hour = finish_delivery("It's ready for you.\nWhat it takes from you is about an hour of your "
+                            "time, if you want to see it live.\nGlad to walk through it.")
+    _check("finish_delivery: a lead-in word on an open-question answer ('an hour of your time'), "
+           "with no '?' or ':', is kept whole",
+           "What it takes from you is about an hour of your time, if you want to see it live."
+           in hour.splitlines(), failures)
+    greet = finish_delivery("Riley,\nYour after-hours check is ready. Here's what a renter hears "
+                             "when they call your leasing line in the evening.\nGlad to hop on a "
+                             "call to go through it.")
+    _check("finish_delivery: a name-only greeting line ('Riley,') is skipped, so the slot still "
+           "lands after the line that says what it is, not right after the name",
+           greet.splitlines() == [
+               "Riley,",
+               "Your after-hours check is ready. Here's what a renter hears when they call your "
+               "leasing line in the evening.",
+               MAGNET_SLOT,
+               "Glad to hop on a call to go through it.",
+           ], failures)
     _check("MAGNET_DELIVERY_SCHEMA names exactly reply_text, offer_times, why",
            set(MAGNET_DELIVERY_SCHEMA["required"]) == {"reply_text", "offer_times", "why"}, failures)
 
