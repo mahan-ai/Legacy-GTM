@@ -607,9 +607,21 @@ Return only the JSON object."""
 # 2. A times-choice question, ending in "?": "Which (of these) time(s)...",
 #    "What time(s) works...", "Would/Do any of these times...", "When is a
 #    good time...".
+# 3. A pick from listed times, anywhere in the sentence, "?" or not: "any /
+#    which / whichever / one / either of these (or those) times" ("Let me
+#    know which of these times works.", "Pick whichever of these times
+#    suits you."). Only the appended block lists times, so "these times"
+#    always points at it.
 #
-# Whatever matches, a sentence that mentions the call or walk-through itself
-# ("call", "walk through", "go through it", "chat") is never stripped.
+# No exemption for a sentence that names the call: "Would any of these
+# times work for a quick call to go through it?" is the same second
+# question DS6 fixed, one word different, so it is stripped too (W7i
+# verifier, 2026-10-28). Tradeoff, decided: when that sentence was the
+# draft's only call mention, the draft goes out with the times block right
+# after the slot and no call sentence of its own; the block still asks for
+# a time, the instructions tell the model to write the call offer as its
+# own sentence, and Luka reads every draft before Send. Code never writes
+# a replacement call sentence (copy is the model's and Luka's).
 _TIMES_FILLER = r"^\s*(?:(?:so|and|also|then|just|great|perfect|ok(?:ay)?)[,!]?\s+)?"
 _TIMES_LEADIN = re.compile(
     _TIMES_FILLER
@@ -626,23 +638,24 @@ _TIMES_CHOICE = re.compile(
     r"|(?:would|will|do|does|can|could)\s+(?:any|one|either)\s+of\s+(?:these|those|the)\s+times?\b"
     r"|when\s+(?:is|would\s+be|works?\s+as)\s+(?:a\s+)?(?:good|best|convenient)\s+time\b)",
     re.I)
-_CALL_MENTION = re.compile(
-    r"(?i)\bcall(?:s|ed|ing)?\b|\bwalk(?:ing)?\s+(?:\w+\s+)?through\b|\bgo(?:ing)?\s+through\s+it\b|\bchat\b")
+_TIMES_PICK = re.compile(r"\b(?:any|which|whichever|one|either)\s+of\s+(?:these|those)\s+times?\b", re.I)
 
 
 def _is_times_ask(sentence: str) -> bool:
-    """True when `sentence` is a times lead-in or a times-choice question
-    (see above) and does not mention the call or walk-through itself."""
+    """True when `sentence` is a times lead-in, a times-choice question or a
+    pick from the listed times (see above), whether or not it names the
+    call."""
     s = sentence.strip()
-    if not s or _CALL_MENTION.search(s):
+    if not s:
         return False
-    return bool(_TIMES_LEADIN.match(s) or (s.endswith("?") and _TIMES_CHOICE.match(s)))
+    return bool(_TIMES_LEADIN.match(s) or _TIMES_PICK.search(s)
+                or (s.endswith("?") and _TIMES_CHOICE.match(s)))
 
 
 def _drop_times_question(line: str) -> str:
     """`line` with any sentence that asks or offers times removed (a times
-    lead-in or a times-choice question, never one that mentions the call),
-    the rest kept as-is."""
+    lead-in, a times-choice question or a pick from the listed times), the
+    rest kept as-is."""
     sentences = re.split(r"(?<=[.!?])\s+", line.strip())
     return " ".join(s for s in sentences if s and not _is_times_ask(s)).strip()
 
@@ -651,7 +664,9 @@ def _drop_times_question(line: str) -> str:
 # with nothing else on the line. That line never says what the magnet is,
 # so the slot has to skip past it rather than landing right after it.
 # Narrow on purpose: one bare word plus a comma, nothing else on the line.
-_GREETING_ONLY = re.compile(r"^[A-Za-z][\w'-]*,\s*$")
+# The word starts with any letter, accented included ("Élodie,"), and may
+# carry a straight or curly apostrophe or a hyphen ("O’Brien,", "Mary-Jo,").
+_GREETING_ONLY = re.compile(r"^[^\W\d_][\w'’-]*,\s*$")
 
 
 def finish_delivery(text: str) -> str:
@@ -1441,12 +1456,40 @@ def _pure_selftest(failures: list[str]) -> None:
            and "Here are a few times renters reached voicemail." in finish_delivery(
                "It's ready.\nHere are a few times renters reached voicemail.").splitlines(),
            failures)
+    call_asks = ("Would any of these times work for a quick call to go through it?",
+                 "Which of these times works for a quick chat?",
+                 "What time works for a call to walk through it together?",
+                 "Here are a few times for a call this week:")
+    _check("finish_delivery (W7i verifier, 2026-10-28): a times question that also names the call "
+           "is still a second times question above the appended ASK_LINE (DS6 again), so it is "
+           "stripped, on its own line or after the call sentence; when it was the only call "
+           "mention, code writes no replacement call sentence",
+           all(finish_delivery(intro + "\n" + q).splitlines() == [intro, MAGNET_SLOT]
+               and finish_delivery(intro + "\nGlad to walk through it on a quick call. " + q
+                                   ).splitlines()
+               == [intro, MAGNET_SLOT, "Glad to walk through it on a quick call."]
+               for q in call_asks), failures)
+    _check("finish_delivery: a pick from the listed times, '?' or not, is stripped ('Any of these "
+           "times work for you?', 'Let me know which of these times works.', 'Pick whichever of "
+           "these times suits you.')",
+           all(finish_delivery("It's ready.\nTalk soon. " + q).splitlines()
+               == ["It's ready.", MAGNET_SLOT, "Talk soon."]
+               for q in ("Any of these times work for you?",
+                         "Let me know which of these times works.",
+                         "Pick whichever of these times suits you.")), failures)
+    _check("finish_delivery: a name-only greeting with a curly apostrophe or an accented first "
+           "letter ('O’Brien,', 'Élodie,') is skipped too",
+           all(finish_delivery(g + "\n" + intro + "\nGlad to hop on a call to go through it."
+                               ).splitlines()
+               == [g, intro, MAGNET_SLOT, "Glad to hop on a call to go through it."]
+               for g in ("O’Brien,", "Élodie,", "Mary-Jo,")), failures)
     import random
     rng = random.Random(20261028)
     pool = ["Riley,", intro, offers[0], offers[1], "Here’s a few times that work:",
             "Which of these times works best for you?", cal_mod.ASK_LINE, MAGNET_SLOT,
             "Glad you're up for a short call to go through it together.", "", "  ",
-            "Best,\nLuka", "Talk soon!", "x " + MAGNET_SLOT + " y", "What time works?"]
+            "Best,\nLuka", "Talk soon!", "x " + MAGNET_SLOT + " y", "What time works?",
+            call_asks[0], "O’Brien,"]
     fuzz_bad = 0
     for _ in range(20000):
         sep = rng.choice(("\n", " ", "\n\n"))
