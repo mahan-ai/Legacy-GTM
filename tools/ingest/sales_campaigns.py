@@ -6487,12 +6487,13 @@ def _selftest_checks() -> list[str]:
               _w3m_load(w3m_doc, "facts.json"), (7, ""))
         check("exercise_plan_facts_doc: expires_at = found_at + facts.py's LISTING_TTL_DAYS "
               "(hiring.py's TTL is the same), found_at today",
-              (_w3m_ttl(), sorted({(f["found_at"], f["expires_at"]) for f in w3m_doc["facts"]})),
+              (_w3m_ttl(), sorted({(f.get("found_at"), f.get("expires_at"))
+                                   for f in w3m_doc["facts"]})),
               (EXERCISE_FACT_TTL_DAYS, [("2026-10-28", "2026-10-30")]))
         check("exercise_plan_facts_doc: every source_url on the canary's own domain, every "
               "evidence says synthetic canary fixture (never a real firm's page)",
-              sorted({(f["source_url"].startswith(f"https://{_CANARY_DOMAIN}/"),
-                       "Synthetic end-to-end canary fixture" in f["evidence"])
+              sorted({(str(f.get("source_url")).startswith(f"https://{_CANARY_DOMAIN}/"),
+                       "Synthetic end-to-end canary fixture" in str(f.get("evidence")))
                       for f in w3m_doc["facts"]}),
               [(True, True)])
         facts_file_w3m = os.path.join(w3m_tmp, "facts.json")
