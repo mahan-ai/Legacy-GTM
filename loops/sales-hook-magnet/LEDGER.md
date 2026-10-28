@@ -149,3 +149,5 @@ Prod edits commit (Luka "you do it for me") | committed as-is | prod-wip-1027 23
 Integration sm/int-prodwip = main 5225c421 + prod-wip-1027 | 76e0c622 | merge clean; fast suite 1 of 215 test_magnet_reply fails: W4B_BASE pinned to d20cab3c sees the new Kill/Not-real buttons -> wave 4g W6 reference fix wf_4f7e6d4d-574 | -
 DS6 verifier | running | fresh read-only agent | -
 Wave 4g (wf_4f7e6d4d-574) W6 test reference = HEAD minus wave 4b | PASS | 1239d6f6; sm/int-prodwip merged into main | prod-wip-1027 now on main
+DS6 | VERIFIED PASS-with-waiting (not ticked yet) | evidence/DS6/verify.txt | open: 7 b1 seed threads (cap), Luka's To approve count at the DS7 stop
+Dev redeploy on main c0a41431 (incl. prod edits) | done | import smoke ok | -
