@@ -97,3 +97,5 @@ In smaller increments from here, part by part.
 Contact In-ICP accounts that are hiring leasing agents, using the job posting as the angle.
 Parked for later, and it gets tested before launch. Design, sources and test plan:
 `context/strategy/hiring-signal.md`.
+
+- 2026-10-28 (wish, after the sm-s2 prod round): "some hooks need research and some dont. would be good to prirotize these hooks for leads with no quality research (no listing, no stories, no company news, no hiring roles, etc)." Direction: research-free hooks (e.g. H90 Direct) go first to leads whose research found nothing usable; research hooks (listing, hiring, news) go to leads where research found that signal. Today the pick is an even split filtered by fit. Phase 2, not a go.

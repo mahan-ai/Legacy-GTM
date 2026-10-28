@@ -1,0 +1,539 @@
+{
+ "batch": "sm-s2-b1",
+ "built_at": "2026-10-28T17:22Z",
+ "review_report": "tools/ingest/runs/2026-10-28-sm-s2-b1-review-2.json",
+ "review_started": "2026-10-28T17:21:33Z",
+ "review": {
+  "picks": 5,
+  "rendered": 5,
+  "written": 2,
+  "by_reason": {},
+  "over_cap": 0,
+  "cap": 10
+ },
+ "archived": null,
+ "campaigns": {
+  "4253751": {
+   "id": "4253751",
+   "name": "sales/Leasing/L4/C-suite/11-250/magnet",
+   "status": "draft",
+   "plain_text": true,
+   "open_tracking": false,
+   "link_tracking": false,
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:00",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "day": 0,
+     "variants": [
+      {
+       "subject": "{{subject_1}}",
+       "body": "{{email_1}}"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "day": 3,
+     "variants": [
+      {
+       "subject": "",
+       "body": "{{email_2}}"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "day": 8,
+     "variants": [
+      {
+       "subject": "",
+       "body": "{{email_3}}"
+      }
+     ]
+    }
+   ],
+   "copy_hash": "76f2869d0569be99bc6bdbd318089e3748c760ca893824029c3ea9eda5b4a148"
+  },
+  "4253753": {
+   "id": "4253753",
+   "name": "sales/Leasing/L3/Head/11-250/magnet",
+   "status": "draft",
+   "plain_text": true,
+   "open_tracking": false,
+   "link_tracking": false,
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:05",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "day": 0,
+     "variants": [
+      {
+       "subject": "{{subject_1}}",
+       "body": "{{email_1}}"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "day": 3,
+     "variants": [
+      {
+       "subject": "",
+       "body": "{{email_2}}"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "day": 8,
+     "variants": [
+      {
+       "subject": "",
+       "body": "{{email_3}}"
+      }
+     ]
+    }
+   ],
+   "copy_hash": "76f2869d0569be99bc6bdbd318089e3748c760ca893824029c3ea9eda5b4a148"
+  }
+ },
+ "records": [
+  {
+   "record_id": "3f9d2124-5be8-43c7-8a62-77a7fc478c79",
+   "name": "John Hanna",
+   "first_name": "John",
+   "last_name": "Hanna",
+   "title": "President",
+   "firm": "Continental Real Estate Management",
+   "level": "L4",
+   "email": "john@continentalrealestate.net",
+   "campaign_name": "sales/Leasing/L4/C-suite/11-250/magnet",
+   "campaign_id": "4253751",
+   "hook_id": "H90",
+   "magnet_id": "93",
+   "config_version": "oc-15db7f13c6",
+   "subject": "cold email",
+   "email_1": "Hi John,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+   "email_2": "John, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Continental pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+   "email_3": "Hi John,\n\nLast note from me.\n\nA renter who calls Continental and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:00",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "variant": "",
+     "day": 0,
+     "threaded": false,
+     "subject": "cold email",
+     "body": "Hi John,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "unfilled": []
+    },
+    {
+     "step": 2,
+     "variant": "",
+     "day": 3,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "John, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Continental pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+     "unfilled": []
+    },
+    {
+     "step": 3,
+     "variant": "",
+     "day": 8,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Hi John,\n\nLast note from me.\n\nA renter who calls Continental and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
+     "unfilled": []
+    }
+   ],
+   "fingerprint": "b23e5d130e909cbe6f24787f3c3bcaf3968fffcd4362e0bdd47187b0802f215f",
+   "parse_error": null,
+   "hook_status": "draft",
+   "luka_edit": false,
+   "would_push": false,
+   "hold": [
+    "push:review_pending",
+    "hook_status is 'draft'"
+   ],
+   "problems": [],
+   "report_outcome": "unchanged"
+  },
+  {
+   "record_id": "244ff0f6-f6d4-408b-b589-f0d497ffbb68",
+   "name": "Jonathan Rubini",
+   "first_name": "Jonathan",
+   "last_name": "Rubini",
+   "title": "Chairman & CEO",
+   "firm": "JL Properties",
+   "level": "L4",
+   "email": "jrubini@jlproperties.com",
+   "campaign_name": "sales/Leasing/L4/C-suite/11-250/magnet",
+   "campaign_id": "4253751",
+   "hook_id": "H90",
+   "magnet_id": "92",
+   "config_version": "oc-15db7f13c6",
+   "subject": "cold email",
+   "email_1": "Hi Jonathan,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+   "email_2": "Jonathan, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at JL pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+   "email_3": "Hi Jonathan,\n\nLast note from me.\n\nA renter who calls JL and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:00",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "variant": "",
+     "day": 0,
+     "threaded": false,
+     "subject": "cold email",
+     "body": "Hi Jonathan,\n\nThis is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+     "unfilled": []
+    },
+    {
+     "step": 2,
+     "variant": "",
+     "day": 3,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Jonathan, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at JL pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+     "unfilled": []
+    },
+    {
+     "step": 3,
+     "variant": "",
+     "day": 8,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Hi Jonathan,\n\nLast note from me.\n\nA renter who calls JL and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
+     "unfilled": []
+    }
+   ],
+   "fingerprint": "2968fce7116cdb72d6b8cc2ee932b909b2f71859004c39ee2df048fc0bfed27b",
+   "parse_error": null,
+   "hook_status": "draft",
+   "luka_edit": false,
+   "would_push": false,
+   "hold": [
+    "push:review_pending",
+    "hook_status is 'draft'"
+   ],
+   "problems": [],
+   "report_outcome": "rendered"
+  },
+  {
+   "record_id": "84b5e093-0e8c-4ffd-8bee-05b7dcac604d",
+   "name": "Amanda Coleman",
+   "first_name": "Amanda",
+   "last_name": "Coleman",
+   "title": "Regional Leader, Operations",
+   "firm": "Home Leasing",
+   "level": "L3",
+   "email": "amandaco@homeleasing.net",
+   "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+   "campaign_id": "4253753",
+   "hook_id": "H90",
+   "magnet_id": "92",
+   "config_version": "oc-15db7f13c6",
+   "subject": "cold email",
+   "email_1": "Hi Amanda,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+   "email_2": "Amanda, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Home Leasing pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+   "email_3": "Hi Amanda,\n\nLast note from me.\n\nA renter who calls Home Leasing and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:05",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "variant": "",
+     "day": 0,
+     "threaded": false,
+     "subject": "cold email",
+     "body": "Hi Amanda,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+     "unfilled": []
+    },
+    {
+     "step": 2,
+     "variant": "",
+     "day": 3,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Amanda, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at Home Leasing pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
+     "unfilled": []
+    },
+    {
+     "step": 3,
+     "variant": "",
+     "day": 8,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Hi Amanda,\n\nLast note from me.\n\nA renter who calls Home Leasing and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
+     "unfilled": []
+    }
+   ],
+   "fingerprint": "cd941a016e52e9bbff8ef86135347baa1d26aafbebff7f45721e79de3503b145",
+   "parse_error": null,
+   "hook_status": "draft",
+   "luka_edit": false,
+   "would_push": false,
+   "hold": [
+    "push:review_pending",
+    "hook_status is 'draft'"
+   ],
+   "problems": [],
+   "report_outcome": "unchanged"
+  },
+  {
+   "record_id": "80afbcaf-69ba-471f-b3c9-17ffcb1ed259",
+   "name": "Katie Murawski",
+   "first_name": "Katie",
+   "last_name": "Murawski",
+   "title": "Director of Leasing",
+   "firm": "First Amherst Development Group",
+   "level": "L3",
+   "email": "katie@firstamherst.com",
+   "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+   "campaign_id": "4253753",
+   "hook_id": "H90",
+   "magnet_id": "93",
+   "config_version": "oc-15db7f13c6",
+   "subject": "cold email",
+   "email_1": "Hi Katie,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+   "email_2": "Katie, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at First Amherst Development pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+   "email_3": "Hi Katie,\n\nLast note from me.\n\nA renter who calls First Amherst Development and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:05",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "variant": "",
+     "day": 0,
+     "threaded": false,
+     "subject": "cold email",
+     "body": "Hi Katie,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "unfilled": []
+    },
+    {
+     "step": 2,
+     "variant": "",
+     "day": 3,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Katie, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at First Amherst Development pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+     "unfilled": []
+    },
+    {
+     "step": 3,
+     "variant": "",
+     "day": 8,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Hi Katie,\n\nLast note from me.\n\nA renter who calls First Amherst Development and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
+     "unfilled": []
+    }
+   ],
+   "fingerprint": "728a5d8ccb5c6644e42a2d005f5e2065d2a135022eae1fd406186d810fc1ea7a",
+   "parse_error": null,
+   "hook_status": "draft",
+   "luka_edit": false,
+   "would_push": false,
+   "hold": [
+    "push:review_pending",
+    "hook_status is 'draft'"
+   ],
+   "problems": [],
+   "report_outcome": "unchanged"
+  },
+  {
+   "record_id": "15b25bdb-cf50-49a2-8d4e-de9d9de29f78",
+   "name": "Riley Snell",
+   "first_name": "Riley",
+   "last_name": "Snell",
+   "title": "Executive Vice President-- Operations",
+   "firm": "JL Properties",
+   "level": "L3",
+   "email": "rsnell@jlproperties.com",
+   "campaign_name": "sales/Leasing/L3/Head/11-250/magnet",
+   "campaign_id": "4253753",
+   "hook_id": "H90",
+   "magnet_id": "93",
+   "config_version": "oc-15db7f13c6",
+   "subject": "cold email",
+   "email_1": "Hi Riley,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+   "email_2": "Riley, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at JL pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+   "email_3": "Hi Riley,\n\nLast note from me.\n\nA renter who calls JL and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
+   "sender_pool": {
+    "from_names": [
+     "Luka Eric"
+    ],
+    "mailboxes": 136,
+    "domains": 28,
+    "ai_esp_matching": true,
+    "signatures": 0
+   },
+   "schedule": {
+    "timezone": "America/Detroit",
+    "days": "Mon-Fri",
+    "start": "10:05",
+    "end": "18:00",
+    "step_days": [
+     0,
+     3,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "step": 1,
+     "variant": "",
+     "day": 0,
+     "threaded": false,
+     "subject": "cold email",
+     "body": "Hi Riley,\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease your listings quicker?\n\nBest,\nLuka",
+     "unfilled": []
+    },
+    {
+     "step": 2,
+     "variant": "",
+     "day": 3,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Riley, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at JL pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
+     "unfilled": []
+    },
+    {
+     "step": 3,
+     "variant": "",
+     "day": 8,
+     "threaded": true,
+     "subject": "RE: cold email",
+     "body": "Hi Riley,\n\nLast note from me.\n\nA renter who calls JL and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
+     "unfilled": []
+    }
+   ],
+   "fingerprint": "cedec0e256c22eaf96c8ef90eba60a1b86a0654cfb629b851ad041f68f7a4444",
+   "parse_error": null,
+   "hook_status": "draft",
+   "luka_edit": false,
+   "would_push": false,
+   "hold": [
+    "push:review_pending",
+    "hook_status is 'draft'"
+   ],
+   "problems": [],
+   "report_outcome": "rendered"
+  }
+ ],
+ "others": [],
+ "set_hash": "5d05be33abfa5febfac25717aa4ea50fcbde6e55815d348fb6fd6d20f8f66048",
+ "set_hash_short": "5d05be33abfa"
+}
