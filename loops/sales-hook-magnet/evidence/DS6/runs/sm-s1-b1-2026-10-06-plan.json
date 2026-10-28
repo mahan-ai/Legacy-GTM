@@ -1,0 +1,1780 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 10,
+ "accounts_suggested": 168,
+ "cohort_path": "tools/planner/runs/2026-10-06-sm-s1-b1-cohort.txt",
+ "cohort_ids": [
+  "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+  "68a923af-76af-4b03-90ef-dff92c618457",
+  "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+  "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+  "130b7729-afea-4a31-b1e9-e349415b7b75",
+  "1c576b9a-8d3f-463d-a8d3-81348e578964",
+  "02298d7c-cc5a-409b-a978-b8f33102b731",
+  "0825a007-5f4a-4060-a645-b679c1dc15da",
+  "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+  "0bcc65ce-247a-4e79-abdd-a4731875099c"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "51-250": 5,
+   "11-50": 5
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 418,
+   "executed": 0,
+   "remaining": 418,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 18,
+   "executed": 0,
+   "remaining": 18,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     4,
+     5,
+     6,
+     69
+    ],
+    "size": 10,
+    "rows": [
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 69,
+      "name": "sales/Leasing/L4/C-suite/11-250/magnet",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 5,
+      "assigned": 5
+     }
+    ]
+   },
+   {
+    "persona": "Head of leasing",
+    "row_ids": [
+     8,
+     70
+    ],
+    "size": 3,
+    "rows": [
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     },
+     {
+      "row": 70,
+      "name": "sales/Leasing/L3/Head/11-250/magnet",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 3,
+      "assigned": 3
+     }
+    ]
+   },
+   {
+    "persona": "Head of operations",
+    "row_ids": [
+     8,
+     70
+    ],
+    "size": 5,
+    "rows": [
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 70,
+      "name": "sales/Leasing/L3/Head/11-250/magnet",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 4,
+      "assigned": 4
+     }
+    ]
+   },
+   {
+    "persona": "Leasing manager",
+    "row_ids": [
+     10,
+     71
+    ],
+    "size": 6,
+    "rows": [
+     {
+      "row": 10,
+      "name": "content/Leasing/L2/Manager/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 71,
+      "name": "sales/Leasing/L2/Manager/11-250/magnet",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 4,
+      "assigned": 4
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     12,
+     72
+    ],
+    "size": 9,
+    "rows": [
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 72,
+      "name": "sales/Leasing/L1/Agent/11-250/magnet",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 6,
+      "assigned": 6
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 418,
+    "assigned_live": 33,
+    "kept": 33,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 18,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 0,
+   "no_row_fits": 0,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L2/Manager/11-250/advice",
+     "row": "content/Leasing/L2/Manager/11-250/advice",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "content/Leasing/L1/Agent/11-250/advice",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 3
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/magnet",
+     "row": "sales/Leasing/L4/C-suite/11-250/magnet",
+     "status": "Live",
+     "count": 5
+    },
+    {
+     "head": "sales/Leasing/L3/Head/11-250/magnet",
+     "row": "sales/Leasing/L3/Head/11-250/magnet",
+     "status": "Live",
+     "count": 7
+    },
+    {
+     "head": "sales/Leasing/L2/Manager/11-250/magnet",
+     "row": "sales/Leasing/L2/Manager/11-250/magnet",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/magnet",
+     "row": "sales/Leasing/L1/Agent/11-250/magnet",
+     "status": "Live",
+     "count": 6
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 18,
+   "linkedin_rows_fit": 50,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 50
+   },
+   "chosen": {
+    "Email": 33,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 33,
+    "LinkedIn": 0
+   },
+   "presence_needed": 50
+  },
+  "l3_first_name": {
+   "0088556c-0a21-4d61-950d-7ecebdf86cc0": "Shawn",
+   "02298d7c-cc5a-409b-a978-b8f33102b731": "Benjamin",
+   "0825a007-5f4a-4060-a645-b679c1dc15da": "Matt",
+   "0acb43e2-21d3-4bda-b2a4-d40b6893d546": "Sarah",
+   "0bcc65ce-247a-4e79-abdd-a4731875099c": "Katie",
+   "0f08260f-28cd-4bdf-a268-0871b9ec6eee": "whoever runs leasing",
+   "130b7729-afea-4a31-b1e9-e349415b7b75": "Riley",
+   "164363be-2e10-45c1-95f9-b3d2e0f9680b": "Dezerin",
+   "1c576b9a-8d3f-463d-a8d3-81348e578964": "Nikki",
+   "68a923af-76af-4b03-90ef-dff92c618457": "Boruch"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 75,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 67,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 226,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 50,
+   "executed": 0
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 6,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 6,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 6,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+   "name": "Caliber Living",
+   "domain": "caliberliving.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 19,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "68a923af-76af-4b03-90ef-dff92c618457",
+   "name": "Dasmen Residential",
+   "domain": "dasmenresidential.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 7,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+   "name": "Second Avenue",
+   "domain": "secondavenue.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 13,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+   "name": "Mccaffery",
+   "domain": "mccafferyinc.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 17,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+   "name": "Jl Properties",
+   "domain": "jlproperties.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 11,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "name": "Urban Sites",
+   "domain": "urbansites.com",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 16,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+   "name": "The Copley Group",
+   "domain": "thecopleygroup.com",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+   "name": "Rockwell Management",
+   "domain": "rockwellmgmt.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-09"
+  },
+  {
+   "record_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+   "name": "Rise Partners",
+   "domain": "risepartners.net",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 7,
+   "levels_with_candidates": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  },
+  {
+   "record_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
+   "name": "First Amherst Development Group",
+   "domain": "firstamherst.com",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-23"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "7722d939-db93-4749-a702-d395a4cad5b0",
+   "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+   "name": "Tom McCaffery",
+   "email": "mccaffery@mccafferyinc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAEHTXUBJBIIvw_ysEVlt9Czt3bZGvjwkxg",
+   "tried_use_cases": [],
+   "campaign_row": 69,
+   "campaign_ids": [
+    "4253751"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "mccafferyinc.com",
+   "job_title": "Owner",
+   "head_row": 69,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "27dfdb03-44aa-4a0a-b6e9-83267f11b183",
+   "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "name": "Tiffany Swartz",
+   "email": "tiffany@urbansites.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 71,
+   "campaign_ids": [
+    "4253755"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "urbansites.com",
+   "job_title": "Leasing Manager, The Hayden & The Woodford",
+   "head_row": 71,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3f06b41b-9591-47cf-bb9d-721cfd924062",
+   "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+   "name": "Tehaera Carr",
+   "email": "tcarr@mccafferyinc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L2/content",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABAUlpsBbImuMgCvGpPPyxpdOSWcYIBkduk",
+   "tried_use_cases": [],
+   "campaign_row": 10,
+   "campaign_ids": [
+    "4091656"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "mccafferyinc.com",
+   "job_title": "Leasing Manager, Lincoln Common",
+   "head_row": 10,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "53c72c51-acc1-443a-bda8-5cd2982f1886",
+   "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+   "name": "Camille Bianco",
+   "email": "cbianco@secondavenue.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADLq93UBpQSrQxbpnn1A4XPUjE1D357FyHU",
+   "tried_use_cases": [],
+   "campaign_row": 71,
+   "campaign_ids": [
+    "4253755"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "secondavenue.com",
+   "job_title": "Regional Leasing Manager",
+   "head_row": 71,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9c90b66e-09dd-4b64-a805-7c1ace6b835b",
+   "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+   "name": "Lindsey August",
+   "email": "laugust@caliberliving.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAG6SqVkBj3NA6QHEJSfzNPmwW5Bpo841BzQ",
+   "tried_use_cases": [],
+   "campaign_row": 71,
+   "campaign_ids": [
+    "4253755"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "caliberliving.com",
+   "job_title": "Leasing Manager",
+   "head_row": 71,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b94ac37c-7432-4544-baf8-678275b31281",
+   "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+   "name": "Madison Orr",
+   "email": "madison@dasmenresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L2/content",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAFI6AUYBqruIkfWD5Ra0hdHi8ZYXFtnehcY",
+   "tried_use_cases": [],
+   "campaign_row": 10,
+   "campaign_ids": [
+    "4091656"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "dasmenresidential.com",
+   "job_title": "Leasing Manager",
+   "head_row": 10,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f54a1ca7-caab-48ee-b315-be35e67e755c",
+   "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+   "name": "Carter Smith",
+   "email": "csmith@risepartners.net",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADZoWMkBR7ofmV8jTPvItcQ4HnYy17WsM9U",
+   "tried_use_cases": [],
+   "campaign_row": 71,
+   "campaign_ids": [
+    "4253755"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "risepartners.net",
+   "job_title": "Leasing Manager",
+   "head_row": 71,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "684b8f2b-3f56-40a6-a0ca-655cc17a6233",
+   "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+   "name": "Zachary Weinstein",
+   "email": "zweinstein@thecopleygroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADcbaXcBdVb3_mPly1FPA44RkOVH4UFsL_w",
+   "tried_use_cases": [],
+   "campaign_row": 72,
+   "campaign_ids": [
+    "4253758"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thecopleygroup.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 72,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "879f4e03-20e3-4074-8bd3-c991bced5c05",
+   "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+   "name": "Brandon Hampton",
+   "email": "bhampton@caliberliving.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAFZ_6g4BRoL3g90YUr2y16ZexuZnTXzqBnU",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "caliberliving.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9eaac009-dfd8-40e5-9671-910f5978329d",
+   "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+   "name": "Christi Hoekstra",
+   "email": "choekstra@mccafferyinc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 72,
+   "campaign_ids": [
+    "4253758"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "mccafferyinc.com",
+   "job_title": "Leasing Consultant, Tapestry Naperville",
+   "head_row": 72,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e6101e86-e106-448d-a0d6-af772c83f37a",
+   "account_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
+   "name": "Gabrielle Neal",
+   "email": "gabby@firstamherst.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABFrFk8Bqwlq030mz0wvn_yACbzCumrCrPo",
+   "tried_use_cases": [],
+   "campaign_row": 72,
+   "campaign_ids": [
+    "4253758"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "firstamherst.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 72,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "659a888f-907e-4add-a3f1-7efe12354cf0",
+   "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+   "name": "Michael Rothman",
+   "email": "mrothman@secondavenue.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "secondavenue.com",
+   "job_title": "Founder, Manager & CEO",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "15b25bdb-cf50-49a2-8d4e-de9d9de29f78",
+   "account_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+   "name": "Riley Snell",
+   "email": "rsnell@jlproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAA2zhmMBy5gV5Z8kAwny0H0AtyzTSd445Q0",
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "jlproperties.com",
+   "job_title": "Executive Vice President-- Operations",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0aa87dc2-4195-4248-a18b-39d3656f8aa2",
+   "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "name": "Emilee Poehner",
+   "email": "emilee@urbansites.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "urbansites.com",
+   "job_title": "Leasing Agent",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "5cee884f-34dd-4fb2-aee2-c3e24b8aa49f",
+   "account_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+   "name": "Brittney Pedersen",
+   "email": "bpedersen@jlproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACSbBk4BSTmIJDsPCZsPqSaexAK9Kih7qak",
+   "tried_use_cases": [],
+   "campaign_row": 72,
+   "campaign_ids": [
+    "4253758"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "jlproperties.com",
+   "job_title": "Leasing Agent",
+   "head_row": 72,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9c152eab-dffe-4beb-a80e-81bb97fd1506",
+   "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+   "name": "Jessica Martin",
+   "email": "jmartin@secondavenue.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACVivWwBUn5FqYNwFHgc1mD4xpi6-UEza8Y",
+   "tried_use_cases": [],
+   "campaign_row": 72,
+   "campaign_ids": [
+    "4253758"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "secondavenue.com",
+   "job_title": "Portfolio Leasing Agent",
+   "head_row": 72,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1cd8a530-8149-48bf-b3f1-eaa93d5075e4",
+   "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+   "name": "Michael Katz",
+   "email": "mkatz@dasmenresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/michael-katz-70992927",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "dasmenresidential.com",
+   "job_title": "CEO",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / C-suite / Executive / Owner / Podcast",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "244ff0f6-f6d4-408b-b589-f0d497ffbb68",
+   "account_id": "130b7729-afea-4a31-b1e9-e349415b7b75",
+   "name": "Jonathan Rubini",
+   "email": "jrubini@jlproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jonathan-rubini-23b1074",
+   "tried_use_cases": [],
+   "campaign_row": 69,
+   "campaign_ids": [
+    "4253751"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "jlproperties.com",
+   "job_title": "Chairman & CEO",
+   "head_row": 69,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / C-suite / Executive / Owner / Mentorship",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+   "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+   "name": "Norman Levenson",
+   "email": "nlevenson@thecopleygroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thecopleygroup.com",
+   "job_title": "President and CEO",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / C-suite / Executive / Owner / Podcast",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f28cff81-d879-4420-9c96-a262f4f3191a",
+   "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+   "name": "Teresa Flores-Gatica",
+   "email": "ft@rockwellmgmt.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAGB2yEwB0kyR2A9ciIM6_UUOngN3Up3y9kM",
+   "tried_use_cases": [],
+   "campaign_row": 72,
+   "campaign_ids": [
+    "4253758"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "rockwellmgmt.com",
+   "job_title": "Leasing Specialist",
+   "head_row": 72,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "cb93e46c-ab96-424c-a987-11fe02e2ec4e",
+   "account_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
+   "name": "Ben Obletz",
+   "email": "bobletz@firstamherst.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAC3a6kBwIXqhAnNuN_BsdOoWqcoYedJGR4",
+   "tried_use_cases": [],
+   "campaign_row": 69,
+   "campaign_ids": [
+    "4253751"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "firstamherst.com",
+   "job_title": "President and Chief Executive Officer",
+   "head_row": 69,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / C-suite / Executive / Owner / Mentorship",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+   "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "name": "Greg Olson",
+   "email": "greg@urbansites.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAFpTS4BmGp0XZ9bAtzwFNkUweS__EEC1Eo",
+   "tried_use_cases": [],
+   "campaign_row": 69,
+   "campaign_ids": [
+    "4253751"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "urbansites.com",
+   "job_title": "Principal, Chief Executive Officer",
+   "head_row": 69,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1029d4fe-6ae4-4e8a-a254-c21aec7d5cc1",
+   "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+   "name": "Jake Dzurino",
+   "email": "jake.dzurino@caliberliving.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABWxgDEBWLMV5cJ-0Ze9a_aUaw7jXoh0yX8",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "caliberliving.com",
+   "job_title": "President & Managing Broker",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "92834f03-3f2c-40db-a125-b33282d1b9d2",
+   "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+   "name": "John Tugman",
+   "email": "jtugman@risepartners.net",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "risepartners.net",
+   "job_title": "Vice President of Brokerage Services and Principal Broker",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e9aed26c-eccd-4c11-bb38-d7bc99ab2014",
+   "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+   "name": "Etan Mirwis",
+   "email": "emirwis@rockwellmgmt.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAEo_LMBvaGTn-NsJn_LCiEQKi2erl8UINU",
+   "tried_use_cases": [],
+   "campaign_row": 69,
+   "campaign_ids": [
+    "4253751"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "rockwellmgmt.com",
+   "job_title": "President, CPM, CAPS",
+   "head_row": 69,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "fcab457d-4c12-4449-a3f8-cf66c1c30589",
+   "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+   "name": "Benjamin Kohn",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADMaMAUBan7oLqqQ14KxMvTuGHXhdrrlEcI",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "dasmenresidential.com",
+   "job_title": "Operations Specialist",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "80afbcaf-69ba-471f-b3c9-17ffcb1ed259",
+   "account_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
+   "name": "Katie Murawski",
+   "email": "katie@firstamherst.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "firstamherst.com",
+   "job_title": "Director of Leasing",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
+   "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+   "name": "Dezerin Grayer",
+   "email": "dgrayer@caliberliving.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABfOoSsBnM6vWPXTzF4aRRcT8-nmCBC4lKk",
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "caliberliving.com",
+   "job_title": "Director of Leasing",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+   "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+   "name": "Benjamin Levenson",
+   "email": "blevenson@thecopleygroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAQk-z0BtEvv4RtvRlJboXOCUYs30Bw1dfc",
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thecopleygroup.com",
+   "job_title": "Director of Operations",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "fe2e6acb-275e-4560-b4fb-7497d3a982a5",
+   "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+   "name": "Sarah Borroto",
+   "email": "sborroto@risepartners.net",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAkLc_8BeuQTtts-dtUCHmvDmFNMZFPSahA",
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "risepartners.net",
+   "job_title": "Director of Operations",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d7e0beea-e784-4230-9caa-0a9aeafcee8a",
+   "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+   "name": "Matt Evans",
+   "email": "mevans@rockwellmgmt.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-28",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAg8egEBI3xpBV5eXeIcX_rOSKu0dn8plXs",
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "rockwellmgmt.com",
+   "job_title": "Commercial Leasing Director",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0a1550ea-203d-4827-840e-d66c206673ed",
+   "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "name": "Rob Hekler",
+   "email": "robh@urbansites.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-24",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/rob-hekler-32442440",
+   "tried_use_cases": [],
+   "campaign_row": 70,
+   "campaign_ids": [
+    "4253753"
+   ],
+   "use_case": "magnet",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "urbansites.com",
+   "job_title": "Director, Operations",
+   "head_row": 70,
+   "vars": {},
+   "use_cases": [
+    "magnet"
+   ],
+   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "49be509d-2715-4016-83a1-8cf94784106d",
+   "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+   "name": "Boruch Grossberger",
+   "email": "bgrossberger@dasmenresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-28",
+   "slice": "Ops/L3/podcast",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAEN3ccMBTWtwFrk9VkMUdeCN5sSMkK59wfU",
+   "tried_use_cases": [],
+   "campaign_row": 8,
+   "campaign_ids": [
+    "4091652"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "dasmenresidential.com",
+   "job_title": "Head of Risk and Special Operations",
+   "head_row": 8,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / VP/Director / Operations / Direct Sale",
+   "hold": true,
+   "queued": true
+  }
+ ],
+ "routing_path": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-06-sm-s1-b1-final-contact.json",
+ "facts_paths": [
+  "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/research/runs/2026-10-28-sm-s1-b1-listings-facts.json"
+ ],
+ "facts_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-06-sm-s1-b1-final-facts-needed.json",
+ "presence_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-06-sm-s1-b1-final-presence-needed.json"
+}
