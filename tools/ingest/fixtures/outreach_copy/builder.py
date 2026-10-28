@@ -301,13 +301,15 @@ MAGNET_92_COPY = (
 
 def test_set_wave_4a() -> SheetBuilder:
     """`test_set_stage_1_2()` with Luka's 2026-10-28 multi-paragraph TEST
-    copy: H90's Example is 3 paragraphs, and a new Live magnet 92 (L4, L3,
-    ticked with H90) has 2-paragraph Copy and the link in its Reply
-    context. Every other row is unchanged."""
+    copy: H90's Example is 3 paragraphs and H90 runs at L4 and L3 only
+    (Luka 2026-10-28: "h90 for only l4 and l3"), and a new Live magnet 92
+    (L4, L3, ticked with H90) has 2-paragraph Copy and the link in its
+    Reply context. Every other row is unchanged."""
     b = test_set_stage_1_2()
     for i, entry in enumerate(b._hooks):
         if entry[0] == 'row' and entry[2][0] == 'H90':
             row = list(entry[2])
+            row[6] = 'L4, L3'
             row[9] = H90_EXAMPLE_RAW
             b._hooks[i] = ('row', entry[1], row)
     m92 = ['92', 'TEST · After-hours call recording', 'Live',

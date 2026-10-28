@@ -233,6 +233,11 @@ def test_multi_paragraph_cells_export_and_reload_byte_identical():
     check('magnet 92 copy has 1 paragraph break', cfg.magnet('92').copy.count('\n\n'), 1)
     check('a 2-paragraph Live copy is not oc:copy_multiline', codes(errors) & {'oc:copy_multiline'}, set())
     check_true('H90x92 is a live pair', 'H90x92' in {p.key for p in cfg.live_pairs()})
+    # Luka 2026-10-28: "h90 for only l4 and l3": every H90 pair is L4/L3.
+    check('H90 levels: L4 and L3 only', cfg.hook('H90').levels, ('L4', 'L3'))
+    check('every live H90 pair runs at L4/L3 only',
+          {p.key: p.levels for p in cfg.live_pairs() if p.hook_id == 'H90'},
+          {'H90x90': ('L4', 'L3'), 'H90x91': ('L4', 'L3'), 'H90x92': ('L4', 'L3')})
 
     text = oc.dumps(cfg)
     check_true('the YAML keeps the blank line inside the block (example)',
