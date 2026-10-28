@@ -121,3 +121,4 @@ DS6 set-magnet | done | canary ec473d2f H90x90 -> magnet 91: dry, --apply, read 
 DS6 exerciser seeds | pushed | 4 seeds lukaeric+e2e-d1-<lvl>-<pair> into 4253789, READBACK keys 4 all equal | 14 seed threads queued
 DS6 dev sender cap | changed | luka.e@getnairon.com (acct 23437550, dev-only, in no prod campaign) 10 -> 50/day | evidence/dev-changes.md; restore after DS6
 DS6 dev relay | running | dev_relay --campaigns 4253789 --interval 30 (loop) | -
+Luka 2026-10-28 quality read | rulings recorded in decisions.md (near-verbatim email 1, TEST set H90/H91/H92 x M92, greeting kept, H90 L4/L3, max 10 drafts) | wave 4a wf_0208326d-396 (W1i frame paragraphs, W3j near-verbatim writer/verifier, W4k review cap 10) running | -

@@ -956,3 +956,9 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
   - Subject lines never use the listing name (rule 11).
 
 - (Luka, 2026-10-27) Paused old-sales leads (PROBE-0 / F14.8): replies from paused leads on Google mailboxes reach the reply webhook about 1 hour late (Microsoft: ~20 s); none are lost. Ruling: "Accept the 1-hour delay on paused Google leads; change nothing." The 4 legacy campaigns and their 721 paused leads stay as they are.
+- (Luka, 2026-10-28, stage-1 quality read of the hook x magnet test)
+  - "I don't want it to change much about the example unless there is a grammatical or logical reason to change it." Email 1 is near-verbatim: the hook's Example and the magnet's Copy as written; the writer changes words only for the facts the hook names (listing, firm short name, role), grammar/typos, or logic between hook and magnet (e.g. "That's why…" after a hook that gives no reason; "property managers" -> "leasing agents" after a hiring hook). Every change is listed with its reason; the verifier rejects any other. Paragraph breaks as typed in the sheet.
+  - Keep "Hi {{first_name}}," and "Best, Luka" around it.
+  - TEST set (phase 1): H90 Direct (L4, L3 only), H91 Slow listing (L4-L2), H92 Direct hiring (stage 3), magnet M92 Direct pitch + video ("If we don't make you money, we don't get paid."). Pairs H90xM92, H91xM92, later H92xM92. Production gets more hooks/magnets later.
+  - M92: on a yes they get a link, which Luka puts in M92's Reply context.
+  - "moving forward maximum of 10 drafts. no need for more" — at most 10 drafts per round (test rounds pick 4 accounts; review render hard-caps at 10).
