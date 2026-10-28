@@ -432,29 +432,73 @@ def is_ancestor(sha, repo_cwd, ref="origin/main"):
         return False
 
 
+SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def parse_last_prod_deploy(lines):
+    """Return (sha, mode) for the LAST deploys.txt line that targets prod,
+    or None if there is no prod line at all. dev lines are ignored outright
+    (this check is only about the prod Lambdas gtm-ingest/gtm-reply-agent).
+
+    Two line shapes are accepted:
+      - the real format the prod deploy script appends (CONTEXT.md §7 step
+        11): '<UTC ts> <env> <sha> <forward|rollback>', e.g.
+        '2026-10-28T14:59:18Z prod c0a41431...  forward'. The sha is the
+        40-hex third token; the mode is the fourth token.
+      - the older test-fixture format, kept for existing fixtures: a line
+        whose first token is a 40-hex sha and that mentions 'prod'
+        somewhere (e.g. '<sha>  deploy to prod'). Such a line is treated
+        as a rollback line only if it also mentions 'rollback' (mirrors
+        the original single-sha rollback fixtures); otherwise forward.
+    """
+    last = None
+    for line in lines:
+        tokens = line.split()
+        if not tokens:
+            continue
+        if (
+            len(tokens) >= 4
+            and tokens[1] in ("prod", "dev")
+            and SHA40_RE.match(tokens[2])
+            and tokens[3] in ("forward", "rollback")
+        ):
+            if tokens[1] == "prod":
+                last = (tokens[2], tokens[3])
+            continue
+        if SHA40_RE.match(tokens[0]) and "prod" in line.lower():
+            mode = "rollback" if "rollback" in line.lower() else "forward"
+            last = (tokens[0], mode)
+    return last
+
+
 def deploy_drift_line(evidence_dir, repo_cwd):
     ingest_commit = lambda_commit("gtm-ingest")
     reply_commit = lambda_commit("gtm-reply-agent")
     deploys_path = os.path.join(evidence_dir, "deploys.txt")
 
-    if not os.path.exists(deploys_path):
+    def no_deploy_recorded():
         val = ingest_commit or reply_commit or "none"
         return f"deploy-drift TODO no loop deploy recorded yet (prod GTM_COMMIT {val})"
+
+    if not os.path.exists(deploys_path):
+        return no_deploy_recorded()
 
     lines = [l.strip() for l in open(deploys_path) if l.strip()]
     if not lines:
-        val = ingest_commit or reply_commit or "none"
-        return f"deploy-drift TODO no loop deploy recorded yet (prod GTM_COMMIT {val})"
+        return no_deploy_recorded()
 
-    last = lines[-1]
-    expected_sha = last.split()[0] if last.split() else last
+    last_prod = parse_last_prod_deploy(lines)
+    if last_prod is None:
+        return no_deploy_recorded()
+    expected_sha, mode = last_prod
+
     # After a recorded rollback, <prod-0 sha> is accepted instead of the
-    # last deploy's sha (prd-full F26). prod-0 lives on origin/pre-loop-prod,
-    # never on origin/main, so the ancestor check below must also switch
-    # targets for this branch -- otherwise a correct rollback always reads
-    # FAIL ("not an ancestor of origin/main"), which is the bug this fixes.
+    # last prod deploy's sha (prd-full F26). prod-0 lives on
+    # origin/pre-loop-prod, never on origin/main, so the ancestor check
+    # below must also switch targets for this branch -- otherwise a
+    # correct rollback always reads FAIL ("not an ancestor of origin/main").
     ancestor_ref = "origin/main"
-    if "rollback" in last.lower():
+    if mode == "rollback":
         p0 = os.path.join(evidence_dir, "BASE-0", "prod-0-sha.txt")
         if os.path.exists(p0):
             expected_sha = open(p0).read().strip()
