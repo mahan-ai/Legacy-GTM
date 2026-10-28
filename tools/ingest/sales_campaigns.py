@@ -3259,26 +3259,56 @@ def exercise_plan_hiring_title() -> str:
     return H92_TITLE_HAS[0].title()
 
 
+# The R1 facts TTL (tools/research/facts.py LISTING_TTL_DAYS; hiring.py's
+# HIRING_TTL_DAYS is the same number): `expires_at = found_at + 2 days`,
+# alive while today < expires_at (CONTEXT.md §3.5). Copied, never imported:
+# this module never imports tools.research at module level.
+EXERCISE_FACT_TTL_DAYS = 2
+# The fixture's own source pages, on the canary's own domain: never a real
+# firm's URL (wave 3m: the loader needs an http(s) source_url on every fact
+# that isn't derived).
+EXERCISE_LISTING_URL = f"https://{_CANARY_DOMAIN}/listings"
+EXERCISE_HIRING_URL = f"https://{_CANARY_DOMAIN}/jobs/leasing-agent"
+EXERCISE_LISTING_EVIDENCE = ("Synthetic end-to-end canary fixture written by sales_campaigns "
+                             "exercise-plan; not a real listing.")
+EXERCISE_HIRING_EVIDENCE = ("Synthetic end-to-end canary fixture written by sales_campaigns "
+                            "exercise-plan; not a real job post.")
+
+
 def exercise_plan_facts_doc(today: date, *, account_id: str, domain: str, run_id: str) -> dict:
-    """PURE: the facts fixture, in the real file shape `tools/planner/
-    facts.py` reads (its own module docstring): `{run_id, generated_at,
-    facts: [{scope, account_id, domain, name, value, found_at,
-    expires_at}]}`. One listing fact at the middle of H91's
-    listing_days range, one hiring fact posted 3 days before `today`
-    titled from H92's title_has (CONTEXT.md §3.14 "exercise-plan")."""
+    """PURE: the facts fixture, in the exact R1 file shape
+    `tools/research/facts.py:load_facts` accepts (wave 3m: DS6 stopped all
+    4 canaries `email1:bad_input ... missing keys ['source_url',
+    'evidence']`): `{run_id, generated_at, facts: [{scope, account_id,
+    domain, name, value, source_url, found_at, expires_at, evidence}]}`,
+    every key of its `_REQUIRED`, none outside `_ALLOWED`, dates
+    YYYY-MM-DD, `expires_at = found_at + EXERCISE_FACT_TTL_DAYS`.
+
+    The listing set fits H91 (`pairs._listing_signal_met`: category
+    `with_days`, a listing name, listing_days in the middle of H91's
+    range); the hiring set fits H92 the way `hiring.py` writes it
+    (category `hiring`, a title from H92's title_has, board LinkedIn,
+    posted 3 days before `today`, inside `posted_within_days`). Every
+    source_url is on the canary's own domain and every evidence says it is
+    a synthetic canary fixture (CONTEXT.md §3.5, §3.14 "exercise-plan")."""
     found_at = today.isoformat()
-    expires_at = (today + timedelta(days=60)).isoformat()
+    expires_at = (today + timedelta(days=EXERCISE_FACT_TTL_DAYS)).isoformat()
     posted_at = (today - timedelta(days=3)).isoformat()
 
-    def row(name: str, value) -> dict:
+    def row(name: str, value, url: str, evidence: str) -> dict:
         return {"scope": "account", "account_id": account_id, "domain": domain,
-               "name": name, "value": str(value), "found_at": found_at, "expires_at": expires_at}
+                "name": name, "value": str(value), "source_url": url,
+                "found_at": found_at, "expires_at": expires_at, "evidence": evidence}
+    lst = (EXERCISE_LISTING_URL, EXERCISE_LISTING_EVIDENCE)
+    hire = (EXERCISE_HIRING_URL, EXERCISE_HIRING_EVIDENCE)
     return {"run_id": run_id, "generated_at": f"{found_at}T00:00:00Z",
-           "facts": [row("listing_category", "slow"), row("listing_name", "234 Canary Row"),
-                     row("listing_days", exercise_plan_listing_days()),
-                     row("hiring_category", "leasing"),
-                     row("hiring_title", exercise_plan_hiring_title()),
-                     row("hiring_posted", posted_at)]}
+            "facts": [row("listing_category", "with_days", *lst),
+                      row("listing_name", "234 Canary Row", *lst),
+                      row("listing_days", exercise_plan_listing_days(), *lst),
+                      row("hiring_category", "hiring", *hire),
+                      row("hiring_title", exercise_plan_hiring_title(), *hire),
+                      row("hiring_board", "LinkedIn", *hire),
+                      row("hiring_posted", posted_at, *hire)]}
 
 
 _CANARY_PERSON_TAG_RE = re.compile(r"\+e2e-s\d-")
@@ -3394,17 +3424,78 @@ def _campaign_sheet_rows() -> dict[str, int]:
             if _cell(r, idx, "name").strip()}
 
 
-def _run_email1_prepare(label: str) -> tuple[int, str]:
-    """`python3 -m tools.research email1 prepare --batch <label>` (W3's
-    module) as a subprocess; `(returncode, output)`, `(-1, <why>)` when it
-    cannot run. The seam `--selftest` always replaces (never a process)."""
+def _repo_root() -> str:
+    """The repo root (this file is `<root>/tools/ingest/sales_campaigns.py`):
+    the cwd `email1 prepare` runs in, so the final plan's repo-relative
+    `facts_paths` resolve the way every batch reads them."""
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _repo_rel(path: str) -> str:
+    """`path` relative to the repo root when it lies inside it (the form a
+    final plan's `facts_paths` and v5's `--plan` carry), else absolute."""
+    ab = os.path.abspath(path)
+    try:
+        rel = os.path.relpath(ab, _repo_root())
+    except ValueError:
+        return ab
+    return ab if rel == os.pardir or rel.startswith(os.pardir + os.sep) else rel
+
+
+def email1_prepare_argv(label: str, plan_path: str, facts_paths) -> list[str]:
+    """PURE: the `python3 <argv>` of `email1 prepare` on a final plan,
+    mirroring `context/process/workflows/batch/batch-to-review-v5.js` step 1
+    (`email1 prepare --plan ${FINAL.plan}${FACTS_ARGS} --batch ${B} --label
+    ${B}-email1`): `--plan` the final plan, ONE `--facts` per entry of
+    that plan's `facts_paths` (never merged: each must stay listed in the
+    plan, F8.8), `--batch` the label, `--label <label>-email1`. Wave 3m:
+    DS6 ran it with `--batch` alone -> `the following arguments are
+    required: --plan`."""
+    argv = ["-m", "tools.research", "email1", "prepare", "--plan", str(plan_path)]
+    for path in facts_paths or []:
+        argv += ["--facts", str(path)]
+    return argv + ["--batch", label, "--label", f"{label}-email1"]
+
+
+def _run_email1_prepare(label: str, plan_path: str, facts_paths) -> tuple[int, str]:
+    """`python3 <email1_prepare_argv(...)>` (W3's module) as a subprocess,
+    cwd the repo root; `(returncode, output)`, `(-1, <why>)` when it cannot
+    run. The seam `--selftest` replaces (never a process there)."""
     import subprocess
     try:
-        proc = subprocess.run([sys.executable, "-m", "tools.research", "email1", "prepare",
-                               "--batch", label], capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([sys.executable] + email1_prepare_argv(label, plan_path, facts_paths),
+                              capture_output=True, text=True, timeout=60, cwd=_repo_root())
     except Exception as e:
         return -1, f"{type(e).__name__}: {e}"
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+
+
+_EMAIL1_LEDGER_RE = re.compile(r"^email1\s+arrived (\d+)\s+passed (\d+)\s+stopped (\d+)")
+
+
+def email1_prepare_summary(out: str) -> dict:
+    """PURE: what `email1 prepare` printed (`email1.render`): `run_id`
+    (the `run <id>` line), `prompts` (each `email1-NN.md` path), `ledger`
+    (`(arrived, passed, stopped)` off the `email1  arrived N  passed N
+    stopped N` line, None when absent) and `stops` (the lines under
+    `-- email1 stopped, by reason --`)."""
+    run_id, prompts, ledger, stops, in_stops = "", [], None, [], False
+    for line in (out or "").splitlines():
+        text = line.strip()
+        if text.startswith("run ") and not run_id:
+            run_id = text[4:].strip()
+        elif text.endswith(".md") and "email1-" in os.path.basename(text):
+            prompts.append(text)
+        m = _EMAIL1_LEDGER_RE.match(text)
+        if m:
+            ledger = tuple(int(g) for g in m.groups())
+        if text.startswith("-- "):
+            in_stops = text.startswith("-- email1 stopped")
+        elif in_stops and text and line[:1].isspace():
+            stops.append(text)
+        else:
+            in_stops = in_stops and line[:1].isspace()
+    return {"run_id": run_id, "prompts": prompts, "ledger": ledger, "stops": stops}
 
 
 def cmd_exercise_plan(args) -> int:
@@ -3439,7 +3530,7 @@ def cmd_exercise_plan(args) -> int:
     if not args.apply:
         print(f"DRY RUN: nothing written. With --apply: create the canary people above under "
               f"{canary.CANARY_COMPANY_NAME}, write the synthetic final plan/routing/facts "
-              f"fixture under {label}, run email1 prepare --batch {label}; then the writer, "
+              f"fixture under {label}, run email1 prepare --plan <it> --facts <it> --batch {label}; then the writer, "
               f"verifier, render (canaries only), a render-test to each pair's +e2e-d… seed and "
               f"a reply")
         return 0
@@ -3485,8 +3576,11 @@ def cmd_exercise_plan(args) -> int:
     date_str = today.isoformat()
     picks = exercise_plan_picks(pairs, account_id=company_id, people_by_pair=people_by_pair,
                                 row_by_name=row_by_name)
-    facts_rel = f"tools/research/runs/{date_str}-{label}-facts.json"
     facts_abs = os.path.join(_research_runs_dir(), f"{date_str}-{label}-facts.json")
+    # Repo-relative, the form every final plan's facts_paths carries
+    # (`tools/research/runs/<date>-<label>-facts.json`); prepare runs with
+    # cwd the repo root, so `--facts` and facts_paths name the same file.
+    facts_rel = _repo_rel(facts_abs)
     plan_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-final-plan.json")
     routing_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-routing.json")
     facts_doc = exercise_plan_facts_doc(today, account_id=company_id, domain=_CANARY_DOMAIN,
@@ -3509,8 +3603,29 @@ def cmd_exercise_plan(args) -> int:
           f"({routing_abs}) fixtures; {len(picks)} pick(s), listing_days="
           f"{exercise_plan_listing_days()}, hiring posted "
           f"{(today - timedelta(days=3)).isoformat()} titled {exercise_plan_hiring_title()!r}")
-    rc, out = _run_email1_prepare(label)
-    print(f"  email1 prepare --batch {label}: {'ok' if rc == 0 else 'FAILED'} (rc={rc})")
+    # The plan it just wrote, repo-relative, and one --facts per entry of
+    # that plan's facts_paths (wave 3m: `--batch` alone was refused
+    # `the following arguments are required: --plan`).
+    plan_rel = _repo_rel(plan_abs)
+    facts_paths = list(plan_doc["facts_paths"])
+    rc, out = _run_email1_prepare(label, plan_rel, facts_paths)
+    summary = email1_prepare_summary(out)
+    ledger = summary["ledger"]
+    partial = ledger is not None and ledger[1] < ledger[0]
+    ok = rc == 0 and not partial
+    print(f"  email1 prepare --batch {label}: {'ok' if ok else 'FAILED'} (rc={rc})")
+    print(f"    python3 {' '.join(email1_prepare_argv(label, plan_rel, facts_paths))}")
+    if summary["run_id"]:
+        print(f"    run {summary['run_id']}")
+    for prompt in summary["prompts"]:
+        print(f"    prompt {prompt}")
+    if ledger is not None:
+        print(f"    email1 arrived {ledger[0]} passed {ledger[1]} stopped {ledger[2]}")
+    for stop in summary["stops"]:
+        print(f"    stopped: {stop}", file=sys.stderr)
+    if partial:
+        print(f"  !!! {ledger[0] - ledger[1]} of {ledger[0]} canaries stopped in email1 prepare: "
+              f"those pairs are not exercised (reasons above)", file=sys.stderr)
     if rc != 0:
         tail = [ln for ln in (out or "").splitlines() if ln.strip()][-1:]
         if tail:
@@ -3518,7 +3633,7 @@ def cmd_exercise_plan(args) -> int:
     print(f"  remaining (live writer/verifier subagents, run by hand or by the loop, never by "
           f"this CLI alone): the real writer, verifier, render (canaries only), a render-test "
           f"to each pair's +e2e-d{args.stage[-1]}-… seed above, and a reply")
-    return 0 if rc == 0 else 1
+    return 0 if ok else 1
 
 
 # --------------------------------------------------------------------- selftest
@@ -6248,6 +6363,157 @@ def _selftest_checks() -> list[str]:
                                     for r in g["rows"])),
           ({"accounts", "facts_paths", "picks", "allocation"}, [40, 41]))
 
+    # ---- wave 3m (1): email1 prepare's argv. DS6 ran `email1 prepare
+    # --batch e2e-s1-x` alone -> `the following arguments are required:
+    # --plan`. The argv mirrors batch-to-review-v5.js step 1.
+    check("email1_prepare_argv: --plan <final plan>, one --facts per facts_paths entry, "
+          "--batch <label>, --label <label>-email1 (v5 step 1; wave 3m, F26.4 mutation target)",
+          email1_prepare_argv("e2e-s1-x", "tools/planner/runs/d-e2e-s1-x-final-plan.json",
+                              ["tools/research/runs/d-e2e-s1-x-facts.json",
+                               "tools/research/runs/d-hiring-facts.json"]),
+          ["-m", "tools.research", "email1", "prepare",
+           "--plan", "tools/planner/runs/d-e2e-s1-x-final-plan.json",
+           "--facts", "tools/research/runs/d-e2e-s1-x-facts.json",
+           "--facts", "tools/research/runs/d-hiring-facts.json",
+           "--batch", "e2e-s1-x", "--label", "e2e-s1-x-email1"])
+    import subprocess as _sp_w3m
+    real_sp_run_w3m = _sp_w3m.run
+    sp_calls_w3m: list = []
+    _sp_w3m.run = lambda argv, **kw: (sp_calls_w3m.append((list(argv), kw.get("cwd"))),
+                                      _sp_w3m.CompletedProcess(argv, 0, "run r1\n", ""))[1]
+    try:
+        rc_sp_w3m = _SELFTEST_REAL["_run_email1_prepare"](
+            "e2e-s1-x", "tools/planner/runs/p.json", ["tools/research/runs/f.json"])
+    finally:
+        _sp_w3m.run = real_sp_run_w3m
+    check("_run_email1_prepare: runs python3 + email1_prepare_argv with cwd the repo root "
+          "(so the plan's repo-relative facts_paths resolve; wave 3m)",
+          (rc_sp_w3m, sp_calls_w3m),
+          ((0, "run r1\n"), [([sys.executable] + email1_prepare_argv(
+              "e2e-s1-x", "tools/planner/runs/p.json", ["tools/research/runs/f.json"]),
+              _repo_root())]))
+    check("_repo_rel: a path under the repo is repo-relative; one outside stays absolute",
+          (_repo_rel(os.path.join(_repo_root(), "tools", "research", "runs", "x.json")),
+           _repo_rel("/nonexistent-w3m/x.json")),
+          (os.path.join("tools", "research", "runs", "x.json"), "/nonexistent-w3m/x.json"))
+    summary_w3m = email1_prepare_summary(
+        "run 2026-10-28-e2e-s1-x-email1\n/r/prompts/email1-01.md\n"
+        "email1  arrived 4  passed 3  stopped 1  BALANCED\n"
+        "-- email1 stopped, by reason --\n  email1:no_pair_fits  (1)  p4\n"
+        "report /r/2026-10-28-e2e-s1-x-email1-prepare.json")
+    check("email1_prepare_summary: run id, prompt paths, the ledger counts and the stop lines "
+          "(never the trailing report line)",
+          summary_w3m, {"run_id": "2026-10-28-e2e-s1-x-email1",
+                        "prompts": ["/r/prompts/email1-01.md"], "ledger": (4, 3, 1),
+                        "stops": ["email1:no_pair_fits  (1)  p4"]})
+
+    # ---- wave 3m (2): the facts fixture through the REAL loader
+    # (tools/research/facts.py) and the REAL email1.prepare, in-process: a
+    # temp root, a fake Attio (`by_ids` only), no network, no process.
+    import tempfile as _tmp_w3m
+    import shutil as _sh_w3m
+    w3m_tmp = _tmp_w3m.mkdtemp(prefix="exercise-facts-selftest-")
+    w3m_today = date(2026, 10, 28)
+    w3m_doc = exercise_plan_facts_doc(w3m_today, account_id="co-w3m", domain=_CANARY_DOMAIN,
+                                      run_id="r-w3m")
+
+    class _W3mAttio:
+        """email1.prepare's Attio seam: `by_ids` for the canary company's name."""
+        def by_ids(self, obj, ids):
+            return {i: {"values": {"name": [{"value": canary.CANARY_COMPANY_NAME}]}} for i in ids}
+
+    def _w3m_load(doc, name):
+        path = os.path.join(w3m_tmp, name)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=1)
+        try:
+            from ..research import facts as rfacts
+            return len(rfacts.load_facts(path)), ""
+        except Exception as e:  # a crash is this check's failure, named
+            return None, f"{type(e).__name__}: {e}"
+
+    def _w3m_values(path, day):
+        try:
+            from ..research import facts as rfacts
+            return rfacts.facts_for_files([path], account_id="co-w3m", today=day)
+        except Exception as e:
+            return f"{type(e).__name__}: {e}"
+
+    def _w3m_ttl():
+        try:
+            from ..research import facts as rfacts
+            return rfacts.LISTING_TTL_DAYS
+        except Exception as e:
+            return f"{type(e).__name__}: {e}"
+
+    def _w3m_prepare(stage):
+        """The exerciser's own picks + plan + facts for `stage` against the
+        real outreach copy config, through the real email1.prepare.
+        `(runnable pairs, ledger, stop lines, prepare error)`."""
+        try:
+            from ..research import email1 as e1
+            from . import outreach_copy as oc_w3m
+            runnable, _missing = exercise_plan_assignment(stage, oc_w3m.load().live_pairs())
+            label = exercise_label(stage)
+            people = {f"{h}x{m}": {"record_id": f"p-w3m-{stage}-{i}",
+                                   "email": exercise_canary_address(stage, lv, f"{h}x{m}"),
+                                   "campaign_id": f"cid-{lv}"}
+                      for i, (h, m, lv) in enumerate(runnable)}
+            rows = {n: 30 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+            picks = exercise_plan_picks(runnable, account_id="co-w3m", people_by_pair=people,
+                                        row_by_name=rows)
+            facts_path = os.path.join(w3m_tmp, f"{stage}-facts.json")
+            plan_path = os.path.join(w3m_tmp, f"{stage}-final-plan.json")
+            for path, doc in ((facts_path, exercise_plan_facts_doc(
+                    w3m_today, account_id="co-w3m", domain=_CANARY_DOMAIN, run_id=f"r-{stage}")),
+                    (plan_path, exercise_plan_final_plan_doc(
+                        account_id="co-w3m", domain=_CANARY_DOMAIN, facts_path=facts_path,
+                        picks=picks, row_by_name=rows))):
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(doc, f, indent=1)
+            res = e1.prepare(plan_path, batch=label, facts=[facts_path],
+                             label=f"{label}-email1-selftest", today=w3m_today.isoformat(),
+                             root=os.path.join(w3m_tmp, "runs"), attio=_W3mAttio())
+            text, _code = e1.render(res, "prepare")
+            s = email1_prepare_summary(text)
+            return len(runnable), s["ledger"], s["stops"], res.get("error")
+        except Exception as e:
+            return None, None, [], f"{type(e).__name__}: {e}"
+
+    try:
+        check("exercise_plan_facts_doc: passes tools/research/facts.py load_facts exactly "
+              "(every _REQUIRED key incl. source_url and evidence, only _ALLOWED keys; wave 3m, "
+              "F26.4 mutation target)",
+              _w3m_load(w3m_doc, "facts.json"), (7, ""))
+        check("exercise_plan_facts_doc: expires_at = found_at + facts.py's LISTING_TTL_DAYS "
+              "(hiring.py's TTL is the same), found_at today",
+              (_w3m_ttl(), sorted({(f["found_at"], f["expires_at"]) for f in w3m_doc["facts"]})),
+              (EXERCISE_FACT_TTL_DAYS, [("2026-10-28", "2026-10-30")]))
+        check("exercise_plan_facts_doc: every source_url on the canary's own domain, every "
+              "evidence says synthetic canary fixture (never a real firm's page)",
+              sorted({(f["source_url"].startswith(f"https://{_CANARY_DOMAIN}/"),
+                       "Synthetic end-to-end canary fixture" in f["evidence"])
+                      for f in w3m_doc["facts"]}),
+              [(True, True)])
+        facts_file_w3m = os.path.join(w3m_tmp, "facts.json")
+        check("exercise_plan_facts_doc: facts_for_files reads both sets alive today: with_days "
+              "listing in H91's range, a hiring post from H92's title_has on LinkedIn",
+              _w3m_values(facts_file_w3m, "2026-10-28"),
+              {"listing_category": "with_days", "listing_name": "234 Canary Row",
+               "listing_days": "49", "hiring_category": "hiring", "hiring_title": "Leasing Agent",
+               "hiring_board": "LinkedIn", "hiring_posted": "2026-10-25"})
+        check("exercise_plan_facts_doc: dead on its expires_at date (the 48 h TTL holds)",
+              _w3m_values(facts_file_w3m, "2026-10-30"), {})
+        for stage_w3m in ("s1", "s3"):
+            n_w3m, ledger_w3m, stops_w3m, err_w3m = _w3m_prepare(stage_w3m)
+            check(f"exercise-plan {stage_w3m}: the REAL email1.prepare on the exerciser's own "
+                  f"plan + facts passes every runnable canary, 0 stopped, no bad_input "
+                  f"(wave 3m, F22.10/F11.10)",
+                  (ledger_w3m, stops_w3m, err_w3m),
+                  ((n_w3m, n_w3m, 0) if n_w3m is not None else "prepare crashed", [], None))
+    finally:
+        _sh_w3m.rmtree(w3m_tmp, ignore_errors=True)
+
     # ---- cmd_exercise_plan --apply end to end: a tempdir stands in for
     # tools/planner/runs and tools/research/runs, a recording fake Attio
     # for Attio, a fake for email1 prepare (never a process).
@@ -6264,7 +6530,10 @@ def _selftest_checks() -> list[str]:
     globals()["_campaign_sheet_rows"] = lambda: {n: 30 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
     globals()["_planner_runs_dir"] = lambda: os.path.join(ep_tmp, "planner-runs")
     globals()["_research_runs_dir"] = lambda: os.path.join(ep_tmp, "research-runs")
-    globals()["_run_email1_prepare"] = lambda label: (ep_prepare_calls.append(label), (0, "ok"))[1]
+    globals()["_run_email1_prepare"] = lambda label, plan, facts: (
+        ep_prepare_calls.append((label, plan, list(facts))),
+        (0, "run e2e-s1-x-email1-r1\n/tmp/r/prompts/email1-01.md\n"
+            "email1  arrived 4  passed 4  stopped 0  BALANCED"))[1]
     try:
         buf_ep3 = io.StringIO()
         with _ctx.redirect_stdout(buf_ep3), _ctx.redirect_stderr(buf_ep3):
@@ -6321,9 +6590,19 @@ def _selftest_checks() -> list[str]:
            written_facts_by_name_ep.get("hiring_title")),
           ("49", "Leasing Agent"))
     check("cmd_exercise_plan --apply: runs email1 prepare --batch e2e-s1-x through its seam "
-          "and reports it",
+          "on the final plan it just wrote and that plan's own facts_paths, and reports it "
+          "(wave 3m)",
           (ep_prepare_calls, "email1 prepare --batch e2e-s1-x: ok" in out_ep3),
-          (["e2e-s1-x"], True))
+          ([("e2e-s1-x", plan_path_ep, list(written_plan_ep.get("facts_paths") or []))], True))
+    check("cmd_exercise_plan --apply: the plan's facts_paths names the facts fixture it wrote, "
+          "so prepare's --facts is in the plan (F8.8)",
+          written_plan_ep.get("facts_paths"), [facts_path_ep])
+    check("cmd_exercise_plan --apply: prints prepare's run id, prompt paths and ledger line "
+          "(wave 3m)",
+          ("    run e2e-s1-x-email1-r1" in out_ep3,
+           "    prompt /tmp/r/prompts/email1-01.md" in out_ep3,
+           "    email1 arrived 4 passed 4 stopped 0" in out_ep3),
+          (True, True, True))
     # A failed email1 prepare must surface as a non-zero exit (the loop
     # reads the rc), never a quiet 0 after the fixtures were written.
     ep_tmp_fail = _tmp_ep.mkdtemp(prefix="exercise-plan-selftest-fail-")
@@ -6333,7 +6612,7 @@ def _selftest_checks() -> list[str]:
     globals()["_campaign_sheet_rows"] = lambda: {n: 30 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
     globals()["_planner_runs_dir"] = lambda: os.path.join(ep_tmp_fail, "planner-runs")
     globals()["_research_runs_dir"] = lambda: os.path.join(ep_tmp_fail, "research-runs")
-    globals()["_run_email1_prepare"] = lambda label: (3, "prepare\nwriter subagent missing")
+    globals()["_run_email1_prepare"] = lambda label, plan, facts: (3, "prepare\nwriter subagent missing")
     try:
         buf_ep4 = io.StringIO()
         with _ctx.redirect_stdout(buf_ep4), _ctx.redirect_stderr(buf_ep4):
@@ -6350,6 +6629,35 @@ def _selftest_checks() -> list[str]:
           (rc_ep4, "email1 prepare --batch e2e-s1-x: FAILED (rc=3)" in out_ep4,
            "writer subagent missing" in out_ep4),
           (1, True, True))
+    # A prepare that exits 0 but stops a canary leaves its pair unexercised:
+    # that must be a non-zero exit and a loud line too, never a quiet ok.
+    ep_tmp_part = _tmp_ep.mkdtemp(prefix="exercise-plan-selftest-partial-")
+    globals()["_load_outreach_copy_config"] = lambda: _FakeCfgForExercise(full_s1_pairs)
+    globals()["_attio_client"] = lambda **k: _FakeAttio()
+    globals()["_campaign_ids"] = lambda env: {n: f"cid-{i}" for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+    globals()["_campaign_sheet_rows"] = lambda: {n: 30 + i for i, n in enumerate(PROD_CAMPAIGN_NAMES)}
+    globals()["_planner_runs_dir"] = lambda: os.path.join(ep_tmp_part, "planner-runs")
+    globals()["_research_runs_dir"] = lambda: os.path.join(ep_tmp_part, "research-runs")
+    globals()["_run_email1_prepare"] = lambda label, plan, facts: (
+        0, "run r-part\n/r/prompts/email1-01.md\nemail1  arrived 4  passed 3  stopped 1  BALANCED\n"
+           "-- email1 stopped, by reason --\n  email1:no_pair_fits  (1)  p4\nreport /r/x.json")
+    try:
+        buf_ep5 = io.StringIO()
+        with _ctx.redirect_stdout(buf_ep5), _ctx.redirect_stderr(buf_ep5):
+            rc_ep5 = _ep_cmd(True)
+        out_ep5 = buf_ep5.getvalue()
+    finally:
+        (globals()["_load_outreach_copy_config"], globals()["_attio_client"],
+         globals()["_campaign_ids"], globals()["_planner_runs_dir"],
+         globals()["_research_runs_dir"], globals()["_run_email1_prepare"],
+         globals()["_campaign_sheet_rows"]) = real_ep
+        _shutil_ep.rmtree(ep_tmp_part, ignore_errors=True)
+    check("cmd_exercise_plan --apply: prepare rc 0 with a stopped canary exits 1, prints FAILED, "
+          "the stop reason and the !!! line (wave 3m)",
+          (rc_ep5, "email1 prepare --batch e2e-s1-x: FAILED (rc=0)" in out_ep5,
+           "stopped: email1:no_pair_fits  (1)  p4" in out_ep5,
+           "!!! 1 of 4 canaries stopped in email1 prepare" in out_ep5),
+          (1, True, True, True))
 
     # ---- unpush --fix (via the fake provider directly, pure-ish)
     fake_provider2 = _FakeProvider()
