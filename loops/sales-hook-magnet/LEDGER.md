@@ -151,3 +151,9 @@ DS6 verifier | running | fresh read-only agent | -
 Wave 4g (wf_4f7e6d4d-574) W6 test reference = HEAD minus wave 4b | PASS | 1239d6f6; sm/int-prodwip merged into main | prod-wip-1027 now on main
 DS6 | VERIFIED PASS-with-waiting (not ticked yet) | evidence/DS6/verify.txt | open: 7 b1 seed threads (cap), Luka's To approve count at the DS7 stop
 Dev redeploy on main c0a41431 (incl. prod edits) | done | import smoke ok | -
+DS5b prod deploy c0a41431 | done, checks pass except digest deploy-drift (parser bug, W0f in wave 4h) | evidence/DS5b/checks.txt | -
+
+## WAITING: Smartlead until 2026-10-29T00:00Z
+- 7 dev seed threads (l1-h90x90-b1, l1-h90x91-b1, l2-h90x90-b1, l2-h91x91-b1, l3-h90x90-b1, l3-h90x91-b1, l3-h91x90-b1) are INPROGRESS with 1-2 of 3 sent; no send since 13:38Z.
+- How computed: campaign 4253789 schedule tz Etc/GMT 00:00-23:59, so the day resets 00:00Z. Sender getnairon (23437550) is at cap 10, sent_today 10. The naironsystems senders have room (6/6/9 of 10), but Smartlead keeps a thread on its first sender.
+- Resumes: 11 sends in total; after the reset, re-run dev_hist for 3 SENT per seed. DS6 is ticked after that and after Luka's To approve count.
