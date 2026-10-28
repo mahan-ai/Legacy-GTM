@@ -132,3 +132,5 @@ Wave 4a (wf_0208326d-396) W1i frame paragraphs | FAIL after retry | 029fd96c | c
 Wave 4a W3j near-verbatim email 1 writer/verifier | PASS | 4bd3f4c8 | -
 Wave 4a W4k 10-draft cap | FAIL after retry | 771d6c50 | cross-run counting fragile; cap loop touched the 2026-10-06 hook-only approved guard -> fresh simpler retry W4l
 Integration branch sm/int4a = main dfb4e16f + W1i + W3j | 705a7fc2 | wave 4d wf_cd0c3eda-e69: Wint (align frame-pinned tests + check uses stale_reason) and W4l (per-run cap 10, guards byte-identical) | -
+DS6 dev replies (cont.) | PASS | l3-h91x90 (L3, M90) "Yes please" 13:39:45 -> card Hook H91 + Magnet 90, Scheduled ~4 min, magnet 90 needed; l2-h91x91 (H91) "That's not our listing." -> draft (other: wrong person, ask who handles leasing), no magnet registered | smoke "yes + question" sent 13:39:58 to the slow dev mailbox, not yet relayed
+Wave 4c (wf_adfe84fa-53f) W7h delivery copy | FAIL after retry | 5040c66d | times-question strip also deleted call-offer questions -> wave 4e W7i (narrow patterns) wf_ffbb1204-ca4
