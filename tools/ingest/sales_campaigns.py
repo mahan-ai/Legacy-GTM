@@ -3407,6 +3407,36 @@ def exercise_plan_final_plan_doc(*, account_id: str, domain: str, facts_path: st
             "allocation": {"groups": groups, "walk": {}}}
 
 
+def exercise_plan_routing_doc(picks: list[dict]) -> dict:
+    """PURE: the synthetic routing, in the real `<date>-<batch>-final-
+    routing.json` shape every reader of a batch's routing shares (sheet
+    contract CONTEXT.md §3.2; `tools.ingest.dispatch.routing_people`,
+    `routing_person_campaigns`, `routing_channels`,
+    `routing_person_channels`): `person_campaign` (unchanged: one pick's
+    own campaign id), `people` (every pick's own record id, never an
+    empty string, deduped) -- the ownership guard
+    `context/process/workflows/batch/reject_drafts.py`'s `clear()` reads
+    exactly this list (`routing.get('people')`), and no `people` key reads
+    as "unbounded" there, never "these N canaries" -- plus
+    `channels`/`person_channel` (every pick is Email) and the two
+    per-lead-vars keys `review.render()` also reads, both `{}` here since
+    the magnet copy comes from the verified email1 file, not routing
+    vars. DS6 archive (2026-10-28): the exerciser used to write only
+    `person_campaign` under a `<date>-<label>-routing.json` name;
+    `reject_drafts.py` and `dispatch.sh` both read
+    `<date>-<label>-final-routing.json` and its `people` list --
+    FileNotFoundError, then (once the file was hand-copied) every canary
+    skipped 'not in the routing'."""
+    person_campaign = {p["record_id"]: p["campaign_ids"][0] for p in picks
+                       if p.get("record_id") and (p.get("campaign_ids") or [""])[0]}
+    people = sorted({p["record_id"] for p in picks if p.get("record_id")})
+    cids = sorted({cid for cid in person_campaign.values() if cid})
+    return {"person_campaign": person_campaign, "people": people,
+            "channels": {cid: "Email" for cid in cids},
+            "person_channel": {rid: "Email" for rid in people},
+            "person_vars": {}, "person_vars_expire": {}}
+
+
 def _campaign_sheet_rows() -> dict[str, int]:
     """`{name: sheet row number}` off the planner Campaigns tab (row 1 is
     the header), the number a final plan's `campaign_row` carries. `{}`
@@ -3583,14 +3613,16 @@ def cmd_exercise_plan(args) -> int:
     # cwd the repo root, so `--facts` and facts_paths name the same file.
     facts_rel = _repo_rel(facts_abs)
     plan_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-final-plan.json")
-    routing_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-routing.json")
+    # Real name (F22.10/DS6 archive fix): the batch tooling
+    # (reject_drafts.py, dispatch.sh, sales_send.gate, batch_log.py) all
+    # read `<date>-<batch>-final-routing.json`, never a bare `-routing.json`.
+    routing_abs = os.path.join(_planner_runs_dir(), f"{date_str}-{label}-final-routing.json")
     facts_doc = exercise_plan_facts_doc(today, account_id=company_id, domain=_CANARY_DOMAIN,
                                         run_id=f"{date_str}-{label}-facts")
     plan_doc = exercise_plan_final_plan_doc(account_id=company_id, domain=_CANARY_DOMAIN,
                                             facts_path=facts_rel, picks=picks,
                                             row_by_name=row_by_name)
-    routing_doc = {"person_campaign": {p["record_id"]: p["campaign_ids"][0] for p in picks
-                                       if p.get("record_id") and (p.get("campaign_ids") or [""])[0]}}
+    routing_doc = exercise_plan_routing_doc(picks)
     try:
         for path, doc in ((facts_abs, facts_doc), (plan_abs, plan_doc), (routing_abs, routing_doc)):
             os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -6544,7 +6576,10 @@ def _selftest_checks() -> list[str]:
         today_ep = date.today().isoformat()
         plan_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-final-plan.json")
         facts_path_ep = os.path.join(ep_tmp, "research-runs", f"{today_ep}-e2e-s1-x-facts.json")
-        routing_path_ep = os.path.join(ep_tmp, "planner-runs", f"{today_ep}-e2e-s1-x-routing.json")
+        # Real name (F22.10/DS6 archive fix): reject_drafts.py and
+        # dispatch.sh both read "-final-routing.json", never "-routing.json".
+        routing_path_ep = os.path.join(ep_tmp, "planner-runs",
+                                       f"{today_ep}-e2e-s1-x-final-routing.json")
         files_ep = all(os.path.exists(p) for p in (plan_path_ep, facts_path_ep, routing_path_ep))
         roundtrip_ep = per_lead_picks_for_batch("e2e-s1-x")
 
@@ -6556,6 +6591,42 @@ def _selftest_checks() -> list[str]:
                 return empty
         written_plan_ep = _load_ep(plan_path_ep, {"picks": []})
         written_facts_ep = _load_ep(facts_path_ep, {"facts": []})
+        written_routing_ep = _load_ep(routing_path_ep, {})
+
+        # DS6 archive fix proof: reject_drafts.py's OWN `load()` and
+        # `owned()` (never this selftest's `_load_ep` or a re-implemented
+        # guard) against the exact files cmd_exercise_plan just wrote, with
+        # a fake `send_vars` standing in for the live render/approve step
+        # (which cmd_exercise_plan never runs itself -- that is a separate
+        # live writer/verifier/render step, per its own printed "remaining"
+        # line). Proves every canary is `owned()` once render has run,
+        # never that reject_drafts' other guards (enrollment timing, the
+        # batch match) are exercised here too.
+        import importlib.util as _ilu_ep
+        from . import dispatch as _rd_dispatch_ep
+        from . import sales_send as _rd_ss_ep
+        _rd_spec_ep = _ilu_ep.spec_from_file_location(
+            "reject_drafts_under_test_ep",
+            os.path.join(_repo_root(), "context", "process", "workflows", "batch",
+                        "reject_drafts.py"))
+        _rd_mod_ep = _ilu_ep.module_from_spec(_rd_spec_ep)
+        _rd_spec_ep.loader.exec_module(_rd_mod_ep)
+        rd_loaded_routing_ep = _rd_mod_ep.load(routing_path_ep)
+        rd_loaded_plan_ep = _rd_mod_ep.load(plan_path_ep)
+        rd_names_ep = _rd_mod_ep.row_names(rd_loaded_plan_ep)
+        rd_routing_people_ep = set(rd_loaded_routing_ep.get("people") or [])
+        rd_owned_ep = []
+        for p in rd_loaded_plan_ep.get("picks") or []:
+            row_name_ep = rd_names_ep.get(p.get("campaign_row"))
+            sv_ep = {_rd_ss_ep.SV_CAMPAIGN: row_name_ep, _rd_ss_ep.SV_BATCH: "e2e-s1-x",
+                     "subject_1": "x", "email_1": "x", "email_2": "x", "email_3": "x"}
+            rec_ep = {"id": {"record_id": p["record_id"]},
+                     "values": {_rd_dispatch_ep.HOOK_STATUS: [{"option": {"title": "draft"}}],
+                               _rd_dispatch_ep.SEND_VARS: [{"value": json.dumps(sv_ep)}]}}
+            ok_ep, why_ep = _rd_mod_ep.owned("e2e-s1-x", p, rec_ep, names=rd_names_ep,
+                                            routing_people=rd_routing_people_ep, li_ids=set(),
+                                            enrollments=[], started=0.0)
+            rd_owned_ep.append((p.get("pin_pair"), ok_ep, why_ep))
     finally:
         (globals()["_load_outreach_copy_config"], globals()["_attio_client"],
          globals()["_campaign_ids"], globals()["_planner_runs_dir"],
@@ -6574,7 +6645,37 @@ def _selftest_checks() -> list[str]:
           (ep_attio_calls, [v.get("name") for o, v in ep_attio.creates if o == "companies"]),
           ([{"apply": True}], [canary.CANARY_COMPANY_NAME]))
     check("cmd_exercise_plan --apply: writes the final plan, facts and routing fixtures under "
-         "e2e-s1-x", files_ep, True)
+         "e2e-s1-x, the routing as <date>-<label>-final-routing.json (F22.10/DS6 archive fix: "
+         "reject_drafts.py and dispatch.sh both read that name, not a bare -routing.json)",
+          files_ep, True)
+    check("cmd_exercise_plan --apply: the written routing's `people` list is exactly the 4 "
+          "canaries' own record ids (DS6 archive fix: reject_drafts' ownership guard reads "
+          "routing.get('people'); no `people` key read as unbounded, never these 4)",
+          sorted(written_routing_ep.get("people") or []),
+          sorted(p["record_id"] for p in written_plan_ep["picks"]))
+    check("cmd_exercise_plan --apply: the written routing's `person_campaign` still carries "
+          "one campaign id per canary (unchanged by the fix)",
+          written_routing_ep.get("person_campaign"),
+          {p["record_id"]: p["campaign_ids"][0] for p in written_plan_ep["picks"]})
+    check("cmd_exercise_plan --apply: the written routing also carries channels/person_channel "
+          "(every pick Email) and the two per-lead-vars keys review.render() reads, matching "
+          "the real final-routing.json shape (test_reject_drafts.py's own fixture agrees: "
+          "`{'people': ..., 'person_campaign': ...}`)",
+          (set(written_routing_ep.get("channels") or {}).issuperset(
+              written_routing_ep.get("person_campaign", {}).values()),
+           all(v == "Email" for v in (written_routing_ep.get("person_channel") or {}).values()),
+           written_routing_ep.get("person_vars"), written_routing_ep.get("person_vars_expire")),
+          (True, True, {}, {}))
+    check("cmd_exercise_plan --apply: reject_drafts.py's OWN load() reads the written routing "
+          "and final plan files with no error (the DS6 archive crash was a FileNotFoundError "
+          "on the old -routing.json name)",
+          (rd_loaded_routing_ep.get("people") is not None, bool(rd_loaded_plan_ep.get("picks"))),
+          (True, True))
+    check("cmd_exercise_plan --apply: reject_drafts.py's OWN owned() calls all 4 canaries owned "
+          "once their send_vars match the pick's campaign row and this batch (the DS6 archive "
+          "run skipped all 4 as 'not in the routing' before this fix)",
+          sorted(rd_owned_ep),
+          sorted((pp, True, "") for pp in ("H90x90", "H90x91", "H91x90", "H91x91")))
     check("cmd_exercise_plan --apply: the written plan round-trips through this module's own "
           "per_lead_picks_for_batch (Email per-lead picks on the 4 magnet rows)",
           sorted((p["email"], p["campaign_name"]) for p in roundtrip_ep),
