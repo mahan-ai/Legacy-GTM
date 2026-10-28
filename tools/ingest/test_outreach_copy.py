@@ -195,6 +195,8 @@ def test_email_1_frame_hook_and_magnet_are_separate_paragraphs():
     raw = builder.test_set_wave_4a().raw()
     cfg, errors = build_errors(raw)
     check('wave-4a fixture builds with 0 errors', [str(p) for p in errors], [])
+    if cfg is None:
+        return
     check('build() stamps the frame on the config', cfg.email_1_frame, _NEW_FRAME)
     back = oc.loads(oc.dumps(cfg))
     check('the frame round-trips through the YAML', back.email_1_frame, _NEW_FRAME)
@@ -222,6 +224,8 @@ def test_multi_paragraph_cells_export_and_reload_byte_identical():
     raw = builder.test_set_wave_4a().raw()
     cfg, errors = build_errors(raw)
     check('wave-4a fixture: 0 errors', [str(p) for p in errors], [])
+    if cfg is None:
+        return
     check('H90 example: 3 paragraphs, blank lines kept, line-end spaces gone',
           cfg.hook('H90').example, builder.H90_EXAMPLE)
     check('magnet 92 copy: 2 paragraphs, blank line kept', cfg.magnet('92').copy, builder.MAGNET_92_COPY)
