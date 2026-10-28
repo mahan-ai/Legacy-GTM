@@ -2805,8 +2805,14 @@ def _ensure_canary_company(attio) -> str | None:
     if found:
         return found
     created = attio.create("companies", {
+        # `niche` is `select, multi` (01-crm-schema.md); a bare string 400s
+        # live ("Multi-select attribute 'niche' expects an array but
+        # received a string") — DS6 caught this. `employee_range` and
+        # `icp_status` are plain `select` (single), so a string is right
+        # for those, matching how `write.Writer._company_values` shapes
+        # the single-select fields it sets.
         "name": canary.CANARY_COMPANY_NAME, "domains": [_CANARY_DOMAIN],
-        "niche": "Property Management", "employee_range": "11-50", "icp_status": "In ICP"})
+        "niche": ["Property Management"], "employee_range": "11-50", "icp_status": "In ICP"})
     record = (created or {}).get("data") if isinstance(created, dict) else None
     return Attio.record_id(record) if record else None
 
@@ -2823,7 +2829,16 @@ def _create_canary_person(attio, *, seed: str, level: str, company_id: str) -> s
     distinct `slice`, `email_verification: Verified`, the e2e canary
     email). An existing person at `seed` is returned, never a second
     create (Attio people emails are unique). Value shapes mirror
-    `write.Writer.write_person`. `None` on any failure."""
+    `write.Writer.write_person` exactly — `name` as a one-item list of
+    first/last/full (write.py lines ~390-392), `email_addresses` a list
+    (the one `email, multi` field here), `company` a one-item
+    target_object/target_record_id list (write.py lines ~423-424), and
+    `job_title`/`persona`/`target_level`/`slice`/`email_verification` as
+    plain strings, since every one of those is `text` or a single
+    `select` (01-crm-schema.md), never `select, multi`. Audited against
+    that doc's type column 2026-10-28 (DS6, F22.10): the person shapes
+    already matched; the sibling `_ensure_canary_company` did not
+    (`niche`). `None` on any failure."""
     from .attio import Attio
     if not canary_person_address_ok(seed):
         raise ValueError(f"refusing to create an Attio person at {seed!r}: only +e2e-s<k>- "
@@ -3744,6 +3759,49 @@ class _FakeAttio:
                 r.setdefault("values", {})
                 for k, v in values.items():
                     r["values"][k] = [{"value": v, "option": {"title": v}}]
+
+
+class _SchemaCheckingAttio:
+    """A stricter fake than `_FakeAttio` above, for one job: enforce
+    Attio's own write-shape rule so `--selftest` catches what `_FakeAttio`
+    cannot (it never validates). DS6 hit this live (F22.10): `POST
+    /objects/companies/records -> 400: ... validation_type ...
+    Multi-select attribute 'niche' expects an array but received a
+    string` — `_ensure_canary_company` had written `niche` as a bare
+    string. Per `context/process/01-crm-schema.md`'s type column, a
+    `select, multi` (or other multi-value) attribute must be a list;
+    everything else here is a plain `select`/`text` and is accepted as
+    given, string or not. `resolve_by`/`query` always report nothing
+    found, so both `_ensure_canary_company` and `_create_canary_person`
+    always reach `create()`. Never a network call."""
+
+    #: (object, slug) for every multi-value attribute the two canary
+    #: create functions can write (01-crm-schema.md: companies.niche,
+    #: companies.sub_niche and companies.domains are `select`/`domain`,
+    #: multi; people.email_addresses is `email`, multi).
+    MULTISELECT = {("companies", "niche"), ("companies", "sub_niche"),
+                   ("companies", "domains"), ("people", "email_addresses")}
+
+    def __init__(self):
+        self.creates = []
+
+    def resolve_by(self, object_name, attribute, value):
+        return None
+
+    def query(self, object_name, filter=None, limit=None):
+        return []
+
+    def create(self, object_name, values):
+        from .attio import AttioError
+        for slug, value in values.items():
+            if (object_name, slug) in self.MULTISELECT and not isinstance(value, list):
+                raise AttioError(
+                    f"POST /objects/{object_name}/records -> 400: "
+                    f'{{"validation_type": "value", "message": "Multi-select attribute '
+                    f"'{slug}' expects an array but received a string\"}}")
+        self.creates.append((object_name, dict(values)))
+        rid = f"schema-check-{object_name}-{len(self.creates)}"
+        return {"data": {"id": {"record_id": rid}, "values": dict(values)}}
 
 
 def _fixture_person(rid: str, email: str, *, send_vars: dict | None = None,
@@ -6025,6 +6083,36 @@ def _selftest_checks() -> list[str]:
         seed_refused = str(e)
     check("_create_canary_person: refuses a +e2e-d seed address before any Attio call",
           bool(seed_refused) and "seeds are never Attio people" in seed_refused, True)
+
+    # F22.10: `_FakeAttio` above never enforces Attio's write-shape rules,
+    # so it would have let DS6's live `niche` bug straight through.
+    # `_SchemaCheckingAttio` does enforce them — prove both canary
+    # creates pass it now, and that reverting `_ensure_canary_company`'s
+    # `niche` back to a bare string fails this same check again (a 400
+    # `validation_type`, caught here rather than live).
+    sc_attio = _SchemaCheckingAttio()
+    try:
+        sc_company_id = _ensure_canary_company(sc_attio)
+        sc_err = None
+    except Exception as e:
+        sc_company_id, sc_err = None, f"{type(e).__name__}: {e}"
+    sc_person_id = None
+    if sc_company_id and sc_err is None:
+        try:
+            sc_person_id = _create_canary_person(
+                sc_attio, seed="lukaeric+e2e-s9-l4-schemacheck@naironapp.com",
+                level="L4", company_id=sc_company_id)
+        except Exception as e:
+            sc_err = f"{type(e).__name__}: {e}"
+    check("_ensure_canary_company / _create_canary_person: both pass a fake that validates "
+          "Attio value shapes like Attio does — a select-multi field given a bare string "
+          "raises the same 400 validation_type DS6 hit live; niche as a list is the fix",
+          (bool(sc_company_id), bool(sc_person_id), sc_err), (True, True, None))
+    check("_SchemaCheckingAttio: the two creates it passed actually sent niche/email_addresses "
+          "as lists, never bare strings (the create call this fake validated)",
+          [isinstance(v.get(k), list) for o, v in sc_attio.creates
+           for k in (v.keys() & {"niche", "email_addresses"})],
+          [True, True])
 
     # The command-level guard, ahead of the one in _create_canary_person: a
     # plan whose canary address came out as a +e2e-d seed is refused
