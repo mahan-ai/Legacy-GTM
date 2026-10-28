@@ -50,7 +50,7 @@ specially.
 |---|---|---|
 | `#` | id | `^H\d+$` |
 | `hook` | name | |
-| `subject` | subject | Required on Live. Placeholders ⊆ `{first_name, company}`. Never names the listing. No "ai". |
+| `subject` | subject | Required on Live. Placeholders ⊆ `{first_name, company}`. Never names the listing. "ai" is allowed when the sheet's own subject says it — see `oc:says_ai` below. |
 | `approach` | approach | Must equal the section |
 | `status` | status | idea / live / dropped, case-insensitive |
 | `signal research must find` | signal_text | prose, given to agents |

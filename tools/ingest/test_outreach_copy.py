@@ -546,7 +546,8 @@ def test_magnet_id_accepts_leading_m_prefix():
     cfg_lower, problems_lower = build_errors(b_lower.raw())
     check_true('lowercase m92 magnet builds with 0 errors', cfg_lower is not None)
     check_true('no oc:id_bad on lowercase m92', 'oc:id_bad' not in codes(problems_lower))
-    check('lowercase m92 normalises to the plain magnet id "92"', cfg_lower.magnet('92').id, '92')
+    if cfg_lower is not None:
+        check('lowercase m92 normalises to the plain magnet id "92"', cfg_lower.magnet('92').id, '92')
 
     # An M-prefixed Hook x magnet column header resolves to the same magnet,
     # same as a plain header.
@@ -570,6 +571,24 @@ def test_magnet_id_accepts_leading_m_prefix():
     check_true('no oc:matrix_header_bad on an M-prefixed header',
                 'oc:matrix_header_bad' not in codes(problems2))
     check('the tick resolves against the plain magnet id', cfg2.ticks, frozenset({('H1', '92')}))
+
+    # A lowercase 'm'-prefixed Hook x magnet column header resolves the
+    # same way -- proves the matrix header regex is [Mm], not just M.
+    raw3 = b2.raw()
+    for row in raw3['matrix']:
+        if row and str(row[0]).strip() == '#':
+            for i, cell in enumerate(row):
+                if str(cell or '').startswith('92 ·'):
+                    row[i] = 'm' + str(cell)
+    cfg3, problems3 = build_errors(raw3)
+    check_true('lowercase-m-prefixed matrix header builds with 0 errors', cfg3 is not None)
+    check_true('no oc:matrix_unknown_magnet on a lowercase-m-prefixed header',
+                'oc:matrix_unknown_magnet' not in codes(problems3))
+    check_true('no oc:matrix_header_bad on a lowercase-m-prefixed header',
+                'oc:matrix_header_bad' not in codes(problems3))
+    if cfg3 is not None:
+        check('the tick resolves against the plain magnet id (lowercase m)', cfg3.ticks,
+              frozenset({('H1', '92')}))
 
     # A plain-id row and an M-prefixed row for the same number are a
     # duplicate, exactly like two plain-id rows would be.
