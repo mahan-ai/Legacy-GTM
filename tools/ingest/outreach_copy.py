@@ -114,6 +114,7 @@ def _normalize_magnet_id(raw: str) -> str:
     m = _MAGNET_ID_INPUT_RE.match(raw)
     return m.group(1) if m else raw
 
+
 # Normalised header -> field, per tab. Matching is by NAME (never position):
 # lowercase, drop any "(...)", collapse whitespace/underscore/hyphen, strip
 # (the same rule as `tools/planner/sheet.py:_norm_header`, plus the
