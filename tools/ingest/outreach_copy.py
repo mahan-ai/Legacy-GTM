@@ -642,7 +642,10 @@ def _parse_hooks(rows):
                 problems.append(Problem(sev, 'oc:subject_placeholder', 'Hooks', r + 1, 'Subject',
                                          'subject must never name the listing'))
             if _SAYS_AI_RE.search(subject):
-                problems.append(Problem(sev, 'oc:says_ai', 'Hooks', r + 1, 'Subject', 'subject says "ai"'))
+                # 2026-10-28: the sheet's own words win (M92 ruling); the
+                # writer never adds "ai" itself, so this is always a warning,
+                # never an error, even on a Live row.
+                problems.append(Problem('warning', 'oc:says_ai', 'Hooks', r + 1, 'Subject', 'subject says "ai"'))
             if _EM_EN_DASH_RE.search(subject):
                 problems.append(Problem(sev, 'oc:em_dash', 'Hooks', r + 1, 'Subject', 'em or en dash in subject'))
 
@@ -741,7 +744,10 @@ def _parse_magnets(rows):
                                      'or join the lines'))
         if sales and copy:
             if _SAYS_AI_RE.search(copy):
-                problems.append(Problem(sev, 'oc:says_ai', 'Lead magnets', r + 1, 'Copy', 'copy says "ai"'))
+                # 2026-10-28: the sheet's own words win (M92 ruling); the
+                # writer never adds "ai" itself, so this is always a warning,
+                # never an error, even on a Live row.
+                problems.append(Problem('warning', 'oc:says_ai', 'Lead magnets', r + 1, 'Copy', 'copy says "ai"'))
             if _EM_EN_DASH_RE.search(copy):
                 problems.append(Problem(sev, 'oc:em_dash', 'Lead magnets', r + 1, 'Copy', 'em or en dash in copy'))
 
