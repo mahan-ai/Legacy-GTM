@@ -101,9 +101,9 @@ REASONS: dict[str, frozenset[str]] = {
         'openers:question',         # a question mark: the body asks the one question
         'openers:level_detail',     # L2/L1 opener says how long or a count (light fact only)
     }),
-    # One row = one sales magnet pick (email1.py). Passed = a hook line the
-    # writer wrote; its rule findings ride along as the verifier's required
-    # fixes (flags), the judge.py pattern.
+    # One row = one sales magnet pick (email1.py). Passed = an email the
+    # writer wrote within the near-verbatim rule; its content-rule findings
+    # ride along as the verifier's required fixes (flags), the judge.py pattern.
     'email1': frozenset({
         'email1:bad_input',         # no record_id/account_id/level, no --batch, empty campaign_ids,
                                     # --facts outside the plan's facts_paths, config or company unreadable
@@ -116,14 +116,24 @@ REASONS: dict[str, frozenset[str]] = {
         'email1:no_response',       # person missing from every response file
         'email1:bad_shape',         # response unparseable, conflicting, or the row breaks the schema
         'email1:held_by_writer',    # the writer set "hold": the person gets no email
+        # Near-verbatim (Luka 2026-10-28): email 1 is the hook's Example + the
+        # magnet's Copy, changed only for facts, grammar or logic, every change listed.
+        'email1:change_no_reason',  # a listed change whose reason is not facts/grammar/logic, or no why
+        'email1:change_not_made',   # a listed change not in the text (from not in Example/Copy, to not
+                                    # in the final text, or from == to)
+        'email1:change_unlisted',   # a word differs from Example/Copy and no listed change covers it,
+                                    # or a paragraph/line break moved
     }),
     # One row = one written person (email1_verify.py). Passed = verified.
     'verify1': frozenset({
         'verify1:not_in_response',  # the response's people list is shorter or longer than its prompt
         'verify1:no_response',      # person missing from every verify response file
-        'verify1:bad_shape',        # unparseable, conflicting, bad verdict or a fix with no hook_line
+        'verify1:bad_shape',        # unparseable, conflicting, bad verdict, or a fix missing a text
+                                    # or with a malformed changes list
         'verify1:hold',             # the verifier holds the person: no email
-        'verify1:fix_failed',       # the final line still breaks a rule (a pass with an open fix too)
+        'verify1:fix_failed',       # the final texts still break a rule or the near-verbatim diff
+                                    # (a pass with an open fix too); detail = the codes
+        'verify1:fix_not_allowed',  # the verifier made a change of its own that is not grammar or logic
     }),
     # One row = one account (hiring.py, SIG-H2). Passed = the account was
     # checked (a hiring_category fact written), or skipped by a failed canary
@@ -186,29 +196,26 @@ FLAGS: dict[str, frozenset[str]] = {
         'openers:same_shape',  # first 3 words identical to another opener in the batch
         'openers:no_copy',     # --copy given but no body for this person's use case / campaign
     }),
-    # check_email1 findings (the verifier must fix each) plus notes.
+    # check_text findings (the verifier must fix each) plus notes. "added" =
+    # more hits in the final text than in Luka's sheet text (his words are his).
     'email1': frozenset({
-        'email1:says_ai',            # ai / a.i. / artificial intelligence in the subject or email
-        'email1:em_dash',            # an em or en dash
+        'email1:says_ai',            # added ai / a.i. / artificial intelligence
+        'email1:em_dash',            # an em or en dash anywhere (a grammar fix)
         'email1:full_company_name',  # the full firm name is still there after the short-name fix
         'email1:company_shortened',  # code swapped the full firm name for the short one
         'email1:unfilled_variable',  # a {{x}} other than first_name
         'email1:subject',            # empty subject, or it names the listing
-        'email1:too_long',           # hook line over 25 words or 2 sentences
-        'email1:discovery_verb',     # human-copy's banned discovery verbs
-        'email1:banned_tell',        # judge.BANNED_TELLS
-        'email1:invented_number',    # a digit not in the facts
-        'email1:missing_signal',     # the listing or the job title is not named
-        'email1:bad_join',           # a question, an ask, a greeting or sign-off, no end stop, magnet echo
-        'email1:level_detail',       # L1/L2 listing line says how long
-        'email1:same_shape',         # first 3 words shared with another line in the prompt
-        'email1:long_email',         # the whole email is over 80 words
+        'email1:discovery_verb',     # added one of human-copy's banned discovery verbs
+        'email1:banned_tell',        # added a judge.BANNED_TELLS phrase
+        'email1:invented_number',    # added a digit that is not in the facts
+        'email1:missing_signal',     # the hook names neither the listing nor the job title
+        'email1:bad_join',           # added a question, an ask, a greeting or sign-off; an empty text
+        'email1:level_detail',       # L1/L2 listing hook: added how-long detail
         'email1:pair_partial',       # a signal family was never researched: its pairs were not offered
     }),
     'verify1': frozenset({
-        'verify1:fixed',             # the verifier rewrote the hook line
-        'email1:long_email',         # the whole email is over 80 words
-        'email1:company_shortened',  # code swapped the full firm name in the final line
+        'verify1:fixed',             # the verifier changed the hook or magnet text
+        'email1:company_shortened',  # code swapped the full firm name in the final texts
     }),
     'hiring': frozenset({
         'hiring:linkedin_differs',   # Attio's company page and the domain's page differ (the domain's is used)

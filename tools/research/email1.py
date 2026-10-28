@@ -1,11 +1,27 @@
 """
-Sales email 1, the hook-line writer (loops/sales-hook-magnet CONTEXT.md §3.8,
-engineering spec WV-1; PRD F11, F13.11, F22.12).
+Sales email 1, the writer (loops/sales-hook-magnet CONTEXT.md §3.8,
+engineering spec WV-1; PRD F11, F13.11, F22.12), NEAR-VERBATIM since Luka's
+2026-10-28 ruling: "I don't want it to change much about the example unless
+there is a grammatical or logical reason to change it."
 
-Every sales magnet pick gets one email 1: a subject from its hook, then
-`Hi {{first_name}},`, then ONE hook line written for that person, then the
-magnet's fixed line, word for word, then the sign-off. The writer agent
-writes only the hook line. A fresh verifier agent reads the whole email next
+Every sales magnet pick gets one email 1: the subject from its hook, then the
+frame (`cfg.email_1_frame`, read from the config, never hard-coded) around
+two slots: {{hook}} = the hook's Example and {{magnet}} = the magnet's Copy,
+both as Luka typed them in the sheet, paragraph breaks included. The writer
+agent changes words ONLY for:
+  facts    the facts the hook's How-to-write names (listing name or month,
+           the firm's short name, the role they hire for);
+  grammar  typos and grammar ("for your leasing your listings" -> "for
+           leasing your listings"), and any em or en dash;
+  logic    where the hook and the magnet don't connect ("That's why" after a
+           hook that gives no reason; "property managers" -> "leasing
+           agents" after a hiring hook; the level's audience word).
+It returns the final hook text, the final magnet text and a `changes` list
+[{from, to, reason, why}]. Ingest diffs both texts against Example + Copy,
+token by token: a change with no reason stops `email1:change_no_reason`, a
+listed change that is not in the text stops `email1:change_not_made`, and a
+changed word no listed change covers (or a moved paragraph break) stops
+`email1:change_unlisted`. A fresh verifier agent reads it next
 (`email1_verify.py`).
 
 Model tail, like openers.py: Python never calls a model or the network
@@ -18,22 +34,32 @@ Model tail, like openers.py: Python never calls a model or the network
         `run <id>` and the prompt paths; 0 prompts prints `0 prompts written`
         and exits 1 (the openers convention batch.py sh_prepare accepts).
     python3 -m tools.research email1 ingest RESPONSES... --run RUN
-        reads the writer's lines. A row that breaks a rule still passes: its
-        findings become the verifier's required fixes (the judge.py pattern).
+        reads the writer's texts. A near-verbatim break stops the person; a
+        content-rule break still passes: its findings become the verifier's
+        required fixes (the judge.py pattern).
 
 Who arrives: the final plan's picks whose use_case is `magnet`. Stops, in
-order: bad_input, duplicate, not_email, no_email, no_pair_fits, config_copy.
-The pair is `pairs.fit` then `pairs.assign` (a canary's `pin_pair` under an
-`e2e-` batch wins, F22.12). Facts come only from the final plan's
-`facts_paths` (F8.8). The batch label is `--batch`, kept as the state's
-top-level `batch`; the prompt chunk number is `prompt_n` everywhere (F11.10).
+order: bad_input, duplicate, not_email, no_email, no_pair_fits, config_copy
+(also: the hook has no Example to start from). The pair is `pairs.fit` then
+`pairs.assign` (a canary's `pin_pair` under an `e2e-` batch wins, F22.12).
+Facts come only from the final plan's `facts_paths` (F8.8). The batch label
+is `--batch`, kept as the state's top-level `batch`; the prompt chunk number
+is `prompt_n` everywhere (F11.10).
 
 Fill split (F13.11): prepare fills `{{company}}` (the SHORT firm name,
 reply_text.short_company_name) and `{{listing_name}}` in the subject and the
-magnet line, and keeps every `{{first_name}}` for review render (RV-1).
+magnet Copy, and keeps every `{{first_name}}` for review render (RV-1).
+
+State per person (beyond §3.8's list): `hook_example` and `magnet_copy` are
+the sheet's texts (the diff base, never changed); `hook_line` and
+`magnet_line` are the CURRENT slot texts (the sheet's at prepare, the
+writer's after ingest, the final after verify-ingest); `frame` is the config
+frame with `{{magnet}}` = `magnet_line` and `{{hook}}` kept; `changes` is the
+current change list.
 """
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
@@ -47,20 +73,18 @@ from ..ingest.report import now_iso, write_report
 from ..planner import pairs
 from .facts import HIRING_FACT_NAMES, _alive, facts_for_files, load_facts, parse_date
 from .judge import BANNED_TELLS
-from .openers import (_CAUGHT_MY, _DASHES, _DISCOVERY_START, _HOW_LONG, LIGHT_LEVELS, _collect,
-                      _norm, _person, _run_label, _text, allowed_numbers, is_linkedin,
-                      listing_rows, names_listing, sentences, shape_key)
+from .openers import (_DASHES, _HOW_LONG, LIGHT_LEVELS, _collect, _norm, _person, _run_label, _text,
+                      allowed_numbers, is_linkedin, listing_rows, names_listing)
 from .reasons import ledger as new_ledger
 from .state import RunDir, find_run, open_run, slug
 
 STAGE = 'email1'
 DEFAULT_BATCH_SIZE = 10
-MAX_WORDS = 25
-MAX_SENTENCES = 2
-LONG_EMAIL_WORDS = 80
 E2E_PREFIX = 'e2e-'
 # `{{first_name}}` survives prepare: review render fills it (RV-1, F13.11).
 KEEP_FIRST = '{{first_name}}'
+# The only reasons a word may change from the sheet (Luka 2026-10-28).
+CHANGE_REASONS = ('facts', 'grammar', 'logic')
 
 SKILLS_LINE = (
     'Read .claude/skills/human-copy/SKILL.md and ' + oc.CONTRACT_DOC + ' (repo root) in full '
@@ -158,26 +182,45 @@ def signal_rows(hook, magnet, lrows: dict, hrows: dict) -> dict:
 
 # ----------------------------------------------------------------- prompt
 
-WRITER_TASK = """Write ONE hook line per person below: the only words of their first sales email that are not fixed. Each person's email is shown exactly as it will arrive; your line goes where {{hook}} is, right before the fixed magnet line.
+WRITER_TASK = """Each person below gets one first sales email built from Luka's own words in the sheet: the hook's Example goes where {{hook}} is and the magnet's Copy goes where {{magnet}} is. Luka's rule: "I don't want it to change much about the example unless there is a grammatical or logical reason to change it." So start from that text and keep it.
 
-- Write one hook line per person, the way that person's hook says (how to write it, its criteria). The example only shows the idea; never copy it.
-- Never change or repeat the fixed text: the subject, the greeting, the magnet line and the sign-off are sent as they are.
-- Use only the facts listed for that person. Every number you write must come from one of those facts; never round, never guess a count.
-- It must read as one email with the magnet line right after it, in Luka's voice: "I", plain, short, warm.
-- No question mark and no ask: the magnet line carries the email's one offer.
-- One or two sentences, 25 words at most.
-- Never the word "ai" in any form (AI, A.I., artificial intelligence).
-- No em dashes or en dashes. No discovery verbs (saw, read, noticed, came across, caught, stumbled on, checked out) and none of the AI tells human-copy bans.
-- If you name the firm, use the short name given ("Atrium"), never its full name.
-- No greeting and no sign-off: the email already has both.
-- Never read the rent or a price cut back to them.
-- Leasing managers and leasing agents (L2, L1): no day or week counts and no "since <month>"; only say the listing is up.
-- Vary the sentence shape across the people: no two lines start with the same three words.
-- End the line with a full stop.
-- Hold instead of writing when this person must get no email: set "hold" to the reason and leave "hook_line" empty. Hold when the person left the firm or is deceased; the listing is gone, not theirs, or commercial; the role is not residential leasing; or the firm is outside the ICP. Otherwise leave "hold" empty."""
+Change a word ONLY for one of these three reasons:
+- facts: the facts the hook's "how to write it" names, for THIS person, from the facts listed for them (the listing's name, the month it went up, the firm's short name, the role they are hiring for). The Example's own listing, month, firm or role are samples; replace them. Use only listed facts: every number must come from one of them; never guess.
+- grammar: a typo or a grammar slip in the sheet text (e.g. "for your leasing your listings" -> "for leasing your listings", "tend come to use" -> "tend to come to us"). An em or en dash is always a grammar fix (use a comma or a full stop).
+- logic: where the hook and the magnet do not connect as one email (e.g. "That's why" after a hook that gives no reason; "property managers" -> "leasing agents" after a hook about hiring leasing agents; the audience word that fits this person's level). Make the smallest change that connects them.
 
-_SCHEMA = ('{"prompt_n": __N__, "people": [{"record_id": "", "hook_line": "", '
+Nothing else changes: no rewording for style, no new ideas, no extra sentence beyond what a logic fix needs, no question or ask of your own, never "ai" (AI, A.I.) added by you, no discovery verb or AI tell added by you, never the rent or a price cut, no greeting and no sign-off (the email has both). Keep every paragraph break exactly where the sheet has it. If you name the firm, use the short name given ("Atrium"), never its full name.
+
+List EVERY change in "changes", one entry per changed phrase: "from" = the exact words of the Example or Copy you replaced, "to" = the exact words you put in their place (either may be "" for a pure insertion or deletion), "reason" = facts, grammar or logic, "why" = one short line. Text you did not change gets no entry. Code compares your texts with the Example and the Copy word by word: a changed word no listed change covers, a listed change that is not in your text, or a change with no reason stops this person's email.
+
+Return the WHOLE final hook text in "hook_text" and the WHOLE final magnet text in "magnet_text" (paragraph breaks as \\n\\n), even when you changed nothing.
+
+Hold instead of writing when this person must get no email: set "hold" to the reason and leave both texts empty. Hold when the person left the firm or is deceased; the listing is gone, not theirs, or commercial; the role is not residential leasing; the firm is outside the ICP; or the email cannot be made true with these three kinds of change. Otherwise leave "hold" empty."""
+
+_SCHEMA = ('{"prompt_n": __N__, "people": [{"record_id": "", "hook_text": "", "magnet_text": "", '
+           '"changes": [{"from": "", "to": "", "reason": "facts", "why": ""}], '
            '"facts_used": ["listing_name"], "hold": ""}]}')
+
+
+def clean(text) -> str:
+    """Sheet or agent text as it is sent: CRLF to LF, the spaces inside a
+    line collapsed, lines right-stripped, 3+ newlines down to one blank line,
+    ends stripped. Paragraph breaks survive."""
+    text = str(text or '').replace('\r\n', '\n').replace('\r', '\n')
+    text = '\n'.join(' '.join(line.split()) for line in text.split('\n'))
+    return re.sub(r'\n{3,}', '\n\n', text).strip()
+
+
+_SLOT = re.compile(r'\{\{(hook|magnet)\}\}')
+
+
+def assemble(person: dict, hook_text: str, magnet_text: str | None = None) -> str:
+    """The email 1 body: the config's frame (`email_1_frame`, both slots)
+    with the hook and magnet texts in place. A state without
+    `email_1_frame` (an older run) uses `frame`, whose magnet is filled."""
+    magnet = person.get('magnet_line', '') if magnet_text is None else magnet_text
+    frame = person.get('email_1_frame') or person.get('frame') or ''
+    return _SLOT.sub(lambda m: hook_text if m.group(1) == 'hook' else magnet, frame)
 
 
 def quote(text: str) -> str:
@@ -185,9 +228,11 @@ def quote(text: str) -> str:
     return '\n'.join(('> ' + line) if line else '>' for line in text.split('\n'))
 
 
-def arriving(person: dict, hook_line: str = '{{hook}}') -> str:
-    """The email as it will arrive, with `hook_line` in the slot."""
-    return f"Subject: {person['subject_1']}\n\n" + person['frame'].replace('{{hook}}', hook_line)
+def arriving(person: dict, hook_text: str | None = None, magnet_text: str | None = None) -> str:
+    """The email as it will arrive (subject, then the body). Defaults: the
+    person's current hook and magnet texts."""
+    hook = person.get('hook_line') or person.get('hook_example', '') if hook_text is None else hook_text
+    return f"Subject: {person['subject_1']}\n\n" + assemble(person, hook, magnet_text)
 
 
 def fact_line(name: str, fact: dict) -> str:
@@ -202,6 +247,14 @@ def firm_line(person: dict) -> str:
     return f'- firm: {short}'
 
 
+def sheet_lines(p: dict) -> list[str]:
+    """The two sheet texts, quoted exactly (the diff base)."""
+    return [f"- the hook's Example, exactly as in the sheet (the {{{{hook}}}} text):", '',
+            quote(p['hook_example']), '',
+            f"- the magnet's Copy, exactly as in the sheet (the {{{{magnet}}}} text):", '',
+            quote(p['magnet_copy']), '']
+
+
 def person_block(p: dict) -> str:
     hook, magnet = p['hook'], p['magnet']
     lines = [
@@ -211,19 +264,14 @@ def person_block(p: dict) -> str:
         firm_line(p),
         f"- hook {p['hook_id']} · {hook['name']} (signal: {hook['signal']})",
         f"  - how to write it: {hook['how_to_write']}",
-        f"  - example (an illustration only, never copy it): {hook['example'] or '(none)'}",
         f"  - criteria: {hook['criteria_text'] or 'none'}",
         "- signal facts:" if p['facts'] else "- signal facts: none (this hook needs no research fact)",
     ]
     lines += [fact_line(n, p['facts'][n]) for n in sorted(p['facts'])]
-    lines += [
-        f"- magnet {p['magnet_id']} · {magnet['name']} · what they get: {magnet['what_they_get']} "
-        "Its line is fixed and sent word for word (in the email below).",
-        "- the email exactly as it will arrive:",
-        "",
-        quote(arriving(p)),
-        "",
-    ]
+    lines += [f"- magnet {p['magnet_id']} · {magnet['name']} · what they get: {magnet['what_they_get']}"]
+    lines += sheet_lines(p)
+    lines += ["- the email as it arrives before any change (subject and frame are fixed):", "",
+              quote(arriving(p, p['hook_example'], p['magnet_copy'])), ""]
     return '\n'.join(lines)
 
 
@@ -232,7 +280,7 @@ def build_prompt(run: RunDir, n: int, total: int, chunk: list[dict], version: st
     parts = [
         SKILLS_LINE,
         '',
-        f'# Sales email 1 · hook lines · prompt {n} of {total} · run {run.run_id} · config {version}',
+        f'# Sales email 1 · writer · prompt {n} of {total} · run {run.run_id} · config {version}',
         '',
         WRITER_TASK,
         '',
@@ -244,7 +292,7 @@ def build_prompt(run: RunDir, n: int, total: int, chunk: list[dict], version: st
         f'This prompt has {len(chunk)} people; your people array must have exactly {len(chunk)} '
         f"entries with these record_ids: {', '.join(ids)}.",
         '',
-        'Respond with JSON matching this schema exactly (facts_used names the facts the line uses):',
+        'Respond with JSON matching this schema exactly (facts_used names the facts your changes use):',
         '```json',
         _SCHEMA.replace('__N__', str(n)),
         '```',
@@ -283,6 +331,22 @@ def fill_values(company_short: str, listing_name: str) -> dict:
     if listing_name:
         values['listing_name'] = listing_name
     return values
+
+
+def example_text(example: str, values: dict) -> str:
+    """The hook's Example as the diff base: placeholders filled like the
+    Copy where they can be (an unfillable one stays for the writer to fill
+    as a fact), paragraph breaks kept."""
+    try:
+        return clean(oc.fill(example, values))
+    except oc.ConfigError:
+        return clean(example)
+
+
+def frame_of(email_1_frame: str, magnet_text: str) -> str:
+    """The config frame with `{{magnet}}` filled and `{{hook}}` kept (what
+    review tables use to pull the hook text back out of email_1)."""
+    return email_1_frame.replace('{{magnet}}', magnet_text)
 
 
 def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path: str | None = None,
@@ -424,12 +488,15 @@ def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path
             try:
                 fv = fill_values(p['company_short'], listing_name)
                 subject_1 = oc.fill(hook.subject, fv).strip()
-                magnet_line = oc.fill(magnet.copy, fv).strip()
-                if not subject_1 or not magnet_line:
-                    raise oc.ConfigError('config:missing_value', 'empty subject or magnet line')
+                magnet_copy = clean(oc.fill(magnet.copy, fv))
+                if not subject_1 or not magnet_copy:
+                    raise oc.ConfigError('config:missing_value', 'empty subject or magnet Copy')
+                if not clean(hook.example):
+                    raise oc.ConfigError('config:missing_value', f'hook {h} has no Example to start from')
             except oc.ConfigError as e:
                 skip(rid, 'email1:config_copy', f'{h}x{m}: {e.code} {e.detail}')
                 continue
+            hook_example = example_text(hook.example, fv)
             shown = signal_rows(hook, magnet, lrows, hrows)
             nums = allowed_numbers(shown)
             nums = sorted(set(nums) | set(re.findall(r'\d+', p['company_short'])), key=lambda s: (len(s), s))
@@ -450,11 +517,12 @@ def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path
                 'listing_name': listing_name if hook.signal == 'listing' or 'listing_name' in shown else '',
                 'listing_days': _text(values.get('listing_days')) if hook.signal == 'listing' else '',
                 'hiring_title': _text(values.get('hiring_title')) if hook.signal == 'hiring' else '',
-                'subject_1': subject_1, 'magnet_line': magnet_line,
-                'frame': cfg.email_1_frame.replace('{{magnet}}', magnet_line),
+                'subject_1': subject_1, 'hook_example': hook_example, 'magnet_copy': magnet_copy,
+                'email_1_frame': cfg.email_1_frame, 'magnet_line': magnet_copy,
+                'frame': frame_of(cfg.email_1_frame, magnet_copy),
                 'email_2_template': magnet.email_2, 'email_3_template': magnet.email_3,
                 'values': {'listing_name': listing_name} if 'listing_name' in magnet.placeholders else {},
-                'status': 'prompted', 'verdict': '', 'hook_line': '', 'email_1': '',
+                'status': 'prompted', 'verdict': '', 'hook_line': '', 'changes': [], 'email_1': '',
                 'required_fixes': [], 'stop': None,
             }
             picked.append(person)
@@ -496,33 +564,137 @@ def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path
 
 
 # ------------------------------------------------------------------ checks
+#
+# Two kinds, both pure and never short-circuiting:
+#  - verbatim_problems: Luka's near-verbatim rule. Stops at ingest (the
+#    writer broke the contract); `verify1:fix_failed` at verify-ingest.
+#  - check_text: content rules. Whole-text rules (dashes, the full firm
+#    name, unfilled variables, the subject, the signal named) hold for every
+#    word. Voice rules (never "ai", discovery verbs, AI tells, numbers, asks,
+#    greetings, how-long detail for L1/L2) count only words the agents ADDED:
+#    a rule fires when the final text has more hits than Luka's sheet text,
+#    because his own words are his call (e.g. M92's "our proprietary AI").
+#    The old one-fresh-line rules are gone: the 25-word / 2-sentence cap,
+#    the end-stop and magnet-echo joins, the same-shape and 80-word flags.
+
+_PARA, _LINE = '¶', '↵'
+_BREAKS = (_PARA, _LINE)
+_QUOTES = str.maketrans({'’': "'", '‘': "'", '“': '"', '”': '"'})
+
+
+def tokens(text) -> list[str]:
+    """Words (split on spaces, punctuation kept on the word, curly quotes
+    made straight) plus a ¶ token per paragraph break and a ↵ token per
+    single line break, so a moved break is a changed token."""
+    out: list[str] = []
+    text = clean(text).translate(_QUOTES)
+    if not text:
+        return out
+    for n, para in enumerate(re.split(r'\n\s*\n', text)):
+        if n:
+            out.append(_PARA)
+        for k, line in enumerate(para.split('\n')):
+            if k:
+                out.append(_LINE)
+            out += line.split()
+    return out
+
+
+def _show(toks: list[str]) -> str:
+    return ' '.join(toks) if toks else '(nothing)'
+
+
+def _mark(hay: list[str], needle: list[str], cov: list[bool]) -> bool:
+    """Marks every occurrence of `needle` in `hay`; True when there is one."""
+    n, found = len(needle), False
+    for i in range(len(hay) - n + 1):
+        if hay[i:i + n] == needle:
+            found = True
+            cov[i:i + n] = [True] * n
+    return found
+
+
+def change_label(c: dict) -> str:
+    return f"\"{_text(c.get('from'))}\" -> \"{_text(c.get('to'))}\""
+
+
+def verbatim_problems(person: dict, hook_text: str, magnet_text: str, changes: list) -> list:
+    """[(code, detail)] for Luka's near-verbatim rule: every listed change
+    has a reason (facts, grammar or logic) and a why; every listed change is
+    in the text (its `from` in the Example or Copy, its `to` in the final
+    text); and every word that differs between the sheet text and the final
+    text, slot by slot, is covered by a listed change's from (sheet side)
+    and to (final side). A paragraph or line break that moved is never
+    covered. Coverage is per token over every occurrence of a change's
+    words, so a phrase listed once covers each place it was changed."""
+    out: list[tuple[str, str]] = []
+    full = person.get('company_full') or ''
+    slots = [('hook', tokens(person.get('hook_example')), tokens(hook_text)),
+             ('magnet', tokens(person.get('magnet_copy')), tokens(magnet_text))]
+    base_cov = [[False] * len(b) for _n, b, _f in slots]
+    final_cov = [[False] * len(f) for _n, _b, f in slots]
+    for c in changes:
+        reason, why = _text(c.get('reason')).lower(), _text(c.get('why'))
+        if reason not in CHANGE_REASONS or not why:
+            out.append(('email1:change_no_reason', f"{change_label(c)}: reason {c.get('reason')!r}"
+                        + ('' if why else ', no why')))
+        frm = tokens(c.get('from'))
+        to = tokens(fix_company_names(c.get('to'), [full]) if full else c.get('to'))
+        if frm == to:
+            out.append(('email1:change_not_made', f'{change_label(c)}: changes nothing'))
+            continue
+        if frm and not any([_mark(b, frm, cov) for (_n, b, _f), cov in zip(slots, base_cov)]):
+            out.append(('email1:change_not_made', f'{change_label(c)}: "from" is not in the Example or Copy'))
+        if to and not any([_mark(f, to, cov) for (_n, _b, f), cov in zip(slots, final_cov)]):
+            out.append(('email1:change_not_made', f'{change_label(c)}: "to" is not in the final text'))
+    for (name, b, f), bcov, fcov in zip(slots, base_cov, final_cov):
+        ops = difflib.SequenceMatcher(None, b, f, autojunk=False).get_opcodes()
+        for tag, i1, i2, j1, j2 in ops:
+            if tag == 'equal':
+                continue
+            was, now = b[i1:i2], f[j1:j2]
+            if any(t in _BREAKS for t in was + now):
+                out.append(('email1:change_unlisted', f'{name}: a paragraph or line break changed near '
+                            f'"{_show(was)}" -> "{_show(now)}": keep the breaks as the sheet has them'))
+            elif not (all(bcov[i1:i2]) and all(fcov[j1:j2])):
+                out.append(('email1:change_unlisted',
+                            f'{name}: "{_show(was)}" -> "{_show(now)}" is in no listed change'))
+    return out
+
+
+def stop_of(problems: list) -> tuple[str, str]:
+    """One stop for a list of (code, detail): the first code, every detail
+    of that code, and the other codes named."""
+    code = problems[0][0]
+    detail = '; '.join(d for c, d in problems if c == code)
+    others = sorted({c for c, _ in problems} - {code})
+    return code, detail + (f" (also {', '.join(others)})" if others else '')
+
 
 # Whole-word ai, a.i. or "artificial intelligence"; 'said', 'aim', 'email'
 # and 'Thai' never match.
 _SAYS_AI = re.compile(r'(?i)(?<![a-z0-9])(?:a\.i\.?|ai)(?![a-z0-9])|\bartificial\s+intelligence\b')
+_DISCOVERY = re.compile(r'(?i)\b(?:saw|read|noticed|came\s+across|stumbled\s+(?:up)?on|stumbled\s+across|'
+                        r'checked\s+out|caught\s+my\s+(?:attention|eye))\b')
 _ANY_VAR = re.compile(r'\{\{([^{}]*)\}\}')
 _FIRST_VARS = ('first_name', 'firstName')
 _ASKS = ('would you', 'want me to', 'interested in', 'just say yes', 'let me know', 'can i')
 _GREETING = re.compile(r'(?i)^\W*(?:hi|hey|hello|dear|greetings|good\s+(?:morning|afternoon|evening))\b')
-_SIGN_OFF = re.compile(r'(?i)\bbest,|\bluka\W*$')
-_END_STOP = re.compile(r'[.!]["\'’)\]]*$')
+_SIGN_OFF = re.compile(r'(?i)\bbest,|\bluka\b')
 # Words a job title shares with every post: the signal is the rest.
 _TITLE_GENERIC = frozenset({
     'a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'at', 'with', 'on', 'job', 'role',
     'position', 'opening', 'opportunity', 'hiring', 'now', 'sr', 'jr', 'senior', 'junior', 'i', 'ii',
     'iii', 'full', 'part', 'time', 'fulltime', 'parttime', 'remote', 'hybrid', 'temp', 'temporary',
 })
-SHARED_RUN = 5
 
 
-def assemble(person: dict, hook_line: str) -> str:
-    """The email 1 body: the frame with the hook line in its slot."""
-    return person['frame'].replace('{{hook}}', hook_line)
+def _count(pattern, text: str) -> int:
+    return len(pattern.findall(text or ''))
 
 
-def _grams(text: str, n: int) -> set:
-    words = _norm(text).split()
-    return {' '.join(words[i:i + n]) for i in range(len(words) - n + 1)}
+def _phrase_count(phrase: str, text: str) -> int:
+    return f' {_norm(text)} '.count(f' {_norm(phrase)} ')
 
 
 def _title_words(title: str) -> list[str]:
@@ -530,7 +702,7 @@ def _title_words(title: str) -> list[str]:
 
 
 def _names_title(line: str, title: str) -> list[str]:
-    """The title's non-generic words the line leaves out (a plural counts)."""
+    """The title's non-generic words the text leaves out (a plural counts)."""
     words = set(_norm(line).split())
     return [w for w in _title_words(title)
             if not ({w, w + 's', w[:-1] if w.endswith('s') else w} & words)]
@@ -546,31 +718,33 @@ def _extras(person: dict) -> set[str]:
     return {str(days // 7), str(round(days / 7))}
 
 
-def check_email1(hook_line: str, person: dict) -> tuple[str, list, list]:
-    """(line after the company fix, findings [(code, detail)], flags
-    [(code, detail)]). Pure; never short-circuits. Findings are the
-    verifier's required fixes and the code re-check's stops; flags are notes."""
+def _fix(text: str, full: str) -> str:
+    return fix_company_names(text, [full]) if full else text
+
+
+def check_text(person: dict, hook_text: str, magnet_text: str | None = None) -> tuple[str, str, list, list]:
+    """(hook after the company fix, magnet after the company fix, findings
+    [(code, detail)], flags [(code, detail)]). Findings are the verifier's
+    required fixes and verify-ingest's stops; flags are notes."""
     findings: list[tuple[str, str]] = []
     flags: list[tuple[str, str]] = []
-    line = ' '.join(str(hook_line or '').split())
     full, short = person.get('company_full') or '', person.get('company_short') or ''
-    if full:
-        fixed = fix_company_names(line, [full])
-        if fixed != line:
-            flags.append(('email1:company_shortened', f'{full!r} -> {short!r}'))
-            line = fixed
+    raw_hook = clean(hook_text)
+    raw_magnet = clean(person.get('magnet_line') if magnet_text is None else magnet_text)
+    hook, magnet = _fix(raw_hook, full), _fix(raw_magnet, full)
+    if (hook, magnet) != (raw_hook, raw_magnet):
+        flags.append(('email1:company_shortened', f'{full!r} -> {short!r}'))
     subject = person.get('subject_1') or ''
-    email = assemble(person, line)
-    whole = f'{subject}\n{email}'
+    whole = f'{subject}\n{assemble(person, hook, magnet)}'
+    final = f'{hook}\n\n{magnet}'
+    sheet = f"{clean(person.get('hook_example'))}\n\n{clean(person.get('magnet_copy') or person.get('magnet_line'))}"
     level = (person.get('level') or '').upper()
     signal = (person.get('hook') or {}).get('signal') or 'none'
     listing = person.get('listing_name') or ''
 
+    # every word: hard rules
     if any(d in whole for d in _DASHES):
-        findings.append(('email1:em_dash', 'em or en dash present'))
-    ai = _SAYS_AI.search(whole)
-    if ai:
-        findings.append(('email1:says_ai', f'{ai.group(0)!r} in the subject or email'))
+        findings.append(('email1:em_dash', 'em or en dash present: a grammar fix'))
     if full and has_full_company_name(whole, [full]):
         findings.append(('email1:full_company_name', f'{full!r} still named; write {short!r}'))
     unfilled = sorted({m.group(0) for m in _ANY_VAR.finditer(whole)
@@ -581,50 +755,52 @@ def check_email1(hook_line: str, person: dict) -> tuple[str, list, list]:
         findings.append(('email1:subject', 'empty subject'))
     elif listing and names_listing(subject, listing):
         findings.append(('email1:subject', f'the subject names the listing {listing!r}'))
-    words, sents = len(line.split()), sentences(line)
-    if words > MAX_WORDS or sents > MAX_SENTENCES:
-        findings.append(('email1:too_long', f'{words} words, {sents} sentences'))
-    if _DISCOVERY_START.match(line) or _CAUGHT_MY.search(line):
-        findings.append(('email1:discovery_verb', line[:40]))
-    norm = f' {_norm(line)} '
-    tells = [t for t in BANNED_TELLS if f' {_norm(t)} ' in norm]
-    if tells:
-        findings.append(('email1:banned_tell', ', '.join(tells)))
-    allowed = set(person.get('allowed_numbers') or []) | _extras(person)
-    invented = sorted({d for d in re.findall(r'\d+', line) if d not in allowed})
-    if invented:
-        findings.append(('email1:invented_number', f'{invented} not in the facts'))
-    if signal == 'listing' and not names_listing(line, listing):
-        findings.append(('email1:missing_signal', f'listing {listing!r} not named'))
+    if signal == 'listing' and not names_listing(hook, listing):
+        findings.append(('email1:missing_signal', f'listing {listing!r} not named in the hook'))
     if signal == 'hiring':
-        missing = _names_title(line, person.get('hiring_title') or '')
+        missing = _names_title(hook, person.get('hiring_title') or '')
         if missing or not _title_words(person.get('hiring_title') or ''):
             findings.append(('email1:missing_signal',
                              f"job title {person.get('hiring_title')!r}: {missing or 'no title'} not named"))
+
+    # added words only: voice rules
+    if _count(_SAYS_AI, final) > _count(_SAYS_AI, sheet):
+        findings.append(('email1:says_ai', 'added "ai" (or a.i., artificial intelligence) to the sheet text'))
+    if _count(_DISCOVERY, final) > _count(_DISCOVERY, sheet):
+        findings.append(('email1:discovery_verb', 'added a discovery verb (saw, read, noticed, came across...)'))
+    tells = [t for t in BANNED_TELLS if _phrase_count(t, final) > _phrase_count(t, sheet)]
+    if tells:
+        findings.append(('email1:banned_tell', ', '.join(tells)))
+    allowed = set(person.get('allowed_numbers') or []) | _extras(person)
+    sheet_nums, final_nums = re.findall(r'\d+', sheet), re.findall(r'\d+', final)
+    invented = sorted({d for d in final_nums if d not in allowed and final_nums.count(d) > sheet_nums.count(d)})
+    if invented:
+        findings.append(('email1:invented_number', f'{invented} not in the facts or the sheet text'))
     joins = []
-    if '?' in line:
-        joins.append('a question mark')
-    joins += [f'ask "{a}"' for a in _ASKS if f' {a} ' in norm]
-    if _GREETING.match(line):
-        joins.append('a greeting')
-    if _SIGN_OFF.search(line):
-        joins.append('a sign-off')
-    if line and not _END_STOP.search(line):
-        joins.append('no full stop at the end')
-    echo = _grams(line, SHARED_RUN) & _grams(person.get('magnet_line') or '', SHARED_RUN)
-    if echo:
-        joins.append(f'repeats the magnet line ("{sorted(echo)[0]}")')
-    if not line:
-        joins.append('empty line')
+    if final.count('?') > sheet.count('?'):
+        joins.append('an added question mark')
+    joins += [f'an added ask "{a}"' for a in _ASKS if _phrase_count(a, final) > _phrase_count(a, sheet)]
+    if _GREETING.match(hook) and not _GREETING.match(clean(person.get('hook_example'))):
+        joins.append('a greeting (the frame has one)')
+    if _count(_SIGN_OFF, final) > _count(_SIGN_OFF, sheet):
+        joins.append('a sign-off (the frame has one)')
+    if not hook:
+        joins.append('empty hook text')
+    if not magnet:
+        joins.append('empty magnet text')
     if joins:
         findings.append(('email1:bad_join', '; '.join(joins)))
-    if level in LIGHT_LEVELS and signal == 'listing' and _HOW_LONG.search(line):
-        findings.append(('email1:level_detail',
-                         f'{level} line says how long: {_HOW_LONG.search(line).group(0)!r}'))
-    total = len(email.split())
-    if total > LONG_EMAIL_WORDS:
-        flags.append(('email1:long_email', f'{total} words'))
-    return line, findings, flags
+    if level in LIGHT_LEVELS and signal == 'listing' and \
+            _count(_HOW_LONG, hook) > _count(_HOW_LONG, clean(person.get('hook_example'))):
+        findings.append(('email1:level_detail', f'{level}: added how-long detail to the hook'))
+    return hook, magnet, findings, flags
+
+
+def check_email1(hook_line: str, person: dict) -> tuple[str, list, list]:
+    """(hook after the company fix, findings, flags) with the person's
+    current magnet text: the shape the batch report tables call."""
+    hook, _magnet, findings, flags = check_text(person, hook_line, None)
+    return hook, findings, flags
 
 
 # ----------------------------------------------------------------- ingest
@@ -672,15 +848,46 @@ def chunk_fate(n: int, chunk: list[str], by_n: dict) -> tuple[str, str] | None:
     return None
 
 
+def changes_error(changes) -> str | None:
+    """The `changes` list's shape (its content is verbatim_problems')."""
+    if not isinstance(changes, list):
+        return 'changes is not a list'
+    for i, c in enumerate(changes):
+        if not isinstance(c, dict):
+            return f'changes[{i}] is {type(c).__name__}, not an object'
+        for key in ('from', 'to', 'reason', 'why'):
+            if not isinstance(c.get(key, ''), str):
+                return f'changes[{i}].{key} is not a string'
+    return None
+
+
 def writer_row_error(row) -> str | None:
     if not isinstance(row, dict):
         return f'entry is {type(row).__name__}, not an object'
-    if not isinstance(row.get('hook_line'), str) or not row['hook_line'].strip():
-        return 'hook_line missing or not a non-empty string'
+    for key in ('hook_text', 'magnet_text'):
+        if not isinstance(row.get(key), str) or not row[key].strip():
+            return f'{key} missing or not a non-empty string'
+    err = changes_error(row.get('changes', []))
+    if err:
+        return err
     used = row.get('facts_used', [])
     if not isinstance(used, list) or not all(isinstance(x, str) for x in used):
         return 'facts_used is not a list of strings'
     return None
+
+
+def fixed_changes(changes: list, full: str) -> list[dict]:
+    """The change list as stored: the four keys as clean text, reason
+    lowercased, the full firm name in a `to` shortened like the text."""
+    return [{'from': clean(c.get('from')), 'to': clean(_fix(clean(c.get('to')), full)),
+             'reason': _text(c.get('reason')).lower(), 'why': _text(c.get('why'))} for c in changes]
+
+
+def set_texts(person: dict, hook: str, magnet: str, changes: list) -> None:
+    """The person's current slot texts, frame and email 1."""
+    person.update({'hook_line': hook, 'magnet_line': magnet, 'changes': changes,
+                   'frame': frame_of(person.get('email_1_frame') or '{{hook}} {{magnet}}', magnet),
+                   'email_1': assemble(person, hook, magnet)})
 
 
 def _stopped(person: dict, stage: str, reason: str, detail: str) -> None:
@@ -692,8 +899,10 @@ def _stopped(person: dict, stage: str, reason: str, detail: str) -> None:
 
 def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
     """The writer's response files -> state.json (status written or
-    stopped, the hook line, the assembled email 1, the required fixes) and
-    the run report. Bad responses are ledger stops, never raises; a crash
+    stopped, the final hook and magnet texts, the changes, the assembled
+    email 1, the required fixes) and the run report. A near-verbatim break
+    stops the person (email1:change_no_reason / change_not_made /
+    change_unlisted); a content-rule finding rides to the verifier. Bad responses are ledger stops, never raises; a crash
     lands in the report. Returns {run, written, report_path, report, ledger, error}."""
     started = now_iso()
     if not isinstance(run, RunDir):
@@ -727,7 +936,6 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                 for rid in chunk:
                     stop(rid, f'email1:{fate[0]}', fate[1])
                 continue
-            lines: dict[str, str] = {}
             for rid in chunk:
                 person = people[rid]
                 rows = by_id.get(rid) or []
@@ -747,25 +955,23 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                 if err:
                     stop(rid, 'email1:bad_shape', err)
                     continue
-                line, findings, notes = check_email1(row['hook_line'], person)
+                hook, magnet, findings, notes = check_text(person, row['hook_text'], row['magnet_text'])
+                changes = fixed_changes(row.get('changes', []), person.get('company_full') or '')
+                broken = verbatim_problems(person, hook, magnet, changes)
+                if broken:
+                    stop(rid, *stop_of(broken))
+                    continue
                 for code, detail in findings + notes:
                     stage.flag(rid, code, detail)
+                set_texts(person, hook, magnet, changes)
                 person.update({
-                    'status': 'written', 'stop': None, 'writer_line': row['hook_line'].strip(),
-                    'written_line': line, 'hook_line': line, 'facts_used': row.get('facts_used', []),
-                    'email_1': assemble(person, line),
+                    'status': 'written', 'stop': None, 'writer_line': clean(row['hook_text']),
+                    'written': {'hook_text': hook, 'magnet_text': magnet, 'changes': changes},
+                    'facts_used': row.get('facts_used', []),
                     'required_fixes': [{'code': c, 'detail': d} for c, d in findings],
                 })
                 stage.pass_on(rid)
                 written.append(rid)
-                lines[rid] = line
-            shapes: dict[str, list[str]] = {}
-            for rid, line in lines.items():
-                shapes.setdefault(shape_key(line), []).append(rid)
-            for key, ids in shapes.items():
-                if len(ids) > 1:
-                    for rid in ids:
-                        stage.flag(rid, 'email1:same_shape', f'"{key}" shared by {len(ids)}')
         extra.update({'written': len(written), 'file_errors': file_errors,
                       'unknown_record_ids': sorted(set(by_id) - set(people)),
                       'required_fixes': sum(1 for r in written if people[r]['required_fixes'])})
