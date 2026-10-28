@@ -31,7 +31,8 @@ Keying (never by position — see CONTEXT.md §2.4, §3.2, §9.2):
   - Hook x magnet: row 1 is the section-label row, keyed `matrix-sections`.
     Row 2 is the header ('#', 'Hook', then one column per magnet labelled
     '<id> · <name>'). A magnet column is keyed by its id (the text before
-    ' · '). Rows below row 2 are keyed by column A as above.
+    ' · ', with any leading 'M'/'m' dropped -- see below). Rows below
+    row 2 are keyed by column A as above.
   - A column index that has no header at all in EITHER snapshot (an
     off-by-one write: the header lands in column N, the row's value lands
     in column O) is still diffed, keyed positionally as `col<idx>` — never
