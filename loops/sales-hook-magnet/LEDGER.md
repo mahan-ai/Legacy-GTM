@@ -128,3 +128,7 @@ DS6 delivery | PASS | magnet-draft --apply -> drafted b9394df9a44d4920 (older ye
 Slack scopes | fixed by Luka | im:history + groups:history on the Nairon AI Agent app (A0C444RR0TY); reply_agent thread reads the dev DM | -
 Review page | published | Superset page magnet-email-desk-80u41z v2 (light mode, paragraph breaks) | -
 Wave 4b (wf_b73995f1-e95) W6h link-magnet auto-send + no times lead-in | PASS | 1d231561, merged 815bf873 | verifier LOW: any URL in any magnet's Reply context makes it a link magnet (ruling named M92); 'Would a short call help?' + ASK_LINE can still read as two questions
+Wave 4a (wf_0208326d-396) W1i frame paragraphs | FAIL after retry | 029fd96c | correct alone; the new frame breaks old-frame pins in W3/W5 tests (40 new failed) and check vs require_fresh disagree -> integration item
+Wave 4a W3j near-verbatim email 1 writer/verifier | PASS | 4bd3f4c8 | -
+Wave 4a W4k 10-draft cap | FAIL after retry | 771d6c50 | cross-run counting fragile; cap loop touched the 2026-10-06 hook-only approved guard -> fresh simpler retry W4l
+Integration branch sm/int4a = main dfb4e16f + W1i + W3j | 705a7fc2 | wave 4d wf_cd0c3eda-e69: Wint (align frame-pinned tests + check uses stale_reason) and W4l (per-run cap 10, guards byte-identical) | -
