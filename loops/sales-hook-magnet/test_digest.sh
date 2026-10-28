@@ -638,6 +638,82 @@ fi
 echo "deploy-drift: FAIL-path and rollback cases: all checks passed"
 
 # ---------------------------------------------------------------------------
+# Part C.2: the REAL deploys.txt format (the prod deploy script's step 11
+# appends '<UTC ts> <env> <sha> <forward|rollback>'), as opposed to the
+# single-sha test-fixture format used above. The bug this fixes: the old
+# code took line.split()[0] (the timestamp) as the expected sha and used
+# the LAST line of any env, so a correct prod deploy with a dev line after
+# it read FAIL naming the timestamp as the "expected" sha. Four cases:
+#   1. a dev line after the prod line is ignored -> PASS on the prod sha.
+#   2. the last prod line's sha really differs from the Lambdas -> FAIL
+#      naming both shas.
+#   3. the last prod line's mode token is 'rollback' -> the prod-0 sha
+#      (not a keyword search over the whole line) is accepted.
+#   4. only dev lines (no prod line at all) -> the existing TODO line.
+# ---------------------------------------------------------------------------
+
+echo "== deploy-drift (real format): dev line AFTER the prod line, Lambdas on the prod sha -> PASS =="
+DRIFT_REAL_PASS="$TMP/drift-real-pass"
+EMPTY_TSV "$DRIFT_REAL_PASS"
+cat > "$DRIFT_REAL_PASS/evidence/deploys.txt" <<EOF
+2026-10-28T14:00:00Z prod $MAIN_SHA forward
+2026-10-28T15:00:00Z dev $BASE_SHA forward
+EOF
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+OUT_REAL_PASS="$(run_digest "$DRIFT_REAL_PASS")"
+echo "$OUT_REAL_PASS" | tail -1
+echo "$OUT_REAL_PASS" | grep -qF "deploy-drift PASS gtm-ingest=$MAIN_SHA" \
+  || fail "real-format PASS case: a dev line after the prod line must not change the expected sha (the old bug read the dev line's timestamp as the expected sha and FAILed a correct deploy)"
+echo "$OUT_REAL_PASS" | grep -qF "expected=$MAIN_SHA" \
+  || fail "real-format PASS case: expected sha must be the prod line's sha, not a timestamp"
+
+echo "== deploy-drift (real format): last prod line sha differs from the Lambdas' commit -> FAIL naming both shas =="
+DRIFT_REAL_FAIL="$TMP/drift-real-fail"
+EMPTY_TSV "$DRIFT_REAL_FAIL"
+cat > "$DRIFT_REAL_FAIL/evidence/deploys.txt" <<EOF
+2026-10-28T14:00:00Z prod $BASE_SHA forward
+EOF
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+OUT_REAL_FAIL="$(run_digest "$DRIFT_REAL_FAIL")"
+echo "$OUT_REAL_FAIL" | tail -1
+echo "$OUT_REAL_FAIL" | grep -qE "^deploy-drift FAIL.*gtm-ingest: $MAIN_SHA != $BASE_SHA" \
+  || fail "real-format FAIL case did not name both the Lambda's sha ($MAIN_SHA) and the expected sha ($BASE_SHA)"
+
+echo "== deploy-drift (real format): last prod line's mode is 'rollback' -> prod-0 sha accepted =="
+DRIFT_REAL_ROLLBACK="$TMP/drift-real-rollback"
+EMPTY_TSV "$DRIFT_REAL_ROLLBACK"
+mkdir -p "$DRIFT_REAL_ROLLBACK/evidence/BASE-0"
+cat > "$DRIFT_REAL_ROLLBACK/evidence/deploys.txt" <<EOF
+2026-10-28T16:00:00Z prod $PROD0_SHA rollback
+EOF
+echo "$PROD0_SHA" > "$DRIFT_REAL_ROLLBACK/evidence/BASE-0/prod-0-sha.txt"
+export FAKE_INGEST_COMMIT="$PROD0_SHA"
+export FAKE_REPLY_COMMIT="$PROD0_SHA"
+OUT_REAL_ROLLBACK="$(run_digest "$DRIFT_REAL_ROLLBACK")"
+echo "$OUT_REAL_ROLLBACK" | tail -1
+echo "$OUT_REAL_ROLLBACK" | grep -qF "deploy-drift PASS" \
+  || fail "real-format rollback case did not read deploy-drift PASS (prod-0 must be checked against origin/pre-loop-prod, via the line's mode token, never a 'rollback' keyword search)"
+echo "$OUT_REAL_ROLLBACK" | grep -qF "expected=$PROD0_SHA" \
+  || fail "real-format rollback case's deploy-drift line did not name prod-0's own sha as expected"
+
+echo "== deploy-drift (real format): only dev lines -> the existing TODO line =="
+DRIFT_REAL_DEVONLY="$TMP/drift-real-devonly"
+EMPTY_TSV "$DRIFT_REAL_DEVONLY"
+cat > "$DRIFT_REAL_DEVONLY/evidence/deploys.txt" <<EOF
+2026-10-28T14:00:00Z dev $MAIN_SHA forward
+EOF
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT=""
+OUT_REAL_DEVONLY="$(run_digest "$DRIFT_REAL_DEVONLY")"
+echo "$OUT_REAL_DEVONLY" | tail -1
+echo "$OUT_REAL_DEVONLY" | grep -qF "deploy-drift TODO no loop deploy recorded yet (prod GTM_COMMIT $MAIN_SHA)" \
+  || fail "dev-only deploys.txt (no prod line at all) must read the existing deploy-drift TODO line, not a PASS/FAIL built from a dev line"
+
+echo "deploy-drift (real format): all 4 cases passed"
+
+# ---------------------------------------------------------------------------
 # Part D: mutation tests. Each disables one guard in a scratch copy of
 # digest.py (never the real file) and proves a fixture above would have
 # caught it -- the mutated run must disagree with the correct answer.
