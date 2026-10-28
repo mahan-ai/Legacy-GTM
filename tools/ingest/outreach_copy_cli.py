@@ -480,6 +480,11 @@ _DIFF_TERSE_FIELDS = frozenset({
 
 
 def _print_diff(previous: 'oc.OutreachCopy', cfg: 'oc.OutreachCopy') -> None:
+    # The frame comes from the code (EMAIL_1_FRAME), never the sheet: a
+    # frame-only re-export changes every email 1 and no row, so the diff
+    # must say so or it would read as "nothing moved".
+    if previous.email_1_frame != cfg.email_1_frame:
+        print(f'  ~ email_1_frame {previous.email_1_frame!r}->{cfg.email_1_frame!r}')
     for kind, prev_map, new_map in (
         ('hook', previous.hooks, cfg.hooks),
         ('magnet', previous.magnets, cfg.magnets),
@@ -544,14 +549,20 @@ def cmd_check(args, deps: Deps) -> int:
         return 1
 
     fp = oc.fingerprint(raw)
+    # The same test `require_fresh` refuses on (one source, never a second
+    # copy here): the sheet fingerprint, AND the committed file's
+    # email_1_frame against the code's EMAIL_1_FRAME. A frame changed in
+    # code leaves the fingerprint equal, yet every email 1 is still built
+    # from the file's old frame, so that export is STALE too.
+    stale = oc.stale_reason(cfg, fp)
     exit_code = 0
-    if fp != cfg.fingerprint:
+    if stale:
         behind_hint = _behind_origin_hint(deps, fp)
         if behind_hint:
             print(behind_hint)
             _write_json(args.json, {'status': 'behind', 'version': cfg.version})
             return 2
-        print(f'outreach copy: STALE {cfg.version} (sheet fingerprint differs from the committed export)')
+        print(f'outreach copy: STALE {cfg.version} ({stale})')
         exit_code = 2
     else:
         print(f'outreach copy: FRESH {cfg.version} (exported {cfg.exported_at})')
@@ -569,7 +580,7 @@ def cmd_check(args, deps: Deps) -> int:
                 exit_code = 2
 
     _write_json(args.json, {
-        'status': 'fresh' if fp == cfg.fingerprint else 'stale', 'version': cfg.version,
+        'status': 'stale' if stale else 'fresh', 'version': cfg.version,
         'exported_at': cfg.exported_at, 'fingerprint': cfg.fingerprint, 'error_code': None,
         'live_pairs': [p.key for p in pairs], 'coverage': cov,
         'live_hooks': [{'id': h.id, 'signal': h.signal} for h in cfg.hooks.values() if h.live],
@@ -579,7 +590,9 @@ def cmd_check(args, deps: Deps) -> int:
 
 def _behind_origin_hint(deps: Deps, live_fingerprint: str) -> str | None:
     """F5.6: before STALE, check whether origin/main already holds a newer
-    export than the local checkout. Uses the canonical path (never
+    export than the local checkout, one that is itself fresh by
+    `oc.stale_reason` (this sheet's fingerprint and the code's frame), so a
+    pull really ends the staleness. Uses the canonical path (never
     `--path`) on both sides: this is a "is my checkout behind" signal,
     independent of whatever file `check --path` was asked about. A local
     canonical file that is missing or broken (`config:missing` /
@@ -595,8 +608,8 @@ def _behind_origin_hint(deps: Deps, live_fingerprint: str) -> str | None:
         origin_cfg = oc.loads(shown.stdout)
     except oc.ConfigError:
         return None
-    if origin_cfg.fingerprint != live_fingerprint:
-        return None
+    if oc.stale_reason(origin_cfg, live_fingerprint):
+        return None   # origin's export is no fresher: a pull would not help
     try:
         local_cfg = oc.load(canonical_path)
     except oc.ConfigError:

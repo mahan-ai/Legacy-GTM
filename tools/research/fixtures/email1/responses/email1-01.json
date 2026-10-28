@@ -3,7 +3,22 @@
  "people": [
   {
    "record_id": "p-atrium-l4",
-   "hook_line": "1420 Maple Ave has been up for rent 36 days now, and I run a company that answers leasing calls for teams like Atrium.",
+   "hook_text": "Your townhome at Willow Creek has been up since mid September.",
+   "magnet_text": "I help PM firms lower days on market. I would like to take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+   "changes": [
+    {
+     "from": "That's why",
+     "to": "I help PM firms lower days on market. I would like to",
+     "reason": "logic",
+     "why": "the hook gives no reason, so \"That's why\" does not follow it (Luka's own fix, 2026-10-28)"
+    },
+    {
+     "from": "for your leasing your listings",
+     "to": "for leasing your listings",
+     "reason": "grammar",
+     "why": "typo: \"your\" twice"
+    }
+   ],
    "facts_used": [
     "listing_name",
     "listing_days"
@@ -12,25 +27,60 @@
   },
   {
    "record_id": "p-atrium-l3",
-   "hook_line": "This is a cold email, so I will keep it short.",
+   "hook_text": "I'll be honest, this is a cold email.",
+   "magnet_text": "I can call Atrium's leasing line at 8pm as a renter and note what happens.\n\nI can send you what I hear within 5 days if you are interested.",
+   "changes": [
+    {
+     "from": "write down exactly what happens",
+     "to": "note what happens",
+     "reason": "grammar",
+     "why": "shorter"
+    }
+   ],
    "facts_used": [],
    "hold": ""
   },
   {
    "record_id": "p-blue-l2",
-   "hook_line": "I will be straight with you, this is a cold note about leasing calls.",
+   "hook_text": "I'll be honest, this is a cold email.",
+   "magnet_text": "I can call Blue Hill's leasing line at 8pm as a renter and write down exactly what happens.\n\nI can send you what I hear within 5 days if you are interested.",
+   "changes": [],
    "facts_used": [],
    "hold": ""
   },
   {
    "record_id": "p-oak-l1",
-   "hook_line": "Writing cold here, I help leasing teams pick up every call and book the tour.",
+   "hook_text": "I'll be honest, this is a cold email.",
+   "magnet_text": "I can call Oak Rentals' leasing line at 8pm as a renter and write down exactly what happens.\n\nI can send you what I hear within 5 days if you are interested.",
+   "changes": [
+    {
+     "from": "Oak Rentals's",
+     "to": "Oak Rentals'",
+     "reason": "grammar",
+     "why": "the possessive of a name ending in s"
+    }
+   ],
    "facts_used": [],
    "hold": ""
   },
   {
    "record_id": "p-hire-l3",
-   "hook_line": "Cold email, I know, but I help leasing teams answer every call and book tours.",
+   "hook_text": "I'll be honest, this is a cold email.",
+   "magnet_text": "I'd like to take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+   "changes": [
+    {
+     "from": "That's why I take",
+     "to": "I'd like to take",
+     "reason": "logic",
+     "why": "\"That's why\" needs a reason and this hook gives none"
+    },
+    {
+     "from": "for your leasing your listings",
+     "to": "for leasing your listings",
+     "reason": "grammar",
+     "why": "typo: \"your\" twice"
+    }
+   ],
    "facts_used": [],
    "hold": ""
   }

@@ -16,9 +16,14 @@ The chain, one check per link (each check prints `ok check N: ...`):
      p-dover-l1 magnet 91. A control run of the same plan with the tried
      magnets stripped gives p-dover-l1 magnet 91, so the exclusion is what
      moves it (the check is not passing by luck of the tie-break).
-  3. Canned writer and verifier responses (good, the verifier fixes,
-     magnet altered, "ai", em dash) through ingest, verify-prepare and
-     verify-ingest: the bad ones stop with the WV codes.
+  3. Canned near-verbatim writer and verifier responses (Luka 2026-10-28:
+     hook_text, magnet_text and a `changes` list against the sheet's
+     Example and Copy): good, a true facts or logic change, the verifier
+     drops an untrue change, the magnet altered with no listed change
+     (stops at the writer, email1:change_unlisted), "ai" plus a number from
+     no fact, em dash, through ingest, verify-prepare and verify-ingest: the
+     bad ones stop with the WV codes, and every email 1 is the frame with
+     the hook and the magnet as separate paragraphs.
   4. `review.render(..., email_vars=...)` on a fake Attio writes the §3.10
      send_vars and the §3.9 review_email.
   5. Luka edits one draft (a re-render keeps it: luka_edit_kept), then
@@ -31,7 +36,8 @@ The chain, one check per link (each check prints `ok check N: ...`):
      else send_vars), then `magnet_context.block` holds that magnet's reply
      context (asset token filled) and the hook's reply notes.
   8. `outreach_copy.require_fresh` with one changed cell gives config:stale
-     (and an unchanged sheet passes).
+     (and an unchanged sheet passes); so does an export of the unchanged
+     sheet that still carries the old one-paragraph frame.
   9. The podcast pick in the same routing gets a payload byte-identical to
      today's (fixtures/e2e/podcast-payload.json, made by origin/main's own
      dispatch, before any sales-magnet code) and to a podcast-only run.
@@ -44,6 +50,8 @@ podcast-payload.json}. Every file it writes lives in a TemporaryDirectory.
 from __future__ import annotations
 
 import copy
+import dataclasses
+import hashlib
 import importlib.util
 import json
 import os
@@ -493,18 +501,39 @@ def check_2_prepare() -> None:
     S['pairs'] = got
 
 
+# The email 1 body the chain expects, written out here on its own (never
+# read from `outreach_copy.EMAIL_1_FRAME` or the config): hook and magnet as
+# separate paragraphs, breaks as typed (Luka 2026-10-28, decisions.md).
+def frame_body(greeting: str, hook: str, magnet: str) -> str:
+    return f'Hi {greeting},\n\n{hook}\n\n{magnet}\n\nBest,\nLuka'
+
+
+def sheet_copy(rid: str) -> str:
+    """The magnet's Copy as typed in the sheet, short firm name filled."""
+    return S['cfg'].magnet(S['pairs'][rid][1]).copy.replace('{{company}}', short_of(person_of(rid)['account_id']))
+
+
 def check_3_writer_verifier() -> None:
     from ..research.reasons import REASONS
     run, tmp = S['run'], S['tmp']
     ing = email1.ingest(run, [WRITER_RESPONSE], root=os.path.join(tmp, 'research'))
     check('ingest error, balanced', (ing['error'], ing['report']['balanced']), (None, True))
-    check('every writer row is written (findings go to the verifier)', len(ing['written']), 8)
+    wstage = next(s for s in ing['report']['stages'] if s['name'] == email1.STAGE)
+    wstops = {s['id']: (s['reason'], s.get('detail', '')) for s in wstage['stopped']}
+    # Near-verbatim (Luka 2026-10-28): a magnet altered with no listed change
+    # never reaches the verifier.
+    check('the magnet altered with no listed change stops at the writer',
+          {r: c for r, (c, _) in wstops.items()}, {'p-harbor-l3': 'email1:change_unlisted'})
+    expect('that stop names the altered words', '"5" -> "3"' in wstops.get('p-harbor-l3', ('', ''))[1],
+           wstops.get('p-harbor-l3'))
+    check('every other writer row is written (content findings go to the verifier)', sorted(ing['written']),
+          sorted(p['record_id'] for p in W['people'] if p['record_id'] != 'p-harbor-l3'))
     state = run.load()['people']
-    fixes = {rid: sorted({f['code'] for f in p['required_fixes']}) for rid, p in state.items() if p['required_fixes']}
+    fixes = {rid: sorted({f['code'] for f in p['required_fixes']}) for rid, p in state.items()
+             if p.get('required_fixes')}
     check('the writer findings became required fixes', fixes, {
-        'p-atrium-l3': ['email1:bad_join'],                                   # a question: the verifier fixes it
-        'p-harbor-l3': ['email1:bad_join', 'email1:invented_number'],        # magnet altered
-        'p-bluehill-l2': ['email1:says_ai'],                                  # "ai"
+        'p-atrium-l3': ['email1:bad_join'],                                   # an added question: the verifier fixes it
+        'p-bluehill-l2': ['email1:invented_number', 'email1:says_ai'],       # "AI", and a number from no fact
         'p-dover-l2': ['email1:em_dash']})                                    # em dash
     vp = email1_verify.verify_prepare(run, root=os.path.join(tmp, 'research'))
     check('verify-prepare: one prompt, balanced', (len(vp['prompts']), vp['report']['balanced']), (1, True))
@@ -512,13 +541,17 @@ def check_3_writer_verifier() -> None:
     check('verify-ingest error, balanced', (vi['error'], vi['report']['balanced']), (None, True))
     stage = next(s for s in vi['report']['stages'] if s['name'] == email1_verify.STAGE)
     stops = {s['id']: (s['reason'], s.get('detail', '')) for s in stage['stopped']}
-    check('the bad ones stop verify1:fix_failed', {r: c for r, (c, _) in stops.items()}, {
-        'p-harbor-l3': 'verify1:fix_failed', 'p-bluehill-l2': 'verify1:fix_failed',
-        'p-dover-l2': 'verify1:fix_failed'})
-    for rid, code in (('p-harbor-l3', 'email1:bad_join'), ('p-bluehill-l2', 'email1:says_ai'),
+    check('the bad ones the verifier passed or mis-fixed stop verify1:fix_failed', {r: c for r, (c, _) in stops.items()},
+          {'p-bluehill-l2': 'verify1:fix_failed', 'p-dover-l2': 'verify1:fix_failed'})
+    for rid, code in (('p-bluehill-l2', 'email1:says_ai'), ('p-bluehill-l2', 'email1:invented_number'),
                       ('p-dover-l2', 'email1:em_dash')):
         expect(f'{rid} stops naming {code}', code in stops.get(rid, ('', ''))[1], stops.get(rid))
-    expect('every stop code is in the verify1 vocabulary', {c for c, _ in stops.values()} <= REASONS['verify1'])
+    e1 = next(s for s in vi['report']['stages'] if s['name'] == email1.STAGE)
+    e1_stops = {s['id']: s['reason'] for s in e1['stopped']}
+    check('the verified report carries the writer stop with its code', e1_stops,
+          {'p-harbor-l3': 'email1:change_unlisted'})
+    expect('every stop code is in its stage vocabulary', {c for c, _ in stops.values()} <= REASONS['verify1']
+           and set(e1_stops.values()) <= REASONS['email1'], (stops, e1_stops))
     check('the clean fix is flagged verify1:fixed',
           [(f['id'], f['reason']) for f in stage['flags'] if f['reason'] == 'verify1:fixed'],
           [('p-atrium-l3', 'verify1:fixed')])
@@ -529,17 +562,25 @@ def check_3_writer_verifier() -> None:
           sorted(verified['people'])), (B, S['cfg'].version, good))
     writer = {r['record_id']: r for r in json.load(open(WRITER_RESPONSE, encoding='utf-8'))['people']}
     verifier = {r['record_id']: r for r in json.load(open(VERIFIER_RESPONSE, encoding='utf-8'))['people']}
-    lines = {}
+    lines, magnets = {}, {}
     for rid, row in verified['people'].items():
         check(f'{rid}: exactly the §3.8 keys', sorted(row), sorted(email1_verify.VERIFIED_KEYS))
         v = verifier[rid]
-        line = v['hook_line'] if v['verdict'] == 'fix' else writer[rid]['hook_line']
-        magnet_line = state[rid]['magnet_line']
-        check(f'{rid}: email 1 = the frame, the final hook line, the magnet line word for word',
-              row['email_1'], f'Hi {{{{first_name}}}},\n\n{line} {magnet_line}\n\nBest,\nLuka')
+        final = v if v['verdict'] == 'fix' else writer[rid]          # the texts that ship, from the fixtures
+        line, magnet = final['hook_text'], final['magnet_text']
+        check(f'{rid}: email 1 = the frame, hook and magnet as separate paragraphs, word for word',
+              row['email_1'], frame_body('{{first_name}}', line, magnet))
+        # The magnet is the sheet Copy word for word, unless a listed change says otherwise.
+        magnet_changes = [c for c in final['changes'] if c['from'] in sheet_copy(rid)]
+        want_magnet = sheet_copy(rid)
+        for c in magnet_changes:
+            want_magnet = want_magnet.replace(c['from'], c['to'])
+        check(f'{rid}: the magnet is the sheet Copy plus only its listed changes', magnet, want_magnet)
         check(f'{rid}: the pair is the one prepare chose', (row['hook_id'], row['magnet_id']), S['pairs'][rid])
-        lines[rid] = line
-    S.update(verified_path=vi['verified_path'], hook_lines=lines, verifier=verifier)
+        lines[rid], magnets[rid] = line, magnet
+    check('one verified magnet carries a listed logic change (the change list is not vacuous)',
+          sorted(rid for rid in magnets if magnets[rid] != sheet_copy(rid)), ['p-dover-l1'])
+    S.update(verified_path=vi['verified_path'], hook_lines=lines, magnet_texts=magnets, verifier=verifier)
 
 
 def render(attio, provider, email_vars, batch):
@@ -556,7 +597,8 @@ def render(attio, provider, email_vars, batch):
 def expected_email(rid: str) -> dict:
     """The §3.10 send_vars and §3.9 review_email for one verified person,
     built here from the fixtures and the sheet copy (not from the code under
-    test): frame, final hook line, magnet line, greeting name, short firm."""
+    test): the frame (hook and magnet as separate paragraphs), the final hook
+    and magnet texts, greeting name, short firm."""
     cfg, (h, m) = S['cfg'], S['pairs'][rid]
     hook, magnet, p = cfg.hook(h), cfg.magnet(m), person_of(rid)
     short = short_of(p['account_id'])
@@ -566,7 +608,7 @@ def expected_email(rid: str) -> dict:
         for k, v in fill.items():
             text = text.replace(k, v)
         return text
-    email_1 = f"Hi {p['first']},\n\n{S['hook_lines'][rid]} {filled(magnet.copy)}\n\nBest,\nLuka"
+    email_1 = frame_body(p['first'], S['hook_lines'][rid], filled(S['magnet_texts'][rid]))
     camp = W['campaigns'][p['level']]
     sv = {'_campaign': camp['name'], '_hook_id': h, '_magnet_id': m, '_config_version': cfg.version, '_batch': B,
           'subject_1': filled(hook.subject), 'email_1': email_1,
@@ -718,6 +760,10 @@ def check_6_dispatch() -> None:
         check(f'{rid}: lead_body: subject_1 raw, email_1..3 through html_field', fields, {
             'subject_1': subject, 'email_1': independent_html(body),
             'email_2': independent_html(sv['email_2']), 'email_3': independent_html(sv['email_3'])})
+        hook_line = EDIT_LINE if rid == EDITED else S['hook_lines'][rid]
+        expect(f'{rid}: the hook and the magnet arrive as two separate <p> paragraphs',
+               independent_html(hook_line) + independent_html(S['magnet_texts'][rid]) in fields['email_1'],
+               fields['email_1'])
         enr = enrollments.get(rid) or {}
         check(f'{rid}: the enrollment carries hook_id, magnet_id, config_version',
               (enr.get('hook_id'), enr.get('magnet_id'), enr.get('config_version'), enr.get('campaign_name'),
@@ -803,6 +849,23 @@ def check_8_require_fresh() -> None:
         expect('one changed copy cell -> config:stale', False, 'require_fresh returned a config')
     except oc.ConfigError as e:
         check('one changed copy cell -> config:stale', e.code, 'config:stale')
+    # The frame lives in code, never the sheet: an export of this unchanged
+    # sheet made before wave 4a (the one-paragraph frame) is stale too.
+    old_frame = 'Hi {{first_name}},\n\n{{hook}} {{magnet}}\n\nBest,\nLuka'
+    cfg = S['cfg']
+    old_version = 'oc-' + hashlib.sha256(oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks,
+                                                           old_frame).encode()).hexdigest()[:10]
+    old_path = os.path.join(S['tmp'], 'old-frame-outreach-copy.yaml')
+    with open(old_path, 'w', encoding='utf-8') as f:
+        f.write(oc.dumps(dataclasses.replace(cfg, email_1_frame=old_frame, version=old_version)))
+    check('the old-frame export loads (not tampered), same fingerprint',
+          (oc.load(old_path).email_1_frame, oc.load(old_path).fingerprint), (old_frame, cfg.fingerprint))
+    try:
+        oc.require_fresh(FakeSheet(S['raw']), old_path)
+        expect('an old-frame export of an unchanged sheet -> config:stale', False, 'require_fresh returned a config')
+    except oc.ConfigError as e:
+        check('an old-frame export of an unchanged sheet -> config:stale', (e.code, 'email_1_frame' in e.detail),
+              ('config:stale', True))
 
 
 def check_9_podcast() -> None:

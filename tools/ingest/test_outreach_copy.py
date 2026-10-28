@@ -9,9 +9,11 @@ read was itself produced by `dumps()` — nothing here is hand-written YAML.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 import sys
+from dataclasses import replace
 
 from . import outreach_copy as oc
 from .fixtures.outreach_copy import builder
@@ -175,6 +177,125 @@ def test_round_trip_tricky_text_and_determinism():
     back4 = oc.loads(oc.dumps(cfg4))
     check('normalised text round trips byte for byte', back4.hook('H97').how_to_write,
           cfg4.hook('H97').how_to_write)
+
+
+_NEW_FRAME = 'Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka'
+_OLD_FRAME = 'Hi {{first_name}},\n\n{{hook}} {{magnet}}\n\nBest,\nLuka'   # before wave 4a (2026-10-28)
+
+
+def test_email_1_frame_hook_and_magnet_are_separate_paragraphs():
+    """Wave 4a (Luka 2026-10-28): greeting, then the hook, then the magnet
+    copy as its OWN paragraph, then the sign-off. The exact constant is
+    pinned so a revert to the one-paragraph frame fails here."""
+    check('EMAIL_1_FRAME is the wave-4a frame', oc.EMAIL_1_FRAME, _NEW_FRAME)
+    check('one {{hook}} and one {{magnet}}', (oc.EMAIL_1_FRAME.count('{{hook}}'),
+                                               oc.EMAIL_1_FRAME.count('{{magnet}}')), (1, 1))
+    check_true('hook and magnet never share a paragraph', '{{hook}} {{magnet}}' not in oc.EMAIL_1_FRAME)
+
+    raw = builder.test_set_wave_4a().raw()
+    cfg, errors = build_errors(raw)
+    check('wave-4a fixture builds with 0 errors', [str(p) for p in errors], [])
+    if cfg is None:
+        return
+    check('build() stamps the frame on the config', cfg.email_1_frame, _NEW_FRAME)
+    back = oc.loads(oc.dumps(cfg))
+    check('the frame round-trips through the YAML', back.email_1_frame, _NEW_FRAME)
+
+    # Rendered with a multi-paragraph hook and magnet, every paragraph sits
+    # alone between blank lines.
+    body = oc.fill(back.email_1_frame, {'first_name': 'Mia', 'hook': back.hook('H90').example,
+                                        'magnet': back.magnet('92').copy})
+    check('email 1 renders hook, then magnet, as separate paragraphs', body,
+          'Hi Mia,\n\n' + builder.H90_EXAMPLE + '\n\n' + builder.MAGNET_92_COPY + '\n\nBest,\nLuka')
+    check('rendered paragraphs: greeting, 3 hook, 2 magnet, sign-off', len(body.split('\n\n')), 7)
+
+    # The frame is in the version: the same sheet under the old frame
+    # exports a different version.
+    old_version = 'oc-' + hashlib.sha256(
+        oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks, _OLD_FRAME).encode()).hexdigest()[:10]
+    check_true('the frame change moves the version for the same sheet', old_version != cfg.version)
+
+
+def test_multi_paragraph_cells_export_and_reload_byte_identical():
+    """Luka's H90 Example (3 paragraphs) and magnet 92 Copy (2 paragraphs),
+    raw from the sheet with a trailing space at each line end: the export
+    drops only line-end and outer whitespace, keeps every blank line, and
+    dumps -> loads -> dumps is byte-identical."""
+    raw = builder.test_set_wave_4a().raw()
+    cfg, errors = build_errors(raw)
+    check('wave-4a fixture: 0 errors', [str(p) for p in errors], [])
+    if cfg is None:
+        return
+    check('H90 example: 3 paragraphs, blank lines kept, line-end spaces gone',
+          cfg.hook('H90').example, builder.H90_EXAMPLE)
+    check('magnet 92 copy: 2 paragraphs, blank line kept', cfg.magnet('92').copy, builder.MAGNET_92_COPY)
+    check('H90 example has 2 paragraph breaks', cfg.hook('H90').example.count('\n\n'), 2)
+    check('magnet 92 copy has 1 paragraph break', cfg.magnet('92').copy.count('\n\n'), 1)
+    check('a 2-paragraph Live copy is not oc:copy_multiline', codes(errors) & {'oc:copy_multiline'}, set())
+    check_true('H90x92 is a live pair', 'H90x92' in {p.key for p in cfg.live_pairs()})
+    # Luka 2026-10-28: "h90 for only l4 and l3": every H90 pair is L4/L3.
+    check('H90 levels: L4 and L3 only', cfg.hook('H90').levels, ('L4', 'L3'))
+    check('every live H90 pair runs at L4/L3 only',
+          {p.key: p.levels for p in cfg.live_pairs() if p.hook_id == 'H90'},
+          {'H90x90': ('L4', 'L3'), 'H90x91': ('L4', 'L3'), 'H90x92': ('L4', 'L3')})
+
+    text = oc.dumps(cfg)
+    check_true('the YAML keeps the blank line inside the block (example)',
+               "      This is a cold email, so I'll be direct.\n\n      Most heads of leasing" in text)
+    check_true('the YAML keeps the blank line inside the block (copy)',
+               'booking the tour, it takes two minutes to hear.\n\n      Want me to send you the link?' in text)
+    back = oc.loads(text)
+    check('reload: H90 example byte for byte', back.hook('H90').example, builder.H90_EXAMPLE)
+    check('reload: magnet 92 copy byte for byte', back.magnet('92').copy, builder.MAGNET_92_COPY)
+    check('reload: magnet 92 reply context keeps its blank line', back.magnet('92').reply_context,
+          'On a yes, send the recording link: https://naironai.com/demo\n\n'
+          'Offer call times from the next working day on.')
+    check('reload: version', back.version, cfg.version)
+    check('dumps(loads(dumps(cfg))) is byte-identical', oc.dumps(back), text)
+
+    # Equal content, equal canon: the same sheet with the line-end spaces
+    # already gone, or with CRLF breaks, gives the same version AND the
+    # same fingerprint. A real content change moves both.
+    def with_cells(h90_example, m92_copy):
+        r = {k: [list(row) for row in v] for k, v in raw.items()}
+        for row in r['hooks']:
+            if row and str(row[0]).strip() == 'H90':
+                row[9] = h90_example
+        for row in r['magnets']:
+            if row and str(row[0]).strip() == '92':
+                row[4] = m92_copy
+        return r
+
+    for label, r in (('clean cells', with_cells(builder.H90_EXAMPLE, builder.MAGNET_92_COPY)),
+                     ('CRLF cells', with_cells(builder.H90_EXAMPLE_RAW.replace('\n', '\r\n'),
+                                               builder.MAGNET_92_COPY_RAW.replace('\n', '\r\n')))):
+        cfg_r, _ = build_errors(r)
+        check(f'{label}: same version', cfg_r.version, cfg.version)
+        check(f'{label}: same fingerprint', oc.fingerprint(r), oc.fingerprint(raw))
+        check(f'{label}: same YAML apart from exported_at', oc.dumps(replace_exported(cfg_r, cfg.exported_at)), text)
+
+    joined = with_cells(builder.H90_EXAMPLE.replace('\n\n', ' '), builder.MAGNET_92_COPY)
+    cfg_j, _ = build_errors(joined)
+    check_true('joining the paragraphs moves the version', cfg_j.version != cfg.version)
+    check_true('joining the paragraphs moves the fingerprint', oc.fingerprint(joined) != oc.fingerprint(raw))
+
+    # Two blank lines in a row are content too: kept, and round-tripped.
+    double = with_cells('One.\n\n\nTwo.', builder.MAGNET_92_COPY)
+    cfg_d, _ = build_errors(double)
+    check('two blank lines in a row are kept', cfg_d.hook('H90').example, 'One.\n\n\nTwo.')
+    check('two blank lines in a row round-trip', oc.loads(oc.dumps(cfg_d)).hook('H90').example, 'One.\n\n\nTwo.')
+
+    try:
+        import yaml
+    except ImportError:
+        return
+    parsed = yaml.safe_load(text)
+    h90 = next(h for h in parsed['hooks'] if h['id'] == 'H90')
+    check('PyYAML reads the same 3-paragraph example', h90['example'], builder.H90_EXAMPLE)
+
+
+def replace_exported(cfg, exported_at):
+    return replace(cfg, exported_at=exported_at)
 
 
 def test_round_trip_pyyaml_cross_check_if_available():
@@ -696,8 +817,24 @@ def test_remaining_validation_codes_fire():
     b_copy2.magnet('sales', '90', 'X', status='Live', copy='line one\nline two', email_2=_EMAIL2, email_3=_EMAIL3,
                    reply_context='rc', levels='L4')
     _, probs = oc.build(b_copy2.raw(), oc.now_iso())
-    check('copy_multiline errors on a Live magnet whose copy has a newline',
+    check('copy_multiline errors on a Live magnet with a line break inside a paragraph',
           sev_for(probs, 'oc:copy_multiline'), {'error'})
+
+    # Wave 4a: paragraphs split by a blank line are fine (the magnet is its
+    # own paragraph block in EMAIL_1_FRAME); only a lone break inside a
+    # paragraph is flagged, and only as a warning on an Idea row.
+    b_copy3 = builder.SheetBuilder()
+    b_copy3.magnet('sales', '90', 'X', status='Live', copy='Paragraph one.\n\nParagraph two?', email_2=_EMAIL2,
+                   email_3=_EMAIL3, reply_context='rc', levels='L4')
+    _, probs = oc.build(b_copy3.raw(), oc.now_iso())
+    check('copy_multiline never fires on 2 paragraphs split by a blank line',
+          sev_for(probs, 'oc:copy_multiline'), set())
+    b_copy4 = builder.SheetBuilder()
+    b_copy4.magnet('sales', '90', 'X', status='Idea', copy='Paragraph one.\n\nline two\nline three',
+                   email_2=_EMAIL2, email_3=_EMAIL3, reply_context='rc', levels='L4')
+    _, probs = oc.build(b_copy4.raw(), oc.now_iso())
+    check('copy_multiline warns on an Idea magnet with a break inside its 2nd paragraph',
+          sev_for(probs, 'oc:copy_multiline'), {'warning'})
 
     # email_missing
     b_email = builder.SheetBuilder()
@@ -972,6 +1109,46 @@ def test_require_fresh_equal_stale_and_sheet_unreadable(tmp_path_factory=None):
             check('require_fresh: sheet_unreadable code', e.code, 'config:sheet_unreadable')
 
 
+def test_old_frame_export_loads_but_is_stale():
+    """The frame is in the version canon, never in the sheet fingerprint.
+    An export written under the old one-paragraph frame still loads (its
+    version is recomputed from its OWN frame: never config:tampered), but
+    it is no longer what an export writes today, so `stale_reason` names
+    the frame and `require_fresh` refuses it with config:stale even though
+    the sheet fingerprint is equal."""
+    import os
+    import tempfile
+
+    raw = builder.test_set_stage_1_2().raw()
+    cfg, _ = build_errors(raw)
+    fp = oc.fingerprint(raw)
+    check('a fresh export has no stale reason', oc.stale_reason(cfg, fp), None)
+
+    old_version = 'oc-' + hashlib.sha256(
+        oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks, _OLD_FRAME).encode()).hexdigest()[:10]
+    old_text = oc.dumps(replace(cfg, email_1_frame=_OLD_FRAME, version=old_version, warnings=cfg.warnings))
+    old = oc.loads(old_text)
+    check('an old-frame export still loads with its own frame', old.email_1_frame, _OLD_FRAME)
+    check('an old-frame export keeps its own version', old.version, old_version)
+    check('old and new exports of the same sheet share the fingerprint', old.fingerprint, cfg.fingerprint)
+    reason = oc.stale_reason(old, fp)
+    check_true(f'stale_reason names the frame ({reason!r})', bool(reason) and 'email_1_frame' in reason)
+    check_true('a sheet edit is still reported first, as a fingerprint',
+               'fingerprint' in (oc.stale_reason(old, 'sha256:other') or ''))
+
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, 'outreach-copy.yaml')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(old_text)
+        client = _FakeClient({a1: raw[name] for name, a1 in oc.RANGES.items()})
+        try:
+            oc.require_fresh(client, path)
+            FAILURES.append('require_fresh on an old-frame export: expected config:stale')
+        except oc.ConfigError as e:
+            check('require_fresh: old frame is config:stale', e.code, 'config:stale')
+            check_true('the stale detail names the frame', 'email_1_frame' in e.detail)
+
+
 # -------------------------------------------------------- 12. module hygiene
 
 def test_module_is_stdlib_and_lambda_safe():
@@ -1027,6 +1204,8 @@ FAILURE_TESTS = (
     test_second_sales_section_row_exports_as_sales,
     test_stage_3_swap_keeps_2_and_2_live_with_full_coverage,
     test_round_trip_tricky_text_and_determinism,
+    test_email_1_frame_hook_and_magnet_are_separate_paragraphs,
+    test_multi_paragraph_cells_export_and_reload_byte_identical,
     test_round_trip_pyyaml_cross_check_if_available,
     test_config_error_codes,
     test_version_ignores_exported_at_changes_on_content,
@@ -1043,6 +1222,7 @@ FAILURE_TESTS = (
     test_levels_bad_on_unknown_token_not_silently_dropped,
     test_live_pairs_order_and_coverage_gap,
     test_require_fresh_equal_stale_and_sheet_unreadable,
+    test_old_frame_export_loads_but_is_stale,
     test_module_is_stdlib_and_lambda_safe,
     test_parse_and_validate_criteria,
 )

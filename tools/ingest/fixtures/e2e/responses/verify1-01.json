@@ -2,13 +2,92 @@
  "stage": "verify1",
  "prompt_n": 1,
  "people": [
-  {"record_id": "p-atrium-l4", "verdict": "pass", "reasons": ["clear who is writing and why by the end of the line", "reads as one email with the offer"], "hook_line": ""},
-  {"record_id": "p-atrium-l3", "verdict": "fix", "reasons": ["the question mark made a second ask", "now says who I am before the offer"], "hook_line": "1420 Maple Ave has been up for 36 days now, and I run a company that answers leasing calls after hours."},
-  {"record_id": "p-harbor-l4", "verdict": "pass", "reasons": ["the listing is named once and the days come from the facts"], "hook_line": ""},
-  {"record_id": "p-harbor-l3", "verdict": "pass", "reasons": ["direct and short"], "hook_line": ""},
-  {"record_id": "p-bluehill-l2", "verdict": "fix", "reasons": ["took out the jargon"], "hook_line": "I run a small A.I. company that picks up leasing calls for teams like Blue Hill."},
-  {"record_id": "p-bluehill-l1", "verdict": "pass", "reasons": ["plain and honest", "reads as one email with the offer"], "hook_line": ""},
-  {"record_id": "p-dover-l2", "verdict": "pass", "reasons": ["plain"], "hook_line": ""},
-  {"record_id": "p-dover-l1", "verdict": "pass", "reasons": ["says who I am", "no ask before the offer"], "hook_line": ""}
+  {
+   "record_id": "p-atrium-l4",
+   "verdict": "pass",
+   "reasons": [
+    "clear who is writing and why by the end of the hook",
+    "Luka's words, nothing changed"
+   ],
+   "hook_text": "",
+   "magnet_text": "",
+   "changes": []
+  },
+  {
+   "record_id": "p-atrium-l3",
+   "verdict": "fix",
+   "reasons": [
+    "rejected \"36 days.\" -> \"36 days, is anyone picking up its calls after hours?\": a second ask before the offer, not a logic fix",
+    "kept the true facts change, the listing is hers"
+   ],
+   "hook_text": "Your listing on 1420 Maple Ave has been up 36 days.",
+   "magnet_text": "I can check Atrium’s after-hours line and send you a short write-up within 5 days. Just say yes and I will send it over.",
+   "changes": [
+    {
+     "from": "Oak St",
+     "to": "1420 Maple Ave",
+     "reason": "facts",
+     "why": "the listing in her facts, not the sample one"
+    }
+   ]
+  },
+  {
+   "record_id": "p-harbor-l4",
+   "verdict": "pass",
+   "reasons": [
+    "the listing and the days come from his facts"
+   ],
+   "hook_text": "",
+   "magnet_text": "",
+   "changes": []
+  },
+  {
+   "record_id": "p-bluehill-l2",
+   "verdict": "fix",
+   "reasons": [
+    "took out the jargon"
+   ],
+   "hook_text": "This is a cold email from a small A.I. company of 12 people, so I will be direct.",
+   "magnet_text": "I can send you a short walkthrough of how it works. Just say yes and I will send the link.",
+   "changes": [
+    {
+     "from": "cold email,",
+     "to": "cold email from a small A.I. company of 12 people,",
+     "reason": "logic",
+     "why": "says who is writing"
+    }
+   ]
+  },
+  {
+   "record_id": "p-bluehill-l1",
+   "verdict": "pass",
+   "reasons": [
+    "plain and honest",
+    "Luka's words, nothing changed"
+   ],
+   "hook_text": "",
+   "magnet_text": "",
+   "changes": []
+  },
+  {
+   "record_id": "p-dover-l2",
+   "verdict": "pass",
+   "reasons": [
+    "plain"
+   ],
+   "hook_text": "",
+   "magnet_text": "",
+   "changes": []
+  },
+  {
+   "record_id": "p-dover-l1",
+   "verdict": "pass",
+   "reasons": [
+    "the logic change is true: \"it\" pointed at nothing before"
+   ],
+   "hook_text": "",
+   "magnet_text": "",
+   "changes": []
+  }
  ]
 }
