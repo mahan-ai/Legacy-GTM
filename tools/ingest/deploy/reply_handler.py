@@ -25,6 +25,8 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
     {"kind": "health"}                         from `reply_agent health` (read-only)
     {"kind": "edits", "days": int}             from `reply_agent edits` (Luka's saved draft edits, read-only)
+    {"kind": "kill", "lead", "not_real", "apply"}  from `reply_agent kill` (2026-10-27)
+    {"kind": "jev_corrections"}                from `reply_agent jev-corrections` (read-only)
     {"kind": "refresh_digest"}                 re-check today's digest message (also runs on every resolving click)
     {"kind": "outreach_copy"}                  read-only: the exported Outreach Copy this Lambda loads
                                                 (lead magnets, 2026-10-26)
@@ -260,6 +262,13 @@ def _handle(event: dict, context) -> dict:
     if kind == "edits":
         # `reply_agent edits`: every Slack Edit Luka saved (2026-10-13), for review in bulk.
         return {"ok": True, "edits": agent.list_edits(days=int(event.get("days") or 30))}
+    if kind == "kill":
+        # `reply_agent kill --lead [--not-real] [--apply]` (2026-10-27): the Kill button by hand.
+        return agent.kill_thread(None, "luka (cli)", email=str(event.get("lead") or ""),
+                                 not_real=bool(event.get("not_real")), apply=bool(event.get("apply")))
+    if kind == "jev_corrections":
+        # `reply_agent jev-corrections`: every Not a real reply (read-only).
+        return {"ok": True, "corrections": agent.jev_corrections()}
     if kind == "rewrite_card":
         # `referrals rewrite-card --y EMAIL [--title T] [--apply]`: a pending card's email
         # written again under today's rules (problem first, 2026-10-12), updated in place.
