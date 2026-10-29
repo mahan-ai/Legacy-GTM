@@ -1,0 +1,107 @@
+{
+ "at": "2026-10-29T12:36:04Z",
+ "plan_today": "2026-10-29",
+ "linkedin": false,
+ "outreach_copy": {
+  "coverage": {
+   "L1": {
+    "always": [],
+    "with_facts": []
+   },
+   "L2": {
+    "always": [],
+    "with_facts": []
+   },
+   "L3": {
+    "always": [
+     "H90x92",
+     "H90x93"
+    ],
+    "with_facts": [
+     "H92x92"
+    ]
+   },
+   "L4": {
+    "always": [
+     "H90x92",
+     "H90x93"
+    ],
+    "with_facts": [
+     "H92x92"
+    ]
+   }
+  },
+  "error_code": null,
+  "exported_at": "2026-10-29T12:14:43Z",
+  "fingerprint": "sha256:b5927659b1e2259f08f114a26c80f898189e08322d7487599236e6b35863488b",
+  "live_hooks": [
+   {
+    "id": "H90",
+    "signal": "none"
+   },
+   {
+    "id": "H92",
+    "signal": "hiring"
+   }
+  ],
+  "live_pairs": [
+   "H90x92",
+   "H90x93",
+   "H92x92"
+  ],
+  "status": "fresh",
+  "version": "oc-41109fc5f0"
+ },
+ "demand": {
+  "plan_today": "2026-10-29",
+  "tab": "Oct 2026",
+  "no_day_column": false,
+  "missing": [],
+  "planned": {
+   "Email": {
+    "Podcast": 75,
+    "Mentorship": 67,
+    "Sales": 226,
+    "Content": 50
+   },
+   "LinkedIn": {
+    "Podcast LinkedIn": 6,
+    "Mentorship LinkedIn": 6,
+    "Sales LinkedIn": 6
+   }
+  }
+ },
+ "vendor_health": {
+  "as_of": "2026-10-29 12:36 UTC",
+  "flags": [
+   "InboxKit: balance 1 credits is under the 429 floor (auto top-up off)",
+   "Prospeo: renewal 2026-11-08 in 10 days (STARTER plan renews)"
+  ],
+  "table": [
+   "```",
+   "                                       \u2014 last 24h \u2014                  |              \u2014 last 7 days \u2014              ",
+   "Vendor                    calls  finds  refus errors       $  |  calls  finds  refus errors       $  balance",
+   "Findymail                     0      0      0      0    0.00  |    520    209      0      0    3.47  8,474 credits",
+   "Prospeo                       0      0      0      0    0.00  |    314     11      0      0    0.18  1,664 credits (STARTER)",
+   "Anymailfinder                 0      0      0      0    0.00  |    307     15      0      0    0.30  19,613 credits",
+   "Icypeas                       0      0      0      0    0.00  |      0      0      0      0    0.00  no free balance read wired",
+   "Enrow                         0      0      0      0    0.00  |      0      0      0      0    0.00  900 credits",
+   "vulnv (Apify verifier)        0      0      0      0    0.00  |    320    308      0      0    3.21  \u2013",
+   "Apify (LinkedIn pulls)        0      0      0      0    0.00  |    131    732      0      0    5.63  $88.52",
+   "Exa                           0      \u2013      0      0    0.00  |    171      \u2013      0      0    1.41  no balance API",
+   "OpenRouter                    \u2013      \u2013      0      0    0.00  |      \u2013      \u2013      0      0    0.07  $11.08",
+   "InboxKit (mailboxes)                                          |                                      1 credits, auto top-up off",
+   "```"
+  ],
+  "notes": []
+ },
+ "spend_guard": {
+  "ok": true,
+  "apify_left_usd": 88.52,
+  "findymail_has_capacity": true,
+  "refuse": [],
+  "warn": []
+ },
+ "bad": [],
+ "ready": true
+}
