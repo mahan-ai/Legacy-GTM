@@ -553,6 +553,13 @@ def section_texts(blocks: list) -> list[str]:
     return [str((b.get("text") or {}).get("text") or "") for b in blocks or [] if b.get("type") == "section"]
 
 
+def field_texts(blocks: list) -> list[str]:
+    """Every field's text in every fields-grid section block (Person,
+    Company, Hook, Magnet, ...), flattened in order."""
+    return [str(f.get("text") or "") for b in blocks or [] if b.get("type") == "section" and b.get("fields")
+            for f in b["fields"]]
+
+
 def dated_link(day: str) -> str:
     return f"{SALES_LINK}?month={day[:7]}&date={day}"
 
@@ -609,9 +616,10 @@ def test_1_clean_yes() -> None:
           and f"draft due {DRAFT_DUE} · deliver by {DELIVER_BY}" in str(t.agent._row.get("notes")))
     check("no magnet emoji line anywhere in Slack", "\U0001F9F2" not in json.dumps(posts(t)))
     tops = top_level(t)
-    check("one parent card, with the Hook and Magnet sections (sheet names)",
-          len(tops) == 1 and "Hook: H90 · TEST · Direct" in section_texts(tops[0]["blocks"])
-          and "Magnet: 90 · TEST · Walkthrough link" in section_texts(tops[0]["blocks"]))
+    check("one parent card, with Hook and Magnet fields in the fields grid (sheet names)",
+          len(tops) == 1 and "*Hook*\nH90 · TEST · Direct" in field_texts(tops[0]["blocks"])
+          and "*Magnet*\n90 · TEST · Walkthrough link" in field_texts(tops[0]["blocks"])
+          and not any(s.startswith(("Hook:", "Magnet:")) for s in section_texts(tops[0]["blocks"])))
     yes = logged(t, "magnet_yes")
     check("logged magnet_yes (registered) and magnet_list (dev: skipped, no Attio)",
           yes and yes[-1].get("registered") is True
@@ -649,9 +657,9 @@ def test_4_unreadable_config() -> None:
     check("draft only, with the note", r.get("decision") == "draft" and send_bodies(t) == []
           and ra.MAGNET_CONFIG_NOTE in (r.get("gate") or []))
     check("magnet_config_failed logged", bool(logged(t, "magnet_config_failed")))
-    check("parent card: 'Hook: H90' and 'Magnet: 90', no failure",
-          tops and "Hook: H90" in section_texts(tops[0]["blocks"])
-          and "Magnet: 90" in section_texts(tops[0]["blocks"]))
+    check("parent card: '*Hook* H90' and '*Magnet* 90' fields, no failure",
+          tops and any(f.startswith("*Hook*") and "H90" in f for f in field_texts(tops[0]["blocks"]))
+          and any(f.startswith("*Magnet*") and "90" in f for f in field_texts(tops[0]["blocks"])))
     t2 = make()
     t2.store.texts[COPY_KEY] = "not: [valid"
     r2 = run(t2, L4, MAGNET_CID, old_out("Thanks Quinn, on it."))
@@ -680,6 +688,7 @@ def test_5_no_ref() -> None:
           r.get("decision") == "draft" and ra.MAGNET_OFF_NOTE in (r.get("gate") or [])
           and "LEAD MAGNET CAMPAIGN" not in prompt(t) and tops
           and not any(s.startswith(("Hook:", "Magnet:")) for s in section_texts(tops[0]["blocks"]))
+          and not any(f.startswith(("*Hook*", "*Magnet*")) for f in field_texts(tops[0]["blocks"]))
           and not state(t, L4).get("magnet"))
 
 
@@ -1098,19 +1107,25 @@ def _raw(values: dict) -> dict:
 
 
 def test_f16_16_card() -> None:
-    print("F16.16 · the parent card's Hook and Magnet sections (sheet names); old cards byte-identical")
+    print("F16.16 · the parent card's Hook and Magnet fields (sheet names), in the fields grid; old cards "
+          "byte-identical")
     lead = {"email": "pat@slowlisting.com", "name": "Pat Testcase", "target_level": "L4",
             "enrollment": {"hook_id": "H1", "magnet_id": "24", "config_version": "oc-test000001"}}
     t = make(crm=fixture_lead_crm(lead))
     run(t, "pat@slowlisting.com", MAGNET_CID, mout(text="Thanks Pat, on it."))
     blocks = top_level(t)[0]["blocks"]
-    secs = section_texts(blocks)
-    check("H1 x 24: 'Hook: H1 · Slow listing' and 'Magnet: 24 · Get your listings leased quicker'",
-          "Hook: H1 · Slow listing" in secs and "Magnet: 24 · Get your listings leased quicker" in secs)
+    fields = field_texts(blocks)
+    check("H1 x 24: '*Hook* H1 · Slow listing' and '*Magnet* 24 · Get your listings leased quicker' fields",
+          "*Hook*\nH1 · Slow listing" in fields and "*Magnet*\n24 · Get your listings leased quicker" in fields)
     grid = next((i for i, b in enumerate(blocks) if b.get("type") == "section" and b.get("fields")), None)
-    check("the two sections sit right under the fields grid",
-          grid is not None and section_texts(blocks[grid + 1:grid + 3]) == [
-              "Hook: H1 · Slow listing", "Magnet: 24 · Get your listings leased quicker"])
+    check("Hook and Magnet are the last two fields of that one grid block; no separate 'Hook:'/'Magnet:' "
+          "sections remain",
+          grid is not None and blocks[grid]["fields"][-2:] == [
+              {"type": "mrkdwn", "text": "*Hook*\nH1 · Slow listing"},
+              {"type": "mrkdwn", "text": "*Magnet*\n24 · Get your listings leased quicker"}]
+          and not any(b.get("type") == "section" and not b.get("fields")
+                      and str((b.get("text") or {}).get("text") or "").startswith(("Hook:", "Magnet:"))
+                      for b in blocks))
     sv = {"_campaign": CAMPAIGNS[MAGNET_CID], "_hook_id": "H91", "_magnet_id": "90",
           "_config_version": "oc-test000001", "_batch": "e2e-ra", "subject_1": "leasing calls",
           "email_1": "Hi Quinn,\n\n" + "A long approved email line. " * 85 + "\n\nBest,\nLuka",
@@ -1325,6 +1340,9 @@ def test_f19_5_no_new_posts() -> None:
           len(lines) == len(mine) and lines[0].startswith(f"{st['thread_ts']} · - · parent · ")
           and any(" · draft · " in x and x.rsplit(" · ", 1)[1] != "-" and "Send" in x.rsplit(" · ", 1)[1]
                   for x in lines))
+    check("thread reader: the parent line still carries the Hook/Magnet pair now that they live in the fields "
+          "grid, not a section of their own (`_block_texts` pulls them back out)",
+          "*Hook* H90 · TEST · Direct" in lines[0] and "*Magnet* 90 · TEST · Walkthrough link" in lines[0])
     check("thread reader: a lead with no thread gives None", ra.thread_lines(t.agent, "nobody@x.com") is None)
     t.agent.slack.history = lambda channel, oldest: list(tops) + [
         {"ts": "1760000099.000001", "text": "digest", "blocks": [ra._section("Morning digest")]}]

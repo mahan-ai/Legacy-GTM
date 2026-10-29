@@ -991,11 +991,18 @@ def parent_blocks(ev: dict, lead: dict | None, reply_text: str, magnet_pair: dic
     fast-reply status footer is appended by `_with_status`. `reply_text` is
     their words only (`their_words`).
 
-    `magnet_pair` (Luka, 2026-10-26: "visible at a glance what is working"):
-    the hook and magnet the lead got, `{hook_id, hook_name, magnet_id,
-    magnet_name}` from the thread's `magnet_ref` and the exported config.
-    Two sections right under the fields grid: `Hook: <id> · <name>` and
-    `Magnet: <id> · <name>` (a name the config can't give: the id alone).
+    `magnet_pair` (Luka, 2026-10-26: "visible at a glance what is working";
+    Luka 2026-10-29: "the hook and magnet need to be in columns like the
+    person, company, campaign etc are"): the hook and magnet the lead got,
+    `{hook_id, hook_name, magnet_id, magnet_name}` from the thread's
+    `magnet_ref` and the exported config. Two more FIELDS in the same
+    fields-grid section as *Person*, *Company*, *Campaign*,
+    *Received (US Eastern)* and *Jev*, formatted exactly like the others:
+    `*Hook*\\n<id> · <name>` and `*Magnet*\\n<id> · <name>` (a name the
+    config can't give: the id alone), mrkdwn-escaped the same way. If
+    adding them would push the grid past Slack's 10-field cap (never
+    happens today: the grid holds at most 5 fields, 7 with the pair), falls
+    back to the old layout, two separate sections right under the grid.
     None (no ids, MAGNET_REPLY=off): the card exactly as before."""
     person, enrollment = _attio_shaped(ev, lead)
     company = ev.get("company_name") or ((lead or {}).get("company") or {}).get("name")
@@ -1008,13 +1015,25 @@ def parent_blocks(ev: dict, lead: dict | None, reply_text: str, magnet_pair: dic
         blocks[0] = {**blocks[0], "text": {**blocks[0]["text"], "text": parent_title(ev)}}
     pair = magnet_pair or {}
     if pair.get("hook_id") and pair.get("magnet_id"):
-        lines = []
-        for label, key in (("Hook", "hook"), ("Magnet", "magnet")):
+        def shown_value(key: str) -> str:
             ident, shown = str(pair[f"{key}_id"]), str(pair.get(f"{key}_name") or "").strip()
-            lines.append(_section(events_mod._mrkdwn(f"{label}: {ident}" + (f" · {shown}" if shown else ""))))
-        at = next((i + 1 for i, b in enumerate(blocks) if b.get("type") == "section" and b.get("fields")),
-                  min(1, len(blocks)))
-        blocks = blocks[:at] + lines + blocks[at:]
+            return ident + (f" · {shown}" if shown else "")
+        grid_idx = next((i for i, b in enumerate(blocks) if b.get("type") == "section" and b.get("fields")),
+                        None)
+        new_fields = [{"type": "mrkdwn", "text": f"*{label}*\n" + events_mod._mrkdwn(shown_value(key))}
+                      for label, key in (("Hook", "hook"), ("Magnet", "magnet"))]
+        grid = blocks[grid_idx] if grid_idx is not None else None
+        if grid is not None and len(grid["fields"]) + len(new_fields) <= 10:
+            blocks = list(blocks)
+            blocks[grid_idx] = {**grid, "fields": [*grid["fields"], *new_fields]}
+        else:
+            # Slack's 10-field cap on one section block (or no grid found at
+            # all): fall back to the old separate "Hook: ..." / "Magnet: ..."
+            # sections right under the grid.
+            lines = [_section(events_mod._mrkdwn(f"{label}: {shown_value(key)}"))
+                     for label, key in (("Hook", "hook"), ("Magnet", "magnet"))]
+            at = (grid_idx + 1) if grid_idx is not None else min(1, len(blocks))
+            blocks = blocks[:at] + lines + blocks[at:]
     return blocks
 
 
@@ -2816,7 +2835,8 @@ class MemoryStore(ConditionalStore):
 # - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt never
 #   asks the model to lead into it, and a last sentence that only announces
 #   the times is dropped from the model's lines;
-# - the parent card names the pair (Hook and Magnet sections, `parent_blocks`).
+# - the parent card names the pair (Hook and Magnet fields in the fields
+#   grid, `parent_blocks`, 2026-10-29).
 #
 # No new Slack message of any kind (Luka, 2026-10-26). MAGNET_REPLY=off turns
 # all of this off; a magnet campaign is then draft only. The new modules
@@ -16688,7 +16708,10 @@ def cmd_chase(args) -> int:
 
 def _block_texts(message: dict) -> list[str]:
     """A Slack message's visible text, block by block: headers, sections and
-    context lines (never a fields grid); the fallback text when it has none."""
+    context lines (never a fields grid, except the parent's *Hook* /
+    *Magnet* fields: since 2026-10-29 they live in the fields grid, not a
+    separate section, so they are pulled out here too, or `thread_line`
+    would lose them); the fallback text when it has none."""
     out = []
     for b in message.get("blocks") or []:
         if not isinstance(b, dict):
@@ -16697,6 +16720,9 @@ def _block_texts(message: dict) -> list[str]:
             out.append(str(b["text"].get("text") or ""))
         elif b.get("type") == "context":
             out += [str(e.get("text") or "") for e in b.get("elements") or [] if isinstance(e, dict)]
+        elif b.get("type") == "section" and b.get("fields"):
+            out += [str(f.get("text") or "") for f in b["fields"] if isinstance(f, dict)
+                    and str(f.get("text") or "").startswith(("*Hook*", "*Magnet*"))]
     return [t for t in out if t.strip()] or [str(message.get("text") or "")]
 
 
