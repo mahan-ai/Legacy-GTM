@@ -125,15 +125,22 @@ def dev_threads():
 
 
 def same_snapshot(old: dict, new: dict) -> bool:
-    """True when `old` (already on disk) and `new` (just built) are the same
-    review set re-extracted -- only a timestamp moved, nothing Luka would
-    need to see again. `built_at` is the one field every re-run changes on
-    its own; everything else (records, campaigns, review, others) must
-    match byte for byte."""
-    ignore = {'built_at'}
-    a = {k: v for k, v in old.items() if k not in ignore}
-    b = {k: v for k, v in new.items() if k not in ignore}
-    return a == b
+    """True when `old` (already on disk) and `new` (just built) would pass
+    the live --compare gate as identical -- the two things that gate itself
+    checks: the set hash (record id, campaign id, address and fingerprint of
+    every lead) and, per campaign, its own copy_hash (not covered by the set
+    hash, which is why this function exists at all). Nothing else is
+    compared: a rebuild moves plenty of lifecycle fields on its own --
+    campaigns.<id>.status, and per record hold / would_push / hook_status /
+    sender_pool / schedule / problems / report_outcome -- none of which
+    `send_records.py --compare` treats as a change, so comparing them here
+    would refuse an ordinary re-extract and misname the cause."""
+    if old.get('set_hash') != new.get('set_hash'):
+        return False
+    oc, nc = old.get('campaigns') or {}, new.get('campaigns') or {}
+    if oc.keys() != nc.keys():
+        return False
+    return all(oc[c].get('copy_hash') == nc[c].get('copy_hash') for c in oc)
 
 
 def write_snapshot(batch: str, built: dict, snap_dir: str | None = None) -> tuple[str, str]:

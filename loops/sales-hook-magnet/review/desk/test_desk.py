@@ -20,10 +20,18 @@ that file is present.
    campaign's own copy_hash change each exit 1 and name the lead/campaign;
    a hand-edited (tampered) snapshot file exit 1; a file for another batch
    exit 2; an AttioError/SmartleadError raised while building exit 2, one
-   line, no traceback.
+   line, no traceback. The fingerprint-only fallback (a moved UNPARSED
+   review_email with no PUSHED field literally different) is isolated on
+   its own, and so is the real missing-campaign path (campaign() -> None,
+   e.g. no SMARTLEAD_API_KEY): build() raises CannotRun instead of letting
+   compare() crash with a KeyError.
 5. extract.text_of keeps paragraph breaks (HTML and plain text).
 6. extract.write_snapshot never overwrites an existing snapshot with
-   different content under the same set hash.
+   different content under the same set hash, and is a no-op across the
+   lifecycle fields a rebuild moves on its own (status, hold, would_push,
+   hook_status, ...) that --compare itself does not treat as a change.
+7. extract.main()'s exit code follows write_snapshot's status (2 if any
+   batch's snapshot write was refused, 0 otherwise).
 """
 from __future__ import annotations
 
@@ -273,6 +281,31 @@ def main() -> int:
         check('compare names the campaign whose own step copy changed',
               'campaign copy changed' in txt and cname in txt)
 
+        # the fingerprint-only fallback, isolated: an UNPARSED review_email
+        # (parse failed, cv is None) where the raw text moved but none of
+        # the 4 literal record fields did -- subject/email_1 are None either
+        # way, email_2/3 come from send_vars and are untouched. Only
+        # srm.fingerprint's 'UNPARSED' branch sees the move. If `if
+        # a['fingerprint'] != b['fingerprint'] and not what: what = ['text']`
+        # were ever switched off, this is the one case with nothing else to
+        # catch it.
+        base = {'record_id': 'u1', 'name': 'Static Lead', 'firm': 'Acme', 'level': 'L3',
+                'campaign_id': 'c-unparsed', 'campaign_name': 'sales/x/y', 'email': 'static@acme.co',
+                'subject': None, 'email_1': None, 'email_2': 'e2 text', 'email_3': 'e3 text'}
+        sv_fixed = {'email_2': 'e2 text', 'email_3': 'e3 text'}
+        unparsed_old = {**base, 'fingerprint': srm.fingerprint(None, 'Subject: x\n\nOld body', sv_fixed)}
+        unparsed_new = {**base, 'fingerprint': srm.fingerprint(None, 'Subject: x\n\nNew body', sv_fixed)}
+        check('setup: the UNPARSED fingerprint moves while subject/email_1/2/3 do not',
+              unparsed_old['fingerprint'] != unparsed_new['fingerprint'] and
+              unparsed_old['subject'] == unparsed_new['subject'] is None and
+              all(unparsed_old[k] == unparsed_new[k] for k in ('email_1', 'email_2', 'email_3')))
+        old_u = {'records': [unparsed_old], 'campaigns': {}, 'set_hash': srm.set_hash([unparsed_old])}
+        new_u = {'records': [unparsed_new], 'campaigns': {}, 'set_hash_short': srm.set_hash([unparsed_new])[:12]}
+        code_u, lines_u = srm.compare(old_u, new_u)
+        check('compare: an UNPARSED review_email move with no PUSHED field literally changed is still caught (fallback)',
+              code_u == 1 and any(f"changed: {unparsed_new['name']} ({unparsed_new['firm']}, {unparsed_new['level']}): text" in l
+                                   for l in lines_u))
+
         tampered = copy.deepcopy(snap)
         tampered['set_hash'] = 'f' * 64     # hand-edited: no longer matches its own records
         tpath = os.path.join(tmp, f'{B}-tampered.json')
@@ -308,6 +341,62 @@ def main() -> int:
             check(f'{name}: one-line cause on stderr naming it', not crashed and
                   e.getvalue().strip().count('\n') == 0 and str(err) in e.getvalue())
 
+        # the real missing-campaign path, through the real build() (not
+        # stubbed): a provider whose campaign() returns None for every id,
+        # exactly what SmartleadProvider.campaign() does with no
+        # SMARTLEAD_API_KEY (tools/ingest/smartlead.py) or on a 404. Before
+        # this fix, `info` had no 'name'/'copy_hash', build() built records
+        # anyway, and compare() crashed later indexing ['name'] -- a bare
+        # KeyError traceback, exit 1, misdiagnosing "could not even look"
+        # as "the reviewed set moved".
+        import tools.ingest.sales_send as _ss_mod
+
+        class _NoKeyProvider:
+            def campaign(self, cid):
+                return None            # real SmartleadProvider.campaign() with no api_key
+
+        class _EmptyAttio:
+            def by_ids(self, obj_type, ids):
+                return {}
+
+        def _fake_review_report(b):
+            rep = {'report': {'review': {
+                'renders': [{'record_id': 'u1', 'campaign_name': 'sales/Fake/magnet',
+                             'campaign_id': '999999', 'outcome': 'ok'}],
+                'by_reason': {}, 'picks': 1, 'rendered': 1, 'written': 1}},
+                'started': '2026-10-29T00:00Z'}
+            return 'fake/review-report.json', rep, None
+
+        _orig_rr, _orig_im, _orig_ri = _ss_mod.review_report, _ss_mod.is_magnet_campaign, _ss_mod.rendered_ids
+        _ss_mod.review_report = _fake_review_report
+        _ss_mod.is_magnet_campaign = lambda name: True
+        _ss_mod.rendered_ids = lambda rep: set()
+        try:
+            try:
+                srm.build('fake-batch', provider=_NoKeyProvider(), attio=_EmptyAttio())
+                missing_err = None
+            except Exception as e:
+                missing_err = e
+        finally:
+            _ss_mod.review_report, _ss_mod.is_magnet_campaign, _ss_mod.rendered_ids = _orig_rr, _orig_im, _orig_ri
+        check('build(): a campaign missing from the provider (e.g. no SMARTLEAD_API_KEY) raises CannotRun, not KeyError',
+              isinstance(missing_err, srm.CannotRun) and '999999' in str(missing_err))
+
+        # ... and main() turns that CannotRun into the documented exit 2, one line, no traceback
+        def _missing_build(b, **k):
+            raise srm.CannotRun(f'{b}: campaign 999999 not found in Smartlead (deleted, wrong id, or SMARTLEAD_API_KEY not set)')
+        srm.build = _missing_build
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as o, contextlib.redirect_stderr(io.StringIO()) as e:
+                c = srm.main([B])
+            crashed = False
+        except Exception:
+            c, crashed = None, True
+        finally:
+            srm.build = real_build
+        check('main(): the missing-campaign CannotRun is caught, exit 2, never a traceback/exit 1',
+              not crashed and c == 2 and e.getvalue().strip().count('\n') == 0 and 'CANNOT RUN' in e.getvalue())
+
         # 5. dev-thread text keeps paragraph breaks
         h = '<html><head><style>p{}</style></head><body><p>Hi John,</p>\n<p>Line one\n continues.</p><p>Best,<br>Luka</p><blockquote>old</blockquote>'
         check('text_of: HTML paragraphs kept, source newlines ignored', extract.text_of(h) == 'Hi John,\n\nLine one continues.\n\nBest,\nLuka')
@@ -332,6 +421,50 @@ def main() -> int:
               s3 == 'refused' and p3 == p1 and 'REFUSED' in e3.getvalue())
         check('write_snapshot: the file already on disk is untouched by the refusal',
               json.load(open(p3, encoding='utf-8')) == built_a)
+
+        # a genuine re-extract of the SAME reviewed set moves lifecycle
+        # fields on their own -- campaign status, each record's hold /
+        # would_push / hook_status / sender_pool -- none of which
+        # send_records.py --compare treats as a change, so write_snapshot
+        # must stay 'unchanged' too. same_snapshot's full-equality mutation
+        # (ignore = {'built_at'} -> set(), i.e. "compare everything") is
+        # killed by THIS case specifically, since the first "identical
+        # re-run" case above never varies anything but built_at.
+        built_c = copy.deepcopy(built_a)
+        built_c['built_at'] = '2099-01-01T00:00Z'
+        lcid = next(iter(built_c['campaigns']))
+        built_c['campaigns'][lcid]['status'] = 'PAUSED' if built_c['campaigns'][lcid].get('status') != 'PAUSED' else 'ACTIVE'
+        for rec in built_c['records']:
+            rec['hold'] = ['approved', 'ready to push']
+            rec['would_push'] = not rec.get('would_push')
+            rec['hook_status'] = 'Sent' if rec.get('hook_status') != 'Sent' else 'Queued'
+        check('setup: lifecycle-only build still has the same set_hash and campaign copy_hash',
+              built_c['set_hash'] == built_a['set_hash'] and
+              all(built_c['campaigns'][c]['copy_hash'] == built_a['campaigns'][c]['copy_hash'] for c in built_a['campaigns']))
+        p4, s4 = extract.write_snapshot(B, built_c, snaps_tmp)
+        check("write_snapshot: a rebuild that only moved lifecycle fields (status/hold/would_push/hook_status) is 'unchanged', not refused",
+              s4 == 'unchanged' and p4 == p1)
+        check('write_snapshot: the file on disk still holds the originally-written content',
+              json.load(open(p4, encoding='utf-8')) == built_a)
+
+        # 7. extract.main()'s exit code follows write_snapshot's status
+        orig_build, orig_other, orig_write, orig_out = (
+            extract.send_records.build, extract.other_lanes, extract.write_snapshot, extract.OUT)
+        extract.send_records.build = lambda b, **k: copy.deepcopy(snap)
+        extract.other_lanes = lambda others: []
+        extract.OUT = os.path.join(tmp, 'extract-data.json')
+        try:
+            extract.write_snapshot = lambda b, built, *a, **k: (p1, 'refused')
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_refused = extract.main([B])
+            extract.write_snapshot = lambda b, built, *a, **k: (p1, 'unchanged')
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_ok = extract.main([B])
+        finally:
+            (extract.send_records.build, extract.other_lanes,
+             extract.write_snapshot, extract.OUT) = orig_build, orig_other, orig_write, orig_out
+        check('extract.main(): a refused snapshot write is reported as exit 2', rc_refused == 2)
+        check("extract.main(): an 'unchanged'/'written' snapshot write is exit 0", rc_ok == 0)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

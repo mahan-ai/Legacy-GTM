@@ -180,6 +180,17 @@ def build(batch: str, provider=None, attio=None) -> dict:
         if cid not in camps:
             camps[cid] = campaign_info(provider, cid)
         info = camps[cid]
+        if info.get('missing'):
+            # provider.campaign(cid) came back None: a 404 (deleted/wrong id)
+            # or SMARTLEAD_API_KEY unset (SmartleadProvider.campaign returns
+            # None, not an error, when there is no key). `info` then has no
+            # 'name'/'copy_hash', and letting it flow into `records`/`campaigns`
+            # would make compare() misreport this as a changed campaign and
+            # then crash indexing ['name'] -- a bare traceback, exit 1, lying
+            # that the reviewed set moved. Fail closed here instead: exit 2,
+            # one line, the real cause.
+            raise CannotRun(f'{batch}: campaign {cid} not found in Smartlead '
+                             '(deleted, wrong id, or SMARTLEAD_API_KEY not set)')
         person = people.get(rid) or {}
         company = companies.get(comp_ids.get(rid))
         sv = dispatch.send_vars_for(person, camp_name)          # Attio now, not the report's copy
