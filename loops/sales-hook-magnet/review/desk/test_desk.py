@@ -135,7 +135,7 @@ def main() -> int:
     check('stored fingerprints reproduce from subject + email_1..3', all(fp_of(r) == r['fingerprint'] for r in recs))
     check(f'set hash reproduces {SET}', srm.set_hash(recs)[:12] == SET == snap['set_hash_short'])
     for k in ('subject', 'email_1', 'email_2', 'email_3'):
-        moved = all(fp_of({**r, k: one_char(r[k])}) != r['fingerprint'] for r in recs)
+        moved = all(fp_of({**r, k: one_char(r[k])}) != fp_of(r) for r in recs)
         check(f'a 1-character change to {k} moves the fingerprint', moved)
 
     tmp = tempfile.mkdtemp(prefix='desk-test-')
