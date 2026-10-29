@@ -239,19 +239,19 @@ For each batch, confirm every item from the files named and fill in its Answer l
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 6 rendered greetings in `tools/ingest/runs/2026-10-29-cursor-oct29a-b1-review.json` are full first names: Norman Levenson, Greg Olson, Dezerin Grayer, Benjamin Levenson, Rob Hekler, Boruch Grossberger. Follow-ups use the same first names.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
 Code found none in the frozen plan.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. All 10 frozen emails in `tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-plan.json` use the account domain: mccafferyinc.com, thecopleygroup.com, urbansites.com, risepartners.net, caliberliving.com, rockwellmgmt.com, dasmenresidential.com.
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. `tools/ingest/runs/2026-10-29-cursor-oct29a-b1-review.json` has no `review:no_email` stop. The 4 stops are `review:no_email1` (no verified email 1), listed under Holds. Rendered rows whose frozen pick had no email: none.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -260,7 +260,9 @@ Answer: _(agent: confirmed / hits listed)_
 | Mccaffery | listing category none | no listing of their own | Luka decides |
 | Rise Partners | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Mccaffery: listing category none. `tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/responses/listings-01.json` says the property-leasing portfolio has no residential rental feed in McCaffery's name (Encore managed by Laurel, F1RST by JBG Smith, Twelve01West office).
+- Rise Partners: listing category none. Same file: commercial real estate firm, featured listings page had no listing cards, no residential rental feed.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -270,10 +272,10 @@ Answer: _(agent: confirmed / hits listed)_
 
 Read the 0 stamped openers and hooks for the last two rules: no stamp files.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. One hit: Boruch Grossberger, "I saw Dasmen is hiring a leasing consultant on LinkedIn." in email 1. That sentence is the H92 sheet example ("I saw Pure is hiring a leasing agent.") with his facts filled in. File: `tools/ingest/runs/2026-10-29-cursor-oct29a-b1-review.json`. No em or en dash in the 6 rendered emails. No other "came across / saw / noticed". No stamp files. Each email 1 ends on an ask.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The rendered emails use Copley, Urban Sites, Caliber Living, and Dasmen. File: `tools/ingest/runs/2026-10-29-cursor-oct29a-b1-review.json`.
