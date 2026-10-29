@@ -206,3 +206,4 @@ DS8 seeds table (folders read in the seed mailbox lukaeric@naironapp.com, Google
 DS8 north-star: batch_log sync (dry) 'New conversations 14' after the canary test = 14 before (10-28); canaries never counted (E 10-28 = 5).
 DS8 kept canary: lukaeric+e2e-s2-canary-l3-92 (DS7 swap, magnet 93, INPROGRESS) stays enrolled as the watch canary for the day-3/day-8 follow-ups; it has no reply, so no chase.
 Follow-up (code, not blocking): lead_lists.sync_lead and the chase loop have no is_e2e guard, so any canary thread event after cleanup re-adds it to replied_leads / schedules a chase. Run canary-clean as the very last step until fixed.
+DS8 | TICKED: VERIFY FAIL (11:47Z) -> fixes -> re-check VERIFY PASS-with-notes (12:13Z) | evidence/DS8/verify.txt | -

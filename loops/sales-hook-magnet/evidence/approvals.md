@@ -14,3 +14,4 @@ Archive · Luka, AskUserQuestion 2026-10-28T14:07:43Z: "Yes, archive it (Recomme
 - 2026-10-29 ~07:50Z Luka (DS9 AskUserQuestion): hooks "H92 + H90 (Recommended)"; size "8 accounts, cap 10 drafts (Recommended)"; lanes "Sales only (Recommended)".
 - 2026-10-29T08:35:23Z Luka: "for test campaigns and everything you can change the campaign schedule, ask me to elimiate blockers or delays for you"; AskUserQuestion (open the L4/L3 window now; real prospects get email 1 ~4am local): "Send now, 4am is fine".
 - 2026-10-29T10:26:32Z Luka: "i did put in the treg secrets in cursor" (DS9b door: TREG_TOKEN and TREG_ORG in Cursor Secrets).
+- 2026-10-29T12:00:15Z Luka (Slack card screenshot): "the hook and magnet need to be in columns like the eprson, comapny campaignetc are"

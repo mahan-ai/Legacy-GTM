@@ -1,0 +1,20 @@
+VERIFY DS8 · fresh read-only verifier agent · 2026-10-29T11:47:50Z · verdict FAIL
+1 Step 1 PASS: 8/8 SENT seq 1 on 10-29 (L3 09:25Z x5, L4 10:13Z x3); bodies == custom_fields email_1 8/8; READBACK sm-s2-b1 all equal.
+2 Canary yeses PASS: l3-93 parent 'Hook: H90 · TEST · Direct' 'Magnet: 93 · TEST · Direct Question + Video', l4-92 'Magnet: 92 · TEST · Direct Pitch + Video'; decision draft (gate 'magnet thread: Luka sends every reply (draft only)'); 'Sent to <name> … by loop canary (DS8)'; magnet delivered via send; auto_sends 0, manual_sends 1; video link once in each draft.
+3 Repeat yes PASS: their_reply 'yes thanks!' + draft; magnet 93 stays delivered (yes_at 09:26:55Z); draft 610f9a1f superseded.
+4 Magnet list / canary-clean FAIL: canary-clean dry 'would delete replied_leads: l3-93' (the kill after cleanup re-synced it).
+5 Health/magnet-check/Slack PASS: errors 0; 8 leads · 8 resolved · 0 missing · 0 unknown magnet; top-level posts since test start 2 (the 2 parents); call_prep skipped:e2e x3; 0 *_failed.
+6 Counting PASS: batch_log verify 10-28 0 mismatch(es); E 10-28 = 5.
+7 Schedules PASS: L4 10:00-18:00, L3 10:05-18:00 Mon-Fri America/Detroit, both ACTIVE.
+8 Skipped legs: auto 'on it' leg, Canary-2 delivery-draft leg, deliver_by wait: justified by Luka 10-28 rulings; L1/L2 canary: justified ('L4 + L3 only'); seeds table + north-star: missing (M2, L1).
+Findings: H1 canary back on replied_leads; M1 l4-92 chase touch due 11-02; M2 seeds table missing; L1 north-star missing; LOW code gap (no e2e guard in lead_lists.sync_lead / chase).
+
+VERIFY DS8 (re-check) · fresh read-only verifier agent · 2026-10-29T12:13Z · verdict PASS-with-notes
+1 Canary cleanup PASS: canary-clean dry '0 canary entries'; direct read of lists: Magnet needed 0, replied_leads 42 (e2e 0), interested_leads 12 (e2e 0), Booked 3 (e2e 0), Campaign queue 3451 (e2e 0).
+2 Chase PASS: --as-of 2026-11-02 and 2026-11-10: both canaries 'Stopped · touches sent 0 · next: no touch · magnet delivered via send'; no would-draft for any +e2e- lead.
+3 Magnet list + health PASS: magnet_list empty; health errors 0, open drafts 8 (all real leads), canary threads open_drafts [] and killed.
+4 Seeds PASS (InboxKit read): l3-93 step 1 + video reply, l3-92 step 1, l4-92 step 1 + video reply: all INBOX, IMPORTANT, CATEGORY_PERSONAL; Microsoft seed not seeded this stage; placement-test grep 0.
+5 North-star PASS: batch_log sync (dry) 'New conversations 14' = DS7's 14; Daily 10-28 = 5, 10-29 = 0.
+6 Earlier passes PASS: READBACK sm-s2-b1 + e2e-s2-canary all equal; magnet-check 8 · 8 resolved · 0 missing · 0 unknown; L4/L3 ACTIVE on the restored schedules.
+Findings: LOW code gap (lead_lists.sync_lead / chase have no e2e guard: run canary-clean last after any canary event; the kept canary l3-92 stays enrolled); LOW stale 'draft waiting for Send' label on l3-93 thread; LOW seeds/north-star only in LEDGER (now copied here).
+Seeds table: L3 4253753 x l3-93 -> INBOX/IMPORTANT/Primary; L3 4253753 x l3-92 -> INBOX/IMPORTANT/Primary; L4 4253751 x l4-92 -> INBOX/IMPORTANT/Primary; Microsoft (luka@naironworks.com) not seeded. North-star: New conversations 14 before and after.
