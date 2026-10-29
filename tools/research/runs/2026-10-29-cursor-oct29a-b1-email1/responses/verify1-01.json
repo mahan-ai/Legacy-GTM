@@ -1,0 +1,136 @@
+{
+  "stage": "verify1",
+  "prompt_n": 1,
+  "people": [
+    {
+      "record_id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+      "verdict": "fix",
+      "reasons": [
+        "Rejected \"heads of leasing\" -> \"owners\": Norman is President and CEO, and owners reads as property owners, not his seat. The audience word is CEOs.",
+        "Kept the repeated-your grammar fix. The hook still gives a reason for That's why, the subject fits, and it reads as one sales email, not a renter."
+      ],
+      "hook_text": "This is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+      "magnet_text": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+      "changes": [
+        {
+          "from": "heads of leasing",
+          "to": "CEOs",
+          "reason": "logic",
+          "why": "he is President and CEO, so the audience word is CEOs"
+        },
+        {
+          "from": "for your leasing your listings",
+          "to": "for leasing your listings",
+          "reason": "grammar",
+          "why": "your is repeated"
+        }
+      ]
+    },
+    {
+      "record_id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+      "verdict": "fix",
+      "reasons": [
+        "Rejected \"heads of leasing\" -> \"owners\": Greg is Principal and CEO, and owners reads as property owners, not his seat. The audience word is CEOs.",
+        "Kept the repeated-your grammar fix. The hook still gives a reason for That's why, the subject fits, and it reads as one sales email, not a renter."
+      ],
+      "hook_text": "This is a cold email, so I'll be direct.\n\nMost CEOs tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+      "magnet_text": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+      "changes": [
+        {
+          "from": "heads of leasing",
+          "to": "CEOs",
+          "reason": "logic",
+          "why": "he is Principal and CEO, so the audience word is CEOs"
+        },
+        {
+          "from": "for your leasing your listings",
+          "to": "for leasing your listings",
+          "reason": "grammar",
+          "why": "your is repeated"
+        }
+      ]
+    },
+    {
+      "record_id": "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
+      "verdict": "pass",
+      "reasons": [
+        "The one change is true grammar: your is repeated in for your leasing your listings. heads of leasing already fits a Director of Leasing, so it stays.",
+        "The hook gives the reason for That's why, the subject fits, and it does not read as a renter or an applicant."
+      ],
+      "hook_text": "",
+      "magnet_text": "",
+      "changes": []
+    },
+    {
+      "record_id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+      "verdict": "fix",
+      "reasons": [
+        "Kept both writer changes: heads of operations fits a Director of Operations, and How'd fixes the missing auxiliary.",
+        "Added \"this property\" -> \"your listings\": no property is named, so this property does not connect to the hook's listings. It reads as one sales email."
+      ],
+      "hook_text": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+      "magnet_text": "How'd you like to lease your listings quicker?",
+      "changes": [
+        {
+          "from": "heads of leasing",
+          "to": "heads of operations",
+          "reason": "logic",
+          "why": "he is Director of Operations, so heads of leasing is the wrong audience"
+        },
+        {
+          "from": "How",
+          "to": "How'd",
+          "reason": "grammar",
+          "why": "How you like is missing the auxiliary"
+        },
+        {
+          "from": "this property",
+          "to": "your listings",
+          "reason": "logic",
+          "why": "no property is named, so this property does not connect to the hook's listings"
+        }
+      ]
+    },
+    {
+      "record_id": "0a1550ea-203d-4827-840e-d66c206673ed",
+      "verdict": "fix",
+      "reasons": [
+        "Kept both writer changes: heads of operations fits a Director of Operations, and How'd fixes the missing auxiliary.",
+        "Added \"this property\" -> \"your listings\": no property is named, so this property does not connect to the hook's listings. It reads as one sales email."
+      ],
+      "hook_text": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+      "magnet_text": "How'd you like to lease your listings quicker?",
+      "changes": [
+        {
+          "from": "heads of leasing",
+          "to": "heads of operations",
+          "reason": "logic",
+          "why": "he is Director of Operations, so heads of leasing is the wrong audience"
+        },
+        {
+          "from": "How",
+          "to": "How'd",
+          "reason": "grammar",
+          "why": "How you like is missing the auxiliary"
+        },
+        {
+          "from": "this property",
+          "to": "your listings",
+          "reason": "logic",
+          "why": "no property is named, so this property does not connect to the hook's listings"
+        }
+      ]
+    },
+    {
+      "record_id": "49be509d-2715-4016-83a1-8cf94784106d",
+      "verdict": "pass",
+      "reasons": [
+        "All five changes are true and minimal: Dasmen and leasing consultant on LinkedIn are his listed facts, That's why has no reason after a hiring line, the repeated your is grammar, and leasing consultants matches the role being hired.",
+        "The cold-email line, my team, and the pay line keep it a sales email rather than an application, and it never says the hire is replaced."
+      ],
+      "hook_text": "",
+      "magnet_text": "",
+      "changes": []
+    }
+  ]
+}
