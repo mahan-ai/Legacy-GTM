@@ -79,6 +79,11 @@ def main() -> int:
         sf = body.get('site_email_facts')
         if sf and os.path.exists(sf):
             facts.append(json.load(open(sf)))
+    if not pairs or not ppl:
+        print('bank: 0 people to bank (every account re-picked: bank reused, not searched again); '
+              'nothing banked')
+        sys.stdout.flush()
+        return 0
     base = f'tools/finder/runs/{date.today().isoformat()}-{label}'
     with open(f'{base}-people.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=hp)
