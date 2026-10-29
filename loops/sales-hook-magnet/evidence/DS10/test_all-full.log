@@ -1,0 +1,147 @@
+context.process.workflows.batch-cursor.test_agents_docs     pass
+context.process.workflows.batch-cursor.test_batch           pass
+context.process.workflows.batch-cursor.test_cursor_cost     pass
+context.process.workflows.batch-cursor.test_exa_cli         pass
+context.process.workflows.batch-cursor.test_find_guard      pass
+context.process.workflows.batch-cursor.test_gsheets_oauth   pass
+context.process.workflows.batch-cursor.test_round           pass
+context.process.workflows.batch-cursor.test_round_dispatch  pass
+context.process.workflows.batch-cursor.test_round_report    pass
+context.process.workflows.batch.test_approve_drafts         pass
+context.process.workflows.batch.test_bank                   pass
+context.process.workflows.batch.test_batch_hooks            pass
+context.process.workflows.batch.test_batch_log              pass
+context.process.workflows.batch.test_contact_driver         pass
+context.process.workflows.batch.test_dispatch_sh            pass
+context.process.workflows.batch.test_email1_tables          pass
+context.process.workflows.batch.test_pick                   pass
+context.process.workflows.batch.test_reject_drafts          pass
+tools.finder.test_apify                                     pass
+tools.finder.test_apify_throttle                            pass
+tools.finder.test_config                                    pass
+tools.finder.test_contact                                   pass
+tools.finder.test_convention_verify                         pass
+tools.finder.test_find                                      pass
+tools.finder.test_finder                                    pass
+tools.finder.test_finders                                   pass
+tools.finder.test_finders_parallel                          pass
+tools.finder.test_identity                                  pass
+tools.finder.test_persona                                   pass
+tools.finder.test_prepull                                   pass
+tools.finder.test_presence                                  pass
+tools.finder.test_roster_rank                               pass
+tools.finder.test_sources                                   pass
+tools.finder.test_spend_guard                               pass
+tools.finder.test_teampage                                  pass
+tools.finder.test_throttle_reports                          pass
+tools.health.test_sheet_tabs                                pass
+tools.ingest.bookings --selftest                            pass
+tools.ingest.cal --selftest                                 pass
+tools.ingest.campaign_reconcile --selftest                  pass
+tools.ingest.chase --selftest                               pass
+tools.ingest.copy_doc --validate                            pass
+tools.ingest.cutover --selftest                             pass
+tools.ingest.dev_relay --selftest                           pass
+tools.ingest.enrollment_repair --selftest                   pass
+tools.ingest.events --selftest                              pass
+tools.ingest.inbox_check --selftest                         pass
+tools.ingest.jev --selftest                                 pass
+tools.ingest.lead_lists --selftest                          pass
+tools.ingest.magnet_context --selftest                      pass
+tools.ingest.magnet_list --selftest                         pass
+tools.ingest.pointer --selftest                             pass
+tools.ingest.referrals --selftest                           pass
+tools.ingest.reply_agent --selftest                         pass
+tools.ingest.sales_campaigns --selftest                     pass
+tools.ingest.sort_tab --selftest                            pass
+tools.ingest.sweep_completed --selftest                     pass
+tools.ingest.test_account_state                             pass
+tools.ingest.test_bank                                      pass
+tools.ingest.test_bank_attio                                pass
+tools.ingest.test_call_prep                                 pass
+tools.ingest.test_canary                                    pass
+tools.ingest.test_copy_doc                                  KNOWN (4)
+                                                              KNOWN: 12 LinkedIn campaigns
+                                                              KNOWN: names are li/<lane>/L4/<sender>/<note|no-note>
+                                                              KNOWN: exactly 6 no-note sections
+                                                              KNOWN: 12 sections
+tools.ingest.test_deliverability                            pass
+tools.ingest.test_dispatch_cap                              pass
+tools.ingest.test_dispatch_scope                            pass
+tools.ingest.test_enroll_unconfirmed                        pass
+tools.ingest.test_fleet                                     KNOWN (2)
+                                                              KNOWN: fleet_config.json: pool.platforms_allowed is exactly ['google']
+                                                              KNOWN: active_pool with the real config: Microsoft excluded pool:platform_not_allowed
+tools.ingest.test_fleet_order                               pass
+tools.ingest.test_inboxkit_export                           pass
+tools.ingest.test_ingest                                    pass
+tools.ingest.test_ledger                                    pass
+tools.ingest.test_linkedin_find                             pass
+tools.ingest.test_magnet_reply                              pass
+tools.ingest.test_outreach_copy                             pass
+tools.ingest.test_outreach_copy_cli                         pass
+tools.ingest.test_person_vars                               pass
+tools.ingest.test_phone_find                                pass
+tools.ingest.test_preflight                                 pass
+tools.ingest.test_provider                                  pass
+tools.ingest.test_render_linkedin                           KNOWN (1)
+                                                              KNOWN: 12 real campaigns
+tools.ingest.test_report                                    pass
+tools.ingest.test_review                                    pass
+tools.ingest.test_run_isolation                             pass
+tools.ingest.test_sales_chain                               pass
+tools.ingest.test_sales_dispatch                            pass
+tools.ingest.test_sales_send                                pass
+tools.ingest.test_schema                                    pass
+tools.ingest.test_smartlead                                 pass
+tools.ingest.test_smartlead_rate                            pass
+tools.linkedin.deploy.test_evidence                         KNOWN (4)
+                                                              KNOWN: mirror: ACTIVITY_EVENT_TYPE_BY_STEP['invite'] = 'connection_request_sent', attio.ts's ACTIVITY_EVENT_TYPE['invited'] = 'Connection request sent'
+                                                              KNOWN: mirror: ACTIVITY_EVENT_TYPE_BY_STEP['m1'] = 'message_sent', attio.ts's ACTIVITY_EVENT_TYPE['message_sent'] = 'Message sent'
+                                                              KNOWN: mirror: ACTIVITY_EVENT_TYPE_BY_STEP['m2'] = 'message_sent', attio.ts's ACTIVITY_EVENT_TYPE['message_sent'] = 'Message sent'
+                                                              KNOWN: mirror: ACTIVITY_EVENT_TYPE_BY_STEP['m3'] = 'message_sent', attio.ts's ACTIVITY_EVENT_TYPE['message_sent'] = 'Message sent'
+tools.linkedin.deploy.test_gapseed                          pass
+tools.linkedin.deploy.test_proofs                           pass
+tools.linkedin.deploy.test_quarantine                       pass
+tools.linkedin.deploy.test_restore                          pass
+tools.linkedin.deploy.test_smoke                            pass
+tools.linkedin.probe.test_allowlist                         pass
+tools.linkedin.probe.test_http                              pass
+tools.linkedin.probe.test_sanitise                          pass
+tools.linkedin.probe.test_taxonomy                          pass
+tools.linkedin.test_backup                                  KNOWN (1)
+                                                              KNOWN: FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/backups'
+tools.linkedin.test_daily                                   pass
+tools.linkedin.test_dry_day                                 pass
+tools.linkedin.test_engine_client                           pass
+tools.linkedin.test_probe                                   pass
+tools.linkedin.test_reasons                                 pass
+tools.linkedin.test_timezones                               pass
+tools.planner.test_accounts_fill                            pass
+tools.planner.test_allocate                                 pass
+tools.planner.test_chain                                    pass
+tools.planner.test_channels                                 KNOWN (1)
+                                                              KNOWN: the row names are the approved copy sections, one to one
+tools.planner.test_daily_review                             pass
+tools.planner.test_loop                                     pass
+tools.planner.test_pairs                                    pass
+tools.planner.test_planner                                  KNOWN (1)
+                                                              KNOWN: test_channels (email + LinkedIn split): reported failures above (its own FAILURES list)
+tools.planner.test_route_run                                pass
+tools.planner.test_sheet_writeback                          pass
+tools.planner.test_summary                                  pass
+tools.research.test_discover_threads                        pass
+tools.research.test_email1                                  pass
+tools.research.test_email1_verify                           pass
+tools.research.test_hiring                                  pass
+tools.research.test_judgment                                pass
+tools.research.test_listings                                pass
+tools.research.test_openers                                 pass
+tools.research.test_research                                pass
+tools.research.test_spine                                   pass
+tools.test_test_all                                         pass
+tools/ingest/deploy/test_deploy_clean.sh                    pass
+tools/ingest/deploy/test_deploy_guard.sh                    pass
+tools/linkedin/deploy/test_deploy.sh                        pass
+ALL GREEN: 124 passed, 0 new failed, 14 known (BASE-0 pin) across 131 suites (report /Users/lukaeric/.superset/projects/gtm-hub-live/tools/ingest/runs/2026-10-29-test-all.json)
+exit=0
