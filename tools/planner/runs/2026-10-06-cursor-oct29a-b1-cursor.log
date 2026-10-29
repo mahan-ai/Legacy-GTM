@@ -223,3 +223,10 @@ verify1  arrived 6  passed 6  stopped 0  BALANCED
   verify1:fixed  (4)  5cce5dea-b812-465d-a14e-b2c9c33f53fa, f4f34762-4691-463d-887b-e4d8a0e1e46e, 1a2bd34d-6eb1-4642-8506-a6c5160c6f26, 0a1550ea-203d-4827-840e-d66c206673ed
 report /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-verify-ingest.json
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:28:11Z]
+committed and pushed to main
+batch cursor-oct29a-b1 | stage hooks-judge: done | next stage: finish
+contact: 1 rounds, $0.00 of $2.00, 10 found
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-29T15:28:16Z]
