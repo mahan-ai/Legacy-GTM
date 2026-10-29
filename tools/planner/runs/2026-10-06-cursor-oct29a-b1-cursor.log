@@ -230,3 +230,440 @@ batch cursor-oct29a-b1 | stage hooks-judge: done | next stage: finish
 contact: 1 rounds, $0.00 of $2.00, 10 found
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-29T15:28:16Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:28:18Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-routing.json --label cursor-oct29a-b1-review --apply --vars tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-email1-verified.json   [2026-10-29T15:28:18Z]
+REVIEW   10 picks, 6 personalized rendered, 6 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft, 0 Luka edit kept
+cap 10: 6 written, 0 held review:over_cap
+              4  review:no_email1
+
+run report: /workspace/tools/ingest/runs/2026-10-29-cursor-oct29a-b1-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct29a-b1 --plan-date 2026-10-06 --today 2026-10-29 --append   [2026-10-29T15:28:27Z]
+{
+  "batch": "cursor-oct29a-b1",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-29",
+  "accounts": [
+    {
+      "record_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+      "name": "Caliber Living",
+      "domain": "caliberliving.com",
+      "employee_range": "51-250",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 4,
+      "bank_candidates": 19,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    },
+    {
+      "record_id": "68a923af-76af-4b03-90ef-dff92c618457",
+      "name": "Dasmen Residential",
+      "domain": "dasmenresidential.com",
+      "employee_range": "51-250",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 4,
+      "bank_candidates": 7,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    },
+    {
+      "record_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+      "name": "Second Avenue",
+      "domain": "secondavenue.com",
+      "employee_range": "51-250",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 4,
+      "bank_candidates": 13,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    },
+    {
+      "record_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+      "name": "Mccaffery",
+      "domain": "mccafferyinc.com",
+      "employee_range": "51-250",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 17,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    },
+    {
+      "record_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+      "name": "Urban Sites",
+      "domain": "urbansites.com",
+      "employee_range": "11-50",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 4,
+      "bank_candidates": 16,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    },
+    {
+      "record_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+      "name": "The Copley Group",
+      "domain": "thecopleygroup.com",
+      "employee_range": "11-50",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 6,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    },
+    {
+      "record_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+      "name": "Rockwell Management",
+      "domain": "rockwellmgmt.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 5,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-09"
+    },
+    {
+      "record_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+      "name": "Rise Partners",
+      "domain": "risepartners.net",
+      "employee_range": "11-50",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 7,
+      "levels_with_candidates": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-23"
+    }
+  ],
+  "account_sizes": {
+    "51-250": 4,
+    "11-50": 4
+  },
+  "finder": null,
+  "banked": null,
+  "listing_groups": {
+    "with_days": 1,
+    "no_days": 4,
+    "none": 2,
+    "not_researched": 1
+  },
+  "picks": {
+    "total": 10,
+    "by": {
+      "sales": {
+        "L4": 4,
+        "L3": 6
+      }
+    },
+    "by_channel": {
+      "Email": 10,
+      "LinkedIn": 0
+    },
+    "with_email": 10
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 8,
+        "rows": [
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Planning",
+            "share": 20.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Planning",
+            "share": 20.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Planning",
+            "share": 10.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/magnet",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 4,
+            "assigned": 4
+          }
+        ]
+      },
+      {
+        "persona": "Head of leasing",
+        "size": 2,
+        "rows": [
+          {
+            "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+            "status": "Planning",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          },
+          {
+            "row": "sales/Leasing/L3/Head/11-250/magnet",
+            "status": "Live",
+            "share": 90.0,
+            "quota": 2,
+            "assigned": 2
+          }
+        ]
+      },
+      {
+        "persona": "Head of operations",
+        "size": 4,
+        "rows": [
+          {
+            "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+            "status": "Planning",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          },
+          {
+            "row": "sales/Leasing/L3/Head/11-250/magnet",
+            "status": "Live",
+            "share": 90.0,
+            "quota": 4,
+            "assigned": 4
+          }
+        ]
+      },
+      {
+        "persona": "Leasing manager",
+        "size": 6,
+        "rows": [
+          {
+            "row": "content/Leasing/L2/Manager/11-250/advice",
+            "status": "Planning",
+            "share": 30.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "sales/Leasing/L2/Manager/11-250/magnet",
+            "status": "Planning",
+            "share": 70.0,
+            "quota": 4,
+            "assigned": 4
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 7,
+        "rows": [
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Planning",
+            "share": 30.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/magnet",
+            "status": "Planning",
+            "share": 70.0,
+            "quota": 5,
+            "assigned": 5
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 0,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Planning",
+          "count": 2
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Planning",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L4/C-suite/11-250/advice",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Planning",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L2/Manager/11-250/advice",
+          "row": "content/Leasing/L2/Manager/11-250/advice",
+          "status": "Planning",
+          "count": 2
+        },
+        {
+          "head": "content/Leasing/L1/Agent/11-250/advice",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Planning",
+          "count": 2
+        },
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/magnet",
+          "row": "sales/Leasing/L4/C-suite/11-250/magnet",
+          "status": "Live",
+          "count": 4
+        },
+        {
+          "head": "sales/Leasing/L3/Head/11-250/magnet",
+          "row": "sales/Leasing/L3/Head/11-250/magnet",
+          "status": "Live",
+          "count": 6
+        },
+        {
+          "head": "sales/Leasing/L2/Manager/11-250/magnet",
+          "row": "sales/Leasing/L2/Manager/11-250/magnet",
+          "status": "Planning",
+          "count": 4
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/magnet",
+          "row": "sales/Leasing/L1/Agent/11-250/magnet",
+          "status": "Planning",
+          "count": 5
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 1,
+    "emails_found": 0,
+    "emails_failed": 0,
+    "vendor_errors": 0,
+    "spend_usd": 0.0
+  },
+  "research": {
+    "openers": null,
+    "hooks": null
+  },
+  "review": {
+    "rendered": 6,
+    "changed_last_render": 6,
+    "by_reason": {
+      "review:no_email1": 4
+    }
+  },
+  "spend_usd": {
+    "finder": null,
+    "contact": 0.0,
+    "hooks_exa": null,
+    "total": 0.0
+  },
+  "minutes_by_step": {
+    "find": null,
+    "bank": null,
+    "listings": 12.15,
+    "contact": 0.37,
+    "openers": null,
+    "hooks": null,
+    "review": 0.15
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-facts.json",
+    "tools/finder/runs/2026-10-29-cursor-oct29a-b1-c1-contact.json",
+    "tools/ingest/runs/2026-10-29-cursor-oct29a-b1-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-plan.json",
+    "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-facts.json",
+    "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-29-cursor-oct29a-hiring-facts.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
