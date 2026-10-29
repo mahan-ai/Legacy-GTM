@@ -187,3 +187,4 @@ DS6 status 2026-10-29 07:10Z | 13 of 14 seed threads 3/3; l3-h90x91-b1 at 2/3 (l
 ## WAITING: Smartlead until 2026-10-30T00:00Z (DS6 last seed)
 - l3-h90x91-b1 step 3 on getnairon (cap 10/day, used 10). Campaign 4253789 tz Etc/GMT, so the day resets at 00:00Z. Resume: dev_hist.py shows 3 SENT -> tick DS6, then remove the 3 naironsystems senders from 4253789 and log getnairon's state.
 W0i PASS 9d8fd672 merged; LOWs for a later pass: compare-gate branches (added lead, campaign copy changed, edited snapshot, address/campaign changed) untested; snapshot can be overwritten on same set hash (copy each reviewed snapshot to evidence at review time); send_records exits 1 not 2 on Attio/Smartlead errors; would_push shown for already-enrolled leads
+W5t PASS 6b42a72e merged; LOW: matrix has H92xM92 ticked but not H92xM93 (Luka named only H92xM92) -> s3 runs 3 of 4 pairs, H92x93 'not exercised (unticked)' unless Luka ticks it
