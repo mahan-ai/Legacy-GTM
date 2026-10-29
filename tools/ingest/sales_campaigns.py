@@ -2405,7 +2405,7 @@ def cmd_activate(args) -> int:
         cid = ids_by_name.get(name)
         c = _campaign_or_not_found(provider, cid) if cid else None
         campaigns[name] = c
-        lead_counts[name] = _lead_count(c)
+        lead_counts[name] = _lead_count(provider, c)
         if c is not None and cid:
             created_at[cid] = (c.raw or {}).get("created_at", "")
         print(f"{name}: lead_count {lead_counts[name]}")
@@ -2464,13 +2464,44 @@ def _activate_dev(args) -> int:
     return 0
 
 
-def _lead_count(c) -> int:
-    """Takes the already-resolved `Campaign | None` (never re-fetches):
-    the caller in `cmd_activate` already ran `provider.campaign(cid)`
-    through `_campaign_or_not_found` once; a second raw call here would
-    hit the exact same live not-found error a second time, uncaught
-    (F14.4)."""
-    return int(((c.raw or {}).get("lead_count")) or 0) if c is not None else 0
+def _lead_count(provider, c) -> int:
+    """How many leads the campaign holds. LIVE BUG #3 (2026-10-28, PROBE-0):
+    `GET /campaigns/{id}` carries no `lead_count` key at all on Smartlead's
+    real response — confirmed live on 4253751/4253753, both holding real
+    leads (READBACK, `GET /campaigns/{id}/leads` and the analytics
+    `campaign_lead_stats` all agreed on 3 and 5) while the old
+    `c.raw.get('lead_count')` read nothing and this printed 0 for every
+    campaign. The real count comes from the campaign's OWN leads listing
+    instead: one cheap `GET /campaigns/{id}/leads?offset=0&limit=1`, read
+    as `total_leads` (the same key `_add_lead_ok` trusts off `add_lead`'s
+    response) — through the provider's own `_request`, so its
+    retry/backoff/error handling applies, never a bare call.
+
+    FAILS CLOSED: `c is None`, a raised `SmartleadError`, a non-dict
+    response or a missing/non-numeric `total_leads` all read as 0 — the
+    same number a genuinely empty campaign reads — so an unreadable count
+    can only ever cause the 0-lead SKIP (`activate_guard`'s
+    "Smartlead refuses an empty start" line), never a wrongful activation.
+
+    Takes the already-resolved `Campaign | None` for the CAMPAIGN itself
+    (never re-fetches it): the caller in `cmd_activate` already ran
+    `provider.campaign(cid)` through `_campaign_or_not_found` once; a
+    second raw call there would hit the exact same live not-found error a
+    second time, uncaught (F14.4). The leads-listing call here is a
+    different, narrowly-scoped endpoint, not a repeat of that one."""
+    if c is None:
+        return 0
+    try:
+        resp = provider._request(
+            "GET", f"/campaigns/{c.id}/leads", params={"offset": 0, "limit": 1})
+    except SmartleadError:
+        return 0
+    if not isinstance(resp, dict):
+        return 0
+    try:
+        return max(0, int(resp.get("total_leads") or 0))
+    except (TypeError, ValueError):
+        return 0
 
 
 # ------------------------------------------------------------------- resolvers
@@ -3983,9 +4014,14 @@ class _FakeProvider:
                       Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))),
                 senders=tuple(f"s{i}@x.com" for i in range(138)), bcc=("crm@naironai.com",),
                 text_only=True, schedule=Schedule(timezone="America/Detroit", start="10:00", end="18:00"),
-                raw={"created_at": "2026-10-26T00:00:00Z", "lead_count": 1}),
+                # No `lead_count` key here on purpose: the real Smartlead
+                # `GET /campaigns/{id}` response never has one either
+                # (PROBE-0, 2026-10-28, LIVE BUG #3). `_lead_totals` below
+                # is what the leads-listing probe answers instead.
+                raw={"created_at": "2026-10-26T00:00:00Z"}),
         }
         self._leads = {}  # email -> {"id": str, "custom_fields": dict, "cid": str, "status": str}
+        self._lead_totals: dict[str, int] = {}  # cid -> total_leads the leads-listing probe answers
         self._message_history: dict[str, list[dict]] = {}  # lead_id -> message-history rows
         self._last_add_lead: dict | None = None
         self.calls = []
@@ -4012,6 +4048,13 @@ class _FakeProvider:
             # path shape: /campaigns/{cid}/leads/{lead_id}/message-history
             lead_id = path.strip("/").split("/")[3] if path.count("/") >= 4 else None
             return {"history": self._message_history.get(lead_id, [])}
+        parts = path.strip("/").split("/")
+        if method == "GET" and len(parts) == 3 and parts[0] == "campaigns" and parts[2] == "leads":
+            # `_lead_count`'s one-call probe: /campaigns/{cid}/leads?
+            # offset=0&limit=1 -> {"total_leads": N}, the shape the real
+            # Smartlead endpoint answers with (PROBE-0, LIVE BUG #3).
+            return {"total_leads": self._lead_totals.get(parts[1], 0), "data": [],
+                   "limit": (params or {}).get("limit"), "offset": (params or {}).get("offset")}
         return {"ok": True}
 
     def add_lead(self, cid, lead):
@@ -5566,6 +5609,43 @@ def _selftest_checks() -> list[str]:
                          has_approved_magnet_dispatch=True),
           (False, "REFUSED: no batch named; pass --batch"))
 
+    # ---- _lead_count (LIVE BUG #3, 2026-10-28, PROBE-0): GET
+    # /campaigns/{id} carries no `lead_count` key on the real Smartlead
+    # response; the real count comes from the campaign's own leads
+    # listing, one cheap GET /campaigns/{id}/leads?offset=0&limit=1 ->
+    # `total_leads`.
+    lc_provider = _FakeProvider()
+    lc_campaign = lc_provider.campaign("9000001")  # its raw carries no lead_count key at all
+    check("_lead_count: c is None short-circuits to 0, no network call made",
+          (_lead_count(lc_provider, None), lc_provider.calls), (0, []))
+    lc_provider._lead_totals["9000001"] = 3
+    check("_lead_count: GET /campaigns/{id} has no lead_count key; the leads listing's "
+          "total_leads 3 is read instead",
+          _lead_count(lc_provider, lc_campaign), 3)
+    check("_lead_count: the one call is the cheap offset=0&limit=1 leads listing, not a "
+          "second raw campaign fetch",
+          ("GET", "/campaigns/9000001/leads", {"offset": 0, "limit": 1}, None) in lc_provider.calls,
+          True)
+    lc_provider._lead_totals["9000001"] = 0
+    check("_lead_count: total_leads 0 -> 0 (a truly empty campaign; the 0-lead skip, not a "
+          "refusal)",
+          _lead_count(lc_provider, lc_campaign), 0)
+
+    class _RaisingLeadsProvider(_FakeProvider):
+        """`_FakeProvider`, except the one-call leads-listing probe RAISES
+        (a 5xx, a timeout after retries — whatever `_request` surfaces as
+        `SmartleadError`), so the fail-closed path is proven against a
+        raise, not just a 0 answer."""
+        def _request(self, method, path, params=None, body=None):
+            if method == "GET" and path.endswith("/leads") and "message-history" not in path:
+                raise SmartleadError("smartlead GET .../campaigns/9000001/leads -> 500: boom")
+            return super()._request(method, path, params=params, body=body)
+
+    lc_raising = _RaisingLeadsProvider()
+    check("_lead_count: the leads-listing call raising fails CLOSED (0, never a crash, never "
+          "treated as non-empty)",
+          _lead_count(lc_raising, lc_raising.campaign("9000001")), 0)
+
     # ---- _has_approved_magnet_dispatch: any-of-4, hermetic (its own tmp runs dir, never
     # the real tools/ingest/runs/)
     import tempfile
@@ -5646,10 +5726,18 @@ def _selftest_checks() -> list[str]:
             if name in PROD_CAMPAIGN_NAMES and cid != "9000001":
                 prov._campaigns[cid] = _dc_act.replace(
                     base, id=cid, name=name,
-                    raw={"created_at": "2026-10-26T00:00:00Z", "lead_count": 0})
+                    raw={"created_at": "2026-10-26T00:00:00Z"})
         prov._campaigns["4091651"] = _dc_act.replace(
             base, id="4091651", name=act_legacy, status="paused",
-            raw={"created_at": "2026-09-01T00:00:00Z", "lead_count": 5})
+            raw={"created_at": "2026-09-01T00:00:00Z"})
+        # Lead counts come from the leads-listing probe now (LIVE BUG #3),
+        # never `raw['lead_count']` — the real Smartlead campaign GET has
+        # no such key. Only the L4 magnet id holds a lead; the legacy id's
+        # 5 proves activate's own magnet-name check, not its lead count,
+        # is what keeps it out (it is never looped over by name).
+        prov._lead_totals = {cid: 0 for cid in act_ids.values()}
+        prov._lead_totals["9000001"] = 1
+        prov._lead_totals["4091651"] = 5
         prov.activated = []
         real_activate_fn = prov.activate
 
