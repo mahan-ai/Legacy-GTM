@@ -12,8 +12,8 @@ Done when ALL of these are true. Only a passing check flips a box, never your ju
 - [x] DS6 Stage 1: one dev Claude Code batch of 10; every Live pair verified and threaded; 0 prospect sends; archived. Depends on 3, 4 and 5.
 - [x] DS7 Stage 2a: prod Claude Code round of 10; one dispatch after Luka's approval; READBACK equal; campaigns ACTIVE. Depends on 6.
 - [x] DS8 Stage 2b: canary yes gets "on it" SENT; the alert card shows Hook and Magnet; Magnet needed; delivery Send refused, then sent; canaries cleaned. Depends on 7.
-- [ ] DS9 Swap H90/H91 to H93/H92, FRESH; prod Grok round of 10 dispatched once as approved; hiring spend <= $0.05. Depends on 8.
-- [ ] DS10 Go-live: Luka's final OK; HOLD banners kept; "Phase 1 live" recorded; digest FAIL 0. Depends on 9.
+- [x] DS9 Swap H90/H91 to H93/H92, FRESH; prod Grok round of 10 dispatched once as approved; hiring spend <= $0.05. Depends on 8.
+- [x] DS10 Go-live: Luka's final OK; HOLD banners kept; "Phase 1 live" recorded; digest FAIL 0. Depends on 9.
 
 NOT your job (Luka reviews by eye): the wording and quality of the TEST copy and the rendered email 1s.
 
