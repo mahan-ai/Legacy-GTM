@@ -2,9 +2,9 @@
 # Contract: context/strategy/outreach-copy-contract.md
 
 schema: 1
-version: "oc-15db7f13c6"
-exported_at: "2026-10-28T16:15:47Z"
-source: {"sheet_id": "1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8", "fingerprint": "sha256:55af4e3adf22eec6216358a952b8298a196bc0a483d9def42d44f9d64f90e80d"}
+version: "oc-41109fc5f0"
+exported_at: "2026-10-29T12:14:43Z"
+source: {"sheet_id": "1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8", "fingerprint": "sha256:b5927659b1e2259f08f114a26c80f898189e08322d7487599236e6b35863488b"}
 email_1_frame: |-
   Hi {{first_name}},
 
@@ -106,7 +106,7 @@ hooks:
   - id: "H91"
     name: "TEST · Slow listing"
     approach: "sales"
-    status: "live"
+    status: "idea"
     subject: "leasing at {{company}}"
     signal: "listing"
     signal_text: "One of their own residential listings, up 30 to 69 days, with the date it went up known"
@@ -124,7 +124,7 @@ hooks:
   - id: "H92"
     name: "TEST · Direct Hiring leasing agents"
     approach: "sales"
-    status: "idea"
+    status: "live"
     subject: "leasing calls while you hire"
     signal: "hiring"
     signal_text: "An open leasing agent or leasing consultant role at their firm, posted in the last 30 days, with the job board it's on"
@@ -521,18 +521,13 @@ live_pairs:
     magnet: "93"
     levels: ["L4", "L3"]
     always: true
-  - key: "H91x92"
-    hook: "H91"
+  - key: "H92x92"
+    hook: "H92"
     magnet: "92"
     levels: ["L4", "L3"]
     always: false
-  - key: "H91x93"
-    hook: "H91"
-    magnet: "93"
-    levels: ["L4", "L3"]
-    always: false
 
-coverage: {"L4": {"always": ["H90x92", "H90x93"], "with_facts": ["H91x92", "H91x93"]}, "L3": {"always": ["H90x92", "H90x93"], "with_facts": ["H91x92", "H91x93"]}, "L2": {"always": [], "with_facts": []}, "L1": {"always": [], "with_facts": []}}
+coverage: {"L4": {"always": ["H90x92", "H90x93"], "with_facts": ["H92x92"]}, "L3": {"always": ["H90x92", "H90x93"], "with_facts": ["H92x92"]}, "L2": {"always": [], "with_facts": []}, "L1": {"always": [], "with_facts": []}}
 
 warnings:
   - "oc:subject_missing: required on a Live row"
