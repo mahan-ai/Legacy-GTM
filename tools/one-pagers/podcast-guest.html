@@ -9,7 +9,7 @@
      then one panel: hosts (photo, name, title) and About us. Bottom: the three steps, the three deliverables, the next step.
      Positioning (Luka, 2026-10-28): Luka and Mahan as property management operators with a tech and AI background;
      the page never says what Nairon sells. -->
-<meta name="stage" content="w=794&amp;h=566&amp;cx=1000&amp;top=120&amp;d=1100&amp;sw=90%25%2080%25&amp;sx=95%25&amp;sy=55%25">
+<meta name="stage" content="w=794&amp;h=596&amp;cx=1000&amp;top=150&amp;d=1100&amp;sw=90%25%2080%25&amp;sx=95%25&amp;sy=55%25">
 <style>
   @font-face { font-family: Geist; font-weight: 400; src: url(img/geist-sans-latin-400-normal.woff2); }
   @font-face { font-family: Geist; font-weight: 500; src: url(img/geist-sans-latin-500-normal.woff2); }
@@ -28,7 +28,7 @@
 
   /* ---- Stage ---- */
   .stage { position: relative; height: var(--stage-h); flex: none; color: #fff; padding: 46px var(--side) 0;
-    background: #07080C url(img/stage-podcast-guest.png) center / 794px var(--stage-h) no-repeat; }
+    background: #07080C url(img/stage-podcast-guest.png) center bottom / 794px 596px no-repeat; }
   .logo { position: relative; width: 92px; aspect-ratio: 952 / 229; }
   .logo i { position: absolute; inset: 0; background: #fff; -webkit-mask: url(img/nairon-logo.png) center / 100% 100% no-repeat; }
   .logo b { position: absolute; left: 94.96%; top: 76.42%; width: 4.94%; height: 21.4%; background: var(--lapis-300); }
@@ -47,6 +47,12 @@
   .about { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.12); }
   .about .h { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
   .about p { font-size: 13px; line-height: 1.6; letter-spacing: -0.005em; }
+
+  /* Variant d's About runs five lines: a taller stage, a tighter paper. */
+  :root[data-v="d"] { --stage-h: 596px; }
+  :root[data-v="d"] h1 { margin-top: 48px; }
+  :root[data-v="d"] .paper { padding-top: 44px; }
+  :root[data-v="d"] .sec { margin-top: 42px; }
 
   /* ---- Paper ---- */
   .paper { flex: 1; display: flex; flex-direction: column; padding: 50px var(--side) 0; }
@@ -92,7 +98,7 @@
         <div><div class="name">Mahan Javaheri</div><div class="role">Producer · Founder &amp; CMO, Nairon</div></div>
       </div>
     </div>
-    <!-- About variants, picked with ?v= (a when absent). a: we, family portfolio. b: we, no family. c: third person. -->
+    <!-- About variants, picked with ?v= (a when absent). a: we, family portfolio. b: we, no family. c: third person. d: third person, Mahan's longer draft. -->
     <div class="about" data-v="a">
       <div class="h">About us</div>
       <p>We&rsquo;re property management operators with over 7&nbsp;years of experience in tech and AI. We started by managing our family&rsquo;s portfolio and are now expanding. On Ground Truth, we learn from experienced operators and share what we know about AI.</p>
@@ -104,6 +110,10 @@
     <div class="about" data-v="c">
       <div class="h">About the hosts</div>
       <p>Luka and Mahan are property management operators with over 7&nbsp;years of experience in tech and AI. They started by managing a family portfolio and are now expanding. On Ground Truth, they learn from experienced operators and share what they know about AI.</p>
+    </div>
+    <div class="about" data-v="d">
+      <div class="h">About the hosts</div>
+      <p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies. Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand. Ground Truth is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p>
     </div>
     </div>
   </header>
@@ -145,6 +155,7 @@
 <script>
   // Keep only the About block that ?v= names (a when absent).
   const v = new URLSearchParams(location.search).get('v') || 'a';
+  document.documentElement.dataset.v = v;
   document.querySelectorAll('.about[data-v]').forEach((el) => el.dataset.v === v || el.remove());
 </script>
 </body>

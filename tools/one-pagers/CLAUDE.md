@@ -7,11 +7,11 @@ every word stays real text in the PDF, so links click.
 
 | Page | For | Variants |
 |---|---|---|
-| `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person (About block only) |
+| `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person, `?v=d` third person, Mahan's longer draft (About block only; d also gets a taller stage) |
 
 ## Commands
 
-    tools/one-pagers/build.sh podcast-guest a b c   # -> out/podcast-guest-{a,b,c}.pdf
+    tools/one-pagers/build.sh podcast-guest a b c d # -> out/podcast-guest-{a,b,c,d}.pdf
     tools/one-pagers/build.sh podcast-guest         # -> out/podcast-guest.pdf (variant a)
 
 Needs Google Chrome in `/Applications` and python3. Each PDF line must say
