@@ -150,3 +150,7 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:28:38Z]
 [2026-10-29T15:32:12Z] report written: tools/planner/runs/2026-10-06-cursor-oct29a-round-report.md
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:32:15Z]
+batch_log: 95 rows (90 batches, 16 days, 1 kept from the tab) written to Batches!A1:Y96
+batch_log: Daily: 29 days; totals People contacted 2335, Emails sent 2222, Accounts used 1946, Accounts selected 1936, People found 12035, Contacted at searched accounts 2203, New conversations 14; reached to date 1281, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M30 + Daily!O1:O2
