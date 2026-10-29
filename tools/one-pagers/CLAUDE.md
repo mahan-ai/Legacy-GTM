@@ -7,7 +7,7 @@ every word stays real text in the PDF, so links click.
 
 | Page | For | Variants |
 |---|---|---|
-| `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person, `?v=d` third person, Mahan's longer draft (About block only; d also gets a taller stage) |
+| `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person, `?v=d` About Nairon in three paragraphs, Mahan's draft (About block only; d also gets a taller stage) |
 
 ## Commands
 

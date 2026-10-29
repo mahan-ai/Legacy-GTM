@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ground Truth · Guest one-pager</title>
-<!-- Ground Truth guest one-pager, sent to people who reply yes to a podcast invite. A4 (794 x 1122 CSS px), one page.
-     Build: tools/one-pagers/build.sh podcast-guest a b c  (one PDF per About variant; see CLAUDE.md).
+<title>Property Managers of the Future · Guest one-pager</title>
+<!-- Podcast guest one-pager (title on the page: Property Managers of the Future, Mahan 2026-10-29), sent to people who reply yes to a podcast invite. A4 (794 x 1122 CSS px), one page.
+     Build: tools/one-pagers/build.sh podcast-guest a b c d  (one PDF per About variant; see CLAUDE.md).
      Top: dark stage (img/stage-podcast-guest.png, drawn by hero.html from the meta below), title, one line,
-     then one panel: hosts (photo, name, title) and About us. Bottom: the three steps, the three deliverables, the next step.
+     then one panel: hosts (photo, name, title) and the About block. Bottom: the three steps, the three deliverables, the next step.
      Positioning (Luka, 2026-10-28): Luka and Mahan as property management operators with a tech and AI background;
      the page never says what Nairon sells. -->
-<meta name="stage" content="w=794&amp;h=596&amp;cx=1000&amp;top=150&amp;d=1100&amp;sw=90%25%2080%25&amp;sx=95%25&amp;sy=55%25">
+<meta name="stage" content="w=794&amp;h=610&amp;cx=1000&amp;top=164&amp;d=1100&amp;sw=90%25%2080%25&amp;sx=95%25&amp;sy=55%25">
 <style>
   @font-face { font-family: Geist; font-weight: 400; src: url(img/geist-sans-latin-400-normal.woff2); }
   @font-face { font-family: Geist; font-weight: 500; src: url(img/geist-sans-latin-500-normal.woff2); }
@@ -28,12 +28,13 @@
 
   /* ---- Stage ---- */
   .stage { position: relative; height: var(--stage-h); flex: none; color: #fff; padding: 46px var(--side) 0;
-    background: #07080C url(img/stage-podcast-guest.png) center bottom / 794px 596px no-repeat; }
+    background: #07080C url(img/stage-podcast-guest.png) center bottom / 794px 610px no-repeat; }
   .logo { position: relative; width: 92px; aspect-ratio: 952 / 229; }
   .logo i { position: absolute; inset: 0; background: #fff; -webkit-mask: url(img/nairon-logo.png) center / 100% 100% no-repeat; }
   .logo b { position: absolute; left: 94.96%; top: 76.42%; width: 4.94%; height: 21.4%; background: var(--lapis-300); }
-  h1 { margin-top: 62px; font-size: 80px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.94; color: #fff; }
-  .sub { margin-top: 24px; font-size: 22px; font-weight: 500; line-height: 1.38; letter-spacing: -0.022em; color: #fff; }
+  /* one line: 47px measures 672px of the 682px column (Geist 600, -0.05em) */
+  h1 { margin-top: 56px; font-size: 47px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: #fff; white-space: nowrap; }
+  .sub { margin-top: 16px; font-size: 22px; font-weight: 500; line-height: 1.38; letter-spacing: -0.022em; color: #fff; }
 
   .panel { position: absolute; left: var(--side); right: var(--side); bottom: 34px; padding: 18px 24px 20px;
     border-radius: 18px; background: rgb(8 12 24 / 0.7); border: 1px solid rgb(255 255 255 / 0.13); }
@@ -47,12 +48,12 @@
   .about { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.12); }
   .about .h { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
   .about p { font-size: 13px; line-height: 1.6; letter-spacing: -0.005em; }
+  .about p + p { margin-top: 6px; }
 
-  /* Variant d's About runs five lines: a taller stage, a tighter paper. */
-  :root[data-v="d"] { --stage-h: 596px; }
-  :root[data-v="d"] h1 { margin-top: 48px; }
-  :root[data-v="d"] .paper { padding-top: 44px; }
-  :root[data-v="d"] .sec { margin-top: 42px; }
+  /* Variant d's About is three paragraphs: a taller stage, a tighter paper. */
+  :root[data-v="d"] { --stage-h: 610px; }
+  :root[data-v="d"] .paper { padding-top: 40px; }
+  :root[data-v="d"] .sec { margin-top: 36px; }
 
   /* ---- Paper ---- */
   .paper { flex: 1; display: flex; flex-direction: column; padding: 50px var(--side) 0; }
@@ -84,7 +85,7 @@
 
   <header class="stage">
     <div class="logo"><i></i><b></b></div>
-    <h1>Ground Truth</h1>
+    <h1>Property Managers of the Future</h1>
     <p class="sub">A podcast on AI and property management<br>with the leading voices in the space.</p>
 
     <div class="panel">
@@ -98,22 +99,24 @@
         <div><div class="name">Mahan Javaheri</div><div class="role">Producer · Founder &amp; CMO, Nairon</div></div>
       </div>
     </div>
-    <!-- About variants, picked with ?v= (a when absent). a: we, family portfolio. b: we, no family. c: third person. d: third person, Mahan's longer draft. -->
+    <!-- About variants, picked with ?v= (a when absent). a: we, family portfolio. b: we, no family. c: third person. d: About Nairon, Mahan's three-paragraph draft. -->
     <div class="about" data-v="a">
       <div class="h">About us</div>
-      <p>We&rsquo;re property management operators with over 7&nbsp;years of experience in tech and AI. We started by managing our family&rsquo;s portfolio and are now expanding. On Ground Truth, we learn from experienced operators and share what we know about AI.</p>
+      <p>We&rsquo;re property management operators with over 7&nbsp;years of experience in tech and AI. We started by managing our family&rsquo;s portfolio and are now expanding. On the podcast, we learn from experienced operators and share what we know about AI.</p>
     </div>
     <div class="about" data-v="b">
       <div class="h">About us</div>
-      <p>We&rsquo;re new property management operators with over 7&nbsp;years of experience in tech and AI. We started with our own portfolio and are now growing. Ground Truth is where we learn from the operators who know the industry best and share what we&rsquo;ve learned about AI.</p>
+      <p>We&rsquo;re new property management operators with over 7&nbsp;years of experience in tech and AI. We started with our own portfolio and are now growing. The podcast is where we learn from the operators who know the industry best and share what we&rsquo;ve learned about AI.</p>
     </div>
     <div class="about" data-v="c">
       <div class="h">About the hosts</div>
-      <p>Luka and Mahan are property management operators with over 7&nbsp;years of experience in tech and AI. They started by managing a family portfolio and are now expanding. On Ground Truth, they learn from experienced operators and share what they know about AI.</p>
+      <p>Luka and Mahan are property management operators with over 7&nbsp;years of experience in tech and AI. They started by managing a family portfolio and are now expanding. On the podcast, they learn from experienced operators and share what they know about AI.</p>
     </div>
     <div class="about" data-v="d">
-      <div class="h">About the hosts</div>
-      <p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies. Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand. Ground Truth is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p>
+      <div class="h">About Nairon</div>
+      <p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p>
+      <p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p>
+      <p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p>
     </div>
     </div>
   </header>
