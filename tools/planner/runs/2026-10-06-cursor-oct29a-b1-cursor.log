@@ -155,3 +155,17 @@ accounts by size: 11-50 4, 51-250 4
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:09:54Z]
+[commit: committed and pushed to main]   [2026-10-29T15:09:54Z]
+
+$ /usr/bin/python3 -u -m tools.research email1 prepare --plan tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-plan.json --label cursor-oct29a-b1-email1 --batch cursor-oct29a-b1 --facts /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-facts.json --facts tools/research/runs/2026-10-29-cursor-oct29a-hiring-facts.json   [2026-10-29T15:09:54Z]
+run 2026-10-29-cursor-oct29a-b1-email1
+/workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/email1-01.md
+email1  arrived 10  passed 10  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-research-emailable.json   [2026-10-29T15:09:55Z]
+hookable: 0 of 0 -> tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-research-emailable.json 
+[exit 0]
