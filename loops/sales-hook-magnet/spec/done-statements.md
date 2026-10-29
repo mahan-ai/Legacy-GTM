@@ -263,6 +263,8 @@ Exactly 2 TEST hooks and 2 TEST magnets are Live at any time, and every level ha
 - **Covers:** F6.2, F6.3, F6.4, F6.8 (live), F6.9 (live s2), F7.2 (live s2), F11.10 (live s2), F12.4 (s2), F13.4, F13.12 (live part 2), F14.1 (ACTIVE), F14.4 (live activation), F15.1, F15.2 (s2), F15.3, F15.6 (s2), F15.7 (s2), F15.10, F15.11 (live s2), F15.12 (live line), F20.4 (s2), F22.1, F22.6 (s2), F22.7 (live), F23.6 (s2), F23.9 (live, only if a rerun happens), F23.10 (live), F25.2 (s2), F26.6 (window).
 - **Needs eyes (Luka):** the round's email 1s; his approval is the quality gate.
 
+- **AMENDMENT (2026-10-28/29, Luka; LEDGER.md "DS7 plan change").** Stage 2a actually ran as round `sm-s2`: sales only, not every lane together (other lanes' Campaigns rows went Planning for the round and back after dispatch; Luka: "if it sllows then then sales only i dont mind"); `--accounts 4` (max 10 drafts), not 10 (Luka: "moving forward maximum of 10 drafts. no need for more"); and no L1/L2 canary (Luka: "L4 + L3 only"; L2/L1 rows stayed Planning, so there was no L1/L2 donor for magnets 92/93). Luka's one verdict on the round (LEDGER.md "DS7 verdict + dispatch", 2026-10-28T17:54:08Z) carried no email-1 edit, so the `luka_edit: yes` proof this statement expects (and F13.4) carries to DS9, by this statement's own "If he rejects every sales email" path.
+
 ## DS8 · Stage 2b: step 1 went out, the canary yeses got "on it" under a card naming the hook and magnet, the Magnet needed and delivery legs worked in prod, and the canaries were cleaned
 
 - **Claim:** after activation, step 1 sent in every campaign used; each canary yes got the on-time "on it"; the parent card shows the Hook and Magnet sections; the list, the delivery draft, the refused Send and the delivered Send work in prod; no new Slack post; every dispatched lead resolves; the canaries are cleaned and never counted.
@@ -282,6 +284,12 @@ Exactly 2 TEST hooks and 2 TEST magnets are Live at any time, and every level ha
   - **Cleanup:** `canary-clean` dry (entries listed), `--apply`, `magnet_list show`, dry again printing `0 canary entries` (the kept canary excepted, named); `writeback.py <T> --adjust Email:sales=-<N> --note 'e2e canaries' --apply`, then `batch_log.py verify --day <T>` printing `0 mismatch(es)`; the north-star line equal to DS7's.
 - **Covers:** F15.4, F16.2 (s2), F16.3 (prod), F16.4 (prod), F16.6 (live texts), F16.9 (after canaries), F16.14 (prod), F16.16 (prod), F16.17 (live), F16.18 (prod), F17.2, F17.3, F17.4, F18.2, F18.3 (prod), F18.4 (prod), F18.6 (prod), F18.12 (live), F19.2, F22.2, F22.3, F22.4, F22.5, F22.11 (live).
 - **Needs eyes (Luka):** the "on it" wording and the seed folders.
+
+- **AMENDMENT (2026-10-28, Luka: "Draft in Slack, I send (Recommended)"; W5o).** A canary yes (or any reply on a magnet thread) no longer auto-sends "on it": it becomes a Slack draft card naming the Hook and Magnet and the M92/M93 link, which Luka sends; the send shows as `SENT` in HISTORY, "delivered ... via send" in THREAD, and `manual_sends 1` (never `auto_sends: 1`). Legs of this statement that no longer apply as written, because M92/M93 are link magnets delivered by a draft of the auto-reply, not custom work:
+  - the auto-sent "on it" + call-offer leg (the 180-330 s gap, `auto_sends: 1`) — replaced by the draft-card-then-Send leg above;
+  - Canary 2's delivery-draft leg (`magnet-draft`, the `[MAGNET LINK]` placeholder, the `magnet_link_missing` refusal, Edit-then-Send) — a link magnet's link is already in the Reply context, so the yes-reply draft carries the real link from the start; there is no placeholder leg to replace;
+  - the `deliver_by = yes + 5` / "Magnet needed" wait for custom work — a link magnet counts as delivered once Luka's Send goes out on the yes reply itself, not on a later day-3 draft.
+  The parent-card Hook/Magnet sections, the Magnet-needed list entry up to delivery, Slack thread-ts checks, and the cleanup/health/resolution legs are unchanged.
 
 ## DS9 · The TEST hook swap kept 2 and 2 with full coverage, and a prod Grok round of 10 accounts ran the same chain with the treg hiring check and dispatched once, exactly as approved
 
@@ -307,6 +315,8 @@ Exactly 2 TEST hooks and 2 TEST magnets are Live at any time, and every level ha
   - **Watch, never blocking:** the kept prod canary's real day-3 draft, reported if it landed.
 - **Covers:** F2.6, F2.7 (swap), F3.3 (swap), F5.1 (swap), F6.9 (live s3), F8.8 (live), F10.1, F10.2, F10.3, F10.6, F10.7, F11.4 (s3), F11.5 (Cursor), F11.7 (s3), F11.10 (live s3), F12.3, F12.4 (s3), F12.5, F13.4 (only if stage 2 had no edit), F14.5, F15.2 (s3), F15.6 (s3), F15.7 (s3), F15.11 (live s3), F16.1 (swap), F16.2 (s3), F18.3 (watch), F20.4 (s3), F22.6 (s3), F22.10 (s3), F23.6 (s3), F23.9 (live, only if a rerun happens), F24.4 (s3-x), F25.2 (s3).
 - **Needs eyes (Luka):** the Grok round's emails, and his acceptance of any pair listed "not exercised".
+
+- **AMENDMENT (2026-10-29, Luka, AskUserQuestion "DS9 stage 3").** The swap claimed above (H90 -> H93, H91 -> H92) did not run. The actual swap: H91 -> Idea and H92 -> Live, with H90 kept Live (not H90/H91 -> H93/H92; H93 "stays Dropped"). Pairs are H90x92, H90x93, H92x92, and H92x93 only if Luka ticks it (he has named only H92xM92 so far: LEDGER.md W5t). 9b's round is 8 accounts, not 10, with the 10-draft cap, sales only (Luka: "8 accounts, cap 10 drafts (Recommended)"; "Sales only (Recommended)"). Before Luka's relayed approval, the round also goes through his desk review (the Magnet Email Desk, full sequence) and a fingerprint-gate pass (DS7's `fingerprint set ... N same · 0 changed`), the same door stage 2a used — his desk review and the fingerprint gate are required ahead of the quoted approval line, not optional. The `luka_edit: yes` proof carried from DS7 (this statement's own dependency note) is satisfied here.
 
 ## DS10 · Go-live: phase 1 is live and recorded, and the HOLD stays
 

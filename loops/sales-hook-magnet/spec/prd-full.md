@@ -213,6 +213,7 @@
   ```
   - The first command is the loop's diff, and it is what the criterion judges.
   - The second lists other sessions' commits on those paths, labelled "other sessions, not ours". It is printed and never counted.
+- **AMENDMENT (2026-10-29):** Luka's 2026-10-28/29 rulings on the test rounds (sales-only, lower account/draft caps, no L1/L2 canary, magnets M92/M93 in place of 90/91, the stage-3 hook swap replaced with H92+H90/H91 back to Idea/H93 Dropped, every magnet-thread reply as a Slack draft Luka sends, plus the canary-routing/dispatch-timeout and activate lead-count fixes) are recorded as dated amendment notes in `CONTEXT.md` §§2.4, 3.13, 3.14, 10, 11 and in `spec/done-statements.md` DS7-DS9. See `context/process/decisions.md` 2026-10-28 and 2026-10-29, and `LEDGER.md` W5o-W5t.
 
 ---
 
