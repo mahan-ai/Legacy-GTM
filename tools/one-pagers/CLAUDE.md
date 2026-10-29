@@ -7,6 +7,7 @@ every word stays real text in the PDF, so links click.
 
 | Page | For | Variants |
 |---|---|---|
+| `podcast-guest-midnight.html`, `-cards.html`, `-editorial.html` | Three alternative designs of the same page (variant d copy, 2026-10-29): all-dark and centred with the planet as a horizon; paper with a dark hero card and white cards; all-paper report style with hairline rows and a dark CTA band | none |
 | `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person, `?v=d` About Nairon in three paragraphs, Mahan's draft (About block only) |
 
 ## Commands
@@ -58,3 +59,10 @@ The paper's two groups spread evenly over what the header leaves.
   `window.top` and renders black; the variable is `y0`.
 - Read `h`/`w` from the stage query anchored on `&h=`/`&w=`, or `sw=`
   matches first.
+- Chrome's PDF drops a semi-transparent radial gradient painted on a rounded
+  box (the cards CTA glow vanished); put the glow on its own clipped layer.
+- On a page whose art covers the whole sheet (midnight), the CSS-masked logo
+  printed with a faint box behind it; that page draws the logo PNG as an image.
+- A line that fits by a fraction of a pixel on screen can still wrap in the PDF:
+  measure the natural width (a nowrap span's getBoundingClientRect) and leave a
+  few px of room.

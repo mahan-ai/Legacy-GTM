@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Property Managers of the Future · Guest one-pager</title>
+<!-- Podcast guest one-pager, "cards" design: the same copy as podcast-guest.html variant d, laid out as cards on paper.
+     A4 (794 x 1122 CSS px), one page, 32px margin all round. Build: tools/one-pagers/build.sh podcast-guest-cards
+     Top to bottom: dark hero card (img/stage-podcast-guest-cards.png, drawn by hero.html from the meta below) with the
+     title, subheadline and hosts; About Nairon as a two-column row on paper; How it works and What you receive as two
+     white cards; the next step as a dark card. The hero takes whatever height the rest leaves; its art is drawn 420px
+     tall and pinned to the bottom, so the planet keeps its place in the lower right corner. -->
+<meta name="stage" content="w=730&amp;h=420&amp;cx=860&amp;top=250&amp;d=760&amp;sw=90%25%2090%25&amp;sx=92%25&amp;sy=85%25">
+<style>
+  @font-face { font-family: Geist; font-weight: 400; src: url(img/geist-sans-latin-400-normal.woff2); }
+  @font-face { font-family: Geist; font-weight: 500; src: url(img/geist-sans-latin-500-normal.woff2); }
+  @font-face { font-family: Geist; font-weight: 600; src: url(img/geist-sans-latin-600-normal.woff2); }
+  @page { size: A4; margin: 0; }
+  :root {
+    --paper: #fbfaf6; --ink: #14171f; --lapis: #0f6bd4; --lapis-300: #4a9cff; --ice: #9ccbff; --wash: #e9f1fc;
+    --hairline: #14171f1a; --dark: #0a1322;
+    --gap: 32px;   /* between groups, and the page margin */
+    --pad: 30px;   /* inside every card; the About row is inset by the same amount so all text shares one left edge */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 794px; height: 1122px; }
+  body { font-family: Geist, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .page { width: 794px; height: 1122px; overflow: hidden; padding: var(--gap); display: flex; flex-direction: column; gap: var(--gap); }
+
+  /* ---- Hero card ---- */
+  .hero { flex: 1; display: flex; flex-direction: column; justify-content: space-between; color: #fff;
+    padding: var(--pad); border-radius: 24px;
+    background: #07080C url(img/stage-podcast-guest-cards.png) center bottom / 730px 420px no-repeat; }
+  .logo { position: relative; width: 88px; aspect-ratio: 952 / 229; }
+  .logo i { position: absolute; inset: 0; background: #fff; -webkit-mask: url(img/nairon-logo.png) center / 100% 100% no-repeat; }
+  .logo b { position: absolute; left: 94.96%; top: 76.42%; width: 4.94%; height: 21.4%; background: var(--lapis-300); }
+  /* One line each, sized to the 670px inside the card: the title at 46px measures 657px, the sub at 18.5px 663px. */
+  h1 { font-size: 46px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+  .sub { margin-top: 14px; font-size: 18.5px; font-weight: 500; line-height: 1.3; letter-spacing: -0.022em; white-space: nowrap; }
+
+  .hosts { display: flex; gap: 40px; }
+  .host { display: flex; align-items: center; gap: 13px; }
+  .host img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 50% 22%;
+    border: 1.5px solid rgb(255 255 255 / 0.22); flex: none; }
+  .host .name { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; }
+  .host .role { font-size: 12px; font-weight: 500; color: var(--ice); margin-top: 3px; }
+
+  /* ---- About, on paper ---- */
+  h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+  .about { flex: none; display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 0 var(--pad); }
+  .about h2 { margin-top: 1px; }
+  .about p { font-size: 14px; line-height: 1.6; letter-spacing: -0.01em; text-wrap: pretty; }
+  .about p + p { margin-top: 10px; }
+
+  /* ---- Two white cards ---- */
+  .cards { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--hairline); border-radius: 18px; padding: var(--pad); }
+  .card h2 { margin-bottom: 18px; }
+  .list { display: flex; flex-direction: column; gap: 18px; }
+  .item { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--lapis); color: #fff; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; }
+  .item:not(:last-child) .num::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: -12px; width: 1px;
+    background: rgb(15 107 212 / 0.25); }
+  .ico { width: 34px; height: 34px; border-radius: 10px; background: var(--wash); display: flex; align-items: center; justify-content: center; }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: var(--lapis); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 4px; }
+  .item p { font-size: 12.5px; line-height: 1.55; text-wrap: pretty; }
+
+  /* ---- Next step card ---- */
+  /* Chrome's PDF drops a translucent radial-gradient on a rounded box, so the lapis glow is its own layer, clipped by the card. */
+  .cta { flex: none; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    color: #fff; padding: 26px var(--pad); border-radius: 24px; background: var(--dark); }
+  .cta::before { content: ""; position: absolute; right: -170px; top: -64px; width: 480px; height: 224px;
+    background: radial-gradient(closest-side, rgb(15 107 212 / 0.6), rgb(15 107 212 / 0)); }
+  .cta > * { position: relative; }
+  .cta .t { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+  .cta .s { font-size: 12.5px; margin-top: 5px; }
+  .pill { flex: none; display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 6px 6px 6px 18px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .pill .disc { width: 30px; height: 30px; border-radius: 50%; background: var(--lapis); display: flex; align-items: center; justify-content: center; }
+  .pill svg { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="logo"><i></i><b></b></div>
+    <div>
+      <h1>Property Managers of the Future</h1>
+      <p class="sub">A podcast on AI and property management with the leading voices in the space.</p>
+    </div>
+    <div class="hosts">
+      <div class="host">
+        <img src="img/luka-eric.webp" alt="Luka Erić">
+        <div><div class="name">Luka Erić</div><div class="role">Host · Founder &amp; CEO, Nairon</div></div>
+      </div>
+      <div class="host">
+        <img src="img/mahan-javaheri.webp" alt="Mahan Javaheri">
+        <div><div class="name">Mahan Javaheri</div><div class="role">Producer · Founder &amp; CMO, Nairon</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="about">
+    <h2>About Nairon</h2>
+    <div>
+      <p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p>
+      <p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p>
+      <p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p>
+    </div>
+  </section>
+
+  <div class="cards">
+    <section class="card">
+      <h2>How it works</h2>
+      <div class="list">
+        <div class="item"><div class="num">1</div><div><h3>Introductory call</h3><p>20 minutes with us to get to know each other better.</p></div></div>
+        <div class="item"><div class="num">2</div><div><h3>Preparation</h3><p>We research you and your company before the recording.</p></div></div>
+        <div class="item"><div class="num">3</div><div><h3>Recording</h3><p>A dedicated hour on video with Luka and Mahan.</p></div></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>What you receive</h2>
+      <div class="list">
+        <div class="item">
+          <div class="ico"><svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="9.5" height="8" rx="2"/><path d="M11 7l3.5-2v6L11 9"/></svg></div>
+          <div><h3>The full raw recording</h3><p>The complete conversation in video and audio, yours to keep.</p></div>
+        </div>
+        <div class="item">
+          <div class="ico"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7.2 6.2v3.6L10 8z"/></svg></div>
+          <div><h3>3 to 5 short-form clips</h3><p>Edited and captioned for LinkedIn, Instagram and YouTube Shorts.</p></div>
+        </div>
+        <div class="item">
+          <div class="ico"><svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></div>
+          <div><h3>Published and promoted</h3><p>Released on YouTube and naironai.com, and shared on LinkedIn with you tagged.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta">
+    <div>
+      <div class="t">Next step: a 20-minute introductory call</div>
+      <div class="s">Pick a time that works for you, or reply to the email.</div>
+    </div>
+    <a class="pill" href="https://cal.com/luka-eric-vuqogn/podcast-guest-call">Book a call<span class="disc"><svg viewBox="0 0 12 12"><path d="M2.5 6h7M6.5 3l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </section>
+
+</div>
+</body>
+</html>

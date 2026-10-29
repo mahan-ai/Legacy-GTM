@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Property Managers of the Future · Guest one-pager</title>
+<!-- Podcast guest one-pager, "editorial" design (2026-10-29): all paper, one left edge at 56px, ink text.
+     Build: tools/one-pagers/build.sh podcast-guest-editorial
+     Top: ink logo, a short lapis rule, title, subheadline, hosts. Then hairline sections with a label column
+     (About Nairon, How it works, What you receive). The CTA band is the only dark element; the planet
+     (img/stage-podcast-guest-editorial.png, drawn by hero.html from the meta below) rises on its right.
+     Copy is variant d of podcast-guest.html. Positioning (Luka, 2026-10-28): never say what Nairon sells. -->
+<meta name="stage" content="w=794&amp;h=240&amp;cx=700&amp;top=70&amp;d=560&amp;sw=120%25%20160%25&amp;sx=85%25&amp;sy=100%25">
+<style>
+  @font-face { font-family: Geist; font-weight: 400; src: url(img/geist-sans-latin-400-normal.woff2); }
+  @font-face { font-family: Geist; font-weight: 500; src: url(img/geist-sans-latin-500-normal.woff2); }
+  @font-face { font-family: Geist; font-weight: 600; src: url(img/geist-sans-latin-600-normal.woff2); }
+  @page { size: A4; margin: 0; }
+  :root {
+    --paper: #fbfaf6; --ink: #14171f; --lapis: #0f6bd4; --lapis-300: #4a9cff;
+    --hairline: #14171f26; --hairline-soft: #14171f14; --side: 56px; --major: 32px; --label: 136px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 794px; height: 1122px; }
+  body { font-family: Geist, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .page { width: 794px; height: 1122px; overflow: hidden; display: flex; flex-direction: column; }
+  .top { padding: 48px var(--side) 0; }
+
+  /* ---- Masthead ---- */
+  .logo { position: relative; width: 92px; aspect-ratio: 952 / 229; }
+  .logo i { position: absolute; inset: 0; background: var(--ink); -webkit-mask: url(img/nairon-logo.png) center / 100% 100% no-repeat; }
+  .logo b { position: absolute; left: 94.96%; top: 76.42%; width: 4.94%; height: 21.4%; background: var(--lapis); }
+  .rule { width: 32px; height: 3px; background: var(--lapis); margin-top: var(--major); }
+  /* One line each: the title at 47px measures 672px and the sub at 18.5px 663px of the 682px column. */
+  h1 { margin-top: 12px; font-size: 47px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+  .sub { margin-top: 12px; font-size: 18.5px; font-weight: 400; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
+
+  .hosts { margin-top: 25px; display: flex; gap: 44px; }
+  .host { display: flex; align-items: center; gap: 13px; }
+  .host img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; flex: none; }
+  .host .name { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+  .host .role { font-size: 12px; font-weight: 400; margin-top: 3px; }
+
+  /* ---- Sections: a label column, then the content ---- */
+  .sec { display: grid; grid-template-columns: var(--label) 1fr; margin-top: var(--major); padding-top: 26px; border-top: 1px solid var(--hairline); }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--lapis); line-height: 20px; }
+  .about p { font-size: 13.5px; line-height: 1.6; letter-spacing: -0.01em; text-wrap: pretty; }
+  .about p + p { margin-top: 8px; }
+
+  .row { display: grid; grid-template-columns: 26px 164px 1fr; column-gap: 12px; align-items: baseline;
+    padding: 11px 0; border-top: 1px solid var(--hairline-soft); }
+  .row:first-child { padding-top: 0; border-top: 0; }
+  .row:last-child { padding-bottom: 0; }
+  .k { font-size: 13px; font-weight: 600; color: var(--lapis); line-height: 20px; }
+  .ico { align-self: start; height: 20px; display: flex; align-items: center; }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: var(--lapis); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; line-height: 20px; }
+  .row p { font-size: 12.5px; line-height: 20px; text-wrap: balance; }
+
+  /* ---- Next step: the one dark band, the planet rising on its right (art pinned to the bottom) ---- */
+  .cta { flex: 1; margin-top: 30px; padding: 0 var(--side); color: #fff; display: flex; flex-direction: column; justify-content: center;
+    background: #07080C url(img/stage-podcast-guest-editorial.png) center bottom / 794px 240px no-repeat; }
+  .cta .t { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+  .cta .s { font-size: 12.5px; margin-top: 6px; }
+  .pill { align-self: flex-start; margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 6px 6px 6px 18px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .pill .disc { width: 30px; height: 30px; border-radius: 50%; background: var(--lapis); display: flex; align-items: center; justify-content: center; }
+  .pill svg { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div class="logo"><i></i><b></b></div>
+    <div class="rule"></div>
+    <h1>Property Managers of the Future</h1>
+    <p class="sub">A podcast on AI and property management with the leading voices in the space.</p>
+
+    <div class="hosts">
+      <div class="host">
+        <img src="img/luka-eric.webp" alt="Luka Erić">
+        <div><div class="name">Luka Erić</div><div class="role">Host · Founder &amp; CEO, Nairon</div></div>
+      </div>
+      <div class="host">
+        <img src="img/mahan-javaheri.webp" alt="Mahan Javaheri">
+        <div><div class="name">Mahan Javaheri</div><div class="role">Producer · Founder &amp; CMO, Nairon</div></div>
+      </div>
+    </div>
+
+    <section class="sec">
+      <h2>About Nairon</h2>
+      <div class="about">
+        <p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p>
+        <p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p>
+        <p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>How it works</h2>
+      <div>
+        <div class="row"><span class="k">01</span><h3>Introductory call</h3><p>20 minutes with us to get to know each other better.</p></div>
+        <div class="row"><span class="k">02</span><h3>Preparation</h3><p>We research you and your company before the recording.</p></div>
+        <div class="row"><span class="k">03</span><h3>Recording</h3><p>A dedicated hour on video with Luka and Mahan.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What you receive</h2>
+      <div>
+        <div class="row"><span class="ico"><svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="9.5" height="8" rx="2"/><path d="M11 7l3.5-2v6L11 9"/></svg></span>
+          <h3>The full raw recording</h3><p>The complete conversation in video and audio, yours to keep.</p></div>
+        <div class="row"><span class="ico"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7.2 6.2v3.6L10 8z"/></svg></span>
+          <h3>3 to 5 short-form clips</h3><p>Edited and captioned for LinkedIn, Instagram and YouTube Shorts.</p></div>
+        <div class="row"><span class="ico"><svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></span>
+          <h3>Published and promoted</h3><p>Released on YouTube and naironai.com, and shared on LinkedIn with you tagged.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta">
+    <div class="t">Next step: a 20-minute introductory call</div>
+    <div class="s">Pick a time that works for you, or reply to the email.</div>
+    <a class="pill" href="https://cal.com/luka-eric-vuqogn/podcast-guest-call">Book a call<span class="disc"><svg viewBox="0 0 12 12"><path d="M2.5 6h7M6.5 3l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </section>
+
+</div>
+</body>
+</html>
