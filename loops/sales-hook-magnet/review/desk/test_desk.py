@@ -13,10 +13,17 @@ that file is present.
    no fetch/eval; refuses a page that would hold one.
 3. the page, run in node with a tiny DOM stand-in: header line, 3 mail cards
    per lead, subjects, and every email body exactly, paragraph breaks kept.
-4. send_records --compare (build stubbed with fixture data): identical set
-   exit 0; a 1-character change exit 1; a removed lead exit 1; a file for
-   another batch exit 2.
+4. send_records --compare (build stubbed with fixture data), each of
+   compare()'s branches pinned on its own so disabling any one of them
+   fails this test: identical set exit 0; a 1-character text change, an
+   address change, a campaign change, an added lead, a removed lead and a
+   campaign's own copy_hash change each exit 1 and name the lead/campaign;
+   a hand-edited (tampered) snapshot file exit 1; a file for another batch
+   exit 2; an AttioError/SmartleadError raised while building exit 2, one
+   line, no traceback.
 5. extract.text_of keeps paragraph breaks (HTML and plain text).
+6. extract.write_snapshot never overwrites an existing snapshot with
+   different content under the same set hash.
 """
 from __future__ import annotations
 
@@ -228,13 +235,103 @@ def main() -> int:
         gone = fewer['records'].pop()
         code, txt = run(fewer)
         check('compare a removed lead: exit 1', code == 1 and f"removed: {gone['name']}" in txt)
+
+        # each remaining compare() branch, isolated so disabling just it fails this test
+        added = copy.deepcopy(snap)
+        extra = copy.deepcopy(added['records'][0])
+        extra['record_id'] = 'zz-added-unreviewed-001'
+        extra['name'] = 'Added Lead'
+        added['records'].append(extra)
+        code, txt = run(added)
+        check('compare an added (unreviewed) lead: exit 1', code == 1)
+        check("compare prints '... 0 changed · 1 added · 0 removed' and names the lead",
+              'fingerprints: 5 same · 0 changed · 1 added · 0 removed' in txt and f"added:   {extra['name']}" in txt)
+
+        addr = copy.deepcopy(snap)
+        r3 = addr['records'][1]
+        r3['email'] = 'changed-' + (r3['email'] or '')
+        code, txt = run(addr)
+        check('compare an address change for a lead: exit 1', code == 1)
+        check("compare names the lead and calls out 'email address', fingerprint untouched",
+              f"changed: {r3['name']}" in txt and 'email address' in txt)
+
+        campmove = copy.deepcopy(snap)
+        r4 = campmove['records'][3]
+        old_cname = r4['campaign_name']
+        r4['campaign_id'], r4['campaign_name'] = '9999999', 'sales/Other/campaign'
+        code, txt = run(campmove)
+        check('compare a campaign change for a lead: exit 1', code == 1)
+        check('compare names the lead and shows old campaign -> new campaign',
+              f"changed: {r4['name']}" in txt and f"campaign {old_cname} -> {r4['campaign_name']}" in txt)
+
+        copyhash = copy.deepcopy(snap)
+        cid = next(iter(copyhash['campaigns']))
+        cname = copyhash['campaigns'][cid]['name']
+        copyhash['campaigns'][cid]['copy_hash'] = 'deadbeef' + copyhash['campaigns'][cid]['copy_hash'][8:]
+        code, txt = run(copyhash)
+        check("compare a campaign copy change (copy_hash, no lead field moved): exit 1", code == 1)
+        check('compare names the campaign whose own step copy changed',
+              'campaign copy changed' in txt and cname in txt)
+
+        tampered = copy.deepcopy(snap)
+        tampered['set_hash'] = 'f' * 64     # hand-edited: no longer matches its own records
+        tpath = os.path.join(tmp, f'{B}-tampered.json')
+        json.dump(tampered, open(tpath, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        code, txt = run(snap, path=tpath)   # the live build is identical; only the file was tampered
+        check('compare a hand-edited (tampered) snapshot file: exit 1', code == 1 and 'was edited' in txt)
+
         code, txt = run(snap, batch='sm-s9-b9')
         check('compare against a file for another batch: exit 2', code == 2 and 'CANNOT RUN' in txt)
+
+        # an Attio/Smartlead client error while building: exit 2, one line, never a traceback/exit 1
+        import tools.ingest.attio as _attio_mod
+        import tools.ingest.smartlead as _smartlead_mod
+
+        def _raiser(e):
+            def _fn(b, **k):
+                raise e
+            return _fn
+
+        for err in (_attio_mod.AttioError('ATTIO_API_KEY is not set'),
+                    _smartlead_mod.SmartleadError('smartlead GET /campaigns/1 -> 500: boom')):
+            srm.build = _raiser(err)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()) as o, contextlib.redirect_stderr(io.StringIO()) as e:
+                    c = srm.main([B])
+                crashed = False
+            except Exception:
+                c, crashed = None, True
+            finally:
+                srm.build = real_build
+            name = type(err).__name__
+            check(f'{name} from build(): caught, exit 2, never a traceback', not crashed and c == 2)
+            check(f'{name}: one-line cause on stderr naming it', not crashed and
+                  e.getvalue().strip().count('\n') == 0 and str(err) in e.getvalue())
 
         # 5. dev-thread text keeps paragraph breaks
         h = '<html><head><style>p{}</style></head><body><p>Hi John,</p>\n<p>Line one\n continues.</p><p>Best,<br>Luka</p><blockquote>old</blockquote>'
         check('text_of: HTML paragraphs kept, source newlines ignored', extract.text_of(h) == 'Hi John,\n\nLine one continues.\n\nBest,\nLuka')
         check('text_of: plain-text breaks kept', extract.text_of('Hi John,\r\n\r\nBody.\n\n\nBest,\nLuka') == 'Hi John,\n\nBody.\n\nBest,\nLuka')
+
+        # 6. extract.write_snapshot never overwrites an existing snapshot with different content
+        snaps_tmp = os.path.join(tmp, 'snapshots')
+        built_a = copy.deepcopy(snap)
+        p1, s1 = extract.write_snapshot(B, built_a, snaps_tmp)
+        check('write_snapshot: first write for a hash succeeds', s1 == 'written' and os.path.exists(p1))
+        p2, s2 = extract.write_snapshot(B, copy.deepcopy(built_a), snaps_tmp)
+        check('write_snapshot: an identical re-run (only built_at could differ) is a no-op',
+              s2 == 'unchanged' and p2 == p1)
+        built_b = copy.deepcopy(built_a)
+        bcid = next(iter(built_b['campaigns']))
+        built_b['campaigns'][bcid]['copy_hash'] = 'changed-' + built_b['campaigns'][bcid]['copy_hash']
+        check('same set hash, different campaign copy_hash (the hash does not cover it)',
+              built_b['set_hash_short'] == built_a['set_hash_short'])
+        with contextlib.redirect_stderr(io.StringIO()) as e3:
+            p3, s3 = extract.write_snapshot(B, built_b, snaps_tmp)
+        check('write_snapshot: refuses to overwrite a different build under the same hash',
+              s3 == 'refused' and p3 == p1 and 'REFUSED' in e3.getvalue())
+        check('write_snapshot: the file already on disk is untouched by the refusal',
+              json.load(open(p3, encoding='utf-8')) == built_a)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

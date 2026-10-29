@@ -17,7 +17,13 @@ Run from the repo root with .env sourced:
 SNAPSHOT is the snapshots/<B>-<set hash>.json extract.py wrote for the page
 Luka reviewed (a --out file or the desk's data.json also work). --compare prints
 'fingerprints: <n> same · <k> changed · <a> added · <r> removed' and exits 1
-when anything differs (0 = identical, 2 = could not run).
+when anything differs: a lead's own text/campaign/address moved, a lead was
+added or removed, a campaign's own step copy changed, or the snapshot file
+itself was hand-edited (its stored set hash no longer matches its records).
+0 = identical, 2 = could not run at all -- no report for this batch, a file
+for another batch, or an Attio/Smartlead client error (AttioError,
+SmartleadError, including a missing ATTIO_API_KEY/SMARTLEAD_API_KEY): one
+line on stderr, never a traceback, never exit 1.
 
 Nothing here writes: Attio(dry_run=True).by_ids and Smartlead GETs only.
 
@@ -36,8 +42,9 @@ from datetime import datetime, timezone
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)             # the gtm-hub repo root, from any cwd
-from tools.ingest.attio import Attio as A                       # noqa: E402
+from tools.ingest.attio import Attio as A, AttioError            # noqa: E402
 from tools.ingest import dispatch, review, sales_send as ss     # noqa: E402
+from tools.ingest.smartlead import SmartleadError                # noqa: E402
 
 PUSHED = ('subject_1', 'email_1', 'email_2', 'email_3')          # the 4 custom variables
 LEVEL_ORDER = {'L4': 0, 'L3': 1, 'L2': 2, 'L1': 3}
@@ -296,7 +303,11 @@ def main(argv) -> int:
     try:
         old = _batch_from_file(argv[argv.index('--compare') + 1], batch) if '--compare' in argv else None
         new = build(batch)
-    except (CannotRun, OSError, ValueError) as e:
+    except (CannotRun, OSError, ValueError, AttioError, SmartleadError) as e:
+        # Attio/Smartlead client errors (a timeout, a 500, a missing
+        # ATTIO_API_KEY/SMARTLEAD_API_KEY -- both raise with "... is not
+        # set") land here too: one line, never a traceback, never exit 1
+        # (exit 1 means "the reviewed set moved", not "could not check").
         print(f'CANNOT RUN: {e}', file=sys.stderr)
         return 2
     if old is not None:

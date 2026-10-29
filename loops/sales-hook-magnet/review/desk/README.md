@@ -23,6 +23,7 @@ python3 $D/build.py                        # -> $D/magnet-email-desk.html
 - You can list several batches. `--dev` adds the dev e2e threads (what Smartlead actually sent to our own inbox).
 - Rebuild and republish after any Attio edit or `set-magnet`. The hash will change.
 - `data.json`, `snapshots/` and the page hold real names and addresses, so they are gitignored. Copy the reviewed snapshot into `loops/sales-hook-magnet/evidence/` (as DS7 did).
+- `fixtures/published-v4.html` is the one exception: it is committed. It holds the same real names and addresses as the committed `evidence/DS7/desk-snapshot-sm-s2-b1-5d05be33abfa.json` it was built from (set `5d05be33abfa`) — nothing is exposed by it that isn't already in that evidence file — and it is pinned forever as the test's golden page for that one reviewed set, never regenerated.
 
 ## 2. Compare right before `approve_drafts --apply`
 
@@ -33,8 +34,12 @@ PYTHONPATH=. python3 $D/send_records.py <B> --compare $D/snapshots/<B>-<hash fro
 - The output is `fingerprints: <n> same · <k> changed · <a> added · <r> removed`, followed by the leads that moved.
 - Exit codes:
   - `0`: the set is the one Luka reviewed. Approve.
-  - `1`: something moved. Rebuild, have Luka re-review, then compare again.
-  - `2`: the compare could not run (no review report, or the file is not for this batch).
+  - `1`: something moved — a lead's text, campaign or address, a lead added or removed,
+    a campaign's own step copy, or the snapshot file itself was hand-edited (its stored
+    set hash no longer matches its records). Rebuild, have Luka re-review, then compare again.
+  - `2`: the compare could not run at all — no review report, the file is not for this
+    batch, or an Attio/Smartlead client error (a timeout, a 500, a missing API key).
+    One line on stderr, never a traceback, never exit 1.
 - Use the hash-named snapshot that matches the page Luka saw. `data.json` is overwritten on every build.
 
 ## 3. Publish (the coordinator does this)
@@ -51,8 +56,8 @@ Same page id every time, so Luka's link stays the same and every publish is a ne
 |---|---|
 | `send_records.py` | One record per sales pick of batch B, read live; the fingerprint; `--compare`. `<B> [--out F] [--full]` prints or saves the records. |
 | `extract.py` | `data.json` for the page (config + records per batch) and the hash-named snapshot. |
-| `build.py` | Inlines `template.html` + `app.js` + `data.json` into one page. Refuses `<script src`, `fetch(`, `eval(`, `new Function`. `[--data F] [--out F]`. |
-| `template.html`, `app.js` | The page Luka reviewed on 2026-10-28 (published v4), taken from it verbatim: light theme, paragraph breaks kept, full sequence per lead. |
+| `build.py` | Inlines `template.html` + `app.js` + `data.json` into one page. Refuses `<script src`, `fetch(`, `eval(`, `new Function` — per its own docstring, the page "loads no script from anywhere and fetches nothing". `[--data F] [--out F]`. |
+| `template.html`, `app.js` | The page Luka reviewed on 2026-10-28 (published v4), taken from it verbatim: light theme, paragraph breaks kept, full sequence per lead. `template.html` loads one external resource, a Google Fonts stylesheet `<link>` — not a script and not a `fetch(`, so it isn't one of build.py's refusals, and nothing else leaves the page. |
 | `test_desk.py` | The offline test (no network, no `.env`). |
 | `fixtures/published-v4.html` | That reviewed page, the test's golden file (set `5d05be33abfa`). |
 
