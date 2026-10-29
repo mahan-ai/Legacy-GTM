@@ -6,7 +6,7 @@
 <!-- Podcast guest one-pager, "cards" design: the same copy as podcast-guest.html variant d, laid out as cards on paper.
      A4 (794 x 1122 CSS px), one page, 32px margin all round. Build: tools/one-pagers/build.sh podcast-guest-cards
      Top to bottom: dark hero card (img/stage-podcast-guest-cards.png, drawn by hero.html from the meta below) with the
-     title, subheadline and hosts; About Nairon as a two-column row on paper; How it works and What you receive as two
+     title, subheadline and hosts; About Nairon as a two-column row on paper (?v=1/2/3 swap in the three iterations of that block); How it works and What you receive as two
      white cards; the next step as a dark card. The hero takes whatever height the rest leaves; its art is drawn 420px
      tall and pinned to the bottom, so the planet keeps its place in the lower right corner. -->
 <meta name="stage" content="w=730&amp;h=420&amp;cx=860&amp;top=250&amp;d=760&amp;sw=90%25%2090%25&amp;sx=92%25&amp;sy=85%25">
@@ -51,6 +51,24 @@
   .about { flex: none; display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: center; padding: 0 var(--pad); }
   .about p { font-size: 14px; line-height: 1.6; letter-spacing: -0.01em; text-wrap: pretty; }
   .about p + p { margin-top: 10px; }
+
+  /* ---- About, iterations (?v=1/2/3; 0 or none is the two-column row above) ---- */
+  /* 1: three columns on paper, each under a hairline that starts with a short lapis accent */
+  .ab-cols { flex: none; padding: 0 var(--pad); }
+  .ab-cols h2 { margin-bottom: 18px; }
+  .ab-cols .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .ab-cols p { position: relative; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 13px; line-height: 1.6; text-wrap: pretty; }
+  .ab-cols p::before { content: ""; position: absolute; left: 0; top: -1px; width: 32px; height: 2px; background: var(--lapis); }
+  /* 2: a white card like the two below, one brand tile per paragraph */
+  .ab-card { flex: none; }
+  .ab-card .item { align-items: center; }
+  .ab-card .item p { font-size: 13.5px; line-height: 1.55; }
+  /* 3: a small lapis label, the first paragraph as a lead, the other two in two columns */
+  .ab-lede { flex: none; padding: 0 var(--pad); }
+  .ab-lede .k { font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: var(--lapis); margin-bottom: 10px; }
+  .ab-lede .lead { font-size: 21px; font-weight: 500; line-height: 1.38; letter-spacing: -0.022em; text-wrap: pretty; }
+  .ab-lede .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px; }
+  .ab-lede .two p { font-size: 13.5px; line-height: 1.6; text-wrap: pretty; }
 
   /* ---- Two white cards ---- */
   .cards { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -105,13 +123,33 @@
     </div>
   </header>
 
-  <section class="about">
+  <section class="about" data-v="0">
     <h2>About Nairon</h2>
     <div>
       <p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p>
       <p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p>
       <p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p>
     </div>
+  </section>
+
+  <section class="ab-cols" data-v="1">
+    <h2>About Nairon</h2>
+    <div class="three"><p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p><p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p><p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p></div>
+  </section>
+
+  <section class="card ab-card" data-v="2">
+    <h2>About Nairon</h2>
+    <div class="list">
+      <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/></svg></div><p>Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p></div>
+      <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 9v10.5h12V9"/><path d="M10 19.5v-5h4v5"/></svg></div><p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p></div>
+      <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></div><p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p></div>
+    </div>
+  </section>
+
+  <section class="ab-lede" data-v="3">
+    <div class="k">About Nairon</div>
+    <p class="lead">Luka and Mahan are operators in the tech and B2B space with over 10&nbsp;years of combined experience growing and managing companies.</p>
+    <div class="two"><p>Their latest venture brought them into property management, where they started with a small portfolio of family-owned units and are now looking to expand.</p><p>The podcast is where they learn from the top voices and operators in property management about what makes a great property manager, and how AI will shape the future of the industry.</p></div>
   </section>
 
   <div class="cards">
@@ -151,5 +189,10 @@
   </section>
 
 </div>
+<script>
+  // Keep only the About block that ?v= names (0, the two-column row, when absent).
+  const v = new URLSearchParams(location.search).get('v') || '0';
+  document.querySelectorAll('[data-v]').forEach((el) => el.dataset.v === v || el.remove());
+</script>
 </body>
 </html>
