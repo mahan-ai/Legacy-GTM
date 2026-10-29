@@ -79,11 +79,17 @@ def main() -> int:
         sf = body.get('site_email_facts')
         if sf and os.path.exists(sf):
             facts.append(json.load(open(sf)))
-    if not pairs or not ppl:
+    if not pairs:
         print('bank: 0 people to bank (every account re-picked: bank reused, not searched again); '
               'nothing banked')
         sys.stdout.flush()
         return 0
+    if not ppl:
+        found = len(pairs) - len(missing)
+        print(f'bank: 0 people to bank; missing finder reports for {missing} '
+              f'({found}/{len(pairs)} accounts had a report, none had people rows); nothing banked')
+        sys.stdout.flush()
+        return 1 if len(missing) == len(pairs) else 0
     base = f'tools/finder/runs/{date.today().isoformat()}-{label}'
     with open(f'{base}-people.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=hp)

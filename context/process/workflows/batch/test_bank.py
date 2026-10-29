@@ -17,11 +17,25 @@ import shutil
 import sys
 import tempfile
 from contextlib import redirect_stdout
+from datetime import date as _date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('bank', os.path.join(HERE, 'bank.py'))
 bk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bk)
+
+
+class _FixedDate(_date):
+    """bank.py names its combined CSVs with date.today(); pin it to the
+    fixture date (2026-10-29, matched by write_find_list/write_report below)
+    so this test stays deterministic on every day it runs, not just today."""
+
+    @classmethod
+    def today(cls):
+        return _date(2026, 10, 29)
+
+
+bk.date = _FixedDate
 
 FAILURES: list[str] = []
 
@@ -126,8 +140,27 @@ def test_reports_with_no_people():
             rc, out = run_bank(listfile)
             check('no-people reports: exit 0', rc, 0)
             check('no-people reports: nothing-banked line', 'nothing banked' in out, True)
+            check('no-people reports: not the re-pick wording', 'every account re-picked' in out, False)
             check('no-people reports: no combined people csv', os.path.exists(
                 'tools/finder/runs/2026-10-29-b1-people.csv'), False)
+    finally:
+        bk.subprocess.run = old_run
+
+
+def test_reports_all_missing_is_a_failure():
+    """A non-empty find list (accounts that WERE searched) whose finder
+    reports are all missing is a finder failure, not a re-pick — it must
+    keep the old crash's loud signal (non-zero exit, the missing list
+    printed) instead of reading as the quiet, expected re-pick case."""
+    old_run = bk.subprocess.run
+    bk.subprocess.run = _no_subprocess
+    try:
+        with Root():
+            listfile = write_find_list(['b1 co1.com', 'b1 co2.com'])   # no reports written for either
+            rc, out = run_bank(listfile)
+            check('all reports missing: exit code is 1 (non-zero)', rc, 1)
+            check('all reports missing: not the re-pick wording', 'every account re-picked' in out, False)
+            check('all reports missing: missing domains named', 'co1.com' in out and 'co2.com' in out, True)
     finally:
         bk.subprocess.run = old_run
 
@@ -160,9 +193,14 @@ def test_reports_with_people_still_bank():
         bk.subprocess.run = old_run
 
 
-if __name__ == '__main__':
+def main() -> int:
     test_empty_find_list()
     test_reports_with_no_people()
+    test_reports_all_missing_is_a_failure()
     test_reports_with_people_still_bank()
     print(f'{len(FAILURES)} FAILED' if FAILURES else 'all bank tests passed')
-    sys.exit(1 if FAILURES else 0)
+    return 1 if FAILURES else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
