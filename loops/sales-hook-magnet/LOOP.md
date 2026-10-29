@@ -10,7 +10,7 @@ Done when ALL of these are true. Only a passing check flips a box, never your ju
 - [x] DS4 4 campaigns DRAFTED; legacy baseline; dev legs pass; cursor-oct23a cleared. Depends on 2.
 - [x] DS5 Deploys rehearsed in dev; both prod Lambdas on the dev-run main sha. Depends on 2 and 4.
 - [ ] DS6 Stage 1: one dev Claude Code batch of 10; every Live pair verified and threaded; 0 prospect sends; archived. Depends on 3, 4 and 5.
-- [ ] DS7 Stage 2a: prod Claude Code round of 10; one dispatch after Luka's approval; READBACK equal; campaigns ACTIVE. Depends on 6.
+- [x] DS7 Stage 2a: prod Claude Code round of 10; one dispatch after Luka's approval; READBACK equal; campaigns ACTIVE. Depends on 6.
 - [ ] DS8 Stage 2b: canary yes gets "on it" SENT; the alert card shows Hook and Magnet; Magnet needed; delivery Send refused, then sent; canaries cleaned. Depends on 7.
 - [ ] DS9 Swap H90/H91 to H93/H92, FRESH; prod Grok round of 10 dispatched once as approved; hiring spend <= $0.05. Depends on 8.
 - [ ] DS10 Go-live: Luka's final OK; HOLD banners kept; "Phase 1 live" recorded; digest FAIL 0. Depends on 9.

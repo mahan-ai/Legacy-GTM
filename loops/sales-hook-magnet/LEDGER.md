@@ -181,3 +181,4 @@ DS7 activation | done 2026-10-29 ~07:20Z | READBACK sm-s2-b1 all equal; READBACK
 ## WAITING: Smartlead until 2026-10-29T14:00Z
 - Step 1 for the 5 sm-s2-b1 leads and 3 e2e-s2 canaries sends in the campaigns' window: Mon-Fri 10:00 America/Detroit (EDT, UTC-4) = 14:00Z for L4 4253751, 14:05Z for L3 4253753, until 18:00 Detroit (22:00Z).
 - Resumes DS8: HISTORY SENT per campaign + canary; canary yes replies -> Slack draft card (Hook + Magnet, M92/M93 video link) -> Send -> delivered; magnet-check; canary-clean; writeback adjust.
+DS7 | TICKED: VERIFY PASS-with-notes (evidence/DS7/verify.txt) | carried to DS9: one Luka email-1 edit + READBACK luka_edit: yes (M1); recorded: activation at ~07:00Z (not ~07:20Z), swap canary named canary-l3-92 (spec: +e2e-s2-swap-*) | -
