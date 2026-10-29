@@ -1340,6 +1340,9 @@ def test_f19_5_no_new_posts() -> None:
           len(lines) == len(mine) and lines[0].startswith(f"{st['thread_ts']} · - · parent · ")
           and any(" · draft · " in x and x.rsplit(" · ", 1)[1] != "-" and "Send" in x.rsplit(" · ", 1)[1]
                   for x in lines))
+    check("thread reader: the parent line still carries the Hook/Magnet pair now that they live in the fields "
+          "grid, not a section of their own (`_block_texts` pulls them back out)",
+          "*Hook* H90 · TEST · Direct" in lines[0] and "*Magnet* 90 · TEST · Walkthrough link" in lines[0])
     check("thread reader: a lead with no thread gives None", ra.thread_lines(t.agent, "nobody@x.com") is None)
     t.agent.slack.history = lambda channel, oldest: list(tops) + [
         {"ts": "1760000099.000001", "text": "digest", "blocks": [ra._section("Morning digest")]}]

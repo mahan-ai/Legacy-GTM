@@ -2835,7 +2835,8 @@ class MemoryStore(ConditionalStore):
 # - the times block brings its own lead-in (`cal.ASK_LINE`): the prompt never
 #   asks the model to lead into it, and a last sentence that only announces
 #   the times is dropped from the model's lines;
-# - the parent card names the pair (Hook and Magnet sections, `parent_blocks`).
+# - the parent card names the pair (Hook and Magnet fields in the fields
+#   grid, `parent_blocks`, 2026-10-29).
 #
 # No new Slack message of any kind (Luka, 2026-10-26). MAGNET_REPLY=off turns
 # all of this off; a magnet campaign is then draft only. The new modules
