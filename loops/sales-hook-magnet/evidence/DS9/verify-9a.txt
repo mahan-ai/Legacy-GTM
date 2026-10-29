@@ -1,0 +1,8 @@
+VERIFY DS9a · fresh read-only verifier agent · 2026-10-29T15:56Z · verdict PASS-with-notes
+1 Sheet PASS: sheet_compare "Luka's cells changed: 0", only Hooks H91 Live->Idea, H92 Idea->Live; raw diff of 5 tabs agrees; live Hooks: H90 Live, H91 Idea, H92 Live, H93 Dropped; no drift since.
+2 Config PASS: check --s3 FRESH oc-41109fc5f0, live sales pairs 3 (H90x92, H90x93, H92x92), s3 dev match, s3 prod match; commit 9ee24cce 'outreach copy export oc-41109fc5f0'; H91 kept as idea; S3 prod = dev = repo YAML sha256.
+3 Prod pickup PASS: invoke {kind: outreach_copy} ok, version oc-41109fc5f0, live_pairs 3; evidence/DS9/oc-invoke.json 23 s after export; CloudTrail: no prod code update between 10-28 16:58Z and 10-29 12:36Z (W6i), so the export needed no redeploy (runtime S3 read).
+4 Campaigns PASS: inspect before/after byte-identical; fresh inspect matches; the 3 e2e-s3 canaries not in any prod campaign.
+5 Dev exercise PASS: email1_tables e2e-s3-x rows H90x92, H90x93, H92x92 = pin_pair each, Email 1 rules 0 hits; verified 3/3; dev threads: each parent shows *Hook*/*Magnet* fields of its pair, each yes handled as a draft (yes / question / yes), none auto-sent.
+6 Archive PASS: e2e-s3-x in archived-batches.json; reject_drafts dry read-back none 3; --unqueue dry Email 0 of 3 · LinkedIn 0 of 0.
+Findings LOW: dev settings not yet restored (fixed after: getnairon 10, follow_up 100); LastModified claim only in ledger (CloudTrail proves it); dev cards 40-52 min after yes (local dev_relay latency); L2/L1 coverage gaps (Luka 'L4 + L3 only').

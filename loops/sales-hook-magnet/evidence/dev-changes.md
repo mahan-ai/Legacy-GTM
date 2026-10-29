@@ -7,3 +7,4 @@
 2026-10-29T12:26:08Z dev sender getnairon (acct 23437550) max_email_per_day 10 -> 20 for the DS9a stage-3 render-test seeds (3 x 3 steps to our own +e2e-d3 inbox; Luka 2026-10-29 'eliminate blockers or delays'); restore to 10 after
 2026-10-29T13:08:25Z dev campaign 4253789 follow_up_percentage 100 -> 50 so the DS9a +e2e-d3 seeds' step 1 can start (follow-ups of the first seed held the slots); restore to 100 after
 2026-10-29T13:41:57Z dev campaign 4253789 paused + restarted to re-plan 2 stuck STARTED seeds (same Smartlead behaviour as prod L4 this morning)
+2026-10-29T15:57:13Z restored: getnairon (23437550) max_email_per_day 20 -> 10; dev campaign 4253789 follow_up_percentage 50 -> 100 (DS9a done)
