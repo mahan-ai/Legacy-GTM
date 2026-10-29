@@ -1,0 +1,116 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-29-cursor-oct29a-precheck",
+ "label": "cursor-oct29a-precheck",
+ "started": "2026-10-29T13:00:19Z",
+ "ended": "2026-10-29T13:00:20Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 14,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:0",
+     "reason": "identity:nothing_to_write",
+     "detail": "164363be-2e10-45c1-95f9-b3d2e0f9680b name keep, linkedin keep"
+    },
+    {
+     "id": "acct:1",
+     "reason": "identity:nothing_to_write",
+     "detail": "68a923af-76af-4b03-90ef-dff92c618457 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:nothing_to_write",
+     "detail": "0088556c-0a21-4d61-950d-7ecebdf86cc0 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:nothing_to_write",
+     "detail": "0f08260f-28cd-4bdf-a268-0871b9ec6eee name keep, linkedin keep"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:nothing_to_write",
+     "detail": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd name keep, linkedin keep"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:nothing_to_write",
+     "detail": "24590502-098c-4fd7-a936-ccd7b06c5f35 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:nothing_to_write",
+     "detail": "2a379839-e34b-4784-9c0a-42d66f595f47 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:nothing_to_write",
+     "detail": "1c576b9a-8d3f-463d-a8d3-81348e578964 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:nothing_to_write",
+     "detail": "02298d7c-cc5a-409b-a978-b8f33102b731 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:nothing_to_write",
+     "detail": "0825a007-5f4a-4060-a645-b679c1dc15da name keep, linkedin keep"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:nothing_to_write",
+     "detail": "0acb43e2-21d3-4bda-b2a4-d40b6893d546 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:nothing_to_write",
+     "detail": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:nothing_to_write",
+     "detail": "2c096c06-5b89-49ab-acd7-e4536710f798 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:nothing_to_write",
+     "detail": "2f8765a7-bf13-4063-9677-e5afe06d9eca name keep, linkedin keep"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.227
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 1.227,
+  "by_stage": {
+   "identity": 1.227
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 14,
+   "written": 0,
+   "names_fixed": 0,
+   "linkedins_fixed": 0,
+   "binned": 0,
+   "icp_set": 0,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 14
+   }
+  },
+  "throttled": {
+   "attio": 0
+  }
+ }
+}

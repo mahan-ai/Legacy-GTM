@@ -1,0 +1,150 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-29-cursor-oct29a-precheck",
+ "label": "cursor-oct29a-precheck",
+ "started": "2026-10-29T12:59:57Z",
+ "ended": "2026-10-29T13:00:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.498
+  },
+  {
+   "name": "icp",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:caliberliving.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:dasmenresidential.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:secondavenue.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mccafferyinc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:phillipsmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hometeamproperties.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:artcraftmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:urbansites.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:thecopleygroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rockwellmgmt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:risepartners.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hajjarmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:silverheelspm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:sterlingland.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "llm_usd": 0.0,
+  "accounts": 14
+ },
+ "timings": {
+  "total_seconds": 4.498,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.498,
+   "icp": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-29-cursor-oct29a-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 14
+   },
+   "linkedin_actions": {
+    "keep": 14
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 14
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 0,
+   "verdicts": {},
+   "not_asked": {
+    "icp_status set": 14
+   },
+   "out": [],
+   "usd": 0.0,
+   "cap_usd": 0.5
+  }
+ }
+}
