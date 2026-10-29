@@ -197,3 +197,10 @@ run 2026-10-29-cursor-oct29a-b1-email1
 verify1  arrived 6  passed 6  stopped 0  BALANCED
 report /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-verify-prepare.json
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:19:07Z]
+committed and pushed to main
+batch cursor-oct29a-b1 | stage hooks-write: done | next stage: hooks-judge
+contact: 1 rounds, $0.00 of $2.00, 10 found
+TASK verify1: 1 prompt file(s)
+  tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/verify1-01.md
