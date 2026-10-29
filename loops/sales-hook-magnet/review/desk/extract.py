@@ -14,7 +14,10 @@ Run from the repo root with .env sourced, then
   page header shows, for `send_records.py <B> --compare` before approval.
   data.json, snapshots/ and the built page hold real prospect names and
   addresses: gitignored here; the coordinator copies the reviewed snapshot
-  into loops/sales-hook-magnet/evidence/.
+  into loops/sales-hook-magnet/evidence/. Never overwritten: if a file for
+  this hash already exists with different content (the hash does not cover
+  a campaign's own copy_hash, so this does happen), the write is refused
+  and the existing file is left exactly as it was; see write_snapshot().
 - dev_threads (only with --dev): what Smartlead actually sent to our own e2e
   inbox from the two dev campaigns.
 """
@@ -121,22 +124,69 @@ def dev_threads():
     return threads
 
 
+def same_snapshot(old: dict, new: dict) -> bool:
+    """True when `old` (already on disk) and `new` (just built) would pass
+    the live --compare gate as identical -- the two things that gate itself
+    checks: the set hash (record id, campaign id, address and fingerprint of
+    every lead) and, per campaign, its own copy_hash (not covered by the set
+    hash, which is why this function exists at all). Nothing else is
+    compared: a rebuild moves plenty of lifecycle fields on its own --
+    campaigns.<id>.status, and per record hold / would_push / hook_status /
+    sender_pool / schedule / problems / report_outcome -- none of which
+    `send_records.py --compare` treats as a change, so comparing them here
+    would refuse an ordinary re-extract and misname the cause."""
+    if old.get('set_hash') != new.get('set_hash'):
+        return False
+    oc, nc = old.get('campaigns') or {}, new.get('campaigns') or {}
+    if oc.keys() != nc.keys():
+        return False
+    return all(oc[c].get('copy_hash') == nc[c].get('copy_hash') for c in oc)
+
+
+def write_snapshot(batch: str, built: dict, snap_dir: str | None = None) -> tuple[str, str]:
+    """Write snapshots/<batch>-<set hash>.json. The set hash covers each
+    lead's record id, campaign id, address and fingerprint ONLY (see
+    send_records.set_hash) -- never a campaign's own step copy, so two
+    builds that differ only in a campaign's copy_hash land on the same
+    filename. Overwriting that file would silently swap the snapshot a
+    live --compare checks against, so an existing file is read back first:
+    identical content (a harmless re-run) is a no-op, different content is
+    refused rather than overwritten. Returns (path, status) with status in
+    'written' / 'unchanged' / 'refused'; the file on disk is left alone
+    unless status is 'written'."""
+    snap_dir = snap_dir or os.path.join(HERE, 'snapshots')
+    os.makedirs(snap_dir, exist_ok=True)
+    path = os.path.join(snap_dir, f"{batch}-{built['set_hash_short']}.json")
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            existing = json.load(f)
+        if same_snapshot(existing, built):
+            return path, 'unchanged'
+        print(f"REFUSED: {path} already exists with different content for the same set hash "
+              f"{built['set_hash_short']!r} -- the set hash does not cover a campaign's own "
+              "copy_hash, so this is most likely a changed campaign step; the existing file was "
+              "NOT overwritten", file=sys.stderr)
+        return path, 'refused'
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(built, f, indent=1, default=str, ensure_ascii=False)
+    return path, 'written'
+
+
 def main(argv):
     batches = [a for a in argv if not a.startswith('--')]
     if not batches:
         print(__doc__); return 2
     data = {'config': config_block(), 'batches': [], 'dev_threads': [], 'generated_at': None}
+    refused = False
     for b in batches:
         built = send_records.build(b)
         built['others'] = other_lanes(built['others'])
         data['batches'].append(built)
-        os.makedirs(os.path.join(HERE, 'snapshots'), exist_ok=True)       # never overwritten: named by its hash
-        snap = os.path.join(HERE, 'snapshots', f"{b}-{built['set_hash_short']}.json")
-        with open(snap, 'w', encoding='utf-8') as f:
-            json.dump(built, f, indent=1, default=str, ensure_ascii=False)
+        snap, status = write_snapshot(b, built)
+        refused = refused or status == 'refused'
         print(send_records.header(built))
         print(f"  sales {len(built['records'])} · other lanes {len(built['others'])} · campaigns {sorted(c.get('name') or c['id'] for c in built['campaigns'].values())}")
-        print(f"  snapshot {os.path.relpath(snap, HERE)} (compare against this one)")
+        print(f"  snapshot {os.path.relpath(snap, HERE)} ({status}; compare against this one)")
         print(f"  review report {built['review_report']} · past the {built['review']['cap']}-draft cap: {built['review']['over_cap']}"
               + (' · ARCHIVED' if built['archived'] else ''))
     if '--dev' in argv:
@@ -146,7 +196,7 @@ def main(argv):
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=1, default=str, ensure_ascii=False)
     print('wrote', OUT)
-    return 0
+    return 2 if refused else 0
 
 
 if __name__ == '__main__':
