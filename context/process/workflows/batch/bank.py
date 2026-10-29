@@ -12,6 +12,17 @@ tools/finder/runs/<date>-<label>-people.csv (+ -accounts.csv,
 bank syncs the planner sheet's Batches tab (batch_log.py) twice: when it
 starts (the combined CSVs are written: Saving to CRM) and when it ends (the
 bank report is written: the batches' people-found numbers show there).
+
+Exit codes: 0 when there is nothing to bank because every account was a
+quiet re-pick (find list empty) or because ingest ran and (for however many
+accounts) returned its own code; 1 only when every searched account's
+finder report is missing a people CSV outright (no report file, or the
+LedgerError shape that writes neither CSV) — a real finder failure, loud on
+purpose. A header-only people CSV (a report ran clean and just found 0
+people for that account) is NOT a failure: the combined CSVs still get
+written and `tools.ingest.run` still launches, so ingest can stamp
+people_found=0 and bin the account Unreachable instead of it being
+re-searched (and re-paid for) next round.
 """
 from __future__ import annotations
 
@@ -66,6 +77,7 @@ def main() -> int:
         rep = json.load(open(reports[-1]))
         spend += (rep.get('cost') or {}).get('total_usd') or 0
         body = rep.get('report') or {}
+        had_people_csv = False
         for key, sink in (('people_csv', ppl), ('accounts_csv', accs)):
             p = body.get(key)
             if p and os.path.exists(p):
@@ -73,12 +85,32 @@ def main() -> int:
                     rd = csv.DictReader(fh)
                     if key == 'people_csv':
                         hp = hp or rd.fieldnames
+                        had_people_csv = True
                     else:
                         ha = ha or rd.fieldnames
                     sink.extend(rd)
+        # A report with no usable people_csv (the LedgerError shape: find.py
+        # writes neither CSV and exits 1) is a real finder failure for this
+        # domain, same as no report file at all — name it below, not a quiet
+        # re-pick.
+        if not had_people_csv:
+            missing.append(domain)
         sf = body.get('site_email_facts')
         if sf and os.path.exists(sf):
             facts.append(json.load(open(sf)))
+    if not pairs:
+        print('bank: 0 people to bank (every account re-picked: bank reused, not searched again); '
+              'nothing banked')
+        sys.stdout.flush()
+        return 0
+    if hp is None:
+        # Every domain in `pairs` ended up in `missing` (no report file, or a
+        # report with neither CSV) — a real finder failure, not the quiet
+        # re-pick case above. Loud and non-zero; never "nothing banked".
+        print(f'bank: FAILED — no finder report gave a people CSV for {missing} '
+              f'({len(pairs)} account(s) searched, 0 usable reports)')
+        sys.stdout.flush()
+        return 1
     base = f'tools/finder/runs/{date.today().isoformat()}-{label}'
     with open(f'{base}-people.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=hp)
