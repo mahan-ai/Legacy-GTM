@@ -48,8 +48,7 @@
 
   /* ---- About, on paper ---- */
   h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
-  .about { flex: none; display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 0 var(--pad); }
-  .about h2 { margin-top: 1px; }
+  .about { flex: none; display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: center; padding: 0 var(--pad); }
   .about p { font-size: 14px; line-height: 1.6; letter-spacing: -0.01em; text-wrap: pretty; }
   .about p + p { margin-top: 10px; }
 
@@ -63,8 +62,10 @@
     display: flex; align-items: center; justify-content: center; }
   .item:not(:last-child) .num::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: -12px; width: 1px;
     background: rgb(15 107 212 / 0.25); }
-  .ico { width: 34px; height: 34px; border-radius: 10px; background: var(--wash); display: flex; align-items: center; justify-content: center; }
-  .ico svg { width: 17px; height: 17px; fill: none; stroke: var(--lapis); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ico { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #3d8ff2 0%, var(--lapis) 55%, #0b58b0 100%); }
+  .ico svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ico .f { fill: #fff; stroke: none; }
   h3 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 4px; }
   .item p { font-size: 12.5px; line-height: 1.55; text-wrap: pretty; }
 
@@ -90,7 +91,7 @@
     <div class="logo"><i></i><b></b></div>
     <div>
       <h1>Property Managers of the Future</h1>
-      <p class="sub">A podcast on AI and property management with the leading voices in the space.</p>
+      <p class="sub">A podcast on AI and property management with the leading voices in the space</p>
     </div>
     <div class="hosts">
       <div class="host">
@@ -126,15 +127,15 @@
       <h2>What you receive</h2>
       <div class="list">
         <div class="item">
-          <div class="ico"><svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="9.5" height="8" rx="2"/><path d="M11 7l3.5-2v6L11 9"/></svg></div>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.2l4.6-2.7a.6.6 0 0 1 .9.5v8a.6.6 0 0 1-.9.5l-4.6-2.7"/><circle class="f" cx="6.6" cy="9.9" r="1.1"/></svg></div>
           <div><h3>The full raw recording</h3><p>The complete conversation in video and audio, yours to keep.</p></div>
         </div>
         <div class="item">
-          <div class="ico"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7.2 6.2v3.6L10 8z"/></svg></div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4.5A2.5 2.5 0 0 1 11.5 2h6A2.5 2.5 0 0 1 20 4.5v11a2.5 2.5 0 0 1-2.5 2.5"/><rect x="4" y="6" width="12" height="16" rx="2.5"/><path class="f" d="M8.4 11.2v5.6l4.6-2.8z"/></svg></div>
           <div><h3>3 to 5 short-form clips</h3><p>Edited and captioned for LinkedIn, Instagram and YouTube Shorts.</p></div>
         </div>
         <div class="item">
-          <div class="ico"><svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l17-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
           <div><h3>Published and promoted</h3><p>Released on YouTube and naironai.com, and shared on LinkedIn with you tagged.</p></div>
         </div>
       </div>
