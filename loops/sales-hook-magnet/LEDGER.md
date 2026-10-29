@@ -188,3 +188,8 @@ DS6 status 2026-10-29 07:10Z | 13 of 14 seed threads 3/3; l3-h90x91-b1 at 2/3 (l
 - l3-h90x91-b1 step 3 on getnairon (cap 10/day, used 10). Campaign 4253789 tz Etc/GMT, so the day resets at 00:00Z. Resume: dev_hist.py shows 3 SENT -> tick DS6, then remove the 3 naironsystems senders from 4253789 and log getnairon's state.
 W0i PASS 9d8fd672 merged; LOWs for a later pass: compare-gate branches (added lead, campaign copy changed, edited snapshot, address/campaign changed) untested; snapshot can be overwritten on same set hash (copy each reviewed snapshot to evidence at review time); send_records exits 1 not 2 on Attio/Smartlead errors; would_push shown for already-enrolled leads
 W5t PASS 6b42a72e merged; LOW: matrix has H92xM92 ticked but not H92xM93 (Luka named only H92xM92) -> s3 runs 3 of 4 pairs, H92x93 'not exercised (unticked)' unless Luka ticks it
+
+## WAITING: Smartlead until 2026-10-29T14:00Z
+- The loop's single current stop. Every next step follows from Smartlead sending step 1 of the 4 ACTIVE magnet campaigns' leads (5 sm-s2-b1 + 3 e2e-s2 canaries). Window: Mon-Fri 10:00 America/Detroit (EDT, UTC-4 until Nov 1) = 14:00Z (L4 4253751), 14:05Z (L3 4253753).
+- Resumes at 14:13Z (session wake 588eeacd), in order: DS8 (canary yes -> Slack draft card with Hook + Magnet and the M92/M93 link -> Send -> delivered; health; magnet-check; canary-clean; fresh VERIFY); then DS9a (sheet H91 -> Idea, H92 -> Live per Luka 2026-10-29; export FRESH; dev exercise of H90/H92 x 92/93); then the DS9b entry, where Luka's treg secrets and Grok launch line are needed; then DS10.
+- DS6's last dev seed is on the same Smartlead clock (getnairon cap reset 2026-10-30T00:00Z, wake e9714859). It ticks independently.
