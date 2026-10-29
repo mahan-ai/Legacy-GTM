@@ -1,0 +1,91 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-29-cursor-oct29a-b1-email1-verify-ingest",
+ "label": "cursor-oct29a-b1-email1-verify-ingest",
+ "started": "2026-10-29T15:28:09Z",
+ "ended": "2026-10-29T15:28:09Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "email1",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "7722d939-db93-4749-a702-d395a4cad5b0",
+     "reason": "email1:held_by_writer",
+     "detail": "McCaffery has no residential listings in its own name (the apartments are managed by other firms, and Twelve01West is an office building), so a residential leasing email cannot be made true (carried from ingest)"
+    },
+    {
+     "id": "92834f03-3f2c-40db-a125-b33282d1b9d2",
+     "reason": "email1:held_by_writer",
+     "detail": "Rise is a commercial real estate firm with no residential rental feed, and his role is brokerage, not residential leasing (carried from ingest)"
+    },
+    {
+     "id": "fe2e6acb-275e-4560-b4fb-7497d3a982a5",
+     "reason": "email1:held_by_writer",
+     "detail": "Rise is a commercial real estate firm with no residential rental feed, so a residential leasing email cannot be made true (carried from ingest)"
+    },
+    {
+     "id": "d7e0beea-e784-4230-9caa-0a9aeafcee8a",
+     "reason": "email1:held_by_writer",
+     "detail": "Commercial Leasing Director is not a residential leasing role (carried from ingest)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify1",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+     "reason": "verify1:fixed",
+     "detail": "1 own change(s), 1 writer change(s) dropped"
+    },
+    {
+     "id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+     "reason": "verify1:fixed",
+     "detail": "1 own change(s), 1 writer change(s) dropped"
+    },
+    {
+     "id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+     "reason": "verify1:fixed",
+     "detail": "1 own change(s), 0 writer change(s) dropped"
+    },
+    {
+     "id": "0a1550ea-203d-4827-840e-d66c206673ed",
+     "reason": "verify1:fixed",
+     "detail": "1 own change(s), 0 writer change(s) dropped"
+    }
+   ],
+   "seconds": 0.009
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.009,
+  "by_stage": {
+   "email1": 0.0,
+   "verify1": 0.009
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-29-cursor-oct29a-b1-email1",
+  "batch": "cursor-oct29a-b1",
+  "verified_path": "/workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-email1-verified.json",
+  "counts": {
+   "arrived": 10,
+   "verified": 6,
+   "stopped": 4,
+   "balanced": true
+  },
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

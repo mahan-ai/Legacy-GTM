@@ -44,10 +44,11 @@
    "ended": "2026-10-29T15:19:04Z"
   },
   "hooks-judge": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-29T15:28:06Z",
    "host": "cursor:9fa16c12-d166-4b0e-8412-94ad64a41259",
-   "pid": 15976
+   "pid": 15976,
+   "ended": "2026-10-29T15:28:09Z"
   }
  },
  "facts": [
@@ -64,7 +65,7 @@
   }
  ],
  "tasks": [],
- "next": "hooks-judge",
+ "next": "finish",
  "current": "hooks-judge",
  "contact": {
   "rounds": 1,
@@ -99,7 +100,7 @@
  },
  "summary": {},
  "created": "2026-10-29T12:35:57Z",
- "updated": "2026-10-29T15:28:06Z",
+ "updated": "2026-10-29T15:28:09Z",
  "p2_picks": 10,
  "listings_cover_contact": 7,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct29a-b1-uncovered-facts-needed.json",
@@ -114,7 +115,7 @@
     "/workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/verify1-01.md"
    ],
    "ingested": true,
-   "verified": false,
+   "verified": true,
    "skipped": null
   },
   "hooks": {
