@@ -6742,6 +6742,18 @@ def _selftest_checks() -> list[str]:
     check("exercise_plan_not_exercised: the complement -- exactly what's missing from Live",
           exercise_plan_not_exercised("s1", [("H90", "90")]),
           [("H90", "91"), ("H91", "90"), ("H91", "91")])
+    check("exercise_plan_not_exercised: s3 uses its OWN magnets (92/93), not s1's "
+         "(90/91) -- half the pairs Live (H90x92, H90x93) leaves the H92 half missing "
+         "(DS9a mutation-check target: 'not_exercised always uses the s1 magnets')",
+          exercise_plan_not_exercised("s3", [("H90", "92"), ("H90", "93")]),
+          [("H92", "92"), ("H92", "93")])
+    check("exercise_plan_not_exercised: s3 with all 4 of its own pairs Live misses nothing",
+          exercise_plan_not_exercised("s3", [("H90", "92"), ("H90", "93"),
+                                             ("H92", "92"), ("H92", "93")]),
+          [])
+    check("exercise_plan_not_exercised: s1 is unaffected by the s3 checks above",
+          exercise_plan_not_exercised("s1", [("H90", "90")]),
+          [("H90", "91"), ("H91", "90"), ("H91", "91")])
 
     from .outreach_copy import Pair as _OCPair
 
