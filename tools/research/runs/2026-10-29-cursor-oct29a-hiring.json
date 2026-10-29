@@ -1,0 +1,509 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-29-cursor-oct29a-hiring",
+ "label": "cursor-oct29a-hiring",
+ "started": "2026-10-29T14:55:09Z",
+ "ended": "2026-10-29T14:55:50Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "hiring",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "68a923af-76af-4b03-90ef-dff92c618457",
+     "reason": "hiring:indeed_unknown",
+     "detail": "2 searches empty after a retry (a block page reads the same as no posts)"
+    },
+    {
+     "id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "reason": "hiring:title_rejected",
+     "detail": "2 post(s) at the firm failed the title rules"
+    },
+    {
+     "id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+     "reason": "hiring:stale_only",
+     "detail": "2 matching post(s) older than 2026-09-29"
+    },
+    {
+     "id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+     "reason": "hiring:title_rejected",
+     "detail": "5 post(s) at the firm failed the title rules"
+    }
+   ],
+   "seconds": 40.986
+  }
+ ],
+ "cost": {
+  "spent_usd": 0.0082,
+  "calls": 40,
+  "by_endpoint": {
+   "blitzapi.companies.domain-to-linkedin": {
+    "calls": 9,
+    "usd": 0.0045,
+    "ok": 9,
+    "errors": 0,
+    "treg_errors": 0,
+    "p50_ms": 1138,
+    "p95_ms": 1462
+   },
+   "blitzapi.jobs.company": {
+    "calls": 9,
+    "usd": 0.002,
+    "ok": 9,
+    "errors": 0,
+    "treg_errors": 0,
+    "p50_ms": 1283,
+    "p95_ms": 2100
+   },
+   "crawl4ai.indeed.search.jobs": {
+    "calls": 22,
+    "usd": 0.0018,
+    "ok": 22,
+    "errors": 0,
+    "treg_errors": 0,
+    "p50_ms": 2597,
+    "p95_ms": 8605
+   }
+  },
+  "total_usd": 0.008235,
+  "cap_usd": 0.05
+ },
+ "timings": {
+  "total_seconds": 40.986,
+  "by_stage": {
+   "hiring": 40.986
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "today": "2026-10-29",
+  "window": {
+   "days": 30,
+   "title_has": [
+    "leasing agent",
+    "leasing consultant"
+   ],
+   "title_not": [],
+   "hooks": [
+    "H92"
+   ],
+   "config_version": "oc-41109fc5f0",
+   "since": "2026-09-29"
+  },
+  "config": "oc-41109fc5f0 Live hiring hooks ['H92']",
+  "canary": {
+   "linkedin": "ok",
+   "indeed": "ok",
+   "detail": {
+    "linkedin": "jobs 200: 3 of 3 rows fresh",
+    "indeed": "ok after 1 call(s): 12 of 15 rows fresh"
+   }
+  },
+  "counts": {
+   "checked": 8,
+   "hiring": 2,
+   "none": 6,
+   "indeed_unknown": 1,
+   "stopped": {},
+   "skipped_canary_failed": 0
+  },
+  "facts_path": "/workspace/tools/research/runs/2026-10-29-cursor-oct29a-hiring-facts.json",
+  "alarms": [],
+  "notes": [],
+  "accounts": [
+   {
+    "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+    "domain": "caliberliving.com",
+    "name": "Caliber Living",
+    "variants": [
+     "Caliber Living"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/caliber-living-llc",
+    "linkedin_source": "domain",
+    "category": "hiring",
+    "cited": {
+     "board": "Indeed",
+     "raw": "Leasing Consultant",
+     "city": "Milledgeville",
+     "posted": "2026-10-28",
+     "url": "https://www.indeed.com/viewjob?jk=635edff6895ec52f",
+     "employer": "Caliber Living LLC"
+    },
+    "linkedin": {
+     "page": "caliber-living-llc",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Caliber Living\"",
+      "calls": 1,
+      "rows": 6,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'company:\"Caliber Living\"' in '' \u00b7 start 1 \u00b7 6 jobs on the page, 6 returned"
+      ],
+      "kept": 1,
+      "other_employer": 0
+     },
+     {
+      "q": "Caliber Living leasing",
+      "calls": 1,
+      "rows": 15,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'Caliber Living leasing' in '' \u00b7 start 1 \u00b7 15 jobs on the page, 15 returned"
+      ],
+      "kept": 0,
+      "other_employer": 15
+     }
+    ],
+    "flags": [],
+    "stop": null
+   },
+   {
+    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+    "domain": "dasmenresidential.com",
+    "name": "Dasmen Residential",
+    "variants": [
+     "Dasmen Residential"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/dasmen-residential",
+    "linkedin_source": "domain",
+    "category": "hiring",
+    "cited": {
+     "board": "LinkedIn",
+     "raw": "Leasing Consultant",
+     "city": "Orlando",
+     "posted": "2026-10-23",
+     "url": "https://www.linkedin.com/jobs/view/leasing-consultant-at-dasmen-residential-4483139450",
+     "employer": "Dasmen Residential"
+    },
+    "linkedin": {
+     "page": "dasmen-residential",
+     "status": "ok",
+     "rows": 1,
+     "other_company": 0,
+     "kept": 1
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Dasmen Residential\"",
+      "calls": 2,
+      "rows": 0,
+      "status": "unknown",
+      "warnings": [
+       "module: indeed-jobs: no job-cards data on the page (a block or verification page?)"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     },
+     {
+      "q": "Dasmen Residential leasing",
+      "calls": 2,
+      "rows": 0,
+      "status": "unknown",
+      "warnings": [
+       "module: indeed-jobs: no job-cards data on the page (a block or verification page?)"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     }
+    ],
+    "flags": [
+     "hiring:indeed_unknown"
+    ],
+    "stop": null
+   },
+   {
+    "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+    "domain": "secondavenue.com",
+    "name": "Second Avenue",
+    "variants": [
+     "Second Avenue"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/secondavenue",
+    "linkedin_source": "domain",
+    "category": "none",
+    "cited": null,
+    "linkedin": {
+     "page": "secondavenue",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Second Avenue\"",
+      "calls": 1,
+      "rows": 4,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'company:\"Second Avenue\"' in '' \u00b7 start 1 \u00b7 4 jobs on the page, 4 returned"
+      ],
+      "kept": 0,
+      "other_employer": 4
+     },
+     {
+      "q": "Second Avenue leasing",
+      "calls": 1,
+      "rows": 1,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'Second Avenue leasing' in '' \u00b7 start 1 \u00b7 1 jobs on the page, 1 returned"
+      ],
+      "kept": 0,
+      "other_employer": 1
+     }
+    ],
+    "flags": [],
+    "stop": null
+   },
+   {
+    "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+    "domain": "mccafferyinc.com",
+    "name": "Mccaffery",
+    "variants": [
+     "Mccaffery"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/mccafferyinc",
+    "linkedin_source": "domain",
+    "category": "none",
+    "cited": null,
+    "linkedin": {
+     "page": "mccafferyinc",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Mccaffery\"",
+      "calls": 2,
+      "rows": 0,
+      "status": "unknown",
+      "warnings": [
+       "module: indeed-jobs: no job-cards data on the page (a block or verification page?)"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     },
+     {
+      "q": "Mccaffery leasing",
+      "calls": 1,
+      "rows": 4,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'Mccaffery leasing' in '' \u00b7 start 1 \u00b7 4 jobs on the page, 4 returned"
+      ],
+      "kept": 0,
+      "other_employer": 4
+     }
+    ],
+    "flags": [],
+    "stop": null
+   },
+   {
+    "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+    "domain": "urbansites.com",
+    "name": "Urban Sites",
+    "variants": [
+     "Urban Sites"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/urban-sites",
+    "linkedin_source": "domain",
+    "category": "none",
+    "cited": null,
+    "linkedin": {
+     "page": "urban-sites",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Urban Sites\"",
+      "calls": 1,
+      "rows": 2,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'company:\"Urban Sites\"' in '' \u00b7 start 1 \u00b7 2 jobs on the page, 2 returned"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     },
+     {
+      "q": "Urban Sites leasing",
+      "calls": 1,
+      "rows": 15,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'Urban Sites leasing' in '' \u00b7 start 1 \u00b7 15 jobs on the page, 15 returned"
+      ],
+      "kept": 0,
+      "other_employer": 15
+     }
+    ],
+    "flags": [
+     "hiring:title_rejected"
+    ],
+    "stop": null
+   },
+   {
+    "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+    "domain": "thecopleygroup.com",
+    "name": "The Copley Group",
+    "variants": [
+     "The Copley Group"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/the-copley-group",
+    "linkedin_source": "domain",
+    "category": "none",
+    "cited": null,
+    "linkedin": {
+     "page": "the-copley-group",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"The Copley Group\"",
+      "calls": 2,
+      "rows": 0,
+      "status": "unknown",
+      "warnings": [
+       "module: indeed-jobs: no job-cards data on the page (a block or verification page?)"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     },
+     {
+      "q": "The Copley Group leasing",
+      "calls": 1,
+      "rows": 6,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'The Copley Group leasing' in '' \u00b7 start 1 \u00b7 6 jobs on the page, 6 returned"
+      ],
+      "kept": 0,
+      "other_employer": 6
+     }
+    ],
+    "flags": [],
+    "stop": null
+   },
+   {
+    "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+    "domain": "rockwellmgmt.com",
+    "name": "Rockwell Management",
+    "variants": [
+     "Rockwell Management"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/rockwell-management-corp",
+    "linkedin_source": "domain",
+    "category": "none",
+    "cited": null,
+    "linkedin": {
+     "page": "rockwell-management-corp",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Rockwell Management\"",
+      "calls": 1,
+      "rows": 5,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'company:\"Rockwell Management\"' in '' \u00b7 start 1 \u00b7 5 jobs on the page, 5 returned"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     },
+     {
+      "q": "Rockwell Management leasing",
+      "calls": 1,
+      "rows": 6,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'Rockwell Management leasing' in '' \u00b7 start 1 \u00b7 6 jobs on the page, 6 returned"
+      ],
+      "kept": 0,
+      "other_employer": 4
+     }
+    ],
+    "flags": [
+     "hiring:stale_only",
+     "hiring:title_rejected"
+    ],
+    "stop": null
+   },
+   {
+    "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+    "domain": "risepartners.net",
+    "name": "Rise Partners",
+    "variants": [
+     "Rise Partners"
+    ],
+    "dropped": [],
+    "linkedin_used": "https://www.linkedin.com/company/rise-partners-chattanooga",
+    "linkedin_source": "domain",
+    "category": "none",
+    "cited": null,
+    "linkedin": {
+     "page": "rise-partners-chattanooga",
+     "status": "ok",
+     "rows": 0,
+     "other_company": 0,
+     "kept": 0
+    },
+    "indeed_queries": [
+     {
+      "q": "company:\"Rise Partners\"",
+      "calls": 2,
+      "rows": 0,
+      "status": "unknown",
+      "warnings": [
+       "module: indeed-jobs: no job-cards data on the page (a block or verification page?)"
+      ],
+      "kept": 0,
+      "other_employer": 0
+     },
+     {
+      "q": "Rise Partners leasing",
+      "calls": 1,
+      "rows": 15,
+      "status": "ok",
+      "warnings": [
+       "module: indeed-jobs: 'Rise Partners leasing' in '' \u00b7 start 1 \u00b7 15 jobs on the page, 15 returned"
+      ],
+      "kept": 0,
+      "other_employer": 15
+     }
+    ],
+    "flags": [],
+    "stop": null
+   }
+  ]
+ }
+}

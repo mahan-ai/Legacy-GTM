@@ -104,3 +104,19 @@ $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct29a-find.txt --apply   [2026-10-29T14:55:06Z]
 bank: 0 people to bank (every account re-picked: bank reused, not searched again); nothing banked
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T14:55:08Z]
+[exit 0]
+[2026-10-29T14:55:09Z] bank done; commit: committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research hiring --cohort tools/planner/runs/2026-10-06-cursor-oct29a-b1-cohort.txt --label cursor-oct29a-hiring --cap-usd 0.05 --apply   [2026-10-29T14:55:09Z]
+batch_log: 95 rows (90 batches, 16 days) written to Batches!A1:Y96
+batch_log: Daily: 29 days; totals People contacted 2335, Emails sent 2222, Accounts used 1946, Accounts selected 1936, People found 12035, Contacted at searched accounts 2203, New conversations 14; reached to date 1281, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M30 + Daily!O1:O2
+hiring: 8 accounts, estimate $0.0136, cap $0.05 (treg PAYG)
+hiring: 8 checked -> hiring 2, none 6 (indeed unknown 1); canary indeed ok, linkedin ok
+window: posted since 2026-09-29 (30 days), title has leasing agent, leasing consultant; oc-41109fc5f0 Live hiring hooks ['H92']
+spend $0.0082 over 40 calls (cap $0.05)
+facts tools/research/runs/2026-10-29-cursor-oct29a-hiring-facts.json
+hiring  arrived 8  passed 8  stopped 0  BALANCED
+report tools/research/runs/2026-10-29-cursor-oct29a-hiring.json
+[exit 0]
