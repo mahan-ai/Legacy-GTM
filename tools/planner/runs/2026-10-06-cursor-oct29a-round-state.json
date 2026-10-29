@@ -14,7 +14,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-29T12:35:57Z",
- "updated": "2026-10-29T15:09:28Z",
+ "updated": "2026-10-29T15:09:58Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct29a-b1-cursor-state.json"
  },
@@ -41,11 +41,13 @@
  },
  "prompt_attempts": {
   "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/prompts/listings-01.md": 1,
-  "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/prompts/listings-02.md": 1
+  "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/email1-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/prompts/listings-01.md": 1793285796.6302664,
-  "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/prompts/listings-02.md": 1793285796.6302764
+  "tools/research/runs/2026-10-29-cursor-oct29a-b1-listings/prompts/listings-02.md": 1793285796.6302764,
+  "tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/email1-01.md": 1793286598.3054109
  },
  "gave_up": [],
  "waves": [
@@ -72,6 +74,21 @@
     }
    ],
    "held_s": 0
+  },
+  {
+   "at": "2026-10-29T15:09:58Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-email1-writer",
+     "batch": "cursor-oct29a-b1",
+     "kind": "email1",
+     "prompts": [
+      "tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/email1-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
   }
  ],
  "report": {
@@ -87,11 +104,11 @@
    [
     "b1",
     "contact",
-    "contact",
+    "hooks-write",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-29T15:08:38Z"
      ],
      [
@@ -104,8 +121,8 @@
     1
    ]
   ],
-  "changes": 6,
-  "at": "2026-10-29T15:09:28Z",
-  "stages_done": 1
+  "changes": 7,
+  "at": "2026-10-29T15:09:58Z",
+  "stages_done": 2
  }
 }
