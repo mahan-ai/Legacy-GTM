@@ -62,3 +62,31 @@ git: pick files committed and pushed to main (7 files)
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T13:00:25Z]
 [exit 0]
 [2026-10-29T13:00:26Z] pick done; commit: committed and pushed to main
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T13:00:27Z]
+[exit 0]
+[2026-10-29T13:00:28Z] find done; commit: committed and pushed to main
+
+$ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct29a-find.txt --apply   [2026-10-29T13:00:28Z]
+Traceback (most recent call last):
+  File "/workspace/context/process/workflows/batch/bank.py", line 108, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/context/process/workflows/batch/bank.py", line 85, in main
+    w.writeheader()
+  File "/usr/lib/python3.12/csv.py", line 152, in writeheader
+    header = dict(zip(self.fieldnames, self.fieldnames))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+[exit 1]
+round prepare FAILED at bank: bank.py exited 1:
+Traceback (most recent call last):
+  File "/workspace/context/process/workflows/batch/bank.py", line 108, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/context/process/workflows/batch/bank.py", line 85, in main
+    w.writeheader()
+  File "/usr/lib/python3.12/csv.py", line 152, in writeheader
+    header = dict(zip(self.fieldnames, self.fieldnames))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable

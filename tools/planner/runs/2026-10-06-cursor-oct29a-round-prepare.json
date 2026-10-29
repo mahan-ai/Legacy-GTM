@@ -36,11 +36,11 @@
    "host": "cursor:9fa16c12-d166-4b0e-8412-94ad64a41259"
   }
  },
- "status": "running",
+ "status": "failed",
  "pid": 3725,
  "host": "cursor:9fa16c12-d166-4b0e-8412-94ad64a41259",
  "started": "2026-10-29T12:36:04Z",
- "ended": null,
- "error": null,
- "step": "find"
+ "ended": "2026-10-29T13:00:28Z",
+ "error": "bank: bank.py exited 1:\nTraceback (most recent call last):\n  File \"/workspace/context/process/workflows/batch/bank.py\", line 108, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/context/process/workflows/batch/bank.py\", line 85, in main\n    w.writeheader()\n  File \"/usr/lib/python3.12/csv.py\", line 152, in writeheader\n    header = dict(zip(self.fieldnames, self.fieldnames))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'NoneType' object is not iterable",
+ "step": "bank"
 }
