@@ -31,3 +31,30 @@ run report: /workspace/tools/ingest/runs/2026-10-29-sweep-completed.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct29a --batches b1 --plan-date 2026-10-06 --today 2026-10-29 --accounts 8 --apply   [2026-10-29T12:52:39Z]
+outreach copy: FRESH oc-41109fc5f0
+re-pick: any past firm (Luka 2026-10-25); held back as in an unsent round: 0
+fresh ranked: 51-250 365, 11-50 2496; pre-checking 14
+fresh pool before this pick (uncapped): In-ICP 4742, never picked 2566 (51-250 260, 11-50 2306)
+batch_log: 95 rows (90 batches, 16 days) written to Batches!A1:Y96
+batch_log: Daily: 29 days; totals People contacted 2335, Emails sent 2222, Accounts used 1946, Accounts selected 1936, People found 12035, Contacted at searched accounts 2203, New conversations 14; reached to date 1281, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M30 + Daily!O1:O2
+account  arrived 14  passed 14  stopped 0  BALANCED
+identity  arrived 14  passed 14  stopped 0  BALANCED
+icp  arrived 14  passed 14  stopped 0  BALANCED
+[identity] names: {'keep': 14}; linkedin: {'keep': 14}
+[identity] icp: {} asked 0, not asked {'icp_status set': 14}; $0.0000 of $0.50
+[identity] /workspace/tools/finder/runs/2026-10-29-cursor-oct29a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   14 accounts, 0 written: 0 company names, 0 company LinkedIn pages, 0 binned (icp_status Unreachable), 0 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 14  identity:nothing_to_write
+
+run report: /workspace/tools/ingest/runs/2026-10-29-cursor-oct29a-precheck.json
+ledger: balanced — 14 accounts in, 14 stopped with a reason
+passing pre-check: 51-250 7, 11-50 7
+b1: 8 accounts (51-250: 4 · 11-50: 4; 8 re-picked: bank reused, not searched again) -> tools/planner/runs/2026-10-06-cursor-oct29a-b1-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct29a-find.txt
+pool after this pick: In-ICP 4742, never picked 2566 (51-250 260, 11-50 2306) -> tools/planner/runs/2026-10-29-cursor-oct29a-pool.json
+git: pick files committed and pushed to main (7 files)
+[exit 0]
