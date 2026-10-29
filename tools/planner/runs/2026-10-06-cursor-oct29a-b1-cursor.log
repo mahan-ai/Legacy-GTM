@@ -178,3 +178,22 @@ TASK email1: 1 prompt file(s)
   tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/email1-01.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-write   [2026-10-29T15:19:01Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:19:03Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research email1 ingest /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/responses/email1-01.json --run 2026-10-29-cursor-oct29a-b1-email1   [2026-10-29T15:19:03Z]
+run 2026-10-29-cursor-oct29a-b1-email1
+written 6 (findings go to the verifier as required fixes)
+email1  arrived 10  passed 6  stopped 4  BALANCED
+-- email1 stopped, by reason --
+  email1:held_by_writer  (4)  7722d939-db93-4749-a702-d395a4cad5b0, 92834f03-3f2c-40db-a125-b33282d1b9d2, fe2e6acb-275e-4560-b4fb-7497d3a982a5, d7e0beea-e784-4230-9caa-0a9aeafcee8a
+report /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research email1 verify-prepare --run 2026-10-29-cursor-oct29a-b1-email1   [2026-10-29T15:19:04Z]
+run 2026-10-29-cursor-oct29a-b1-email1
+/workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1/prompts/verify1-01.md
+verify1  arrived 6  passed 6  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-email1-verify-prepare.json
+[exit 0]

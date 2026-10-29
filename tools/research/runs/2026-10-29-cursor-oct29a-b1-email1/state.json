@@ -60,13 +60,18 @@
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "stopped",
    "verdict": "",
    "hook_line": "",
    "changes": [],
    "email_1": "",
    "required_fixes": [],
-   "stop": null
+   "stop": {
+    "stage": "email1",
+    "reason": "email1:held_by_writer",
+    "detail": "McCaffery has no residential listings in its own name (the apartments are managed by other firms, and Twelve01West is an office building), so a residential leasing email cannot be made true"
+   },
+   "writer_line": ""
   },
   "5cce5dea-b812-465d-a14e-b2c9c33f53fa": {
    "record_id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
@@ -110,18 +115,52 @@
    "hook_example": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
    "magnet_copy": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
    "email_1_frame": "Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka",
-   "magnet_line": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
-   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+   "magnet_line": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "written",
    "verdict": "",
-   "hook_line": "",
-   "changes": [],
-   "email_1": "",
+   "hook_line": "This is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "changes": [
+    {
+     "from": "heads of leasing",
+     "to": "owners",
+     "reason": "logic",
+     "why": "L4 owner seat, so heads of leasing is the wrong audience"
+    },
+    {
+     "from": "for your leasing your listings",
+     "to": "for leasing your listings",
+     "reason": "grammar",
+     "why": "your is repeated"
+    }
+   ],
+   "email_1": "Hi {{first_name}},\n\nThis is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "required_fixes": [],
-   "stop": null
+   "stop": null,
+   "writer_line": "This is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "written": {
+    "hook_text": "This is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+    "magnet_text": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+    "changes": [
+     {
+      "from": "heads of leasing",
+      "to": "owners",
+      "reason": "logic",
+      "why": "L4 owner seat, so heads of leasing is the wrong audience"
+     },
+     {
+      "from": "for your leasing your listings",
+      "to": "for leasing your listings",
+      "reason": "grammar",
+      "why": "your is repeated"
+     }
+    ]
+   },
+   "facts_used": [],
+   "verify_prompt_n": 1
   },
   "f4f34762-4691-463d-887b-e4d8a0e1e46e": {
    "record_id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
@@ -165,18 +204,52 @@
    "hook_example": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
    "magnet_copy": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
    "email_1_frame": "Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka",
-   "magnet_line": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
-   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+   "magnet_line": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "written",
    "verdict": "",
-   "hook_line": "",
-   "changes": [],
-   "email_1": "",
+   "hook_line": "This is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "changes": [
+    {
+     "from": "heads of leasing",
+     "to": "owners",
+     "reason": "logic",
+     "why": "L4 owner seat, so heads of leasing is the wrong audience"
+    },
+    {
+     "from": "for your leasing your listings",
+     "to": "for leasing your listings",
+     "reason": "grammar",
+     "why": "your is repeated"
+    }
+   ],
+   "email_1": "Hi {{first_name}},\n\nThis is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "required_fixes": [],
-   "stop": null
+   "stop": null,
+   "writer_line": "This is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "written": {
+    "hook_text": "This is a cold email, so I'll be direct.\n\nMost owners tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+    "magnet_text": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+    "changes": [
+     {
+      "from": "heads of leasing",
+      "to": "owners",
+      "reason": "logic",
+      "why": "L4 owner seat, so heads of leasing is the wrong audience"
+     },
+     {
+      "from": "for your leasing your listings",
+      "to": "for leasing your listings",
+      "reason": "grammar",
+      "why": "your is repeated"
+     }
+    ]
+   },
+   "facts_used": [],
+   "verify_prompt_n": 1
   },
   "92834f03-3f2c-40db-a125-b33282d1b9d2": {
    "record_id": "92834f03-3f2c-40db-a125-b33282d1b9d2",
@@ -225,13 +298,18 @@
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "stopped",
    "verdict": "",
    "hook_line": "",
    "changes": [],
    "email_1": "",
    "required_fixes": [],
-   "stop": null
+   "stop": {
+    "stage": "email1",
+    "reason": "email1:held_by_writer",
+    "detail": "Rise is a commercial real estate firm with no residential rental feed, and his role is brokerage, not residential leasing"
+   },
+   "writer_line": ""
   },
   "bd19d851-9b90-4f5f-b939-4d1471dcbf66": {
    "record_id": "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
@@ -275,18 +353,40 @@
    "hook_example": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
    "magnet_copy": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
    "email_1_frame": "Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka",
-   "magnet_line": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
-   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+   "magnet_line": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "written",
    "verdict": "",
-   "hook_line": "",
-   "changes": [],
-   "email_1": "",
+   "hook_line": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "changes": [
+    {
+     "from": "for your leasing your listings",
+     "to": "for leasing your listings",
+     "reason": "grammar",
+     "why": "your is repeated"
+    }
+   ],
+   "email_1": "Hi {{first_name}},\n\nThis is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nThat's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "required_fixes": [],
-   "stop": null
+   "stop": null,
+   "writer_line": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "written": {
+    "hook_text": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+    "magnet_text": "That's why I take responsibility for leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+    "changes": [
+     {
+      "from": "for your leasing your listings",
+      "to": "for leasing your listings",
+      "reason": "grammar",
+      "why": "your is repeated"
+     }
+    ]
+   },
+   "facts_used": [],
+   "verify_prompt_n": 1
   },
   "1a2bd34d-6eb1-4642-8506-a6c5160c6f26": {
    "record_id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
@@ -330,18 +430,52 @@
    "hook_example": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
    "magnet_copy": "How you like to lease this property quicker?",
    "email_1_frame": "Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka",
-   "magnet_line": "How you like to lease this property quicker?",
-   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nHow you like to lease this property quicker?\n\nBest,\nLuka",
+   "magnet_line": "How'd you like to lease this property quicker?",
+   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nHow'd you like to lease this property quicker?\n\nBest,\nLuka",
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "written",
    "verdict": "",
-   "hook_line": "",
-   "changes": [],
-   "email_1": "",
+   "hook_line": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "changes": [
+    {
+     "from": "heads of leasing",
+     "to": "heads of operations",
+     "reason": "logic",
+     "why": "he is head of operations, so heads of leasing is the wrong audience"
+    },
+    {
+     "from": "How",
+     "to": "How'd",
+     "reason": "grammar",
+     "why": "How you like is missing the auxiliary"
+    }
+   ],
+   "email_1": "Hi {{first_name}},\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease this property quicker?\n\nBest,\nLuka",
    "required_fixes": [],
-   "stop": null
+   "stop": null,
+   "writer_line": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "written": {
+    "hook_text": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+    "magnet_text": "How'd you like to lease this property quicker?",
+    "changes": [
+     {
+      "from": "heads of leasing",
+      "to": "heads of operations",
+      "reason": "logic",
+      "why": "he is head of operations, so heads of leasing is the wrong audience"
+     },
+     {
+      "from": "How",
+      "to": "How'd",
+      "reason": "grammar",
+      "why": "How you like is missing the auxiliary"
+     }
+    ]
+   },
+   "facts_used": [],
+   "verify_prompt_n": 1
   },
   "fe2e6acb-275e-4560-b4fb-7497d3a982a5": {
    "record_id": "fe2e6acb-275e-4560-b4fb-7497d3a982a5",
@@ -390,13 +524,18 @@
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "stopped",
    "verdict": "",
    "hook_line": "",
    "changes": [],
    "email_1": "",
    "required_fixes": [],
-   "stop": null
+   "stop": {
+    "stage": "email1",
+    "reason": "email1:held_by_writer",
+    "detail": "Rise is a commercial real estate firm with no residential rental feed, so a residential leasing email cannot be made true"
+   },
+   "writer_line": ""
   },
   "d7e0beea-e784-4230-9caa-0a9aeafcee8a": {
    "record_id": "d7e0beea-e784-4230-9caa-0a9aeafcee8a",
@@ -445,13 +584,18 @@
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "stopped",
    "verdict": "",
    "hook_line": "",
    "changes": [],
    "email_1": "",
    "required_fixes": [],
-   "stop": null
+   "stop": {
+    "stage": "email1",
+    "reason": "email1:held_by_writer",
+    "detail": "Commercial Leasing Director is not a residential leasing role"
+   },
+   "writer_line": ""
   },
   "0a1550ea-203d-4827-840e-d66c206673ed": {
    "record_id": "0a1550ea-203d-4827-840e-d66c206673ed",
@@ -495,18 +639,52 @@
    "hook_example": "This is a cold email, so I'll be direct.\n\nMost heads of leasing tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
    "magnet_copy": "How you like to lease this property quicker?",
    "email_1_frame": "Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka",
-   "magnet_line": "How you like to lease this property quicker?",
-   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nHow you like to lease this property quicker?\n\nBest,\nLuka",
+   "magnet_line": "How'd you like to lease this property quicker?",
+   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nHow'd you like to lease this property quicker?\n\nBest,\nLuka",
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nMy team takes responsibility for leasing your listings. We answer those calls and book the tours onto your team's calendar, and we only get paid if we make you money.\n\nWant me to send a short video of how it works?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video of how it works, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "written",
    "verdict": "",
-   "hook_line": "",
-   "changes": [],
-   "email_1": "",
+   "hook_line": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "changes": [
+    {
+     "from": "heads of leasing",
+     "to": "heads of operations",
+     "reason": "logic",
+     "why": "he is head of operations, so heads of leasing is the wrong audience"
+    },
+    {
+     "from": "How",
+     "to": "How'd",
+     "reason": "grammar",
+     "why": "How you like is missing the auxiliary"
+    }
+   ],
+   "email_1": "Hi {{first_name}},\n\nThis is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.\n\nHow'd you like to lease this property quicker?\n\nBest,\nLuka",
    "required_fixes": [],
-   "stop": null
+   "stop": null,
+   "writer_line": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+   "written": {
+    "hook_text": "This is a cold email, so I'll be direct.\n\nMost heads of operations tell me they want to implement AI to lower days on market for their listings.\n\nBut they don't have the time or expertise to work with someone to implement it.",
+    "magnet_text": "How'd you like to lease this property quicker?",
+    "changes": [
+     {
+      "from": "heads of leasing",
+      "to": "heads of operations",
+      "reason": "logic",
+      "why": "he is head of operations, so heads of leasing is the wrong audience"
+     },
+     {
+      "from": "How",
+      "to": "How'd",
+      "reason": "grammar",
+      "why": "How you like is missing the auxiliary"
+     }
+    ]
+   },
+   "facts_used": [],
+   "verify_prompt_n": 1
   },
   "49be509d-2715-4016-83a1-8cf94784106d": {
    "record_id": "49be509d-2715-4016-83a1-8cf94784106d",
@@ -601,18 +779,91 @@
    "hook_example": "I'll be honest, this is a cold email.\n\nI saw Pure is hiring a leasing agent.",
    "magnet_copy": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
    "email_1_frame": "Hi {{first_name}},\n\n{{hook}}\n\n{{magnet}}\n\nBest,\nLuka",
-   "magnet_line": "That's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
-   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nThat's why I take responsibility for your leasing your listings with my team of property managers and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
+   "magnet_line": "I take responsibility for leasing your listings with my team of leasing consultants and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+   "frame": "Hi {{first_name}},\n\n{{hook}}\n\nI take responsibility for leasing your listings with my team of leasing consultants and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "email_2_template": "{{first_name}}, one more thing.\n\nWhen a renter calls about one of your listings at 8pm, does anyone at {{company}} pick up?\n\nWe answer those calls and book the tours straight onto your team's calendar. Your team still runs every tour, and we only get paid if we make you money.\n\nWant me to send the video?",
    "email_3_template": "Hi {{first_name}},\n\nLast note from me.\n\nA renter who calls {{company}} and gets no answer rarely waits for a call back. They call the next place on their list, and that unit sits empty a little longer.\n\nMy team makes sure those calls get answered and booked as tours.\n\nWant the short video, or is there someone else on your team I should send it to?",
    "values": {},
-   "status": "prompted",
+   "status": "written",
    "verdict": "",
-   "hook_line": "",
-   "changes": [],
-   "email_1": "",
+   "hook_line": "I'll be honest, this is a cold email.\n\nI saw Dasmen is hiring a leasing consultant on LinkedIn.",
+   "changes": [
+    {
+     "from": "Pure",
+     "to": "Dasmen",
+     "reason": "facts",
+     "why": "Dasmen is the firm's short name, not the sample Pure"
+    },
+    {
+     "from": "leasing agent",
+     "to": "leasing consultant on LinkedIn",
+     "reason": "facts",
+     "why": "the open role is Leasing Consultant, posted on LinkedIn"
+    },
+    {
+     "from": "That's why",
+     "to": "",
+     "reason": "logic",
+     "why": "a hiring line gives no reason for That's why"
+    },
+    {
+     "from": "for your leasing your listings",
+     "to": "for leasing your listings",
+     "reason": "grammar",
+     "why": "your is repeated"
+    },
+    {
+     "from": "property managers",
+     "to": "leasing consultants",
+     "reason": "logic",
+     "why": "the hook is about hiring a leasing consultant, so the team word should match"
+    }
+   ],
+   "email_1": "Hi {{first_name}},\n\nI'll be honest, this is a cold email.\n\nI saw Dasmen is hiring a leasing consultant on LinkedIn.\n\nI take responsibility for leasing your listings with my team of leasing consultants and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.\n\nBest,\nLuka",
    "required_fixes": [],
-   "stop": null
+   "stop": null,
+   "writer_line": "I'll be honest, this is a cold email.\n\nI saw Dasmen is hiring a leasing consultant on LinkedIn.",
+   "written": {
+    "hook_text": "I'll be honest, this is a cold email.\n\nI saw Dasmen is hiring a leasing consultant on LinkedIn.",
+    "magnet_text": "I take responsibility for leasing your listings with my team of leasing consultants and our proprietary AI. If we don't make you money, we don't get paid.\n\nI can share a video of how it works if you are interested.",
+    "changes": [
+     {
+      "from": "Pure",
+      "to": "Dasmen",
+      "reason": "facts",
+      "why": "Dasmen is the firm's short name, not the sample Pure"
+     },
+     {
+      "from": "leasing agent",
+      "to": "leasing consultant on LinkedIn",
+      "reason": "facts",
+      "why": "the open role is Leasing Consultant, posted on LinkedIn"
+     },
+     {
+      "from": "That's why",
+      "to": "",
+      "reason": "logic",
+      "why": "a hiring line gives no reason for That's why"
+     },
+     {
+      "from": "for your leasing your listings",
+      "to": "for leasing your listings",
+      "reason": "grammar",
+      "why": "your is repeated"
+     },
+     {
+      "from": "property managers",
+      "to": "leasing consultants",
+      "reason": "logic",
+      "why": "the hook is about hiring a leasing consultant, so the team word should match"
+     }
+    ]
+   },
+   "facts_used": [
+    "hiring_title",
+    "hiring_board"
+   ],
+   "verify_prompt_n": 1
   }
  },
  "batches": {
@@ -629,7 +880,19 @@
     "0a1550ea-203d-4827-840e-d66c206673ed",
     "49be509d-2715-4016-83a1-8cf94784106d"
    ]
+  ],
+  "verify1": [
+   [
+    "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+    "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+    "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
+    "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+    "0a1550ea-203d-4827-840e-d66c206673ed",
+    "49be509d-2715-4016-83a1-8cf94784106d"
+   ]
   ]
  },
- "skipped": []
+ "skipped": [],
+ "ingested_at": "2026-10-29T15:19:04Z",
+ "verify_prepared_at": "2026-10-29T15:19:04Z"
 }
