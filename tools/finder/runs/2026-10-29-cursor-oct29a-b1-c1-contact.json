@@ -1,0 +1,436 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-29-cursor-oct29a-b1-c1-contact",
+ "label": "cursor-oct29a-b1-c1-contact",
+ "started": "2026-10-29T15:08:58Z",
+ "ended": "2026-10-29T15:09:20Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7722d939-db93-4749-a702-d395a4cad5b0",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "92834f03-3f2c-40db-a125-b33282d1b9d2",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "fe2e6acb-275e-4560-b4fb-7497d3a982a5",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "d7e0beea-e784-4230-9caa-0a9aeafcee8a",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "0a1550ea-203d-4827-840e-d66c206673ed",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "49be509d-2715-4016-83a1-8cf94784106d",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "queue",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 16.54
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "by_kind": {},
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 16.54,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 0.0,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 0.0,
+   "queue": 16.54
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct29a-b1-f1-contact.json",
+  "today": "2026-10-29",
+  "rows": [
+   {
+    "record_id": "7722d939-db93-4749-a702-d395a4cad5b0",
+    "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+    "domain": "mccafferyinc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4253751"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "mccaffery@mccafferyinc.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+    "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+    "domain": "thecopleygroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4253751"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "nlevenson@thecopleygroup.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+    "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+    "domain": "urbansites.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4253751"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "greg@urbansites.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "92834f03-3f2c-40db-a125-b33282d1b9d2",
+    "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+    "domain": "risepartners.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4253751"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "jtugman@risepartners.net",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "bd19d851-9b90-4f5f-b939-4d1471dcbf66",
+    "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+    "domain": "caliberliving.com",
+    "level": "L3",
+    "persona": "Head of leasing",
+    "campaign_ids": [
+     "4253753"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "dgrayer@caliberliving.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+    "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+    "domain": "thecopleygroup.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4253753"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "blevenson@thecopleygroup.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fe2e6acb-275e-4560-b4fb-7497d3a982a5",
+    "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+    "domain": "risepartners.net",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4253753"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "sborroto@risepartners.net",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "d7e0beea-e784-4230-9caa-0a9aeafcee8a",
+    "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+    "domain": "rockwellmgmt.com",
+    "level": "L3",
+    "persona": "Head of leasing",
+    "campaign_ids": [
+     "4253753"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "mevans@rockwellmgmt.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "0a1550ea-203d-4827-840e-d66c206673ed",
+    "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+    "domain": "urbansites.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4253753"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "robh@urbansites.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "49be509d-2715-4016-83a1-8cf94784106d",
+    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+    "domain": "dasmenresidential.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4253753"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "bgrossberger@dasmenresidential.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 10,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.0,
+   "by_kind": {}
+  },
+  "catch_all": {},
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {},
+  "vendor_http_status": {},
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

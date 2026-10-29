@@ -83,3 +83,75 @@ accounts by size: 11-50 4, 51-250 4
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-29T15:08:58Z]
+[commit: committed and pushed to main]   [2026-10-29T15:08:58Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct29a-b1-f1-contact.json --label cursor-oct29a-b1-c1 --cap-usd 1.00 --apply   [2026-10-29T15:08:58Z]
+pick  arrived 10  passed 0  stopped 10  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 0  passed 0  stopped 0  BALANCED
+finders  arrived 0  passed 0  stopped 0  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 0  passed 0  stopped 0  BALANCED
+write  arrived 0  passed 0  stopped 0  BALANCED
+queue  arrived 10  passed 10  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:on_file  (10)  7722d939-db93-4749-a702-d395a4cad5b0, 5cce5dea-b812-465d-a14e-b2c9c33f53fa, f4f34762-4691-463d-887b-e4d8a0e1e46e, 92834f03-3f2c-40db-a125-b33282d1b9d2, bd19d851-9b90-4f5f-b939-4d1471dcbf66
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct29a-b1-cohort.txt --date 2026-10-06 --today 2026-10-29 --label cursor-oct29a-b1-r1 --facts /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-facts.json --facts tools/research/runs/2026-10-29-cursor-oct29a-hiring-facts.json   [2026-10-29T15:09:20Z]
+batch_log: 95 rows (90 batches, 16 days) written to Batches!A1:Y96
+batch_log: Daily: 29 days; totals People contacted 2335, Emails sent 2222, Accounts used 1946, Accounts selected 1936, People found 12035, Contacted at searched accounts 2203, New conversations 14; reached to date 1281, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M30 + Daily!O1:O2
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 8  passed 8  stopped 0  BALANCED
+fill  arrived 123  passed 10  stopped 113  BALANCED
+route  arrived 10  passed 10  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (32)  1e679216-0d2f-4f7b-b619-0318a6d138fd, 21aee4da-b794-4faf-9aa3-4d818026275a, 3b69f0cc-4e1c-44f8-8aad-6019f8a0ef14, 5b89dfe8-72d4-48bb-a694-4e006922e6c2, 606d0f59-47b3-48c9-8e05-ddd035a0965d
+  fill:no_persona  (4)  60b9265e-2eaa-4a48-86e4-7560fbc5a19f, 7bfaac6a-8ac2-49b6-b2f8-08713066c94f, 46eb7efc-ef1a-4666-ac5b-8461188dad89, 045927b3-4c08-4071-bb4a-880b0b01819e
+  fill:level_taken  (60)  ab91c6b8-13c2-4c89-ba96-c52a9df8d36f, e7ff8606-6d65-4892-9032-f0caf9680170, f9a7cb92-fe6f-4b08-96fb-6d481680de79, e7970a50-2739-4fae-b362-e6a8d9eaf39a, 85219509-e3db-4562-bc9a-b41a8577429c
+  fill:held_planning  (17)  27dfdb03-44aa-4a0a-b6e9-83267f11b183, 3f06b41b-9591-47cf-bb9d-721cfd924062, 53c72c51-acc1-443a-bda8-5cd2982f1886, 9c90b66e-09dd-4b64-a805-7c1ace6b835b, b94ac37c-7432-4544-baf8-678275b31281
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct29a-b1-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct29a-b1-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct29a-b1-r1-presence-needed.json (41 to read)
+picks by channel: Email 10, LinkedIn 0
+accounts by size: 11-50 4, 51-250 4
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct29a-b1-cohort.txt --date 2026-10-06 --today 2026-10-29 --label cursor-oct29a-b1-final --facts /workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-facts.json --facts tools/research/runs/2026-10-29-cursor-oct29a-hiring-facts.json   [2026-10-29T15:09:38Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 8  passed 8  stopped 0  BALANCED
+fill  arrived 123  passed 10  stopped 113  BALANCED
+route  arrived 10  passed 10  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (32)  1e679216-0d2f-4f7b-b619-0318a6d138fd, 21aee4da-b794-4faf-9aa3-4d818026275a, 3b69f0cc-4e1c-44f8-8aad-6019f8a0ef14, 5b89dfe8-72d4-48bb-a694-4e006922e6c2, 606d0f59-47b3-48c9-8e05-ddd035a0965d
+  fill:no_persona  (4)  60b9265e-2eaa-4a48-86e4-7560fbc5a19f, 7bfaac6a-8ac2-49b6-b2f8-08713066c94f, 46eb7efc-ef1a-4666-ac5b-8461188dad89, 045927b3-4c08-4071-bb4a-880b0b01819e
+  fill:level_taken  (60)  ab91c6b8-13c2-4c89-ba96-c52a9df8d36f, e7ff8606-6d65-4892-9032-f0caf9680170, f9a7cb92-fe6f-4b08-96fb-6d481680de79, e7970a50-2739-4fae-b362-e6a8d9eaf39a, 85219509-e3db-4562-bc9a-b41a8577429c
+  fill:held_planning  (17)  27dfdb03-44aa-4a0a-b6e9-83267f11b183, 3f06b41b-9591-47cf-bb9d-721cfd924062, 53c72c51-acc1-443a-bda8-5cd2982f1886, 9c90b66e-09dd-4b64-a805-7c1ace6b835b, b94ac37c-7432-4544-baf8-678275b31281
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct29a-b1-final-presence-needed.json (41 to read)
+picks by channel: Email 10, LinkedIn 0
+accounts by size: 11-50 4, 51-250 4
+applied: False
+attio writes skipped: 0
+[exit 0]
