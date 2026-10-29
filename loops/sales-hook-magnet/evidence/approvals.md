@@ -16,3 +16,4 @@ Archive · Luka, AskUserQuestion 2026-10-28T14:07:43Z: "Yes, archive it (Recomme
 - 2026-10-29T10:26:32Z Luka: "i did put in the treg secrets in cursor" (DS9b door: TREG_TOKEN and TREG_ORG in Cursor Secrets).
 - 2026-10-29T12:00:15Z Luka (Slack card screenshot): "the hook and magnet need to be in columns like the eprson, comapny campaignetc are"
 - 2026-10-29T12:19:32Z Luka (AskUserQuestion, DS9 order): "Yes, run both now (Recommended)" (dev stage-3 pair test in parallel with the Grok round; nothing sends before his desk review + approval).
+- 2026-10-29T12:37:07Z Luka (D9 stage 3): "launched" (Grok launched round cursor-oct29a with the launch text given at ~12:30Z: 'Luka launches round cursor-oct29a', b1, today/plan_today 2026-10-29, --accounts 8 --linkedin-batch none, sales only).
