@@ -5,6 +5,7 @@
 - **Authority:** Luka's rulings (`spec/rulings-2026-10-24-26.md`, later entries win), then prd-full, then `spec/engineering-spec.md` §2 (contracts, less prd-full's Appendix A deltas), then this file.
 - **Criteria ids** (F#.n) match prd-full. Only the essential testable ones are here, each with a check and its visible evidence.
 - **One ruling block is newer than prd-full revision 5.** It settles Q5 and Q8 and adds a who-I-am hook to the test rotation. Both are now applied here and in prd-full (F2, §6, §11 O1; prd-full A129).
+- **AMENDMENT (2026-10-29):** Luka's 2026-10-28/29 rulings on the test rounds (sales-only, lower account/draft caps, no L1/L2 canary, magnets M92/M93, the stage-3 hook swap replaced, every magnet-thread reply as a Slack draft Luka sends, plus the canary and activate fixes) are recorded as dated amendment notes in `CONTEXT.md` §§2.4, 3.13, 3.14, 10, 11 and in `spec/done-statements.md` DS7-DS9; see `spec/prd-full.md`'s own amendment line and `context/process/decisions.md` 2026-10-28/29.
 
 ## How to read the criteria
 
