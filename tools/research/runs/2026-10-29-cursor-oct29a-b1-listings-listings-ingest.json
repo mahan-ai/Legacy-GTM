@@ -1,0 +1,110 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-29-cursor-oct29a-b1-listings-listings-ingest",
+ "label": "cursor-oct29a-b1-listings-listings-ingest",
+ "started": "2026-10-29T15:08:41Z",
+ "ended": "2026-10-29T15:08:41Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-29-cursor-oct29a-b1-listings",
+  "today": "2026-10-29",
+  "window": {
+   "min_days": 30,
+   "max_days": 70
+  },
+  "facts_path": "/workspace/tools/research/runs/2026-10-29-cursor-oct29a-b1-listings-facts.json",
+  "facts_written": 13,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 4,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+    "domain": "mccafferyinc.com",
+    "name": "McCaffery Inc.",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+    "domain": "thecopleygroup.com",
+    "name": "The Copley Group",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+    "domain": "urbansites.com",
+    "name": "Urban Sites",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+    "domain": "risepartners.net",
+    "name": "Rise Partners",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+    "domain": "caliberliving.com",
+    "name": "Caliber Living",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+    "domain": "rockwellmgmt.com",
+    "name": "Rockwell Management Corporation",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+    "domain": "dasmenresidential.com",
+    "name": "Dasmen Residential LLC",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
