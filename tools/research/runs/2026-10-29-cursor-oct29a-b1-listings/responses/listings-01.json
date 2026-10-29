@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0f08260f-28cd-4bdf-a268-0871b9ec6eee",
+      "domain": "mccafferyinc.com",
+      "name": "McCaffery Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://mccafferyinc.com/properties?type=property-leasing",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-29 McCaffery's property-leasing portfolio (Encore, F1RST, Twelve01West, The Terminal, 1600 Smallman, and others) had no residential rental feed in McCaffery's name. Encore apartments at 100 7th St, Pittsburgh are managed by Laurel Real Estate Services (managed since 2025; encorepgh.com 'Professionally Managed By' White Laurel). Homefinder lists F1RST Residences as managed by JBG Smith. Twelve01West is a West Loop office building with suites for lease. mccaffery.appfolio.com and mccafferyinc.appfolio.com do not exist.",
+      "unknowns": "Did not open every commercial brochure PDF. A 2017 article said McCaffery would manage F1RST at opening; the current public listing names JBG Smith."
+    },
+    {
+      "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+      "domain": "thecopleygroup.com",
+      "name": "The Copley Group",
+      "listing_model": "apartment-community",
+      "live_listings": 42,
+      "feed_url": "https://www.thecopleygroup.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 502 at 320 Hammond Pond Parkway",
+        "address_full": "320 Hammond Pond Parkway, Unit 502, Chestnut Hill, MA 02467",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.thecopleygroup.com/wp-content/themes/thecopleygroup/JSON/apartments.json",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Copley Group apartments search loads this JSON. Unit 502 is a 1-bedroom at 320 Hammond Pond Parkway, Chestnut Hill, MA 02467, $3,050, property rm206, source entrata, apply URL on thecopleygroup.prospectportal.com."
+      },
+      "evidence": "On 2026-10-29 apartments.json listed 42 Copley units (35 Entrata, 7 Yardi). The earliest unit_available_date is 07/01/2026 for Unit 502, a 1-bedroom at 320 Hammond Pond Parkway. That date is a move-in date, not a listed-for-rent date, so no days figure was taken.",
+      "unknowns": "No list date on the feed or the property page. Prospect portal pages returned 403 to curl, so the unit was confirmed from the JSON the apartments page loads, not from the Entrata floor-plan HTML."
+    },
+    {
+      "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+      "domain": "urbansites.com",
+      "name": "Urban Sites",
+      "listing_model": "per-address",
+      "live_listings": 40,
+      "feed_url": "https://urbansitespm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "21 E 15th St #102",
+        "address_full": "21 E 15th St #102, Cincinnati, OH 45202",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/21-E-15th-St-102-Cincinnati,-OH-45202_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio lists 21 E 15th Street - 102, Cincinnati, OH 45202 at $1,495, 1 bed. Zillow's latest Listed for rent is 8/27/2026 at $1,525, with a 10/21/2026 price change to $1,495, and the same Duke Energy, trash, and pet-fee wording as other Urban Sites units. A 2020 price-history row on 1208 Main St is sourced to Urban Sites Property Management LLC."
+      },
+      "evidence": "On 2026-10-29 the AppFolio feed showed 40 residential units in Cincinnati and Covington. Zillow price history for 21 E 15th St #102 has latest Listed for rent on 8/27/2026, which is 63 days before 10/29/2026. Older dated units were 70 days or more (526 E 12th #101 listed 7/14/2026, 1208 Main #4 and 1200 Main #3 listed 7/22/2026, 303 Greenup #408 listed 7/28/2026, 2716 Woodburn #8 listed 8/4/2026, 1122 Broadway #2A listed 8/12/2026) and were not used.",
+      "unknowns": "Zillow did not return a rental page for 1305 Walnut #306, 210 W 12th #501, 2384 Park #1 and #3, 1225 Main #305, or 26 E 15th #5 and #6. No dated live unit in the 30-69 day range was older than 21 E 15th St #102."
+    },
+    {
+      "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+      "domain": "risepartners.net",
+      "name": "Rise Partners",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.risepartners.net/featured-listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-29 the Featured Listings page had no listing cards, only the firm description. Rise Partners describes itself as a commercial real estate firm (development, brokerage, and property management). Featured investments such as Cottages at Thrasher are project profiles with no unit rents or availability. The brokerage page covers office, industrial, retail, and multi-family representation and does not publish a residential rental feed.",
+      "unknowns": "No LoopNet or Crexi link was on the pages checked. Whether any build-to-rent cottage is leasing off-site was not shown on risepartners.net."
+    },
+    {
+      "account_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+      "domain": "caliberliving.com",
+      "name": "Caliber Living",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.caliberliving.com/projects-2",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at Eighteen18",
+        "address_full": "1818 Chandler Road, Statesboro, GA 30458",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://entrata.1818atsouthern.com/statesboro/eighteen18/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Caliber Living's portfolio lists Eighteen18 in Statesboro under Caliber Living Managing, and the community site carries the Caliber Living logo. The Entrata floor-plan page shows a 3x3 plan, 3 bed / 3 bath, 1,278 sq ft."
+      },
+      "evidence": "On 2026-10-29 Eighteen18's site said Now Leasing for Fall 2027, and the Entrata page listed four floor plans (3x3 at 1,278 sq ft, 3x3 Renovated at 1,704 sq ft, 4x2 at 1,228 sq ft, and 4x3 at 1,704 sq ft) with no listed date or unit number. Student apartments are residential. No per-unit days exist on the community feed.",
+      "unknowns": "Rent on the 3x3 is marked Private, so no dollar rent was captured. Other portfolio communities (Bellamy, Ivy Row, HawksNest, The Oaks, Campus Edge) were not opened."
+    }
+  ]
+}
