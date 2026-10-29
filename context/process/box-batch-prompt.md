@@ -1,6 +1,8 @@
 > **HOLD (Luka, 2026-10-25): do not run any batches, on either system (Claude Code or Cursor), until the sales relaunch.**
 > Sales email is being redesigned as a hook x lead-magnet system (`context/process/decisions.md`, 2026-10-25). Running a batch now would park sales picks and mark their firms used, so they could never get the new email. Podcast, advice and LinkedIn picks pause too, by Luka's choice. Lift this only when Luka says sales is relaunched.
 > Exception: a test round Luka launches himself ("Luka launches round <label>"), quoted in the chat that runs it.
+>
+> Phase 1 live 2026-10-29: hook x magnet plumbing; rounds held until phase 2 content (Luka 2026-10-29: "Accept all, go live").
 
 # Prompt for the box: run one full round of batches (4 × 25 accounts)
 

@@ -1,3 +1,5 @@
+Phase 1 live 2026-10-29: hook x magnet plumbing; rounds held until phase 2 content
+
 # Where we are, verified 2026-10-16
 
 > **HOLD (Luka, 2026-10-25): do not run any batches, on either system (Claude Code or Cursor), until the sales relaunch.**
