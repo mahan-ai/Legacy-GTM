@@ -214,3 +214,4 @@ W6i PASS (retried) cfd4da73 merged
 W6i deploy | dev then prod b93bfe05 (deploy-clean; prod rollback zips 20261029T123535Z; import smoke ok; health errors 0 before/after) | DS9b: Luka 'launched' (cursor-oct29a)
 W2d | FAIL after retry 33947609: crash fixed but 'if not ppl' also skips the bank run for searched accounts with 0 people (no people_found=0 stamp -> re-searched every round) and hides finder LedgerError as 'nothing banked' -> W2e on top of sm/W2d (my brief asked for the over-broad skip)
 W2e PASS 58ebdf0b merged (W2d+fix); LOW->next: batch-cursor/batch.py round_outputs_missing still requires a bank report -> W1l
+W1l PASS 36ed085e merged (Cursor round: bank report required only when find.txt has lines)
