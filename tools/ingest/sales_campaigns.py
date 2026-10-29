@@ -3398,13 +3398,20 @@ def exercise_label(stage: str) -> str:
 
 
 # Stage 1 runs the two phase-1 TEST hooks against the two phase-1 TEST
-# magnets; stage 3 runs the swapped-in pair (H93/H92 replace H90/H91,
-# CONTEXT.md §2.4/§9.4's rulings). Pins the pair SET each stage must
-# exercise exactly, independent of whatever `outreach_copy.live_pairs()`
-# happens to return Live at the moment this runs (which could, by
-# mistake, hold more or fewer than 2x2 at once).
-EXERCISE_PAIR_HOOKS: dict[str, tuple[str, str]] = {"s1": ("H90", "H91"), "s3": ("H93", "H92")}
-EXERCISE_PAIR_MAGNETS: tuple[str, str] = ("90", "91")
+# magnets. Stage 3 originally swapped BOTH sides in (H93/H92 replacing
+# H90/H91, magnets staying 90/91). Luka's 2026-10-29 TEST-set ruling
+# (decisions.md, DS9 stage-3 AskUserQuestion: "H92 + H90 (Recommended)
+# ... H91 back to Idea; H93 stays Dropped ... Magnets stay M92 + M93")
+# drops H93 from the build entirely and makes M92/M93 -- not M90/M91 --
+# the stage-3 TEST magnets, so stage 3 now runs H90 (Direct, the
+# always-fit hook, same one s1 uses) and H92 (hiring) against magnets
+# 92 and 93. Magnets are therefore per stage, same shape as the hooks
+# map. Pins the pair SET each stage must exercise exactly, independent
+# of whatever `outreach_copy.live_pairs()` happens to return Live at
+# the moment this runs (which could, by mistake, hold more or fewer
+# than 2x2 at once).
+EXERCISE_PAIR_HOOKS: dict[str, tuple[str, str]] = {"s1": ("H90", "H91"), "s3": ("H90", "H92")}
+EXERCISE_PAIR_MAGNETS: dict[str, tuple[str, str]] = {"s1": ("90", "91"), "s3": ("92", "93")}
 
 
 def exercise_plan_pairs(stage: str, live_pairs) -> list[tuple[str, str]]:
@@ -3413,16 +3420,20 @@ def exercise_plan_pairs(stage: str, live_pairs) -> list[tuple[str, str]]:
     is an iterable of `(hook_id, magnet_id)` tuples (what
     `outreach_copy.OutreachCopy.live_pairs()` gives, reduced to its two
     ids — this function never needs the rest of the `Pair` object). The
-    4 wanted pairs are this stage's 2 hooks x its 2 magnets, in a fixed
-    hook-then-magnet order (`H90x90, H90x91, H91x90, H91x91` for s1); a
-    pair this stage wants that isn't actually Live right now is left out
-    of the result (CONTEXT.md: "a pair the exerciser can't run is listed
-    as 'not exercised'"), never invented."""
+    4 wanted pairs are this stage's 2 hooks x its 2 magnets (each stage
+    has its own magnet pair — s1 is 90/91, s3 is 92/93 since Luka's
+    2026-10-29 TEST-set ruling), in a fixed hook-then-magnet order
+    (`H90x90, H90x91, H91x90, H91x91` for s1; `H90x92, H90x93, H92x92,
+    H92x93` for s3); a pair this stage wants that isn't actually Live
+    right now is left out of the result (CONTEXT.md: "a pair the
+    exerciser can't run is listed as 'not exercised'"), never
+    invented."""
     if stage not in EXERCISE_PAIR_HOOKS:
         raise ValueError(f"exercise_plan_pairs: stage must be 's1' or 's3', got {stage!r}")
     hooks = EXERCISE_PAIR_HOOKS[stage]
+    magnets = EXERCISE_PAIR_MAGNETS[stage]
     live = set(live_pairs)
-    wanted = [(h, m) for h in hooks for m in EXERCISE_PAIR_MAGNETS]
+    wanted = [(h, m) for h in hooks for m in magnets]
     return [p for p in wanted if p in live]
 
 
@@ -3434,8 +3445,9 @@ def exercise_plan_not_exercised(stage: str, live_pairs) -> list[tuple[str, str]]
     if stage not in EXERCISE_PAIR_HOOKS:
         raise ValueError(f"exercise_plan_not_exercised: stage must be 's1' or 's3', got {stage!r}")
     hooks = EXERCISE_PAIR_HOOKS[stage]
+    magnets = EXERCISE_PAIR_MAGNETS[stage]
     live = set(live_pairs)
-    wanted = [(h, m) for h in hooks for m in EXERCISE_PAIR_MAGNETS]
+    wanted = [(h, m) for h in hooks for m in magnets]
     return [p for p in wanted if p not in live]
 
 
@@ -6711,9 +6723,19 @@ def _selftest_checks() -> list[str]:
     live_pairs_s1_full = [("H90", "90"), ("H90", "91"), ("H91", "90"), ("H91", "91")]
     check("exercise_plan_pairs: s1 wants exactly its 4 Live pairs, hook-then-magnet order",
           exercise_plan_pairs("s1", live_pairs_s1_full), live_pairs_s1_full)
-    live_pairs_s3_full = [("H93", "90"), ("H93", "91"), ("H92", "90"), ("H92", "91")]
-    check("exercise_plan_pairs: s3 wants the swapped-in H93/H92 pairs instead of H90/H91",
-          exercise_plan_pairs("s3", live_pairs_s3_full), live_pairs_s3_full)
+    # Luka's 2026-10-29 TEST-set ruling (decisions.md, DS9 stage-3
+    # AskUserQuestion: H93 stays Dropped; magnets stay M92+M93) retires
+    # the old H93/H92 x 90/91 swap: s3 is now H90/H92 x 92/93. Extras
+    # below (the retired H93 pairs, and the stage-1 90/91 magnet pairs
+    # on H90/H92) sit in the Live set to prove they're filtered out,
+    # never invented into the result.
+    live_pairs_s3_full = [("H90", "92"), ("H90", "93"), ("H92", "92"), ("H92", "93"),
+                          ("H93", "90"), ("H93", "91"), ("H90", "90"), ("H92", "90")]
+    check("exercise_plan_pairs: s3 wants exactly H90x92, H90x93, H92x92, H92x93 (2026-10-29 "
+         "TEST-set ruling; H93 is gone -- stays Dropped -- and magnets 92/93 replace the "
+         "stage-1 90/91 pair), extras in the Live set never invented into the result",
+          exercise_plan_pairs("s3", live_pairs_s3_full),
+          [("H90", "92"), ("H90", "93"), ("H92", "92"), ("H92", "93")])
     check("exercise_plan_pairs: a pair this stage wants but isn't actually Live is left out, "
          "never invented (F26.4 mutation-check target)",
           exercise_plan_pairs("s1", [("H90", "90")]), [("H90", "90")])
@@ -6856,22 +6878,27 @@ def _selftest_checks() -> list[str]:
     # always-fit hook fits all 4 (live config oc-2468ec81e7). A positional
     # L4,L3,L2,L1 spread puts the signal hook's 2nd pair on L1, outside its
     # fit, so email1 prepare would stop it (`email1:no_pair_fits`).
+    # Magnets are now per stage too (2026-10-29 TEST-set ruling: s3 is
+    # 92/93, not the stage-1 90/91 pair), so this loop reads both maps
+    # off EXERCISE_PAIR_HOOKS/EXERCISE_PAIR_MAGNETS rather than a
+    # hardcoded ("H93", "H92") / ("90", "91") per stage.
     all4 = ("L4", "L3", "L2", "L1")
     sig3 = ("L4", "L3", "L2")
-    for stage_rl, (hook_a, hook_s) in (("s1", ("H90", "H91")), ("s3", ("H93", "H92"))):
+    for stage_rl, (hook_a, hook_s) in EXERCISE_PAIR_HOOKS.items():
+        m0, m1 = EXERCISE_PAIR_MAGNETS[stage_rl]
         fits_rl = {f"{h}x{m}": (all4 if h == hook_a else sig3)
-                   for h in (hook_a, hook_s) for m in ("90", "91")}
+                   for h in (hook_a, hook_s) for m in (m0, m1)}
         got_rl = exercise_pair_levels(list(fits_rl.items()))
         check(f"exercise_pair_levels {stage_rl} realistic fits ({hook_s} L4-L2 only): every pair "
-              f"on a level inside its OWN fit (positional spread puts {hook_s}x91 on L1)",
+              f"on a level inside its OWN fit (positional spread puts {hook_s}x{m1} on L1)",
               [(k, lvl in fits_rl[k]) for k, lvl in got_rl], [(k, True) for k in fits_rl])
         check(f"exercise_pair_levels {stage_rl} realistic fits: the 4 levels covered, one each, "
               f"L1 included (DS6 'at least one on an L1 or L2 seed')",
               sorted(lvl or "" for _k, lvl in got_rl), ["L1", "L2", "L3", "L4"])
         check(f"exercise_pair_levels {stage_rl} realistic fits: deterministic, the exact spread",
               (got_rl, exercise_pair_levels(list(fits_rl.items()))),
-              ([(f"{hook_a}x90", "L4"), (f"{hook_a}x91", "L1"), (f"{hook_s}x90", "L3"),
-                (f"{hook_s}x91", "L2")],) * 2)
+              ([(f"{hook_a}x{m0}", "L4"), (f"{hook_a}x{m1}", "L1"), (f"{hook_s}x{m0}", "L3"),
+                (f"{hook_s}x{m1}", "L2")],) * 2)
     check("exercise_pair_levels: every pair fits all 4 levels -> the L4, L3, L2, L1 spread",
           [lvl for _k, lvl in exercise_pair_levels([(k, all4) for k in
                                                      ("H90x90", "H90x91", "H91x90", "H91x91")])],
