@@ -14,7 +14,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-29T12:35:57Z",
- "updated": "2026-10-29T15:59:54Z",
+ "updated": "2026-10-29T16:01:29Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct29a-b1-cursor-state.json"
  },
@@ -129,7 +129,7 @@
  },
  "dispatch": {
   "b1": {
-   "status": "dispatching",
+   "status": "done",
    "gate": {
     "ok": true,
     "checks": [
@@ -185,13 +185,28 @@
     "drafts": [],
     "listed_luka": []
    },
-   "report": null,
-   "at": "2026-10-29T15:59:54Z",
+   "report": "/workspace/tools/ingest/runs/2026-10-29-cursor-oct29a-b1-dispatch.json",
+   "at": "2026-10-29T16:01:29Z",
    "approved": 6,
    "flipped": 6,
    "approved_at": "2026-10-29T15:59:00Z",
    "dry_report": "/workspace/tools/ingest/runs/2026-10-29-cursor-oct29a-b1-dispatch-dry-check.json",
-   "dispatch_started": 1793289594.5392041
+   "dispatch_started": 1793289594.5392041,
+   "runs": [
+    {
+     "at": "2026-10-29T16:01:29Z",
+     "report": "/workspace/tools/ingest/runs/2026-10-29-cursor-oct29a-b1-dispatch.json"
+    }
+   ],
+   "pushed": 6,
+   "held": 4,
+   "held_by_reason": {
+    "push:per_lead_stale": 2,
+    "push:review_pending": 2
+   },
+   "balanced": true,
+   "day": "2026-10-29",
+   "error": null
   }
  },
  "writeback": null,
