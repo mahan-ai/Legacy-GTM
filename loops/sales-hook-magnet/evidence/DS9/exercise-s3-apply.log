@@ -1,0 +1,16 @@
+  H92x93: not exercised (not a Live pair right now: unticked, a side not Live, or no shared level)
+  note: no exercised pair fits L1 or L2 in this config (DS6 wants at least one on an L1 or L2 seed)
+exercise-plan --stage s3: label e2e-s3-x
+  H90x92: pin_pair=H90x92 L4 -> canary lukaeric+e2e-s3-l4-h90x92@naironapp.com · render-test seed lukaeric+e2e-d3-l4-h90x92@naironapp.com
+  H90x93: pin_pair=H90x93 L4 -> canary lukaeric+e2e-s3-l4-h90x93@naironapp.com · render-test seed lukaeric+e2e-d3-l4-h90x93@naironapp.com
+  H92x92: pin_pair=H92x92 L3 -> canary lukaeric+e2e-s3-l3-h92x92@naironapp.com · render-test seed lukaeric+e2e-d3-l3-h92x92@naironapp.com
+  H90x92: canary lukaeric+e2e-s3-l4-h90x92@naironapp.com (79b47b8c-d033-41f4-ab25-a7398b00bf95)
+  H90x93: canary lukaeric+e2e-s3-l4-h90x93@naironapp.com (1e77bb6a-8d37-46e5-ae20-d39e57552f01)
+  H92x92: canary lukaeric+e2e-s3-l3-h92x92@naironapp.com (80db80aa-2a66-403d-922d-0ef6817dac0f)
+e2e-s3-x: wrote the final plan (/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-29-e2e-s3-x-final-plan.json), facts (/Users/lukaeric/.superset/projects/gtm-hub-live/tools/research/runs/2026-10-29-e2e-s3-x-facts.json) and routing (/Users/lukaeric/.superset/projects/gtm-hub-live/tools/planner/runs/2026-10-29-e2e-s3-x-final-routing.json) fixtures; 3 pick(s), listing_days=49, hiring posted 2026-10-26 titled 'Leasing Agent'
+  email1 prepare --batch e2e-s3-x: ok (rc=0)
+    python3 -m tools.research email1 prepare --plan tools/planner/runs/2026-10-29-e2e-s3-x-final-plan.json --facts tools/research/runs/2026-10-29-e2e-s3-x-facts.json --batch e2e-s3-x --label e2e-s3-x-email1
+    run 2026-10-29-e2e-s3-x-email1
+    prompt /Users/lukaeric/.superset/projects/gtm-hub-live/tools/research/runs/2026-10-29-e2e-s3-x-email1/prompts/email1-01.md
+    email1 arrived 3 passed 3 stopped 0
+  remaining (live writer/verifier subagents, run by hand or by the loop, never by this CLI alone): the real writer, verifier, render (canaries only), a render-test to each pair's +e2e-d3-… seed above, and a reply
