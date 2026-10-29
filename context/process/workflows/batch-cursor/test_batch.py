@@ -412,6 +412,47 @@ def test_round_outputs_missing_skips_finder_when_every_firm_is_a_repick():
         check('finder report present: nothing missing', batch.round_outputs_missing(s), [])
 
 
+def test_round_outputs_missing_skips_bank_when_find_list_is_empty():
+    """LIVE BLOCKER, cursor-oct29a: when every account in the round was a
+    re-pick (bank reused, not searched again), find.txt exists but has no
+    lines at all, bank.py now exits 0 as a no-op and writes no report
+    (W2e), and round_outputs_missing must not wait on a bank report that
+    was never going to exist. A find.txt with any line still requires one,
+    and a find.txt that was never written still defaults to required."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, round=True)
+        D, L = s['plan_date'], s['label']
+        write(root, s['cohort'], 'a.com\n')
+        # find.txt missing entirely: unknown, bank report still required (back-compat).
+        check('no find.txt: bank report still required', batch.round_outputs_missing(s),
+              [f'finder reports tools/finder/runs/*-{s["B"]}-find-*.json',
+               f'the bank report tools/ingest/runs/*-{L}-bank*.json'])
+        # find.txt exists but is empty (every firm a re-pick, round-wide): bank not required.
+        write(root, f'tools/planner/runs/{D}-{L}-find.txt', '')
+        miss = batch.round_outputs_missing(s)
+        check('empty find.txt: no bank-report entry', any('bank report' in m for m in miss), False)
+        check('empty find.txt: no finder-report entry either (no line for this batch)',
+              any('finder reports' in m for m in miss), False)
+        check('empty find.txt: nothing missing at all', miss, [])
+        # stage_prepare must not raise for this round once the cohort exists and find.txt is empty.
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        seen, real_run, spy = spy_subprocess_git()
+        subprocess.run = spy
+        try:
+            batch.stage_prepare(batch.load())
+        except batch.StageError as e:
+            check('stage_prepare must not raise when find.txt is empty', str(e), None)
+        finally:
+            subprocess.run = real_run
+        # find.txt has a line (something was searched): bank report is required again.
+        write(root, f'tools/planner/runs/{D}-{L}-find.txt', f'{L}-b9 other.com\n')
+        check('non-empty find.txt, no bank report: still required', batch.round_outputs_missing(s),
+              [f'the bank report tools/ingest/runs/*-{L}-bank*.json'])
+        write(root, f'tools/ingest/runs/{D}-{L}-bank.json')
+        check('bank report present: nothing missing', batch.round_outputs_missing(s), [])
+
+
 def test_v1_prepare_unchanged():
     with tempfile.TemporaryDirectory() as root:
         s = fresh_state(root, skip_sweep=False)
@@ -1703,6 +1744,7 @@ TESTS = (test_pure, test_first_listings_cover_the_contact_list, test_contact_rou
          test_batch_files_never_touch_other_files,
          test_prepare_exit_rules,
          test_round_prepare_uses_the_rounds_outputs, test_round_outputs_missing_skips_finder_when_every_firm_is_a_repick,
+         test_round_outputs_missing_skips_bank_when_find_list_is_empty,
          test_v1_prepare_unchanged,
          test_plan_lock_serialises_processes, test_freeze_holds_the_plan_lock_once, test_commit_and_push_paths,
          test_commit_never_reverts_sibling_files,

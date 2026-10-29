@@ -800,19 +800,28 @@ def round_outputs_missing(s: dict) -> list[str]:
     (`'<B> <domain>'`, `B` already being `label-batch`): a batch where
     every firm is a re-pick (never searched) gets no line and needs no
     finder report, and waiting on one that was never going to exist would
-    stall prepare forever."""
+    stall prepare forever. The bank report is required only when find.txt
+    has at least one non-empty line, round-wide: when every account in the
+    round was a re-pick, find.txt exists but is empty, bank.py runs as a
+    no-op and never writes a report (W2e), and waiting on one that was
+    never going to exist would stall prepare forever too. Either way, an
+    unwritten find.txt is unknown, not empty, and keeps both defaulting to
+    required (back-compat)."""
     D, L, B = s['plan_date'], s['label'], s['B']
     miss = []
     if not os.path.exists(os.path.join(ROOT, s['cohort'])):
         miss.append(f"the cohort {s['cohort']}")
     find_list = os.path.join(ROOT, RUNS, f'{D}-{L}-find.txt')
     needs_find = True        # unknown (find.txt not written yet) defaults to required, as before
+    needs_bank = True        # same default; round-wide, not just this batch's line
     if os.path.exists(find_list):
         with open(find_list) as fh:
-            needs_find = any(line.split(' ', 1)[0] == B for line in fh if line.strip())
+            lines = [line for line in fh if line.strip()]
+        needs_find = any(line.split(' ', 1)[0] == B for line in lines)
+        needs_bank = bool(lines)
     if needs_find and not glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{B}-find-*.json')):
         miss.append(f'finder reports tools/finder/runs/*-{B}-find-*.json')
-    if not glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{L}-bank*.json')):
+    if needs_bank and not glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{L}-bank*.json')):
         miss.append(f'the bank report tools/ingest/runs/*-{L}-bank*.json')
     return miss
 
