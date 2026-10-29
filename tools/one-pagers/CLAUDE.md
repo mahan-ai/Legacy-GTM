@@ -7,22 +7,31 @@ every word stays real text in the PDF, so links click.
 
 | Page | For | Variants |
 |---|---|---|
-| `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person, `?v=d` About Nairon in three paragraphs, Mahan's draft (About block only; d also gets a taller stage) |
+| `podcast-guest.html` | People who reply yes to a podcast invite | `?v=a` we + family portfolio, `?v=b` we, no family, `?v=c` third person, `?v=d` About Nairon in three paragraphs, Mahan's draft (About block only) |
 
 ## Commands
 
     tools/one-pagers/build.sh podcast-guest a b c d # -> out/podcast-guest-{a,b,c,d}.pdf
     tools/one-pagers/build.sh podcast-guest         # -> out/podcast-guest.pdf (variant a)
 
-Needs Google Chrome in `/Applications` and python3. Each PDF line must say
-`1 page`; more means the page overflows. Rasterize to look at it:
-`sips -s format png -Z 1300 out/<file>.pdf --out <png>`.
+    python3 -I tools/one-pagers/measure.py tools/one-pagers/out/podcast-guest-d.pdf   # gaps on the letters
+
+Needs Google Chrome in `/Applications`, python3 and ffmpeg (for measure.py).
+`.page` hides overflow, so a page that runs long still prints as `1 page`
+with the bottom cut off: look at it (`sips -s format png -Z 1300 out/<file>.pdf
+--out <png>`) and measure it. Spacing is one major gap between groups (48 px
+on the letters in the header) and one minor gap inside a group (about 19 px).
+The paper's two groups spread evenly over what the header leaves.
 
 ## Files
 
 - `<page>.html`: the page. `<meta name="stage">` holds the header art query
   (band `w`/`h`, planet `cx`/`top`/`d`, scrim `sw`/`sx`/`sy`); `build.sh`
   draws it to `img/stage-<page>.png`, which the page uses as its background.
+  The header's height follows its content; the art is drawn taller (700 px)
+  and pinned to the bottom, so the planet keeps its place above the bottom
+  edge. Keep the planet clear of the left text column (About max 530 px).
+- `measure.py`: prints each band of ink and the gap above it, in CSS px.
 - `hero.html`, `sphere.js`: the header art. `img/`: Geist woff2, the logo
   PNG (used as a CSS mask, the period drawn in blue), host photos.
 - `out/`: the built PDFs, committed so anyone can pull and send them.
@@ -32,6 +41,8 @@ Needs Google Chrome in `/Applications` and python3. Each PDF line must say
 - A4 is 794 x 1122 CSS px with `@page { size: A4; margin: 0; }`; the page
   must stay one page.
 - Brand: Geist only, sentence case, no grey text, no em dashes.
+- The title and the subheadline are one line each (Mahan, 2026-10-29); size
+  them to the 682 px column by measuring the rendered width, not by eye.
 - Podcast pages never pitch or describe the leasing service. Positioning
   (Luka, 2026-10-28): Luka and Mahan are property management operators with
   a tech and AI background; don't say what Nairon sells.
