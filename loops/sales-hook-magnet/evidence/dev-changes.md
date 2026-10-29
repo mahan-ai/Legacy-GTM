@@ -1,3 +1,4 @@
 2026-10-28T09:11:36Z dev sender luka.e@getnairon.com (Smartlead email account 23437550) max_email_per_day 10 -> 50 for stage-1 dev seed threads; restore to 10 after DS6
 2026-10-28T09:50:19Z dev sender luka.e@getnairon.com (acct 23437550) max_email_per_day 50 -> 300 (Smartlead spreads sends by the daily cap; 50/day gave ~14 min gaps); restore to 10 after DS6
 2026-10-28T10:36:17Z dev campaign dev-e2e/sales/magnet 4253789: added senders luka.e@ / l.eric@ / luka.eric@naironsystems.com (Smartlead accts 23462859, 23462858, 23462856; Google; PROBE-0 precedent) to spread the 14 seed threads (one mailbox sends ~1 per 12 min); remove after DS6
+2026-10-29T08:36:03Z dev sender getnairon (acct 23437550) max_email_per_day 10 -> 11 for the last DS6 seed's step 3 (Luka 2026-10-29: 'for test campaigns and everything you can change the campaign schedule, ask me to elimiate blockers or delays for you'); restore to 10 after it sends

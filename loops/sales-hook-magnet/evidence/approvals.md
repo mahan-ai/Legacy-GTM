@@ -12,3 +12,4 @@ Archive · Luka, AskUserQuestion 2026-10-28T14:07:43Z: "Yes, archive it (Recomme
 - 2026-10-28T16:27:06Z Luka (D9 stage 2a launch line + F13.3 count): "Luka launches round sm-s2, sales only. I saw 25 dev drafts in the desk."
 - 2026-10-28T17:54:08Z Luka (D10 stage 2a verdict, sm-s2): "very good all approved. i would make a few copy changes but its perfect. shows the plumbing works." No email 1 edited (spec asks for >=1: recorded as a deviation, luka_edit not exercised in prod).
 - 2026-10-29 ~07:50Z Luka (DS9 AskUserQuestion): hooks "H92 + H90 (Recommended)"; size "8 accounts, cap 10 drafts (Recommended)"; lanes "Sales only (Recommended)".
+- 2026-10-29T08:35:23Z Luka: "for test campaigns and everything you can change the campaign schedule, ask me to elimiate blockers or delays for you"; AskUserQuestion (open the L4/L3 window now; real prospects get email 1 ~4am local): "Send now, 4am is fine".
