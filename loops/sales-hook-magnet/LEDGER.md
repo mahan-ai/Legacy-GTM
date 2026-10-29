@@ -182,3 +182,7 @@ DS7 activation | done 2026-10-29 ~07:20Z | READBACK sm-s2-b1 all equal; READBACK
 - Step 1 for the 5 sm-s2-b1 leads and 3 e2e-s2 canaries sends in the campaigns' window: Mon-Fri 10:00 America/Detroit (EDT, UTC-4) = 14:00Z for L4 4253751, 14:05Z for L3 4253753, until 18:00 Detroit (22:00Z).
 - Resumes DS8: HISTORY SENT per campaign + canary; canary yes replies -> Slack draft card (Hook + Magnet, M92/M93 video link) -> Send -> delivered; magnet-check; canary-clean; writeback adjust.
 DS7 | TICKED: VERIFY PASS-with-notes (evidence/DS7/verify.txt) | carried to DS9: one Luka email-1 edit + READBACK luka_edit: yes (M1); recorded: activation at ~07:00Z (not ~07:20Z), swap canary named canary-l3-92 (spec: +e2e-s2-swap-*) | -
+DS6 status 2026-10-29 07:10Z | 13 of 14 seed threads 3/3; l3-h90x91-b1 at 2/3 (last 02:27Z); its sender getnairon 23437550 is at cap 10 / sent_today 10 again (naironsystems senders 0/10 unused: Smartlead keeps the thread on its first sender); Luka's To approve count confirmed 2026-10-28T16:27:06Z ("I saw 25 dev drafts in the desk"). DS7 was ticked on DS6's PASS-with-waiting; DS6 ticks when this last send lands. Not raising getnairon's cap (domain pulled for spam).
+
+## WAITING: Smartlead until 2026-10-30T00:00Z (DS6 last seed)
+- l3-h90x91-b1 step 3 on getnairon (cap 10/day, used 10). Campaign 4253789 tz Etc/GMT, so the day resets at 00:00Z. Resume: dev_hist.py shows 3 SENT -> tick DS6, then remove the 3 naironsystems senders from 4253789 and log getnairon's state.
