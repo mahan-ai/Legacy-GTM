@@ -13,3 +13,9 @@ VERIFY DS6 stage 1 · fresh read-only verifier agent (did not do the work) · 20
 12 Archive PASS: archived-batches.json has sm-s1-b1 + e2e-s1-x; reject_drafts read-back none 33 / none 4; unqueue Email 0 of 33 / 0 of 4; DRY_ONLY dispatch REFUSED exit 2; no dispatch report, no linkedin_approve_queue --apply
 13 Exit: quality read verbatim "quite frankly i dont like the way the emails are written"; count: "i havent openned attio. im using your frontend" -> loop-read 25/4; Luka's own count confirmation asked at the DS7 stop
 Not exercised: no H90xM90 thread got a reply; no H91xM91 yes; exerciser l4-h90x90 carried M91 after set-magnet. W6h/W7i copy fixes deployed to dev but not re-run live.
+
+VERIFY DS6 waiting items · fresh read-only verifier agent · 2026-10-29T08:41-08:46Z · verdict PASS-with-notes
+1 Dev history PASS: 4253789 15 leads all COMPLETED with >=3 SENT; the 7 b1 seeds 3/3 (l3-h90x91-b1 seq 1/2/3 at 10-28T10:31:57Z, 10-29T02:27:27Z, 10-29T08:37:41Z from getnairon); full threads 3/3 (l1-h90x91 5, l3-h91x90 4 incl. reply sends); 4253789 nonE2E [] bad_to [], 4253795 nonE2E [] bad_to []; analytics unique_sent_count 15 = 15 leads.
+2 Luka's count PASS: approvals.md "Luka launches round sm-s2, sales only. I saw 25 dev drafts in the desk." (2026-10-28T16:27:06Z, commit a77cc49f) = review written 25.
+3 Dev cleanup PASS-with-notes: 4253789 senders [23437550 getnairon, cap 10]; naironsystems 23462859/58/56 cap 10, sent_today 0; cap history logged except the 10-28 11:00Z ramp reset 300->10 (now added to dev-changes.md).
+Findings LOW only: ramp reset unlogged (fixed); temp senders were prod senders (24 dev emails to our own inbox on 10-28, now removed); getnairon sent_today 11 > cap 10 from the +1 bump (no active non-dev campaign uses it); Luka counted in the desk, not Attio (numbers match).
