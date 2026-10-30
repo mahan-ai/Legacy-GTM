@@ -72,6 +72,9 @@ To publish a new version of the same page, add `--page <id>`.
 - `build.py` never exports, never calls a model, and writes only into a temp dir (deleted afterwards) and `--out`.
 - The page has no scripts and makes no network calls. The only external resource is a Google Fonts stylesheet.
 - The prompts come from the real builders: `email1.prepare`, `magnet_context.block`, and `reply_agent.magnet_link_rule`, `magnet_delivery_brief` and `build_messages`.
-  - Never hand-write a prompt here. The test fails if one is hand-written.
+  - Never hand-write a prompt here. The test runs `email1.prepare` and `magnet_context.block` + `MAGNET_EXTRA` + `magnet_link_rule` itself and checks each prompt on the page is EQUAL to that output, character for character. A hand-written or trimmed prompt fails it.
+- Each writer prompt carries a config version of its own: the preview config with only that one pair ticked, so the real pair picker picks exactly that pair. The page header and the reply-agent text use the preview config with every launch pair ticked. The page says so.
+- Text that mentions `fetch(`, `eval(` or `new Function` (a doc, a prompt) is shown through an HTML entity. The page source never holds those literals, so the renderer's guard only fires on raw markup.
+- Coupling: `build.py` reads rows with `outreach_copy`'s private helpers (`_find_header_row`, `_norm_header`, `_normalize_magnet_id`, `_version_canon`), so it parses the sheet exactly as the export does. A rename there breaks the build, and the offline test catches it.
 - The run path in each writer prompt reads `tools/research/runs/...`, where a real run lives. The offline run sits in a temp dir.
 - `copy-book.html` (the default `--out`) is gitignored.
