@@ -199,13 +199,13 @@ SAMPLE_FILL = {'first_name': 'Jordan', 'company': 'Oakridge', 'listing_name': '2
 
 
 def load_pairs(snap):
-    """The 'Email 1 by pair' tab (Luka's per-pair email 1), read live once into the snapshot."""
-    path = os.path.join(snap, 'pairs.json')
+    """The 'Email 1 by pair' tab (Luka's per-pair email 1) from the snapshot (fetch.py
+    saves it as pair_emails.json); an older snapshot without it reads the tab live once."""
+    path = os.path.join(snap, 'pair_emails.json')
     if not os.path.exists(path):
         import subprocess
-        out = subprocess.run([os.path.expanduser('~/bin/gsheets'), 'get', build.SHEET if hasattr(build, 'SHEET') else
-                              '1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8', "'Email 1 by pair'!A1:E50"],
-                             check=True, capture_output=True, text=True).stdout
+        out = subprocess.run([os.path.expanduser('~/bin/gsheets'), 'get', '1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8',
+                              "'Email 1 by pair'!A1:E50"], check=True, capture_output=True, text=True).stdout
         open(path, 'w').write(out)
     rows = json.load(open(path))
     hdr = [str(c).strip().lower() for c in rows[0]]

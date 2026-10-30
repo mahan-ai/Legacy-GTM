@@ -349,7 +349,7 @@ class PairEmails(unittest.TestCase):
             data = build.collect(snap, TODAY)
             import library
             import render
-            lib = library.page(data)
+            lib = library.page(data, library.load_pairs(snap))
             book = render.page(data, launch_pairs=build.LAUNCH_PAIRS, hook_spec=build.HOOK_FIELDS,
                                magnet_spec=build.MAGNET_FIELDS, launch_levels=build.LAUNCH_LEVELS)
         finally:
@@ -362,7 +362,11 @@ class PairEmails(unittest.TestCase):
             first = c['sequence']['mails'][0]
             self.assertEqual((first['subject'], first['body']), _FILLED[c['level']], c['id'])
             self.assertEqual(c['pair']['slots']['listing_age'], '5 weeks')
-        self.assertEqual(html.unescape(lib).count(_PAIR_BODY), 20)
+        # library: one thread per pair; the raw text (slots kept) rides in the page data for the
+        # editor, email 1 shows filled for the L4 sample lead
+        raw = json.loads(html.unescape(lib).split('id="data">', 1)[1].split('</script>', 1)[0].replace('<\\/', '</'))['raw']
+        self.assertEqual(sorted(k for k in raw if k.startswith('e1:')), sorted(f'e1:{h}x{m}' for h, m in build.LAUNCH_PAIRS))
+        self.assertTrue(all(raw[f'e1:{h}x{m}']['body'] == _PAIR_BODY for h, m in build.LAUNCH_PAIRS))
         self.assertEqual(html.unescape(lib).count(_FILLED['L4'][1]), 10)
         self.assertIn(_FILLED['L3'][1], html.unescape(book))
         self.assertIn('every launch pair written', book)
