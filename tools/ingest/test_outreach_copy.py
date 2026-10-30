@@ -1478,6 +1478,56 @@ def test_old_config_without_pair_tab_loads_unchanged():
     got = oc.read_sheet(_FakeClient(with_tab))
     check('read_sheet: a client with the range -> pair_emails read', got['pair_emails'], _pair_rows(_LIVE))
     check_true('the four frozen RANGES are unchanged', sorted(oc.RANGES) == ['assets', 'hooks', 'magnets', 'matrix'])
+    check('read_sheet(optional=False) reads the four tabs only', sorted(oc.read_sheet(_FakeClient(with_tab),
+          optional=False)), ['assets', 'hooks', 'magnets', 'matrix'])
+
+
+class _CountingClient(_FakeClient):
+    def __init__(self, ranges):
+        super().__init__(ranges)
+        self.calls = []
+
+    def get(self, a1):
+        self.calls.append(a1)
+        return super().get(a1)
+
+
+def test_require_fresh_and_pair_emails():
+    """An export with pair emails: a one-char edit to a pair email in the
+    sheet is STALE. An export from before the tab: require_fresh reads the
+    four tabs only and stays FRESH (nothing live breaks), while
+    fingerprint() over every tab (what `check` computes) moves."""
+    import os
+    import tempfile
+    raw = _raw_with_pairs(_pair_rows(_LIVE))
+    cfg, _ = build_errors(raw)
+    old_raw = builder.test_set_stage_1_2().raw()
+    old_cfg, _ = build_errors(old_raw)
+    by_a1 = {a1: raw[name] for name, a1 in oc.RANGES.items()}
+    by_a1[oc.OPTIONAL_RANGES['pair_emails']] = raw['pair_emails']
+    with tempfile.TemporaryDirectory() as d:
+        new_path, old_path = os.path.join(d, 'new.yaml'), os.path.join(d, 'old.yaml')
+        with open(new_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg))
+        with open(old_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(old_cfg))
+        client = _CountingClient(by_a1)
+        check('pair export: same sheet is FRESH', oc.require_fresh(client, new_path).version, cfg.version)
+        check_true('pair export: the pair tab was read', oc.OPTIONAL_RANGES['pair_emails'] in client.calls)
+        edited = dict(by_a1)
+        rows = [list(r) for r in raw['pair_emails']]
+        rows[2][3] = rows[2][3] + '.'
+        edited[oc.OPTIONAL_RANGES['pair_emails']] = rows
+        try:
+            oc.require_fresh(_FakeClient(edited), new_path)
+            FAILURES.append('pair export: a one-char pair email edit must be config:stale')
+        except oc.ConfigError as e:
+            check('pair export: one-char pair edit -> config:stale', e.code, 'config:stale')
+        client = _CountingClient(by_a1)
+        check('old export: FRESH, nothing live breaks', oc.require_fresh(client, old_path).version, old_cfg.version)
+        check('old export: require_fresh read the four tabs only', sorted(client.calls), sorted(oc.RANGES.values()))
+        check_true('old export: check (every tab) sees the sheet moved',
+                   oc.fingerprint(oc.read_sheet(_FakeClient(by_a1))) != old_cfg.fingerprint)
 
 
 FAILURE_TESTS = (
@@ -1512,6 +1562,7 @@ FAILURE_TESTS = (
     test_pair_emails_parse_round_trip_and_version,
     test_pair_emails_validator,
     test_old_config_without_pair_tab_loads_unchanged,
+    test_require_fresh_and_pair_emails,
 )
 
 

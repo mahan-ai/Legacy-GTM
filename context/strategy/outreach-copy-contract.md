@@ -147,6 +147,10 @@ join.
 - **Old exports:** a config exported before the tab existed has no pair
   emails and loads unchanged. Every pair then keeps the frame path above
   (Example + Copy, near-verbatim) until the tab is filled and re-exported.
+  The pick step's freshness check (`require_fresh`) keeps accepting such an
+  export; `outreach_copy check` reads every tab and reports it STALE, so
+  one `export --apply` picks the pair emails up. From then on, any edit to a
+  pair email makes the export stale until it is exported again.
 
 ## Out of scope
 

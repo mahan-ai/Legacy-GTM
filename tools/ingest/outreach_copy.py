@@ -1161,15 +1161,16 @@ def _parse_pair_emails(rows, hooks_by_id: dict, magnets_by_id: dict, ticks) -> t
     return out, problems
 
 
-def read_sheet(client) -> dict:
+def read_sheet(client, optional: bool = True) -> dict:
     """`{'hooks','magnets','matrix','assets'}`, each the raw rows `client.get`
-    returns, plus `'pair_emails'` (OPTIONAL_RANGES) when the client has that
-    range. `client` only needs a `.get(a1) -> list[list]`; propagates
-    whatever the client raises (the caller — `require_fresh` — wraps that
-    as `config:sheet_unreadable`), except a KeyError on an optional range,
-    which means the client has no such range (see OPTIONAL_RANGES)."""
+    returns, plus `'pair_emails'` (OPTIONAL_RANGES) when `optional` and the
+    client has that range. `client` only needs a `.get(a1) -> list[list]`;
+    propagates whatever the client raises (the caller — `require_fresh` —
+    wraps that as `config:sheet_unreadable`), except a KeyError on an
+    optional range, which means the client has no such range (see
+    OPTIONAL_RANGES)."""
     raw = {name: client.get(a1) for name, a1 in RANGES.items()}
-    for name, a1 in OPTIONAL_RANGES.items():
+    for name, a1 in (OPTIONAL_RANGES.items() if optional else ()):
         try:
             raw[name] = client.get(a1)
         except KeyError:
@@ -1632,9 +1633,15 @@ def stale_reason(cfg: OutreachCopy, live_fingerprint: str) -> str | None:
 
 
 def require_fresh(client, path: str | None = None) -> OutreachCopy:
+    """The committed export, refused when the sheet moved since. 'Email 1 by
+    pair' is compared only when the export holds pair emails: an export made
+    before the tab keeps working unchanged (frame path) until the next
+    export picks the tab up (`outreach_copy check` reads every tab, so it
+    already reports that export STALE). After that, any pair email edit
+    makes it stale here too."""
     cfg = load(path)
     try:
-        raw = read_sheet(client)
+        raw = read_sheet(client, optional=bool(cfg.pair_emails))
     except ConfigError:
         raise
     except Exception as e:
