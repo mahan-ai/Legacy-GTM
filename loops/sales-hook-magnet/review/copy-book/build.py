@@ -14,6 +14,11 @@ builds ONE HTML page showing, for the launch set Luka chose on 2026-10-30
      emails 2 and 3 as code fills them, the full writer prompt and the
      reply agent's magnet section;
   D) a summary: the launch matrix and what is missing before go-live.
+Since Luka's 2026-10-30 ruling, email 1 is written ONCE per pair on the
+sheet's 'Email 1 by pair' tab and code changes nothing but the slots: each
+card shows that pair email exactly as written in the sheet and filled for
+the sample lead (the real email1.prepare fills it), and a launch pair with no
+row is listed under "Missing before go-live".
 
 Everything is produced by the REAL code, never re-written here:
   - config + validator: tools.ingest.outreach_copy (`build`, `dumps`, `loads`);
@@ -89,8 +94,10 @@ SAMPLE = {
     'L3': {'record_id': 'sample-sam-patel', 'name': 'Sam Patel', 'first': 'Sam', 'last': 'Patel',
            'job_title': 'Head of Leasing', 'persona': 'Head of leasing', 'email': 'sam@oakridge-pm.example'},
 }
-LISTING = {'name': '2-bed at 412 Oak St', 'days': 41}
-HIRING = {'title': 'Leasing Agent', 'board': 'LinkedIn', 'posted_days_ago': 3}
+# Sample facts (2026-10-30 brief): listing_days 35 renders {{listing_age}} as
+# '5 weeks'; the hiring title fills {{hiring_role}}.
+LISTING = {'name': '2-bed at 412 Oak St', 'days': 35}
+HIRING = {'title': 'leasing agent', 'board': 'LinkedIn', 'posted_days_ago': 3}
 SAMPLE_REPLY = 'Sure, send it over.'
 SAMPLE_REPLY_PAIR = ('H1', '93', 'L4')
 
@@ -103,6 +110,8 @@ MAGNET_FIELDS = (('Lead magnet', 'lead magnet'), ('Status', 'status'), ('What th
                  ('Reply context', 'reply context'), ("Who it's for", "who it's for"),
                  ('Levels', 'levels'), ('Criteria', 'criteria'), ('Their effort', 'their effort'))
 SNAPSHOT_KEYS = ('hooks', 'magnets', 'matrix', 'assets')
+# 'Email 1 by pair': absent from a snapshot taken before the tab existed.
+OPTIONAL_KEYS = ('pair_emails',)
 
 
 # ------------------------------------------------------------------- snapshot
@@ -112,6 +121,11 @@ def load_snapshot(path: str) -> tuple[dict, dict]:
     for key in SNAPSHOT_KEYS:
         with open(os.path.join(path, f'{key}.json'), encoding='utf-8') as f:
             raw[key] = json.load(f)
+    for key in OPTIONAL_KEYS:
+        path_ = os.path.join(path, f'{key}.json')
+        if os.path.isfile(path_):
+            with open(path_, encoding='utf-8') as f:
+                raw[key] = json.load(f)
     meta = {}
     if os.path.isfile(os.path.join(path, 'meta.json')):
         with open(os.path.join(path, 'meta.json'), encoding='utf-8') as f:
@@ -140,6 +154,29 @@ def sheet_rows(raw: dict, tab: str) -> dict:
             if name and name not in cells:
                 cells[name] = str(row[j]) if j < len(row) and row[j] is not None else ''
         out[rid] = {'row': i, 'cells': cells}
+    return out
+
+
+def pair_sheet_rows(raw: dict) -> dict:
+    """{(hook, magnet): {'row', 'subject', 'body'}} from 'Email 1 by pair',
+    the cells VERBATIM (the export's own header and id rules); {} when the
+    snapshot has no such tab."""
+    rows = raw.get('pair_emails') or []
+    h = oc._find_pair_header(rows)
+    if h is None:
+        return {}
+    headers = [oc._norm_header(c) for c in rows[h]]
+    col = {f: headers.index(n) for f, n in oc.PAIR_EMAILS_FIELDS.items() if n in headers}
+    if len(col) != len(oc.PAIR_EMAILS_FIELDS):
+        return {}
+    out: dict = {}
+
+    def cell(row, f):
+        return str(row[col[f]]) if col[f] < len(row) and row[col[f]] is not None else ''
+    for i, row in enumerate(rows[h + 1:], start=h + 2):
+        key = (cell(row, 'hook').strip().upper(), oc._normalize_magnet_id(cell(row, 'magnet').strip()))
+        if key[0] and key[1] and key not in out:
+            out[key] = {'row': i, 'subject': cell(row, 'subject'), 'body': cell(row, 'body')}
     return out
 
 
@@ -233,15 +270,17 @@ def launch_problems(raw: dict, rows: dict) -> dict:
     by_row.update({('Lead magnets', rows['magnets'][m]['row']): m
                    for m in LAUNCH_MAGNETS if m in rows['magnets']})
     out: dict = {k: [] for k in LAUNCH_HOOKS + LAUNCH_MAGNETS}
-    out['matrix'], out['other'] = [], []
+    out['matrix'], out['other'], out['pairs'] = [], [], []
     for p in problems:
         key = by_row.get((p.tab, p.row))
         if key:
             out[key].append(p)
         elif p.tab == 'Hook x magnet':
             out['matrix'].append(p)
+        elif p.tab == oc.PAIR_EMAILS_TAB and p.code != 'oc:pair_email_missing':
+            out['pairs'].append(p)   # a missing pair row is counted per launch pair in collect()
     return {'ok': cfg is not None, 'groups': out,
-            'errors': sum(1 for p in problems if p.severity == 'error')}
+            'errors': sum(1 for p in problems if p.severity == 'error' and p.code != 'oc:pair_email_missing')}
 
 
 # ------------------------------------------------------------- preview config
@@ -249,7 +288,8 @@ def launch_problems(raw: dict, rows: dict) -> dict:
 def _version(cfg) -> str:
     """The version `oc.loads` recomputes (so `email1.prepare`'s own `oc.load`
     accepts the preview file)."""
-    canon = oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks, cfg.email_1_frame)
+    canon = oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks, cfg.email_1_frame,
+                              pair_emails=cfg.pair_emails)
     return 'oc-' + hashlib.sha256(canon.encode()).hexdigest()[:10]
 
 
@@ -397,9 +437,10 @@ def _person_record(level: str) -> dict:
 
 
 def sequence(person: dict, level: str) -> dict:
-    """Emails 1-3 for the sample person. Email 1 = the sheet's frame BEFORE
-    the writer edits it (`email1.assemble` with the hook's Example and the
-    magnet's Copy, as prepare filled them); emails 2-3 = the magnet's
+    """Emails 1-3 for the sample person. Email 1 = the pair email with its
+    slots filled by prepare when the pair has one (final: nobody edits it),
+    else the sheet's frame BEFORE the writer edits it (`email1.assemble` with
+    the hook's Example and the magnet's Copy); emails 2-3 = the magnet's
     templates; all filled by `sales_send.build_send_vars` from
     `review.fill_values`, the way review render fills them."""
     company = {'values': {'name': [{'value': COMPANY_FULL}]}}
@@ -524,6 +565,10 @@ def collect(snapshot: str, today: date) -> dict:
     strict = launch_problems(raw, rows)
     cfg, fills = preview_config(raw, rows)
     ticked = sheet_ticks(raw)
+    pair_rows = pair_sheet_rows(raw)
+    pair_missing = [(h, m) for h, m in LAUNCH_PAIRS if cfg.pair_email(h, m) is None]
+    strict['pair_missing'] = [f'{h}xM{m}' for h, m in pair_missing]
+    strict['errors'] += len(pair_missing)
     tmp = tempfile.mkdtemp(prefix='copy-book-')
     cards = []
     try:
@@ -535,6 +580,13 @@ def collect(snapshot: str, today: date) -> dict:
                         'stop': got['stop'], 'prompt': got['prompt'],
                         'reply': reply_section(cfg, hid, mid, level, today)}
                 card['sequence'] = sequence(got['person'], level) if got['person'] else None
+                pe = cfg.pair_email(hid, mid)
+                card['pair'] = None if pe is None else {
+                    'tab': oc.PAIR_EMAILS_TAB, 'row': (pair_rows.get((hid, mid)) or {}).get('row'),
+                    'sheet_subject': (pair_rows.get((hid, mid)) or {}).get('subject', pe['subject']),
+                    'sheet_body': (pair_rows.get((hid, mid)) or {}).get('body', pe['body']),
+                    'slots': (got['person'] or {}).get('slots') or {}}
+                card['pair_missing'] = pe is None
                 cards.append(card)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -585,6 +637,7 @@ def collect(snapshot: str, today: date) -> dict:
         'strict': strict, 'reading': reading,
         'sample_reply': full_reply_prompt(cfg, sample_card, today) if sample_card else None,
         'skills_line': email1.SKILLS_LINE, 'writer_task': email1.WRITER_TASK,
+        'pair_tab': 'pair_emails' in raw, 'sample_facts': {'listing': LISTING, 'hiring': HIRING},
     }
 
 
@@ -623,7 +676,8 @@ def main(argv: list[str]) -> int:
     print(f"copy book {out} · {len(html.encode('utf-8')):,} bytes · config {data['version']} · hooks {len(data['hooks'])} · "
           f"magnets {len(data['magnets'])} · email cards {len(cards)} · writer prompts "
           f"{sum(1 for c in cards if c['prompt'])} · reply sections {sum(1 for c in cards if c['reply'])} · "
-          f"stops {len(stops)}{' ' + ', '.join(stops) if stops else ''} · blocking errors {data['strict']['errors']}")
+          f"stops {len(stops)}{' ' + ', '.join(stops) if stops else ''} · blocking errors {data['strict']['errors']} · "
+          f"pair emails {len(LAUNCH_PAIRS) - len(data['strict']['pair_missing'])}/{len(LAUNCH_PAIRS)}")
     return 0
 
 

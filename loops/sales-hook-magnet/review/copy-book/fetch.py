@@ -6,7 +6,9 @@ Reads the 4 tabs the export reads (Hooks, Lead magnets, Hook x magnet,
 Follow-up assets) with `~/bin/gsheets get` (crm@, values GET only) and
 writes them into <snapshot dir> as `hooks.json`, `magnets.json`,
 `matrix.json`, `assets.json` (the raw rows, the shape
-`tools.ingest.outreach_copy.read_sheet` returns) plus `meta.json`.
+`tools.ingest.outreach_copy.read_sheet` returns) plus `meta.json`. Also the
+optional 'Email 1 by pair' tab as `pair_emails.json` (Luka 2026-10-30); a
+sheet without that tab is recorded in meta.json `absent`, never an error.
 
 Never writes the sheet: the only gsheets verb this file can run is `get`.
 """
@@ -23,6 +25,8 @@ GSHEETS = os.path.expanduser('~/bin/gsheets')
 # snapshot file key -> sheet tab (keys = outreach_copy.RANGES keys)
 TABS = {'hooks': 'Hooks', 'magnets': 'Lead magnets', 'matrix': 'Hook x magnet',
         'assets': 'Follow-up assets'}
+# Read when present; a failed read of these is recorded, not raised.
+OPTIONAL_TABS = {'pair_emails': 'Email 1 by pair'}
 WIDTH = 'A1:AZ300'
 
 
@@ -56,8 +60,18 @@ def fetch(out_dir: str, runner=subprocess.run) -> dict:
         with open(os.path.join(out_dir, f'{key}.json'), 'w', encoding='utf-8') as f:
             json.dump(rows, f, ensure_ascii=False, indent=1)
         counts[key] = len(rows)
-    meta = {'sheet_id': SHEET_ID, 'tabs': TABS, 'range': WIDTH, 'rows': counts,
-            'fetched_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    absent = {}
+    for key, tab in OPTIONAL_TABS.items():
+        try:
+            rows = read_tab(tab, runner)
+        except RuntimeError as err:
+            absent[key] = str(err)[:200]
+            continue
+        with open(os.path.join(out_dir, f'{key}.json'), 'w', encoding='utf-8') as f:
+            json.dump(rows, f, ensure_ascii=False, indent=1)
+        counts[key] = len(rows)
+    meta = {'sheet_id': SHEET_ID, 'tabs': {**TABS, **OPTIONAL_TABS}, 'range': WIDTH, 'rows': counts,
+            'absent': absent, 'fetched_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
     with open(os.path.join(out_dir, 'meta.json'), 'w', encoding='utf-8') as f:
         json.dump(meta, f, indent=1)
     return meta
@@ -68,7 +82,8 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip().splitlines()[2].strip(), file=sys.stderr)
         return 2
     meta = fetch(argv[0])
-    rows = ' · '.join(f'{TABS[k]} {n}' for k, n in meta['rows'].items())
+    rows = ' · '.join(f"{meta['tabs'][k]} {n}" for k, n in meta['rows'].items())
+    rows += ''.join(f" · {meta['tabs'][k]} absent" for k in meta['absent'])
     print(f"snapshot {argv[0]} · {meta['fetched_at']} · rows: {rows}")
     return 0
 

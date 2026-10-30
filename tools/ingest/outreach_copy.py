@@ -11,7 +11,9 @@ imported — it is absent on the laptop, in the Lambda and on the Cursor VM, so
 `loops/sales-hook-magnet/CONTEXT.md` §3).
 
 Contract summary (CONTEXT.md §3.1-§3.4):
-  - One sheet (`SHEET_ID`), four tabs read through `RANGES`.
+  - One sheet (`SHEET_ID`), four tabs read through `RANGES`, plus the
+    optional 'Email 1 by pair' tab (`OPTIONAL_RANGES`, Luka 2026-10-30):
+    one email 1 per hook x magnet pair, slots only (`cfg.pair_emails`).
   - `build(raw, exported_at)` validates every row and returns
     `(OutreachCopy|None, list[Problem])`. `None` means at least one error.
   - `dumps`/`loads` round-trip an `OutreachCopy` through the YAML subset;
@@ -46,7 +48,7 @@ import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 
 # --------------------------------------------------------------------- names
@@ -61,6 +63,22 @@ RANGES = {
 }
 # Tabs the code never reads, named for the humans ("Start here" table):
 # `How it works`, `Interested replies`.
+
+# 'Email 1 by pair' (Luka's ruling 2026-10-30): email 1 is written ONCE per
+# hook x magnet pair, by Luka, and code changes nothing but the slots. The
+# tab is read by `read_sheet` and validated by `build`, but it is NOT in
+# `RANGES`: `RANGES` stays the four frozen tabs (CONTEXT.md §3.4) because
+# test fakes and fixture files key their rows by it. A client that has no
+# such range (it raises KeyError: a test fake, a fixture made before the
+# tab) leaves `pair_emails` out of the raw dict, and the config then has no
+# pair emails, exactly like an old export. Any other read error propagates.
+PAIR_EMAILS_TAB = 'Email 1 by pair'
+OPTIONAL_RANGES = {'pair_emails': "'Email 1 by pair'!A1:Z300"}
+# Header row: Hook | Magnet | Subject | Email 1 | Notes (Notes is free text,
+# never read). Matched by name like every other tab.
+PAIR_EMAILS_FIELDS = {'hook': 'hook', 'magnet': 'magnet', 'subject': 'subject', 'body': 'email 1'}
+# The only {{slots}} a pair email may hold; code fills each one (email1.py).
+PAIR_SLOTS = ('first_name', 'company', 'listing_name', 'listing_age', 'hiring_role')
 
 YAML_PATH = 'context/strategy/outreach-copy.yaml'
 CONTRACT_DOC = 'context/strategy/outreach-copy-contract.md'
@@ -92,7 +110,7 @@ EXPORTED = ('sales',)
 
 # Row-limit guard: a tab whose fetched rows reach the configured RANGES
 # height might have more rows truncated beyond it (`oc:range_full`).
-_RANGE_ROW_LIMIT = {'hooks': 300, 'magnets': 300, 'matrix': 300, 'assets': 100}
+_RANGE_ROW_LIMIT = {'hooks': 300, 'magnets': 300, 'matrix': 300, 'assets': 100, 'pair_emails': 300}
 
 # Id formats: hook ids are `^H\d+$`, magnet and follow-up-asset ids are
 # `^\d+$`. **Magnet ids alone also accept one optional leading 'M'/'m'**
@@ -272,6 +290,12 @@ class OutreachCopy:
     assets: dict           # id -> Asset, sales rows, any status
     ticks: frozenset       # frozenset[(hook_id, magnet_id)], sales x sales only
     warnings: tuple = ()
+    # (hook_id, magnet_id) -> {'subject', 'body'}: Luka's email 1 for that
+    # pair, from 'Email 1 by pair'. Empty on an export made before the tab.
+    pair_emails: dict = field(default_factory=dict)
+
+    def pair_email(self, hook_id: str, magnet_id: str) -> dict | None:
+        return self.pair_emails.get((hook_id, magnet_id))
 
     def hook(self, hook_id: str) -> Hook | None:
         return self.hooks.get(hook_id)
@@ -1032,12 +1056,126 @@ def _post_build_warnings(cfg: OutreachCopy):
 
 # ----------------------------------------------------------------- build
 
-def read_sheet(client) -> dict:
+# ---------------------------------------------------------- Email 1 by pair
+
+def _pair_slot_problems(text: str) -> list:
+    """Every `{{x}}` in `text` that is not one of PAIR_SLOTS, plus any brace
+    left once the valid slots are gone (`{{listing name}}`, `{company}`)."""
+    bad = [m.group(1) for m in _PLACEHOLDER_RE.finditer(text or '') if m.group(1) not in PAIR_SLOTS]
+    rest = _PLACEHOLDER_RE.sub('', text or '')
+    if '{' in rest or '}' in rest:
+        bad.append('a malformed {...}')
+    return bad
+
+
+def _required_pairs(ticks, hooks_by_id: dict, magnets_by_id: dict) -> set:
+    """The pairs `live_pairs()` would offer: ticked, both sales and Live,
+    at least one shared level. Each one needs a pair email."""
+    out = set()
+    for hook_id, magnet_id in ticks:
+        hook, magnet = hooks_by_id.get(hook_id), magnets_by_id.get(magnet_id)
+        if (hook is None or magnet is None or hook.approach != 'sales' or magnet.approach != 'sales'
+                or not hook.live or not magnet.live):
+            continue
+        if any(lvl in hook.levels and lvl in magnet.levels for lvl in LEVELS):
+            out.add((hook_id, magnet_id))
+    return out
+
+
+def _find_pair_header(rows):
+    for i, row in enumerate(rows):
+        if _norm_header(_cell(row, 0)) == 'hook':
+            return i
+    return None
+
+
+def _parse_pair_emails(rows, hooks_by_id: dict, magnets_by_id: dict, ticks) -> tuple[dict, list]:
+    """'Email 1 by pair' -> ({(hook_id, magnet_id): {'subject', 'body'}},
+    problems). Errors: a ticked Live pair with no row, or a blank Subject or
+    Email 1 (`oc:pair_email_missing`); a slot outside PAIR_SLOTS on a Live
+    pair's row (`oc:pair_slot_unknown`, a warning on any other row); the
+    same pair twice (`oc:pair_email_duplicate`); a bad id (`oc:id_bad`). A
+    row for an unknown or unticked pair is a warning (`oc:pair_email_unused`).
+    Magnet ids take the optional 'M' (`_normalize_magnet_id`); hook ids are
+    upper-cased. Notes and any other column are never read."""
+    tab = PAIR_EMAILS_TAB
+    problems: list = []
+    out: dict = {}
+    header_idx = _find_pair_header(rows)
+    if header_idx is None:
+        if any(_cell(r, i) for r in rows for i in range(len(r))):
+            return {}, [Problem('error', 'oc:tab_unreadable', tab, None, None,
+                                'no header row (column A "Hook"): want Hook | Magnet | Subject | Email 1 | Notes')]
+        data, cols = [], {}
+    else:
+        cols, p = _resolve_columns(tab, rows[header_idx], PAIR_EMAILS_FIELDS)
+        if p:
+            return {}, p
+        data = rows[header_idx + 1:]
+    if len(rows) >= _RANGE_ROW_LIMIT['pair_emails']:
+        problems.append(Problem('error', 'oc:range_full', tab, None, None,
+                                f'{len(rows)} rows at or beyond the configured range; widen OPTIONAL_RANGES'))
+    required = _required_pairs(ticks, hooks_by_id, magnets_by_id)
+    seen: dict = {}
+    for offset, row in enumerate(data):
+        row_num = header_idx + 2 + offset
+        hook_raw, magnet_raw = _cell(row, cols['hook']).strip(), _cell(row, cols['magnet']).strip()
+        subject = _rewrite_alias_placeholders(_cell(row, cols['subject']))
+        body = _rewrite_alias_placeholders(_cell(row, cols['body']))
+        if not (hook_raw or magnet_raw or subject or body):
+            continue
+        hook_id, magnet_id = hook_raw.upper(), _normalize_magnet_id(magnet_raw)
+        if not _ID_RE['hooks'].match(hook_id) or not _ID_RE['magnets'].match(magnet_id):
+            problems.append(Problem('error', 'oc:id_bad', tab, row_num, 'Hook/Magnet',
+                                    f'want a hook id like H90 and a magnet id like M92 or 92, got '
+                                    f'{hook_raw!r} / {magnet_raw!r}'))
+            continue
+        key = (hook_id, magnet_id)
+        if key in seen:
+            problems.append(Problem('error', 'oc:pair_email_duplicate', tab, row_num, 'Hook/Magnet',
+                                    f'{hook_id}x{magnet_id} is already on row {seen[key]}: keep one row per pair'))
+            continue
+        seen[key] = row_num
+        sev = 'error' if key in required else 'warning'
+        for column, text in (('Subject', subject), ('Email 1', body)):
+            bad = _pair_slot_problems(text)
+            if bad:
+                problems.append(Problem(sev, 'oc:pair_slot_unknown', tab, row_num, column,
+                                        f'{bad} is not a slot; slots are '
+                                        + ', '.join('{{' + s + '}}' for s in PAIR_SLOTS)))
+        hook, magnet = hooks_by_id.get(hook_id), magnets_by_id.get(magnet_id)
+        if hook is None or magnet is None or hook.approach != 'sales' or magnet.approach != 'sales':
+            problems.append(Problem('warning', 'oc:pair_email_unused', tab, row_num, None,
+                                    f'{hook_id}x{magnet_id}: no such sales hook and magnet; row not exported'))
+            continue
+        if key not in ticks:
+            problems.append(Problem('warning', 'oc:pair_email_unused', tab, row_num, None,
+                                    f'{hook_id}x{magnet_id} is not ticked in Hook x magnet'))
+        if subject.strip() and body.strip():
+            out[key] = {'subject': subject, 'body': body}
+    for hook_id, magnet_id in sorted(required, key=lambda t: (_id_num(t[0]), _id_num(t[1]))):
+        if (hook_id, magnet_id) not in out:
+            problems.append(Problem('error', 'oc:pair_email_missing', tab, seen.get((hook_id, magnet_id)), None,
+                                    f'{hook_id}x{magnet_id} is ticked and Live: write its Subject and Email 1 '
+                                    f'on {tab!r} (one row per pair)'))
+    return out, problems
+
+
+def read_sheet(client, optional: bool = True) -> dict:
     """`{'hooks','magnets','matrix','assets'}`, each the raw rows `client.get`
-    returns. `client` only needs a `.get(a1) -> list[list]`; propagates
-    whatever the client raises (the caller — `require_fresh` — wraps that
-    as `config:sheet_unreadable`)."""
-    return {name: client.get(a1) for name, a1 in RANGES.items()}
+    returns, plus `'pair_emails'` (OPTIONAL_RANGES) when `optional` and the
+    client has that range. `client` only needs a `.get(a1) -> list[list]`;
+    propagates whatever the client raises (the caller — `require_fresh` —
+    wraps that as `config:sheet_unreadable`), except a KeyError on an
+    optional range, which means the client has no such range (see
+    OPTIONAL_RANGES)."""
+    raw = {name: client.get(a1) for name, a1 in RANGES.items()}
+    for name, a1 in (OPTIONAL_RANGES.items() if optional else ()):
+        try:
+            raw[name] = client.get(a1)
+        except KeyError:
+            pass
+    return raw
 
 
 def _canon(obj) -> str:
@@ -1079,10 +1217,37 @@ def fingerprint(raw: dict) -> str:
     while mrepr and not mrepr[-1]:
         mrepr.pop()
     parts.append(mrepr)
+    # 'Email 1 by pair': its four read columns (never Notes), added only when
+    # it holds something, so a sheet or fixture without it fingerprints
+    # exactly as before the tab existed.
+    prows = raw.get('pair_emails') or []
+    header_idx = _find_pair_header(prows)
+    prepr = []
+    if header_idx is not None:
+        positions = _header_positions(prows[header_idx])
+        idxs = sorted({positions[norm][0] for norm in PAIR_EMAILS_FIELDS.values() if positions.get(norm)})
+        for row in prows[header_idx + 1:]:
+            cells = [str(_cell(row, i)).rstrip() for i in idxs]
+            while cells and cells[-1] == '':
+                cells.pop()
+            prepr.append(cells)
+    else:
+        prepr = [[str(_cell(row, i)).rstrip() for i in range(len(row))] for row in prows]
+        prepr = [[c for c in r] for r in prepr if any(r)]
+    while prepr and not prepr[-1]:
+        prepr.pop()
+    if prepr:
+        parts.append(['pair_emails', prepr])
     return 'sha256:' + hashlib.sha256(_canon(parts).encode()).hexdigest()
 
 
-def _version_canon(hooks: dict, magnets: dict, follow_up_assets: dict, ticks, email_1_frame: str = EMAIL_1_FRAME) -> str:
+def _pair_email_list(pair_emails: dict) -> list:
+    return [{'hook': h, 'magnet': m, 'subject': v['subject'], 'body': v['body']}
+            for (h, m), v in sorted((pair_emails or {}).items(), key=lambda kv: (_id_num(kv[0][0]), _id_num(kv[0][1])))]
+
+
+def _version_canon(hooks: dict, magnets: dict, follow_up_assets: dict, ticks, email_1_frame: str = EMAIL_1_FRAME,
+                   pair_emails: dict | None = None) -> str:
     def hd(h): return {'id': h.id, 'name': h.name, 'approach': h.approach, 'status': h.status, 'subject': h.subject,
                         'signal': h.signal, 'signal_text': h.signal_text, 'levels': list(h.levels),
                         'criteria': h.criteria, 'criteria_text': h.criteria_text, 'how_to_write': h.how_to_write,
@@ -1104,6 +1269,11 @@ def _version_canon(hooks: dict, magnets: dict, follow_up_assets: dict, ticks, em
         'follow_up_assets': [ad(a) for a in sorted(follow_up_assets.values(), key=lambda a: _id_num(a.id))],
         'ticks': sorted([list(t) for t in ticks], key=lambda t: (_id_num(t[0]), _id_num(t[1]))),
     }
+    # Only when there are any: an export made before 'Email 1 by pair' keeps
+    # its version (so it still loads), and any change to a pair email's
+    # subject or body changes the version.
+    if pair_emails:
+        payload['pair_emails'] = _pair_email_list(pair_emails)
     return _canon(payload)
 
 
@@ -1126,6 +1296,10 @@ def build(raw: dict, exported_at: str):
     problems += p
     problems += _resolve_asset_refs(magnet_rows, assets_all)
     problems += _promise_and_window_warnings(hook_rows, magnet_rows)
+    pair_emails: dict = {}
+    if 'pair_emails' in raw:   # the tab was read (a raw dict without the key predates it)
+        pair_emails, p = _parse_pair_emails(raw.get('pair_emails') or [], hooks_all, magnets_all, ticks)
+        problems += p
 
     if any(pr.severity == 'error' for pr in problems):
         return None, problems
@@ -1135,11 +1309,13 @@ def build(raw: dict, exported_at: str):
     assets = {a.id: a for a in asset_rows if a.approach == 'sales'}
     sales_ticks = frozenset((h, m) for h, m in ticks if h in hooks and m in magnets)
 
-    version = 'oc-' + hashlib.sha256(_version_canon(hooks, magnets, assets, sales_ticks).encode()).hexdigest()[:10]
+    version = 'oc-' + hashlib.sha256(_version_canon(hooks, magnets, assets, sales_ticks,
+                                                    pair_emails=pair_emails).encode()).hexdigest()[:10]
     fp = fingerprint(raw)
 
     cfg = OutreachCopy(version=version, exported_at=exported_at, fingerprint=fp, email_1_frame=EMAIL_1_FRAME,
-                        hooks=hooks, magnets=magnets, assets=assets, ticks=sales_ticks, warnings=())
+                        hooks=hooks, magnets=magnets, assets=assets, ticks=sales_ticks, warnings=(),
+                        pair_emails=pair_emails)
     problems += _post_build_warnings(cfg)
     warn_text = tuple(f'{pr.code}: {pr.message}' for pr in problems if pr.severity == 'warning')
     cfg = replace(cfg, warnings=warn_text)
@@ -1239,6 +1415,11 @@ def dumps(cfg: OutreachCopy) -> str:
     for h, m in tick_list:
         lines.append(f'  - {json.dumps([h, m], ensure_ascii=False)}')
     lines.append('')
+
+    if cfg.pair_emails:   # written only when there are any: old exports stay byte-identical
+        lines += _write_record_list('pair_emails', _pair_email_list(cfg.pair_emails),
+                                    ['hook', 'magnet', 'subject', 'body'], 0)
+        lines.append('')
 
     pair_fields = ['key', 'hook', 'magnet', 'levels', 'always']
     lines += _write_record_list('live_pairs', [
@@ -1403,6 +1584,9 @@ def loads(text: str) -> OutreachCopy:
         magnets = {d['id']: _magnet(d) for d in data['magnets']}
         assets = {d['id']: _asset(d) for d in data['follow_up_assets']}
         ticks = frozenset(tuple(t) for t in data['ticks'])
+        # Optional: an export made before 'Email 1 by pair' has no such key.
+        pair_emails = {(d['hook'], d['magnet']): {'subject': d['subject'], 'body': d['body']}
+                       for d in (data.get('pair_emails') or [])}
     except (KeyError, TypeError) as e:
         raise ConfigError('config:invalid', f'malformed record: {e}')
 
@@ -1411,14 +1595,16 @@ def loads(text: str) -> OutreachCopy:
     # hand edit of any of these fields must be caught, and a future code
     # change to the constant must never retroactively "tamper" old files.
     recomputed = 'oc-' + hashlib.sha256(
-        _version_canon(hooks, magnets, assets, ticks, data['email_1_frame']).encode()).hexdigest()[:10]
+        _version_canon(hooks, magnets, assets, ticks, data['email_1_frame'],
+                       pair_emails=pair_emails).encode()).hexdigest()[:10]
     if recomputed != data['version']:
         raise ConfigError('config:tampered', f'stored version {data["version"]!r} != recomputed {recomputed!r}')
 
     warnings = tuple(data.get('warnings') or ())
     return OutreachCopy(version=data['version'], exported_at=data['exported_at'],
                          fingerprint=source['fingerprint'], email_1_frame=data['email_1_frame'],
-                         hooks=hooks, magnets=magnets, assets=assets, ticks=ticks, warnings=warnings)
+                         hooks=hooks, magnets=magnets, assets=assets, ticks=ticks, warnings=warnings,
+                         pair_emails=pair_emails)
 
 
 def load(path: str | None = None) -> OutreachCopy:
@@ -1447,9 +1633,15 @@ def stale_reason(cfg: OutreachCopy, live_fingerprint: str) -> str | None:
 
 
 def require_fresh(client, path: str | None = None) -> OutreachCopy:
+    """The committed export, refused when the sheet moved since. 'Email 1 by
+    pair' is compared only when the export holds pair emails: an export made
+    before the tab keeps working unchanged (frame path) until the next
+    export picks the tab up (`outreach_copy check` reads every tab, so it
+    already reports that export STALE). After that, any pair email edit
+    makes it stale here too."""
     cfg = load(path)
     try:
-        raw = read_sheet(client)
+        raw = read_sheet(client, optional=bool(cfg.pair_emails))
     except ConfigError:
         raise
     except Exception as e:

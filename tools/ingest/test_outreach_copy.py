@@ -1326,6 +1326,210 @@ def test_parse_and_validate_criteria():
           magnet=False), [])
 
 
+# ------------------------------------------------- 13. Email 1 by pair (2026-10-30)
+
+_PAIR_HEADER = ['Hook', 'Magnet', 'Subject', 'Email 1', 'Notes']
+
+
+def _pair_body(h, m):
+    return (f'Hi {{{{first_name}}}},\n\nA line for {h} and M{m} at {{{{company}}}}.\n\n'
+            'Second paragraph, as Luka typed it.\n\nBest,\nLuka')
+
+
+def _pair_rows(keys, extra=()):
+    """'Email 1 by pair' rows for `keys` [(hook, magnet)], magnet ids written
+    the way the sheet writes them (M90), plus `extra` raw rows."""
+    rows = [['Write each email once per pair. Notes are never read.'], list(_PAIR_HEADER)]
+    for h, m in keys:
+        rows.append([h, f'M{m}', f'quick one for {{{{company}}}} {h}', _pair_body(h, m), 'a note, ignored'])
+    rows += [list(r) for r in extra]
+    return rows
+
+
+def _raw_with_pairs(rows):
+    raw = builder.test_set_stage_1_2().raw()
+    raw['pair_emails'] = rows
+    return raw
+
+
+_LIVE = [('H90', '90'), ('H90', '91'), ('H91', '90'), ('H91', '91')]
+
+
+def test_pair_emails_parse_round_trip_and_version():
+    """The tab parses into cfg.pair_emails keyed (hook, magnet) with the M
+    dropped; dumps/loads round-trips it; it is in the version (a one-char
+    change to a body or a subject changes it); Notes never are."""
+    raw = _raw_with_pairs(_pair_rows(_LIVE))
+    cfg, errors = build_errors(raw)
+    check('pair tab: builds clean', [str(e) for e in errors], [])
+    check('pair tab: keys (M dropped)', sorted(cfg.pair_emails), sorted(_LIVE))
+    check('pair tab: body kept exactly (paragraphs too)', cfg.pair_email('H90', '91')['body'], _pair_body('H90', '91'))
+    check('pair tab: subject kept', cfg.pair_email('H91', '90')['subject'], 'quick one for {{company}} H91')
+    text = oc.dumps(cfg)
+    back = oc.loads(text)
+    check('pair tab: loads round-trips pair_emails', back.pair_emails, cfg.pair_emails)
+    check('pair tab: loads keeps the version', back.version, cfg.version)
+    check('pair tab: dumps(loads(dumps)) byte-identical', oc.dumps(back), text)
+
+    base, _ = build_errors(builder.test_set_stage_1_2().raw())
+    check_true('pair tab: version differs from the same sheet without pair emails', cfg.version != base.version)
+    for label, mutate in (('body', lambda r: r.__setitem__(3, r[3].replace('Second', 'second'))),
+                          ('subject', lambda r: r.__setitem__(2, r[2] + '!'))):
+        rows = _pair_rows(_LIVE)
+        mutate(rows[2])
+        changed, errs = build_errors(_raw_with_pairs(rows))
+        check(f'pair tab: one-char {label} edit builds', [str(e) for e in errs], [])
+        check_true(f'pair tab: one-char {label} edit changes the version', changed.version != cfg.version)
+        check_true(f'pair tab: one-char {label} edit changes the fingerprint', changed.fingerprint != cfg.fingerprint)
+    rows = _pair_rows(_LIVE)
+    rows[2][4] = 'a different note'
+    noted, _ = build_errors(_raw_with_pairs(rows))
+    check('pair tab: Notes never move the version', noted.version, cfg.version)
+    check('pair tab: Notes never move the fingerprint', noted.fingerprint, cfg.fingerprint)
+
+    # A hand edit of a pair body in the committed file is caught.
+    tampered = text.replace('Second paragraph, as Luka typed it.', 'Second paragraph, as an agent typed it.', 1)
+    check_true('pair tab: the edit landed in the YAML text', tampered != text)
+    try:
+        oc.loads(tampered)
+        FAILURES.append('pair tab: a hand-edited pair body must raise config:tampered')
+    except oc.ConfigError as e:
+        check('pair tab: hand edit -> config:tampered', e.code, 'config:tampered')
+
+
+def test_pair_emails_validator():
+    def errs(rows):
+        cfg, problems = oc.build(_raw_with_pairs(rows), oc.now_iso())
+        return cfg, problems
+    cfg, problems = errs(_pair_rows(_LIVE[:3]))
+    check('missing pair row: build refuses', cfg, None)
+    check('missing pair row: oc:pair_email_missing names H91x91',
+          [p.message.split(' ')[0] for p in problems if p.code == 'oc:pair_email_missing' and p.severity == 'error'],
+          ['H91x91'])
+    rows = _pair_rows(_LIVE)
+    rows[-1][3] = ''
+    cfg, problems = errs(rows)
+    check('blank Email 1 on a live pair: oc:pair_email_missing error',
+          (cfg, 'oc:pair_email_missing' in codes(problems, 'error')), (None, True))
+    rows = _pair_rows(_LIVE)
+    rows[-1][2] = ''
+    cfg, problems = errs(rows)
+    check('blank Subject on a live pair: oc:pair_email_missing error',
+          (cfg, 'oc:pair_email_missing' in codes(problems, 'error')), (None, True))
+    cfg, problems = errs(_pair_rows([]))
+    check('header only: every live pair missing', sorted(
+        p.message.split(' ')[0] for p in problems if p.code == 'oc:pair_email_missing'),
+        ['H90x90', 'H90x91', 'H91x90', 'H91x91'])
+    cfg, problems = errs([])
+    check('empty tab: every live pair missing', len([p for p in problems if p.code == 'oc:pair_email_missing']), 4)
+
+    for slot in ('{{listing_url}}', '{{listing name}}', '{company}'):
+        rows = _pair_rows(_LIVE)
+        rows[2][3] = rows[2][3] + f' {slot}'
+        cfg, problems = errs(rows)
+        check(f'slot {slot} on a live pair: oc:pair_slot_unknown error',
+              (cfg, 'oc:pair_slot_unknown' in codes(problems, 'error')), (None, True))
+    rows = _pair_rows(_LIVE)
+    rows[2][3] = rows[2][3] + ' {{listing_name}} for {{listing_age}}, hiring {{hiring_role}}, {{firstName}}'
+    cfg, problems = errs(rows)
+    check('every allowed slot (and the firstName alias) is fine', [str(p) for p in problems if p.severity == 'error'], [])
+    check('the alias is rewritten in the exported body', '{{first_name}}' in cfg.pair_email('H90', '90')['body']
+          and '{{firstName}}' not in cfg.pair_email('H90', '90')['body'], True)
+    rows = _pair_rows(_LIVE, extra=[['H92', 'M90', 'S {{bogus}}', 'B', '']])
+    cfg, problems = errs(rows)
+    check('bad slot on a non-live pair: a warning, build ok',
+          (cfg is not None, 'oc:pair_slot_unknown' in codes(problems, 'warning')), (True, True))
+
+    rows = _pair_rows(_LIVE, extra=[['H90', '90', 'again', 'again', '']])
+    cfg, problems = errs(rows)
+    check('duplicate pair row: oc:pair_email_duplicate error',
+          (cfg, 'oc:pair_email_duplicate' in codes(problems, 'error')), (None, True))
+    rows = _pair_rows(_LIVE, extra=[['H99', 'M90', 's', 'b', ''], ['nope', 'M90', 's', 'b', '']])
+    cfg, problems = errs(rows)
+    check('unknown hook: warning; bad id: oc:id_bad error',
+          ('oc:pair_email_unused' in codes(problems, 'warning'), 'oc:id_bad' in codes(problems, 'error')),
+          (True, True))
+    cfg, problems = errs([['Something else entirely']])
+    check('tab with no header row: oc:tab_unreadable', 'oc:tab_unreadable' in codes(problems, 'error'), True)
+
+
+def test_old_config_without_pair_tab_loads_unchanged():
+    """A raw dict without the tab (an old fixture) and an old export: no
+    pair_emails, same version, same fingerprint, same YAML as before; and
+    `read_sheet` leaves the tab out for a client that has no such range."""
+    raw = builder.test_set_stage_1_2().raw()
+    cfg, errors = build_errors(raw)
+    check('no tab: builds clean, no pair_emails', (errors, cfg.pair_emails), ([], {}))
+    text = oc.dumps(cfg)
+    check_true('no tab: the YAML has no pair_emails key', 'pair_emails' not in text)
+    back = oc.loads(text)
+    check('no tab: loads -> empty pair_emails', back.pair_emails, {})
+    old_canon = oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks)
+    check('no tab: version is the pre-tab formula', cfg.version,
+          'oc-' + hashlib.sha256(old_canon.encode()).hexdigest()[:10])
+    empty = dict(raw, pair_emails=[_PAIR_HEADER])
+    check('a header-only tab fingerprints like no tab', oc.fingerprint(empty), oc.fingerprint(raw))
+
+    client = _FakeClient({a1: raw[name] for name, a1 in oc.RANGES.items()})
+    check('read_sheet: a client without the range -> no pair_emails key',
+          sorted(oc.read_sheet(client)), ['assets', 'hooks', 'magnets', 'matrix'])
+    with_tab = {a1: raw[name] for name, a1 in oc.RANGES.items()}
+    with_tab[oc.OPTIONAL_RANGES['pair_emails']] = _pair_rows(_LIVE)
+    got = oc.read_sheet(_FakeClient(with_tab))
+    check('read_sheet: a client with the range -> pair_emails read', got['pair_emails'], _pair_rows(_LIVE))
+    check_true('the four frozen RANGES are unchanged', sorted(oc.RANGES) == ['assets', 'hooks', 'magnets', 'matrix'])
+    check('read_sheet(optional=False) reads the four tabs only', sorted(oc.read_sheet(_FakeClient(with_tab),
+          optional=False)), ['assets', 'hooks', 'magnets', 'matrix'])
+
+
+class _CountingClient(_FakeClient):
+    def __init__(self, ranges):
+        super().__init__(ranges)
+        self.calls = []
+
+    def get(self, a1):
+        self.calls.append(a1)
+        return super().get(a1)
+
+
+def test_require_fresh_and_pair_emails():
+    """An export with pair emails: a one-char edit to a pair email in the
+    sheet is STALE. An export from before the tab: require_fresh reads the
+    four tabs only and stays FRESH (nothing live breaks), while
+    fingerprint() over every tab (what `check` computes) moves."""
+    import os
+    import tempfile
+    raw = _raw_with_pairs(_pair_rows(_LIVE))
+    cfg, _ = build_errors(raw)
+    old_raw = builder.test_set_stage_1_2().raw()
+    old_cfg, _ = build_errors(old_raw)
+    by_a1 = {a1: raw[name] for name, a1 in oc.RANGES.items()}
+    by_a1[oc.OPTIONAL_RANGES['pair_emails']] = raw['pair_emails']
+    with tempfile.TemporaryDirectory() as d:
+        new_path, old_path = os.path.join(d, 'new.yaml'), os.path.join(d, 'old.yaml')
+        with open(new_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(cfg))
+        with open(old_path, 'w', encoding='utf-8') as f:
+            f.write(oc.dumps(old_cfg))
+        client = _CountingClient(by_a1)
+        check('pair export: same sheet is FRESH', oc.require_fresh(client, new_path).version, cfg.version)
+        check_true('pair export: the pair tab was read', oc.OPTIONAL_RANGES['pair_emails'] in client.calls)
+        edited = dict(by_a1)
+        rows = [list(r) for r in raw['pair_emails']]
+        rows[2][3] = rows[2][3] + '.'
+        edited[oc.OPTIONAL_RANGES['pair_emails']] = rows
+        try:
+            oc.require_fresh(_FakeClient(edited), new_path)
+            FAILURES.append('pair export: a one-char pair email edit must be config:stale')
+        except oc.ConfigError as e:
+            check('pair export: one-char pair edit -> config:stale', e.code, 'config:stale')
+        client = _CountingClient(by_a1)
+        check('old export: FRESH, nothing live breaks', oc.require_fresh(client, old_path).version, old_cfg.version)
+        check('old export: require_fresh read the four tabs only', sorted(client.calls), sorted(oc.RANGES.values()))
+        check_true('old export: check (every tab) sees the sheet moved',
+                   oc.fingerprint(oc.read_sheet(_FakeClient(by_a1))) != old_cfg.fingerprint)
+
+
 FAILURE_TESTS = (
     test_live_fixture_builds_0_errors_and_counts,
     test_live_fixture_before_cfg1_fails_on_missing_columns,
@@ -1355,6 +1559,10 @@ FAILURE_TESTS = (
     test_old_frame_export_loads_but_is_stale,
     test_module_is_stdlib_and_lambda_safe,
     test_parse_and_validate_criteria,
+    test_pair_emails_parse_round_trip_and_version,
+    test_pair_emails_validator,
+    test_old_config_without_pair_tab_loads_unchanged,
+    test_require_fresh_and_pair_emails,
 )
 
 

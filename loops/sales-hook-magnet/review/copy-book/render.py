@@ -152,7 +152,22 @@ def checklist(d: dict) -> str:
     mx = d['strict']['groups'].get('matrix') or []
     if mx:
         out.append('<div class="box"><div class="head"><h3>Hook x magnet tab</h3></div>' + issues(mx, []) + '</div>')
+    out.append(pair_box(d))
     return ''.join(out)
+
+
+def pair_box(d: dict) -> str:
+    """The 'Email 1 by pair' tab: every launch pair with no row, plus the
+    validator's other findings on the tab."""
+    missing = d['strict'].get('pair_missing') or []
+    todo = [] if d.get('pair_tab') else [
+        "The sheet has no 'Email 1 by pair' tab yet (header: Hook | Magnet | Subject | Email 1 | Notes)"]
+    probs = d['strict']['groups'].get('pairs') or []
+    tag = (f'<span class="chip err">{len(missing)} missing</span>' if missing
+           else '<span class="chip live">every launch pair written</span>')
+    return ('<div class="box" id="pair-emails"><div class="head"><h3>Email 1 by pair</h3>' + tag + '</div>'
+            + issues(probs, [], [f'{k}: no row with a Subject and an Email 1' for k in missing], todo=todo)
+            + '</div>')
 
 
 def hook_section(h: dict, spec) -> str:
@@ -214,11 +229,28 @@ def card(c: dict) -> str:
     if c['sequence']:
         head += f'<span class="chip">{e(c["sequence"]["campaign"])}</span>'
     head += '</div>'
+    pair = c.get('pair')
+    if pair:
+        where = f"{pair['tab']} row {pair['row']}" if pair.get('row') else pair['tab']
+        slots = '; '.join(f'{{{{{k}}}}} = "{v}"' for k, v in pair['slots'].items()) or 'none'
+        pre = (f'<p class="note">Email 1 for {e(c["key"])}, exactly as written in the sheet ({e(where)}):</p>'
+               f'<pre class="prompt" data-block="pair-sheet">Subject: {e(pair["sheet_subject"])}\n\n'
+               f'{e(pair["sheet_body"])}</pre><p class="note">Slots code filled for the sample lead: {e(slots)}. '
+               'Nobody edits this email; the writer only answers ok or hold.</p>')
+    else:
+        pre = (f'<div class="stop">No \'Email 1 by pair\' row for {e(c["key"])} yet: write its Subject and '
+               'Email 1 in the sheet. Until then the old frame below is what the writer would edit.</div>')
     if c['stop']:
-        inner = f'<div class="stop">The real prepare stopped this person: {e(c["stop"])}</div>'
+        inner = pre + f'<div class="stop">The real prepare stopped this person: {e(c["stop"])}</div>'
+    elif pair:
+        unfilled = c['sequence']['unfilled']
+        inner = (pre + '<p class="note">Email 1 below is that pair email filled for the sample lead, exactly '
+                 'as it sends.</p>'
+                 '<div class="mails">' + ''.join(mail(m) for m in c['sequence']['mails']) + '</div>'
+                 + (f'<div class="stop">Left unfilled: {e(", ".join(unfilled))}</div>' if unfilled else ''))
     else:
         unfilled = c['sequence']['unfilled']
-        inner = ('<p class="note">Email 1 below is the sheet text in the frame BEFORE the writer edits it. '
+        inner = (pre + '<p class="note">Email 1 below is the sheet text in the frame BEFORE the writer edits it. '
                  'The writer may change words only for facts, grammar or logic, and lists every change.</p>'
                  '<div class="mails">' + ''.join(mail(m) for m in c['sequence']['mails']) + '</div>'
                  + (f'<div class="stop">Left unfilled: {e(", ".join(unfilled))}</div>' if unfilled else ''))
@@ -254,7 +286,8 @@ def page(d: dict, *, launch_pairs, hook_spec, magnet_spec, launch_levels) -> str
 <a href="#emails">All emails</a><a href="#reading">What the agents also read</a></nav>
 <ul class="why">
 <li>Every email and prompt here is built by the real code from the sheet, for a fake sample firm: Oakridge, with Jordan Reyes (CEO, L4) and Sam Patel (Head of Leasing, L3).</li>
-<li>Sample facts: a listing "2-bed at 412 Oak St" up 41 days (H1) and a Leasing Agent job on LinkedIn (H92).</li>
+<li>Sample facts: a listing "{e(d['sample_facts']['listing']['name'])}" up {e(d['sample_facts']['listing']['days'])} days (H1) and a {e(d['sample_facts']['hiring']['title'])} job on {e(d['sample_facts']['hiring']['board'])} (H92).</li>
+<li>Email 1 is written once per pair on the sheet's 'Email 1 by pair' tab (your 2026-10-30 ruling): code fills only the slots. A pair with no row there still shows the old frame below, and is listed under Missing before go-live.</li>
 <li>The launch rows are previewed as Live with the launch pairs ticked. Nothing was written to the sheet, S3, Attio or Smartlead, and no model was called.</li>
 <li>Blue PREVIEW lines mark where the sheet is still blank and the preview filled it in from your rulings.</li>
 <li>Each writer prompt carries a config version of its own: the preview config with only that one pair ticked, so the real pair picker picks exactly that pair. The reply-agent text uses the preview config {e(d['version'])}, with every launch pair ticked.</li>

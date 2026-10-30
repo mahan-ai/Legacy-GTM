@@ -40,7 +40,7 @@ def badge(kind, text):
 
 def card_state(d, c, hooks, mags):
     h, m = hooks[c['hook']], mags[c['magnet']]
-    gaps = len(errs(h['problems'])) + len(errs(m['problems']))
+    gaps = len(errs(h['problems'])) + len(errs(m['problems'])) + (1 if c.get('pair_missing') else 0)
     live = d['statuses'].get(c['hook']) == 'Live' and d['statuses'].get(c['magnet']) == 'Live'
     ticked = (c['hook'], c['magnet']) in d['ticked']
     if gaps:
@@ -82,12 +82,27 @@ def card_panel(d, c, hooks, mags):
            f'pair {"ticked" if (c["hook"], c["magnet"]) in d["ticked"] else "not ticked"}</p></div>',
            '</div>',
            '<h6>When it sends</h6><p>Email 1 day 0, email 2 day 3, email 3 day 8 (same thread). Mon–Fri 10:00–18:00 Detroit.</p>']
-    if probs or fills or seq['unfilled']:
-        out.append('<div class="gapbox"><h6>Missing before go-live</h6><ul>' + ''.join(prob_li(p) for p in probs)
+    missing_pair = ([f"<li class=\"error\"><b>{e(build.oc.PAIR_EMAILS_TAB)}</b> · no row for {e(c['hook'])}×M{e(c['magnet'])}: "
+                     "write its Subject and Email 1</li>"] if c.get('pair_missing') else [])
+    if probs or fills or seq['unfilled'] or missing_pair:
+        out.append('<div class="gapbox"><h6>Missing before go-live</h6><ul>' + ''.join(missing_pair)
+                   + ''.join(prob_li(p) for p in probs)
                    + ''.join(f'<li class="fill">{e(f)}</li>' for f in fills)
                    + ''.join(f'<li class="error">Unfilled in the email: {e(u)}</li>' for u in seq['unfilled']) + '</ul></div>')
     out.append('</div>')
-    out.append('<div class="box"><div class="ph"><b>Preview</b><span class="note">Email 1 is the sheet frame before the writer agent fixes facts and grammar for the real lead. Emails 2–3 are filled by code exactly as they send.</span></div>')
+    pair = c.get('pair')
+    if pair:
+        where = f"{pair['tab']} row {pair['row']}" if pair.get('row') else pair['tab']
+        slots = '; '.join(f'{{{{{k}}}}} = "{v}"' for k, v in pair['slots'].items()) or 'none'
+        out.append(f'<div class="box"><div class="ph"><b>Email 1, as you wrote it in the sheet</b><span class="note">{e(where)}. '
+                   'Code fills only the slots; nobody edits it.</span></div>'
+                   f'<pre>Subject: {e(pair["sheet_subject"])}\n\n{e(pair["sheet_body"])}</pre>'
+                   f'<p class="note">Filled for the sample lead: {e(slots)}</p></div>')
+        note = 'Email 1 is your pair email filled for the sample lead, exactly as it sends. Emails 2–3 are filled by code exactly as they send.'
+    else:
+        note = ('No Email 1 by pair row yet: email 1 below is the old sheet frame the writer agent would edit. '
+                'Emails 2–3 are filled by code exactly as they send.')
+    out.append(f'<div class="box"><div class="ph"><b>Preview</b><span class="note">{e(note)}</span></div>')
     if c['stop']:
         out.append(f'<p class="gap">The real prepare code stopped this lead: {e(c["stop"])}</p>')
     out.append(''.join(mail(mm, 'Luka (sales mailbox)') for mm in mails))
@@ -138,6 +153,24 @@ def page_all(d):
                      f'{badge("gaps", f"{n} gaps") if n else badge("live", "ok")}</div><div class="id">M{e(m["id"])} · magnet</div></a>')
         extra = details('Delivery agent: what it gets after a yes (no link in Reply context)', m['delivery']) if m.get('delivery') else ''
         panels.append(row_panel('Magnet', m, build.MAGNET_FIELDS, extra))
+    missing = d['strict'].get('pair_missing') or []
+    pair_probs = d['strict']['groups'].get('pairs') or []
+    n_pair = len(missing) + len(errs(pair_probs))
+    items.append(f'<a class="it" href="#row-pairs" data-k="{"gaps" if n_pair else "live"}"><div class="t">Email 1 by pair'
+                 f'{badge("gaps", f"{len(missing)} missing") if missing else badge("live", "ok")}</div>'
+                 f'<div class="id">{len(build.LAUNCH_PAIRS) - len(missing)}/{len(build.LAUNCH_PAIRS)} launch pairs written</div></a>')
+    lis = ([] if d.get('pair_tab') else ['<li class="error">The sheet has no &#39;Email 1 by pair&#39; tab yet '
+                                         '(header: Hook | Magnet | Subject | Email 1 | Notes)</li>'])
+    lis += [f'<li class="error"><b>{e(k)}</b> · no row with a Subject and an Email 1</li>' for k in missing]
+    lis += [prob_li(p) for p in pair_probs]
+    gap = (f'<div class="gapbox"><h6>Missing before go-live</h6><ul>{"".join(lis)}</ul></div>' if lis
+           else '<p class="note">Every launch pair has its email 1.</p>')
+    panels.append(f'<section class="panel" id="row-pairs"><div class="box head"><div class="crumbs">'
+                  f'{badge("gaps", f"{len(missing)} missing") if missing else badge("live", "Complete")} '
+                  f'<code>Email 1 by pair</code> · sheet tab</div><h2>Email 1 by pair</h2>'
+                  '<p class="note">Your ruling 2026-10-30: email 1 is written once per hook × magnet pair, by you; '
+                  'code changes nothing but the slots {{first_name}}, {{company}}, {{listing_name}}, '
+                  '{{listing_age}}, {{hiring_role}}.</p>' + gap + '</div></section>')
     for hid, h in hooks.items():
         cs = [c for c in cards if c['hook'] == hid]
         items.append(f'<div class="grp">{e(hid)} · {e(h["name"])} <span>{len(cs)}</span></div>')
