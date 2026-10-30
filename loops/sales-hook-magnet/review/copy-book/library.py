@@ -52,7 +52,7 @@ def card_state(d, c, hooks, mags):
 
 def mail(mm, sender):
     return (f'<div class="mail"><div class="mh"><div class="from">{e(sender)}</div>'
-            f'<div class="subj">{e(mm["subject"])}</div><div class="day">{e(mm["step"])} · Day {e(mm["day"])}</div></div>'
+            f'<div class="subj">{e(mm["subject"])}</div><div class="day">{e(mm["step"])} · Day {mm["day"]}</div></div>'
             f'<div class="mb">{e(mm["body"])}</div></div>')
 
 
@@ -119,7 +119,7 @@ def row_panel(kind_name, r, spec, extra=''):
             + extra + '</div></section>')
 
 
-def page(d):
+def page_all(d):
     hooks = {h['id']: h for h in d['hooks']}
     mags = {m['id']: m for m in d['magnets']}
     cards = d['cards']
@@ -158,6 +158,100 @@ def page(d):
 <div class="stats"><div><b>{len(cards)}</b>emails (10 pairs × L4/L3)</div><div><b>{n_live}</b>live on the sheet</div><div><b>{n_gaps}</b>gaps before go-live</div><div><b>{len(d["hooks"])}·{len(d["magnets"])}</b>hooks · magnets</div></div></header>
 <div class="bar"><div class="seg"><button data-f="all" class="on">All</button><button data-f="live">Live</button><button data-f="gaps">Gaps</button></div>
 <input id="q" placeholder="Search hook, magnet, subject, level"></div>
+<div class="cols"><nav id="list">{"".join(items)}</nav><main id="panes">{"".join(panels)}</main></div></div>
+<script>{js}</script></body></html>'''
+
+SAMPLE_FILL = {'first_name': 'Jordan', 'company': 'Oakridge', 'listing_name': '2-bed at 412 Oak St',
+               'listing_age': '5 weeks', 'hiring_role': 'leasing agent'}
+
+
+def load_pairs(snap):
+    """The 'Email 1 by pair' tab (Luka's per-pair email 1), read live once into the snapshot."""
+    path = os.path.join(snap, 'pairs.json')
+    if not os.path.exists(path):
+        import subprocess
+        out = subprocess.run([os.path.expanduser('~/bin/gsheets'), 'get', build.SHEET if hasattr(build, 'SHEET') else
+                              '1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8', "'Email 1 by pair'!A1:E50"],
+                             check=True, capture_output=True, text=True).stdout
+        open(path, 'w').write(out)
+    rows = json.load(open(path))
+    hdr = [str(c).strip().lower() for c in rows[0]]
+    out = []
+    for r in rows[1:]:
+        r = dict(zip(hdr, [str(c) for c in r] + [''] * (len(hdr) - len(r))))
+        if r.get('hook', '').strip():
+            r['magnet'] = r['magnet'].strip().lstrip('Mm')
+            out.append(r)
+    return out
+
+
+def fill(text):
+    for k, v in SAMPLE_FILL.items():
+        text = text.replace('{{' + k + '}}', v)
+    return text
+
+
+def thread_panel(d, pr, hooks, mags, idx):
+    hid, mid = pr['hook'].strip(), pr['magnet']
+    h, m = hooks.get(hid), mags.get(mid)
+    c = next((c for c in d['cards'] if c['hook'] == hid and c['magnet'] == mid and c['level'] == 'L4'), None)
+    seq = (c or {}).get('sequence') or {'mails': []}
+    subj = fill(pr.get('subject', ''))
+    gaps = []
+    mails = [{'step': 'Email 1', 'day': 0, 'subject': subj, 'body': fill(pr.get('email 1', ''))}]
+    for n, day in ((2, 3), (3, 8)):
+        mm = next((x for x in seq['mails'] if x['step'] == f'Email {n}'), None)
+        body = mm['body'] if mm and mm['body'].strip() else ''
+        if not body:
+            gaps.append(f'Email {n} is empty for magnet M{mid} (Lead magnets tab, row {m["row"] if m else "?"})')
+        mails.append({'step': f'Email {n}', 'day': day, 'subject': 'Re: ' + subj, 'body': body or '(not written yet in the sheet)'})
+    hname = h['name'] if h else hid
+    mname = m['name'] if m else mid
+    out = [f'<section class="panel" id="t{idx}">',
+           f'<div class="box head"><div class="crumbs">{badge("gaps", f"{len(gaps)} missing") if gaps else badge("live", "3 emails ready")}'
+           f' <code>{e(hid)} × M{e(mid)}</code></div>',
+           f'<h2>{e(hname)} × {e(mname)}</h2><div class="subject">Subject: <b>{e(subj)}</b></div>',
+           '<div class="meta">',
+           f'<div><h6>Who gets it</h6><p>L4 and L3. Sample lead (fake): Jordan Reyes, CEO at Oakridge; listing 2-bed at 412 Oak St, up 5 weeks.</p></div>',
+           f'<div><h6>Why this hook</h6><p>{e(h["ruling"] if h else "")}</p></div>',
+           '<div><h6>When it sends</h6><p>Day 0, day 3, day 8, same thread. Mon–Fri 10:00–18:00 Detroit.</p></div>',
+           '</div>']
+    if pr.get('notes', '').strip():
+        out.append(f'<h6>What Claude changed from your blocks</h6><p>{e(pr["notes"])}</p>')
+    if gaps:
+        out.append('<div class="gapbox"><h6>Missing before go-live</h6><ul>' + ''.join(f'<li class="error">{e(g)}</li>' for g in gaps) + '</ul></div>')
+    out.append('</div><div class="box"><div class="ph"><b>The thread</b><span class="note">Email 1 from the "Email 1 by pair" tab, emails 2–3 from the magnet row. Slots filled for the sample lead; nothing else changes.</span></div>')
+    out.append(''.join(mail(mm, 'Luka (sales mailbox)') for mm in mails))
+    out.append(details('Email 1 exactly as written in the sheet (with slots)', pr.get('email 1', '')))
+    if c:
+        out.append(details('Reply agent: what it gets when this lead replies', c['reply']))
+    out.append('</div></section>')
+    return '\n'.join(out), len(gaps)
+
+
+def page(d, pairs):
+    hooks = {h['id']: h for h in d['hooks']}
+    mags = {m['id']: m for m in d['magnets']}
+    items, panels, total_gaps = [], [], 0
+    last_hook = None
+    for i, pr in enumerate(pairs):
+        hid, mid = pr['hook'].strip(), pr['magnet']
+        if hid != last_hook:
+            items.append(f'<div class="grp">{e(hid)} · {e(hooks[hid]["name"] if hid in hooks else hid)}</div>')
+            last_hook = hid
+        html_, g = thread_panel(d, pr, hooks, mags, i)
+        total_gaps += g
+        panels.append(html_)
+        mname = mags[mid]['name'] if mid in mags else mid
+        items.append(f'<a class="it" href="#t{i}"><div class="t">{e(hid)} × M{e(mid)} '
+                     f'{badge("gaps", f"{g} missing") if g else badge("live", "ready")}</div>'
+                     f'<div class="sub">{e(mname)}</div><div class="id">{e(fill(pr.get("subject", "")))}</div></a>')
+    js = JS.replace('__FIRST__', json.dumps('t0'))
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Email Library</title><style>{CSS}</style></head><body class="light"><div class="wrap">
+<header><div><h1>Sales Email Library</h1><p class="lede">Your 10 hook × magnet threads, 3 emails each, exactly as they would send to a fake sample lead. Email 1 from the "Email 1 by pair" tab, emails 2–3 from the magnet rows. Read-only.</p></div>
+<div class="stats"><div><b>{len(pairs)}</b>threads</div><div><b>{len(pairs) * 3}</b>emails</div><div><b>{total_gaps}</b>emails still to write</div></div></header>
+<div class="bar"><input id="q" placeholder="Search hook, magnet, subject"></div>
 <div class="cols"><nav id="list">{"".join(items)}</nav><main id="panes">{"".join(panels)}</main></div></div>
 <script>{js}</script></body></html>'''
 
@@ -220,7 +314,7 @@ JS = '''
     });
   }
   document.getElementById('q').addEventListener('input',apply);
-  [].forEach.call(document.querySelectorAll('.seg button'),function(b){
+  [].forEach.call(document.querySelectorAll('.seg button')||[],function(b){
     b.addEventListener('click',function(){
       [].forEach.call(document.querySelectorAll('.seg button'),function(x){x.classList.remove('on')});
       b.classList.add('on'); filt=b.dataset.f; apply();
@@ -235,9 +329,9 @@ def main(argv):
     out = argv[argv.index('--out') + 1] if '--out' in argv else os.path.join(HERE, 'library.html')
     today = date.fromisoformat(argv[argv.index('--today') + 1]) if '--today' in argv else datetime.now(timezone.utc).date()
     d = build.collect(snap, today)
-    doc = page(d)
+    doc = page(d, load_pairs(snap))
     for bad in ('<script src', 'fetch(', 'eval(', 'new Function'):
-        assert bad not in doc.replace('<script>' + JS.replace('__FIRST__', json.dumps(d['cards'][0]['id'])) + '</script>', ''), bad
+        assert bad not in doc.replace('<script>' + JS.replace('__FIRST__', json.dumps('t0')) + '</script>', ''), bad
     open(out, 'w').write(doc)
     print(f'library {out} · {len(doc):,} bytes · emails {len(d["cards"])} · gaps {d["strict"]["errors"]}')
     return 0
