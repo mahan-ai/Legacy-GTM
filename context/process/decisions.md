@@ -969,3 +969,18 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-10-29T16:45Z, AskUserQuestion, sales-hook-magnet DS10 go-live) "Accept all, go live (Recommended)". Phase 1 (hook x magnet plumbing) is live and recorded; the HOLD banners stay until phase 2 content. Accepted as not proven in prod: H91 x M92/M93 (no listing signal), H92 x M93 (unticked), Luka's own email-1 edit reaching Smartlead (both rounds approved unedited), L2/L1 coverage and campaigns (L4 + L3 ruling), the custom-magnet delivery path and a Microsoft seed. Next (Luka, same day): "decide on the actual hooks and magnets and go live. including writing the copy and reviewing all the copies before they go live".
 - (Luka, 2026-10-30) Sales L2/L1 magnet campaigns (4253755 L2 Manager, 4253758 L1 Agent: DRAFTED, 0 leads, never dispatched) stay off: "okay lets keep it that way". Planner Campaigns rows 71/72 stay Planning. This narrows the 10-29 phase-2 note 'All four levels' to L4 + L3 for sales until Luka says otherwise.
 - (Luka, 2026-10-30, phase-2 sales launch set, from his diagram + answers) Personas L4 and L3 only. Hooks: H90 Direct (fallback: no usable personalization, no podcast/advice story, no hiring or slow-listing signal), H92 Hiring leasing agents (hiring signal), H1 Slow listing (listing signal). Magnets: M92 Direct pitch + video, M93 Direct question + video (his box label 'M92 Direct question' = M93: "1. yes"), magnet 10 'Their listing, live demo' ("i'll create it and provide it via link on reply. i produce asap"), M11 Mystery-shop their leasing team, M19 You vs 20 nearby competitors ("2. yes": 20, not 3). Pairs: H90 x {M92, M93, 10 live demo}; H92 x {M92, M93}; H1 x {M92, M93, 10, M11, M19}. Both signals at one firm: "split between hooks then, we ahve this setup already. decide jimmy gets h92 and john h1" (colleague variety). Planner lane split: "the split on planner is a guide, if data shows otherwise, then we can configure as to what makes most sence". Before go-live: "i need to see copy of all. i want that superset sheet that shows all the emails. i want to see all the prompt that is coming from the sheet for each hook and each magnet. i want to see exactly what the agent is getting for context for each of these hooks and magnets".
+
+## 2026-10-30 · Email 1 is written per hook × magnet pair (Luka)
+
+- **Ruling:** "One email per pair" and "I draft, you edit" (AskUserQuestion, 2026-10-30).
+- **Why:** Luka: "i feel uncomfortable letting ai figure out how to match these and adjust them as is". Gluing the hook Example to the magnet Copy broke on about 4 of the 10 launch pairs:
+  - M92 opens "That's why…", which needs a problem stated before it.
+  - M93 says "this property", which needs a property named.
+  - M10 and M19 need `{{listing_name}}`.
+- **How:**
+  - A new Outreach Copy tab, "Email 1 by pair" (Hook | Magnet | Subject | Email 1 | Notes), with one row per ticked pair.
+  - Code fills only the slots `{{first_name}}`, `{{company}}`, `{{listing_name}}`, `{{listing_age}}` and `{{hiring_role}}`.
+  - A missing slot value holds the person.
+  - The writer agent can only say ok or hold. Any other change to the text is refused.
+  - Hook and magnet rows still drive targeting, emails 2–3 and the reply agent.
+- **State:** Claude wrote the 10 first drafts from Luka's 10-30 blocks (`loops/sales-hook-magnet/tools/pair_emails_draft.py`). Luka edits them in the sheet. The code is wave W7a. The sales HOLD stays on.
