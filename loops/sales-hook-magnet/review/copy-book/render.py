@@ -83,9 +83,10 @@ def collapsible(title: str, body: str, *, open_: bool = False, cls: str = 'promp
             f'<pre class="{cls}"{data}>{e(body)}</pre></div></details>')
 
 
-def issues(problems, fills, extra=()) -> str:
-    items = [f'<li class="{e(p.severity)}"><b>{e(p.severity.upper())}</b> {e(p.code)} · '
-             f'{e(p.column or "")}: {e(p.message)}</li>' for p in problems]
+def issues(problems, fills, extra=(), todo=()) -> str:
+    items = [f'<li class="warning"><b>TO DO</b> {e(t)}</li>' for t in todo]
+    items += [f'<li class="{e(p.severity)}"><b>{e(p.severity.upper())}</b> {e(p.code)} · '
+              f'{e(p.column or "")}: {e(p.message)}</li>' for p in problems]
     items += [f'<li class="fill"><b>PREVIEW</b> {e(f)}</li>' for f in fills]
     items += [f'<li class="error"><b>STOP</b> {e(x)}</li>' for x in extra]
     if not items:
@@ -138,7 +139,7 @@ def checklist(d: dict) -> str:
         tag = f'<span class="chip err">{n_err} blocking</span>' if n_err else '<span class="chip live">exports</span>'
         out.append(f'<div class="box"><div class="head"><h3><a href="#{kind}-{e(row["id"])}">'
                    f'{e(row["id"])} · {e(row["name"])}</a></h3>{tag}{status_chip(status)}</div>'
-                   + issues(row['problems'], flip + row['fills'], stops) + '</div>')
+                   + issues(row['problems'], row['fills'], stops, todo=flip) + '</div>')
     mx = d['strict']['groups'].get('matrix') or []
     if mx:
         out.append('<div class="box"><div class="head"><h3>Hook x magnet tab</h3></div>' + issues(mx, []) + '</div>')
