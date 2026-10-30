@@ -106,6 +106,48 @@ legal entity name never appears in an email (`oc:placeholder_unknown`
 check happens before this; the short-name fill happens in code, never in
 the sheet).
 
+## Email 1 by pair (Luka 2026-10-30)
+
+Email 1 is written **once per hook x magnet pair, by Luka**, on the sheet
+tab `Email 1 by pair`. Code changes nothing but the slots. Why: stitching a
+hook's Example to a magnet's Copy broke on about 4 of 10 launch pairs (M92
+opens "That's why...", M93 says "this property"), and no agent smooths the
+join.
+
+- **Header row:** `Hook | Magnet | Subject | Email 1 | Notes`. Notes is free
+  text, never read. Magnet ids take an optional `M` (`M92` = `92`).
+- **Email 1 is the whole body as sent:** greeting to sign-off. It is not put
+  in the frame.
+- **Slots** (the only `{{x}}` allowed in Subject and Email 1), each filled by
+  code from the person's research facts:
+
+| Slot | Filled with |
+|---|---|
+| `{{first_name}}` | kept as is; filled at send |
+| `{{company}}` | the short firm name (`reply_text.short_company_name`): "Atrium", never "Atrium Management Company" |
+| `{{listing_name}}` | the `listing_name` fact |
+| `{{listing_age}}` | from `listing_days`: whole weeks, rounded down (35 -> "5 weeks", 41 -> "5 weeks"); under 14 days, the day count ("9 days") |
+| `{{hiring_role}}` | the `hiring_title` fact, as the job post words it |
+
+- **No value, no email.** If a slot's fact is missing for a person, nothing is
+  invented: the person is held (`email1:config_copy`, detail
+  `slot_missing:<slot>`) and never sent a blank.
+- **The writer never rewrites it.** It reads the filled email and answers
+  only `ok`, or `hold` with a reason (a fact looks wrong, a slot reads badly).
+  If it returns any email text that differs from the code-filled text by even
+  one character, that person is stopped. The verifier may pass or hold; a
+  "fix" that changes the text stops the person too.
+- **Validator** (`export`): every ticked pair whose hook and magnet are both
+  Live needs a row with a Subject and an Email 1 (`oc:pair_email_missing`).
+  A slot outside the table is `oc:pair_slot_unknown` (error on a Live pair,
+  warning otherwise). The same pair twice is `oc:pair_email_duplicate`. A row
+  for an unknown or unticked pair is the warning `oc:pair_email_unused`.
+- **Version:** the pair emails are in the config version. Any edit to a
+  Subject or Email 1 changes it. Notes never do.
+- **Old exports:** a config exported before the tab existed has no pair
+  emails and loads unchanged. Every pair then keeps the frame path above
+  (Example + Copy, near-verbatim) until the tab is filled and re-exported.
+
 ## Out of scope
 
 This config and everything above apply to the **sales** lane only.
