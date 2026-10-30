@@ -2,6 +2,11 @@
 snapshot and check it holds every launch section, every pair x level card,
 and prompts that come from the REAL builders.
 
+The prompt checks are equality checks: the test runs `email1.prepare` and
+`magnet_context.block` + `MAGNET_EXTRA` + `magnet_link_rule` ITSELF (not
+through build.py's wrappers) and compares the result with the text on the
+page, character for character. A hand-written or trimmed prompt fails.
+
     python3 loops/sales-hook-magnet/review/copy-book/test_copy_book.py
 """
 from __future__ import annotations
@@ -10,10 +15,11 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,20 +28,34 @@ import build  # noqa: E402  (puts the repo root on sys.path)
 import fetch  # noqa: E402
 from tools.ingest import chase  # noqa: E402
 from tools.ingest import magnet_context as mc  # noqa: E402
+from tools.ingest import outreach_copy as oc  # noqa: E402
+from tools.ingest import reply_agent as ra  # noqa: E402
 from tools.research import email1  # noqa: E402
 
 FIXTURE = os.path.join(HERE, 'fixtures', 'snapshot-2026-10-30')
 TODAY = date(2026, 10, 30)
-RUNS = os.path.join(build.REPO, 'tools', 'research', 'runs')
+MOMENT = datetime(2026, 10, 30, 15, 0, tzinfo=timezone.utc)
+WATCH = [os.path.join(build.REPO, 'tools', p, 'runs') for p in ('research', 'ingest')]
 
 
-def _runs_listing():
-    return sorted(os.listdir(RUNS)) if os.path.isdir(RUNS) else []
+def _repo_state():
+    """Run listings the build could write into, plus `git status`."""
+    listing = [sorted(os.listdir(p)) if os.path.isdir(p) else [] for p in WATCH]
+    try:
+        git = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=build.REPO,
+                             capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        git = '(git unavailable)'
+    return listing, git
 
 
-_BEFORE = _runs_listing()
+_BEFORE = _repo_state()
 PAGE, DATA = build.build_page(FIXTURE, TODAY)
-_AFTER = _runs_listing()
+_AFTER = _repo_state()
+
+# The preview config, rebuilt here from the same snapshot.
+_RAW, _ = build.load_snapshot(FIXTURE)
+CFG, _ = build.preview_config(_RAW, {t: build.sheet_rows(_RAW, t) for t in ('hooks', 'magnets', 'assets')})
 
 
 def blocks(kind: str) -> list[str]:
@@ -48,6 +68,54 @@ def card_html(card_id: str) -> str:
     m = re.search(r'<article class="box card" id="' + re.escape(card_id) + r'">(.*?)</article>', PAGE, re.S)
     assert m, card_id
     return m.group(1)
+
+
+_REAL: dict = {}
+
+
+def real_prepare(hid: str, mid: str, level: str) -> tuple[str, dict]:
+    """(prompt, person) straight from `email1.prepare`, run here in a temp
+    dir on the sample inputs with only this pair ticked; the temp run path
+    is shown as tools/research/runs/ (where a real run lives)."""
+    key = (hid, mid, level)
+    if key not in _REAL:
+        with tempfile.TemporaryDirectory() as tmp:
+            yaml_path, facts_path, plan_path = (os.path.join(tmp, n) for n in
+                                                ('outreach-copy.yaml', 'facts.json', 'final-plan.json'))
+            with open(yaml_path, 'w', encoding='utf-8') as f:
+                f.write(oc.dumps(build.with_ticks(CFG, [(hid, mid)])))
+            with open(facts_path, 'w', encoding='utf-8') as f:
+                json.dump(build.facts_doc(TODAY), f)
+            with open(plan_path, 'w', encoding='utf-8') as f:
+                json.dump(build.plan_doc(level, facts_path), f)
+            runs = os.path.join(tmp, 'runs')
+            res = email1.prepare(plan_path, batch='copy-book', config_path=yaml_path, today=TODAY.isoformat(),
+                                 label=f'copy-book-{hid}x{mid}-{level}'.lower(), root=runs,
+                                 attio=build._StubAttio())
+            assert res['prompts'], res.get('error')
+            with open(res['prompts'][0], encoding='utf-8') as f:
+                prompt = f.read().replace(runs + os.sep, 'tools/research/runs/')
+            person = res['run'].load()['people'][build.SAMPLE[level]['record_id']]
+        _REAL[key] = (prompt, person)
+    return _REAL[key]
+
+
+def real_reply(hid: str, mid: str, level: str, rec: dict | None = None) -> str:
+    """The magnet section the way `reply_agent._magnet_reply` joins it:
+    `mc.block`, `mc.MAGNET_EXTRA`, `magnet_link_rule` (no writer note).
+    With `rec` (a registered yes): the block alone."""
+    hook, magnet = CFG.hook(hid), CFG.magnet(mid)
+    due, by = ra.LeadMagnets._magnet_dates_for(None, MOMENT)
+    ref = {'hook_id': hid, 'magnet_id': mid, 'config_version': CFG.version, 'source': 'enrollment'}
+    blk = str(mc.block(ref, magnet, hook, level=level, deliver_by=(rec or {}).get('deliver_by') or by,
+                       status_line=ra.magnet_status_line(rec), assets=CFG.assets, today=TODAY.isoformat()))
+    if rec is not None:
+        return blk
+    return '\n\n'.join(p for p in (blk, mc.MAGNET_EXTRA, ra.magnet_link_rule(ra.magnet_reply_links(magnet))) if p)
+
+
+def card_of(card_id: str) -> dict:
+    return next(c for c in DATA['cards'] if c['id'] == card_id)
 
 
 class Sections(unittest.TestCase):
@@ -82,60 +150,101 @@ class Sections(unittest.TestCase):
         self.assertTrue(example)
         self.assertIn(html.escape(example, quote=True), PAGE)
 
+    def test_config_versions_explained(self):
+        self.assertEqual(CFG.version, DATA['version'])
+        self.assertIn('config version of its own', PAGE)
+
 
 class RealBuilders(unittest.TestCase):
-    def test_writer_prompts_come_from_email1(self):
+    def test_writer_prompts_equal_email1_prepare(self):
         prompts = blocks('writer-prompt')
         self.assertEqual(len(prompts), 20)
-        cards = [(c['hook'], c['magnet'], c['level']) for c in DATA['cards']]
-        for (hid, mid, level), p in zip(cards, prompts):
-            self.assertTrue(p.strip())
-            self.assertIn(email1.SKILLS_LINE, p)            # the real prompt's first line
-            self.assertIn(email1.WRITER_TASK, p)            # the real template, whole
-            self.assertIn('# Sales email 1 · writer · prompt 1 of 1 · run ', p)
-            self.assertIn(f'- hook {hid} · ', p)
-            self.assertIn(f'- magnet {mid} · ', p)
-            self.assertIn(f'### {build.SAMPLE[level]["record_id"]}', p)
-            self.assertIn('> Hi {{first_name}},', p)
-            self.assertIn('Write the JSON to: tools/research/runs/', p)
+        for c, shown in zip(DATA['cards'], prompts):
+            want, person = real_prepare(c['hook'], c['magnet'], c['level'])
+            self.assertEqual(shown, want, c['id'])
+            # the per-person context is email1's own person_block, whole
+            self.assertIn(email1.person_block(person), shown)
+            self.assertTrue(shown.startswith(email1.SKILLS_LINE + '\n'))
+            self.assertIn(email1.WRITER_TASK, shown)
+            self.assertIn(email1.quote(person['hook_example']), shown)
+            self.assertIn(email1.quote(person['magnet_copy']), shown)
 
-    def test_reply_sections_come_from_magnet_context(self):
+    def test_signal_facts_reach_the_writer(self):
+        for c, shown in zip(DATA['cards'], blocks('writer-prompt')):
+            if c['hook'] == 'H1':
+                self.assertIn('- signal facts:\n', shown)
+                self.assertIn(build.LISTING['name'], shown)
+            elif c['hook'] == 'H92':
+                self.assertIn('- signal facts:\n', shown)
+                self.assertIn(build.HIRING['title'], shown)
+            else:  # H90 needs no fact; magnet 10 still gets the listing it names
+                self.assertIn('(signal: none)\n', shown)
+                if c['magnet'] == '10':
+                    self.assertIn(build.LISTING['name'], shown)
+
+    def test_hook_and_magnet_writer_extracts(self):
+        for kind, items in (('hook-writer', DATA['hooks']), ('magnet-writer', DATA['magnets'])):
+            got = blocks(kind)
+            self.assertEqual(len(got), len(items))
+            for item, text in zip(items, got):
+                c = card_of(item['from_card'])
+                prompt, p = real_prepare(c['hook'], c['magnet'], c['level'])
+                lines = set(prompt.split('\n'))
+                for line in text.split('\n'):
+                    if line != '(email subject, from the hook)':
+                        self.assertIn(line, lines, f'{kind} {item["id"]}: not a line of the real prompt')
+                if kind == 'hook-writer':
+                    h = p['hook']
+                    self.assertTrue(text.startswith(f"- hook {item['id']} · {h['name']} (signal: {h['signal']})"))
+                    self.assertIn(f"  - how to write it: {h['how_to_write']}", text)
+                    self.assertIn(email1.quote(p['hook_example']), text)
+                    self.assertIn(f"> Subject: {p['subject_1']}", text)
+                else:
+                    m = p['magnet']
+                    self.assertTrue(text.startswith(
+                        f"- magnet {item['id']} · {m['name']} · what they get: {m['what_they_get']}"))
+                    self.assertIn(email1.quote(p['magnet_copy']), text)
+
+    def test_reply_sections_equal_magnet_context(self):
         sections = blocks('reply-section')
         self.assertEqual(len(sections), 20)
-        for c, s in zip(DATA['cards'], sections):
-            self.assertTrue(s.startswith('LEAD MAGNET CAMPAIGN (Outreach Copy, config '))
-            self.assertIn(f"Hook {c['hook']} · ", s)
-            self.assertIn(f"Lead magnet {c['magnet']} · ", s)
-            self.assertIn(f"Their level: {c['level']}.", s)
-            self.assertIn(mc.MAGNET_EXTRA, s)
-            link = bool(build.ra.magnet_reply_links(SimpleNamespace(
-                reply_context=next(m for m in DATA['magnets'] if m['id'] == c['magnet'])['cells']['reply context'])))
-            self.assertEqual('LINK MAGNET (Luka 2026-10-28)' in s, link)
+        for c, shown in zip(DATA['cards'], sections):
+            self.assertEqual(shown, real_reply(c['hook'], c['magnet'], c['level']), c['id'])
+            self.assertIn(mc.MAGNET_EXTRA, shown)
+            link = bool(ra.magnet_reply_links(CFG.magnet(c['magnet'])))
+            self.assertEqual('LINK MAGNET (Luka 2026-10-28)' in shown, link)
 
-    def test_hook_and_magnet_agent_text(self):
-        for kind, ids, start in (('hook-writer', build.LAUNCH_HOOKS, '- hook '),
-                                 ('magnet-writer', build.LAUNCH_MAGNETS, '- magnet ')):
-            got = blocks(kind)
-            self.assertEqual(len(got), len(ids))
-            for i, text in zip(ids, got):
-                self.assertTrue(text.startswith(f'{start}{i} · '), text[:80])
-        for hid, text in zip(build.LAUNCH_HOOKS, blocks('hook-reply')):
-            self.assertTrue(text.startswith(f'Hook {hid} · '))
-            self.assertIn(': why we wrote to them. Reply notes: ', text)
-        self.assertEqual(len(blocks('magnet-reply')), 5)
+    def test_hook_and_magnet_reply_text(self):
+        for h, shown in zip(DATA['hooks'], blocks('hook-reply')):
+            c = card_of(h['from_card'])
+            line = next(ln for ln in real_reply(c['hook'], c['magnet'], c['level']).split('\n')
+                        if ln.startswith(f"Hook {h['id']} "))
+            self.assertEqual(shown, line)
+            self.assertIn(': why we wrote to them. Reply notes: ', shown)
+        got = blocks('magnet-reply')
+        self.assertEqual(len(got), 5)
+        for m, shown in zip(DATA['magnets'], got):
+            c = card_of(m['from_card'])
+            self.assertEqual(shown, real_reply(c['hook'], m['id'], c['level']))
 
     def test_no_link_magnets_show_the_delivery_path(self):
-        no_link = [m['id'] for m in DATA['magnets'] if not m['links']]
+        no_link = [m for m in DATA['magnets'] if not m['links']]
         self.assertTrue(no_link)
         deliveries = blocks('delivery')
         self.assertEqual(len(deliveries), len(no_link))
-        for d in deliveries:
-            self.assertIn('MAGNET DELIVERY (the day-3 draft', d)
-            self.assertIn(chase.MAGNET_SLOT, d)
+        due, by = ra.LeadMagnets._magnet_dates_for(None, MOMENT)
+        for m, shown in zip(no_link, deliveries):
+            c = card_of(m['from_card'])
+            rec = {'id': m['id'], 'name': CFG.magnet(m['id']).name, 'status': 'needed',
+                   'yes_at': MOMENT.isoformat(), 'draft_due': due, 'deliver_by': by}
+            want = '\n\n'.join(p for p in (real_reply(c['hook'], m['id'], 'L4', rec),
+                                           ra.magnet_delivery_brief(rec, None)) if p)
+            self.assertEqual(shown, want)
+            self.assertIn(chase.MAGNET_SLOT, shown)
         self.assertEqual(blocks('delivery-instructions'), [chase.MAGNET_DELIVERY_INSTRUCTIONS] * len(no_link))
 
     def test_emails_filled_by_send_vars(self):
-        c = next(c for c in DATA['cards'] if c['id'] == 'card-H1x92-L4')
+        c = card_of('card-H1x92-L4')
         day0, day3, day8 = c['sequence']['mails']
         self.assertEqual((day0['day'], day3['day'], day8['day']), (0, 3, 8))
         self.assertTrue(day0['body'].startswith('Hi Jordan,\n\n'))
@@ -150,7 +259,9 @@ class RealBuilders(unittest.TestCase):
         sr = DATA['sample_reply']
         self.assertIn('# Context pack', sr['system'])
         self.assertIn(build.SAMPLE_REPLY, sr['user'])
-        self.assertIn(mc.MAGNET_EXTRA, sr['user'])
+        self.assertIn(real_reply(*build.SAMPLE_REPLY_PAIR), sr['user'])
+        self.assertEqual(blocks('reply-user'), [sr['user']])
+        self.assertEqual(blocks('reply-system'), [sr['system']])
 
 
 class Safety(unittest.TestCase):
@@ -160,6 +271,15 @@ class Safety(unittest.TestCase):
         links = re.findall(r'<link [^>]*href="([^"]+)"', PAGE)
         self.assertEqual(len(links), 1)
         self.assertTrue(links[0].startswith('https://fonts.googleapis.com/'))
+
+    def test_text_naming_fetch_is_shown_not_refused(self):
+        import render
+        doc = render.page({**DATA, 'reading': [{'path': 'x.md', 'text': 'call fetch(url) or eval(x); new Function'}]},
+                          launch_pairs=build.LAUNCH_PAIRS, hook_spec=build.HOOK_FIELDS,
+                          magnet_spec=build.MAGNET_FIELDS, launch_levels=build.LAUNCH_LEVELS)
+        for bad in ('fetch(', 'eval(', 'new Function'):
+            self.assertNotIn(bad, doc)
+        self.assertIn('call fetch(url) or eval(x); new Function', html.unescape(doc))
 
     def test_build_writes_nothing_in_the_repo(self):
         self.assertEqual(_BEFORE, _AFTER)

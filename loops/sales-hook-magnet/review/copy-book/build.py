@@ -26,6 +26,11 @@ Everything is produced by the REAL code, never re-written here:
 
 Offline and read-only: never exports, never touches S3, Attio, Smartlead,
 Slack or the sheet, never writes outside a temp dir and --out.
+
+Coupling note: the sheet-row helpers below use outreach_copy's private
+_find_header_row, _norm_header, _normalize_magnet_id and _version_canon, so
+the copy book reads rows exactly the way the export does. A rename there
+breaks this build; test_copy_book.py catches it offline.
 """
 from __future__ import annotations
 
@@ -601,7 +606,7 @@ def main(argv: list[str]) -> int:
         f.write(html)
     cards = data['cards']
     stops = [c['id'] for c in cards if c['stop']]
-    print(f"copy book {out} · {len(html):,} bytes · config {data['version']} · hooks {len(data['hooks'])} · "
+    print(f"copy book {out} · {len(html.encode('utf-8')):,} bytes · config {data['version']} · hooks {len(data['hooks'])} · "
           f"magnets {len(data['magnets'])} · email cards {len(cards)} · writer prompts "
           f"{sum(1 for c in cards if c['prompt'])} · reply sections {sum(1 for c in cards if c['reply'])} · "
           f"stops {len(stops)}{' ' + ', '.join(stops) if stops else ''} · blocking errors {data['strict']['errors']}")

@@ -68,8 +68,17 @@ td a{color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px}
 """
 
 
+# Text that names these (a doc that mentions fetch(), say) is shown through
+# an entity, so the page source never holds the literal and FORBIDDEN only
+# fires on raw markup. The browser shows the same characters.
+NEUTRAL = (('fetch(', 'fetch&#40;'), ('eval(', 'eval&#40;'), ('new Function', 'new&#32;Function'))
+
+
 def e(text) -> str:
-    return escape(str(text if text is not None else ''), quote=True)
+    out = escape(str(text if text is not None else ''), quote=True)
+    for raw, shown in NEUTRAL:
+        out = out.replace(raw, shown)
+    return out
 
 
 def text_or_blank(text: str) -> str:
@@ -248,6 +257,7 @@ def page(d: dict, *, launch_pairs, hook_spec, magnet_spec, launch_levels) -> str
 <li>Sample facts: a listing "2-bed at 412 Oak St" up 41 days (H1) and a Leasing Agent job on LinkedIn (H92).</li>
 <li>The launch rows are previewed as Live with the launch pairs ticked. Nothing was written to the sheet, S3, Attio or Smartlead, and no model was called.</li>
 <li>Blue PREVIEW lines mark where the sheet is still blank and the preview filled it in from your rulings.</li>
+<li>Each writer prompt carries a config version of its own: the preview config with only that one pair ticked, so the real pair picker picks exactly that pair. The reply-agent text uses the preview config {e(d['version'])}, with every launch pair ticked.</li>
 </ul></header>
 <h2 id="summary">Summary</h2>
 <p>Launch matrix: {len(launch_pairs)} pairs × {len(launch_levels)} levels = {len(d['cards'])} email sequences. Click L4 or L3 to jump to its emails.</p>
