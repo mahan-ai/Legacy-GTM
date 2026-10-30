@@ -368,3 +368,202 @@ def run_prepare(cfg, hid: str, mid: str, level: str, today: date, tmp: str) -> d
         skipped = state.get('skipped') or []
         stop = '; '.join(f"{s['reason']}: {s['detail']}" for s in skipped) or res.get('error') or 'no prompt'
     return {'prompt': prompt, 'person': person, 'stop': stop}
+
+
+# ------------------------------------------------------------ the three emails
+
+def _person_record(level: str) -> dict:
+    s = SAMPLE[level]
+    return {'values': {'name': [{'first_name': s['first'], 'last_name': s['last'], 'full_name': s['name']}]}}
+
+
+def sequence(person: dict, level: str) -> dict:
+    """Emails 1-3 for the sample person. Email 1 = the sheet's frame BEFORE
+    the writer edits it (`email1.assemble` with the hook's Example and the
+    magnet's Copy, as prepare filled them); emails 2-3 = the magnet's
+    templates; all filled by `sales_send.build_send_vars` from
+    `review.fill_values`, the way review render fills them."""
+    company = {'values': {'name': [{'value': COMPANY_FULL}]}}
+    values = review.fill_values(_person_record(level), company, person.get('values'))
+    body = email1.assemble(person, person['hook_example'], person['magnet_copy'])
+    sv, unfilled = sales_send.build_send_vars(
+        campaign_name=person['campaign_name'], hook_id=person['hook_id'], magnet_id=person['magnet_id'],
+        config_version=person['config_version'], batch='copy-book', subject_1=person['subject_1'],
+        email_1=body, email_2_template=person['email_2_template'],
+        email_3_template=person['email_3_template'], values=values)
+    subject = sv['subject_1']
+    mails = [{'day': 0, 'step': 'Email 1', 'subject': subject, 'body': sv['email_1'], 'problems': []},
+             {'day': 3, 'step': 'Email 2', 'subject': f'Re: {subject}', 'body': sv['email_2'],
+              'problems': sales_send.followup_problems(sv['email_2'])},
+             {'day': 8, 'step': 'Email 3', 'subject': f'Re: {subject}', 'body': sv['email_3'],
+              'problems': sales_send.followup_problems(sv['email_3'])}]
+    return {'mails': mails, 'unfilled': unfilled, 'campaign': person['campaign_name']}
+
+
+# ---------------------------------------------------------------- reply agent
+
+def _moment(today: date) -> datetime:
+    return datetime(today.year, today.month, today.day, 15, 0, tzinfo=timezone.utc)
+
+
+def reply_section(cfg, hid: str, mid: str, level: str, today: date, rec: dict | None = None) -> str:
+    """The magnet section `reply_agent._magnet_reply` adds to a magnet
+    thread's prompt: `magnet_context.block`, `MAGNET_EXTRA` and, for a link
+    magnet, `magnet_link_rule` (joined the way `_magnet_reply` joins them;
+    no writer note, no pointer extra). `rec` None = their first reply."""
+    hook, magnet = cfg.hook(hid), cfg.magnet(mid)
+    due, by = ra.LeadMagnets._magnet_dates_for(None, _moment(today))
+    ref = {'hook_id': hid, 'magnet_id': mid, 'config_version': cfg.version, 'source': 'enrollment'}
+    block = mc.block(ref, magnet, hook, level=level, deliver_by=(rec or {}).get('deliver_by') or by,
+                     status_line=ra.magnet_status_line(rec), assets=cfg.assets, today=today.isoformat())
+    if rec is not None:
+        return block
+    links = ra.magnet_reply_links(magnet)
+    return '\n\n'.join(p for p in (block, mc.MAGNET_EXTRA, ra.magnet_link_rule(links)) if p)
+
+
+def delivery_prompt(cfg, hid: str, mid: str, level: str, today: date) -> dict:
+    """A magnet with no link in its Reply context: after the yes, the chase
+    drafts the day-3 delivery email (`_magnet_delivery_turn`): the magnet
+    block of a registered yes plus `magnet_delivery_brief`, under
+    `chase.MAGNET_DELIVERY_INSTRUCTIONS`."""
+    magnet = cfg.magnet(mid)
+    due, by = ra.LeadMagnets._magnet_dates_for(None, _moment(today))
+    rec = {'id': mid, 'name': magnet.name, 'status': 'needed', 'yes_at': _moment(today).isoformat(),
+           'draft_due': due, 'deliver_by': by}
+    extra = '\n\n'.join(p for p in (reply_section(cfg, hid, mid, level, today, rec),
+                                     ra.magnet_delivery_brief(rec, None)) if p)
+    return {'extra': extra, 'instructions': chase.MAGNET_DELIVERY_INSTRUCTIONS, 'draft_due': due,
+            'deliver_by': by, 'slot': chase.MAGNET_SLOT}
+
+
+def full_reply_prompt(cfg, card: dict, today: date) -> dict:
+    """The whole reply-agent prompt for one sample reply on one card
+    (`reply_agent.build_messages` with the arguments `_magnet_reply` passes)."""
+    hid, mid, level = card['hook'], card['magnet'], card['level']
+    s = SAMPLE[level]
+    directory = ra.context_dir()
+    assets = ra.LeadMagnets._magnet_assets(SimpleNamespace(config=SimpleNamespace(
+        assets=ra.load_assets(directory))))
+    lead = {'source': 'sample', 'person': {'name': s['name'], 'job_title': s['job_title'],
+                                           'email_addresses': s['email']},
+            'company': {'name': COMPANY_FULL, 'domains': DOMAIN}}
+    first = card['sequence']['mails'][0]
+    thread = [{'who': 'us', 'time': f'{today.isoformat()} 14:00 UTC', 'subject': first['subject'],
+               'text': first['body']}]
+    messages = ra.build_messages(
+        pack=ra.load_pack(directory, 'sales'), assets=assets, lane='sales',
+        asset=ra.lane_asset('sales', assets), campaign_name=CAMPAIGNS[level][1], lead=lead,
+        thread=thread, reply_text=SAMPLE_REPLY, reply_class=None, now=_moment(today),
+        availability=ra.MAGNET_AVAILABILITY, tour_video='', instructions=ra.MAGNET_INSTRUCTIONS,
+        extra=reply_section(cfg, hid, mid, level, today), companies=ra.turn_companies(None, None, lead))
+    return {'pair': f'{hid}x{mid}', 'level': level, 'reply': SAMPLE_REPLY,
+            'system': messages[0]['content'], 'user': messages[1]['content']}
+
+
+# ------------------------------------------------------------------ extracts
+
+def between(text: str, start: str, ends: tuple) -> str:
+    """The lines of `text` from the first line starting with `start` up to
+    (not including) the first later line starting with any of `ends`."""
+    lines, out, on = text.split('\n'), [], False
+    for line in lines:
+        if not on and line.startswith(start):
+            on = True
+        elif on and any(line.startswith(e) for e in ends):
+            break
+        if on:
+            out.append(line)
+    return '\n'.join(out).rstrip()
+
+
+def hook_writer_text(prompt: str, hid: str) -> str:
+    """The hook's own lines of a real writer prompt's person block."""
+    head = between(prompt, f'- hook {hid} ', ('- signal facts',))
+    example = between(prompt, "- the hook's Example", ("- the magnet's Copy",))
+    subject = between(prompt, '> Subject:', ('>',))
+    return '\n'.join(p for p in (head, example, '(email subject, from the hook)', subject) if p)
+
+
+def magnet_writer_text(prompt: str, mid: str) -> str:
+    """The magnet's own lines of a real writer prompt's person block."""
+    head = between(prompt, f'- magnet {mid} ', ("- the hook's Example",))
+    copy_ = between(prompt, "- the magnet's Copy", ('- the email as it arrives',))
+    return '\n'.join(p for p in (head, copy_) if p)
+
+
+def line_of(block: str, start: str) -> str:
+    return next((ln for ln in block.split('\n') if ln.startswith(start)), '')
+
+
+# ------------------------------------------------------------------- collect
+
+def collect(snapshot: str, today: date) -> dict:
+    """Everything the page shows, as plain data."""
+    raw, meta = load_snapshot(snapshot)
+    rows = {t: sheet_rows(raw, t) for t in ('hooks', 'magnets', 'assets')}
+    strict = launch_problems(raw, rows)
+    cfg, fills = preview_config(raw, rows)
+    ticked = sheet_ticks(raw)
+    tmp = tempfile.mkdtemp(prefix='copy-book-')
+    cards = []
+    try:
+        for hid, mid in LAUNCH_PAIRS:
+            for level in LAUNCH_LEVELS:
+                got = run_prepare(cfg, hid, mid, level, today, tmp)
+                card = {'hook': hid, 'magnet': mid, 'level': level, 'key': f'{hid}x{mid}',
+                        'id': f'card-{hid}x{mid}-{level}', 'sample': SAMPLE[level],
+                        'stop': got['stop'], 'prompt': got['prompt'],
+                        'reply': reply_section(cfg, hid, mid, level, today)}
+                card['sequence'] = sequence(got['person'], level) if got['person'] else None
+                cards.append(card)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    def first_card(pred):
+        return next((c for c in cards if pred(c) and c['prompt']), None)
+
+    hooks = []
+    for hid in LAUNCH_HOOKS:
+        h = cfg.hook(hid)
+        c = first_card(lambda c: c['hook'] == hid)
+        block = c['reply'] if c else ''
+        hooks.append({'id': hid, 'name': h.name, 'row': rows['hooks'][hid]['row'],
+                      'cells': rows['hooks'][hid]['cells'], 'ruling': RULINGS.get(hid, ''),
+                      'problems': strict['groups'][hid], 'fills': fills[hid],
+                      'writer': hook_writer_text(c['prompt'], hid) if c else '',
+                      'reply': line_of(block, f'Hook {hid} '), 'reply_pair': f"{c['key']} {c['level']}" if c else '',
+                      'from_card': c['id'] if c else ''})
+    magnets = []
+    for mid in LAUNCH_MAGNETS:
+        m = cfg.magnet(mid)
+        c = first_card(lambda c: c['magnet'] == mid)
+        links = ra.magnet_reply_links(m)
+        magnets.append({
+            'id': mid, 'name': m.name, 'row': rows['magnets'][mid]['row'],
+            'cells': rows['magnets'][mid]['cells'], 'ruling': RULINGS.get(mid, ''),
+            'problems': strict['groups'][mid], 'fills': fills[mid],
+            'writer': magnet_writer_text(c['prompt'], mid) if c else '',
+            'reply': c['reply'] if c else '', 'reply_pair': f"{c['key']} {c['level']}" if c else '',
+            'links': links, 'link_rule': ra.magnet_link_rule(links),
+            'delivery': None if links or not c else delivery_prompt(cfg, c['hook'], mid, 'L4', today),
+            'assets': [cfg.assets[a] for a in m.assets if a in cfg.assets], 'from_card': c['id'] if c else ''})
+    sample_card = next((c for c in cards if (c['hook'], c['magnet'], c['level']) == SAMPLE_REPLY_PAIR
+                        and c['sequence']), None) or next((c for c in cards if c['sequence']), None)
+    reading = []
+    for path in ('.claude/skills/human-copy/SKILL.md', oc.CONTRACT_DOC):
+        try:
+            with open(os.path.join(REPO, path), encoding='utf-8') as f:
+                reading.append({'path': path, 'text': f.read()})
+        except OSError:
+            reading.append({'path': path, 'text': '(not found in this checkout)'})
+    return {
+        'meta': meta, 'today': today.isoformat(), 'version': cfg.version,
+        'built_at': datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
+        'hooks': hooks, 'magnets': magnets, 'cards': cards, 'ticked': ticked,
+        'statuses': {**{h: rows['hooks'][h]['cells'].get('status', '') for h in LAUNCH_HOOKS},
+                     **{m: rows['magnets'][m]['cells'].get('status', '') for m in LAUNCH_MAGNETS}},
+        'strict': strict, 'reading': reading,
+        'sample_reply': full_reply_prompt(cfg, sample_card, today) if sample_card else None,
+        'skills_line': email1.SKILLS_LINE, 'writer_task': email1.WRITER_TASK,
+    }
