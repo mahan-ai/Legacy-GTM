@@ -46,6 +46,18 @@ Facts come only from the final plan's `facts_paths` (F8.8). The batch label
 is `--batch`, kept as the state's top-level `batch`; the prompt chunk number
 is `prompt_n` everywhere (F11.10).
 
+Pair emails (Luka's ruling 2026-10-30): when the config has an 'Email 1 by
+pair' row for the person's (hook, magnet), email 1 IS that text. Code fills
+its slots (PAIR_SLOTS: {{company}} the short name, {{listing_name}},
+{{listing_age}} = `listing_age(listing_days)`, {{hiring_role}} = the
+hiring_title fact; {{first_name}} kept for review render) and nothing else
+changes it. A slot with no value for this person stops them at prepare
+(`email1:config_copy`, detail `slot_missing:<slot>`): never sent with a
+blank. The writer only answers ok or hold for such a person; at ingest a
+returned text that differs from the code-filled one by a single character
+stops them (`email1:change_unlisted`). Pairs with no row keep the frame path
+below, unchanged.
+
 Fill split (F13.11): prepare fills `{{company}}` (the SHORT firm name,
 reply_text.short_company_name) and `{{listing_name}}` in the subject and the
 magnet Copy, and keeps every `{{first_name}}` for review render (RV-1).
@@ -85,6 +97,9 @@ E2E_PREFIX = 'e2e-'
 KEEP_FIRST = '{{first_name}}'
 # The only reasons a word may change from the sheet (Luka 2026-10-28).
 CHANGE_REASONS = ('facts', 'grammar', 'logic')
+# A pair email is the whole body, so its frame is the one slot (assemble()
+# then returns the code-filled text as is; the verifier reads it unchanged).
+PAIR_FRAME = '{{hook}}'
 
 SKILLS_LINE = (
     'Read .claude/skills/human-copy/SKILL.md and ' + oc.CONTRACT_DOC + ' (repo root) in full '
@@ -180,6 +195,51 @@ def signal_rows(hook, magnet, lrows: dict, hrows: dict) -> dict:
     return rows
 
 
+def listing_age(raw) -> str:
+    """{{listing_age}} from the listing_days fact: whole weeks, rounded down
+    (35 -> '5 weeks', 41 -> '5 weeks'; never overstates how long), and the
+    day count under 14 days ('9 days', '1 day'). '' when there is no usable
+    day count: the slot then has no value and the person is held."""
+    try:
+        days = int(str(raw).strip())
+    except (TypeError, ValueError):
+        return ''
+    if days < 1:
+        return ''
+    if days < 14:
+        return f"{days} day{'' if days == 1 else 's'}"
+    return f'{days // 7} weeks'
+
+
+def pair_slot_values(p: dict, values: dict, listing_name: str) -> dict:
+    """Every pair-email slot's value for this person ('' = no value: the
+    person is held, never sent with a blank). Facts only from `values`
+    (facts_for_files over the final plan's facts_paths); nothing invented."""
+    return {
+        'first_name': KEEP_FIRST if _text(p.get('first_name')) else '',
+        'company': _text(p.get('company_short')),
+        'listing_name': listing_name,
+        'listing_age': (listing_age(values.get('listing_days'))
+                        if values.get('listing_category') == 'with_days' else ''),
+        'hiring_role': _text(values.get('hiring_title')) if values.get('hiring_category') == 'hiring' else '',
+    }
+
+
+def pair_slots_needed(pe: dict) -> list[str]:
+    return list(dict.fromkeys(oc.placeholders(pe['subject']) + oc.placeholders(pe['body'])))
+
+
+def pair_rows_shown(needed: list, hook, magnet, lrows: dict, hrows: dict) -> dict:
+    """The facts the writer sees for a pair email: the hook signal's set,
+    plus every set a slot of the email is filled from."""
+    rows = signal_rows(hook, magnet, lrows, hrows)
+    if {'listing_name', 'listing_age'} & set(needed):
+        rows.update(lrows)
+    if 'hiring_role' in needed:
+        rows.update({k: v for k, v in hrows.items() if k != 'hiring_posted'})
+    return rows
+
+
 # ----------------------------------------------------------------- prompt
 
 WRITER_TASK = """Each person below gets one first sales email built from Luka's own words in the sheet: the hook's Example goes where {{hook}} is and the magnet's Copy goes where {{magnet}} is. Luka's rule: "I don't want it to change much about the example unless there is a grammatical or logical reason to change it." So start from that text and keep it.
@@ -200,6 +260,14 @@ Hold instead of writing when this person must get no email: set "hold" to the re
 _SCHEMA = ('{"prompt_n": __N__, "people": [{"record_id": "", "hook_text": "", "magnet_text": "", '
            '"changes": [{"from": "", "to": "", "reason": "facts", "why": ""}], '
            '"facts_used": ["listing_name"], "hold": ""}]}')
+
+
+PAIR_TASK = """Some people below are marked FINAL. Luka wrote their email 1 himself, once for their hook x magnet pair, and code filled its slots ({{company}}, {{listing_name}}, {{listing_age}}, {{hiring_role}}) from this person's facts. You change NOTHING in a FINAL email: not a word, not a comma, not a line break. Read it as the person it goes to, then answer only:
+- "verdict": "ok" when it is true for this person and every filled slot reads right;
+- "verdict": "hold" with "hold" set to the reason, when a fact looks wrong for this person (they left the firm; the listing is gone, not theirs, or commercial; the role is not residential leasing; the firm is outside the ICP) or a filled slot reads badly in its sentence (e.g. a job title that does not fit).
+Return no email text for a FINAL person. A FINAL entry that carries any email text differing from the email shown by even one character stops that person's email."""
+
+_PAIR_SCHEMA = '{"record_id": "", "verdict": "ok", "hold": ""}'
 
 
 def clean(text) -> str:
@@ -255,7 +323,33 @@ def sheet_lines(p: dict) -> list[str]:
             quote(p['magnet_copy']), '']
 
 
+def pair_block(p: dict) -> str:
+    """A FINAL person: Luka's pair email as written, the slot values, and
+    the email as it arrives. The writer answers ok or hold only."""
+    hook, magnet, tpl = p['hook'], p['magnet'], p['pair_template']
+    lines = [
+        f"### {p['record_id']}",
+        '- FINAL: Luka wrote this email for the pair; answer "ok" or "hold" only, change nothing',
+        f"- recipient: {p['name'] or '(unknown)'} · {p['job_title'] or '(title unknown)'} · "
+        f"level {p['level']} · persona {p['persona'] or '?'}",
+        firm_line(p),
+        f"- hook {p['hook_id']} · {hook['name']} (signal: {hook['signal']})",
+        "- facts:" if p['facts'] else "- facts: none (this email needs no research fact)",
+    ]
+    lines += [fact_line(n, p['facts'][n]) for n in sorted(p['facts'])]
+    lines += [f"- magnet {p['magnet_id']} · {magnet['name']} · what they get: {magnet['what_they_get']}",
+              "- Luka's email 1 for this pair, exactly as he wrote it (slots in {{ }}):", '',
+              quote(f"Subject: {tpl['subject']}\n\n{tpl['body']}"), '',
+              '- slots code filled for this person: '
+              + ('; '.join(f'{{{{{k}}}}} = "{v}"' for k, v in p['slots'].items()) or 'none'), '',
+              '- the email as it arrives (FINAL; {{first_name}} is filled at send):', '',
+              quote(arriving(p)), '']
+    return '\n'.join(lines)
+
+
 def person_block(p: dict) -> str:
+    if p.get('pair_email'):
+        return pair_block(p)
     hook, magnet = p['hook'], p['magnet']
     lines = [
         f"### {p['record_id']}",
@@ -284,6 +378,11 @@ def build_prompt(run: RunDir, n: int, total: int, chunk: list[dict], version: st
         '',
         WRITER_TASK,
         '',
+    ]
+    finals = [p['record_id'] for p in chunk if p.get('pair_email')]
+    if finals:  # a chunk with no pair email is the frame prompt, byte for byte
+        parts += [PAIR_TASK, '']
+    parts += [
         '## The people',
         '',
     ]
@@ -297,6 +396,11 @@ def build_prompt(run: RunDir, n: int, total: int, chunk: list[dict], version: st
         _SCHEMA.replace('__N__', str(n)),
         '```',
         '',
+    ]
+    if finals:
+        parts += [f"For each FINAL person ({', '.join(finals)}) the entry is only:", '```json', _PAIR_SCHEMA,
+                  '```', '']
+    parts += [
         f'Write the JSON to: {run.response_path(STAGE, n)}',
         'Write that JSON file and nothing else.',
         '',
@@ -485,19 +589,41 @@ def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path
                              names=HIRING_FACT_NAMES, category='hiring_category')
             listing_name = _text(values.get('listing_name')) if values.get('listing_category') in (
                 'with_days', 'no_days') else ''
-            try:
-                fv = fill_values(p['company_short'], listing_name)
-                subject_1 = oc.fill(hook.subject, fv).strip()
-                magnet_copy = clean(oc.fill(magnet.copy, fv))
-                if not subject_1 or not magnet_copy:
-                    raise oc.ConfigError('config:missing_value', 'empty subject or magnet Copy')
-                if not clean(hook.example):
-                    raise oc.ConfigError('config:missing_value', f'hook {h} has no Example to start from')
-            except oc.ConfigError as e:
-                skip(rid, 'email1:config_copy', f'{h}x{m}: {e.code} {e.detail}')
-                continue
-            hook_example = example_text(hook.example, fv)
-            shown = signal_rows(hook, magnet, lrows, hrows)
+            pe = cfg.pair_email(h, m)
+            if pe is not None:
+                # Luka's email for this pair: code fills the slots, nothing
+                # else changes it; a slot with no value holds the person.
+                slots = pair_slot_values(p, values, listing_name)
+                needed = pair_slots_needed(pe)
+                follow = oc.placeholders(f'{magnet.email_2}\n{magnet.email_3}')
+                missing = [x for x in needed if not slots.get(x)]
+                if 'listing_name' in follow and not listing_name and 'listing_name' not in missing:
+                    missing.append('listing_name')   # email 2/3 (the magnet's) name the listing too
+                if missing:
+                    skip(rid, 'email1:config_copy',
+                         f"slot_missing:{missing[0]}: {h}x{m}'s email needs {{{{{missing[0]}}}}} and "
+                         f"{p['company_domain'] or p['name']}'s research has no value for it"
+                         + (f" (also {', '.join(missing[1:])})" if len(missing) > 1 else ''))
+                    continue
+                used = {x: slots[x] for x in needed}
+                subject_1 = oc.fill(pe['subject'], used).strip()
+                hook_example = pair_body = oc.fill(pe['body'], used)
+                magnet_copy = ''
+                shown = pair_rows_shown(needed, hook, magnet, lrows, hrows)
+            else:
+                try:
+                    fv = fill_values(p['company_short'], listing_name)
+                    subject_1 = oc.fill(hook.subject, fv).strip()
+                    magnet_copy = clean(oc.fill(magnet.copy, fv))
+                    if not subject_1 or not magnet_copy:
+                        raise oc.ConfigError('config:missing_value', 'empty subject or magnet Copy')
+                    if not clean(hook.example):
+                        raise oc.ConfigError('config:missing_value', f'hook {h} has no Example to start from')
+                except oc.ConfigError as e:
+                    skip(rid, 'email1:config_copy', f'{h}x{m}: {e.code} {e.detail}')
+                    continue
+                hook_example = example_text(hook.example, fv)
+                shown = signal_rows(hook, magnet, lrows, hrows)
             nums = allowed_numbers(shown)
             nums = sorted(set(nums) | set(re.findall(r'\d+', p['company_short'])), key=lambda s: (len(s), s))
             person = {
@@ -525,6 +651,13 @@ def prepare(plan_path: str, *, batch: str | None = None, facts=None, config_path
                 'status': 'prompted', 'verdict': '', 'hook_line': '', 'changes': [], 'email_1': '',
                 'required_fixes': [], 'stop': None,
             }
+            if pe is not None:
+                person.update({
+                    'pair_email': True, 'pair_template': {'subject': pe['subject'], 'body': pe['body']},
+                    'slots': used, 'pair_body': pair_body, 'email_1_frame': PAIR_FRAME, 'frame': PAIR_FRAME,
+                    'listing_name': listing_name if 'listing_name' in used else person['listing_name'],
+                    'hiring_title': used.get('hiring_role') or person['hiring_title'],
+                })
             picked.append(person)
 
         chunks = [picked[i:i + batch_size] for i in range(0, len(picked), batch_size)]
@@ -630,6 +763,8 @@ def verbatim_problems(person: dict, hook_text: str, magnet_text: str, changes: l
     and to (final side). A paragraph or line break that moved is never
     covered. Coverage is per token over every occurrence of a change's
     words, so a phrase listed once covers each place it was changed."""
+    if person.get('pair_email'):
+        return pair_problems(person, hook_text, magnet_text, changes)
     out: list[tuple[str, str]] = []
     full = person.get('company_full') or ''
     slots = [('hook', tokens(person.get('hook_example')), tokens(hook_text)),
@@ -663,6 +798,54 @@ def verbatim_problems(person: dict, hook_text: str, magnet_text: str, changes: l
                 out.append(('email1:change_unlisted',
                             f'{name}: "{_show(was)}" -> "{_show(now)}" is in no listed change'))
     return out
+
+
+def first_difference(got, want: str) -> str:
+    """Where two texts first differ, for a stop's detail."""
+    if not isinstance(got, str):
+        return f'(a {type(got).__name__}, not text)'
+    i = next((k for k, (a, b) in enumerate(zip(got, want)) if a != b), min(len(got), len(want)))
+    return f'at character {i + 1}: {got[i:i + 24]!r} where the code has {want[i:i + 24]!r}'
+
+
+def pair_problems(person: dict, hook_text, magnet_text, changes: list) -> list:
+    """A pair email is final: any listed change, or a text that is not the
+    code-filled email character for character, is a problem."""
+    out: list[tuple[str, str]] = []
+    if changes:
+        out.append(('email1:change_unlisted', f'pair email is final: {len(changes)} change(s) listed'))
+    want = person.get('pair_body') or ''
+    if hook_text != want:
+        out.append(('email1:change_unlisted', 'pair email is final: the text differs from the code-filled email '
+                    + first_difference(hook_text, want)))
+    if magnet_text:
+        out.append(('email1:change_unlisted', 'pair email is final: it has no magnet slot to fill'))
+    return out
+
+
+def pair_answer(person: dict, row) -> tuple[str, str] | None:
+    """The writer's answer for a FINAL person: None = ok. A hold is a hold;
+    any returned email text must equal the code-filled text exactly, or the
+    person is stopped (never sent)."""
+    if not isinstance(row, dict):
+        return 'email1:bad_shape', f'entry is {type(row).__name__}, not an object'
+    verdict = _text(row.get('verdict')).lower()
+    if verdict == 'hold' or row.get('hold'):
+        return 'email1:held_by_writer', _text(row.get('hold')) or 'hold, no reason given'
+    body, subject = person.get('pair_body') or '', person.get('subject_1') or ''
+    for key, want in (('email_1', body), ('body', body), ('hook_text', body),
+                      ('subject', subject), ('subject_1', subject), ('magnet_text', '')):
+        got = row.get(key)
+        if got in (None, ''):
+            continue
+        if got != want:
+            return 'email1:change_unlisted', (f'pair email is final: the returned {key} differs from the '
+                                              f'code-filled one {first_difference(got, want)}')
+    if row.get('changes'):
+        return 'email1:change_unlisted', 'pair email is final: the answer lists changes'
+    if verdict != 'ok':
+        return 'email1:bad_shape', f"verdict {row.get('verdict')!r}: a FINAL person's answer is ok or hold"
+    return None
 
 
 def stop_of(problems: list) -> tuple[str, str]:
@@ -731,6 +914,10 @@ def check_text(person: dict, hook_text: str, magnet_text: str | None = None) -> 
     """(hook after the company fix, magnet after the company fix, findings
     [(code, detail)], flags [(code, detail)]). Findings are the verifier's
     required fixes and verify-ingest's stops; flags are notes."""
+    if person.get('pair_email'):
+        # Luka's own words with code-filled slots: no content rule applies and
+        # nothing is cleaned or shortened (pair_problems compares exactly).
+        return hook_text, ('' if magnet_text is None else magnet_text), [], []
     findings: list[tuple[str, str]] = []
     flags: list[tuple[str, str]] = []
     full, short = person.get('company_full') or '', person.get('company_short') or ''
@@ -954,6 +1141,21 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                     stop(rid, 'email1:bad_shape', f'{len(distinct)} conflicting answers')
                     continue
                 row = rows[0]
+                if person.get('pair_email'):
+                    fate = pair_answer(person, row)
+                    if fate:
+                        stop(rid, *fate)
+                        continue
+                    body = person['pair_body']
+                    set_texts(person, body, '', [])
+                    person.update({
+                        'status': 'written', 'stop': None, 'writer_line': '',
+                        'written': {'hook_text': body, 'magnet_text': '', 'changes': []},
+                        'facts_used': [], 'required_fixes': [],
+                    })
+                    stage.pass_on(rid)
+                    written.append(rid)
+                    continue
                 hold = row.get('hold') if isinstance(row, dict) else None
                 if hold:
                     stop(rid, 'email1:held_by_writer', _text(hold) or f'hold {hold!r}, no reason given')
