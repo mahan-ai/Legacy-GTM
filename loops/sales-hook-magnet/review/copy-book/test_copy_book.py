@@ -296,10 +296,89 @@ class Safety(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             meta = fetch.fetch(d, runner=runner)
             self.assertEqual(sorted(os.listdir(d)), ['assets.json', 'hooks.json', 'magnets.json',
-                                                     'matrix.json', 'meta.json'])
-        self.assertEqual(len(calls), 4)
+                                                     'matrix.json', 'meta.json', 'pair_emails.json'])
+        self.assertEqual(len(calls), 5)
         self.assertTrue(all(a[1] == 'get' and a[2] == fetch.SHEET_ID for a in calls))
-        self.assertEqual(meta['rows'], {'hooks': 1, 'magnets': 1, 'matrix': 1, 'assets': 1})
+        self.assertEqual(meta['rows'], {'hooks': 1, 'magnets': 1, 'matrix': 1, 'assets': 1, 'pair_emails': 1})
+
+    def test_fetch_without_the_pair_tab_records_it_absent(self):
+        def runner(argv, **kw):
+            if 'Email 1 by pair' in argv[3]:
+                return SimpleNamespace(returncode=1, stdout='', stderr='Unable to parse range')
+            return SimpleNamespace(returncode=0, stdout=json.dumps([['#', 'x']]), stderr='')
+        with tempfile.TemporaryDirectory() as d:
+            meta = fetch.fetch(d, runner=runner)
+            self.assertNotIn('pair_emails.json', os.listdir(d))
+        self.assertIn('pair_emails', meta['absent'])
+
+
+# Luka's pair emails for the 10 launch pairs, every slot used somewhere.
+_PAIR_SUBJECT = '{{company}} leasing'
+_PAIR_BODY = ('Hi {{first_name}},\n\nYour {{listing_name}} has been up {{listing_age}}; '
+              '{{company}} is hiring a {{hiring_role}}.\n\nBest,\nLuka')
+_FILLED = {'L4': ('Oakridge leasing', 'Hi Jordan,\n\nYour 2-bed at 412 Oak St has been up 5 weeks; '
+                  'Oakridge is hiring a leasing agent.\n\nBest,\nLuka'),
+           'L3': ('Oakridge leasing', 'Hi Sam,\n\nYour 2-bed at 412 Oak St has been up 5 weeks; '
+                  'Oakridge is hiring a leasing agent.\n\nBest,\nLuka')}
+
+
+def _with_pair_tab(rows):
+    d = tempfile.mkdtemp(prefix='copy-book-pairs-')
+    for name in os.listdir(FIXTURE):
+        with open(os.path.join(FIXTURE, name), encoding='utf-8') as f, \
+                open(os.path.join(d, name), 'w', encoding='utf-8') as g:
+            g.write(f.read())
+    with open(os.path.join(d, 'pair_emails.json'), 'w', encoding='utf-8') as f:
+        json.dump(rows, f)
+    return d
+
+
+class PairEmails(unittest.TestCase):
+    def test_no_tab_lists_all_ten_pairs_missing(self):
+        self.assertEqual(DATA['strict']['pair_missing'], [f'{h}xM{m}' for h, m in build.LAUNCH_PAIRS])
+        self.assertTrue(all(c['pair_missing'] and c['pair'] is None for c in DATA['cards']))
+        self.assertIn('id="pair-emails"', PAGE)
+        for h, m in build.LAUNCH_PAIRS:
+            self.assertIn(f'{h}xM{m}: no row with a Subject and an Email 1', html.unescape(PAGE))
+
+    def test_tab_rows_show_verbatim_and_filled_for_the_sample(self):
+        rows = [['Hook', 'Magnet', 'Subject', 'Email 1', 'Notes']]
+        rows += [[h, f'M{m}', _PAIR_SUBJECT, _PAIR_BODY, 'note'] for h, m in build.LAUNCH_PAIRS]
+        snap = _with_pair_tab(rows)
+        try:
+            data = build.collect(snap, TODAY)
+            import library
+            import render
+            lib = library.page(data)
+            book = render.page(data, launch_pairs=build.LAUNCH_PAIRS, hook_spec=build.HOOK_FIELDS,
+                               magnet_spec=build.MAGNET_FIELDS, launch_levels=build.LAUNCH_LEVELS)
+        finally:
+            import shutil
+            shutil.rmtree(snap, ignore_errors=True)
+        self.assertEqual(data['strict']['pair_missing'], [])
+        self.assertEqual([c['stop'] for c in data['cards']], [None] * 20)
+        for c in data['cards']:
+            self.assertEqual((c['pair']['sheet_subject'], c['pair']['sheet_body']), (_PAIR_SUBJECT, _PAIR_BODY))
+            first = c['sequence']['mails'][0]
+            self.assertEqual((first['subject'], first['body']), _FILLED[c['level']], c['id'])
+            self.assertEqual(c['pair']['slots']['listing_age'], '5 weeks')
+        self.assertEqual(html.unescape(lib).count(_PAIR_BODY), 20)
+        self.assertEqual(html.unescape(lib).count(_FILLED['L4'][1]), 10)
+        self.assertIn(_FILLED['L3'][1], html.unescape(book))
+        self.assertIn('every launch pair written', book)
+
+    def test_one_missing_row_is_named(self):
+        rows = [['Hook', 'Magnet', 'Subject', 'Email 1', 'Notes']]
+        rows += [[h, f'M{m}', _PAIR_SUBJECT, _PAIR_BODY, ''] for h, m in build.LAUNCH_PAIRS[1:]]
+        snap = _with_pair_tab(rows)
+        try:
+            data = build.collect(snap, TODAY)
+        finally:
+            import shutil
+            shutil.rmtree(snap, ignore_errors=True)
+        h, m = build.LAUNCH_PAIRS[0]
+        self.assertEqual(data['strict']['pair_missing'], [f'{h}xM{m}'])
+        self.assertEqual([c['id'] for c in data['cards'] if c['pair_missing']], [f'card-{h}x{m}-L4', f'card-{h}x{m}-L3'])
 
 
 if __name__ == '__main__':
