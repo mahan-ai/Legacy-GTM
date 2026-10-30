@@ -229,3 +229,18 @@ DS10 go-live | Luka 2026-10-29T16:45:48Z "Accept all, go live (Recommended)" (do
 DS9 | TICKED: 9a VERIFY PASS-with-notes (15:56Z) + 9b VERIFY PASS-with-notes (16:43Z) + Luka's FINAL acceptance of the not-exercised pairs (H91x92, H91x93, H92x93, F13.4) | evidence/DS9/verify-9a.txt, verify-9b.txt | -
 DS10 | TICKED: VERIFY PASS-with-notes (17:00:42Z) | evidence/DS10/verify.txt | MEDIUM-1 recorded: the digest audits only per-criterion rows; DS2-DS9 proof lives in their VERIFY blocks
 Phase 1 live | recorded 2026-10-29 (go-live 6f6e7fc4; status.md top line; HOLD banners kept). Remaining watch, never blocking: the kept canary l3-92's day-3/day-8 follow-ups; real replies on the 11 prod leads land in Slack as drafts for Luka. Next: phase 2 (Luka decides hooks/magnets himself, all four levels).
+
+## 2026-10-30 · Phase 2: Copy Book, Email Library, W7a (email 1 per pair)
+
+| Wave | Item | Verdict | Commit | Notes |
+|---|---|---|---|---|
+| W0m | Full Copy Book (real `email1 prepare` prompts, 10 pairs × L4/L3) | FAIL → fixed by coordinator | cef584f6, merge e0fff3e5 | The verifier's MEDIUM: H1's listing_days rule was hidden by its blank Signal. The coordinator fixed it, added a test, and checked the fix with a mutation. |
+| W7a | Email 1 per hook × magnet pair, slots filled by code, any other change refused | PASS | 4a34b17a | No retry. 3 mutations each made a test fail. LOWs are listed below. |
+
+- **Luka 10-30:** "One email per pair"; "I draft, you edit"; "i want to edit on your page".
+  - The 10 drafts are in the sheet tab "Email 1 by pair".
+  - The Email Library page (copy-book-tutav2) shows the 10 threads × 3 emails and is editable. Edits save to page storage; `sync_edits.py --apply` writes them to the sheet.
+- **Before the first `export --apply` that carries pair emails** (W7a LOW): deploy W7a code to gtm-ingest and gtm-reply-agent. Pre-W7a readers raise config:tampered on a pair-email export.
+- **Until that export, `outreach_copy check` says STALE** (it fingerprints 5 tabs). The picker's `require_fresh` still says FRESH. Rounds are held anyway (HOLD).
+- **Pair emails skip check_text** (W7a LOW): em dashes and "AI" pass through exactly as Luka writes them.
+- **Separate finding:** tools/linkedin/deploy/test_deploy.sh fails in fresh worktrees because tools/linkedin/.env.local is missing. Not caused by W7a.
