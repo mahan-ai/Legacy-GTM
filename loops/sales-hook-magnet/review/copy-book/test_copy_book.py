@@ -143,6 +143,9 @@ class Sections(unittest.TestCase):
         # the fixture's H1 has no subject: the validator's error is listed for it
         codes = {p.code for p in DATA['strict']['groups']['H1'] if p.severity == 'error'}
         self.assertIn('oc:subject_missing', codes)
+        # its blank Signal must not hide the listing rule behind it (listing_days in Criteria)
+        self.assertIn('oc:criteria_bad', codes)
+        self.assertIn('listing_days', PAGE)
 
     def test_hook_fields_verbatim(self):
         h1 = next(h for h in DATA['hooks'] if h['id'] == 'H1')

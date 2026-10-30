@@ -149,16 +149,18 @@ def _set_cell(row: list, j: int, value: str) -> None:
     row[j] = value
 
 
-def overlay(raw: dict, *, statuses: dict, ticks=(), untick_others: bool = False) -> dict:
+def overlay(raw: dict, *, statuses: dict, ticks=(), untick_others: bool = False,
+            cells: dict | None = None) -> dict:
     """A deep copy of the raw rows with some Status cells and Hook x magnet
     ticks changed (the sheet itself is never touched). `statuses` maps
     ('hooks'|'magnets', id) -> status text, or a callable(tab, id, old) ->
-    new status text."""
+    new status text. `cells` maps ('hooks'|'magnets', id) -> {header: text}."""
     out = json.loads(json.dumps(raw))
     for tab in ('hooks', 'magnets'):
         rows = out[tab]
         h = oc._find_header_row(rows)
-        col = [oc._norm_header(c) for c in rows[h]].index('status')
+        headers = [oc._norm_header(c) for c in rows[h]]
+        col = headers.index('status')
         for row in rows[h + 1:]:
             rid = _rid(tab, row[0] if row else '')
             if not rid:
@@ -167,6 +169,8 @@ def overlay(raw: dict, *, statuses: dict, ticks=(), untick_others: bool = False)
             new = statuses(tab, rid, old) if callable(statuses) else statuses.get((tab, rid))
             if new is not None:
                 _set_cell(row, col, new)
+            for name, text in ((cells or {}).get((tab, rid)) or {}).items():
+                _set_cell(row, headers.index(name), text)
     rows = out['matrix']
     h = oc._find_header_row(rows)
     cols = {}
@@ -215,6 +219,16 @@ def launch_problems(raw: dict, rows: dict) -> dict:
     statuses = {('hooks', h): 'Live' for h in LAUNCH_HOOKS}
     statuses.update({('magnets', m): 'Live' for m in LAUNCH_MAGNETS})
     cfg, problems = oc.build(overlay(raw, statuses=statuses, ticks=LAUNCH_PAIRS), '1970-01-01T00:00:00Z')
+    # A blank Signal hides the rules that hang on it (a listing hook needs
+    # listing_days in Criteria). Run again with the ruled Signal filled in and
+    # add what that run finds, so fixing the listed gaps leaves none behind.
+    ruled = {('hooks', h): {'signal': s} for h, s in LAUNCH_SIGNAL.items()
+             if h in rows['hooks'] and not rows['hooks'][h]['cells'].get('signal', '').strip()}
+    if ruled:
+        _, more = oc.build(overlay(raw, statuses=statuses, ticks=LAUNCH_PAIRS, cells=ruled),
+                           '1970-01-01T00:00:00Z')
+        seen = {str(p) for p in problems}
+        problems = list(problems) + [p for p in more if str(p) not in seen]
     by_row = {('Hooks', rows['hooks'][h]['row']): h for h in LAUNCH_HOOKS if h in rows['hooks']}
     by_row.update({('Lead magnets', rows['magnets'][m]['row']): m
                    for m in LAUNCH_MAGNETS if m in rows['magnets']})
