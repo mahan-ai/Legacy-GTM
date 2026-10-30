@@ -1006,10 +1006,189 @@ def test_cli_round_trip() -> None:
             state_mod._default_root, email1._default_attio = saved
 
 
+# ------------------------------------------- pair emails (Luka 2026-10-30)
+
+# Luka's email 1 for a pair, written once, slots only. H91 x M92 uses every
+# listing slot; H90 x M91 only the firm; H90 x M92 the hiring role.
+PAIR_LISTING = {'subject': 'leasing at {{company}}',
+                'body': ('Hi {{first_name}},\n\nYour {{listing_name}} has been up {{listing_age}} now.\n\n'
+                         "That's why I'd take leasing off {{company}}'s hands. If we don't make you money, "
+                         "we don't get paid.\n\nBest,\nLuka")}
+PAIR_FIRM = {'subject': 'a question for {{company}}',
+             'body': "Hi {{first_name}},\n\nI'll be honest, this is a cold email to {{company}}.\n\nBest,\nLuka"}
+PAIR_HIRING = {'subject': 'your {{hiring_role}} hire',
+               'body': 'Hi {{first_name}},\n\nSaw {{company}} is hiring a {{hiring_role}}.\n\nBest,\nLuka'}
+# What code fills for p-atrium-l4 (Atrium, Willow Creek, listing_days 36).
+ATRIUM_BODY = ("Hi {{first_name}},\n\nYour Willow Creek has been up 5 weeks now.\n\n"
+               "That's why I'd take leasing off Atrium's hands. If we don't make you money, we don't get paid."
+               "\n\nBest,\nLuka")
+
+
+def pair_config(tmp: str, pairs: dict, sheet=None, name: str = 'pairs.yaml') -> str:
+    """config() plus pair emails, version recomputed the way loads does."""
+    cfg = oc.load(config(tmp, sheet, name='base-' + name))
+    canon = oc._version_canon(cfg.hooks, cfg.magnets, cfg.assets, cfg.ticks, cfg.email_1_frame, pair_emails=pairs)
+    cfg = replace(cfg, pair_emails=dict(pairs), version='oc-' + hashlib.sha256(canon.encode()).hexdigest()[:10])
+    path = os.path.join(tmp, name)
+    with open(path, 'w') as f:
+        f.write(oc.dumps(cfg))
+    check(f'{name}: pair config loads with its pair emails', oc.load(path).pair_emails, dict(pairs))
+    return path
+
+
+def test_pair_email_code_fill() -> None:
+    """A pair email is Luka's text with the slots filled by code: subject
+    and body exact, the writer prompt says FINAL (ok or hold only), and an
+    ok answer writes exactly that text; the verifier's pass keeps it."""
+    from . import email1_verify
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        cfg_path = pair_config(tmp, {('H91', '92'): PAIR_LISTING, ('H90', '91'): PAIR_FIRM})
+        res = prep(tmp, config_path=cfg_path)
+        people = res['run'].load()['people']
+        p = people['p-atrium-l4']
+        check('pair: subject filled by code', p['subject_1'], 'leasing at Atrium')
+        check('pair: body filled by code, exactly', p['pair_body'], ATRIUM_BODY)
+        check('pair: slots used', p['slots'], {'first_name': '{{first_name}}', 'listing_name': 'Willow Creek',
+                                               'listing_age': '5 weeks', 'company': 'Atrium'})
+        check('pair: arrives as Luka wrote it', email1.arriving(p), 'Subject: leasing at Atrium\n\n' + ATRIUM_BODY)
+        check('pair: every H90xM91 person gets the firm email',
+              sorted(r for r, x in people.items() if x.get('pair_email') and x['magnet_id'] == '91'),
+              ['p-atrium-l3', 'p-blue-l2', 'p-oak-l1'])
+        check('pair: Blue Hill short name in its body', people['p-blue-l2']['pair_body'],
+              "Hi {{first_name}},\n\nI'll be honest, this is a cold email to Blue Hill.\n\nBest,\nLuka")
+        text = prompt_text(res)
+        check('pair: prompt carries the FINAL task once', text.count(email1.PAIR_TASK), 1)
+        blk = block(text, 'p-atrium-l4')
+        check('pair: block says FINAL, shows the template and the filled email',
+              ('FINAL' in blk, '{{listing_age}}' in blk, quote_of('Your Willow Creek has been up 5 weeks now.') in blk,
+               'listing_age}} = "5 weeks"' in blk), (True, True, True, True))
+        check('pair: the H90xM92 frame person keeps the frame block', '- FINAL:' in block(text, 'p-hire-l3'), False)
+
+        ok = [{'record_id': r, 'verdict': 'ok', 'hold': ''} for r in people if people[r].get('pair_email')]
+        frame_row = [r for r in fixture_rows() if r['record_id'] == 'p-hire-l3']
+        out = email1.ingest(res['run'], [write_resp(tmp, ok + frame_row)], root=tmp)
+        people = res['run'].load()['people']
+        check('pair: ok -> written, email_1 is the code-filled body exactly',
+              (people['p-atrium-l4']['status'], people['p-atrium-l4']['email_1']), ('written', ATRIUM_BODY))
+        check('pair: no stops', stops(out['report']).get('p-atrium-l4'), None)
+
+        verify = email1_verify.verify_prepare(res['run'], root=tmp)
+        check('pair: verify-prepare wrote a prompt', len(verify['prompts']), 1)
+        vrows = [{'record_id': r, 'verdict': 'pass', 'reasons': []} for r in people
+                 if people[r]['status'] == 'written']
+        vpath = os.path.join(tmp, 'verify1-01.json')
+        with open(vpath, 'w') as f:
+            json.dump({'stage': 'verify1', 'prompt_n': 1, 'people': vrows}, f)
+        vout = email1_verify.verify_ingest(res['run'], [vpath], root=tmp)
+        with open(vout['verified_path']) as f:
+            verified = json.load(f)['people']
+        check('pair: verifier pass keeps the email exactly', (verified.get('p-atrium-l4') or {}).get('email_1'),
+              ATRIUM_BODY)
+        check('pair: verifier pass keeps the subject', (verified.get('p-atrium-l4') or {}).get('subject_1'),
+              'leasing at Atrium')
+        fixed = dict(vrows[0], verdict='fix', hook_text=people[vrows[0]['record_id']]['pair_body'] + '!',
+                     magnet_text='x', changes=[])
+        with open(vpath, 'w') as f:
+            json.dump({'stage': 'verify1', 'prompt_n': 1, 'people': [fixed] + vrows[1:]}, f)
+        vout = email1_verify.verify_ingest(res['run'], [vpath], root=tmp)
+        check('pair: a verifier fix that changes the email stops it',
+              stops(vout['report'], 'verify1').get(fixed['record_id']), 'verify1:fix_failed')
+
+
+def test_pair_email_slot_missing_holds() -> None:
+    """A slot with no value for this person holds them (never a blank)."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = prep(tmp, config_path=pair_config(tmp, {('H90', '91'): PAIR_LISTING}))
+        got = details(res['report'])
+        check('slot_missing: no listing -> held with slot_missing:listing_name',
+              (got['p-oak-l1'][0], got['p-oak-l1'][1].split(':')[:2], 'also listing_age' in got['p-oak-l1'][1]),
+              ('email1:config_copy', ['slot_missing', 'listing_name'], True))
+        check('slot_missing: a listing with no day count -> slot_missing:listing_age',
+              got['p-blue-l2'][1].split(':')[:2], ['slot_missing', 'listing_age'])
+        people = res['run'].load()['people']
+        check('slot_missing: held people get no prompt, Atrium (listing + days) does',
+              sorted(people), ['p-atrium-l3', 'p-atrium-l4', 'p-hire-l3'])
+        check('slot_missing: Atrium L3 filled', people['p-atrium-l3']['pair_body'], ATRIUM_BODY)
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = prep(tmp, config_path=pair_config(tmp, {('H90', '91'): PAIR_HIRING}))
+        got = details(res['report'])
+        check('slot_missing: no hiring fact -> held with slot_missing:hiring_role',
+              sorted(r for r, (c, d) in got.items() if d.startswith('slot_missing:hiring_role')),
+              ['p-atrium-l3', 'p-blank-co', 'p-blue-l2', 'p-oak-l1'])
+        check('slot_missing: every missing slot named', 'also company' in got['p-blank-co'][1], True)
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        sheet = flip(builder.swap_to_stage_3(luka_sheet()), 'H93', 'Idea')
+        res = prep(tmp, config_path=pair_config(tmp, {('H92', '92'): PAIR_HIRING}, sheet, 's3p.yaml'))
+        p = res['run'].load()['people']['p-hire-l3']
+        check('hiring_role: filled from the hiring_title fact', (p['subject_1'], p['pair_body']),
+              ('your Leasing Agent hire', 'Hi {{first_name}},\n\nSaw Harbor is hiring a Leasing Agent.\n\nBest,\nLuka'))
+    check('listing_age renderings', [email1.listing_age(x) for x in (35, '41', 69, 13, 1, 0, '', None, 'x')],
+          ['5 weeks', '5 weeks', '9 weeks', '13 days', '1 day', '', '', '', ''])
+
+
+def test_pair_email_change_refused() -> None:
+    """Any returned text that differs from the code-filled email by one
+    character stops the person; the exact text, ok, and hold behave."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        cfg_path = pair_config(tmp, {('H91', '92'): PAIR_LISTING, ('H90', '91'): PAIR_FIRM})
+        rid = 'p-atrium-l4'
+        cases = [
+            ('one char in email_1', {'verdict': 'ok', 'email_1': ATRIUM_BODY.replace('5 weeks', '5 weeks.')},
+             'email1:change_unlisted'),
+            ('one word in hook_text', {'verdict': 'ok', 'hook_text': ATRIUM_BODY.replace('leasing off', 'leasing of')},
+             'email1:change_unlisted'),
+            ('a subject edit', {'verdict': 'ok', 'subject': 'Leasing at Atrium'}, 'email1:change_unlisted'),
+            ('a listed change', {'verdict': 'ok', 'changes': [GRAMMAR]}, 'email1:change_unlisted'),
+            ('hold with a reason', {'verdict': 'hold', 'hold': 'the listing is commercial'}, 'email1:held_by_writer'),
+            ('hold text alone', {'hold': 'slot reads badly'}, 'email1:held_by_writer'),
+            ('no verdict', {}, 'email1:bad_shape'),
+            ('the exact text back', {'verdict': 'ok', 'email_1': ATRIUM_BODY, 'subject': 'leasing at Atrium'}, None),
+        ]
+        others = [{'record_id': r, 'verdict': 'ok'} for r in ('p-atrium-l3', 'p-blue-l2', 'p-oak-l1')]
+        others += [r for r in fixture_rows() if r['record_id'] == 'p-hire-l3']
+        for label, answer, want in cases:
+            res = prep(tmp, config_path=cfg_path)
+            out = email1.ingest(res['run'], [write_resp(tmp, [dict({'record_id': rid}, **answer)] + others)],
+                                root=tmp)
+            p = res['run'].load()['people'][rid]
+            check(f'pair answer, {label}: stop', stops(out['report']).get(rid), want)
+            check(f'pair answer, {label}: email_1', p['email_1'], ATRIUM_BODY if want is None else '')
+        check('pair_problems: one char differs', [c for c, _ in email1.verbatim_problems(
+            {'pair_email': True, 'pair_body': 'abc'}, 'abd', '', [])], ['email1:change_unlisted'])
+        check('pair_problems: exact passes', email1.verbatim_problems(
+            {'pair_email': True, 'pair_body': 'abc'}, 'abc', '', []), [])
+
+
+def test_frame_path_unchanged_without_pair_email() -> None:
+    """A pair with no pair email keeps today's frame path: same state, same
+    prompt (only the config version line differs)."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        base = prep(tmp, config_path=config(tmp, name='plain.yaml'))
+        other = prep(tmp, config_path=pair_config(tmp, {('H93', '91'): PAIR_FIRM}))
+        b_people, o_people = base['run'].load()['people'], other['run'].load()['people']
+        strip = lambda d: {k: v for k, v in d.items() if k != 'config_version'}  # noqa: E731
+        check('frame path: same people', sorted(o_people), sorted(b_people))
+        for rid in b_people:
+            check(f'frame path: {rid} state unchanged', strip(o_people[rid]), strip(b_people[rid]))
+        bt = prompt_text(base).replace(base['run'].run_id, 'RUN').replace(b_people['p-oak-l1']['config_version'], 'V')
+        ot = prompt_text(other).replace(other['run'].run_id, 'RUN').replace(o_people['p-oak-l1']['config_version'], 'V')
+        check('frame path: prompt byte-identical', ot, bt)
+        mixed = prep(tmp, config_path=pair_config(tmp, {('H91', '92'): PAIR_LISTING}, name='mixed.yaml'))
+        m_people = mixed['run'].load()['people']
+        for rid in ('p-atrium-l3', 'p-blue-l2', 'p-oak-l1', 'p-hire-l3'):
+            check(f'frame path next to a pair person: {rid} state unchanged',
+                  strip(m_people[rid]), strip(b_people[rid]))
+            check(f'frame path next to a pair person: {rid} block unchanged',
+                  block(prompt_text(mixed), rid).split('\nThis prompt has')[0],
+                  block(prompt_text(base), rid).split('\nThis prompt has')[0])
+
+
 TESTS = [test_prepare_stops, test_prepare_texts, test_prepare_inputs, test_prompt, test_fill_split,
          test_pin_pair, test_case_i_listing_filled, test_case_ii_unlisted, test_case_iii_luka_email,
          test_case_iv_paragraphs, test_luka_hiring_email, test_check_codes, test_verbatim_unit,
-         test_ingest_fixture, test_ingest_stops, test_vocabulary_and_no_api, test_cli_round_trip]
+         test_ingest_fixture, test_ingest_stops, test_vocabulary_and_no_api, test_cli_round_trip,
+         test_pair_email_code_fill, test_pair_email_slot_missing_holds, test_pair_email_change_refused,
+         test_frame_path_unchanged_without_pair_email]
 
 
 def main() -> int:

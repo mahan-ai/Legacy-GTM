@@ -1149,7 +1149,9 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                     body = person['pair_body']
                     set_texts(person, body, '', [])
                     person.update({
-                        'status': 'written', 'stop': None, 'writer_line': '',
+                        # writer_line non-empty: verify-prepare's "written" test
+                        # (email1_verify._written), so the verifier reads it too.
+                        'status': 'written', 'stop': None, 'writer_line': body,
                         'written': {'hook_text': body, 'magnet_text': '', 'changes': []},
                         'facts_used': [], 'required_fixes': [],
                     })
