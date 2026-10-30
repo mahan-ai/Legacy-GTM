@@ -567,3 +567,46 @@ def collect(snapshot: str, today: date) -> dict:
         'sample_reply': full_reply_prompt(cfg, sample_card, today) if sample_card else None,
         'skills_line': email1.SKILLS_LINE, 'writer_task': email1.WRITER_TASK,
     }
+
+
+# ---------------------------------------------------------------------- main
+
+def build_page(snapshot: str, today: date) -> tuple[str, dict]:
+    sys.path.insert(0, HERE)
+    import render  # this directory's renderer
+    data = collect(snapshot, today)
+    html = render.page(data, launch_pairs=LAUNCH_PAIRS, hook_spec=HOOK_FIELDS, magnet_spec=MAGNET_FIELDS,
+                       launch_levels=LAUNCH_LEVELS)
+    return html, data
+
+
+def _arg(argv: list, flag: str, default):
+    if flag in argv:
+        i = argv.index(flag)
+        value = argv[i + 1]
+        del argv[i:i + 2]
+        return value
+    return default
+
+
+def main(argv: list[str]) -> int:
+    argv = list(argv)
+    out = _arg(argv, '--out', os.path.join(HERE, 'copy-book.html'))
+    today = date.fromisoformat(_arg(argv, '--today', datetime.now(timezone.utc).date().isoformat()))
+    if len(argv) != 1:
+        print('usage: build.py <snapshot dir> [--out FILE] [--today YYYY-MM-DD]', file=sys.stderr)
+        return 2
+    html, data = build_page(argv[0], today)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(html)
+    cards = data['cards']
+    stops = [c['id'] for c in cards if c['stop']]
+    print(f"copy book {out} · {len(html):,} bytes · config {data['version']} · hooks {len(data['hooks'])} · "
+          f"magnets {len(data['magnets'])} · email cards {len(cards)} · writer prompts "
+          f"{sum(1 for c in cards if c['prompt'])} · reply sections {sum(1 for c in cards if c['reply'])} · "
+          f"stops {len(stops)}{' ' + ', '.join(stops) if stops else ''} · blocking errors {data['strict']['errors']}")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
