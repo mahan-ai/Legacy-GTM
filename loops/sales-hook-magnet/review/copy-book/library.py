@@ -191,38 +191,48 @@ def fill(text):
     return text
 
 
-def thread_panel(d, pr, hooks, mags, idx):
+def emails_of(pr, mags):
+    """Raw texts (slots kept) of one thread: e1 from the pair row, e2/e3 from the magnet row."""
+    mid = pr['magnet']
+    cells = (mags.get(mid) or {}).get('cells') or {}
+    return {'e1': {'subject': pr.get('subject', ''), 'body': pr.get('email 1', '')},
+            'e2': {'body': cells.get('email 2', '')}, 'e3': {'body': cells.get('email 3', '')}}
+
+
+def mail_box(key, step, day, subject, body, thread, owner=''):
+    note = f'<div class="own">{e(owner)}</div>' if owner else ''
+    return (f'<div class="mail" data-key="{e(key)}" data-thread="{e(thread)}" data-step="{e(step)}">'
+            f'<div class="mh"><div class="from">Luka (sales mailbox) <span class="edited"></span></div>'
+            f'<div class="subj">{e(subject)}</div><div class="day">{e(step)} · Day {day} '
+            f'<button class="ed" type="button">Edit</button></div></div>{note}'
+            f'<div class="mb">{e(body)}</div></div>')
+
+
+def thread_panel(d, pr, hooks, mags, idx, raw):
     hid, mid = pr['hook'].strip(), pr['magnet']
     h, m = hooks.get(hid), mags.get(mid)
     c = next((c for c in d['cards'] if c['hook'] == hid and c['magnet'] == mid and c['level'] == 'L4'), None)
-    seq = (c or {}).get('sequence') or {'mails': []}
-    subj = fill(pr.get('subject', ''))
-    gaps = []
-    mails = [{'step': 'Email 1', 'day': 0, 'subject': subj, 'body': fill(pr.get('email 1', ''))}]
-    for n, day in ((2, 3), (3, 8)):
-        mm = next((x for x in seq['mails'] if x['step'] == f'Email {n}'), None)
-        body = mm['body'] if mm and mm['body'].strip() else ''
-        if not body:
-            gaps.append(f'Email {n} is empty for magnet M{mid} (Lead magnets tab, row {m["row"] if m else "?"})')
-        mails.append({'step': f'Email {n}', 'day': day, 'subject': 'Re: ' + subj, 'body': body or '(not written yet in the sheet)'})
-    hname = h['name'] if h else hid
-    mname = m['name'] if m else mid
+    em = emails_of(pr, mags)
+    k1, k2, k3 = f'e1:{hid}x{mid}', f'e2:M{mid}', f'e3:M{mid}'
+    raw.update({k1: em['e1'], k2: em['e2'], k3: em['e3']})
+    subj = fill(em['e1']['subject'])
+    gaps = [f'Email {n}' for n, k in ((2, 'e2'), (3, 'e3')) if not em[k]['body'].strip()]
     out = [f'<section class="panel" id="t{idx}">',
-           f'<div class="box head"><div class="crumbs">{badge("gaps", f"{len(gaps)} missing") if gaps else badge("live", "3 emails ready")}'
-           f' <code>{e(hid)} × M{e(mid)}</code></div>',
-           f'<h2>{e(hname)} × {e(mname)}</h2><div class="subject">Subject: <b>{e(subj)}</b></div>',
+           f'<div class="box head"><div class="crumbs"><code>{e(hid)} × M{e(mid)}</code></div>',
+           f'<h2>{e(h["name"] if h else hid)} × {e(m["name"] if m else mid)}</h2>',
            '<div class="meta">',
-           f'<div><h6>Who gets it</h6><p>L4 and L3. Sample lead (fake): Jordan Reyes, CEO at Oakridge; listing 2-bed at 412 Oak St, up 5 weeks.</p></div>',
+           '<div><h6>Who gets it</h6><p>L4 and L3. Sample lead (fake): Jordan Reyes, CEO at Oakridge; listing 2-bed at 412 Oak St, up 5 weeks.</p></div>',
            f'<div><h6>Why this hook</h6><p>{e(h["ruling"] if h else "")}</p></div>',
            '<div><h6>When it sends</h6><p>Day 0, day 3, day 8, same thread. Mon–Fri 10:00–18:00 Detroit.</p></div>',
            '</div>']
     if pr.get('notes', '').strip():
         out.append(f'<h6>What Claude changed from your blocks</h6><p>{e(pr["notes"])}</p>')
-    if gaps:
-        out.append('<div class="gapbox"><h6>Missing before go-live</h6><ul>' + ''.join(f'<li class="error">{e(g)}</li>' for g in gaps) + '</ul></div>')
-    out.append('</div><div class="box"><div class="ph"><b>The thread</b><span class="note">Email 1 from the "Email 1 by pair" tab, emails 2–3 from the magnet row. Slots filled for the sample lead; nothing else changes.</span></div>')
-    out.append(''.join(mail(mm, 'Luka (sales mailbox)') for mm in mails))
-    out.append(details('Email 1 exactly as written in the sheet (with slots)', pr.get('email 1', '')))
+    out.append('</div><div class="box"><div class="ph"><b>The thread</b><span class="note">Click Edit on any email. '
+               'You edit the text with its {{slots}}; the card shows it filled for the sample lead. Saved edits wait here until Claude syncs them to the sheet.</span></div>')
+    own = f'Email 2 and 3 belong to magnet M{mid}: an edit here changes them in every thread that uses M{mid}.'
+    out.append(mail_box(k1, 'Email 1', 0, subj, fill(em['e1']['body']), k1))
+    out.append(mail_box(k2, 'Email 2', 3, 'Re: ' + subj, fill(em['e2']['body']) or '(not written yet: click Edit)', k1, own))
+    out.append(mail_box(k3, 'Email 3', 8, 'Re: ' + subj, fill(em['e3']['body']) or '(not written yet: click Edit)', k1, own))
     if c:
         out.append(details('Reply agent: what it gets when this lead replies', c['reply']))
     out.append('</div></section>')
@@ -232,29 +242,31 @@ def thread_panel(d, pr, hooks, mags, idx):
 def page(d, pairs):
     hooks = {h['id']: h for h in d['hooks']}
     mags = {m['id']: m for m in d['magnets']}
-    items, panels, total_gaps = [], [], 0
+    items, panels, raw, total_gaps = [], [], {}, 0
     last_hook = None
     for i, pr in enumerate(pairs):
         hid, mid = pr['hook'].strip(), pr['magnet']
         if hid != last_hook:
             items.append(f'<div class="grp">{e(hid)} · {e(hooks[hid]["name"] if hid in hooks else hid)}</div>')
             last_hook = hid
-        html_, g = thread_panel(d, pr, hooks, mags, i)
+        html_, g = thread_panel(d, pr, hooks, mags, i, raw)
         total_gaps += g
         panels.append(html_)
         mname = mags[mid]['name'] if mid in mags else mid
-        items.append(f'<a class="it" href="#t{i}"><div class="t">{e(hid)} × M{e(mid)} '
-                     f'{badge("gaps", f"{g} missing") if g else badge("live", "ready")}</div>'
+        items.append(f'<a class="it" href="#t{i}" data-e1="e1:{e(hid)}x{e(mid)}" data-e2="e2:M{e(mid)}" data-e3="e3:M{e(mid)}">'
+                     f'<div class="t">{e(hid)} × M{e(mid)} <span class="st">'
+                     f'{badge("gaps", f"{g} missing") if g else badge("live", "ready")}</span></div>'
                      f'<div class="sub">{e(mname)}</div><div class="id">{e(fill(pr.get("subject", "")))}</div></a>')
+    data = json.dumps({'raw': raw, 'sample': SAMPLE_FILL}).replace('</', '<\\/')
     js = JS.replace('__FIRST__', json.dumps('t0'))
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sales Email Library</title><style>{CSS}</style></head><body class="light"><div class="wrap">
-<header><div><h1>Sales Email Library</h1><p class="lede">Your 10 hook × magnet threads, 3 emails each, exactly as they would send to a fake sample lead. Email 1 from the "Email 1 by pair" tab, emails 2–3 from the magnet rows. Read-only.</p></div>
-<div class="stats"><div><b>{len(pairs)}</b>threads</div><div><b>{len(pairs) * 3}</b>emails</div><div><b>{total_gaps}</b>emails still to write</div></div></header>
-<div class="bar"><input id="q" placeholder="Search hook, magnet, subject"></div>
+<header><div><h1>Sales Email Library</h1><p class="lede">Your 10 hook × magnet threads, 3 emails each, as they would send to a fake sample lead. Edit any email here; Claude syncs saved edits into the Outreach Copy sheet.</p></div>
+<div class="stats"><div><b>{len(pairs)}</b>threads</div><div><b>{len(pairs) * 3}</b>emails</div><div><b id="n-edits">0</b>edits not synced yet</div></div></header>
+<div class="bar"><input id="q" placeholder="Search hook, magnet, subject"><span id="save-state" class="note"></span></div>
 <div class="cols"><nav id="list">{"".join(items)}</nav><main id="panes">{"".join(panels)}</main></div></div>
-<script>{js}</script></body></html>'''
-
+<script type="application/json" id="data">{data}</script>
+<script>{js}</script></body></html>"""
 
 CSS = '''
 :root{--g:#1f7a4d;--gbg:#e7f4ec;--a:#9a5b00;--abg:#fdf1de;--r:#b42318;--rbg:#fdecea;--b:#2456c9;--bbg:#e8eefc}
@@ -287,6 +299,11 @@ h6{font:600 11.5px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;col
 .mail{border:1px solid #e3e5ea;border-radius:10px;margin:12px auto;max-width:680px;overflow:hidden}
 .mh{background:#f7f8fa;padding:10px 16px;border-bottom:1px solid #eceef2;display:grid;grid-template-columns:1fr auto}
 .mh .from{font-weight:600}.mh .subj{grid-column:1}.mh .day{grid-row:1;grid-column:2;white-space:nowrap;font:12.5px ui-monospace,Menlo,monospace;color:#6b7280}
+.ed{margin-left:10px;border:1px solid #d9dce3;background:#fff;border-radius:6px;padding:2px 10px;font:12.5px system-ui;cursor:pointer}
+.edited{font:500 11.5px ui-monospace,Menlo,monospace;color:var(--b)}.own{font-size:12.5px;color:#6b7280;padding:6px 16px 0}
+.mail textarea{width:100%;min-height:260px;border:0;border-top:1px solid #eceef2;padding:14px 18px;font:15px/1.6 Arial,Helvetica,sans-serif;box-sizing:border-box;resize:vertical}
+.mail input.subj-in{width:100%;border:1px solid #d9dce3;border-radius:6px;padding:6px 10px;font:inherit;box-sizing:border-box;margin-top:6px}
+.acts{display:flex;gap:8px;padding:10px 16px;border-top:1px solid #eceef2;align-items:center}.acts button{border:1px solid #d9dce3;background:#fff;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}.acts button.save{background:#15181d;color:#fff;border-color:#15181d}
 .mb{padding:16px 18px;white-space:pre-wrap;font:15px/1.6 Arial,Helvetica,sans-serif}
 details{border:1px solid #e3e5ea;border-radius:10px;margin:10px 0;padding:10px 14px}summary{cursor:pointer;font-weight:600}
 pre{white-space:pre-wrap;margin:10px 0 0;font:12.5px/1.55 ui-monospace,Menlo,monospace;max-height:70vh;overflow:auto}
@@ -295,31 +312,69 @@ pre{white-space:pre-wrap;margin:10px 0 0;font:12.5px/1.55 ui-monospace,Menlo,mon
 @media(max-width:900px){.cols{grid-template-columns:1fr}nav{position:static;max-height:50vh}.stats{gap:16px}}
 '''
 
-JS = '''
+JS = r'''
 (function(){
-  var items=[].slice.call(document.querySelectorAll('.it')), filt='all';
+  var D=JSON.parse(document.getElementById('data').textContent), RAW=D.raw, S=D.sample, edits={};
+  var store=window.superset&&window.superset.storage, canSave=false;
+  function fill(t){return (t||'').replace(/\{\{(\w+)\}\}/g,function(m,k){return S[k]!==undefined?S[k]:m})}
+  function cur(k){return edits[k]||RAW[k]||{body:''}}
+  function setState(t){document.getElementById('save-state').textContent=t}
+  function render(){
+    [].forEach.call(document.querySelectorAll('.mail[data-key]'),function(el){
+      if(el.classList.contains('editing'))return;
+      var k=el.dataset.key, v=cur(k), s1=fill(cur(el.dataset.thread).subject||'');
+      el.querySelector('.subj').textContent=(el.dataset.step==='Email 1'?'':'Re: ')+s1;
+      el.querySelector('.mb').textContent=fill(v.body)||'(not written yet: click Edit)';
+      el.querySelector('.edited').textContent=edits[k]?'edited, not synced yet':'';
+    });
+    [].forEach.call(document.querySelectorAll('.it'),function(a){
+      var miss=['e2','e3'].filter(function(x){return !(cur(a.dataset[x]).body||'').trim()}).length;
+      var ed=['e1','e2','e3'].filter(function(x){return edits[a.dataset[x]]}).length;
+      a.querySelector('.st').innerHTML=miss?'<span class="badge gaps">'+miss+' missing</span>':(ed?'<span class="badge todo">edited</span>':'<span class="badge live">ready</span>');
+      a.querySelector('.id').textContent=fill(cur(a.dataset.e1).subject||'');
+    });
+    document.getElementById('n-edits').textContent=Object.keys(edits).length;
+  }
+  function edit(el){
+    var k=el.dataset.key, v=cur(k), isE1=el.dataset.step==='Email 1';
+    el.classList.add('editing');
+    var mb=el.querySelector('.mb'); mb.style.display='none';
+    var box=document.createElement('div'); box.className='editor';
+    if(isE1){var si=document.createElement('input');si.className='subj-in';si.value=v.subject||'';si.placeholder='Subject';el.querySelector('.mh').appendChild(si);box._si=si}
+    var ta=document.createElement('textarea'); ta.value=v.body||''; box.appendChild(ta);
+    var acts=document.createElement('div'); acts.className='acts';
+    acts.innerHTML='<button class="save" type="button">Save</button><button class="cancel" type="button">Cancel</button><span class="note">'+(canSave?'Saves to this page. Slots like {{first_name}} stay as written.':'Saving needs this page open in Superset, signed in.')+'</span>';
+    box.appendChild(acts); el.appendChild(box); ta.focus();
+    function close(){el.classList.remove('editing');box.remove();if(box._si)box._si.remove();mb.style.display='';render()}
+    acts.querySelector('.cancel').onclick=close;
+    acts.querySelector('.save').onclick=function(){
+      var val={body:ta.value}; if(isE1)val.subject=box._si.value;
+      if(!canSave){setState('Not saved: open the page in Superset, signed in.');return}
+      setState('Saving…');
+      store.set(k,val,{scope:'shared'}).then(function(){edits[k]=val;setState('Saved.');close()},function(err){setState('Not saved: '+((err&&err.code)||'error'))});
+    };
+  }
+  document.addEventListener('click',function(ev){var b=ev.target.closest('.ed');if(b){var el=b.closest('.mail');if(!el.classList.contains('editing'))edit(el)}});
+  var items=[].slice.call(document.querySelectorAll('.it'));
   function show(id){
     var p=document.getElementById(id); if(!p) return;
     [].forEach.call(document.querySelectorAll('.panel.show'),function(x){x.classList.remove('show')});
     p.classList.add('show');
     items.forEach(function(a){a.classList.toggle('sel',a.getAttribute('href')==='#'+id)});
   }
-  function route(){var id=(location.hash||'').slice(1)||__FIRST__; show(id); window.scrollTo(0,0)}
+  function route(){show((location.hash||'').slice(1)||__FIRST__); window.scrollTo(0,0)}
   window.addEventListener('hashchange',route); route();
-  function apply(){
-    var q=document.getElementById('q').value.toLowerCase();
-    items.forEach(function(a){
-      var ok=(filt==='all'||a.dataset.k===filt)&&(!q||a.textContent.toLowerCase().indexOf(q)>=0);
-      a.style.display=ok?'':'none';
-    });
-  }
-  document.getElementById('q').addEventListener('input',apply);
-  [].forEach.call(document.querySelectorAll('.seg button')||[],function(b){
-    b.addEventListener('click',function(){
-      [].forEach.call(document.querySelectorAll('.seg button'),function(x){x.classList.remove('on')});
-      b.classList.add('on'); filt=b.dataset.f; apply();
-    });
+  document.getElementById('q').addEventListener('input',function(){
+    var q=this.value.toLowerCase();
+    items.forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>=0)?'':'none'});
   });
+  render();
+  Promise.resolve(store&&store.ready).then(function(ok){
+    canSave=!!ok; if(!ok){setState('Read-only here: open in Superset, signed in, to edit.');return}
+    return Promise.all(Object.keys(RAW).map(function(k){
+      return store.get(k,{scope:'shared'}).then(function(v){if(v&&typeof v==='object'&&'body' in v)edits[k]=v},function(){});
+    })).then(render);
+  }).catch(function(){});
 })();
 '''
 
