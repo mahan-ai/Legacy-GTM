@@ -233,6 +233,12 @@ export type OutboundBasis =
   | "no_attempt_in_flight"
   | "attempt_in_flight";
 
+/** The enrollment's own invite note text, or null (a no-note invite). */
+export function inviteNoteOf(enrollment: { steps: readonly { stepId: string; text: string }[] } | null | undefined): string | null {
+  const text = enrollment?.steps.find((s) => s.stepId === "invite")?.text ?? "";
+  return text.trim() === "" ? null : text;
+}
+
 export function classifyOutbound(input: {
   isSender: boolean;
   messageType: string;
@@ -241,6 +247,8 @@ export function classifyOutbound(input: {
   text: string | undefined;
   ourMessageIds: readonly string[];
   attempts: readonly OurAttempt[];
+  /** This enrollment's own invite note, when it sent one. */
+  inviteNote?: string | null;
 }): { verdict: OutboundVerdict; matchedStepId: string | null; basis: OutboundBasis } {
   // 0. The caller must not route an inbound message here — that is
   //    events.ts's/poll's own branch.
@@ -250,6 +258,12 @@ export function classifyOutbound(input: {
 
   // 1. Our own note echoed into the new chat is NEVER a reply (PRD §6.7).
   if (input.messageType === "INVITATION") {
+    return { verdict: "ours", matchedStepId: null, basis: "invitation_echo" };
+  }
+  // 1b. 2026-11-03: Unipile also echoes the accepted note as a plain
+  //     MESSAGE (Rafiq, li-uae-network-luka-note). The text is our own
+  //     invite note word for word, so it is ours, never a human takeover.
+  if (input.inviteNote && matchesOurBody(input.text, input.inviteNote)) {
     return { verdict: "ours", matchedStepId: null, basis: "invitation_echo" };
   }
 
@@ -1012,6 +1026,7 @@ export const reattributeHeld = internalMutation({
           text: row.text,
           ourMessageIds,
           attempts,
+          inviteNote: inviteNoteOf(enrollment),
         }).verdict,
     );
     if (verdicts.includes("unresolved")) return stillHeld;

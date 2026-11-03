@@ -104,6 +104,7 @@ import * as unipile from "./unipile";
 import {
   classifyObservedInvitation,
   classifyOutbound,
+  inviteNoteOf,
   enrollmentIdFromActionKey,
   findEnrollmentByProviderOnSeat,
   foldChatMessages,
@@ -1127,6 +1128,7 @@ export const applyMessages = internalMutation({
             text: item.text,
             ourMessageIds,
             attempts,
+            inviteNote: inviteNoteOf(enrollment),
           });
           // attributeMessage reads enrollmentId off this row, so the join
           // must be on the row before the action calls it.
@@ -1166,6 +1168,7 @@ export const applyMessages = internalMutation({
           text: item.text,
           ourMessageIds,
           attempts,
+          inviteNote: inviteNoteOf(enrollment),
         });
         source = classification.verdict;
         outbound.push({

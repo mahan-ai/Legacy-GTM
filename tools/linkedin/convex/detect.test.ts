@@ -1588,3 +1588,19 @@ describe("prospect pings — scheduled once, on the first accept and the first r
     await cancelEverything(t);
   });
 });
+
+describe("2026-11-03: the accepted note echoed as a plain MESSAGE is ours", () => {
+  test("text equal to this enrollment's invite note -> ours, not a human takeover", async () => {
+    const { classifyOutbound, inviteNoteOf } = await import("./detect");
+    const note = "Hi Rafiq, I just moved to Dubai from Miami, open to a coffee?";
+    const enrollment = { steps: [{ stepId: "invite", text: note }, { stepId: "m1", text: "Thanks" }] };
+    const base = { isSender: true, messageType: "MESSAGE", messageId: "x", sentAt: 1, ourMessageIds: [], attempts: [] };
+    expect(classifyOutbound({ ...base, text: note, inviteNote: inviteNoteOf(enrollment) })).toMatchObject({
+      verdict: "ours",
+      basis: "invitation_echo",
+    });
+    expect(classifyOutbound({ ...base, text: "something Luka typed", inviteNote: inviteNoteOf(enrollment) }).verdict).toBe("human");
+    expect(inviteNoteOf({ steps: [{ stepId: "invite", text: "" }] })).toBeNull();
+    expect(classifyOutbound({ ...base, text: note, inviteNote: null }).verdict).toBe("human");
+  });
+});
