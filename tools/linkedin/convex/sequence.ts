@@ -904,6 +904,11 @@ function requireCap(
  * profile_view from seat.caps with the schema's optional weekMax/
  * hardStopWeek defaulted; sanity := SEAT_SANITY; state := seat.governState;
  * rampStage narrowed to 1..4 (throw on anything else). */
+function floorOf(cap: object): number | undefined {
+  const v = (cap as { randomisationFloorPct?: unknown }).randomisationFloorPct;
+  return typeof v === "number" ? v : undefined;
+}
+
 export function seatDescriptorFromDoc(
   seat: Doc<"seats">,
   opts?: { holidays?: readonly string[] },
@@ -928,6 +933,8 @@ export function seatDescriptorFromDoc(
         hardStopDay: invite.hardStopDay,
         weekMax: invite.weekMax ?? DEFAULT_INVITE_WEEK_MAX,
         hardStopWeek: invite.hardStopWeek ?? DEFAULT_INVITE_HARD_STOP_WEEK,
+        // Only a pinned floor rides along; the default 80 adds no key.
+        ...(floorOf(invite) !== undefined && floorOf(invite) !== 80 ? { randomisationFloorPct: floorOf(invite) } : {}),
       },
       message: { dayMax: message.dayMax, hardStopDay: message.hardStopDay },
       profile_view: { dayMax: profileView.dayMax, hardStopDay: profileView.hardStopDay },

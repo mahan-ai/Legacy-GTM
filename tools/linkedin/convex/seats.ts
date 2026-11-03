@@ -1790,7 +1790,13 @@ export function clampInvitesPerDay(requested: number): { invitesPerDay: number; 
  * PRD §2.3's values. */
 export function dailyDriverCaps(invitesPerDay: number) {
   return {
-    invite: { ...DEFAULT_SEAT_CAPS.invite, dayMax: invitesPerDay },
+    // The hard stop follows a day cap above it (the ceiling is 30 since
+    // 2026-11-03), so validateSeat's hardStopDay >= dayMax always holds.
+    invite: {
+      ...DEFAULT_SEAT_CAPS.invite,
+      dayMax: invitesPerDay,
+      hardStopDay: Math.max(DEFAULT_SEAT_CAPS.invite.hardStopDay, invitesPerDay),
+    },
     message: { ...DEFAULT_SEAT_CAPS.message },
     profile_view: { ...DEFAULT_SEAT_CAPS.profile_view },
   };

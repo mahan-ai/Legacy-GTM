@@ -3094,13 +3094,13 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     expect(d.reason).toBe("govern:kill_switch_global");
   });
 
-  test("a planner number above 16 is cut to the 16 ceiling and the cut is reported", async () => {
+  test("a planner number above 30 is cut to the 30 ceiling and the cut is reported", async () => {
     const t = newT();
     stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
-    const result = await t.action(REGISTER, dailyArgs({ invitesPerDay: 30 }));
-    expect(result.dailyCap).toEqual({ invitesPerDay: 16, clampedFrom: 30 });
+    const result = await t.action(REGISTER, dailyArgs({ invitesPerDay: 40 }));
+    expect(result.dailyCap).toEqual({ invitesPerDay: 30, clampedFrom: 40 });
     const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
-    expect(seat.caps.invite.dayMax).toBe(16);
+    expect(seat.caps.invite.dayMax).toBe(30);
   });
 
   test("Unipile's proxy in FR: refused seat:proxy_country_mismatch, the country and the fix reported, NOTHING written", async () => {
@@ -3162,8 +3162,8 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     const { invitesPerDay: _omit, ...noNumber } = dailyArgs();
     void _omit;
     await expect(t.action(REGISTER, noNumber)).rejects.toThrow(/needs invitesPerDay/);
-    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: -1 }))).rejects.toThrow(/whole number from 0 to 16/);
-    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 2.5 }))).rejects.toThrow(/whole number from 0 to 16/);
+    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: -1 }))).rejects.toThrow(/whole number from 0 to 30/);
+    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 2.5 }))).rejects.toThrow(/whole number from 0 to 30/);
     const { expectedProxyCountry: _c, ...noCountry } = dailyArgs();
     void _c;
     await expect(t.action(REGISTER, noCountry)).rejects.toThrow(/needs expectedProxyCountry/);
@@ -3522,11 +3522,11 @@ describe("2026-10-08 setSeatDailyInvites: the planner's number reaches the seat,
     expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.caps.invite.dayMax).toBe(8);
   });
 
-  test("a number above 16 is written as 16 and the cut is reported", async () => {
+  test("a number above 30 is written as 30 and the cut is reported", async () => {
     const t = newT();
     await seedSeat(t, { seatId: "luka-main", caps: CAPS });
     const result = await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 40, by: "luka" });
-    expect(result.invitesPerDay).toBe(16);
+    expect(result.invitesPerDay).toBe(30);
     expect(result.clampedFrom).toBe(40);
   });
 
@@ -3562,5 +3562,41 @@ describe("2026-10-08 setSeatDailyInvites: the planner's number reaches the seat,
     await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 2.5, by: "luka" })).rejects.toThrow(/whole number/);
     await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 5, by: "agent" })).rejects.toThrow();
     expect(await seatRuns(t)).toHaveLength(0);
+  });
+});
+
+describe("2026-11-03 setSeatDailyInvites: an operator can pin the draw floor", () => {
+  const SET_FLOOR = makeFunctionReference<"mutation">("control:setSeatDailyInvites");
+  const FLOOR_CAPS = {
+    invite: { dayMax: 16, weekMax: 80, randomisationFloorPct: 80, hardStopDay: 20, hardStopWeek: 90 },
+    message: { dayMax: 25, randomisationFloorPct: 80, hardStopDay: 30 },
+    profile_view: { dayMax: 30, randomisationFloorPct: 80, hardStopDay: 50 },
+  };
+  test("floor 100 is written; a floor outside 50..100 throws; the floor alone counts as a change", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "luka-main", caps: FLOOR_CAPS });
+    const r = await t.mutation(SET_FLOOR, { seatId: "luka-main", invitesPerDay: 16, by: "luka", randomisationFloorPct: 100 });
+    expect(r.changed).toBe(true);
+    const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect(seat.caps.invite.randomisationFloorPct).toBe(100);
+    expect(seat.caps.invite.dayMax).toBe(16);
+    await expect(
+      t.mutation(SET_FLOOR, { seatId: "luka-main", invitesPerDay: 16, by: "luka", randomisationFloorPct: 40 }),
+    ).rejects.toThrow(/50 to 100/);
+  });
+
+  test("invitesPerWeek sets weekMax and lifts the week hard stop 10 above it", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "luka-main", caps: FLOOR_CAPS });
+    const r = await t.mutation(SET_FLOOR, { seatId: "luka-main", invitesPerDay: 30, by: "luka", invitesPerWeek: 158 });
+    expect(r.changed).toBe(true);
+    const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect(seat.caps.invite.weekMax).toBe(158);
+    expect(seat.caps.invite.hardStopWeek).toBe(168);
+    expect(seat.caps.invite.dayMax).toBe(30);
+    expect(seat.caps.invite.hardStopDay).toBe(30);
+    await expect(
+      t.mutation(SET_FLOOR, { seatId: "luka-main", invitesPerDay: 30, by: "luka", invitesPerWeek: 500 }),
+    ).rejects.toThrow(/1 to 200/);
   });
 });

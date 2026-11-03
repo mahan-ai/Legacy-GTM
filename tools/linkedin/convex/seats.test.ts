@@ -1871,12 +1871,13 @@ describe("2026-10-08 section F: the roster, the planner's daily number, the prox
     expect(DAILY_DRIVER_HUMAN_RESERVE).toBe(8);
   });
 
-  test("clampInvitesPerDay: 0..16 pass (0 = no invitations), above 16 is cut to 16 and named, a typo throws", () => {
+  test("clampInvitesPerDay: 0..30 pass (0 = no invitations), above 30 is cut to 30 and named, a typo throws", () => {
     expect(clampInvitesPerDay(0)).toEqual({ invitesPerDay: 0, clampedFrom: null });
     expect(clampInvitesPerDay(1)).toEqual({ invitesPerDay: 1, clampedFrom: null });
     expect(clampInvitesPerDay(16)).toEqual({ invitesPerDay: 16, clampedFrom: null });
-    expect(clampInvitesPerDay(40)).toEqual({ invitesPerDay: 16, clampedFrom: 40 });
-    for (const bad of [-1, -3, 2.5, Number.NaN]) expect(() => clampInvitesPerDay(bad)).toThrow(/whole number from 0 to 16/);
+    expect(clampInvitesPerDay(30)).toEqual({ invitesPerDay: 30, clampedFrom: null });
+    expect(clampInvitesPerDay(40)).toEqual({ invitesPerDay: 30, clampedFrom: 40 });
+    for (const bad of [-1, -3, 2.5, Number.NaN]) expect(() => clampInvitesPerDay(bad)).toThrow(/whole number from 0 to 30/);
   });
 
   test("dailyDriverCaps: only the invite day cap follows the planner; every hard stop stays at PRD §2.3", () => {

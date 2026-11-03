@@ -749,15 +749,23 @@ describe("rampCap / effectiveDayCap", () => {
     expect(effectiveDayCap(seat({ state: "ramping", rampStage: 2 }), plan)).toBe(plan.drawnCap);
   });
 
-  test("the planner's smaller number draws a smaller cap; nothing ever passes the 16 ceiling", () => {
+  test("2026-11-03: a seat floor of 100 draws exactly dayMax, every seed", () => {
+    for (const seed of ["a", "b", "c", "d", "e", "f"]) {
+      const s = seat({ dayMax: 30 });
+      const pinned = { ...s, caps: { ...s.caps, invite: { ...s.caps.invite, randomisationFloorPct: 100 } } };
+      expect(drawDayPlan(drawInput({ seed, seat: pinned })).drawnCap).toBe(30);
+    }
+  });
+
+  test("the planner's smaller number draws a smaller cap; nothing ever passes the 30 ceiling", () => {
     const five = drawDayPlan(drawInput({ seed: "planner-5", seat: seat({ dayMax: 5 }) }));
     expect(five.drawnCap).toBeGreaterThanOrEqual(4);
     expect(five.drawnCap).toBeLessThanOrEqual(5);
     expect(effectiveDayCap(seat({ state: "active", dayMax: 5 }), five)).toBe(five.drawnCap);
 
-    const over = { ...five, drawnCap: 20 };
+    const over = { ...five, drawnCap: 40 };
     expect(effectiveDayCap(seat({ state: "active" }), over)).toBe(INVITE_DAY_CEILING);
-    expect(INVITE_DAY_CEILING).toBe(16);
+    expect(INVITE_DAY_CEILING).toBe(30);
   });
 });
 

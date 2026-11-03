@@ -1234,23 +1234,23 @@ describe("accept rate", () => {
     expect(atCap.reason).toBe("govern:ramp_cap_spent");
   });
 
-  it("the 16-a-day ceiling binds even when the seat's own dayMax says more", () => {
-    // A seat mis-set to 20 a day (hard stop 25): the drawn plan carries 20
-    // slots, the governor still stops the 17th invite in 24 hours.
+  it("the 30-a-day ceiling binds even when the seat's own dayMax says more", () => {
+    // A seat mis-set to 40 a day (hard stop 45): the drawn plan carries 40
+    // slots, the governor still stops the 31st invite in 24 hours.
     const seat = makeSeat({
       caps: {
-        invite: { dayMax: 20, weekMax: 80, hardStopDay: 25, hardStopWeek: 90 },
+        invite: { dayMax: 40, weekMax: 80, hardStopDay: 45, hardStopWeek: 90 },
         message: { dayMax: 25, hardStopDay: 30 },
         profile_view: { dayMax: 30, hardStopDay: 50 },
       },
     });
-    const plan = fixedPlan(seat, localDateKeyUTC(now), Array.from({ length: 20 }, (_, i) => now + i * 1000));
-    const fifteen: ActionRow[] = Array.from({ length: 15 }, () => row({ chargeAt: now - MINUTE_MS }));
+    const plan = fixedPlan(seat, localDateKeyUTC(now), Array.from({ length: 40 }, (_, i) => now + i * 1000));
+    const fifteen: ActionRow[] = Array.from({ length: 29 }, () => row({ chargeAt: now - MINUTE_MS }));
     const sixteenth = tPeek(makeInput({ now, seat, plan, windows: { rows: fifteen, atCap: false, asOf: 0 } }));
     expect(sixteenth.verdict).toBe("allow");
-    expect(sixteenth.snapshot.dayCap).toBe(16);
+    expect(sixteenth.snapshot.dayCap).toBe(30);
 
-    const sixteen: ActionRow[] = Array.from({ length: 16 }, () => row({ chargeAt: now - MINUTE_MS }));
+    const sixteen: ActionRow[] = Array.from({ length: 30 }, () => row({ chargeAt: now - MINUTE_MS }));
     const seventeenth = tPeek(makeInput({ now, seat, plan, windows: { rows: sixteen, atCap: false, asOf: 0 } }));
     expect(seventeenth.verdict).toBe("defer");
     expect(seventeenth.reason).toBe("govern:day_cap_spent");

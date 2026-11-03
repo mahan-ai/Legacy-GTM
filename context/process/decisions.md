@@ -984,3 +984,14 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
   - The writer agent can only say ok or hold. Any other change to the text is refused.
   - Hook and magnet rows still drive targeting, emails 2–3 and the reply agent.
 - **State:** Claude wrote the 10 first drafts from Luka's 10-30 blocks (`loops/sales-hook-magnet/tools/pair_emails_draft.py`). Luka edits them in the sheet. The code is wave W7a. The sales HOLD stays on.
+
+## 2026-11-02/03 · UAE OpenHour launch on LinkedIn (Luka)
+
+- **Ruling:** new product line OpenHour (https://nairon.ae) for Dubai brokerages and property managers. The whole GTM method is Rob Snyder's *The Power of Pull*; playbook, call script and scorecard in `context/strategy/power-of-pull.md`.
+- **Grill answers (2026-11-02):** goal is conversations booked, bar 8 by 2026-11-16. Dubai first, firms with 10+ staff, all segments, minus the giant developers. C-suite, directors, heads of leasing. Messages never mention the product ("i'm a founder, my profile carries me"). Coffee or call, their pick, 30 min. Calls run Snyder's way. No auto replies. Email joins the week of 2026-11-09. US LinkedIn campaigns on luka-main and mahan-main paused.
+- **Copy (Luka's words):** note "Hi {first_name}, I just moved to Dubai from Miami (Mahan: Toronto), open to a coffee?"; m1 coffee-or-call ask (the no-note arm carries the move line); m2 "last touch from me ... Looking to network." `tools/linkedin/uae_network_copy.json`.
+- **A/B:** note vs no-note inside each seat (hash of the Attio record id). Mahan bought Premium 2026-11-02; reconnected through a hosted-auth link.
+- **List:** 364 people at 218 Dubai firms (Property Finder 10+ agents, treg HarvestAPI current-company search, every profile re-checked; $5.25). Attio list "UAE network review"; Luka: "all approved go" (2026-11-03). Sender: `python3 -m tools.linkedin.uae_network campaigns|review|orders`.
+- **Volume:** "make sure that 30 contacts PER person go out today", "do it safely though", then "30 per day per account not 16. everytday moving forward". Engine ceiling 16 -> 30, seat draw floor 100%, weekMax 158 (150 a weekday week + the 8 human reserve). Deployed 2026-11-03, backup snap-1e9088648596. First invites 09:51 / 09:53 Dubai.
+- **Open risk:** luka-main had 266 pending invites; the engine stops at 350 pending (PENDING_STOP), about 3 days at 30/day unless old invites are withdrawn. Withdrawing them is Luka's call.
+

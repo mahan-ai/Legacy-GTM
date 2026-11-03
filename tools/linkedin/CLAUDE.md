@@ -16,8 +16,9 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
 - Dry run is the default; no LinkedIn action happens without the governor's
   decision record. `control:setDryRun` flips it; `control:pause` stops every
   write on every seat (reads continue) — the kill switch.
-- Governor caps per seat: 16 invites/day, 80/week (minus 8/week human
-  reserve), 25 messages/day, 30 profile views/day, a 90s send gap. Any halt
+- Governor caps per seat: invites/day never above `INVITE_DAY_CEILING` (30 since 2026-11-03;
+  luka-main + mahan-main run 30/day, floor 100%, 158/week, Luka "30 per day per account ...
+  everytday moving forward"), weekly cap minus 8/week human reserve, 25 messages/day, 30 profile views/day, a 90s send gap. Any halt
   (checkpoint, 429/422, status flip, accept rate <15%) requires
   `control:release` with a named human — there is no ramp-back.
 - Accept-rate floor is flag-only: `governor.ts` `ACCEPT_RATE_ENFORCED = false` flags
@@ -85,7 +86,8 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
 - `./tools/linkedin/deploy/deploy.sh --backup` — snapshot to `$HOME/backups/linkedin-engine/`, never touches git
 - `npx convex run control:status '{"now":<epoch ms>}'`
 - `npx convex run control:registerSeat '{...}'` — adopt a seat; see `docs/seat-onboarding-runbook.md`
-- `npx convex run control:setSeatDailyInvites '{"seatId":...,"invitesPerDay":N,"by":...}'` (0-16)
+- `npx convex run control:setSeatDailyInvites '{"seatId":...,"invitesPerDay":N,"by":...}'` (0-30; optional
+  `randomisationFloorPct` 50-100, `invitesPerWeek` 1-200 = weekMax, week hard stop +10)
 - `npx convex run control:setSeatProxyCountry '{"seatId":...,"country":"GB","by":...}'`
 - `npx convex run control:setDryRun '{"dryRun":false,"by":...,"reason":...}'`
 
@@ -97,6 +99,10 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
 - The seat day runs 07:00 to 02:00 seat-local (`SEAT_SANITY` 420-1560, 2026-10-19). 00:00-02:00
   belongs to the day before: key "today" with `seatDayKey`, never `localDateKey(now, seat.timezone)`.
 - No cross-seat slot de-collision — adding one is a defect (PRD review F14).
+- A day plan's window comes from the live campaigns + the modal recipient zone AT DRAW TIME. Orders for a new
+  zone added after the draw (UAE, 2026-11-03) sit outside today's slots: redraw before the window opens with
+  `npx convex run plan:redrawDay '{"seatId":<Convex _id>,"localDate":"YYYY-MM-DD","reason":"plan:redraw_..."}'`.
+- UAE network lane (`li-uae-network-*`, Asia/Dubai, no planner): `python3 -m tools.linkedin.uae_network campaigns|review|orders`.
 - The governor is deliberately not `@convex-dev/rate-limiter` (PRD §3.4).
 
 ## Docs

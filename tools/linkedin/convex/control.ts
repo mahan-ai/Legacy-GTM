@@ -3405,7 +3405,7 @@ export const rebindCampaigns = internalMutation({
 // ---------------------------------------------------------------------------
 
 export const setSeatDailyInvites = internalMutation({
-  args: { seatId: v.string(), invitesPerDay: v.number(), by: v.string() },
+  args: { seatId: v.string(), invitesPerDay: v.number(), by: v.string(), randomisationFloorPct: v.optional(v.number()), invitesPerWeek: v.optional(v.number()) },
   returns: v.object({
     refused: v.union(v.string(), v.null()),
     changed: v.boolean(),
@@ -3430,12 +3430,35 @@ export const setSeatDailyInvites = internalMutation({
     const invite = seat.caps.invite;
     if (invite === undefined) throw new Error(`setSeatDailyInvites: seat ${seat.seatId} carries no invite caps`);
     const previous = invite.dayMax;
-    if (previous === invitesPerDay) return { ...base, changed: false, invitesPerDay, previous };
+    // The day's draw is 80..100% of dayMax (pacing.ts). An operator may pin
+    // the floor (100 = exactly dayMax; Luka 2026-11-03, a day that must send
+    // its full number). 50..100 only.
+    const floor = args.randomisationFloorPct ?? invite.randomisationFloorPct;
+    if (!Number.isInteger(floor) || floor < 50 || floor > 100) {
+      throw new Error(`randomisationFloorPct must be a whole number from 50 to 100, got ${String(floor)}`);
+    }
+    // The rolling 7-day number (weekMax; the governor's ceiling is weekMax
+    // minus the human reserve). Luka 2026-11-03: 30 a day every weekday.
+    const weekMax = args.invitesPerWeek ?? invite.weekMax;
+    if (weekMax !== undefined && (!Number.isInteger(weekMax) || weekMax < 1 || weekMax > 200)) {
+      throw new Error(`invitesPerWeek must be a whole number from 1 to 200, got ${String(weekMax)}`);
+    }
+    if (previous === invitesPerDay && floor === invite.randomisationFloorPct && weekMax === invite.weekMax) {
+      return { ...base, changed: false, invitesPerDay, previous };
+    }
 
     const now = Date.now();
     const caps = {
       ...seat.caps,
-      invite: { ...invite, dayMax: invitesPerDay, hardStopDay: Math.max(invite.hardStopDay, invitesPerDay) },
+      invite: {
+        ...invite,
+        dayMax: invitesPerDay,
+        hardStopDay: Math.max(invite.hardStopDay, invitesPerDay),
+        randomisationFloorPct: floor,
+        ...(weekMax !== undefined
+          ? { weekMax, hardStopWeek: Math.max(invite.hardStopWeek ?? 0, weekMax + 10) }
+          : {}),
+      },
     };
     // The same adapter and validator the governor runs on every decision.
     validateSeat(seatDescriptorFromDoc({ ...seat, caps }));

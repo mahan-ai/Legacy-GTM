@@ -163,6 +163,8 @@ export type ActionCap = {
 export type InviteCap = ActionCap & {
   weekMax: number;
   hardStopWeek: number;
+  /** The day draw's floor, 80..100 (absent = 80). 2026-11-03. */
+  randomisationFloorPct?: number;
 };
 
 export type SeatDescriptor = {
@@ -489,7 +491,11 @@ export function drawDayPlan(input: {
   // A planner number of 0 (2026-10-08) draws 0 and an empty plan: the floor
   // of 1 below is only for a positive number. The pct draw still happens, so
   // the rng sequence under a seed is the same whatever the number.
-  const pct = uniformInt(rng, CAP_FLOOR_PCT, CAP_CEIL_PCT);
+  // The seat's own floor when set (control:setSeatDailyInvites, 2026-11-03:
+  // 100 pins the day to exactly dayMax); 80 otherwise. An unchanged floor of
+  // 80 keeps the rng sequence identical to before.
+  const floorPct = Math.min(CAP_CEIL_PCT, Math.max(CAP_FLOOR_PCT, seat.caps.invite.randomisationFloorPct ?? CAP_FLOOR_PCT));
+  const pct = uniformInt(rng, floorPct, CAP_CEIL_PCT);
   if (seat.caps.invite.dayMax === 0) {
     return emptyPlan({ seat, localDate, seed, drawnAt, drawnCap: 0 });
   }
@@ -686,8 +692,10 @@ export function nextOpenAfter(input: {
 /** The one hard per-seat safety ceiling on invitations per day (PRD §2.3's
  * "16 configured max"). Whatever `caps.invite.dayMax` says (the planner's
  * per-seat number, set by `control:setSeatDailyInvites`), the governor
- * never lets more than this many invites through in a rolling 24 hours. */
-export const INVITE_DAY_CEILING = 16;
+ * never lets more than this many invites through in a rolling 24 hours.
+ * 16 until 2026-11-03; Luka raised it to 30 for the UAE launch ("make sure
+ * that 30 contacts PER person go out today", "do it safely though"). */
+export const INVITE_DAY_CEILING = 30;
 
 export function rampCap(stage: number): number {
   const idx = stage - 1;
