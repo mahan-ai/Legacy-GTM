@@ -46,15 +46,22 @@ def _base() -> str:
 def _call(method: str, path: str) -> tuple[int, dict]:
     req = urllib.request.Request(f"{_base()}/api/v1{path}", method=method,
                                  headers={"X-API-KEY": os.environ["UNIPILE_API_KEY"], "accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            body = r.read()
-            return r.status, (json.loads(body) if body else {})
-    except urllib.error.HTTPError as e:
+    for attempt in range(3):
         try:
-            return e.code, json.loads(e.read() or b"{}")
-        except ValueError:
-            return e.code, {}
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read()
+                return r.status, (json.loads(body) if body else {})
+        except urllib.error.HTTPError as e:
+            try:
+                return e.code, json.loads(e.read() or b"{}")
+            except ValueError:
+                return e.code, {}
+        except (urllib.error.URLError, TimeoutError, OSError):
+            # 2026-11-04: a DNS blip killed the day's run after 4. A network
+            # error is retried twice, a minute apart, then counts as a failure.
+            if attempt < 2:
+                time.sleep(60)
+    return 0, {"error": "network"}
 
 
 def account_id(name_prefix: str) -> str:
