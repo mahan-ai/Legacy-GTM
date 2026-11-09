@@ -668,3 +668,20 @@ The record for these weeks lives in its sources:
 - **Pool after the pick:** 1,682 In-ICP accounts, 379 never picked (135 at 51–250, 244 at 11–50;
   `tools/planner/runs/2026-10-16-loop-oct16-pool.json`).
 - **Auto-approval** is not a standing rule (Luka: "not yet").
+
+## 11-02 → 11-09 · OpenHour UAE on LinkedIn: launched, measured, stopped
+
+- **11-02:** new product line OpenHour (https://nairon.ae); the GTM method becomes Rob Snyder's
+  *The Power of Pull* (`context/strategy/power-of-pull.md`). Luka's grill set the goal (8
+  conversations booked by 11-16), the targets (Dubai firms 10+ staff, C-suite, directors, heads of
+  leasing), his own copy (the coffee ask) and a note vs no-note A/B on luka-main and mahan-main.
+- **11-02:** 364 people at 218 firms (Property Finder 10+ agents, treg HarvestAPI search, $5.25),
+  banked in Attio and put on the review list "UAE network review".
+- **11-03:** Luka "all approved go". Engine ceiling 16 -> 30 a day per seat; first invites 09:51.
+  Note-echo bug found on Rafiq and fixed the same afternoon (`8aef94cc`).
+- **11-03 → 11-06:** about 25 invites per seat per weekday; old hand-sent pending invites
+  withdrawn 50 a day (105 of 212).
+- **11-09 10:08 Dubai:** Luka "stop all linkedin outreach"; kill switch on. 223 invited, ~19%
+  accepted, 5 real replies (all from the note arm), 0 conversations confirmed in the engine.
+  Full record: `context/history/uae-openhour-linkedin-2026-11.md`.
+

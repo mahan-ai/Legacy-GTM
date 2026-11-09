@@ -103,6 +103,8 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
   zone added after the draw (UAE, 2026-11-03) sit outside today's slots: redraw before the window opens with
   `npx convex run plan:redrawDay '{"seatId":<Convex _id>,"localDate":"YYYY-MM-DD","reason":"plan:redraw_..."}'`.
 - UAE network lane (`li-uae-network-*`, Asia/Dubai, no planner): `python3 -m tools.linkedin.uae_network campaigns|review|orders`.
+- A prospect's inbound `messages` rows can carry no `enrollmentId` (the reply is still detected: the enrollment
+  goes `replied` and Slack alerts). Count replies by `chatId`, never by joining messages on enrollmentId (2026-11-05).
 - The governor is deliberately not `@convex-dev/rate-limiter` (PRD §3.4).
 
 ## Docs

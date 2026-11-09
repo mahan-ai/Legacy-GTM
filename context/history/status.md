@@ -1,3 +1,9 @@
+> **2026-11-09 · UAE OpenHour LinkedIn: STOPPED (Luka, kill switch on 10:08 Dubai).**
+> New product line OpenHour (nairon.ae) for Dubai brokerages/PMs; Power of Pull is the method.
+> 223 of 364 invited from luka-main + mahan-main (11-03 to 11-09), ~19% accepted, 5 real replies.
+> Luka wants a completely new target list, not decided yet. Hand-off:
+> `context/history/uae-openhour-linkedin-2026-11.md`.
+
 Phase 1 live 2026-10-29: hook x magnet plumbing; rounds held until phase 2 content
 
 # Where we are, verified 2026-10-16
