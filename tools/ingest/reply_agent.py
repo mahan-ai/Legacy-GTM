@@ -5305,6 +5305,11 @@ class Agent(LeadMagnets):
         b = bookings_mod.parse_webhook(body)
         if not b:
             return {"ok": True, "action": "ignored"}
+        if str(b.get("event") or "").lower().startswith("northwell"):
+            # Northwell Data Partners' calls (Luka 2026-11-10) share the Cal.com
+            # team but are run from Northwell's own sheet, never by this agent.
+            self.log(kind="booking_ignored", why="northwell", status=b["status"])
+            return {"ok": True, "action": "ignored", "why": "northwell"}
         start = _parse_time(b.get("start"))
         when = cal_mod.when_label(start) if start else "?"
         who = ", ".join(f"{a.get('name') or ''} <{a.get('email')}>".strip() for a in b.get("attendees") or [])
@@ -14323,6 +14328,12 @@ def _booking_selftest(make, now: datetime, failures: list[str]) -> None:
            r3.get("action") == "unmatched" and top_after == top_before + 1, failures)
     _check("a ping or a trigger we don't log is ignored",
            a.handle_booking({"triggerEvent": "PING", "payload": {}}).get("action") == "ignored", failures)
+    posts_before = len(f.slack("chat.postMessage"))
+    r4 = a.handle_booking({**hook, "payload": {**hook["payload"], "uid": "bk3", "type": "northwell-intro",
+                                               "attendees": [{"name": "Aanikh Kler", "email": "a@micro1.ai"}]}})
+    _check("a Northwell booking (northwell-intro, 2026-11-10) is ignored: no thread, no Slack post",
+           r4.get("action") == "ignored" and r4.get("why") == "northwell"
+           and len(f.slack("chat.postMessage")) == posts_before, failures)
 
 
 def _digest_selftest(make, now: datetime, failures: list[str]) -> None:
