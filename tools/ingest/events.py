@@ -2095,6 +2095,18 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
 # cannot drift.
 SMARTLEAD_NEVER = ("FIRST_EMAIL_SENT",)
 
+# Campaigns on the shared Smartlead account that are not Nairon's (Luka
+# 2026-11-10): Northwell Data Partners sends `northwell/...` campaigns from the
+# same account and handles its replies from its own sheet. Their events never
+# touch Attio, Slack or the reply agent. Matched on the campaign-name prefix,
+# case folded; every live reply payload carries `campaign_name`.
+FOREIGN_CAMPAIGN_PREFIXES = ("northwell/",)
+
+
+def foreign_campaign(campaign_name: str | None) -> bool:
+    name = str(campaign_name or "").strip().lower()
+    return any(name.startswith(prefix) for prefix in FOREIGN_CAMPAIGN_PREFIXES)
+
 
 def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
                      headers: dict | None = None) -> dict:
@@ -2114,6 +2126,12 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
                    detail="FIRST_EMAIL_SENT is never subscribed and never produces an "
                           "event (would double-count emails_sent with EMAIL_SENT)")
         return {"ok": True, "ignored": raw_name}
+
+    campaign_name = str(payload.get("campaign_name") or "").strip()
+    if foreign_campaign(campaign_name):
+        stage.stop(rid, "events:ignored_event",
+                   detail=f"not a Nairon campaign: {campaign_name}")
+        return {"ok": True, "ignored": raw_name, "foreign_campaign": campaign_name}
 
     # Imported inside the function, not at module top: keeps events.py
     # importable while smartlead.py is being edited by another package in
@@ -4641,6 +4659,19 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("step_reached written from sequence_number, as text",
            keys20a.get("step_reached") == "2", failures)
     _check("no fallback address was needed", "matched_email" not in r20a, failures)
+
+    print("smartlead: a reply on a northwell/ campaign is not Nairon's (#20n, 2026-11-10)")
+    fx_nw = dict(fx_enrolled, campaign_name="northwell/buyers")
+    _enr20n, fake20n = dana_with({}, "enr-20n")
+    r20n = handle("smartlead", fx_nw, fake20n, ledger=led20, event_id="req-20n")
+    _check("northwell/ reply ignored: ok, no person, nothing written to Attio",
+           r20n.get("ok") is True and r20n.get("foreign_campaign") == "northwell/buyers"
+           and "person" not in r20n and not fake20n.merged and not fake20n.created, failures)
+    _check("northwell/ reply stopped as events:ignored_event",
+           (stop_of("req-20n") or {}).get("reason") == "events:ignored_event", failures)
+    _check("foreign_campaign: case folded; Nairon lanes and a missing name are not foreign",
+           foreign_campaign("Northwell/Sellers") and not foreign_campaign(fx_enrolled["campaign_name"])
+           and not foreign_campaign(None) and not foreign_campaign("dev-northwell/x"), failures)
 
     print("smartlead: reply from a DIFFERENT address than the enrolled one (#20b)")
     fx_other = load_fixture("event_email_reply_other_address.json")
