@@ -12,12 +12,15 @@ class FakeSmartlead:
     def __init__(self, holding=None, history=None):
         self.holding_map = holding or {}
         self.history = history or {}
-        self.added, self.paused = [], []
+        self.added, self.paused, self.posts = [], [], []
 
     def _resolve_lead_id(self, email):
         return f"lead-{email}" if email in self.history else None
 
     def _request(self, method, path, body=None):
+        if method == "POST":
+            self.posts.append((path, body))
+            return {"ok": True}
         lead = path.split("/leads/")[1].split("/")[0].removeprefix("lead-")
         return {"history": self.history[lead]}
 
@@ -176,6 +179,38 @@ def run() -> int:
     t = o.email_targets(rows)
     check("targets: E1 (website stripped to domain) and E4 only",
           [r["contact_id"] for r in t] == ["E1", "E4"] and t[0]["_domain"] == "micro1.ai" and t[1]["_last"] == "Aizarani")
+
+    print("reply answers their latest email reply, in the same thread")
+    sent1 = {"type": "SENT", "time": "2026-11-10T09:00:00Z", "stats_id": "s1", "message_id": "<m1>"}
+    rep1 = {"type": "REPLY", "time": "2026-11-11T10:00:00Z", "stats_id": "s1", "message_id": "<r1>",
+            "email_body": "<p>old</p>", "to": "luka@naironpartners.com"}
+    rep2 = {"type": "REPLY", "time": "2026-11-12T10:00:00Z", "stats_id": "s1", "message_id": "<r2>",
+            "email_body": "<p>Sure, Thursday?</p>", "to": "luka@naironpartners.com"}
+    sl = FakeSmartlead(history={"a@x.com": [sent1, rep2, rep1], "b@x.com": [sent1],
+                                "c@x.com": [sent1, rep1, {"type": "SENT", "time": None}]})
+    text = "Hi Ana,\n\nThursday works.\nLuka"
+    r = o.reply_contact(sl, side="buyers", email="A@x.com", text=text, apply=False)
+    check("dry: would send, nothing posted, their latest reply named",
+          r["result"] == "dry:would_send" and not sl.posts and r["their_reply_at"] == rep2["time"])
+    r = o.reply_contact(sl, side="buyers", email="a@x.com", text=text, cc="mahan@x.com", apply=True)
+    path, body = sl.posts[0]
+    check("apply: posts reply-email-thread on the buyers campaign", r["result"] == "sent"
+          and path == f"/campaigns/{o.SMARTLEAD['buyers'][0]}/reply-email-thread")
+    check("threads on their LATEST reply (not the older one)", body["reply_message_id"] == "<r2>"
+          and body["email_stats_id"] == "s1" and body["reply_email_body"] == "<p>Sure, Thursday?</p>")
+    check("text goes as plain HTML paragraphs, no signature, cc kept",
+          body["email_body"] == "<p>Hi Ana,</p><p>Thursday works.<br>Luka</p>" and body["add_signature"] is False
+          and body["cc"] == "mahan@x.com")
+    sl.posts.clear()
+    check("no reply from them -> refused", o.reply_contact(sl, side="buyers", email="b@x.com", text=text,
+                                                         apply=True)["result"] == "refused:no_reply_in_thread")
+    check("our answer already queued -> refused, never twice", o.reply_contact(
+        sl, side="buyers", email="c@x.com", text=text, apply=True)["result"] == "refused:already_answered")
+    check("not in Smartlead -> refused", o.reply_contact(sl, side="buyers", email="z@x.com", text=text,
+                                                       apply=True)["result"] == "refused:not_in_smartlead")
+    check("em dash in the answer -> refused", o.reply_contact(sl, side="buyers", email="a@x.com", text="a — b",
+                                                            apply=True)["result"] == "refused:em_dash")
+    check("nothing posted for any refusal", not sl.posts)
 
     print("engine campaign rows")
     r = o.campaign_row("luka-main", None)

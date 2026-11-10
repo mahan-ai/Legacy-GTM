@@ -14,6 +14,8 @@ python3 -m tools.northwell.outreach send ROWS.csv --apply    # adds leads to Sma
 python3 -m tools.northwell.outreach find-emails ROWS.csv          # dry: lists who needs an email, no lookups
 python3 -m tools.northwell.outreach find-emails ROWS.csv --apply [--cap-usd N]   # the finder's email chain, paid
 python3 -m tools.northwell.outreach status ROWS.csv               # replies on both channels + which stop to run
+python3 -m tools.northwell.outreach reply --contact C001 --side buyers --email E \
+    --text-file answer.txt [--cc E] [--apply]   # Luka's approved answer, same thread, same mailbox
 python3 -m tools.northwell.outreach stop --contact C001 --side buyers --email E --order-key K \
     --why replied-email|replied-linkedin|manual [--apply]
 python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]   # after the seed test
@@ -63,6 +65,12 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   no Cal.com calendar; Grok adds him to each invite).
 
 ## Gotchas
+
+- `reply` answers their LATEST Smartlead REPLY and refuses when an answer of ours is already
+  after it (or queued), so a second run never sends twice. No signature is added: the text
+  carries Luka's sign-off. Proven live on the seed 2026-11-10 (SENT from luka@naironpartners.com,
+  same thread). Smartlead linked the seed reply Luka sent from luka@naironai.com, a different
+  address from the one emailed.
 
 - `control:resume` restarts every live campaign on every seat: pause anything that should
   stay quiet first (`EngineClient(dry_run=False).activate_campaign(cid, live=False, ...)`).

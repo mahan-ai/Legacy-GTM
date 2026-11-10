@@ -16,6 +16,8 @@ Everything is dry by default; `--apply` is the only thing that writes.
   python3 -m tools.northwell.outreach send ROWS.csv [--apply]
   python3 -m tools.northwell.outreach find-emails ROWS.csv [--apply] [--cap-usd N]
   python3 -m tools.northwell.outreach status ROWS.csv
+  python3 -m tools.northwell.outreach reply --contact ID --side buyers|sellers --email E
+      (--text T | --text-file F) [--cc E] [--apply]
   python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]
   python3 -m tools.northwell.outreach stop --contact ID --side buyers|sellers
       [--email E] [--order-key K] --why replied-email|replied-linkedin|manual [--apply]
@@ -67,6 +69,7 @@ LI_FIELDS = ("linkedin_note", "linkedin_message_1", "linkedin_message_2")
 RESULT_FIELDS = ("contact_id", "email_result", "email_campaign", "linkedin_result",
                  "linkedin_campaign", "linkedin_order_key")
 EMAIL_RESULT_FIELDS = ("contact_id", "email", "email_verification", "email_source", "result")
+REPLY_FIELDS = ("contact_id", "email", "campaign", "their_reply_at", "from_mailbox", "result")
 STATUS_FIELDS = ("contact_id", "emails_sent", "email_replied", "last_reply_at", "reply_preview",
                  "linkedin_state", "next_step")
 # Engine enrollment states that mean the person answered on LinkedIn.
@@ -283,8 +286,7 @@ def email_status(sl, campaign_name: str, email: str) -> dict:
     lead_id = sl._resolve_lead_id(email.lower()) if cid else None
     if not lead_id:
         return {"emails_sent": "", "email_replied": "not_found", "last_reply_at": "", "reply_preview": ""}
-    data = sl._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history") or {}
-    items = [i for i in (data.get("history") if isinstance(data, dict) else data) or [] if isinstance(i, dict)]
+    items = history_items(sl, cid, lead_id)
     sent = [i for i in items if str(i.get("type") or "").upper() == "SENT"]
     replies = sorted((i for i in items if str(i.get("type") or "").upper() == "REPLY"),
                      key=lambda i: str(i.get("time") or ""))
@@ -318,6 +320,57 @@ def status_rows(rows: list[dict], sl, engine) -> list[dict]:
             st["next_step"] = "draft the answer"
         out.append(st)
     return out
+
+
+def history_items(sl, cid: str, lead_id: str) -> list[dict]:
+    data = sl._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history") or {}
+    return [i for i in (data.get("history") if isinstance(data, dict) else data) or [] if isinstance(i, dict)]
+
+
+def reply_target(items: list[dict]) -> tuple[dict | None, str]:
+    """(their latest reply, why there is none). Its ids are what
+    reply-email-thread needs to answer inside the same thread, from the
+    mailbox that emailed them (the shape tools/ingest/reply_agent.py `_gather`
+    builds). An answer of ours already after it (or still queued) is refused,
+    so a second run never sends twice."""
+    replies = [i for i in items if str(i.get("type") or "").upper() == "REPLY"
+               and i.get("stats_id") and i.get("message_id")]
+    if not replies:
+        return None, "no_reply_in_thread"
+    last = max(replies, key=lambda i: str(i.get("time") or ""))
+    after = [i for i in items if str(i.get("type") or "").upper() == "SENT"
+             and (not i.get("time") or str(i["time"]) > str(last.get("time") or ""))]
+    if after:
+        return None, "already_answered"
+    return {"stats_id": last["stats_id"], "message_id": last["message_id"], "time": str(last.get("time") or ""),
+            "email_body": last.get("email_body") or "", "to": str(last.get("to") or "")}, ""
+
+
+def reply_contact(sl, *, side: str, email: str, text: str, cc: str = "", apply: bool) -> dict:
+    """Send Luka's approved answer to the contact's latest email reply, in the
+    same thread. Dry (apply False) reads Smartlead and sends nothing."""
+    from tools.ingest.reply_agent import text_to_html
+    cid, name = SMARTLEAD[side]
+    res = {"email": email, "campaign": name, "their_reply_at": "", "from_mailbox": "", "result": ""}
+    problem = "empty_text" if not text.strip() else text_problem([text])
+    if problem:
+        return {**res, "result": f"refused:{problem}"}
+    lead_id = sl._resolve_lead_id(email.strip().lower())
+    if not lead_id:
+        return {**res, "result": "refused:not_in_smartlead"}
+    target, why = reply_target(history_items(sl, cid, lead_id))
+    if not target:
+        return {**res, "result": f"refused:{why}"}
+    res.update(their_reply_at=target["time"], from_mailbox=target["to"])
+    if not apply:
+        return {**res, "result": "dry:would_send"}
+    body = {"email_stats_id": target["stats_id"], "email_body": text_to_html(text), "add_signature": False,
+            "reply_message_id": target["message_id"], "reply_email_time": target["time"],
+            "reply_email_body": target["email_body"]}
+    if cc.strip():
+        body["cc"] = cc.strip()
+    sl._request("POST", f"/campaigns/{cid}/reply-email-thread", body=body)
+    return {**res, "result": "sent"}
 
 
 def bare_domain(value: str) -> str:
@@ -400,13 +453,13 @@ def write_results(results: list[dict], label: str) -> Path:
     RUNS.mkdir(parents=True, exist_ok=True)
     stem = RUNS / f"{dt.datetime.now().strftime('%Y-%m-%d-%H%M%S')}-{label}"
     fields = (STATUS_FIELDS if label == "status" else EMAIL_RESULT_FIELDS if label.startswith("emails")
-              else RESULT_FIELDS)
+              else REPLY_FIELDS if label.startswith("reply") else RESULT_FIELDS)
     with open(f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(results)
     with open(f"{stem}.json", "w", encoding="utf-8") as f:
-        counts = {} if label == "status" or label.startswith("emails") else tally(results)
+        counts = {} if label == "status" or label.startswith(("emails", "reply")) else tally(results)
         json.dump({"label": label, "arrived": len(results), "counts": counts, "rows": results}, f, indent=1)
     return Path(f"{stem}.csv")
 
@@ -462,6 +515,22 @@ def cmd_find_emails(path: str, apply: bool, cap_usd: float | None) -> None:
     print(f"results: {out}")
 
 
+def cmd_reply(a) -> None:
+    if bool(a.text) == bool(a.text_file):
+        raise SystemExit("give exactly one of --text or --text-file")
+    text = a.text if a.text else Path(a.text_file).read_text(encoding="utf-8")
+    sl, _ = _clients(a.apply)
+    r = {"contact_id": a.contact, **reply_contact(sl, side=a.side, email=a.email, text=text, cc=a.cc or "",
+                                                  apply=a.apply)}
+    out = write_results([r], "reply-" + ("apply" if a.apply else "dry"))
+    print(f"{a.contact} {a.email}: {r['result']}"
+          + (f" (their reply {r['their_reply_at']}, from {r['from_mailbox'] or 'the mailbox that emailed them'})"
+             if r["their_reply_at"] else ""))
+    print(f"results: {out}")
+    if r["result"].startswith("dry:"):
+        print("DRY RUN: nothing was sent. Re-run with --apply.")
+
+
 def cmd_status(path: str) -> None:
     sl, engine = _clients(False)
     results = status_rows(read_rows(path), sl, engine)
@@ -501,6 +570,14 @@ def main(argv: list[str] | None = None) -> int:
     fe = sub.add_parser("find-emails"); fe.add_argument("rows"); fe.add_argument("--apply", action="store_true")
     fe.add_argument("--cap-usd", type=float)
     stt = sub.add_parser("status"); stt.add_argument("rows")
+    rp = sub.add_parser("reply")
+    rp.add_argument("--contact", required=True)
+    rp.add_argument("--side", required=True, choices=list(SMARTLEAD))
+    rp.add_argument("--email", required=True)
+    rp.add_argument("--text")
+    rp.add_argument("--text-file")
+    rp.add_argument("--cc")
+    rp.add_argument("--apply", action="store_true")
     st = sub.add_parser("start"); st.add_argument("--side", required=True, choices=list(SMARTLEAD)); st.add_argument("--apply", action="store_true")
     sp = sub.add_parser("stop")
     sp.add_argument("--contact", required=True)
@@ -521,6 +598,8 @@ def main(argv: list[str] | None = None) -> int:
         cmd_find_emails(a.rows, a.apply, a.cap_usd)
     elif a.cmd == "status":
         cmd_status(a.rows)
+    elif a.cmd == "reply":
+        cmd_reply(a)
     elif a.cmd == "start":
         cmd_start(a.side, a.apply)
     elif a.cmd == "stop":
