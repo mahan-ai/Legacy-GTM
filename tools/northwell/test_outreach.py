@@ -1,0 +1,151 @@
+"""Northwell outreach selftest: fake Smartlead and engine, no network.
+
+  python3 -m tools.northwell.test_outreach
+"""
+from __future__ import annotations
+
+from tools.linkedin.engine_client import EngineRejected
+from tools.northwell import outreach as o
+
+
+class FakeSmartlead:
+    def __init__(self, holding=None):
+        self.holding_map = holding or {}
+        self.added, self.paused = [], []
+
+    def campaigns_holding(self, emails):
+        return {e: set(self.holding_map[e]) for e in emails if e in self.holding_map}
+
+    def add_lead(self, cid, lead):
+        self.added.append((cid, lead))
+        return True
+
+    def pause_lead(self, cid, email):
+        self.paused.append((cid, email))
+        return True
+
+
+class FakeEngine:
+    def __init__(self, held=None, refuse=None):
+        self.held = held or {}
+        self.refuse = refuse
+        self.orders, self.cancelled = [], []
+
+    def holding(self, person_ids):
+        return {p: self.held[p] for p in person_ids if p in self.held}
+
+    def submit_order(self, order):
+        if self.refuse:
+            raise EngineRejected(self.refuse, code=self.refuse, status=409)
+        self.orders.append(order)
+        return {"state": "queued"}
+
+    def cancel_order(self, **kw):
+        self.cancelled.append(kw)
+        return {}
+
+
+def row(**over):
+    base = {"contact_id": "C001", "side": "buyer", "market": "US", "name": "Aanikh Kler",
+            "company": "micro1", "email": "aanikh@micro1.ai",
+            "linkedin_url": "https://www.linkedin.com/in/aanikh-kler/", "linkedin_seat": "luka-main",
+            "subject_1": "data partners", "email_1": "Hi Aanikh,\n\nfirst email",
+            "email_2": "second", "email_3": "third", "linkedin_note": "Hi Aanikh, quick one on data partners",
+            "linkedin_message_1": "thanks for connecting", "linkedin_message_2": "last one", "approved": "yes"}
+    base.update(over)
+    return base
+
+
+def run() -> int:
+    failures: list[str] = []
+
+    def check(label, cond):
+        print(f"  {'PASS' if cond else 'FAIL'}  {label}")
+        if not cond:
+            failures.append(label)
+
+    print("headers are matched case- and space-insensitively")
+    check("'LinkedIn Message 1' -> linkedin_message_1", o.norm_key("LinkedIn Message 1") == "linkedin_message_1")
+    check("'contact id' -> contact_id", o.norm_key(" contact id ") == "contact_id")
+
+    print("an approved buyer row sends both channels, no Attio")
+    sl, en = FakeSmartlead(), FakeEngine()
+    res = o.send_rows([row()], sl, en, openhour=set(), now_ms=1)
+    check("email added to northwell/buyers", res[0]["email_result"] == "added"
+          and sl.added[0][0] == o.SMARTLEAD["buyers"][0] and res[0]["email_campaign"] == "northwell/buyers")
+    check("all 4 email fields go as custom variables",
+          set(sl.added[0][1]["custom_variables"]) == set(o.EMAIL_FIELDS) and sl.added[0][1]["first_name"] == "Aanikh")
+    order = en.orders[0]
+    check("LinkedIn order on Luka's seat, no Attio id, US timezone",
+          order["campaignId"] == "li-northwell-luka" and order["attioRecordId"] == ""
+          and order["personId"] == "nw-C001" and order["recipientTimezone"] == "America/New_York")
+    check("order key returned for stop", res[0]["linkedin_order_key"] == order["orderKey"] != "")
+    check("public identifier keeps the URL's case", order["publicIdentifier"] == "aanikh-kler")
+    sl, en = FakeSmartlead(), FakeEngine()
+    o.send_rows([row(contact_id="C9", linkedin_url="https://linkedin.com/in/Aanikh-Kler")], sl, en,
+                openhour={"aanikh-kler"}, now_ms=1)
+    check("OpenHour match ignores case", not en.orders)
+
+    print("unapproved rows are never sent")
+    sl, en = FakeSmartlead(), FakeEngine()
+    res = o.send_rows([row(approved="")], sl, en, openhour=set(), now_ms=1)
+    check("no result, no lead, no order", res == [] and not sl.added and not en.orders)
+
+    print("exclusions: Nairon campaigns, OpenHour list, repeats")
+    sl, en = FakeSmartlead({"aanikh@micro1.ai": {"999"}}), FakeEngine()
+    res = o.send_rows([row()], sl, en, openhour={"aanikh-kler"}, now_ms=1)
+    check("email in a Nairon campaign is excluded", res[0]["email_result"] == "excluded:in_nairon_campaign" and not sl.added)
+    check("LinkedIn on the OpenHour list is excluded", res[0]["linkedin_result"] == "excluded:openhour_list" and not en.orders)
+    sl, en = FakeSmartlead({"aanikh@micro1.ai": {o.SMARTLEAD["buyers"][0]}}), FakeEngine({"nw-C001": {"queued"}})
+    res = o.send_rows([row()], sl, en, openhour=set(), now_ms=1)
+    check("already in northwell/buyers: not added twice", res[0]["email_result"] == "already_enrolled" and not sl.added)
+    check("already ordered: no second order", res[0]["linkedin_result"] == "already_ordered" and not en.orders)
+
+    print("copy checks")
+    sl, en = FakeSmartlead(), FakeEngine()
+    res = o.send_rows([row(contact_id="C2", email_2="a — b", linkedin_note="x" * 281)], sl, en, openhour=set(), now_ms=1)
+    check("em dash blocks the email", res[0]["email_result"] == "skipped:em_dash")
+    check("a note over 280 characters blocks LinkedIn", res[0]["linkedin_result"] == "skipped:note_too_long")
+    res = o.send_rows([row(contact_id="C3", email_1="Hi {{first_name}}", linkedin_seat="filip-main")],
+                      sl, en, openhour=set(), now_ms=1)
+    check("an unfilled variable blocks the email", res[0]["email_result"] == "skipped:unfilled_variable")
+    check("an unknown seat blocks LinkedIn", res[0]["linkedin_result"] == "skipped:unknown_seat")
+    check("nothing was sent for bad rows", not sl.added and not en.orders)
+
+    print("a seller in the UAE goes to northwell/sellers, Dubai time, Mahan's seat")
+    sl, en = FakeSmartlead(), FakeEngine()
+    res = o.send_rows([row(contact_id="S1", side="seller", market="UAE", linkedin_seat="mahan-main")],
+                      sl, en, openhour=set(), now_ms=1)
+    check("sellers campaign", sl.added[0][0] == o.SMARTLEAD["sellers"][0])
+    check("Mahan's engine campaign, Asia/Dubai",
+          en.orders[0]["campaignId"] == "li-northwell-mahan" and en.orders[0]["recipientTimezone"] == "Asia/Dubai")
+
+    print("an engine refusal is reported, not raised")
+    sl, en = FakeSmartlead(), FakeEngine(refuse="order:seat_not_premium")
+    res = o.send_rows([row()], sl, en, openhour=set(), now_ms=1)
+    check("refused:<code>", res[0]["linkedin_result"] == "refused:order:seat_not_premium")
+
+    print("stop: a reply on one channel stops the other")
+    sl, en = FakeSmartlead(), FakeEngine()
+    out = o.stop_contact(sl, en, side="buyers", email="A@x.com", order_key="k1", why="replied-email")
+    check("email reply cancels LinkedIn only", out == {"email": "", "linkedin": "cancelled"}
+          and en.cancelled[0]["code"] == "sequence:replied" and not sl.paused)
+    sl, en = FakeSmartlead(), FakeEngine()
+    out = o.stop_contact(sl, en, side="sellers", email="A@x.com", order_key="k1", why="replied-linkedin")
+    check("LinkedIn reply pauses the email only", out == {"email": "paused", "linkedin": ""}
+          and sl.paused == [(o.SMARTLEAD["sellers"][0], "a@x.com")] and not en.cancelled)
+    sl, en = FakeSmartlead(), FakeEngine()
+    out = o.stop_contact(sl, en, side="buyers", email="a@x.com", order_key="k1", why="manual")
+    check("manual stops both", out == {"email": "paused", "linkedin": "cancelled"}
+          and en.cancelled[0]["code"] == "sequence:order_cancelled")
+
+    print("engine campaign rows")
+    r = o.campaign_row("luka-main", None)
+    check("not live, note variant, no approval stamp", r["live"] is False and r["variant"] == "note" and "copyApprovedAt" not in r)
+
+    print("\nall checks passed" if not failures else f"\n{len(failures)} FAILED")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(run())

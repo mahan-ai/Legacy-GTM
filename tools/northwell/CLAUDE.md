@@ -1,0 +1,56 @@
+# tools/northwell — Northwell Data Partners outreach (email + LinkedIn)
+
+Northwell is Luka and Mahan's separate AI-data brokerage brand (validation started
+2026-11-10). This tool is Grok Bot's one command for its outreach. The plan, the
+Grok prompt and the research live in the nairon-validation repo,
+`docs/ai-data-brokering/9-validation/`.
+
+## Commands
+
+```bash
+set -a && . ./.env && set +a
+python3 -m tools.northwell.outreach send ROWS.csv            # dry: reads Smartlead + engine, writes nothing
+python3 -m tools.northwell.outreach send ROWS.csv --apply    # adds leads to Smartlead, orders LinkedIn
+python3 -m tools.northwell.outreach stop --contact C001 --side buyers --email E --order-key K \
+    --why replied-email|replied-linkedin|manual [--apply]
+python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]   # after the seed test
+python3 -m tools.northwell.outreach campaigns [--live] [--apply]           # engine campaigns
+python3 -m tools.northwell.outreach --selftest
+```
+
+ROWS.csv = the Contacts tab of the Buy-side or Sell-side validation sheet, exported by
+Grok. Results: `runs/<date-time>-send-<dry|apply>.{csv,json}`; Grok copies the CSV's
+email result, campaign and linkedin order key back to the sheet (`stop` needs the key).
+
+## Where things are
+
+| Thing | Where |
+|---|---|
+| Buy-side sheet | `11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk` (Companies, Contacts, Messages, Calls) |
+| Sell-side sheet | `1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4` |
+| Smartlead | `northwell/buyers` 4439088 on naironpartners.com (5 mailboxes); `northwell/sellers` 4439097 on nairongroup.com + naironglobal.com (10). Every email per contact: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, `{{email_3}}`, days 0/3/8, Dubai 09:00-18:00 Mon-Fri |
+| LinkedIn engine | `li-northwell-luka` (luka-main), `li-northwell-mahan` (mahan-main), note on every invite, recipient-local 09:00-17:00 Mon-Fri |
+
+## Hard rules
+
+- **No Attio** (Luka 2026-11-10). Engine orders carry `attioRecordId: ""`; the engine's
+  Attio mirror skips them (`convex/attio.ts` `runMirror`).
+- **Nairon's reply agent never sees Northwell.** `tools/ingest/events.py`
+  `foreign_campaign` stops every Smartlead event from a `northwell/` campaign. Keep every
+  Northwell campaign name starting `northwell/`.
+- **Email only from Luka's mailboxes;** LinkedIn from both seats.
+- **Nobody hears from both brands:** `send` skips an email already in any Nairon
+  Smartlead campaign and a LinkedIn profile on the OpenHour list.
+- **A reply on one channel stops the other** (`stop --why replied-email` cancels the
+  LinkedIn order; `--why replied-linkedin` pauses the Smartlead lead).
+- Only rows with `approved = yes` send. No em dashes, no `{` left in any text, LinkedIn
+  note at most 280 characters.
+
+## Gotchas
+
+- The engine's global kill switch (`control:pause`) has been on since 2026-11-09.
+  Orders queue but nothing sends until Luka resumes it, and resuming also restarts
+  Filip's live `li-sales-l4-filip-no-note` unless it is paused first.
+- New Smartlead campaigns are drafts: seed-test with one lead you own, read it, then
+  `start`.
+- A `note` campaign order is refused on a seat without Premium (`refused:` in results).
