@@ -14,6 +14,7 @@ Everything is dry by default; `--apply` is the only thing that writes.
 
   python3 -m tools.northwell.outreach campaigns [--live] [--apply]
   python3 -m tools.northwell.outreach send ROWS.csv [--apply]
+  python3 -m tools.northwell.outreach status ROWS.csv
   python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]
   python3 -m tools.northwell.outreach stop --contact ID --side buyers|sellers
       [--email E] [--order-key K] --why replied-email|replied-linkedin|manual [--apply]
@@ -64,6 +65,10 @@ EMAIL_FIELDS = ("subject_1", "email_1", "email_2", "email_3")
 LI_FIELDS = ("linkedin_note", "linkedin_message_1", "linkedin_message_2")
 RESULT_FIELDS = ("contact_id", "email_result", "email_campaign", "linkedin_result",
                  "linkedin_campaign", "linkedin_order_key")
+STATUS_FIELDS = ("contact_id", "emails_sent", "email_replied", "last_reply_at", "reply_preview",
+                 "linkedin_state", "next_step")
+# Engine enrollment states that mean the person answered on LinkedIn.
+LI_REPLIED = ("replied",)
 
 
 # ─────────────────────────────────────────────────────────────── pure parts
@@ -263,17 +268,69 @@ def tally(results: list[dict]) -> dict[str, int]:
     return counts
 
 
+def plain_text(html: str) -> str:
+    text = re.sub(r"<br\s*/?>|</p>", "\n", html or "", flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def email_status(sl, campaign_name: str, email: str) -> dict:
+    """Sent and reply counts from Smartlead's message history (types SENT and
+    REPLY, the shape tools/ingest/dev_relay.py reads)."""
+    cid = next((c for c, n in SMARTLEAD.values() if n == campaign_name), None)
+    lead_id = sl._resolve_lead_id(email.lower()) if cid else None
+    if not lead_id:
+        return {"emails_sent": "", "email_replied": "not_found", "last_reply_at": "", "reply_preview": ""}
+    data = sl._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history") or {}
+    items = [i for i in (data.get("history") if isinstance(data, dict) else data) or [] if isinstance(i, dict)]
+    sent = [i for i in items if str(i.get("type") or "").upper() == "SENT"]
+    replies = sorted((i for i in items if str(i.get("type") or "").upper() == "REPLY"),
+                     key=lambda i: str(i.get("time") or ""))
+    last = replies[-1] if replies else {}
+    return {"emails_sent": str(len(sent)), "email_replied": "yes" if replies else "no",
+            "last_reply_at": str(last.get("time") or ""), "reply_preview": plain_text(last.get("email_body", ""))[:300]}
+
+
+def status_rows(rows: list[dict], sl, engine) -> list[dict]:
+    """Where each sent contact stands, and the stop Grok should run when a
+    reply on one channel has not yet stopped the other."""
+    out = []
+    for row in rows:
+        if not (row.get("email_campaign") or row.get("linkedin_order_key")):
+            continue
+        st = dict.fromkeys(STATUS_FIELDS, "")
+        st["contact_id"] = row.get("contact_id", "")
+        if row.get("email_campaign") and row.get("email"):
+            st.update(email_status(sl, row["email_campaign"], row["email"]))
+        if row.get("linkedin_order_key"):
+            order = engine.get_order(row["linkedin_order_key"])
+            st["linkedin_state"] = (order or {}).get("state") or "not_found"
+        li_replied = st["linkedin_state"] in LI_REPLIED
+        li_running = st["linkedin_state"] not in ("", "not_found") and not li_replied \
+            and not st["linkedin_state"].startswith("ended")
+        if st["email_replied"] == "yes" and li_running:
+            st["next_step"] = "stop --why replied-email"
+        elif li_replied and st["email_replied"] == "no":
+            st["next_step"] = "stop --why replied-linkedin"
+        elif st["email_replied"] == "yes" or li_replied:
+            st["next_step"] = "draft the answer"
+        out.append(st)
+    return out
+
+
 def write_results(results: list[dict], label: str) -> Path:
     """The run report (tools/CLAUDE.md: every run writes runs/<date>-<label>.json)
     plus a CSV twin Grok copies back into the sheet."""
     RUNS.mkdir(parents=True, exist_ok=True)
     stem = RUNS / f"{dt.datetime.now().strftime('%Y-%m-%d-%H%M%S')}-{label}"
+    fields = STATUS_FIELDS if label == "status" else RESULT_FIELDS
     with open(f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=RESULT_FIELDS)
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(results)
     with open(f"{stem}.json", "w", encoding="utf-8") as f:
-        json.dump({"label": label, "arrived": len(results), "counts": tally(results), "rows": results}, f, indent=1)
+        counts = {} if label == "status" else tally(results)
+        json.dump({"label": label, "arrived": len(results), "counts": counts, "rows": results}, f, indent=1)
     return Path(f"{stem}.csv")
 
 
@@ -313,6 +370,18 @@ def cmd_send(path: str, apply: bool) -> None:
         print("DRY RUN: nothing was sent. Re-run with --apply.")
 
 
+def cmd_status(path: str) -> None:
+    sl, engine = _clients(False)
+    results = status_rows(read_rows(path), sl, engine)
+    out = write_results(results, "status")
+    for r in results:
+        if r["next_step"]:
+            print(f"{r['contact_id']}: {r['next_step']} · email replied {r['email_replied']} · "
+                  f"linkedin {r['linkedin_state']} · {r['reply_preview'][:80]}")
+    print(f"{len(results)} contacts checked, {sum(1 for r in results if r['next_step'])} need action")
+    print(f"results: {out}")
+
+
 def cmd_start(side: str, apply: bool) -> None:
     sl, _ = _clients(apply)
     cid, name = SMARTLEAD[side]
@@ -337,6 +406,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd")
     c = sub.add_parser("campaigns"); c.add_argument("--live", action="store_true"); c.add_argument("--apply", action="store_true")
     s = sub.add_parser("send"); s.add_argument("rows"); s.add_argument("--apply", action="store_true")
+    stt = sub.add_parser("status"); stt.add_argument("rows")
     st = sub.add_parser("start"); st.add_argument("--side", required=True, choices=list(SMARTLEAD)); st.add_argument("--apply", action="store_true")
     sp = sub.add_parser("stop")
     sp.add_argument("--contact", required=True)
@@ -353,6 +423,8 @@ def main(argv: list[str] | None = None) -> int:
         cmd_campaigns(a.live, a.apply)
     elif a.cmd == "send":
         cmd_send(a.rows, a.apply)
+    elif a.cmd == "status":
+        cmd_status(a.rows)
     elif a.cmd == "start":
         cmd_start(a.side, a.apply)
     elif a.cmd == "stop":

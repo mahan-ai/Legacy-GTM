@@ -11,6 +11,7 @@ Grok prompt and the research live in the nairon-validation repo,
 set -a && . ./.env && set +a
 python3 -m tools.northwell.outreach send ROWS.csv            # dry: reads Smartlead + engine, writes nothing
 python3 -m tools.northwell.outreach send ROWS.csv --apply    # adds leads to Smartlead, orders LinkedIn
+python3 -m tools.northwell.outreach status ROWS.csv               # replies on both channels + which stop to run
 python3 -m tools.northwell.outreach stop --contact C001 --side buyers --email E --order-key K \
     --why replied-email|replied-linkedin|manual [--apply]
 python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]   # after the seed test

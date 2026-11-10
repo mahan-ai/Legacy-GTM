@@ -9,9 +9,17 @@ from tools.northwell import outreach as o
 
 
 class FakeSmartlead:
-    def __init__(self, holding=None):
+    def __init__(self, holding=None, history=None):
         self.holding_map = holding or {}
+        self.history = history or {}
         self.added, self.paused = [], []
+
+    def _resolve_lead_id(self, email):
+        return f"lead-{email}" if email in self.history else None
+
+    def _request(self, method, path, body=None):
+        lead = path.split("/leads/")[1].split("/")[0].removeprefix("lead-")
+        return {"history": self.history[lead]}
 
     def campaigns_holding(self, emails):
         return {e: set(self.holding_map[e]) for e in emails if e in self.holding_map}
@@ -43,6 +51,9 @@ class FakeEngine:
     def cancel_order(self, **kw):
         self.cancelled.append(kw)
         return {}
+
+    def get_order(self, key):
+        return {"state": self.held.get(key)} if key in self.held else None
 
 
 def row(**over):
@@ -138,6 +149,23 @@ def run() -> int:
     out = o.stop_contact(sl, en, side="buyers", email="a@x.com", order_key="k1", why="manual")
     check("manual stops both", out == {"email": "paused", "linkedin": "cancelled"}
           and en.cancelled[0]["code"] == "sequence:order_cancelled")
+
+    print("status: who replied where, and which stop to run")
+    hist = {"a@x.com": [{"type": "SENT", "time": "2026-11-11T05:00:00Z"},
+                        {"type": "REPLY", "time": "2026-11-11T09:00:00Z", "email_body": "<p>Sure, <b>Tuesday</b> works</p>"}],
+            "b@x.com": [{"type": "SENT", "time": "2026-11-11T05:00:00Z"}]}
+    sl, en = FakeSmartlead(history=hist), FakeEngine({"k-a": "invite_sent", "k-b": "replied", "k-c": "replied"})
+    rows = [{"contact_id": "A", "email": "a@x.com", "email_campaign": "northwell/buyers", "linkedin_order_key": "k-a"},
+            {"contact_id": "B", "email": "b@x.com", "email_campaign": "northwell/sellers", "linkedin_order_key": "k-b"},
+            {"contact_id": "C", "linkedin_order_key": "k-c"},
+            {"contact_id": "D", "email": "d@x.com"}]
+    st = {r["contact_id"]: r for r in o.status_rows(rows, sl, en)}
+    check("email reply with LinkedIn still running -> stop LinkedIn",
+          st["A"]["email_replied"] == "yes" and st["A"]["next_step"] == "stop --why replied-email"
+          and st["A"]["reply_preview"] == "Sure, Tuesday works" and st["A"]["emails_sent"] == "1")
+    check("LinkedIn reply with email still running -> pause the email", st["B"]["next_step"] == "stop --why replied-linkedin")
+    check("LinkedIn-only reply -> draft the answer", st["C"]["next_step"] == "draft the answer")
+    check("a contact never sent is not listed", "D" not in st)
 
     print("engine campaign rows")
     r = o.campaign_row("luka-main", None)
