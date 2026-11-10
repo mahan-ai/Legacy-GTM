@@ -997,3 +997,13 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-11-03) "withdraw old please", then "we dont need to withdraw all 212 today. we can do 50 per day for the next 4 days or so": luka-main's hand-sent pending invites older than 60 days come off 50 a day after the send window (`tools/linkedin/withdraw_old_invites.py`). 105 done by 11-06.
 - (Luka, 2026-11-09 10:08 Dubai) "stop all linkedin outreach": global kill switch (`control:pause`, by luka), 59 open slots cancelled, all three seats. Then: "i want to completely change the list. i want to target some other people." The new targets are not decided. Hand-off: `context/history/uae-openhour-linkedin-2026-11.md`.
 
+## 2026-11-10 · Northwell Data Partners outreach (Luka's grill)
+
+- **Ruling:** Northwell, Luka and Mahan's AI-data brokerage brand, runs a 2-week validation whose only jobs are booking conversations and preparing for them (no scorecards). Plan and Grok prompt: nairon-validation `docs/ai-data-brokering/9-validation/`.
+- **No Attio** ("no attio for this work please. we just use google sheet"): two Google Sheets (Buy-side / Sell-side validation), Grok Bot operates, Luka manages copy per persona with Grok.
+- **Email only from Luka** on Nairon's Smartlead account ("same smartlead account, dont move accounts just assign specific domains to specific campaigns"): `northwell/buyers` (naironpartners.com) and `northwell/sellers` (nairongroup.com + naironglobal.com), "3 domains across 2 campaigns 100% custom. even follow ups". Start now; redirect the 3 domains to northwelldata.com once the site is live.
+- **LinkedIn from both seats** through the engine, Grok runs `tools/northwell` (`send` + `stop`); a reply on one channel stops the other. Anyone in Nairon PM or OpenHour outreach is skipped.
+- Nairon's reply agent skips `northwell/` campaigns (`events.foreign_campaign`, prod 18169eb9). The engine skips its Attio mirror for orders with no Attio record (e65e61d0).
+- "Cancel all of it" (OpenHour leftovers): the 4 `li-uae-network-*` campaigns paused. "Pause Filip's, then resume": Filip's campaign paused, kill switch lifted 2026-11-10.
+- Calls: Luka and Mahan together via the Nairon AI team event `northwell-intro`.
+
