@@ -822,6 +822,14 @@ async function runMirror(ctx: ActionCtx, req: MirrorRequest): Promise<void> {
   const { facts, transition, providerEventId, occurredAtMs, content, failureEventId } = req;
   const apiKey = env.ATTIO_API_KEY;
 
+  // Orders placed with no Attio record by design (Northwell, Luka
+  // 2026-11-10: "no attio for this work"; its tracking lives in a Google
+  // Sheet). Nothing to mirror, so no Attio call and no failure alert.
+  if (!facts.attioRecordId) {
+    logLine({ eventId: failureEventId, providerEventId, transition, outcome: "skipped", reason: "no_attio_record" });
+    return;
+  }
+
   async function fail(code: string): Promise<void> {
     logLine({ eventId: failureEventId, providerEventId, transition, outcome: "failed", code });
     // See open issue 2: only the send path has a real actionEvents id to

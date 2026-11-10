@@ -957,6 +957,18 @@ describe("mirrorEvent — detection-path transitions", () => {
     expect(alerts).toHaveLength(1);
     expect(alerts[0].args.kind).toBe("attio_mirror_failed");
   });
+
+  test("an order placed with no Attio record (Northwell, attioRecordId '') is skipped: no Attio call, no alert", async () => {
+    const t = newT();
+    const { seatId, personId, campaignId } = await seedBase(t, { enrollmentOverrides: { attioRecordId: "" } });
+    const fake = makeFakeAttio({ campaign_enrollments: [], people: [] });
+    install(fake);
+    const eventId = await seedActionEvent(t, { seatId, actionType: "invite", stepId: "invite", personId, campaignId });
+    await t.action(MIRROR_REF, { eventId });
+
+    expect(fake.requests).toHaveLength(0);
+    expect(await scheduledSlackAlerts(t)).toHaveLength(0);
+  });
 });
 
 // ===========================================================================
