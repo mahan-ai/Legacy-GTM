@@ -585,13 +585,32 @@ async function recordOutcome(ctx: ActionCtx, facts: AlertRecordFacts, result: Sl
   });
 }
 
-/** The one path every entry point shares: post once, record once. */
+/** The kinds allowed to post, from the deployment's `SLACK_ALERT_KINDS`
+ * (comma-separated). Unset or empty: every kind posts. Luka 2026-11-10
+ * set it to the prospect pings only ("keep replies and connects. delete
+ * all seat problems all other garbage"). */
+export function slackPostedKinds(): ReadonlySet<string> | null {
+  const vars: Readonly<Record<string, string | undefined>> = env;
+  const kinds = (vars.SLACK_ALERT_KINDS ?? "").split(",").map((k) => k.trim()).filter(Boolean);
+  return kinds.length > 0 ? new Set(kinds) : null;
+}
+
+/** The one path every entry point shares: post once, record once. A muted
+ * kind is recorded as handled (so standing conditions don't re-raise every
+ * sweep) with a muted note, and never reaches Slack. */
 async function postAndRecord(
   ctx: ActionCtx,
   text: string,
   facts: AlertRecordFacts,
   blocks?: readonly unknown[],
 ): Promise<SlackPostResult> {
+  const posted = slackPostedKinds();
+  if (posted !== null && !posted.has(facts.kind)) {
+    const muted: SlackPostResult = { ok: true, status: null, error: null, retryAfterSec: null };
+    const detail = [facts.detail, "muted: not posted to Slack"].filter(Boolean).join(" · ");
+    await recordOutcome(ctx, { ...facts, detail }, muted);
+    return muted;
+  }
   const result = await postSlack(slackConfigFromEnv(), text, globalThis.fetch, blocks);
   await recordOutcome(ctx, facts, result);
   return result;

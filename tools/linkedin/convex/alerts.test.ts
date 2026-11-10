@@ -556,6 +556,39 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
     expect(runs[0].runId).toBe(`alert:penalty:${eventId}:${FIXED_NOW}#ratelimited;retry_after=30s`);
   });
 
+  test("SLACK_ALERT_KINDS mutes every other kind: no fetch, recorded as handled with a muted note", async () => {
+    Object.assign(env, { SLACK_ALERT_KINDS: "prospect_replied,prospect_accepted" });
+    try {
+      const t = newT();
+      const { fn, calls } = fetchStub([SLACK_OK]);
+      vi.stubGlobal("fetch", fn);
+
+      await t.action(RAISE_REF, { kind: "day_cap_early", at: FIXED_NOW, detail: "capHitAt=x" });
+
+      expect(calls).toHaveLength(0);
+      const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+      expect(runs).toHaveLength(1);
+      expect(runs[0].applied).toBe(true);
+    } finally {
+      Object.assign(env, { SLACK_ALERT_KINDS: "" });
+    }
+  });
+
+  test("SLACK_ALERT_KINDS lets a listed kind through to Slack", async () => {
+    Object.assign(env, { SLACK_ALERT_KINDS: "ledger_unbalanced" });
+    try {
+      const t = newT();
+      const { fn, calls } = fetchStub([SLACK_OK]);
+      vi.stubGlobal("fetch", fn);
+
+      await t.action(RAISE_REF, { kind: "ledger_unbalanced", at: FIXED_NOW });
+
+      expect(calls).toHaveLength(1);
+    } finally {
+      Object.assign(env, { SLACK_ALERT_KINDS: "" });
+    }
+  });
+
   test("no bot token set: no fetch, recorded undelivered not_configured", async () => {
     Object.assign(env, { SLACK_BOT_TOKEN: "" });
     const t = newT();
