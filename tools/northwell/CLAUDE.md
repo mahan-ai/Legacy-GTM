@@ -54,8 +54,8 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 - Engine: `li-northwell-luka` and `li-northwell-mahan` live; global kill switch off since 10 Nov
   (`control:resume`, by luka); OpenHour's 4 `li-uae-network-*` and Filip's
   `li-sales-l4-filip-no-note` paused first, so only Northwell can send.
-- Booking: https://cal.com/team/nairon-ai/northwell-intro (collective, all team members;
-  Mahan becomes a host when he joins the Nairon AI team).
+- Booking: https://cal.com/team/nairon-ai/northwell-intro, books on Luka's calendar (Mahan has
+  no Cal.com calendar; Grok adds him to each invite).
 
 ## Gotchas
 
