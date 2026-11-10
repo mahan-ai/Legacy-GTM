@@ -14,6 +14,7 @@ Everything is dry by default; `--apply` is the only thing that writes.
 
   python3 -m tools.northwell.outreach campaigns [--live] [--apply]
   python3 -m tools.northwell.outreach send ROWS.csv [--apply]
+  python3 -m tools.northwell.outreach find-emails ROWS.csv [--apply] [--cap-usd N]
   python3 -m tools.northwell.outreach status ROWS.csv
   python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]
   python3 -m tools.northwell.outreach stop --contact ID --side buyers|sellers
@@ -65,6 +66,7 @@ EMAIL_FIELDS = ("subject_1", "email_1", "email_2", "email_3")
 LI_FIELDS = ("linkedin_note", "linkedin_message_1", "linkedin_message_2")
 RESULT_FIELDS = ("contact_id", "email_result", "email_campaign", "linkedin_result",
                  "linkedin_campaign", "linkedin_order_key")
+EMAIL_RESULT_FIELDS = ("contact_id", "email", "email_verification", "email_source", "result")
 STATUS_FIELDS = ("contact_id", "emails_sent", "email_replied", "last_reply_at", "reply_preview",
                  "linkedin_state", "next_step")
 # Engine enrollment states that mean the person answered on LinkedIn.
@@ -318,18 +320,93 @@ def status_rows(rows: list[dict], sl, engine) -> list[dict]:
     return out
 
 
+def bare_domain(value: str) -> str:
+    v = re.sub(r"^https?://", "", (value or "").strip().lower()).split("/")[0]
+    return v.removeprefix("www.")
+
+
+def email_targets(rows: list[dict]) -> list[dict]:
+    """Rows that still need an email: a contact id, a first and last name, a
+    company domain (a `domain` or `website` column), and no email yet."""
+    out = []
+    for row in rows:
+        first, last = split_name(row)
+        domain = bare_domain(row.get("domain") or row.get("website") or "")
+        if row.get("contact_id") and not row.get("email") and first and last and "." in domain:
+            out.append({**row, "_first": first, "_last": last, "_domain": domain})
+    return out
+
+
+def find_emails(targets: list[dict], *, cap_usd: float | None = None, stations=None) -> tuple[list[dict], float]:
+    """The finder's own email chain, station for station as tools/finder/contact.py
+    runs it, without Attio: catch-all probe, the company's pattern, Findymail ->
+    Prospeo -> Anymailfinder, the vulnv check, one more vendor for a rejected find.
+    Only a Verified or Catch-all address is returned as found."""
+    import os
+    from tools.finder import convention, finders, verify as verify_mod
+    from tools.finder.apify import ApifyClient
+    from tools.finder.budget import Budget
+    from tools.finder.config import load as load_config
+    from tools.finder.contact import FLAGS, REASONS, PickPerson, _not_personal, _second_pass
+    from tools.finder.http import urllib_transport
+    from tools.finder.models import Account
+    from tools.ingest.ledger import Ledger
+    from tools.ingest.write import SENDABLE_VERIFICATION
+
+    cfg = load_config()
+    budget = Budget(cfg["usd_per_run"] if cap_usd is None else cap_usd, cfg["unit_cost_usd"])
+    ledger = Ledger("northwell-emails", REASONS, FLAGS)
+    apify = ApifyClient()
+    accounts: dict[str, Account] = {}
+    people = []
+    for t in targets:
+        acct = accounts.setdefault(t["_domain"], Account(
+            record_id=f"nw-acct:{t['_domain']}", name=t.get("company") or t["_domain"], domain=t["_domain"],
+            linkedin=None, employee_range=None, sub_niche=[], sweep_state=None, catch_all=None,
+            email_convention=None, known_emails=[]))
+        people.append(PickPerson(account=acct, first_name=t["_first"], last_name=t["_last"],
+                                 job_title=t.get("role") or None, linkedin=t.get("linkedin_url") or None,
+                                 record_id=person_id(t)))
+    calls: list = []
+    catch_all = convention.probe_catch_all(list(accounts), apify=apify, config=cfg, budget=budget, evidence={})
+    with_email, no_email = convention.apply_convention(people, ledger.stage("convention"), apify=apify,
+                                                       config=cfg, budget=budget, catch_all=catch_all)
+    vendors = finders.build_vendors(cfg, os.environ, transport=urllib_transport)
+    found, _ = finders.run_waterfall(no_email, ledger.stage("finders"), vendors=vendors, on_found=lambda f: None,
+                                     budget=budget, config=cfg, calls=calls, screen=_not_personal)
+    verified = verify_mod.verify(with_email + found, ledger.stage("verify"), apify=apify, config=cfg,
+                                 budget=budget, catch_all=catch_all)
+    _, reverified = _second_pass(with_email + found, ledger=ledger, vendors=vendors, cfg=cfg, budget=budget,
+                                 apify=apify, catch_all=catch_all, on_found=lambda f: None, calls=calls)
+    good = {p.record_id: p for p in list(verified) + list(reverified)
+            if p.email and p.email_verification in SENDABLE_VERIFICATION}
+    results = []
+    for t, p in zip(targets, people):
+        g = good.get(p.record_id)
+        if g:
+            results.append({"contact_id": t["contact_id"], "email": g.email, "email_verification": g.email_verification,
+                            "email_source": g.email_source or "", "result": "found"})
+        else:
+            grade = p.email_verification or ""
+            results.append({"contact_id": t["contact_id"], "email": "", "email_verification": grade,
+                            "email_source": p.email_source or "",
+                            "result": f"not_sendable:{grade}" if p.email else "not_found"})
+    return results, round(budget.spent_usd, 4)
+
+
 def write_results(results: list[dict], label: str) -> Path:
     """The run report (tools/CLAUDE.md: every run writes runs/<date>-<label>.json)
     plus a CSV twin Grok copies back into the sheet."""
     RUNS.mkdir(parents=True, exist_ok=True)
     stem = RUNS / f"{dt.datetime.now().strftime('%Y-%m-%d-%H%M%S')}-{label}"
-    fields = STATUS_FIELDS if label == "status" else RESULT_FIELDS
+    fields = (STATUS_FIELDS if label == "status" else EMAIL_RESULT_FIELDS if label.startswith("emails")
+              else RESULT_FIELDS)
     with open(f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(results)
     with open(f"{stem}.json", "w", encoding="utf-8") as f:
-        counts = {} if label == "status" else tally(results)
+        counts = {} if label == "status" or label.startswith("emails") else tally(results)
         json.dump({"label": label, "arrived": len(results), "counts": counts, "rows": results}, f, indent=1)
     return Path(f"{stem}.csv")
 
@@ -370,6 +447,21 @@ def cmd_send(path: str, apply: bool) -> None:
         print("DRY RUN: nothing was sent. Re-run with --apply.")
 
 
+def cmd_find_emails(path: str, apply: bool, cap_usd: float | None) -> None:
+    targets = email_targets(read_rows(path))
+    print(f"{len(targets)} contacts need an email (name + company domain, no email yet)")
+    if not apply:
+        for t in targets[:10]:
+            print(f"  {t['contact_id']}: {t['_first']} {t['_last']} @ {t['_domain']}")
+        print("DRY RUN: no lookups (lookups cost credits). Re-run with --apply.")
+        return
+    results, spent = find_emails(targets, cap_usd=cap_usd)
+    out = write_results(results, "emails")
+    found = sum(1 for r in results if r["result"] == "found")
+    print(f"found {found} of {len(results)} · spent ${spent}")
+    print(f"results: {out}")
+
+
 def cmd_status(path: str) -> None:
     sl, engine = _clients(False)
     results = status_rows(read_rows(path), sl, engine)
@@ -406,6 +498,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd")
     c = sub.add_parser("campaigns"); c.add_argument("--live", action="store_true"); c.add_argument("--apply", action="store_true")
     s = sub.add_parser("send"); s.add_argument("rows"); s.add_argument("--apply", action="store_true")
+    fe = sub.add_parser("find-emails"); fe.add_argument("rows"); fe.add_argument("--apply", action="store_true")
+    fe.add_argument("--cap-usd", type=float)
     stt = sub.add_parser("status"); stt.add_argument("rows")
     st = sub.add_parser("start"); st.add_argument("--side", required=True, choices=list(SMARTLEAD)); st.add_argument("--apply", action="store_true")
     sp = sub.add_parser("stop")
@@ -423,6 +517,8 @@ def main(argv: list[str] | None = None) -> int:
         cmd_campaigns(a.live, a.apply)
     elif a.cmd == "send":
         cmd_send(a.rows, a.apply)
+    elif a.cmd == "find-emails":
+        cmd_find_emails(a.rows, a.apply, a.cap_usd)
     elif a.cmd == "status":
         cmd_status(a.rows)
     elif a.cmd == "start":

@@ -11,6 +11,8 @@ Grok prompt and the research live in the nairon-validation repo,
 set -a && . ./.env && set +a
 python3 -m tools.northwell.outreach send ROWS.csv            # dry: reads Smartlead + engine, writes nothing
 python3 -m tools.northwell.outreach send ROWS.csv --apply    # adds leads to Smartlead, orders LinkedIn
+python3 -m tools.northwell.outreach find-emails ROWS.csv          # dry: lists who needs an email, no lookups
+python3 -m tools.northwell.outreach find-emails ROWS.csv --apply [--cap-usd N]   # the finder's email chain, paid
 python3 -m tools.northwell.outreach status ROWS.csv               # replies on both channels + which stop to run
 python3 -m tools.northwell.outreach stop --contact C001 --side buyers --email E --order-key K \
     --why replied-email|replied-linkedin|manual [--apply]
@@ -22,6 +24,9 @@ python3 -m tools.northwell.outreach --selftest
 ROWS.csv = the Contacts tab of the Buy-side or Sell-side validation sheet, exported by
 Grok. Results: `runs/<date-time>-send-<dry|apply>.{csv,json}`; Grok copies the CSV's
 email result, campaign and linkedin order key back to the sheet (`stop` needs the key).
+`find-emails` needs name, contact id and the Contacts tab's `website` column; it writes
+`runs/<date-time>-emails.{csv,json}` and only a Verified or Catch-all address counts as found
+(about $0.02-0.05 a contact; first live run 2026-11-10: 2 of 2 Verified, $0.047).
 
 ## Where things are
 

@@ -167,6 +167,16 @@ def run() -> int:
     check("LinkedIn-only reply -> draft the answer", st["C"]["next_step"] == "draft the answer")
     check("a contact never sent is not listed", "D" not in st)
 
+    print("find-emails picks rows with a name and a company domain, and no email yet")
+    rows = [{"contact_id": "E1", "name": "Aanikh Kler", "website": "https://www.micro1.ai/", "email": ""},
+            {"contact_id": "E2", "name": "Aanikh Kler", "domain": "micro1.ai", "email": "a@micro1.ai"},
+            {"contact_id": "E3", "name": "Cher", "domain": "x.com"},
+            {"contact_id": "E4", "first_name": "Luna", "last_name": "Aizarani", "domain": "mercor.com"},
+            {"contact_id": "", "name": "No Id", "domain": "x.com"}]
+    t = o.email_targets(rows)
+    check("targets: E1 (website stripped to domain) and E4 only",
+          [r["contact_id"] for r in t] == ["E1", "E4"] and t[0]["_domain"] == "micro1.ai" and t[1]["_last"] == "Aizarani")
+
     print("engine campaign rows")
     r = o.campaign_row("luka-main", None)
     check("not live, note variant, no approval stamp", r["live"] is False and r["variant"] == "note" and "copyApprovedAt" not in r)
