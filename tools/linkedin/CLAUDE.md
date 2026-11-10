@@ -38,6 +38,10 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
 - Secrets live only in `.env`/`.env.local` or the Convex deployment env —
   never print a Unipile hosted-auth link, API key, or webhook secret
   anywhere, run reports included.
+- **Only replies and accepts post to Slack** (Luka 2026-11-10: "keep replies and connects. delete
+  all seat problems all other garbage"): deployment env `SLACK_ALERT_KINDS=prospect_replied,prospect_accepted`.
+  Every other kind (seat problems included) is recorded in `runs`/report:daily with a muted note, never
+  posted. Unset the var to post everything again.
 - Slack alerts go through the Nairon Slack app (`SLACK_BOT_TOKEN` +
   `SLACK_ALERTS_CHANNEL`), never an incoming webhook; delivery = the
   response body's `ok`, not HTTP status.
