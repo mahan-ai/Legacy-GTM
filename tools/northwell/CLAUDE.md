@@ -1,8 +1,8 @@
 # tools/northwell — Northwell Data Partners outreach (email + LinkedIn)
 
 Northwell is Luka and Mahan's separate AI-data brokerage brand (validation started
-2026-11-10). This tool is Grok Bot's one command for its outreach. The plan, the
-Grok prompt and the research live in the nairon-validation repo,
+2026-11-10). This tool is the one command both Grok Bots (Luka: buyers, Mahan: sellers) use for outreach. The plan, the
+two Grok prompts (`grok-prompt-buyers.md`, `grok-prompt-sellers.md`) and the research live in the nairon-validation repo,
 `docs/ai-data-brokering/9-validation/`.
 
 ## Commands
