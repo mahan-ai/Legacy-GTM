@@ -997,6 +997,12 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-11-03) "withdraw old please", then "we dont need to withdraw all 212 today. we can do 50 per day for the next 4 days or so": luka-main's hand-sent pending invites older than 60 days come off 50 a day after the send window (`tools/linkedin/withdraw_old_invites.py`). 105 done by 11-06.
 - (Luka, 2026-11-09 10:08 Dubai) "stop all linkedin outreach": global kill switch (`control:pause`, by luka), 59 open slots cancelled, all three seats. Then: "i want to completely change the list. i want to target some other people." The new targets are not decided. Hand-off: `context/history/uae-openhour-linkedin-2026-11.md`.
 
+## 2026-11-12 · Grok's warm-path lookup through the LinkedIn engine
+
+- **Ruling:** Grok may look up warm paths through the engine, never Unipile directly (Luka: "can you see how we can allow grokbot to use our linkedin engine safely to find warm connections"); cap "30 per seat" a day.
+- Built: `convex/network.ts` + facade `POST /network/lookup` (person: degree and the seat's mutual connections; company: the seat's connections there), `tools/riverwell/outreach.py network`. Own budget, separate from the invite path's profile reads; 60 s apart; seat-local 08:00-21:00; stops on pause, halt, dry run, 429 or checkpoint; 7-day cache. Proven live on luka-main (Ishwinder Bawa: 2nd degree, one mutual, Saeed Amidi).
+- The saved connection list from the first sketch was dropped: the target lookup answers "am I connected to X" and the company search answers "who in my network is at Y", with fewer LinkedIn reads and no change to the accept poll.
+
 ## 2026-11-12 · Northwell is now Riverwell
 
 - **Ruling:** the brand is Riverwell (riverwelldata.com; renamed 11 Nov 2026). Luka: "rename all and make sure all are push with all the latest info". The 2026-11-10 entry below keeps the Northwell names it was written with.

@@ -42,6 +42,12 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
   all seat problems all other garbage"): deployment env `SLACK_ALERT_KINDS=prospect_replied,prospect_accepted`.
   Every other kind (seat problems included) is recorded in `runs`/report:daily with a muted note, never
   posted. Unset the var to post everything again.
+- **Warm-path lookups are read-only and budgeted on their own** (Luka 2026-11-12, "30 per seat"):
+  `network.ts` counts them in `networkLookups`, never as `profile_view`, so they cannot eat the
+  invite path's profile reads. 30 per seat per rolling 24h, 60 s apart, seat-local 08:00-21:00,
+  refused while the engine is paused or dry or the seat is paused/halted/locked/not running; a 429
+  or checkpoint stops the seat's lookups for 24h; repeats within 7 days are served from the table.
+  Grok reaches it only through `tools/riverwell/outreach.py network`, never Unipile directly.
 - Slack alerts go through the Nairon Slack app (`SLACK_BOT_TOKEN` +
   `SLACK_ALERTS_CHANNEL`), never an incoming webhook; delivery = the
   response body's `ok`, not HTTP status.
@@ -76,6 +82,7 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
 | `convex/orders.ts` | campaign/order intake from the facade |
 | `convex/control.ts` | operator verbs (seat register/pause/caps) |
 | `convex/alerts.ts` | prospect-reply/accept Slack pings |
+| `convex/network.ts` | warm-path lookup (facade `POST /network/lookup`): a person's degree + the seat's mutuals, or the seat's connections at a company; own budget |
 | `convex/unipile.ts` / `http.ts` | Unipile v1 client + webhook ingress |
 | `convex/timezones.ts`, `reasons.ts` | mirrors of the `.py` source files |
 | `convex/ops.ts` | test-only race/lateness probes, never route-reachable |

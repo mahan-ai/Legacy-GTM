@@ -16,6 +16,8 @@ python3 -m tools.riverwell.outreach send ROWS.csv --apply    # adds leads to Sma
 python3 -m tools.riverwell.outreach find-emails ROWS.csv          # dry: lists who needs an email, no lookups
 python3 -m tools.riverwell.outreach find-emails ROWS.csv --apply [--cap-usd N]   # the finder's email chain, paid
 python3 -m tools.riverwell.outreach status ROWS.csv               # replies on both channels + which stop to run
+python3 -m tools.riverwell.outreach network --linkedin URL [--seat luka-main|mahan-main]  # degree + mutual connections
+python3 -m tools.riverwell.outreach network --company NAME [--seat ...]                 # the seat's connections there
 python3 -m tools.riverwell.outreach reply --contact C001 --side buyers --email E \
     --text-file answer.txt [--cc E] [--apply]   # Luka's approved answer, same thread, same mailbox
 python3 -m tools.riverwell.outreach stop --contact C001 --side buyers --email E --order-key K \
@@ -73,6 +75,12 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   The old https://cal.com/team/nairon-ai/northwell-intro is retired.
 
 ## Gotchas
+
+- `network` goes through the engine (`convex/network.ts`): 30 lookups per seat per day, 60 s apart
+  (the command waits out a short gap by itself), seat-local 08:00-21:00, repeats within 7 days free.
+  It runs live with no `--apply` (read-only on LinkedIn). Results land in `runs/*-network.csv`,
+  which git ignores (names from Luka's and Mahan's networks). Company mode matches the company
+  keyword, so contractors of a firm (Mercor's experts) show up too: judge each person.
 
 - `reply` answers their LATEST Smartlead REPLY and refuses when an answer of ours is already
   after it (or queued), so a second run never sends twice. No signature is added: the text
