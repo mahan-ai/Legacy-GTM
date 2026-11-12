@@ -711,6 +711,12 @@ def their_words(ev: dict, text: str | None) -> str:
     return reply_body(text, first, last)
 
 
+# Riverwell's calls (named Northwell until 2026-11-12; Luka 2026-11-10) are run
+# from Riverwell's own sheet, never by this agent. Cal.com event slugs, case
+# folded; `data-strategy-session` is the riverwelldata.com booking event.
+FOREIGN_BOOKING_EVENTS = ("riverwell", "northwell", "data-strategy-session")
+
+
 def text_to_html(text: str) -> str:
     """Plain text to plain-looking HTML: one `<p>` per paragraph, `<br>` for
     a single line break. Escaped; no styling, no tracking."""
@@ -5305,11 +5311,9 @@ class Agent(LeadMagnets):
         b = bookings_mod.parse_webhook(body)
         if not b:
             return {"ok": True, "action": "ignored"}
-        if str(b.get("event") or "").lower().startswith("northwell"):
-            # Northwell Data Partners' calls (Luka 2026-11-10) share the Cal.com
-            # team but are run from Northwell's own sheet, never by this agent.
-            self.log(kind="booking_ignored", why="northwell", status=b["status"])
-            return {"ok": True, "action": "ignored", "why": "northwell"}
+        if str(b.get("event") or "").lower().startswith(FOREIGN_BOOKING_EVENTS):
+            self.log(kind="booking_ignored", why="riverwell", event=b.get("event"), status=b["status"])
+            return {"ok": True, "action": "ignored", "why": "riverwell"}
         start = _parse_time(b.get("start"))
         when = cal_mod.when_label(start) if start else "?"
         who = ", ".join(f"{a.get('name') or ''} <{a.get('email')}>".strip() for a in b.get("attendees") or [])
@@ -14332,8 +14336,13 @@ def _booking_selftest(make, now: datetime, failures: list[str]) -> None:
     r4 = a.handle_booking({**hook, "payload": {**hook["payload"], "uid": "bk3", "type": "northwell-intro",
                                                "attendees": [{"name": "Aanikh Kler", "email": "a@micro1.ai"}]}})
     _check("a Northwell booking (northwell-intro, 2026-11-10) is ignored: no thread, no Slack post",
-           r4.get("action") == "ignored" and r4.get("why") == "northwell"
+           r4.get("action") == "ignored" and r4.get("why") == "riverwell"
            and len(f.slack("chat.postMessage")) == posts_before, failures)
+    for i, slug in enumerate(("riverwell-intro", "data-strategy-session")):
+        r5 = a.handle_booking({**hook, "payload": {**hook["payload"], "uid": f"bk-rw{i}", "type": slug,
+                                                   "attendees": [{"name": "Aanikh Kler", "email": "a@micro1.ai"}]}})
+        _check(f"a Riverwell booking ({slug}, 2026-11-12) is ignored: no Slack post",
+               r5.get("why") == "riverwell" and len(f.slack("chat.postMessage")) == posts_before, failures)
 
 
 def _digest_selftest(make, now: datetime, failures: list[str]) -> None:

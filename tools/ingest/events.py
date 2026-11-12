@@ -2096,11 +2096,12 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
 SMARTLEAD_NEVER = ("FIRST_EMAIL_SENT",)
 
 # Campaigns on the shared Smartlead account that are not Nairon's (Luka
-# 2026-11-10): Northwell Data Partners sends `northwell/...` campaigns from the
-# same account and handles its replies from its own sheet. Their events never
-# touch Attio, Slack or the reply agent. Matched on the campaign-name prefix,
-# case folded; every live reply payload carries `campaign_name`.
-FOREIGN_CAMPAIGN_PREFIXES = ("northwell/",)
+# 2026-11-10): Riverwell (named Northwell until 2026-11-12) sends
+# `riverwell/...` campaigns from the same account and handles its replies from
+# its own sheet. Their events never touch Attio, Slack or the reply agent.
+# Matched on the campaign-name prefix, case folded; every live reply payload
+# carries `campaign_name`. `northwell/` stays as a backstop for the old names.
+FOREIGN_CAMPAIGN_PREFIXES = ("riverwell/", "northwell/")
 
 
 def foreign_campaign(campaign_name: str | None) -> bool:
@@ -4672,6 +4673,12 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("foreign_campaign: case folded; Nairon lanes and a missing name are not foreign",
            foreign_campaign("Northwell/Sellers") and not foreign_campaign(fx_enrolled["campaign_name"])
            and not foreign_campaign(None) and not foreign_campaign("dev-northwell/x"), failures)
+    _enr20r, fake20r = dana_with({}, "enr-20r")
+    r20r = handle("smartlead", dict(fx_enrolled, campaign_name="riverwell/buyers"), fake20r,
+                  ledger=led20, event_id="req-20r")
+    _check("riverwell/ reply ignored too (the 2026-11-12 rename): nothing written to Attio",
+           r20r.get("foreign_campaign") == "riverwell/buyers" and not fake20r.merged and not fake20r.created
+           and foreign_campaign("Riverwell/Sellers"), failures)
 
     print("smartlead: reply from a DIFFERENT address than the enrolled one (#20b)")
     fx_other = load_fixture("event_email_reply_other_address.json")
