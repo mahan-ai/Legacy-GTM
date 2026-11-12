@@ -584,6 +584,19 @@ class EngineClient:
         status, raw = self._post("/suppression", {"asOf": as_of, "verdicts": verdicts})
         return self._expect_ok(status, raw, "push_suppression")
 
+    # ------------------------------------------------------------- network
+
+    def network_lookup(self, seat_id: str, kind: str, target: str, by: str) -> dict:
+        """`POST /network/lookup` (convex/network.ts, Luka 2026-11-12): for a
+        `person` (profile URL or slug), the seat's degree to them and the
+        seat's connections who know them; for a `company`, the seat's
+        connections who work there. Read-only on LinkedIn, but it spends the
+        seat's lookup budget (30 a day), so it runs whatever `dry_run` says.
+        Every answer is a 200 whose `status` is ok, cached, refused or failed."""
+        status, raw = self._do_request("POST", "/network/lookup",
+                                       {"seat": seat_id, "kind": kind, "target": target, "by": by})
+        return self._expect_ok(status, raw, "network_lookup")
+
     # ------------------------------------------------------------- reports
 
     def report_daily(self, date: str | None = None) -> dict:

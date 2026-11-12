@@ -16,6 +16,7 @@ Everything is dry by default; `--apply` is the only thing that writes.
   python3 -m tools.riverwell.outreach send ROWS.csv [--apply]
   python3 -m tools.riverwell.outreach find-emails ROWS.csv [--apply] [--cap-usd N]
   python3 -m tools.riverwell.outreach status ROWS.csv
+  python3 -m tools.riverwell.outreach network (--linkedin URL | --company NAME) [--seat luka-main|mahan-main]
   python3 -m tools.riverwell.outreach reply --contact ID --side buyers|sellers --email E
       (--text T | --text-file F) [--cc E] [--apply]
   python3 -m tools.riverwell.outreach start --side buyers|sellers [--apply]
@@ -70,6 +71,7 @@ RESULT_FIELDS = ("contact_id", "email_result", "email_campaign", "linkedin_resul
                  "linkedin_campaign", "linkedin_order_key")
 EMAIL_RESULT_FIELDS = ("contact_id", "email", "email_verification", "email_source", "result")
 REPLY_FIELDS = ("contact_id", "email", "campaign", "their_reply_at", "from_mailbox", "result")
+NETWORK_FIELDS = ("seat", "kind", "target", "target_name", "degree", "shared", "person", "headline", "linkedin_url")
 STATUS_FIELDS = ("contact_id", "emails_sent", "email_replied", "last_reply_at", "reply_preview",
                  "linkedin_state", "next_step")
 # Engine enrollment states that mean the person answered on LinkedIn.
@@ -374,6 +376,34 @@ def reply_contact(sl, *, side: str, email: str, text: str, cc: str = "", apply: 
     return {**res, "result": "sent"}
 
 
+DEGREE = {"FIRST_DEGREE": "1st", "SECOND_DEGREE": "2nd", "THIRD_DEGREE": "3rd", "OUT_OF_NETWORK": "out of network"}
+
+
+def network_lookup(engine, *, seat: str, kind: str, target: str, wait_max_s: int = 120, sleep=time.sleep) -> dict:
+    """One warm-path lookup through the engine (tools/linkedin/convex/network.ts).
+    A `too_soon` refusal (lookups are 60 s apart per seat) waits it out once
+    when the wait is short; every other refusal comes straight back."""
+    answer = engine.network_lookup(seat, kind, target, "grok")
+    retry = answer.get("retryAfterSeconds") or 0
+    if answer.get("status") == "refused" and answer.get("reason") == "too_soon" and 0 < retry <= wait_max_s:
+        sleep(retry + 1)
+        answer = engine.network_lookup(seat, kind, target, "grok")
+    return answer
+
+
+def network_rows(answer: dict) -> list[dict]:
+    """One row per connection found (or one row saying none), for the run CSV."""
+    base = {"seat": answer.get("seat", ""), "kind": answer.get("kind", ""), "target": answer.get("target", ""),
+            "target_name": answer.get("name", ""), "degree": DEGREE.get(answer.get("distance", ""), answer.get("distance", "")),
+            "shared": answer.get("sharedCount", "")}
+    people = answer.get("people") or []
+    if not people:
+        return [{**base, "person": "", "headline": "", "linkedin_url": ""}]
+    return [{**base, "person": p.get("name", ""), "headline": p.get("headline", ""),
+             "linkedin_url": f"https://www.linkedin.com/in/{p['publicIdentifier']}" if p.get("publicIdentifier") else ""}
+            for p in people]
+
+
 def bare_domain(value: str) -> str:
     v = re.sub(r"^https?://", "", (value or "").strip().lower()).split("/")[0]
     return v.removeprefix("www.")
@@ -454,13 +484,14 @@ def write_results(results: list[dict], label: str) -> Path:
     RUNS.mkdir(parents=True, exist_ok=True)
     stem = RUNS / f"{dt.datetime.now().strftime('%Y-%m-%d-%H%M%S')}-{label}"
     fields = (STATUS_FIELDS if label == "status" else EMAIL_RESULT_FIELDS if label.startswith("emails")
-              else REPLY_FIELDS if label.startswith("reply") else RESULT_FIELDS)
+              else REPLY_FIELDS if label.startswith("reply") else NETWORK_FIELDS if label.startswith("network")
+              else RESULT_FIELDS)
     with open(f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(results)
     with open(f"{stem}.json", "w", encoding="utf-8") as f:
-        counts = {} if label == "status" or label.startswith(("emails", "reply")) else tally(results)
+        counts = {} if label == "status" or label.startswith(("emails", "reply", "network")) else tally(results)
         json.dump({"label": label, "arrived": len(results), "counts": counts, "rows": results}, f, indent=1)
     return Path(f"{stem}.csv")
 
@@ -532,6 +563,31 @@ def cmd_reply(a) -> None:
         print("DRY RUN: nothing was sent. Re-run with --apply.")
 
 
+def cmd_network(a) -> None:
+    from tools.linkedin.engine_client import EngineClient
+    if bool(a.linkedin) == bool(a.company):
+        raise SystemExit("give exactly one of --linkedin or --company")
+    kind, target = ("person", a.linkedin) if a.linkedin else ("company", a.company)
+    answer = network_lookup(EngineClient(dry_run=True), seat=a.seat, kind=kind, target=target)
+    status = answer.get("status")
+    if status in ("refused", "failed"):
+        wait = answer.get("retryAfterSeconds")
+        print(f"{status}: {answer.get('reason')}" + (f" (retry in {round(wait / 60)} min)" if wait else "")
+              + f" · lookups left today on {a.seat}: {answer.get('leftToday', '?')}")
+        return
+    people = answer.get("people") or []
+    if kind == "person":
+        print(f"{answer.get('name') or target}: {DEGREE.get(answer.get('distance', ''), answer.get('distance', '?'))}"
+              f" degree from {a.seat}, {answer.get('sharedCount', '?')} shared connection(s)"
+              + (" (from the 7-day cache)" if status == "cached" else ""))
+    else:
+        print(f"{a.seat}'s connections at {target}: {len(people)}" + (" (from the 7-day cache)" if status == "cached" else ""))
+    for p in people:
+        print(f"  {p.get('name')} · {p.get('headline', '')[:90]} · linkedin.com/in/{p.get('publicIdentifier', '')}")
+    out = write_results(network_rows(answer), "network")
+    print(f"lookups left today on {a.seat}: {answer.get('leftToday', '?')} · results: {out}")
+
+
 def cmd_status(path: str) -> None:
     sl, engine = _clients(False)
     results = status_rows(read_rows(path), sl, engine)
@@ -571,6 +627,10 @@ def main(argv: list[str] | None = None) -> int:
     fe = sub.add_parser("find-emails"); fe.add_argument("rows"); fe.add_argument("--apply", action="store_true")
     fe.add_argument("--cap-usd", type=float)
     stt = sub.add_parser("status"); stt.add_argument("rows")
+    nw = sub.add_parser("network")
+    nw.add_argument("--linkedin")
+    nw.add_argument("--company")
+    nw.add_argument("--seat", default="luka-main", choices=list(ENGINE))
     rp = sub.add_parser("reply")
     rp.add_argument("--contact", required=True)
     rp.add_argument("--side", required=True, choices=list(SMARTLEAD))
@@ -601,6 +661,8 @@ def main(argv: list[str] | None = None) -> int:
         cmd_status(a.rows)
     elif a.cmd == "reply":
         cmd_reply(a)
+    elif a.cmd == "network":
+        cmd_network(a)
     elif a.cmd == "start":
         cmd_start(a.side, a.apply)
     elif a.cmd == "stop":

@@ -212,6 +212,30 @@ def run() -> int:
                                                             apply=True)["result"] == "refused:em_dash")
     check("nothing posted for any refusal", not sl.posts)
 
+    print("network: one lookup through the engine, waiting out a short too_soon once")
+    class NetEngine:
+        def __init__(self, answers):
+            self.answers, self.calls = list(answers), []
+        def network_lookup(self, seat, kind, target, by):
+            self.calls.append((seat, kind, target, by))
+            return self.answers.pop(0)
+    ok = {"status": "ok", "seat": "luka-main", "kind": "person", "target": "ishwinder-bawa", "name": "Ishwinder Bawa",
+          "distance": "SECOND_DEGREE", "sharedCount": 1,
+          "people": [{"name": "Saeed Amidi", "headline": "Founder & CEO, Plug and Play", "publicIdentifier": "saeedamidi"}]}
+    slept = []
+    eng = NetEngine([{"status": "refused", "reason": "too_soon", "retryAfterSeconds": 40}, ok])
+    got = o.network_lookup(eng, seat="luka-main", kind="person", target="x", sleep=slept.append)
+    check("too_soon waited once, then answered", got is ok and slept == [41] and len(eng.calls) == 2)
+    eng = NetEngine([{"status": "refused", "reason": "daily_cap", "retryAfterSeconds": 3600}])
+    got = o.network_lookup(eng, seat="luka-main", kind="person", target="x", sleep=slept.append)
+    check("any other refusal comes straight back", got["reason"] == "daily_cap" and len(eng.calls) == 1)
+    rows = o.network_rows(ok)
+    check("rows: degree in words, the mutual with a LinkedIn link",
+          rows == [{"seat": "luka-main", "kind": "person", "target": "ishwinder-bawa", "target_name": "Ishwinder Bawa",
+                    "degree": "2nd", "shared": 1, "person": "Saeed Amidi", "headline": "Founder & CEO, Plug and Play",
+                    "linkedin_url": "https://www.linkedin.com/in/saeedamidi"}])
+    check("no one found: one row saying so", o.network_rows({**ok, "people": []})[0]["person"] == "")
+
     print("engine campaign rows")
     r = o.campaign_row("luka-main", None)
     check("not live, note variant, no approval stamp", r["live"] is False and r["variant"] == "note" and "copyApprovedAt" not in r)

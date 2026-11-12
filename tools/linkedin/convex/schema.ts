@@ -547,6 +547,36 @@ export default defineSchema({
   // single `stage: v.string()` (S25). A slot run has four stages: select,
   // govern, send, record. 90-day expiry; the daily roll-up is the durable
   // record.
+  // The warm-path lookup (Luka 2026-11-12, network.ts): one row per LinkedIn
+  // lookup a seat made, read back as the 7-day cache and the seat's daily
+  // budget. `people` is bounded: at most 3 search pages of 10.
+  networkLookups: defineTable({
+    seat: v.id("seats"),
+    kind: v.union(v.literal("person"), v.literal("company")),
+    target: v.string(), // the profile slug or company name as asked; case kept
+    requestedAt: v.number(),
+    by: v.string(),
+    status: v.union(v.literal("reserved"), v.literal("ok"), v.literal("failed")),
+    name: v.optional(v.string()),
+    headline: v.optional(v.string()),
+    distance: v.optional(v.string()),
+    sharedCount: v.optional(v.number()),
+    people: v.optional(
+      v.array(
+        v.object({
+          name: v.string(),
+          headline: v.string(),
+          publicIdentifier: v.string(),
+          distance: v.string(),
+        }),
+      ),
+    ),
+    error: v.optional(v.string()),
+    backoff: v.optional(v.boolean()), // a 429 or checkpoint: no lookups on this seat for 24h
+  })
+    .index("by_seat_and_requestedAt", ["seat", "requestedAt"])
+    .index("by_seat_and_kind_and_target", ["seat", "kind", "target"]),
+
   runs: defineTable({
     runId: v.string(),
     kind: v.string(), // slot | poll | sweep | report | webhook

@@ -822,6 +822,42 @@ export async function listSentInvitations(
   });
 }
 
+/**
+ * One classic people-search result (`POST /linkedin/search`, `api: "classic"`,
+ * `category: "people"`). Evidence: the 2026-11-12 hand run on luka-main
+ * (Ishwinder Bawa's one mutual connection came back as one item with
+ * `network_distance: "DISTANCE_1"`). Flat; ten items a page at most.
+ */
+export type SearchPerson = {
+  type?: string;
+  id: string;
+  name: string;
+  headline?: string;
+  public_identifier?: string;
+  profile_url?: string;
+  network_distance?: string;
+  [k: string]: unknown;
+};
+
+/**
+ * Classic LinkedIn people search, read-only (the network lookup, network.ts).
+ * The one POST whose `account_id` rides in the QUERY string, not the body:
+ * Unipile's search route requires it there (verified live 2026-11-12, run by
+ * hand on luka-main). Paged by `cursor` (query), ten results a page.
+ */
+export async function searchPeople(
+  cfg: UnipileConfig,
+  args: { body: Record<string, unknown>; cursor?: string },
+): Promise<UnipileResult<Page<SearchPerson>>> {
+  return requestPage<SearchPerson>(cfg, {
+    method: "POST",
+    path: `${API_PREFIX}/linkedin/search`,
+    query: { account_id: cfg.accountId, limit: 10, cursor: args.cursor },
+    body: { api: "classic", category: "people", ...args.body },
+    category: "list_read",
+  });
+}
+
 export async function listRelations(
   cfg: UnipileConfig,
   args: { limit?: number; cursor?: string },

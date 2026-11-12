@@ -710,8 +710,8 @@ describe("F. a prospect's v1 message_received", () => {
 // ===========================================================================
 
 describe("G. the router shape and the F9 guard", () => {
-  test("FACADE_ROUTES has exactly ten entries", () => {
-    expect(FACADE_ROUTES).toHaveLength(10);
+  test("FACADE_ROUTES has exactly eleven entries", () => {
+    expect(FACADE_ROUTES).toHaveLength(11);
   });
 
   function expectedFacadePath(route: (typeof FACADE_ROUTES)[number]): string {
@@ -722,14 +722,14 @@ describe("G. the router shape and the F9 guard", () => {
     return route.path ?? `${route.pathPrefix}*`;
   }
 
-  test("http.getRoutes() returns exactly eleven [path, method] pairs: the ten facade routes plus the webhook", () => {
+  test("http.getRoutes() returns exactly twelve [path, method] pairs: the eleven facade routes plus the webhook", () => {
     const actual = http
       .getRoutes()
       .map(([path, method]) => `${method} ${path}`)
       .sort();
     const expected = [...FACADE_ROUTES.map((route) => `${route.method} ${expectedFacadePath(route)}`), "POST /unipile"].sort();
     expect(actual).toEqual(expected);
-    expect(actual).toHaveLength(11);
+    expect(actual).toHaveLength(12);
   });
 
   test("no registered path matches a control/pause/resume/halt/release/deploy/seat verb", () => {
@@ -863,6 +863,13 @@ describe("G. the router shape and the F9 guard", () => {
       // empty runs table.
       expectedStatus: 200,
       assertBody: (body) => expect(body).toMatchObject({ tool: "linkedin", applied: false, balanced: true }),
+    },
+    network_lookup: {
+      // A well-formed lookup naming a seat that does not exist -> refused
+      // before any LinkedIn call (network.ts reserve).
+      body: { seat: "seat-does-not-exist", kind: "person", target: "someone", by: "test" },
+      expectedStatus: 200,
+      assertBody: (body) => expect(body).toMatchObject({ status: "refused", reason: "unknown_seat", people: [] }),
     },
   };
 

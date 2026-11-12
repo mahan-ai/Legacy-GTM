@@ -71,6 +71,7 @@ import { httpAction, env } from "./_generated/server";
 import type { ActionCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import type { CampaignWithCapacity, CancelResult, CreateResult, OrderInput, OrderState } from "./orders";
+import { runLookup } from "./network";
 
 // ---------------------------------------------------------------------------
 // Constants. http.test.ts imports every one of these by name — do not rename.
@@ -839,6 +840,25 @@ async function handleReportDaily(ctx: ActionCtx, request: Request): Promise<Resp
 // 500, which the client reads as UNKNOWN and holds (never a rejection).
 // ---------------------------------------------------------------------------
 
+// The warm-path lookup (network.ts): read-only, budgeted per seat. Every
+// answer is a 200 whose `status` says ok / cached / refused / failed, so the
+// Python client never mistakes a refusal for an unknown outcome.
+async function handleNetworkLookup(ctx: ActionCtx, request: Request, now: number): Promise<Response> {
+  const parsed = await readJsonBody(request);
+  if (!parsed.ok || parsed.body === null || typeof parsed.body !== "object") {
+    return jsonResponse(400, { error: "network:malformed", detail: "body must be a JSON object" });
+  }
+  const b = parsed.body as Record<string, unknown>;
+  const seatId = typeof b.seat === "string" ? b.seat.trim() : "";
+  const kind = b.kind === "person" || b.kind === "company" ? b.kind : null;
+  const target = typeof b.target === "string" ? b.target.trim() : "";
+  const by = typeof b.by === "string" ? b.by.trim() : "";
+  if (!seatId || !kind || !target || !by || target.length > 300) {
+    return jsonResponse(400, { error: "network:malformed", detail: "need seat, kind (person|company), target, by" });
+  }
+  return jsonResponse(200, await runLookup(ctx, { seatId, kind, target, by, now }));
+}
+
 const ROUTE_HANDLERS: Readonly<Record<string, (ctx: ActionCtx, request: Request, now: number) => Promise<Response>>> = {
   campaigns: handleCampaigns,
   campaign: handleCampaign,
@@ -850,6 +870,7 @@ const ROUTE_HANDLERS: Readonly<Record<string, (ctx: ActionCtx, request: Request,
   orders_cancel: handleOrdersCancel,
   suppression_push: handleSuppression,
   report_daily: (ctx, request) => handleReportDaily(ctx, request),
+  network_lookup: handleNetworkLookup,
 };
 
 function facadeRoute(name: string, opts?: { requireSuffix?: string }) {
@@ -904,6 +925,7 @@ export const FACADE_ROUTES: ReadonlyArray<{
   },
   { name: "suppression_push", protocolMethod: "suppression push", method: "POST", path: "/suppression" },
   { name: "report_daily", protocolMethod: "analytics", method: "GET", path: "/report/daily" },
+  { name: "network_lookup", protocolMethod: "(warm-path lookup, read-only)", method: "POST", path: "/network/lookup" },
 ] as const;
 
 for (const route of FACADE_ROUTES) {
