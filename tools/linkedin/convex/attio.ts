@@ -822,7 +822,7 @@ async function runMirror(ctx: ActionCtx, req: MirrorRequest): Promise<void> {
   const { facts, transition, providerEventId, occurredAtMs, content, failureEventId } = req;
   const apiKey = env.ATTIO_API_KEY;
 
-  // Orders placed with no Attio record by design (Northwell, Luka
+  // Orders placed with no Attio record by design (Riverwell, named Northwell then; Luka
   // 2026-11-10: "no attio for this work"; its tracking lives in a Google
   // Sheet). Nothing to mirror, so no Attio call and no failure alert.
   if (!facts.attioRecordId) {

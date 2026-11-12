@@ -1,34 +1,34 @@
-"""Northwell outreach (Luka 2026-11-10): Grok Bot's one command for email and
+"""Riverwell outreach (Luka 2026-11-10; named Northwell until 2026-11-12): Grok Bot's one command for email and
 LinkedIn. One sheet row per contact holds all their copy; Luka approves the
 row; this command sends what was approved and stops a contact everywhere.
 
 No Attio (Luka: "no attio for this work please. we just use google sheet").
 Email goes through Nairon's Smartlead account in two campaigns whose every
-email is custom per contact (`northwell/buyers` on naironpartners.com,
-`northwell/sellers` on nairongroup.com + naironglobal.com); Nairon's reply
+email is custom per contact (`riverwell/buyers` on naironpartners.com,
+`riverwell/sellers` on nairongroup.com + naironglobal.com); Nairon's reply
 agent ignores them (tools/ingest/events.py `foreign_campaign`). LinkedIn goes
 through the engine with no Attio record (`attioRecordId` "", which the engine's
 Attio mirror skips).
 
 Everything is dry by default; `--apply` is the only thing that writes.
 
-  python3 -m tools.northwell.outreach campaigns [--live] [--apply]
-  python3 -m tools.northwell.outreach send ROWS.csv [--apply]
-  python3 -m tools.northwell.outreach find-emails ROWS.csv [--apply] [--cap-usd N]
-  python3 -m tools.northwell.outreach status ROWS.csv
-  python3 -m tools.northwell.outreach reply --contact ID --side buyers|sellers --email E
+  python3 -m tools.riverwell.outreach campaigns [--live] [--apply]
+  python3 -m tools.riverwell.outreach send ROWS.csv [--apply]
+  python3 -m tools.riverwell.outreach find-emails ROWS.csv [--apply] [--cap-usd N]
+  python3 -m tools.riverwell.outreach status ROWS.csv
+  python3 -m tools.riverwell.outreach reply --contact ID --side buyers|sellers --email E
       (--text T | --text-file F) [--cc E] [--apply]
-  python3 -m tools.northwell.outreach start --side buyers|sellers [--apply]
-  python3 -m tools.northwell.outreach stop --contact ID --side buyers|sellers
+  python3 -m tools.riverwell.outreach start --side buyers|sellers [--apply]
+  python3 -m tools.riverwell.outreach stop --contact ID --side buyers|sellers
       [--email E] [--order-key K] --why replied-email|replied-linkedin|manual [--apply]
-  python3 -m tools.northwell.outreach --selftest
+  python3 -m tools.riverwell.outreach --selftest
 
 ROWS.csv is the Contacts tab of either sheet, exported by Grok. Headers are
 matched case- and space-insensitively: contact id, side, market, name (or
 first name + last name), company, email, linkedin url, linkedin seat,
 subject 1, email 1, email 2, email 3, linkedin note, linkedin message 1,
 linkedin message 2, approved. Only rows with approved = yes are sent. The
-results land in tools/northwell/runs/ for Grok to copy back to the sheet:
+results land in tools/riverwell/runs/ for Grok to copy back to the sheet:
 the Smartlead campaign, the engine order key (needed by `stop`), or why a
 row was skipped.
 """
@@ -48,11 +48,11 @@ RUNS = HERE / "runs"
 OPENHOUR_PEOPLE = HERE.parent / "linkedin" / "runs" / "uae-network-2026-11-02" / "people.csv"
 
 # Smartlead campaigns created 2026-11-10 (drafts until `start`).
-SMARTLEAD = {"buyers": ("4439088", "northwell/buyers"), "sellers": ("4439097", "northwell/sellers")}
+SMARTLEAD = {"buyers": ("4439088", "riverwell/buyers"), "sellers": ("4439097", "riverwell/sellers")}
 SIDE_TO_CAMPAIGN = {"buyer": "buyers", "uae-stakeholder": "buyers", "seller": "sellers"}
 
 # Engine campaigns, one per seat; every invite carries a note.
-ENGINE = {"luka-main": "li-northwell-luka", "mahan-main": "li-northwell-mahan"}
+ENGINE = {"luka-main": "li-riverwell-luka", "mahan-main": "li-riverwell-mahan"}
 STEPS = [
     {"stepId": "invite", "delayAfterDays": 0},
     {"stepId": "m1", "delayAfterDays": 3},
@@ -134,7 +134,7 @@ def linkedin_problem(row: dict) -> str | None:
 
 
 def person_id(row: dict) -> str:
-    return f"nw-{row['contact_id']}"
+    return f"rw-{row['contact_id']}"
 
 
 def build_lead(row: dict) -> dict:
@@ -172,7 +172,7 @@ def build_order(row: dict, ordered_at: int) -> dict:
 
 
 def campaign_row(seat: str, copy_approved_at: int | None) -> dict:
-    row = {"name": f"li/northwell/{seat.removesuffix('-main')}/note", "channel": "linkedin",
+    row = {"name": f"li/riverwell/{seat.removesuffix('-main')}/note", "channel": "linkedin",
            "seatId": seat, "live": False, "steps": STEPS, "variant": "note",
            "noteRequiresHook": False, "sendWindow": SEND_WINDOW, "updatedBy": BY}
     if copy_approved_at:
@@ -256,7 +256,7 @@ def stop_contact(sl, engine, *, side: str, email: str | None, order_key: str | N
     if why in ("replied-email", "manual"):
         if order_key:
             code = "sequence:replied" if why == "replied-email" else "sequence:order_cancelled"
-            engine.cancel_order(code=code, by=BY, order_key=order_key, detail=f"northwell stop: {why}")
+            engine.cancel_order(code=code, by=BY, order_key=order_key, detail=f"riverwell stop: {why}")
             out["linkedin"] = "cancelled"
         else:
             out["linkedin"] = "no_order_key"
@@ -282,7 +282,8 @@ def plain_text(html: str) -> str:
 def email_status(sl, campaign_name: str, email: str) -> dict:
     """Sent and reply counts from Smartlead's message history (types SENT and
     REPLY, the shape tools/ingest/dev_relay.py reads)."""
-    cid = next((c for c, n in SMARTLEAD.values() if n == campaign_name), None)
+    # By side, so a row still holding a pre-rename name (northwell/buyers) resolves too.
+    cid = SMARTLEAD.get(str(campaign_name or "").rsplit("/", 1)[-1], (None,))[0]
     lead_id = sl._resolve_lead_id(email.lower()) if cid else None
     if not lead_id:
         return {"emails_sent": "", "email_replied": "not_found", "last_reply_at": "", "reply_preview": ""}
@@ -408,13 +409,13 @@ def find_emails(targets: list[dict], *, cap_usd: float | None = None, stations=N
 
     cfg = load_config()
     budget = Budget(cfg["usd_per_run"] if cap_usd is None else cap_usd, cfg["unit_cost_usd"])
-    ledger = Ledger("northwell-emails", REASONS, FLAGS)
+    ledger = Ledger("riverwell-emails", REASONS, FLAGS)
     apify = ApifyClient()
     accounts: dict[str, Account] = {}
     people = []
     for t in targets:
         acct = accounts.setdefault(t["_domain"], Account(
-            record_id=f"nw-acct:{t['_domain']}", name=t.get("company") or t["_domain"], domain=t["_domain"],
+            record_id=f"rw-acct:{t['_domain']}", name=t.get("company") or t["_domain"], domain=t["_domain"],
             linkedin=None, employee_range=None, sub_niche=[], sweep_state=None, catch_all=None,
             email_convention=None, known_emails=[]))
         people.append(PickPerson(account=acct, first_name=t["_first"], last_name=t["_last"],
@@ -480,7 +481,7 @@ def cmd_campaigns(live: bool, apply: bool) -> None:
         if apply:
             engine.put_campaign(cid, campaign_row(seat, approved_at))
             if live:
-                engine.activate_campaign(cid, live=True, by=BY, reason="Northwell launch (Luka 2026-11-10)")
+                engine.activate_campaign(cid, live=True, by=BY, reason="Riverwell launch (Luka 2026-11-10; renamed from Northwell 2026-11-12)")
 
 
 def cmd_send(path: str, apply: bool) -> None:
@@ -562,7 +563,7 @@ def cmd_stop(a) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="tools.northwell.outreach")
+    p = argparse.ArgumentParser(prog="tools.riverwell.outreach")
     p.add_argument("--selftest", action="store_true")
     sub = p.add_subparsers(dest="cmd")
     c = sub.add_parser("campaigns"); c.add_argument("--live", action="store_true"); c.add_argument("--apply", action="store_true")
@@ -588,7 +589,7 @@ def main(argv: list[str] | None = None) -> int:
     sp.add_argument("--apply", action="store_true")
     a = p.parse_args(argv)
     if a.selftest:
-        from tools.northwell.test_outreach import run
+        from tools.riverwell.test_outreach import run
         return run()
     if a.cmd == "campaigns":
         cmd_campaigns(a.live, a.apply)
@@ -611,4 +612,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     from tools import observe
-    sys.exit(observe.run(main, tool="northwell.outreach"))
+    sys.exit(observe.run(main, tool="riverwell.outreach"))

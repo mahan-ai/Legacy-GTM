@@ -2096,7 +2096,7 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
 SMARTLEAD_NEVER = ("FIRST_EMAIL_SENT",)
 
 # Campaigns on the shared Smartlead account that are not Nairon's (Luka
-# 2026-11-10): Riverwell (named Northwell until 2026-11-12) sends
+# 2026-11-10): Riverwell (named Northwell until 2026-11-11) sends
 # `riverwell/...` campaigns from the same account and handles its replies from
 # its own sheet. Their events never touch Attio, Slack or the reply agent.
 # Matched on the campaign-name prefix, case folded; every live reply payload
@@ -4676,7 +4676,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _enr20r, fake20r = dana_with({}, "enr-20r")
     r20r = handle("smartlead", dict(fx_enrolled, campaign_name="riverwell/buyers"), fake20r,
                   ledger=led20, event_id="req-20r")
-    _check("riverwell/ reply ignored too (the 2026-11-12 rename): nothing written to Attio",
+    _check("riverwell/ reply ignored too (the 2026-11-11 rename): nothing written to Attio",
            r20r.get("foreign_campaign") == "riverwell/buyers" and not fake20r.merged and not fake20r.created
            and foreign_campaign("Riverwell/Sellers"), failures)
 

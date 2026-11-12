@@ -997,6 +997,14 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-11-03) "withdraw old please", then "we dont need to withdraw all 212 today. we can do 50 per day for the next 4 days or so": luka-main's hand-sent pending invites older than 60 days come off 50 a day after the send window (`tools/linkedin/withdraw_old_invites.py`). 105 done by 11-06.
 - (Luka, 2026-11-09 10:08 Dubai) "stop all linkedin outreach": global kill switch (`control:pause`, by luka), 59 open slots cancelled, all three seats. Then: "i want to completely change the list. i want to target some other people." The new targets are not decided. Hand-off: `context/history/uae-openhour-linkedin-2026-11.md`.
 
+## 2026-11-12 · Northwell is now Riverwell
+
+- **Ruling:** the brand is Riverwell (riverwelldata.com; renamed 11 Nov 2026). Luka: "rename all and make sure all are push with all the latest info". The 2026-11-10 entry below keeps the Northwell names it was written with.
+- Renamed: Smartlead `northwell/buyers` and `northwell/sellers` -> `riverwell/buyers` and `riverwell/sellers` (same ids 4439088, 4439097); engine `li-northwell-luka`/`-mahan` -> `li-riverwell-luka`/`-mahan` (the old ones set not live, never had an order); `tools/northwell` -> `tools/riverwell`; repos `northwell-website` -> `riverwell-website`, `northwell-validation` -> `riverwell-validation`.
+- Nairon's guards match both names: `events.FOREIGN_CAMPAIGN_PREFIXES` (`riverwell/`, `northwell/`) and `reply_agent.FOREIGN_BOOKING_EVENTS` (`riverwell*`, `northwell*`, `data-strategy-session`), prod b8fa0e9d.
+- Booking link: https://cal.com/riverwell/data-strategy-session, the same event riverwelldata.com uses ("Website's Riverwell link").
+- The plan, both Grok prompts, the seed list, the shadiness review and Luka's Riverwell docs (strategy, sales, policies, trust, proposal, drafts) live in riverwell-validation; nairon-validation's `9-validation/` points there.
+
 ## 2026-11-10 · Northwell Data Partners outreach (Luka's grill)
 
 - **Ruling:** Northwell, Luka and Mahan's AI-data brokerage brand, runs a 2-week validation whose only jobs are booking conversations and preparing for them (no scorecards). Plan and Grok prompt: nairon-validation `docs/ai-data-brokering/9-validation/`.

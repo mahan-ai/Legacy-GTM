@@ -711,7 +711,7 @@ def their_words(ev: dict, text: str | None) -> str:
     return reply_body(text, first, last)
 
 
-# Riverwell's calls (named Northwell until 2026-11-12; Luka 2026-11-10) are run
+# Riverwell's calls (named Northwell until 2026-11-11; Luka 2026-11-10) are run
 # from Riverwell's own sheet, never by this agent. Cal.com event slugs, case
 # folded; `data-strategy-session` is the riverwelldata.com booking event.
 FOREIGN_BOOKING_EVENTS = ("riverwell", "northwell", "data-strategy-session")
@@ -14341,7 +14341,7 @@ def _booking_selftest(make, now: datetime, failures: list[str]) -> None:
     for i, slug in enumerate(("riverwell-intro", "data-strategy-session")):
         r5 = a.handle_booking({**hook, "payload": {**hook["payload"], "uid": f"bk-rw{i}", "type": slug,
                                                    "attendees": [{"name": "Aanikh Kler", "email": "a@micro1.ai"}]}})
-        _check(f"a Riverwell booking ({slug}, 2026-11-12) is ignored: no Slack post",
+        _check(f"a Riverwell booking ({slug}, 2026-11-11) is ignored: no Slack post",
                r5.get("why") == "riverwell" and len(f.slack("chat.postMessage")) == posts_before, failures)
 
 

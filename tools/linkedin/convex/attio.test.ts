@@ -958,7 +958,7 @@ describe("mirrorEvent — detection-path transitions", () => {
     expect(alerts[0].args.kind).toBe("attio_mirror_failed");
   });
 
-  test("an order placed with no Attio record (Northwell, attioRecordId '') is skipped: no Attio call, no alert", async () => {
+  test("an order placed with no Attio record (Riverwell, attioRecordId '') is skipped: no Attio call, no alert", async () => {
     const t = newT();
     const { seatId, personId, campaignId } = await seedBase(t, { enrollmentOverrides: { attioRecordId: "" } });
     const fake = makeFakeAttio({ campaign_enrollments: [], people: [] });

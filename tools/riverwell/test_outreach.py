@@ -1,11 +1,11 @@
-"""Northwell outreach selftest: fake Smartlead and engine, no network.
+"""Riverwell outreach selftest: fake Smartlead and engine, no network.
 
-  python3 -m tools.northwell.test_outreach
+  python3 -m tools.riverwell.test_outreach
 """
 from __future__ import annotations
 
 from tools.linkedin.engine_client import EngineRejected
-from tools.northwell import outreach as o
+from tools.riverwell import outreach as o
 
 
 class FakeSmartlead:
@@ -85,14 +85,14 @@ def run() -> int:
     print("an approved buyer row sends both channels, no Attio")
     sl, en = FakeSmartlead(), FakeEngine()
     res = o.send_rows([row()], sl, en, openhour=set(), now_ms=1)
-    check("email added to northwell/buyers", res[0]["email_result"] == "added"
-          and sl.added[0][0] == o.SMARTLEAD["buyers"][0] and res[0]["email_campaign"] == "northwell/buyers")
+    check("email added to riverwell/buyers", res[0]["email_result"] == "added"
+          and sl.added[0][0] == o.SMARTLEAD["buyers"][0] and res[0]["email_campaign"] == "riverwell/buyers")
     check("all 4 email fields go as custom variables",
           set(sl.added[0][1]["custom_variables"]) == set(o.EMAIL_FIELDS) and sl.added[0][1]["first_name"] == "Aanikh")
     order = en.orders[0]
     check("LinkedIn order on Luka's seat, no Attio id, US timezone",
-          order["campaignId"] == "li-northwell-luka" and order["attioRecordId"] == ""
-          and order["personId"] == "nw-C001" and order["recipientTimezone"] == "America/New_York")
+          order["campaignId"] == "li-riverwell-luka" and order["attioRecordId"] == ""
+          and order["personId"] == "rw-C001" and order["recipientTimezone"] == "America/New_York")
     check("order key returned for stop", res[0]["linkedin_order_key"] == order["orderKey"] != "")
     check("public identifier keeps the URL's case", order["publicIdentifier"] == "aanikh-kler")
     sl, en = FakeSmartlead(), FakeEngine()
@@ -110,9 +110,9 @@ def run() -> int:
     res = o.send_rows([row()], sl, en, openhour={"aanikh-kler"}, now_ms=1)
     check("email in a Nairon campaign is excluded", res[0]["email_result"] == "excluded:in_nairon_campaign" and not sl.added)
     check("LinkedIn on the OpenHour list is excluded", res[0]["linkedin_result"] == "excluded:openhour_list" and not en.orders)
-    sl, en = FakeSmartlead({"aanikh@micro1.ai": {o.SMARTLEAD["buyers"][0]}}), FakeEngine({"nw-C001": {"queued"}})
+    sl, en = FakeSmartlead({"aanikh@micro1.ai": {o.SMARTLEAD["buyers"][0]}}), FakeEngine({"rw-C001": {"queued"}})
     res = o.send_rows([row()], sl, en, openhour=set(), now_ms=1)
-    check("already in northwell/buyers: not added twice", res[0]["email_result"] == "already_enrolled" and not sl.added)
+    check("already in riverwell/buyers: not added twice", res[0]["email_result"] == "already_enrolled" and not sl.added)
     check("already ordered: no second order", res[0]["linkedin_result"] == "already_ordered" and not en.orders)
 
     print("copy checks")
@@ -126,13 +126,13 @@ def run() -> int:
     check("an unknown seat blocks LinkedIn", res[0]["linkedin_result"] == "skipped:unknown_seat")
     check("nothing was sent for bad rows", not sl.added and not en.orders)
 
-    print("a seller in the UAE goes to northwell/sellers, Dubai time, Mahan's seat")
+    print("a seller in the UAE goes to riverwell/sellers, Dubai time, Mahan's seat")
     sl, en = FakeSmartlead(), FakeEngine()
     res = o.send_rows([row(contact_id="S1", side="seller", market="UAE", linkedin_seat="mahan-main")],
                       sl, en, openhour=set(), now_ms=1)
     check("sellers campaign", sl.added[0][0] == o.SMARTLEAD["sellers"][0])
     check("Mahan's engine campaign, Asia/Dubai",
-          en.orders[0]["campaignId"] == "li-northwell-mahan" and en.orders[0]["recipientTimezone"] == "Asia/Dubai")
+          en.orders[0]["campaignId"] == "li-riverwell-mahan" and en.orders[0]["recipientTimezone"] == "Asia/Dubai")
 
     print("an engine refusal is reported, not raised")
     sl, en = FakeSmartlead(), FakeEngine(refuse="order:seat_not_premium")
@@ -158,8 +158,8 @@ def run() -> int:
                         {"type": "REPLY", "time": "2026-11-11T09:00:00Z", "email_body": "<p>Sure, <b>Tuesday</b> works</p>"}],
             "b@x.com": [{"type": "SENT", "time": "2026-11-11T05:00:00Z"}]}
     sl, en = FakeSmartlead(history=hist), FakeEngine({"k-a": "invite_sent", "k-b": "replied", "k-c": "replied"})
-    rows = [{"contact_id": "A", "email": "a@x.com", "email_campaign": "northwell/buyers", "linkedin_order_key": "k-a"},
-            {"contact_id": "B", "email": "b@x.com", "email_campaign": "northwell/sellers", "linkedin_order_key": "k-b"},
+    rows = [{"contact_id": "A", "email": "a@x.com", "email_campaign": "riverwell/buyers", "linkedin_order_key": "k-a"},
+            {"contact_id": "B", "email": "b@x.com", "email_campaign": "riverwell/sellers", "linkedin_order_key": "k-b"},
             {"contact_id": "C", "linkedin_order_key": "k-c"},
             {"contact_id": "D", "email": "d@x.com"}]
     st = {r["contact_id"]: r for r in o.status_rows(rows, sl, en)}
