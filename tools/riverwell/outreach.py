@@ -1,4 +1,4 @@
-"""Riverwell outreach (Luka 2026-11-10; named Northwell until 2026-11-12): Grok Bot's one command for email and
+"""Riverwell outreach (Luka 2026-11-10; named Northwell until 2026-11-11): Grok Bot's one command for email and
 LinkedIn. One sheet row per contact holds all their copy; Luka approves the
 row; this command sends what was approved and stops a contact everywhere.
 
