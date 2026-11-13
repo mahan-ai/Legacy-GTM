@@ -88,6 +88,23 @@ def run() -> int:
            len(s.NAIRON_ACTIVE) == 6 and not any(n.startswith("riverwell/") for n in s.NAIRON_ACTIVE.values()),
            failures)
 
+    print("sellers_setup: starting a campaign")
+    _check("the dev campaign starts with leads and no go",
+           s.start_refusal("riverwell/dev-sellers", "DRAFTED", 10, "") is None, failures)
+    _check("a real seller campaign never starts without --go-by",
+           "go-by" in (s.start_refusal("riverwell/sellers", "DRAFTED", 300, "") or "")
+           and "go-by" in (s.start_refusal("riverwell/sellers-me", "DRAFTED", 300, " ") or ""), failures)
+    _check("with Mahan's go and leads it may start", s.start_refusal("riverwell/sellers", "DRAFTED", 300, "mahan") is None,
+           failures)
+    _check("an empty campaign never starts", "no leads" in (s.start_refusal("riverwell/dev-sellers", "DRAFTED", 0, "") or ""),
+           failures)
+    _check("buyers, Nairon's and any other campaign are refused",
+           all(s.start_refusal(n, "DRAFTED", 5, "luka") for n in
+               ("riverwell/buyers", "content/Leasing/L4/C-suite/11-250/advice", "")), failures)
+    _check("an active or stopped campaign is refused",
+           s.start_refusal("riverwell/dev-sellers", "ACTIVE", 5, "") and s.start_refusal("riverwell/dev-sellers", "STOPPED", 5, ""),
+           failures)
+
     print(f"\n{'FAILED: ' + str(len(failures)) if failures else 'all sellers_setup checks passed'}")
     return 1 if failures else 0
 

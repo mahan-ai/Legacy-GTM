@@ -372,7 +372,12 @@ def _run(check, tmp):
     pairs = {"Acme Freight, Inc.": "Acme Freight", "Reinke Manufacturing Co., Inc.": "Reinke Manufacturing",
              "Haltec Corporation": "Haltec", "Fortus Group, Inc": "Fortus", "EE Reed Construction, L.P.": "EE Reed Construction",
              "A2H - Engineers • Architects • Planners": "A2H", "Global Machinery Group (GMG)": "Global Machinery",
-             "The Terminal Corporation": "Terminal", "Hammond Services, Inc.": "Hammond Services",
+             "The Terminal Corporation": "Terminal", "Hammond Services, Inc.": "Hammond",
+             "Kirsch Transportation Services, Inc.": "Kirsch Transportation", "A.J Worldwide Services": "A.J Worldwide",
+             "Bowen Collins & Associates": "Bowen Collins", "Edge Logistics": "Edge Logistics",
+             "BCI Integrated Solutions": "BCI Integrated Solutions", "Services Inc": "Services",
+             "American Contracting and Environmental Services": "American Contracting and Environmental Services",
+             "Air Power Manufacturing Solutions": "Air Power Manufacturing", "Wahoo Studios": "Wahoo Studios",
              "B & W MECHANICAL CONTRACTORS, INC.": "B & W Mechanical Contractors", "PHB, Inc.": "PHB",
              "Blue Mammoth Games, a Ubisoft Studio": "Blue Mammoth Games", "A & E Incorporated": "A & E"}
     bad = {k: s.short_company(k) for k, v in pairs.items() if s.short_company(k) != v}
@@ -478,10 +483,21 @@ def _run(check, tmp):
     rows.append({**base, "contact_id": "E", "status": "held", "reason": "hold_years"})
     vdir = tempfile.mkdtemp(dir=tmp)
     with open(os.path.join(vdir, "1.json"), "w") as f:
-        json.dump({"A": {"pass": True, "reason": ""}, "B": {"pass": False, "reason": "claims a deal"}}, f)
+        json.dump({"A": {"pass": True, "reason": "", "text_hash": s.text_hash(rows[0])},
+                   "B": {"pass": False, "reason": "claims a deal", "text_hash": s.text_hash(rows[1])}}, f)
     with open(os.path.join(vdir, "2.json"), "w") as f:
-        json.dump({"D": {"pass": True, "reason": ""}}, f)
+        json.dump({"D": {"pass": True, "reason": "", "text_hash": s.text_hash(rows[3])}}, f)
     ledger, out = s.check_rows(rows, s.load_verdicts(vdir))
+    changed = [dict(rows[0], email_2=rows[0]["email_2"] + " One more line.")]
+    _, stale = s.check_rows(changed, s.load_verdicts(vdir))
+    check("a verdict for other words is stale: the changed email is unchecked, not passed",
+          stale[0]["check"] == {"code": "pass", "agent": "stale", "result": "unchecked"})
+    _, nohash = s.check_rows([rows[0]], {"A": {"pass": True, "reason": "", "text_hash": ""}})
+    check("a verdict with no text hash never passes a row", nohash[0]["check"]["result"] == "unchecked")
+    idx = s._tab_index([{"contact_id": "S-FB-0002", "email": "a@x.com", "website": "x.com", "status": "held"},
+                        {"contact_id": "S-FB-0003", "email": "b@y.com", "website": "y.com", "status": "checked"}])
+    check("a held tab row still blocks its own person but not its colleagues",
+          "S-FB-0002" in idx[0] and "a@x.com" in idx[1] and "x.com" not in idx[2] and idx[2] == {"y.com": ["b@y.com"]})
     res = {r["contact_id"]: r["check"] for r in out}
     check("code pass + agent pass -> pass", res["A"] == {"code": "pass", "agent": "pass", "result": "pass"})
     check("agent fail -> held with the agent's reason", res["B"]["result"] == "held" and res["B"]["agent"] == "fail:claims a deal")
@@ -503,10 +519,13 @@ def _run(check, tmp):
     except s.Refused:
         check("send refuses a batch that was never checked", not sl.added)
     with open(batch_path) as f:
-        ids = [r["contact_id"] for r in json.load(f)["report"]["rows"] if r["status"] == "built"]
+        built_rows = [r for r in json.load(f)["report"]["rows"] if r["status"] == "built"]
+    ids = [r["contact_id"] for r in built_rows]
+    check("every built row carries the hash of its own text",
+          all(r.get("text_hash") == s.text_hash(r) for r in built_rows))
     vfile = os.path.join(tmp, "verdicts.json")
     with open(vfile, "w") as f:
-        json.dump({i: {"pass": True, "reason": ""} for i in ids}, f)
+        json.dump({r["contact_id"]: {"pass": True, "reason": "", "text_hash": r["text_hash"]} for r in built_rows}, f)
     io.writes.clear()
     quiet(s.cmd_check, ns(batch=batch_path, verdicts=vfile, apply=True), io)
     checked = only(runs, "-sellers-check.json")

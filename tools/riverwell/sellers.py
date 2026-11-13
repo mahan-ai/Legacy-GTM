@@ -30,6 +30,7 @@ import argparse
 import csv
 import datetime as dt
 import glob
+import hashlib
 import json
 import os
 import random
@@ -89,6 +90,7 @@ PROJECT_BY_TAB = {p.tab: p for p in PROJECTS}
 
 SOURCE_COLUMNS = ("company", "website", "city", "state/province", "country", "staff", "founded",
                   "what_they_do", "contact", "title", "email", "check_before_sending")
+BLURB_CHARS = 400         # of Mahan's "What they do", kept on a batch row for the checker
 TEMPLATE_FIELDS = ("subject", "email_1", "email_2")
 TEMPLATE_STATUS = {"dev": ("draft", "approved"), "real": ("approved",)}
 
@@ -205,6 +207,29 @@ def _legal(word: str) -> bool:
     return word.lower().strip(" .,&").rstrip(".") in _LEGAL
 
 
+# Words nobody says when they name a company ("Kirsch Transportation Services"
+# is "Kirsch Transportation"). Luka 2026-10-12: never a company's entire name.
+# The industry word stays ("Edge Logistics", "Wahoo Studios"): without it many
+# names mean nothing. A tail after an adjective stays too ("BCI Integrated
+# Solutions", "American Contracting and Environmental Services").
+_TAIL = {"services", "service", "solutions", "international", "enterprises", "industries", "associates"}
+_JOINERS = {"&", "and", "+"}
+
+
+def _drop_tail(words: list[str]) -> list[str]:
+    while len(words) > 1 and words[-1].lower().strip(".,") in _TAIL:
+        before = words[-2].lower().strip(".,")
+        if before in _JOINERS:
+            if len(words) < 3:
+                break
+            words = words[:-2]
+        elif before in ("of", "the") or before.endswith(("al", "ed", "ic", "ive", "ary")):
+            break
+        else:
+            words = words[:-1]
+    return words
+
+
 def short_company(full: str, blurb: str = "") -> str:
     """The name people say: legal suffixes (Inc, LLC, Ltd, Co, Corp,
     Corporation, Company, Group, Holdings, L.P. ...) and anything after a
@@ -224,6 +249,7 @@ def short_company(full: str, blurb: str = "") -> str:
     words = name.split(" ")
     while len(words) > 1 and (_legal(words[-1]) or words[-1] in ("&", "and")):
         words = words[:-1]
+    words = _drop_tail(words)
     short = " ".join(words).strip(" ,.-&")
     if len(short) < 2:
         return re.sub(r"\s+", " ", str(full)).strip()
@@ -434,6 +460,7 @@ def seller_row(project: Project, rec: dict, year: int) -> dict:
         "years": years_in_business(rec.get("founded", ""), year),
         "city": rec.get("city", ""), "state": rec.get("state/province", ""), "country": rec.get("country", ""),
         "what_they_do": what_they_do(blurb), "flag": rec.get("check_before_sending", ""),
+        "industry": rec.get("industry", ""), "blurb": blurb[:BLURB_CHARS],
         "linkedin_url": rec.get("contact_linkedin", ""),
     }
 
@@ -545,6 +572,8 @@ def _tab_index(tab_rows: list[dict]) -> tuple[set[str], set[str], dict[str, list
     emails = {r.get("email", "").lower() for r in tab_rows} - {""}
     by_domain: dict[str, list[str]] = {}
     for r in tab_rows:
+        if r.get("status", "").strip().lower() == "held":
+            continue     # failed its check: no opener will ever go, the colleagues stay eligible
         email = r.get("email", "").strip().lower()
         domain = bare_domain(r.get("website", "")) or (email.split("@")[1] if "@" in email else "")
         if domain and "@" in email:
@@ -611,6 +640,7 @@ def build_batch(sources: dict[str, list[dict]], templates: dict[str, dict], tab_
             real_campaign = route(row["country"])
             entry = {**{k: row.get(k, "") for k in BATCH_FIELDS}, "sheet_row": row["sheet_row"],
                      "last_name": row["last_name"], "what_they_do": row["what_they_do"],
+                     "industry": row.get("industry", ""), "blurb": row.get("blurb", ""),
                      "linkedin_url": row["linkedin_url"], "real_campaign": real_campaign,
                      "campaign": CAMPAIGN_DEV if mode == "dev" else real_campaign, "recipient": "",
                      "template_status": tpl.get("status", "").strip().lower(), "subject": "", "email_1": "",
@@ -633,7 +663,8 @@ def build_batch(sources: dict[str, list[dict]], templates: dict[str, dict], tab_
             built_domains.add(row["domain"])
             built_emails.add(row["real_email"])
             out.append({**entry, "subject": filled["subject"], "email_1": filled["email_1"],
-                        "email_2": filled["email_2"], "status": "built", "reason": "",
+                        "email_2": filled["email_2"], "text_hash": text_hash(filled), "status": "built",
+                        "reason": "",
                         "recipient": next(recipients) if mode == "dev" else row["real_email"]})
     return ledger, out, refused
 
@@ -751,9 +782,18 @@ def code_problems(row: dict) -> list[str]:
     return out
 
 
+def text_hash(row: dict) -> str:
+    """Twelve hex characters of the email as it will be sent (subject and both
+    bodies). A checker's verdict carries the hash of the text it read, so a
+    verdict never passes an email whose words changed afterwards."""
+    text = "\n\x1f".join(str(row.get(f) or "") for f in TEMPLATE_FIELDS)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
 def load_verdicts(path: str | None) -> dict[str, dict]:
-    """{contact_id: {"pass": bool, "reason": str}} from a JSON file or every
-    *.json in a directory (a later file wins for the same id)."""
+    """{contact_id: {"pass": bool, "reason": str, "text_hash": str}} from a
+    JSON file or every *.json in a directory (a later file wins for the same
+    id)."""
     if not path:
         return {}
     files = sorted(glob.glob(os.path.join(path, "*.json"))) if os.path.isdir(path) else [path]
@@ -765,7 +805,8 @@ def load_verdicts(path: str | None) -> dict[str, dict]:
             raise Refused(f"{f}: verdicts must be a JSON object keyed by contact id")
         for cid, v in data.items():
             if isinstance(v, dict) and "pass" in v:
-                out[str(cid)] = {"pass": v["pass"] is True, "reason": str(v.get("reason") or "")}
+                out[str(cid)] = {"pass": v["pass"] is True, "reason": str(v.get("reason") or ""),
+                                 "text_hash": str(v.get("text_hash") or "")}
     return out
 
 
@@ -781,7 +822,11 @@ def check_rows(rows: list[dict], verdicts: dict[str, dict]) -> tuple[Ledger, lis
         stage.arrive(cid)
         problems = code_problems(row)
         v = verdicts.get(cid)
-        agent = "missing" if v is None else ("pass" if v["pass"] else f"fail:{v['reason'] or 'no reason given'}")
+        stale = v is not None and v.get("text_hash") != text_hash(row)
+        if stale:
+            v = None     # the verdict read other words: this email is unchecked
+        agent = ("stale" if stale else "missing") if v is None else (
+            "pass" if v["pass"] else f"fail:{v['reason'] or 'no reason given'}")
         code = f"fail:{problems[0]}" if problems else "pass"
         if problems:
             stage.stop(cid, problems[0], ",".join(problems))

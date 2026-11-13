@@ -8,8 +8,8 @@ with the reason. You change nothing: you only write verdicts.
 ## Input
 A JSON file (the path is given to you) holding a list of rows. Each row has the facts code used
 (`project`, `company` = the short name used in the copy, `company_full`, `name`, `first_name`,
-`title`, `staff`, `founded`, `years`, `city`, `state`, `country`, and when present `industry` and
-`what_they_do`) and the email as it will be sent: `subject`, `email_1` (the opener), `email_2` (the
+`title`, `staff`, `founded`, `years`, `city`, `state`, `country`, `industry`, and `blurb` = the
+company's own description of what it does) and the email as it will be sent: `subject`, `email_1` (the opener), `email_2` (the
 follow-up, three days later, same thread). A signature block (Luka Erić, Managing Director,
 Riverwell, New York · Dubai) is added after the text by code; you do not see it and do not check it.
 
@@ -31,7 +31,7 @@ Riverwell, New York · Dubai) is added after the text by code; you do not see it
 5. **Facts match the row.** The staff number is the row's `staff`. The years are the row's `years`.
    The greeting uses the contact's real first name (not a title, an initial, a surname, a company
    name or ALL CAPS). The kind of company and the records the email names fit what this company
-   does (`what_they_do`, `industry`): a carrier is not called a broker, a publisher is not called a
+   does (`blurb`, `industry`): a carrier is not called a broker, a publisher is not called a
    studio, a distributor is not said to hold CAD files, a law firm is not on a contractor list.
 6. **No claims beyond the signature.** Nothing says or implies Riverwell has closed deals, has
    clients, has sold data, has an office near them, knows their systems, or was referred to them.
@@ -48,10 +48,17 @@ Riverwell, New York · Dubai) is added after the text by code; you do not see it
 Write ONE JSON file at the output path you are given, and nothing else to that path:
 
 ```json
-{"S-FB-0002": {"pass": true, "reason": ""},
- "S-FB-0007": {"pass": false, "reason": "rule 3: subject says \"A.J's shipment records\", the name is cut wrong"}}
+{"S-FB-0002": {"pass": true, "reason": "", "text_hash": "3f9a1c0b7d2e"},
+ "S-FB-0007": {"pass": false, "reason": "rule 3: subject says \"Records at A.J\", the name is cut wrong", "text_hash": "a81d4e02c9f3"}}
 ```
 
-Every row in your slice gets exactly one entry, keyed by its `contact_id`. A failing reason names
-the rule number and quotes the offending text in under 25 words. Then reply with only: how many you
-read, how many passed, how many failed, and the three most common failure reasons.
+Every row in your slice gets exactly one entry, keyed by its `contact_id`. Copy the row's `text_hash`
+into its entry exactly as given: it ties your verdict to the words you read, and a verdict without
+it does not count. A failing reason names the rule number and quotes the offending text in under 25
+words. Then reply with only: how many you read, how many passed, how many failed, and the three most
+common failure reasons.
+
+## How it is used
+`python3 -m tools.riverwell.sellers check BATCH.json --verdicts DIR` merges every verdict file in
+DIR with the code rules. A row is sendable only when the code rules pass and its verdict passes with
+a matching `text_hash`; everything else is held with the reason.

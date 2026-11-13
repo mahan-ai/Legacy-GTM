@@ -3,11 +3,15 @@
 Pauses Nairon's six active campaigns, gives the seller campaigns their pool
 (whole Google domains, 20 emails a day per mailbox) and gives the three seller
 campaigns one shape: opener on day 0, follow-up on day 3, every day, in the
-recipient's hours. Nothing here ever starts a campaign.
+recipient's hours. The setup itself never starts a campaign; `start` is its
+own command, and a real seller campaign starts only with `--go-by` (who
+approved the sample: Mahan's go).
 
   python3 -m tools.riverwell.sellers_setup            # dry: every change it would make
   python3 -m tools.riverwell.sellers_setup --apply    # makes them, each one read back
   python3 -m tools.riverwell.sellers_setup readback   # the live state, read-only
+  python3 -m tools.riverwell.sellers_setup start --campaign riverwell/dev-sellers [--apply]
+  python3 -m tools.riverwell.sellers_setup start --campaign riverwell/sellers --go-by NAME [--apply]
   python3 -m tools.riverwell.sellers_setup --selftest
 
 Safe to run twice: each step reads the live value first and writes only a
@@ -249,6 +253,44 @@ class Setup:
             self.ensure_campaign(spec, pool if spec["senders"] == "pool" else list(DEV_SENDERS))
 
 
+def start_refusal(name: str, status: str, leads: int, go_by: str) -> str | None:
+    """Why a campaign may not be started, or None. Pure."""
+    if name not in {c["name"] for c in CAMPAIGNS}:
+        return f"{name} is not a seller campaign"
+    if name != "riverwell/dev-sellers" and not go_by.strip():
+        return f"{name} emails real sellers: it starts only with --go-by NAME (who approved the sample)"
+    if status == "ACTIVE":
+        return f"{name} is already ACTIVE"
+    if status not in ("DRAFTED", "PAUSED"):
+        return f"{name} is {status}"
+    if not leads:
+        return f"{name} holds no leads: add the checked batch first"
+    return None
+
+
+def start(sl, name: str, go_by: str, apply: bool) -> int:
+    sl.invalidate()
+    hits = [c for c in sl.campaigns() if c.name == name and c.status != "stopped"]
+    if len(hits) != 1:
+        sys.exit(f"REFUSED: {len(hits)} campaigns are named {name}")
+    cid = hits[0].id
+    status = str((sl._request("GET", f"/campaigns/{cid}") or {}).get("status") or "").upper()
+    leads = sum(sl.lead_status_counts(cid).values())
+    why = start_refusal(name, status, leads, go_by)
+    if why:
+        sys.exit(f"REFUSED: {why}")
+    print(f"{name} ({cid}): {status}, {leads} leads -> {'starting' if apply else 'would start'}"
+          + (f" (go by {go_by})" if go_by else ""))
+    if apply:
+        sl._set_status(cid, "START")
+        after = str((sl._request("GET", f"/campaigns/{cid}") or {}).get("status") or "").upper()
+        print(f"{name} now reads {after}")
+        write_report("start", {"campaign": name, "id": cid, "leads": leads, "go_by": go_by, "status_after": after})
+        return 0 if after == "ACTIVE" else 1
+    print("DRY RUN: nothing was started. Re-run with --apply.")
+    return 0
+
+
 def readback(sl) -> dict:
     """The live state, read-only: what item 1's check reads."""
     sl.invalidate()
@@ -317,7 +359,9 @@ def write_report(label: str, body: dict) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="tools.riverwell.sellers_setup")
-    p.add_argument("cmd", nargs="?", choices=["readback"])
+    p.add_argument("cmd", nargs="?", choices=["readback", "start"])
+    p.add_argument("--campaign")
+    p.add_argument("--go-by", default="")
     p.add_argument("--apply", action="store_true")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args(argv)
@@ -331,6 +375,10 @@ def main(argv: list[str] | None = None) -> int:
         print_readback(state)
         print(f"report: {write_report('readback', state)}")
         return 0
+    if a.cmd == "start":
+        if not a.campaign:
+            sys.exit("start needs --campaign NAME")
+        return start(sl, a.campaign, a.go_by, a.apply)
     setup = Setup(sl, a.apply)
     setup.run()
     print(f"{len(setup.actions)} change(s) {'made' if a.apply else 'planned'}")
