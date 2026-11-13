@@ -24,18 +24,6 @@
     --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
     color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #f2f2f2; --paper: #0d0c0c; --surface: #171616; --line: #2a2828; --line-strong: #3a3837;
-      --muted: #a9a6a4; --faint: #7d7a78; --blue: #b0d0e3; --blue-wash: #16222a; --river: #5f8aa4;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ink: #f2f2f2; --paper: #0d0c0c; --surface: #171616; --line: #2a2828; --line-strong: #3a3837;
-    --muted: #a9a6a4; --faint: #7d7a78; --blue: #b0d0e3; --blue-wash: #16222a; --river: #5f8aa4;
-    color-scheme: dark;
-  }
 
   body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
   .page { max-width: 1120px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); padding-block: 40px 64px; display: flex; flex-direction: column; gap: 48px; }
@@ -115,7 +103,7 @@
   }
 </style>
 </head>
-<body class="auto">
+<body class="light">
 
 <div class="page">
   <header>
