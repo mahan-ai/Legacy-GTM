@@ -27,6 +27,18 @@ python3 -m tools.riverwell.outreach campaigns [--live] [--apply]           # eng
 python3 -m tools.riverwell.outreach --selftest
 ```
 
+Sellers at volume (2026-11-13; the flow and every rule: `docs/sellers.md`):
+
+```bash
+python3 -m tools.riverwell.sellers build [--per-project 60] [--mode dev|real] [--apply]   # dry: no sheet write
+python3 -m tools.riverwell.sellers check BUILD.json --verdicts DIR [--apply]   # code rules + checker agents
+python3 -m tools.riverwell.sellers sample CHECK.json --n 10                    # Mahan's sample
+python3 -m tools.riverwell.sellers send CHECK.json --go-by NAME [--apply]      # real mode needs --go-by
+python3 -m tools.riverwell.sellers_setup [readback | start --campaign NAME [--go-by NAME]] [--apply]
+python3 -m tools.riverwell.redirects [check] [--apply]                         # sending domains -> riverwelldata.com
+python3 -m tools.riverwell.test_sellers && python3 -m tools.riverwell.test_sellers_setup
+```
+
 ROWS.csv = the Contacts tab of the Buy-side or Sell-side validation sheet, exported by
 Grok. Results: `runs/<date-time>-send-<dry|apply>.{csv,json}`; Grok copies the CSV's
 email result, campaign and linkedin order key back to the sheet (`stop` needs the key).
@@ -39,8 +51,10 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 | Thing | Where |
 |---|---|
 | Buy-side sheet | `11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk` (Companies, Contacts, Messages, Calls) |
-| Sell-side sheet | `1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4` |
-| Smartlead | `riverwell/buyers` 4439088 on naironpartners.com (5 mailboxes); `riverwell/sellers` 4439097 on nairongroup.com + naironglobal.com (10). Every email per contact: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, `{{email_3}}`, days 0/3/8, Dubai 09:00-18:00 Mon-Fri |
+| Sell-side sheet | `1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4`: `Contacts` (the real working tab), `Templates` (one row per project, Mahan owns the copy, `draft` or `approved`), `Dev` (test rows only) |
+| Mahan's lists | `1p1tCFwqojjm65iXwfYavt4dthLxMkjrm045JZ45uT3s`, 5 project tabs, READ-ONLY. Projects doc `1mLF6RDqZtONJy3zpkN6N2H_SCsYRWxi3POd_CshdQYk` |
+| Seller campaigns | `riverwell/sellers` 4439097 (Chicago hours), `riverwell/sellers-me` 4538171 (Dubai hours), `riverwell/dev-sellers` 4538174: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, days 0/3, every day, 48 Google mailboxes at 20 a day |
+| Buyer campaign | `riverwell/buyers` 4439088 on naironpartners.com (5 mailboxes). Every email per contact: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, `{{email_3}}`, days 0/3/8, Dubai 09:00-18:00 Mon-Fri. `outreach.py send` still adds a `seller` row to `riverwell/sellers`, which now has 2 steps: its `email 3` is never sent |
 | LinkedIn engine | `li-riverwell-luka` (luka-main), `li-riverwell-mahan` (mahan-main), note on every invite, recipient-local 09:00-17:00 Mon-Fri |
 
 ## Hard rules
@@ -49,7 +63,12 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   Attio mirror skips them (`convex/attio.ts` `runMirror`).
 - **Nairon's reply agent never sees Riverwell.** `tools/ingest/events.py`
   `foreign_campaign` stops every Smartlead event from a `riverwell/` campaign. Keep every
-  Riverwell campaign name starting `riverwell/`.
+  Riverwell campaign name starting `riverwell/`. Since 2026-11-13 a human reply on one posts a
+  "Riverwell reply" card to #alerts (prod 397c9787); an out-of-office or empty reply is logged only.
+- **Sellers at volume:** never write Mahan's lists sheet. Dev mode writes only the `Dev` tab and
+  emails only test addresses; real mode writes only `Contacts`, needs `approved` templates and
+  `--go-by`. A real seller campaign starts only with `sellers_setup start --go-by NAME`. Never a
+  figure for their company, only the project's range. No opt-out line.
 - **Email only from Luka's mailboxes;** LinkedIn from both seats.
 - **Nobody hears from both brands:** `send` skips an email already in any Nairon
   Smartlead campaign and a LinkedIn profile on the OpenHour list.
@@ -57,6 +76,14 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   LinkedIn order; `--why replied-linkedin` pauses the Smartlead lead).
 - Only rows with `approved = yes` send. No em dashes, no `{` left in any text, LinkedIn
   note at most 280 characters.
+
+## State (2026-11-13)
+
+- Seller volume path built and proven on test recipients only (`loops/riverwell-sellers-v1/LEDGER.md`).
+  `riverwell/sellers` and `riverwell/sellers-me` are configured, hold 0 leads and were never started.
+  The 5 templates are the loop's fallback drafts, status `draft`: Mahan edits and approves them.
+- Nairon's six active campaigns are PAUSED; only Riverwell sends from the account.
+- The 11 sending domains forward to riverwelldata.com.
 
 ## State (2026-11-12)
 
@@ -95,3 +122,15 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   the "already in a Nairon campaign" skip), read it, then `start`.
 - A `note` campaign order is refused on a seat without Premium (`refused:` in results).
 - In zsh, never name a loop variable `path`: it is tied to `PATH`.
+- Seller batch files (`runs/*-sellers-build-*`, `-check`, `-send-*`, `runs/checks/`) hold real seller
+  names and addresses and are gitignored: the sheet is the record.
+- A build looks up each picked address in Smartlead (about 0.9 s each): 300 rows take about 5 minutes.
+- A company whose first executive was held for a company-level reason (not a broker, name cut wrong)
+  gets its next executive tried on the next build, who is then held for the same reason. Harmless,
+  but it spends a checker read.
+- Nairon's weekly deliverability report expects every fleet domain to forward to naironai.com: the
+  11 Riverwell domains now show `deliv:redirect_broken` there. Expected.
+- Cloudflare's redirect entry point takes the rules alone; `fleet_order`'s own PUT body (`kind`,
+  `phase`) is refused with 400. `redirects.py` sends only `rules`.
+- Every mailbox carries BCC crm@naironai.com (a mailbox setting, left as it was): Riverwell emails
+  land in crm@ too.

@@ -41,8 +41,10 @@ Riverwell, New York · Dubai) is added after the text by code; you do not see it
    in", "at 1 people", "0 years in"), no doubled punctuation, no odd characters, nothing a
    recipient would find strange (a 140-year-old company told it has "140 years" of digital records
    is fine; a company founded this year told "0 years in" is not).
-10. **Right person.** The title is an owner, executive or a head of operations, finance, IT or
-    engineering. A junior or unrelated title (intern, recruiter, sales rep) fails.
+10. **Right person.** The title is an owner, an executive, a head of operations, finance, IT or
+    engineering, or the CAD, BIM or IT manager (Mahan's brief: they own the file servers and the
+    export). A junior or unrelated title (intern, recruiter, sales rep, HR) fails, and so does a
+    title that belongs to a different company than the row's.
 
 ## Output
 Write ONE JSON file at the output path you are given, and nothing else to that path:
