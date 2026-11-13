@@ -1,0 +1,199 @@
+{
+ "label": "sellers-setup-readback",
+ "nairon": [
+  {
+   "id": "4091660",
+   "name": "content/Leasing/L1/Agent/11-250/advice",
+   "status": "PAUSED"
+  },
+  {
+   "id": "4091656",
+   "name": "content/Leasing/L2/Manager/11-250/advice",
+   "status": "PAUSED"
+  },
+  {
+   "id": "4091652",
+   "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+   "status": "PAUSED"
+  },
+  {
+   "id": "4091649",
+   "name": "content/Leasing/L4/C-suite/11-250/advice",
+   "status": "PAUSED"
+  },
+  {
+   "id": "4091647",
+   "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+   "status": "PAUSED"
+  },
+  {
+   "id": "4091646",
+   "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+   "status": "PAUSED"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "4439097",
+   "name": "riverwell/sellers",
+   "status": "DRAFTED",
+   "schedule": {
+    "timezone": "America/Chicago",
+    "days_of_the_week": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "start_hour": "08:00",
+    "end_hour": "18:00",
+    "min_time_btw_emails": 12,
+    "max_new_leads_per_day": 300
+   },
+   "sequence": [
+    [
+     0,
+     "{{subject_1}}",
+     "{{email_1}}"
+    ],
+    [
+     3,
+     "",
+     "{{email_2}}"
+    ]
+   ],
+   "plain_text": false,
+   "follow_up_percentage": 50,
+   "mailboxes": 48,
+   "domains": [
+    "naironapp.com",
+    "naironbase.com",
+    "naironco.com",
+    "naironglobal.com",
+    "nairongroup.com",
+    "naironhub.com",
+    "naironinc.com",
+    "naironnetwork.com",
+    "naironstudio.com",
+    "naironsystems.com"
+   ],
+   "daily_limits": [
+    20
+   ],
+   "min_reputation": 99,
+   "leads": {},
+   "matches_setup": true
+  },
+  {
+   "id": "4538171",
+   "name": "riverwell/sellers-me",
+   "status": "DRAFTED",
+   "schedule": {
+    "timezone": "Asia/Dubai",
+    "days_of_the_week": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "start_hour": "09:00",
+    "end_hour": "18:00",
+    "min_time_btw_emails": 12,
+    "max_new_leads_per_day": 300
+   },
+   "sequence": [
+    [
+     0,
+     "{{subject_1}}",
+     "{{email_1}}"
+    ],
+    [
+     3,
+     "",
+     "{{email_2}}"
+    ]
+   ],
+   "plain_text": false,
+   "follow_up_percentage": 50,
+   "mailboxes": 48,
+   "domains": [
+    "naironapp.com",
+    "naironbase.com",
+    "naironco.com",
+    "naironglobal.com",
+    "nairongroup.com",
+    "naironhub.com",
+    "naironinc.com",
+    "naironnetwork.com",
+    "naironstudio.com",
+    "naironsystems.com"
+   ],
+   "daily_limits": [
+    20
+   ],
+   "min_reputation": 99,
+   "leads": {},
+   "matches_setup": true
+  },
+  {
+   "id": "4538174",
+   "name": "riverwell/dev-sellers",
+   "status": "ACTIVE",
+   "schedule": {
+    "timezone": "America/Chicago",
+    "days_of_the_week": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "start_hour": "08:00",
+    "end_hour": "18:00",
+    "min_time_btw_emails": 12,
+    "max_new_leads_per_day": 50
+   },
+   "sequence": [
+    [
+     0,
+     "{{subject_1}}",
+     "{{email_1}}"
+    ],
+    [
+     3,
+     "",
+     "{{email_2}}"
+    ]
+   ],
+   "plain_text": false,
+   "follow_up_percentage": 50,
+   "mailboxes": 2,
+   "domains": [
+    "naironapp.com",
+    "naironbase.com"
+   ],
+   "daily_limits": [
+    20
+   ],
+   "min_reputation": 100,
+   "leads": {
+    "COMPLETED": 1,
+    "INPROGRESS": 3,
+    "STARTED": 6
+   },
+   "matches_setup": true
+  }
+ ],
+ "active_now": [
+  "riverwell/buyers",
+  "riverwell/dev-sellers"
+ ]
+}

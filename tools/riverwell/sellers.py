@@ -846,11 +846,21 @@ def check_rows(rows: list[dict], verdicts: dict[str, dict]) -> tuple[Ledger, lis
 
 # ─────────────────────────────────────────────────────────────── send
 
+def one_line_html(html: str) -> str:
+    """The signature with no line break in it. Smartlead turns every newline
+    of a custom field into `<br>`; inside the signature's table those land
+    between its rows, and a mail client lifts them out above the table as a
+    tall blank gap (seen in the first dev send, 2026-11-13)."""
+    html = re.sub(r">\s*\n\s*<", "><", str(html or "").strip())
+    return re.sub(r"\s*\n\s*", " ", html)
+
+
 def email_html(text: str, signature_html: str) -> str:
     """The plain-text body as Smartlead HTML (smartlead.html_field, the one
-    conversion every per-lead path uses) followed by Luka's signature."""
+    conversion every per-lead path uses), one blank line, then Luka's
+    signature on a single line. No newline anywhere in the result."""
     from tools.ingest.smartlead import html_field
-    return html_field(text) + "\n" + signature_html
+    return html_field(text) + "<br>" + one_line_html(signature_html)
 
 
 def lead_for(row: dict, signature_html: str) -> dict:

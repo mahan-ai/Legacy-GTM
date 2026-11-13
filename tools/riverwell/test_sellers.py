@@ -562,11 +562,22 @@ def _run(check, tmp):
     body = lead_body(lead)
     cf = body["lead_list"][0]["custom_fields"]
     check("email_1/email_2 = <p> paragraphs + the unescaped signature table",
-          cf["email_1"].startswith("<p>Hi Pat,</p>") and cf["email_1"].endswith(sig) and "&lt;table" not in cf["email_1"]
-          and cf["email_2"].endswith(sig) and "<table" in cf["email_2"])
+          cf["email_1"].startswith("<p>Hi Pat,</p>") and cf["email_1"].endswith(s.one_line_html(sig))
+          and "&lt;table" not in cf["email_1"] and "\n" not in cf["email_1"] and "\n" not in cf["email_2"]
+          and cf["email_2"].endswith(s.one_line_html(sig)) and "<table" in cf["email_2"])
     check("subject_1 plain; html_ready never reaches Smartlead",
           cf["subject_1"].startswith("records at Send Co") and "html_ready" not in json.dumps(body))
-    check("text is escaped once, the signature never", s.email_html("A & B", "<b>sig</b>") == "<p>A &amp; B</p>\n<b>sig</b>")
+    check("text is escaped once, the signature never", s.email_html("A & B", "<b>sig</b>") == "<p>A &amp; B</p><br><b>sig</b>")
+    real_sig = s.SIGNATURE_HTML.read_text(encoding="utf-8")
+    body = s.email_html("Hi Jo,\n\nTwo lines\nhere.\n\nLuka", real_sig)
+    check("no newline reaches Smartlead (it would turn each one into a <br> inside the signature table)",
+          "\n" not in body and "\r" not in body and body.count("<br>") == 2
+          and "<table" in body and "><tr><td" in body and "</table>" in body)
+    check("the one-line signature keeps every image, link and word",
+          all(part in s.one_line_html(real_sig) for part in
+              ("https://riverwelldata.com/email/luka-eric.png", "https://riverwelldata.com/email/riverwell-logo.png",
+               "mailto:luka@riverwelldata.com", "Managing Director", "New York&nbsp;&middot;&nbsp;Dubai"))
+          and s.one_line_html(real_sig).count("<td") == real_sig.count("<td"))
     check("the signature file is Luka's Riverwell signature",
           "Luka Eri" in sig and "riverwelldata.com" in sig and "Managing Director" in sig)
 
