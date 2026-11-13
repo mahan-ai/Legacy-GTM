@@ -125,7 +125,7 @@
   <header>
     <span class="eyebrow">Riverwell · validation, 10 to 23 Nov 2026</span>
     <h1>How Riverwell outreach works</h1>
-    <p class="lede">Two systems, one per side of the market. Luka runs buyers with a team of Grok bots; Mahan runs sellers. Nothing reaches a real person without a yes, and both founders take every call.</p>
+    <p class="lede">Two systems, one per side of the market. Luka runs buyers with a team of Grok bots; Mahan runs sellers at volume with agent rounds. Nothing reaches a real person without a yes, and both founders take every call.</p>
   </header>
 
   <div class="switch" role="tablist" aria-label="Choose a system">
@@ -196,35 +196,41 @@
   <div class="system" id="seller" role="tabpanel" aria-labelledby="tab-seller" hidden>
     <section aria-labelledby="seller-team">
       <h2 id="seller-team">The seller team</h2>
-      <p class="sub">One bot runs every step today. The seller side needs its own design; it is not split into networkers like the buyer side.</p>
+      <p class="sub">New design, 13 Nov, not built yet. Built for 300 to 800 new sellers a day: agents write the emails from Mahan's brief, Mahan checks a sample per batch, and every reply pings #alerts. You answer and book by hand.</p>
       <div class="org">
-        <div class="node human"><span class="k">Owner</span><b>Mahan</b><span>Picks the industries, approves every seller message</span></div>
+        <div class="node human"><span class="k">Owner</span><b>Mahan</b><span>Picks the projects, writes the brief, approves a sample of every batch</span></div>
         <div class="stem"></div>
-        <div class="node lead"><span class="k">Lead bot</span><b>Head of Seller Relations</b><span>Finds owners, drafts, sends, watches replies, books, briefs</span></div>
+        <div class="node lead"><span class="k">Lead bot</span><b>Head of Seller Relations</b><span>Launches the agent rounds and sends each approved batch</span></div>
         <div class="stem"></div>
-        <div class="placeholder">Seller sub-bots: not designed yet. The list starts from the 3 to 5 industries Mahan picks.</div>
+        <div class="team">
+          <div class="team-head"><h3>Cursor agent rounds</h3><span>run by the Head, like the property-management batches</span></div>
+          <div class="bots">
+            <div class="bot"><span class="lv">Write</span><b>Writer agents</b><p>Email 1 and a follow-up for each contact, from the company's own details and Mahan's brief for that project.</p></div>
+            <div class="bot"><span class="lv">Check</span><b>Checker agent</b><p>Reads every email against the rules: no price quoted, no false claims, no em dashes, short company names.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section aria-labelledby="seller-flow">
-      <h2 id="seller-flow">One seller contact, start to finish</h2>
+      <h2 id="seller-flow">One batch of sellers, start to finish</h2>
       <div class="flow-wrap">
         <div class="flow" role="list" style="--n:8">
           <span class="lane-name you">Mahan</span>
-          <span class="lane-name bots-lane">Bot</span>
+          <span class="lane-name bots-lane">Bots</span>
           <span class="river" aria-hidden="true"></span>
           <span class="dot" style="--c:2" aria-hidden="true">1</span><span class="dot" style="--c:3" aria-hidden="true">2</span>
           <span class="dot" style="--c:4" aria-hidden="true">3</span><span class="dot" style="--c:5" aria-hidden="true">4</span>
           <span class="dot" style="--c:6" aria-hidden="true">5</span><span class="dot" style="--c:7" aria-hidden="true">6</span>
           <span class="dot" style="--c:8" aria-hidden="true">7</span><span class="dot" style="--c:9" aria-hidden="true">8</span>
-          <div class="step you" style="--c:2" role="listitem"><span class="by"><span class="num">1 · </span>Mahan</span><b>Pick industries</b><p>3 to 5 industries, US, UAE or both.</p></div>
-          <div class="step bot-step" style="--c:3" role="listitem"><span class="by"><span class="num">2 · </span>Head</span><b>Find</b><p>CEOs and owners at companies with 100+ staff, a checked email.</p><code>network · find-emails</code></div>
-          <div class="step bot-step" style="--c:4" role="listitem"><span class="by"><span class="num">3 · </span>Head</span><b>Draft</b><p>Opens with: has an AI company asked to buy your records?</p></div>
-          <div class="step you" style="--c:5" role="listitem"><span class="by"><span class="num">4 · </span>Mahan</span><b>Approve</b><p>Yes to each person.</p></div>
-          <div class="step bot-step" style="--c:6" role="listitem"><span class="by"><span class="num">5 · </span>Head</span><b>Send and watch</b><p>Email and LinkedIn out; replies twice a day.</p><code>send · status · stop</code></div>
-          <div class="step you" style="--c:7" role="listitem"><span class="by"><span class="num">6 · </span>Mahan</span><b>Approve the answer</b><p>The Head drafts it; Mahan says yes.</p></div>
-          <div class="step bot-step" style="--c:8" role="listitem"><span class="by"><span class="num">7 · </span>Head</span><b>Reply, book, brief</b><p>Answer sent, booking link shared, brief written.</p><code>reply</code></div>
-          <div class="step you" style="--c:9" role="listitem"><span class="by"><span class="num">8 · </span>Luka + Mahan</span><b>Take the call</b><p>Never ask for or take their data.</p></div>
+          <div class="step you" style="--c:2" role="listitem"><span class="by"><span class="num">1 · </span>Mahan</span><b>Projects and brief</b><p>Target company, records, blockers, who to contact. Done for 5 projects.</p></div>
+          <div class="step you" style="--c:3" role="listitem"><span class="by"><span class="num">2 · </span>Mahan</span><b>Lead lists</b><p>One tab per project: 2,028 companies, 4,336 contacts, about 3,900 with an email.</p></div>
+          <div class="step bot-step" style="--c:4" role="listitem"><span class="by"><span class="num">3 · </span>Writer agents</span><b>Write</b><p>Email 1 and a follow-up for every contact in the batch.</p></div>
+          <div class="step bot-step" style="--c:5" role="listitem"><span class="by"><span class="num">4 · </span>Checker agent</span><b>Check</b><p>Every email against the rules; failures are rewritten or dropped.</p></div>
+          <div class="step you" style="--c:6" role="listitem"><span class="by"><span class="num">5 · </span>Mahan</span><b>Sample and go</b><p>Reads 10 random emails from the batch, then says go.</p></div>
+          <div class="step bot-step" style="--c:7" role="listitem"><span class="by"><span class="num">6 · </span>Head</span><b>Send</b><p>The whole batch goes to Smartlead; the best fits also get a LinkedIn invite.</p><code>send</code></div>
+          <div class="step bot-step" style="--c:8" role="listitem"><span class="by"><span class="num">7 · </span>System</span><b>Ping #alerts</b><p>Any reply, email or LinkedIn, posts to #alerts at once.</p></div>
+          <div class="step you" style="--c:9" role="listitem"><span class="by"><span class="num">8 · </span>Luka + Mahan</span><b>Answer, book, call</b><p>By hand. No drafted answers for now.</p></div>
         </div>
       </div>
     </section>
@@ -232,10 +238,10 @@
     <section aria-labelledby="seller-channels">
       <h2 id="seller-channels">Seller channels</h2>
       <div class="two">
-        <div class="panel"><h3>Email</h3><span class="via">Smartlead · in Luka's name, approved by Mahan</span>
-          <ul class="clean"><li>Campaign <strong>riverwell/sellers</strong>, from nairongroup.com and naironglobal.com</li><li>Still a draft: one seed email first, then Luka starts it</li><li>3 emails on days 0, 3 and 8, Mon to Fri, 09:00 to 18:00 Dubai</li></ul></div>
-        <div class="panel"><h3>LinkedIn</h3><span class="via">Our LinkedIn engine</span>
-          <ul class="clean"><li><strong>Mahan's seat:</strong> up to 15 sellers a day, in Mahan's voice</li><li>A note with the invite, message 1 after they accept, message 2 three days later</li></ul></div>
+        <div class="panel"><h3>Email</h3><span class="via">Smartlead · in Luka's name · the main channel</span>
+          <ul class="clean"><li>Campaign <strong>riverwell/sellers</strong></li><li><strong>2 emails:</strong> the opener and one follow-up</li><li><strong>Mailboxes:</strong> idle Nairon mailboxes moved over. 300 to 800 new sellers a day needs about 20 to 55 warmed mailboxes at 30 a day</li></ul></div>
+        <div class="panel"><h3>LinkedIn</h3><span class="via">Our LinkedIn engine · Mahan's seat</span>
+          <ul class="clean"><li>The best fits only, up to 15 a day</li><li>Replies already post to #alerts</li></ul></div>
       </div>
     </section>
   </div>
@@ -265,6 +271,9 @@
       <table>
         <tbody>
           <tr><th>Buy-side sheet</th><td><a href="https://docs.google.com/spreadsheets/d/11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk/edit">Buy-side validation</a> · Companies, Peers, Contacts, Messages, Calls, Do not pursue</td></tr>
+          <tr><th>Seller lists</th><td><a href="https://docs.google.com/spreadsheets/d/1p1tCFwqojjm65iXwfYavt4dthLxMkjrm045JZ45uT3s/edit">Mahan's lists</a> · one tab per project</td></tr>
+          <tr><th>Seller brief</th><td><a href="https://docs.google.com/document/d/1mLF6RDqZtONJy3zpkN6N2H_SCsYRWxi3POd_CshdQYk/edit">Five seller projects</a> · Mahan's brief for the writer agents</td></tr>
+          <tr><th>Market evidence</th><td><a href="https://docs.google.com/spreadsheets/d/1xVcBrhiTPDag-bZHzPQAkRSZQIcgmDV6Upt_ZA2I3YI/edit">Deals, buyers, demand by industry</a></td></tr>
           <tr><th>Sell-side sheet</th><td><a href="https://docs.google.com/spreadsheets/d/1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4/edit">Sell-side validation</a> · Companies, Contacts, Messages, Calls</td></tr>
           <tr><th>Booking link</th><td><a href="https://cal.com/riverwell/data-strategy-session">cal.com/riverwell/data-strategy-session</a> · 30 minutes, Google Meet, on Luka's calendar</td></tr>
           <tr><th>The command</th><td>gtm-hub · <code>tools/riverwell</code>: find-emails, network, send, status, stop, reply</td></tr>
