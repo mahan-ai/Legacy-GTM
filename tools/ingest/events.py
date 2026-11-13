@@ -676,6 +676,69 @@ def unmatched_reply_alert(tried: list[str], campaign: str | None, payload: dict)
     return text, blocks
 
 
+# Where a Riverwell card points when the payload carries no link of its own.
+SMARTLEAD_INBOX_URL = "https://app.smartlead.ai/app/master-inbox"
+
+
+def _smartlead_link(payload: dict) -> str:
+    """The reply's own master-inbox link (`ui_master_inbox_link`, else
+    `app_url`; both on the live EMAIL_REPLY key set), else the master inbox.
+    Only an app.smartlead.ai https link with nothing that would break
+    Slack's `<url|label>` markup is used."""
+    for key in ("ui_master_inbox_link", "app_url"):
+        value = str(payload.get(key) or "").strip()
+        if value.startswith("https://app.smartlead.ai/") and not re.search(r"[\s<>|]", value):
+            return value
+    return SMARTLEAD_INBOX_URL
+
+
+def foreign_reply_alert(campaign: str, payload: dict, emails: list[str]) -> tuple[str, list]:
+    """The Slack text and Block Kit for a human reply on a Riverwell
+    campaign (`FOREIGN_CAMPAIGN_PREFIXES`; riverwell-sellers-v1 item 3,
+    2026-11-13): name, email, company, campaign, the reply's own words and
+    the Smartlead link. `emails` is `smartlead.identity_emails(payload)`,
+    the enrolled address first. Nothing is read from Attio: name is
+    Smartlead's `to_name`, company its `company_name` when the payload has
+    one (the live key set does not), else the email's domain."""
+    name = str(_dig(payload, "to_name", "lead_name") or "").strip() or "Name not in the payload"
+    email = emails[0] if emails else ""
+    writer = _reply_from(payload).get("email")
+    company = str(_dig(payload, "company_name") or "").strip()
+    domain = email.rpartition("@")[2]
+    if not company:
+        company = f"{domain} (email domain)" if domain else "not in the payload"
+    link = _smartlead_link(payload)
+    reply_text = _reply_shown(payload)
+    who = email or "no address in the payload"
+    if writer and email and writer != email:
+        who += f"\nreplied from {writer}"
+    text = (f"Riverwell reply on {_mrkdwn(campaign)} from {_mrkdwn(name)} "
+            f"({_mrkdwn(email or 'no address')}) at {_mrkdwn(company)}.")
+    if reply_text:
+        text += f' They wrote: "{_mrkdwn(_reply_snippet(reply_text))}"'
+    text += f" Smartlead: {link}"
+    when = _us_eastern(_dig(payload, "time_replied", "event_timestamp"))
+    words = (f"*They wrote:* {_mrkdwn(_URLS.sub('[link]', reply_text))[:2900]}" if reply_text
+             else "_No reply text came with the event._")
+    blocks = [
+        {"type": "header", "text": {"type": "plain_text", "text": "Riverwell reply", "emoji": False}},
+        {"type": "section", "fields": [
+            {"type": "mrkdwn", "text": f"*Person*\n{_mrkdwn(name)}"},
+            {"type": "mrkdwn", "text": f"*Email*\n{_mrkdwn(who)}"},
+            {"type": "mrkdwn", "text": f"*Company*\n{_mrkdwn(company)}"},
+            {"type": "mrkdwn", "text": f"*Campaign*\n{_mrkdwn(campaign)}"},
+            {"type": "mrkdwn", "text": f"*Received (US Eastern)*\n{when}"},
+            {"type": "mrkdwn", "text": f"*Smartlead*\n<{link}|Open in Smartlead>"},
+        ]},
+        {"type": "divider"},
+        {"type": "section", "text": {"type": "mrkdwn", "text": words}},
+        {"type": "context", "elements": [{"type": "mrkdwn", "text":
+            "Riverwell, not Nairon: not written to Attio, no reply agent · "
+            "Answer from Smartlead's master inbox, same thread"}]},
+    ]
+    return text, blocks
+
+
 # ───────────────────────────────────────────────────────────── suppression
 #
 # WPU9 (PRD §3.2 suppression push, G14, round two F1/F2). The engine has NO
@@ -2098,8 +2161,12 @@ SMARTLEAD_NEVER = ("FIRST_EMAIL_SENT",)
 # Campaigns on the shared Smartlead account that are not Nairon's (Luka
 # 2026-11-10): Riverwell (named Northwell until 2026-11-11) sends
 # `riverwell/...` campaigns from the same account and handles its replies from
-# its own sheet. Their events never touch Attio, Slack or the reply agent.
-# Matched on the campaign-name prefix, case folded; every live reply payload
+# its own sheet. Their events never touch Attio or the reply agent; every one
+# stops `events:ignored_event`. One Slack exception (riverwell-sellers-v1 item
+# 3, 2026-11-13): a human reply posts one "Riverwell reply" card to #alerts
+# (`foreign_reply_alert`); an auto-reply, out-of-office or empty reply is one
+# log line, and every other event stays silent. Matched on the campaign-name
+# prefix, case folded, `riverwell/dev-*` included; every live reply payload
 # carries `campaign_name`. `northwell/` stays as a backstop for the old names.
 FOREIGN_CAMPAIGN_PREFIXES = ("riverwell/", "northwell/")
 
@@ -2130,9 +2197,38 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
 
     campaign_name = str(payload.get("campaign_name") or "").strip()
     if foreign_campaign(campaign_name):
+        result = {"ok": True, "ignored": raw_name, "foreign_campaign": campaign_name}
+        from .smartlead import SMARTLEAD_EVENTS, identity_emails
+        if SMARTLEAD_EVENTS.get(raw_name.upper()) != "reply_received":
+            stage.stop(rid, "events:ignored_event",
+                       detail=f"not a Nairon campaign: {campaign_name}")
+            return result
+        # A reply: still never Attio or the reply agent. A human one pings
+        # #alerts once; an auto-reply or an empty one is only logged.
+        emails = identity_emails(payload)
+        reply_class = None
+        if _empty_reply(payload):
+            kind = "empty"
+        else:
+            reply_class = classify_reply(payload)
+            kind = "auto_reply" if _is_auto_reply(payload, None, reply_class) else "alerted"
         stage.stop(rid, "events:ignored_event",
-                   detail=f"not a Nairon campaign: {campaign_name}")
-        return {"ok": True, "ignored": raw_name, "foreign_campaign": campaign_name}
+                   detail=f"not a Nairon campaign: {campaign_name} (reply: {kind})")
+        result.update(foreign_reply=kind, slack_sent=False, reply_class=reply_class)
+        lead = emails[0] if emails else "(no address)"
+        if kind != "alerted":
+            # Never the reply's text: campaign, address and kind only.
+            print(f"events: {campaign_name} reply from {lead}: {kind}, no alert")
+            return result
+        text, blocks = foreign_reply_alert(campaign_name, payload, emails)
+        sent = notify_slack(text, blocks)
+        result["slack_sent"] = sent
+        if not sent:
+            stage.flag(rid, "events:slack_unreachable",
+                       detail="riverwell reply: notify_slack unreachable or absent")
+            result["follow_up"] = {"channel": "slack_dm", "to": "Luka", "text": text}
+        print(f"events: {campaign_name} reply from {lead}: alerted, slack_sent={sent}")
+        return result
 
     # Imported inside the function, not at module top: keeps events.py
     # importable while smartlead.py is being edited by another package in
@@ -4679,6 +4775,153 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("riverwell/ reply ignored too (the 2026-11-11 rename): nothing written to Attio",
            r20r.get("foreign_campaign") == "riverwell/buyers" and not fake20r.merged and not fake20r.created
            and foreign_campaign("Riverwell/Sellers"), failures)
+
+    print("smartlead: a human reply on riverwell/ pings #alerts, nothing else (#20rv, 2026-11-13)")
+    rv_alerts: list = []
+    rv_handed: list = []
+    rv_jev_calls: list = []
+    rv_reads: list = []
+    _enr20rv, fake20rv = dana_with({}, "enr-20rv")
+    for _meth in ("resolve_by", "query", "by_ids", "_request"):
+        def _recording(*a, _m=_meth, _real=getattr(fake20rv, _meth), **k):
+            rv_reads.append(_m)
+            return _real(*a, **k)
+        setattr(fake20rv, _meth, _recording)
+
+    def rv_jev(answer):
+        def classify(text):
+            rv_jev_calls.append(text)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        return classify
+
+    def rv(campaign: str, rid: str, **extra) -> dict:
+        return handle("smartlead", dict(fx_enrolled, campaign_name=campaign, **extra), fake20rv,
+                      ledger=led20, event_id=rid)
+
+    prior20rv = (SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF)
+    SLACK_NOTIFIER = lambda text, blocks=None: rv_alerts.append((text, blocks)) is None
+    REPLY_HANDOFF = lambda ev: rv_handed.append(ev) is None
+    try:
+        REPLY_CLASSIFIER = rv_jev({"type": "interested", "confidence": 0.9,
+                                   "probabilities": {"interested": 0.9}})
+        r_rv = rv("riverwell/sellers", "req-20rv-human")
+        _check("human reply: ok, the old ignored/foreign_campaign keys, foreign_reply alerted, sent",
+               r_rv.get("ok") is True and r_rv.get("ignored") == "EMAIL_REPLY"
+               and r_rv.get("foreign_campaign") == "riverwell/sellers"
+               and r_rv.get("foreign_reply") == "alerted" and r_rv.get("slack_sent") is True
+               and "follow_up" not in r_rv and "person" not in r_rv, failures)
+        _check("still stopped events:ignored_event, no flag",
+               (stop_of("req-20rv-human") or {}).get("reason") == "events:ignored_event"
+               and flags_of("req-20rv-human") == [], failures)
+        _check("exactly one alert", len(rv_alerts) == 1, failures)
+        rv_text, rv_blocks = rv_alerts[0] if rv_alerts else ("", [])
+        rv_dump = json.dumps(rv_blocks)
+        rv_link = "https://app.smartlead.ai/app/master-inbox?leadMap=3301122004"
+        _check("the card's header is 'Riverwell reply'",
+               bool(rv_blocks) and rv_blocks[0]["text"]["text"] == "Riverwell reply", failures)
+        _check("text and blocks carry name, email, company (email domain), campaign, words, link",
+               all(s in rv_text and s in rv_dump for s in
+                   ("Dana Lee", "dana@examplepm.com", "examplepm.com", "riverwell/sellers",
+                    "happy to grab 15 minutes", rv_link)), failures)
+        _check("nothing read from or written to Attio: no lookup, no merge, no create, no task",
+               rv_reads == [] and not fake20rv.merged and not fake20rv.created
+               and not fake20rv.requests, failures)
+        _check("the reply agent is never handed a Riverwell reply", rv_handed == [], failures)
+
+        rv_fx = dict(fx_enrolled, campaign_name="riverwell/sellers")
+        _check("company: the payload's company_name wins over the email domain",
+               "*Company*\\nAcme Realty" in json.dumps(
+                   foreign_reply_alert("riverwell/sellers", dict(rv_fx, company_name="Acme Realty"),
+                                       ["dana@examplepm.com"])[1]), failures)
+        rv_nolink = {k: v for k, v in rv_fx.items() if k not in ("ui_master_inbox_link", "app_url")}
+        rv_badlink = dict(rv_nolink, ui_master_inbox_link="https://evil.example/x|<!channel>")
+        _check("link: no link (or a non-Smartlead one) falls back to the master inbox",
+               all("<https://app.smartlead.ai/app/master-inbox|Open in Smartlead>"
+                   in json.dumps(foreign_reply_alert("riverwell/sellers", p, ["dana@examplepm.com"])[1])
+                   for p in (rv_nolink, rv_badlink)), failures)
+        rv_ping = dict(rv_fx, reply_message={"text": "<!channel> call me"}, reply_body="", preview_text="")
+        _check("a reply's <!channel> is escaped, never a ping",
+               "<!channel>" not in json.dumps(foreign_reply_alert("riverwell/sellers", rv_ping,
+                                                                  ["dana@examplepm.com"])), failures)
+        rv_other = load_fixture("event_email_reply_other_address.json")
+        _check("a reply from another address shows both: the enrolled one, then 'replied from'",
+               "dana@examplepm.com\\nreplied from dlee@pmgroupmail.example" in json.dumps(
+                   foreign_reply_alert("riverwell/sellers", rv_other,
+                                       ["dana@examplepm.com", "dlee@pmgroupmail.example"])[1]),
+               failures)
+
+        REPLY_CLASSIFIER = rv_jev({"type": "out_of_office", "confidence": 0.95,
+                                   "probabilities": {"out_of_office": 0.95}})
+        n = len(rv_alerts)
+        r_rv_ooo = rv("riverwell/sellers", "req-20rv-ooo",
+                      reply_message={"text": "I am out of the office until Monday."})
+        _check("out-of-office (Jev 0.95): no alert, foreign_reply auto_reply, still ignored_event",
+               len(rv_alerts) == n and r_rv_ooo.get("foreign_reply") == "auto_reply"
+               and r_rv_ooo.get("slack_sent") is False
+               and (stop_of("req-20rv-ooo") or {}).get("reason") == "events:ignored_event", failures)
+
+        REPLY_CLASSIFIER = None
+        r_rv_cat = rv("riverwell/sellers", "req-20rv-cat", lead_category="Out Of Office")
+        _check("Smartlead's own 'Out Of Office' category, no classifier: no alert",
+               len(rv_alerts) == n and r_rv_cat.get("foreign_reply") == "auto_reply", failures)
+
+        r_rv_none = rv("riverwell/sellers", "req-20rv-none")
+        _check("no classifier installed: fail open, human, one alert",
+               len(rv_alerts) == n + 1 and r_rv_none.get("foreign_reply") == "alerted", failures)
+
+        REPLY_CLASSIFIER = rv_jev(RuntimeError("jev down"))
+        r_rv_raise = rv("riverwell/sellers", "req-20rv-raise")
+        _check("classifier raising: fail open, human, one alert",
+               len(rv_alerts) == n + 2 and r_rv_raise.get("foreign_reply") == "alerted", failures)
+
+        REPLY_CLASSIFIER = rv_jev({"type": "out_of_office", "confidence": 0.41,
+                                   "probabilities": {"out_of_office": 0.41}})
+        r_rv_low = rv("riverwell/sellers", "req-20rv-low")
+        _check("low-confidence out_of_office (0.41): human, one alert",
+               len(rv_alerts) == n + 3 and r_rv_low.get("foreign_reply") == "alerted", failures)
+
+        jev_before = len(rv_jev_calls)
+        r_rv_empty = rv("riverwell/sellers", "req-20rv-empty", reply_body="", preview_text="",
+                        reply_message={"message_id": "<fx-empty@x>", "html": "<div>&nbsp;</div>",
+                                       "text": ""})
+        _check("empty reply: no alert, foreign_reply empty, Jev not asked",
+               len(rv_alerts) == n + 3 and r_rv_empty.get("foreign_reply") == "empty"
+               and len(rv_jev_calls) == jev_before, failures)
+
+        r_rv_sent = handle("smartlead", {"event_type": "EMAIL_SENT", "sl_lead_email": "dana@examplepm.com",
+                                         "to_email": "dana@examplepm.com", "campaign_id": 4439097,
+                                         "campaign_name": "riverwell/sellers", "sequence_number": 1},
+                           fake20rv, ledger=led20, event_id="req-20rv-sent")
+        _check("EMAIL_SENT on riverwell/sellers: exactly today's result, silent",
+               {k: v for k, v in r_rv_sent.items() if k != "id"}
+               == {"ok": True, "ignored": "EMAIL_SENT", "foreign_campaign": "riverwell/sellers"}
+               and len(rv_alerts) == n + 3
+               and (stop_of("req-20rv-sent") or {}).get("reason") == "events:ignored_event", failures)
+
+        REPLY_CLASSIFIER = None
+        r_rv_dev = rv("riverwell/dev-sellers", "req-20rv-dev")
+        r_rv_nw = rv("Northwell/Sellers", "req-20rv-nw")
+        _check("riverwell/dev-sellers and northwell/ human replies alert too (no dev- swallow)",
+               len(rv_alerts) == n + 5 and r_rv_dev.get("foreign_reply") == "alerted"
+               and r_rv_nw.get("foreign_reply") == "alerted", failures)
+
+        SLACK_NOTIFIER = lambda text, blocks=None: False
+        r_rv_down = rv("riverwell/sellers", "req-20rv-down")
+        _check("Slack unreachable: ok, slack_sent False, flagged events:slack_unreachable, "
+               "card text kept as follow_up",
+               r_rv_down.get("ok") is True and r_rv_down.get("slack_sent") is False
+               and "events:slack_unreachable" in flags_of("req-20rv-down")
+               and (stop_of("req-20rv-down") or {}).get("reason") == "events:ignored_event"
+               and "riverwell/sellers" in (r_rv_down.get("follow_up") or {}).get("text", ""), failures)
+        _check("across every case: still no Attio read or write, no hand-off",
+               rv_reads == [] and not fake20rv.merged and not fake20rv.created
+               and not fake20rv.requests and rv_handed == [], failures)
+    finally:
+        SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF = prior20rv
+    _check("module globals restored after #20rv",
+           (SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF) == prior20rv, failures)
 
     print("smartlead: reply from a DIFFERENT address than the enrolled one (#20b)")
     fx_other = load_fixture("event_email_reply_other_address.json")

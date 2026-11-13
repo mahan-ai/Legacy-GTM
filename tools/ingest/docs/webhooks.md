@@ -126,6 +126,20 @@ Kathleen Tandy: 2 of the first 8 replies, never in Attio, Jev or Slack).
   plus a `follow_up`; the addresses are printed to the Lambda log either way.
   Replies on `dev-*` campaigns (finding #15) and every non-reply event stay
   a quiet `events:unknown_person`.
+- Riverwell campaigns (`riverwell/` or `northwell/`, `events.FOREIGN_CAMPAIGN_PREFIXES`,
+  case folded, `riverwell/dev-*` included) are not Nairon's: every event
+  stops `events:ignored_event`, never Attio, never the reply agent. Since
+  2026-11-13 (riverwell-sellers-v1 item 3) a human reply posts one
+  "Riverwell reply" card to #alerts (`foreign_reply_alert`: `to_name`, the
+  enrolled email, `company_name` else the email's domain, campaign, the
+  reply's words, `ui_master_inbox_link` else `app_url` else the master
+  inbox). Human = the same rule as Nairon replies: not empty, not an
+  auto-reply (Smartlead category, spam-filter challenge, or Jev
+  `AUTO_REPLY_TYPES` >= `JEV_MIN_CONFIDENCE`); no Jev answer fails open to
+  human. Auto-replies and empty replies are one log line, no text. No
+  Slack: `events:slack_unreachable` + `follow_up`. Result keys:
+  `foreign_reply` (`alerted` / `auto_reply` / `empty`), `slack_sent`.
+  Selftest #20rv.
 - Enrollment keys (finding #10): `smartlead_lead_id` from `sl_email_lead_id`;
   on sends and replies also `sending_inbox` (`sl_senders_mailbox`, else
   `from_email`) and `step_reached` (`sequence_number` as text, forward
