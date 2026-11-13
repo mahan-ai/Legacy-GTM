@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Riverwell Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ink: #050100;
+    --paper: #f9f9f9;
+    --surface: #ffffff;
+    --line: #e3e3e3;
+    --line-strong: #cccccc;
+    --muted: #5f5f5f;
+    --faint: #8f8f8f;
+    --blue: #b0d0e3;
+    --blue-wash: #e3eef5;
+    --river: #7fa9c2;
+    --you-ink: #050100;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #f2f2f2; --paper: #0d0c0c; --surface: #171616; --line: #2a2828; --line-strong: #3a3837;
+      --muted: #a9a6a4; --faint: #7d7a78; --blue: #b0d0e3; --blue-wash: #16222a; --river: #5f8aa4;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #f2f2f2; --paper: #0d0c0c; --surface: #171616; --line: #2a2828; --line-strong: #3a3837;
+    --muted: #a9a6a4; --faint: #7d7a78; --blue: #b0d0e3; --blue-wash: #16222a; --river: #5f8aa4;
+    color-scheme: dark;
+  }
+
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+  .page { max-width: 1120px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); padding-block: 40px 64px; display: flex; flex-direction: column; gap: 48px; }
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+  h2 { font-size: 20px; }
+  p { margin: 0; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .lede { font-size: 17px; color: var(--muted); max-width: 62ch; }
+  header { display: flex; flex-direction: column; gap: 12px; }
+  section { display: flex; flex-direction: column; gap: 16px; }
+  code { font-family: var(--mono); font-size: 12px; }
+
+  /* Who does what */
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .person { border-top: 2px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .person.bots { border-top-color: var(--line-strong); }
+  .person .role { font-size: 13px; color: var(--faint); }
+  .person p { color: var(--muted); font-size: 14px; }
+
+  /* The flow: You on one bank, Grok on the other, the river between */
+  .flow-wrap { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 24px 20px; }
+  .flow { display: grid; grid-template-columns: 56px repeat(8, minmax(0, 1fr)); grid-template-rows: auto 36px auto; column-gap: 10px; }
+  .lane-name { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); grid-column: 1; }
+  .lane-name.you { grid-row: 1; align-self: end; padding-bottom: 6px; }
+  .lane-name.grok { grid-row: 3; align-self: start; padding-top: 6px; }
+  .river { grid-row: 2; grid-column: 2 / -1; align-self: center; height: 3px; border-radius: 3px; background: var(--river); }
+  .dot { grid-row: 2; grid-column: var(--c); justify-self: center; align-self: center; width: 24px; height: 24px; border-radius: 50%;
+         background: var(--surface); border: 2px solid var(--river); font-family: var(--mono); font-size: 11px; font-weight: 500;
+         display: grid; place-items: center; z-index: 1; font-variant-numeric: tabular-nums; }
+  .step { grid-column: var(--c); position: relative; padding: 10px 10px 12px; border-radius: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .step b { font-size: 14px; font-weight: 600; }
+  .step p { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .step code { color: var(--muted); margin-top: 2px; }
+  .step.you { grid-row: 1; align-self: end; background: var(--blue); color: var(--you-ink); }
+  .step.you p, .step.you code { color: #2c3a43; }
+  .step.grok { grid-row: 3; align-self: start; border: 1px solid var(--line-strong); background: var(--surface); }
+  .step::after { content: ""; position: absolute; left: 50%; width: 1px; height: 6px; background: var(--river); }
+  .step.you::after { bottom: -6px; }
+  .step.grok::after { top: -7px; }
+  .step .num, .step .who { display: none; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--faint); margin-top: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .swatch.you { background: var(--blue); }
+  .swatch.grok { border: 1px solid var(--line-strong); background: var(--surface); }
+
+  /* Channels and rules */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .panel h3 { font-size: 16px; }
+  .panel .via { font-size: 13px; color: var(--faint); }
+  .panel ul, .rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 14px; }
+  .panel li strong, .rules li strong { color: var(--ink); font-weight: 500; }
+  .note { background: var(--blue-wash); border-radius: 6px; padding: 12px 14px; font-size: 14px; }
+
+  /* Where things live */
+  .where-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; white-space: nowrap; }
+  td { color: var(--muted); }
+  a { color: var(--ink); text-decoration-color: var(--river); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--river); outline-offset: 2px; }
+
+  @media (max-width: 820px) {
+    .people, .two { grid-template-columns: 1fr; }
+    .flow { display: flex; flex-direction: column; gap: 8px; }
+    .lane-name, .river, .dot { display: none; }
+    .step::after { display: none; }
+    .step { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+    .step .num { display: inline; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .step.you .num { color: #2c3a43; }
+    .step .who { display: inline; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-left: auto; color: var(--faint); }
+    .step.you .who { color: #2c3a43; }
+    .step p, .step code { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body class="auto">
+
+<div class="page">
+  <header>
+    <span class="eyebrow">Riverwell · validation, 10 to 23 Nov 2026</span>
+    <h1>How Riverwell outreach works</h1>
+    <p class="lede">Two Grok bots do the work. Luka and Mahan approve every message and take every call. Nothing reaches a real person without a yes.</p>
+  </header>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who does what</h2>
+    <div class="people">
+      <div class="person">
+        <h3>Luka</h3>
+        <span class="role">Buyers: data vendors, labs, UAE stakeholders</span>
+        <p>Approves buyer messages. Every email goes out in his name.</p>
+      </div>
+      <div class="person bots">
+        <h3>Two Grok bots</h3>
+        <span class="role">Luka's bot: buyers · Mahan's bot: sellers</span>
+        <p>Find people, write the copy, send what was approved, read replies, book and brief.</p>
+      </div>
+      <div class="person">
+        <h3>Mahan</h3>
+        <span class="role">Sellers: CEOs of companies with 100+ staff</span>
+        <p>Approves seller messages. LinkedIn from his own seat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flow">
+    <h2 id="flow">One contact, start to finish</h2>
+    <div class="flow-wrap">
+      <div class="flow" role="list">
+        <span class="lane-name you">You</span>
+        <span class="lane-name grok">Grok</span>
+        <span class="river" aria-hidden="true"></span>
+        <span class="dot" style="--c:2" aria-hidden="true">1</span>
+        <span class="dot" style="--c:3" aria-hidden="true">2</span>
+        <span class="dot" style="--c:4" aria-hidden="true">3</span>
+        <span class="dot" style="--c:5" aria-hidden="true">4</span>
+        <span class="dot" style="--c:6" aria-hidden="true">5</span>
+        <span class="dot" style="--c:7" aria-hidden="true">6</span>
+        <span class="dot" style="--c:8" aria-hidden="true">7</span>
+        <span class="dot" style="--c:9" aria-hidden="true">8</span>
+
+        <div class="step grok" style="--c:2" role="listitem"><span class="num">1</span><b>Find</b><span class="who">Grok</span><p>The right people, any warm path, a checked email.</p><code>network · find-emails</code></div>
+        <div class="step grok" style="--c:3" role="listitem"><span class="num">2</span><b>Draft</b><span class="who">Grok</span><p>Subject, 3 emails, LinkedIn note and 2 messages for that one person.</p></div>
+        <div class="step you" style="--c:4" role="listitem"><span class="num">3</span><b>Approve</b><span class="who">You</span><p>Write yes in the approved column.</p></div>
+        <div class="step grok" style="--c:5" role="listitem"><span class="num">4</span><b>Send</b><span class="who">Grok</span><p>Email and LinkedIn go out.</p><code>send</code></div>
+        <div class="step grok" style="--c:6" role="listitem"><span class="num">5</span><b>Watch</b><span class="who">Grok</span><p>Checks replies at 09:00 and 15:00 Dubai. A reply stops the other channel.</p><code>status · stop</code></div>
+        <div class="step you" style="--c:7" role="listitem"><span class="num">6</span><b>Approve the answer</b><span class="who">You</span><p>Grok drafts it in Messages. You say yes.</p></div>
+        <div class="step grok" style="--c:8" role="listitem"><span class="num">7</span><b>Reply, book, brief</b><span class="who">Grok</span><p>Sends the answer, shares the booking link, adds Mahan, writes the brief.</p><code>reply</code></div>
+        <div class="step you" style="--c:9" role="listitem"><span class="num">8</span><b>Take the call</b><span class="who">You</span><p>Luka and Mahan together. Your notes sharpen the next brief.</p></div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch you"></i>You (Luka or Mahan)</span>
+        <span><i class="swatch grok"></i>Grok bot</span>
+        <span><code>network</code> and the other names are Grok's terminal commands</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="channels">
+    <h2 id="channels">Two channels, every contact</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Email</h3>
+        <span class="via">Smartlead · always in Luka's name</span>
+        <ul>
+          <li><strong>Buyers:</strong> riverwell/buyers, from naironpartners.com</li>
+          <li><strong>Sellers:</strong> riverwell/sellers, from nairongroup.com and naironglobal.com</li>
+          <li>3 emails on days 0, 3 and 8, Mon to Fri, 09:00 to 18:00 Dubai</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>LinkedIn</h3>
+        <span class="via">Our LinkedIn engine · Luka's and Mahan's seats</span>
+        <ul>
+          <li><strong>Luka's seat:</strong> buyers. <strong>Mahan's seat:</strong> half buyers, half sellers</li>
+          <li>A note with the invite, message 1 after they accept, message 2 three days later</li>
+          <li>Up to 30 invites a day per seat, recipient's working hours</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">A reply on either channel stops the other, so nobody hears from us twice.</p>
+  </section>
+
+  <section aria-labelledby="rules">
+    <h2 id="rules">The rules that keep it safe</h2>
+    <ul class="rules">
+      <li><strong>Nothing sends without a yes</strong> from the person who owns that contact.</li>
+      <li><strong>Riverwell stays separate from Nairon.</strong> Nairon's reply bot ignores Riverwell campaigns, and no message mentions Nairon.</li>
+      <li><strong>No CRM.</strong> Everything lives in the two Google Sheets.</li>
+      <li><strong>Warm-path lookups</strong> run only through the engine: 30 a day per seat, a minute apart, daytime only.</li>
+      <li><strong>Only true claims.</strong> We never hold anyone's data and never sign anything for us.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Where things live</h2>
+    <div class="where-wrap">
+      <table>
+        <tbody>
+          <tr><th>Buy-side sheet</th><td><a href="https://docs.google.com/spreadsheets/d/11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk/edit">Buy-side validation</a> · Luka's bot · Companies, Contacts, Messages, Calls</td></tr>
+          <tr><th>Sell-side sheet</th><td><a href="https://docs.google.com/spreadsheets/d/1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4/edit">Sell-side validation</a> · Mahan's bot · same four tabs</td></tr>
+          <tr><th>Booking link</th><td><a href="https://cal.com/riverwell/data-strategy-session">cal.com/riverwell/data-strategy-session</a> · 30 minutes, Google Meet</td></tr>
+          <tr><th>Plan and prompts</th><td>GitHub riverwell-validation · <code>docs/ai-data-brokering/9-validation/</code></td></tr>
+          <tr><th>Grok's command</th><td>GitHub gtm-hub · <code>tools/riverwell</code></td></tr>
+          <tr><th>Website</th><td><a href="https://riverwelldata.com">riverwelldata.com</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
