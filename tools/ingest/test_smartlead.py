@@ -982,6 +982,20 @@ def test_lead_body_html_conversion_skips_a_blank_or_missing_email_field():
           cf["email_2"], html_field("body two"))
 
 
+def test_lead_body_html_ready_keeps_prebuilt_html():
+    sig = '<table><tr><td><a href="https://x.com">x</a></td></tr></table>'
+    built = html_field("Hi Bob,\n\nA & B.") + sig
+    lead = {"email": "bob@x.com", "html_ready": True,
+            "custom_variables": {"subject_1": "s", "email_1": built, "email_2": built}}
+    body = lead_body(lead)
+    cf = body["lead_list"][0]["custom_fields"]
+    check("html_ready: email_1 arrives exactly as built (signature tags unescaped)", cf["email_1"], built)
+    check("html_ready: the flag itself never reaches Smartlead",
+          "html_ready" in body["lead_list"][0] or "html_ready" in cf, False)
+    plain = lead_body({**lead, "html_ready": False})["lead_list"][0]["custom_fields"]
+    check("without the flag the old conversion still runs (tags escaped)", "&lt;table&gt;" in plain["email_1"], True)
+
+
 # -------------------------------------------------------- 6c. DS-4: resume_lead
 
 def test_resume_lead_dry_run_or_no_key_short_circuits_true():
@@ -1971,6 +1985,7 @@ TESTS = (
     test_html_field_matches_referrals_to_field_byte_for_byte,
     test_lead_body_html_converts_only_the_3_email_fields,
     test_lead_body_html_conversion_skips_a_blank_or_missing_email_field,
+    test_lead_body_html_ready_keeps_prebuilt_html,
     test_resume_lead_dry_run_or_no_key_short_circuits_true,
     test_resume_lead_resolves_the_id_then_posts_resume,
     test_resume_lead_false_when_the_lead_cannot_be_resolved,

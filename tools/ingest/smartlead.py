@@ -552,9 +552,14 @@ def lead_body(lead: dict, settings: dict | None = None) -> dict:
     # pulled its keys out, so it never touches a promoted field by
     # accident even if a caller named one `email_1`/`email_2`/`email_3`
     # (none of PROMOTED_FIELDS's targets collide with HTML_CUSTOM_FIELDS).
-    for key in HTML_CUSTOM_FIELDS:
-        if custom.get(key) not in (None, ""):
-            custom[key] = html_field(custom[key])
+    # Riverwell sellers (2026-11-13): a lead carrying `html_ready: True`
+    # already holds HTML in these fields (the body through `html_field`,
+    # then the HTML signature); converting again would escape the
+    # signature's tags. No other caller sets the key, so nothing else changes.
+    if not lead.get("html_ready"):
+        for key in HTML_CUSTOM_FIELDS:
+            if custom.get(key) not in (None, ""):
+                custom[key] = html_field(custom[key])
 
     coerced: dict = {}
     for k, v in custom.items():
