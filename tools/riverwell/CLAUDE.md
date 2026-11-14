@@ -142,5 +142,7 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 - Smartlead events reach the Lambda through the AWS gateway (`tools/ingest/deploy/webhook-gateway.sh`).
   To see whether deliveries land: `GET /campaigns/{id}/webhooks/summary?fromTime=..&toTime=..`.
 - In the dev test each mailbox sent once every 24 minutes: 20 a day fits the 10-hour window.
+- An out-of-office does not end a seller's sequence: Smartlead tags the lead "Out Of Office" and moves the
+  follow-up to the return date in the message (seen 2026-11-14 on a test lead: moved to 23 Nov).
 - Smartlead seems to send ONE reply event per lead (2026-11-13: a lead that replied twice produced one
   delivery, carrying its latest text). Unproven, but assume a seller's second reply does not ping.
