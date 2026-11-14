@@ -134,9 +134,11 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   `phase`) is refused with 400. `redirects.py` sends only `rules`.
 - Every mailbox carries BCC crm@naironai.com (a mailbox setting, left as it was): Riverwell emails
   land in crm@ too.
-- **Reply pings are only as fast as Smartlead reads the mailbox.** On 2026-11-13 it noticed replies
-  in bursts 30 to 90 minutes apart on these Google mailboxes; the card then arrived within seconds.
-  The 2-minute inbox check (`tools/ingest/inbox_check.py`) covers Outlook senders only.
+- **Reply speed:** with the webhook healthy, a reply reached the Lambda 55 seconds after it was sent
+  (2026-11-14, one measurement). On 2026-11-13, while the webhook was marked failing and just after it
+  was repointed, replies arrived 3 to 41 minutes late in one burst. If pings come late, read
+  `failing_since` on `GET /webhook/855794` first. The 2-minute inbox check
+  (`tools/ingest/inbox_check.py`) covers Outlook senders only.
 - Smartlead events reach the Lambda through the AWS gateway (`tools/ingest/deploy/webhook-gateway.sh`).
   To see whether deliveries land: `GET /campaigns/{id}/webhooks/summary?fromTime=..&toTime=..`.
 - In the dev test each mailbox sent once every 24 minutes: 20 a day fits the 10-hour window.
