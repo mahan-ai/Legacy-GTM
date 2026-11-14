@@ -156,14 +156,14 @@ item(6, ok6, f"riverwell/dev-sellers on {len(senders)} mailboxes: {len(dev)} tes
 # 7 ──────────────────────────────────────────────────────────────────────
 out7 = sh(sys.executable, os.path.join(HERE, "verify_item7.py"))
 human_ok = "alerted, slack_sent=True': YES" in out7 and "1 card · ts 1794587562.523229" in out7
-auto_ok = "auto_reply, no alert': YES" in out7 and "0 cards name luka@naironhq.com" in out7
+auto_ok = out7.count("auto_reply, no alert': YES") == 2 and out7.count("0 cards carry this reply's text") == 2
 guards = re.findall(r"real sellers in Mahan's lists: (\d+) of", out7)
 added = re.search(r"rows added: (-?\d+)", out7)
 ok7 = human_ok and auto_ok and guards == ["0", "0", "0"] and added and added.group(1) == "0"
 real = {c: len(leads_of(c)) for c in ("4439097", "4538171")}
 item(7, ok7 and not any(real.values()),
      f"same test batch · human reply (luka@naironteam.com): prod log 'alerted, slack_sent=True' and card ts 1794587562.523229: {human_ok} · "
-     f"auto-reply (luka@naironhq.com): prod log 'auto_reply, no alert' and 0 cards: {auto_ok} · real sellers among any lead or recipient "
+     f"auto-replies (luka.eric@naironteam.com in the batch, luka@naironhq.com added later): prod log 'auto_reply, no alert' and 0 cards for both: {auto_ok} · real sellers among any lead or recipient "
      f"{guards} · leads in riverwell/sellers and -me {list(real.values())} · Contacts rows added {added.group(1) if added else '?'}")
 
 print(f"\n{sum(results)} of {len(results)} items PASS · checked {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC by the coordinator")
