@@ -329,8 +329,10 @@ Full text: `docs/people-bank.md` (Attio and pipeline), `docs/dispatch.md` (dispa
 
 ## Webhooks, event ingress and the completion sweep
 
-Full text: `docs/webhooks.md`. Ingress is the Vercel proxy (`/api/webhook?source=smartlead&k=...`); the Lambda's
-Function URL is blocked account-wide.
+Full text: `docs/webhooks.md`. Ingress is the AWS API Gateway `gtm-webhooks` (`POST /webhook/{source}?k=...`, one
+route, made by `deploy/webhook-gateway.sh`) since 2026-11-13; the Vercel proxy no longer exists and the Lambda's
+Function URL is blocked account-wide. Cal.com's webhook, the Slack buttons and the uploader used that proxy and are
+not on the gateway yet.
 - **Order:** `?k=` gate, raw bytes (never `json.dumps(json.loads(body))`), HMAC, then `json.loads`. A bad signature
   is 401, never 200; a later handler error is still 200 (a 500 retries forever).
 - One subscription at `association_type: 'user'`, never per campaign; never subscribe `FIRST_EMAIL_SENT`.

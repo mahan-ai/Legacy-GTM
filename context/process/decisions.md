@@ -997,6 +997,13 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-11-03) "withdraw old please", then "we dont need to withdraw all 212 today. we can do 50 per day for the next 4 days or so": luka-main's hand-sent pending invites older than 60 days come off 50 a day after the send window (`tools/linkedin/withdraw_old_invites.py`). 105 done by 11-06.
 - (Luka, 2026-11-09 10:08 Dubai) "stop all linkedin outreach": global kill switch (`control:pause`, by luka), 59 open slots cancelled, all three seats. Then: "i want to completely change the list. i want to target some other people." The new targets are not decided. Hand-off: `context/history/uae-openhour-linkedin-2026-11.md`.
 
+## 2026-11-13 · Webhook ingress moves from Vercel to AWS
+
+- **Ruling:** servers run on AWS. Luka: "please make sure to use aws for any running of servers etc. we have a lot of credit there", then, asked how to put the webhook front door on AWS, chose "API Gateway, webhooks only". This replaces the 2026-09-16 decision that Smartlead deliveries enter through the Vercel proxy.
+- Why now: `gtm-ingest.vercel.app` answered `404 DEPLOYMENT_NOT_FOUND` (the `nairon-ai` Vercel team is not visible to this machine's login). Smartlead's webhook 855794 was failing from 2026-11-12 17:39 UTC; every Smartlead event, Nairon's and Riverwell's, was lost until the repoint.
+- Built: API Gateway HTTP API `gtm-webhooks`, one route `POST /webhook/{source}` into the `gtm-ingest` Lambda (`tools/ingest/deploy/webhook-gateway.sh`). Smartlead webhook 855794 repointed 2026-11-13 15:50 UTC; deliveries read 200 since, the failed ones were retried.
+- **Not moved, still down:** the proxy's other routes: Cal.com's booking webhook, the Slack Send/Edit buttons and the lead-CSV uploader. Moving them is Luka's next call.
+
 ## 2026-11-13 · Riverwell seller outreach at volume (Luka's grill)
 
 - **Ruling:** Riverwell emails 300 new sellers a day from Mahan's lists (4,336 sellers, 5 projects), rising to 800. Code builds each batch and fills Mahan's template, checker agents pass every email, Mahan reads a 10-email sample and says go, Smartlead sends, a human reply pings #alerts. PRD and proof: `loops/riverwell-sellers-v1/`. Spec: `tools/riverwell/docs/sellers.md`.
@@ -1004,6 +1011,7 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - **Never a figure for their company** (Mahan's rule): the email quotes the project's range for companies like theirs. Ranges and the build rules live in `tools/riverwell/sellers.py`.
 - Done 2026-11-13: Nairon's six active campaigns paused (content L1/L2/L4, podcast L3/L4, mentorship L4); 38 Google mailboxes on 8 whole domains moved onto `riverwell/sellers` next to its 10 (48 at 20 a day; 2 left out for InboxKit bounce over 7%); `riverwell/sellers-me` 4538171 (Dubai hours) and `riverwell/dev-sellers` 4538174 created; the 11 sending domains forward to riverwelldata.com with mail records untouched; a human reply on a `riverwell/` campaign posts a "Riverwell reply" card to #alerts (prod 397c97879a6d469e49ff7d7891c2db024c6d7a27), an out-of-office does not.
 - Not done, on purpose: no real seller was emailed and neither seller campaign was started. The first real batch waits for Mahan's templates (the five in the `Templates` tab are fallback drafts) and Mahan's go on the sample.
+- Proven end to end on test recipients 2026-11-13: a test recipient's human reply reached #alerts through Smartlead's own webhook (card ts 1794587562.523229), an out-of-office from the same batch did not. Smartlead noticed replies only every 30 to 90 minutes; the card itself arrives seconds after that.
 - Open for Luka: 800 a day needs more mailboxes (the 48 do 960 sends a day; 800 openers plus 800 follow-ups is 1,600); the moved mailboxes are still attached to Nairon's paused campaigns; every mailbox still BCCs crm@naironai.com.
 
 ## 2026-11-12 · Grok's warm-path lookup through the LinkedIn engine

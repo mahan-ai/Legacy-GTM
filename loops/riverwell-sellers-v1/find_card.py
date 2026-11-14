@@ -6,7 +6,7 @@ Prints the card's Slack ts, header and fields, or says none carries the marker.
 import json, os, sys, time, urllib.parse, urllib.request
 
 def history(channel, token, oldest):
-    q = urllib.parse.urlencode({"channel": channel, "limit": 60, "oldest": oldest})
+    q = urllib.parse.urlencode({"channel": channel, "limit": 30})   # newest 30; `oldest` once returned nothing
     req = urllib.request.Request("https://slack.com/api/conversations.history?" + q,
                                  headers={"Authorization": f"Bearer {token}"})
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -19,7 +19,10 @@ token = os.environ["SLACK_BOT_TOKEN"]
 oldest = str(time.time() - 3 * 3600)
 deadline = time.time() + wait * 60
 while True:
-    h = history(channel, token, oldest)
+    try:
+        h = history(channel, token, oldest)
+    except Exception as e:                      # a cut-short read: try again on the next pass
+        h = {"ok": True, "messages": [], "_error": type(e).__name__}
     if not h.get("ok"):
         sys.exit(f"slack: {h.get('error')}")
     hits = [m for m in h.get("messages", []) if marker in json.dumps(m)]

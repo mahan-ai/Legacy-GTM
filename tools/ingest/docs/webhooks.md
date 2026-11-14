@@ -1,22 +1,33 @@
 # Webhooks, event ingress and the completion sweep (WP14)
 
-What it covers: the Vercel ingress, HMAC and auth modes, the Slack notifier, Jev reply triage, who an event is about, the subscription, retries and dedupe, the category map, `sweep_completed.py`, the bounce caveat, review fixes and `enrollment_repair.py`.
+What it covers: the ingress (AWS API Gateway since 2026-11-13), HMAC and auth modes, the Slack notifier, Jev reply triage, who an event is about, the subscription, retries and dedupe, the category map, `sweep_completed.py`, the bounce caveat, review fixes and `enrollment_repair.py`.
 Moved verbatim from `tools/ingest/CLAUDE.md` on 2026-10-10; the rules an agent needs every turn stay in that file.
 "Above" and "below" in the moved text refer to sections of the old single file; the `## Docs` table at the end of `tools/ingest/CLAUDE.md` says where each one lives now.
 
 ## Webhooks, event ingress and the completion sweep (WP14)
 
-**Ingress is the Vercel proxy, not the Lambda Function URL (decision
-2026-09-16 00:23).** Every Smartlead delivery enters through
-`POST https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<WEBHOOK_SECRET>`
-— the same public entry point Instantly deliveries use.
-The Lambda's own Function URL is blocked **ACCOUNT-WIDE**: every anonymous
-POST to it returns `403 AccessDeniedException` from AWS before the function
-ever runs, while a SigV4-signed call reaches it fine, which is what proved
-the block is at the account level and not a resource-policy or URL-config
-mistake. Lifting that block is not being pursued — the Vercel proxy is the
-designed path, not a workaround waiting to be replaced. The live subscription
-is Smartlead `855794`, repointed at the Vercel URL.
+**Ingress is the AWS API Gateway `gtm-webhooks` (Luka, 2026-11-13: "please
+make sure to use aws for any running of servers", then "API Gateway, webhooks
+only").** Every Smartlead delivery enters through
+`POST https://trqykvoed6.execute-api.us-east-1.amazonaws.com/webhook/smartlead?k=<WEBHOOK_SECRET>`.
+The API has ONE route, `POST /webhook/{source}`, handed to the `gtm-ingest`
+Lambda in payload format 2.0 (the Function URL event shape the handler
+already reads), raw body untouched. Nothing else on the Lambda is reachable
+through it: a wrong or missing `?k=` is the Lambda's own 401, every other
+path or method is API Gateway's 404. Made by `deploy/webhook-gateway.sh`
+(dry by default, `--apply`, safe to run twice). The live subscription is
+Smartlead `855794`, repointed with `PUT /webhook/update/855794`
+(`association_type: "user"`, the same six events).
+
+History: until 2026-11-12 the ingress was a Vercel proxy
+(`gtm-ingest.vercel.app/api/webhook`, decision 2026-09-16 00:23). That
+deployment stopped existing (`404 DEPLOYMENT_NOT_FOUND`); Smartlead marked the
+webhook failing from 2026-11-12 17:39 UTC and every delivery was lost until the
+repoint on 2026-11-13 15:50 UTC. The proxy's other routes (`cal-webhook`,
+`slack-action`, the uploader's `run`/`dispatch`/`presign`/`status`) are NOT on
+the gateway yet. The Lambda's own Function URL is blocked **ACCOUNT-WIDE**:
+every anonymous POST to it returns 403 from AWS before the function ever
+runs, so it is not a way in either.
 
 **1. The route.** `POST /webhook/smartlead?k=<WEBHOOK_SECRET>`, headers
 `X-Smartlead-Signature: sha256=<hex>`, `X-Request-Id`, `X-Webhook-Level`. The
@@ -33,11 +44,10 @@ bad signer. Any handler exception past this point is still a **200** with the
 error in the body: a 500 would make the provider retry forever on a payload we
 will never parse.
 
-**2. The two hops.** Vercel's `/api/webhook` forwards the RAW bytes and the
-two Smartlead headers unmodified — it invokes the Lambda directly rather than
-through `callLambda`, which re-serialises and would change the bytes the HMAC
-covers. The Lambda Function URL is the shorter path and the fallback if the
-Vercel hop cannot deliver raw bytes for any reason.
+**2. One hop.** API Gateway invokes the Lambda directly with the request as
+it arrived: the body string (base64 when API Gateway says so), the query
+string and the headers. `events.raw_body` decodes it to the exact bytes the
+HMAC covers. There is no proxy code of ours in between any more.
 
 **3. Env.** `SMARTLEAD_WEBHOOK_SECRET` and `SMARTLEAD_API_KEY` must exist in
 the Lambda environment; `SLACK_WEBHOOK_URL` (below) is the third webhook-path
