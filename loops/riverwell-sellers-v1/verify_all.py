@@ -57,7 +57,7 @@ state = sellers_setup.readback(sl)
 paused = [r["status"] for r in state["nairon"]]
 camps = {c["name"]: c for c in state["campaigns"]}
 us, me = camps["riverwell/sellers"], camps["riverwell/sellers-me"]
-ok1 = (paused == ["PAUSED"] * 6 and all(c["status"] == "DRAFTED" and not c["leads"] and c["matches_setup"]
+ok1 = (us["mailboxes"] == 48 and me["mailboxes"] == 48 and paused == ["PAUSED"] * 6 and all(c["status"] == "DRAFTED" and not c["leads"] and c["matches_setup"]
                                          and c["daily_limits"] == [20] for c in (us, me))
        and us["schedule"]["timezone"] == "America/Chicago" and me["schedule"]["timezone"] == "Asia/Dubai"
        and us["schedule"]["days_of_the_week"] == list(range(7)) and [s[0] for s in us["sequence"]] == [0, 3]
@@ -66,7 +66,7 @@ item(1, ok1, f"Nairon's 6: {collections.Counter(paused)['PAUSED']} PAUSED · sel
               f"{us['schedule']['timezone']} {us['schedule']['start_hour']}-{us['schedule']['end_hour']} · sellers-me {me['status']}, "
               f"{me['leads'] or 0} leads, {me['schedule']['timezone']} {me['schedule']['start_hour']}-{me['schedule']['end_hour']} · "
               f"every day · steps on day {[s[0] for s in us['sequence']]} · {us['mailboxes']} mailboxes at {us['daily_limits']} a day "
-              f"(Luka 2026-11-14: keep 48; the brief said about 40)")
+              f"(LOOP.md item 1 as amended by Luka 2026-11-14: 48)")
 
 # 2 ──────────────────────────────────────────────────────────────────────
 hosts = redirects.check()
@@ -145,10 +145,10 @@ for r in dev:
         pushed.append(f"{(r.get('lead') or r).get('email')} -> {str(nxt)[:10]}")
     else:
         gaps.append(round((f(nxt) - f(sent)).total_seconds() / 86400, 2) if sent and nxt and drafted else None)
-ok6 = (all(TEST.match(e) for e in emails) and len(stats) == len(dev) and all(has.values()) and len(senders) == 2
+ok6 = (len(dev) == 11 and all(TEST.match(e) for e in emails) and len(stats) == len(dev) and all(has.values()) and len(senders) == 2
        and gaps and all(g == 3.0 for g in gaps))
 item(6, ok6, f"riverwell/dev-sellers on {len(senders)} mailboxes: {len(dev)} test recipients, {len(stats)} openers sent, every address a "
-              f"test address: {all(TEST.match(e) for e in emails)} (Luka 2026-11-14: accept 11; the brief said 10) · opener to "
+              f"test address: {all(TEST.match(e) for e in emails)} (LOOP.md item 6 as amended by Luka 2026-11-14: 11) · opener to "
               f"luka.eric@naironteam.com, subject {opener.get('subject')!r}: " + ", ".join(f"{k} {'yes' if v else 'NO'}" for k, v in has.items())
               + f" · follow-up queued {gaps} days after the opener on the {len(gaps)} leads that never replied"
               + (f" · out-of-office lead's follow-up moved by Smartlead to its return date: {pushed}" if pushed else ""))
