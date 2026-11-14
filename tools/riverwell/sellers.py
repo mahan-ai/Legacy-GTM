@@ -885,10 +885,19 @@ def resolve_campaigns(sl, names: set[str]) -> dict[str, str]:
     return {n: ids[0] for n, ids in found.items()}
 
 
+def live_rows(sources: dict[str, list[dict]]) -> dict[str, dict]:
+    """{contact_id: {"flag", "email"}} as Mahan's tabs read right now."""
+    return {r["contact_id"]: {"flag": r.get("flag", ""), "email": r.get("real_email", "")}
+            for rows in sources.values() for r in rows}
+
+
 def send_rows(rows: list[dict], sl, *, mode: str, limit: int | None, apply: bool, signature_html: str,
-              mailboxes, templates_live: dict[str, dict] | None = None) -> tuple[Ledger, list[dict]]:
+              mailboxes, templates_live: dict[str, dict] | None = None,
+              live: dict[str, dict] | None = None) -> tuple[Ledger, list[dict]]:
     """Adds every `result: pass` row to its campaign (dry: adds nothing).
-    Refuses before sending anything when a rule is broken."""
+    Refuses before sending anything when a rule is broken. `live` is Mahan's
+    list as it reads at send time (`live_rows`): a row he flagged, removed or
+    re-addressed after the build is skipped, whatever the check file says."""
     passed = [r for r in rows if (r.get("check") or {}).get("result") == "pass"]
     if mode == "dev":
         cap = DEV_SEND_CAP if limit is None else min(limit, DEV_SEND_CAP)
@@ -924,6 +933,12 @@ def send_rows(rows: list[dict], sl, *, mode: str, limit: int | None, apply: bool
         elif cap is not None and sent >= cap:
             stage.stop(cid, "over_limit")
             res["result"] = "skipped:over_limit"
+        elif live is not None and (live.get(cid) or {}).get("flag"):
+            stage.stop(cid, "flagged_since_build", live[cid]["flag"][:120])
+            res["result"] = "skipped:flagged_since_build"
+        elif live is not None and (live.get(cid) or {}).get("email") != row.get("real_email"):
+            stage.stop(cid, "changed_since_build", "gone from the list" if cid not in live else "email changed")
+            res["result"] = "skipped:changed_since_build"
         else:
             campaign = CAMPAIGN_DEV if mode == "dev" else row["campaign"]
             res["campaign"] = campaign
@@ -1108,9 +1123,12 @@ def cmd_send(a, io, sl) -> int:
         raise Refused("real sends need --go-by NAME (who approved the sample)")
     templates_live = load_templates(io) if mode == "real" else None
     started = report_mod.now_iso()
+    # Mahan's list is read again now: the batch may be hours old.
+    live = live_rows(read_sources(io, dt.datetime.now().year))
     ledger, results = send_rows(rep["rows"], sl, mode=mode, limit=a.limit, apply=a.apply,
                                 signature_html=SIGNATURE_HTML.read_text(encoding="utf-8"),
-                                mailboxes=lambda: sl.accounts(warmup_stats=False), templates_live=templates_live)
+                                mailboxes=lambda: sl.accounts(warmup_stats=False), templates_live=templates_live,
+                                live=live)
     updated = 0
     if a.apply:
         header, tab_rows = read_tab(io, SELL_SIDE, MODE_TAB[mode])

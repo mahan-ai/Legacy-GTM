@@ -55,6 +55,8 @@ SEND = frozenset({
     "over_limit",         # past this run's cap (10 in dev mode, or --limit)
     "in_smartlead",       # the recipient is already in a Smartlead campaign
     "add_refused",        # Smartlead did not accept the lead
+    "flagged_since_build",  # Mahan filled "Check before sending" after the batch was built
+    "changed_since_build",  # the row is gone from Mahan's tab, or its email is no longer the one built
 })
 
 SELLERS_REASONS: dict[str, frozenset[str]] = {

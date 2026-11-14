@@ -605,6 +605,20 @@ def _run(check, tmp):
                               templates_live={"Freight brokers and 3PLs": {"status": "approved"}})
     check("real send: each row to its own campaign id, resolved by name",
           [c for c, _ in sl3.added] == ["10", "11"] and ledger.balanced())
+    sl4 = FakeSL(campaigns=camps)
+    rows4 = [dict(passed, contact_id=c) for c in ("L1", "L2", "L3", "L4")]
+    live4 = {"L1": {"flag": "", "email": passed["real_email"]},
+             "L2": {"flag": "possible carrier, confirm first", "email": passed["real_email"]},
+             "L3": {"flag": "", "email": "someone.else@acme.com"}}
+    ledger4, res4 = s.send_rows(rows4, sl4, mode="real", limit=None, apply=True, signature_html=sig, mailboxes=list,
+                                templates_live={"Freight brokers and 3PLs": {"status": "approved"}}, live=live4)
+    check("send re-reads Mahan's list: a row flagged, re-addressed or removed after the build is not sent",
+          [r["result"] for r in res4] == ["added", "skipped:flagged_since_build", "skipped:changed_since_build",
+                                          "skipped:changed_since_build"]
+          and len(sl4.added) == 1 and ledger4.balanced())
+    check("live_rows maps Mahan's tabs to the flag and email of each contact id",
+          s.live_rows({"T": [{"contact_id": "S-FB-0002", "flag": "union shop", "real_email": "a@b.com"}]})
+          == {"S-FB-0002": {"flag": "union shop", "email": "a@b.com"}})
     with open(checked) as f:
         rep = json.load(f)
     rep["report"]["mode"] = "real"

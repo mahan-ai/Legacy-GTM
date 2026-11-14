@@ -15,7 +15,8 @@ step: `loops/riverwell-sellers-v1/` (PRD.md, LEDGER.md).
 3. `sellers check BATCH --verdicts DIR`: code rules plus the agents' verdicts. A row is sendable only
    when both pass; everything else is held with its reason. Writes `...-sellers-check.json`.
 4. `sellers sample CHECK.json --n 10`: ten random passed emails for Mahan. Mahan says go.
-5. `sellers send CHECK.json --go-by mahan --apply`: adds the passed rows to `riverwell/sellers`
+5. `sellers send CHECK.json --go-by mahan --apply`: re-reads Mahan's tabs first (a row he flagged, removed or
+   re-addressed since the build is skipped), then adds the passed rows to `riverwell/sellers`
    (America/Chicago 08:00-18:00) or `riverwell/sellers-me` (Country outside US/Canada, Asia/Dubai
    09:00-18:00). Opener day 0, follow-up day 3, every day.
 6. `sellers_setup start --campaign riverwell/sellers --go-by mahan --apply` the first time only.
