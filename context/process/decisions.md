@@ -1018,7 +1018,7 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 ## 2026-11-16 · Every mailbox sends for Riverwell
 
 - **Ruling:** Luka: "ALL emails will be used for riverwell. no more nairon pm outreach", "100% capacity for riverwell", "all mailboxes can be for sellers and buyers. doesnt have to differentiate". Limits "MS 15, Google 25" (Microsoft stepped: 10 now, 15 after three clean days); getnairon.com left out.
-- Done: one pool of 134 mailboxes on `riverwell/buyers`, `riverwell/sellers`, `riverwell/sellers-me` (2,180 a day); all 28 mailbox domains redirect to riverwelldata.com; Google mailboxes forward replies to luka@riverwelldata.com. Open: Microsoft mailboxes cannot forward through InboxKit.
+- Done: one pool of 134 mailboxes on `riverwell/buyers`, `riverwell/sellers`, `riverwell/sellers-me` (2,180 a day); all 28 mailbox domains redirect to riverwelldata.com; Google mailboxes forward replies to luka@riverwelldata.com. Microsoft mailboxes cannot forward through InboxKit (Google only); Luka chose "Slack + Smartlead only" for their replies: #alerts card, answer in Smartlead.
 
 ## 2026-11-16 · PM outreach stopped: reply agent drafts cleared, chase off
 
