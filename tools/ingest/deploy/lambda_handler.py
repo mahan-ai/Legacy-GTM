@@ -136,6 +136,42 @@ def _slack_notify(text: str, blocks: list | None = None) -> bool:
         return False
 
 
+# Riverwell cards read the contact's title and level from the Riverwell sheets
+# (events.riverwell_contact, 2026-11-16) as crm@naironai.com, the same OAuth
+# client and refresh token the reply agent uses for the reply sheet. Missing
+# credentials leave events.SHEET_READER None: the card posts without them.
+GSHEETS_CLIENT_ID = os.environ.get("GSHEETS_CLIENT_ID", "")
+GSHEETS_CLIENT_SECRET = os.environ.get("GSHEETS_CLIENT_SECRET", "")
+GSHEETS_REFRESH_TOKEN = os.environ.get("GSHEETS_REFRESH_TOKEN", "")
+_GOOGLE_TOKEN = {"value": "", "expires": 0.0}
+
+
+def _google_token() -> str:
+    if _GOOGLE_TOKEN["value"] and time.time() < _GOOGLE_TOKEN["expires"]:
+        return _GOOGLE_TOKEN["value"]
+    form = urllib.parse.urlencode({"client_id": GSHEETS_CLIENT_ID, "client_secret": GSHEETS_CLIENT_SECRET,
+                                   "refresh_token": GSHEETS_REFRESH_TOKEN,
+                                   "grant_type": "refresh_token"}).encode()
+    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=form, method="POST")
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        body = json.loads(resp.read())
+    _GOOGLE_TOKEN.update(value=body["access_token"], expires=time.time() + int(body.get("expires_in", 3600)) - 120)
+    return _GOOGLE_TOKEN["value"]
+
+
+def _sheet_values(sheet_id: str, a1_range: str) -> list:
+    """One Sheets values read. Raises on any failure; the caller
+    (events.riverwell_contact) turns that into no extra card fields."""
+    url = (f"https://sheets.googleapis.com/v4/spreadsheets/{sheet_id}/values/"
+           f"{urllib.parse.quote(a1_range)}")
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {_google_token()}"})
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        return json.loads(resp.read()).get("values", [])
+
+
+if GSHEETS_CLIENT_ID and GSHEETS_CLIENT_SECRET and GSHEETS_REFRESH_TOKEN:
+    events_mod.SHEET_READER = _sheet_values
+
 if SLACK_BOT_TOKEN and SLACK_ALERTS_CHANNEL:
     events_mod.SLACK_NOTIFIER = _slack_post
 elif SLACK_WEBHOOK_URL:

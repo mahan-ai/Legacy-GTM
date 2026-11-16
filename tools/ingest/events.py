@@ -692,7 +692,70 @@ def _smartlead_link(payload: dict) -> str:
     return SMARTLEAD_INBOX_URL
 
 
-def foreign_reply_alert(campaign: str, payload: dict, emails: list[str]) -> tuple[str, list]:
+# Who a Riverwell reply is (Luka 2026-11-16: "can you add the guys title in the
+# alerts? ... also if they are l4, or whatever level"): the contact's title and
+# the company's level from the Riverwell sheets Grok keeps. `SHEET_READER` is a
+# callable `(sheet_id, a1_range) -> rows` the Lambda installs when it has Google
+# credentials; None (or any failure) posts the card without these fields.
+SHEET_READER = None
+RIVERWELL_BUY_SHEET = "11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk"
+RIVERWELL_SELL_SHEET = "1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4"
+
+
+def riverwell_sheet(campaign: str | None) -> str | None:
+    """The sheet a Riverwell campaign's contacts live in: buyers in Buy-side,
+    every seller campaign in Sell-side."""
+    name = str(campaign or "").strip().lower()
+    if not foreign_campaign(name):
+        return None
+    return RIVERWELL_BUY_SHEET if "buyer" in name else RIVERWELL_SELL_SHEET
+
+
+def _header_index(rows: list) -> dict:
+    head = rows[0] if rows else []
+    return {re.sub(r"[^a-z0-9]", "", str(h).lower()): i for i, h in enumerate(head)}
+
+
+def riverwell_contact_from_rows(contacts: list, companies: list, emails: list[str]) -> dict:
+    """{title, company, level, kind, priority} for the first Contacts row whose
+    email is one of `emails`, joined to its Companies row by company id; {}
+    when nobody matches. Columns by header text: `role` or `title`; `group`
+    (else `industry`) for the level, `type` (else `industry`), `priority`."""
+    wanted = {e.strip().lower() for e in emails if e}
+    ci = _header_index(contacts)
+    cell = lambda row, idx, *keys: next((str(row[idx[k]]).strip() for k in keys
+                                         if k in idx and len(row) > idx[k] and str(row[idx[k]]).strip()), "")
+    hit = next((r for r in contacts[1:] if cell(r, ci, "email").lower() in wanted), None)
+    if hit is None:
+        return {}
+    out = {"title": cell(hit, ci, "role", "title"), "company": cell(hit, ci, "company")}
+    company_id = cell(hit, ci, "companyid")
+    oi = _header_index(companies)
+    firm = next((r for r in companies[1:] if company_id and cell(r, oi, "companyid") == company_id), None)
+    if firm is not None:
+        out.update(level=cell(firm, oi, "group", "industry"), kind=cell(firm, oi, "type"),
+                   priority=cell(firm, oi, "priority"))
+        out["company"] = out["company"] or cell(firm, oi, "company")
+    return {k: v for k, v in out.items() if v}
+
+
+def riverwell_contact(campaign: str | None, emails: list[str]) -> dict:
+    """The sheet lookup for one reply. Never raises: {} on no reader, no
+    sheet, no match or any read error."""
+    sheet = riverwell_sheet(campaign)
+    if SHEET_READER is None or not sheet or not emails:
+        return {}
+    try:
+        contacts = SHEET_READER(sheet, "Contacts!A1:AF2000") or []
+        companies = SHEET_READER(sheet, "Companies!A1:Z2000") or []
+        return riverwell_contact_from_rows(contacts, companies, emails)
+    except Exception as e:
+        print(f"events: riverwell sheet lookup failed: {type(e).__name__}")
+        return {}
+
+
+def foreign_reply_alert(campaign: str, payload: dict, emails: list[str],
+                        sheet: dict | None = None) -> tuple[str, list]:
     """The Slack text and Block Kit for a human reply on a Riverwell
     campaign (`FOREIGN_CAMPAIGN_PREFIXES`; riverwell-sellers-v1 item 3,
     2026-11-13): name, email, company, campaign, the reply's own words and
@@ -703,7 +766,10 @@ def foreign_reply_alert(campaign: str, payload: dict, emails: list[str]) -> tupl
     name = str(_dig(payload, "to_name", "lead_name") or "").strip() or "Name not in the payload"
     email = emails[0] if emails else ""
     writer = _reply_from(payload).get("email")
-    company = str(_dig(payload, "company_name") or "").strip()
+    sheet = sheet or {}
+    company = sheet.get("company") or str(_dig(payload, "company_name") or "").strip()
+    level = " · ".join(v for v in (sheet.get("level"), sheet.get("kind"),
+                                    f"priority {sheet['priority']}" if sheet.get("priority") else "") if v)
     domain = email.rpartition("@")[2]
     if not company:
         company = f"{domain} (email domain)" if domain else "not in the payload"
@@ -712,7 +778,8 @@ def foreign_reply_alert(campaign: str, payload: dict, emails: list[str]) -> tupl
     who = email or "no address in the payload"
     if writer and email and writer != email:
         who += f"\nreplied from {writer}"
-    text = (f"Riverwell reply on {_mrkdwn(campaign)} from {_mrkdwn(name)} "
+    title = f", {sheet['title']}," if sheet.get("title") else ""
+    text = (f"Riverwell reply on {_mrkdwn(campaign)} from {_mrkdwn(name)}{_mrkdwn(title)} "
             f"({_mrkdwn(email or 'no address')}) at {_mrkdwn(company)}.")
     if reply_text:
         text += f' They wrote: "{_mrkdwn(_reply_snippet(reply_text))}"'
@@ -725,7 +792,9 @@ def foreign_reply_alert(campaign: str, payload: dict, emails: list[str]) -> tupl
         {"type": "section", "fields": [
             {"type": "mrkdwn", "text": f"*Person*\n{_mrkdwn(name)}"},
             {"type": "mrkdwn", "text": f"*Email*\n{_mrkdwn(who)}"},
+            *([{"type": "mrkdwn", "text": f"*Title*\n{_mrkdwn(sheet['title'])}"}] if sheet.get("title") else []),
             {"type": "mrkdwn", "text": f"*Company*\n{_mrkdwn(company)}"},
+            *([{"type": "mrkdwn", "text": f"*Level*\n{_mrkdwn(level)}"}] if level else []),
             {"type": "mrkdwn", "text": f"*Campaign*\n{_mrkdwn(campaign)}"},
             {"type": "mrkdwn", "text": f"*Received (US Eastern)*\n{when}"},
             {"type": "mrkdwn", "text": f"*Smartlead*\n<{link}|Open in Smartlead>"},
@@ -2220,7 +2289,8 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
             # Never the reply's text: campaign, address and kind only.
             print(f"events: {campaign_name} reply from {lead}: {kind}, no alert")
             return result
-        text, blocks = foreign_reply_alert(campaign_name, payload, emails)
+        text, blocks = foreign_reply_alert(campaign_name, payload, emails,
+                                           riverwell_contact(campaign_name, emails))
         sent = notify_slack(text, blocks)
         result["slack_sent"] = sent
         if not sent:
@@ -2780,7 +2850,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     `report=True`, persists the run's ledger to
     `tools/ingest/runs/<today>-<label>.json`.
     """
-    global SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF
+    global SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF, SHEET_READER
     failures: list[str] = []
 
     person_a = {"id": {"record_id": "person-a"}, "values": {
@@ -4851,6 +4921,52 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    foreign_reply_alert("riverwell/sellers", rv_other,
                                        ["dana@examplepm.com", "dlee@pmgroupmail.example"])[1]),
                failures)
+
+        print("smartlead: a Riverwell card carries the sheet's title and level (2026-11-16)")
+        rv_contacts = [["contact id", "company id", "company", "name", "role", "email"],
+                       ["C001", "B001", "Other", "Someone", "CEO", "other@x.com"],
+                       ["C095", "B030", "Turing (Project Lazarus)", "Jeffrey Weichsel",
+                        "Head of Frontier Data", "Jeffrey.Weichsel@turing.com"]]
+        rv_companies = [["company id", "company", "website", "type", "market", "priority", "group"],
+                        ["B030", "Turing", "turing.com", "data buyer → labs", "US", "A", "L4–L8 · full-stack data lab"]]
+        rv_who = riverwell_contact_from_rows(rv_contacts, rv_companies, ["jeffrey.weichsel@turing.com"])
+        _check("lookup: email matched case-folded, joined to its company by id",
+               rv_who == {"title": "Head of Frontier Data", "company": "Turing (Project Lazarus)",
+                          "level": "L4–L8 · full-stack data lab", "kind": "data buyer → labs", "priority": "A"},
+               failures)
+        _check("lookup: nobody matches -> {}",
+               riverwell_contact_from_rows(rv_contacts, rv_companies, ["nobody@x.com"]) == {}, failures)
+        _check("lookup: a seller sheet (role, industry, no group) still gives title and level",
+               riverwell_contact_from_rows([["contact id", "company id", "name", "role", "email"],
+                                            ["S1", "K1", "Ann", "COO", "ann@f.com"]],
+                                           [["company id", "company", "industry"], ["K1", "Fast Freight", "Freight"]],
+                                           ["ann@f.com"]) == {"title": "COO", "company": "Fast Freight", "level": "Freight"},
+               failures)
+        rv_card = json.dumps(foreign_reply_alert("riverwell/buyers", rv_fx, ["jeffrey.weichsel@turing.com"], rv_who),
+                             ensure_ascii=False)
+        _check("card: Title and Level fields, the sheet's company name",
+               "*Title*\\nHead of Frontier Data" in rv_card
+               and "*Level*\\nL4–L8 · full-stack data lab · data buyer → labs · priority A" in rv_card
+               and "*Company*\\nTuring (Project Lazarus)" in rv_card, failures)
+        _check("card: no sheet match -> no Title or Level field",
+               "*Title*" not in json.dumps(foreign_reply_alert("riverwell/sellers", rv_fx, ["dana@examplepm.com"])),
+               failures)
+        _old_reader = SHEET_READER
+        try:
+            SHEET_READER = None
+            _check("no reader installed -> {}", riverwell_contact("riverwell/buyers", ["a@b.com"]) == {}, failures)
+            def _boom(sheet, rng):
+                raise OSError("google down")
+            SHEET_READER = _boom
+            _check("a failing reader -> {} (the card still posts)",
+                   riverwell_contact("riverwell/buyers", ["a@b.com"]) == {}, failures)
+            SHEET_READER = lambda sheet, rng: rv_contacts if rng.startswith("Contacts") else rv_companies
+            _check("buyers read the Buy-side sheet; a Nairon campaign reads nothing",
+                   riverwell_contact("riverwell/buyers", ["jeffrey.weichsel@turing.com"]).get("title")
+                   == "Head of Frontier Data"
+                   and riverwell_contact("sales/Leasing/L4/x", ["jeffrey.weichsel@turing.com"]) == {}, failures)
+        finally:
+            SHEET_READER = _old_reader
 
         REPLY_CLASSIFIER = rv_jev({"type": "out_of_office", "confidence": 0.95,
                                    "probabilities": {"out_of_office": 0.95}})

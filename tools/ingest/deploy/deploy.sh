@@ -286,6 +286,18 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", 
         "INBOX_CHECK_PREFIX", "APIFY_TOKEN", "TREG_TOKEN", "TREG_ORG", "EXA_API_KEY",
         "GTM_COMMIT", "MAGNET_REPLY"]
 out = {k: os.environ.get(k, "") for k in keys}
+# Riverwell cards read title and level from the Riverwell sheets (2026-11-16):
+# crm@naironai.com OAuth, the same two local files the reply agent reads below,
+# never printed. Unreadable files = no title/level on the cards, nothing else.
+try:
+    client = json.load(open(os.path.expanduser("~/.config/gsheets-oauth.json")))
+    client = client.get("installed") or client.get("web") or {}
+    token = json.load(open(os.path.expanduser("~/.config/gcp/crm-bot-token.json")))
+    out["GSHEETS_CLIENT_ID"] = client.get("client_id", "")
+    out["GSHEETS_CLIENT_SECRET"] = client.get("client_secret", "")
+    out["GSHEETS_REFRESH_TOKEN"] = token.get("refresh_token", "")
+except (OSError, ValueError, KeyError):
+    print("NOTE: Google OAuth files unreadable; Riverwell cards post without title/level", file=sys.stderr)
 json.dump({"Variables": out}, sys.stdout)
 ' > "$ENVFILE"
 
