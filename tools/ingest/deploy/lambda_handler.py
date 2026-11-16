@@ -99,7 +99,9 @@ def _slack_post(text: str, blocks: list | None = None) -> bool:
     """chat.postMessage to #alerts as the bot: the Block Kit `blocks` when
     given, `text` as the notification fallback. Never raises, never logs the
     token."""
-    message = {"channel": SLACK_ALERTS_CHANNEL, "text": text}
+    # No link or media previews under a card (Luka 2026-11-16: "is there
+    # anyway that we can avoid these previews completely?").
+    message = {"channel": SLACK_ALERTS_CHANNEL, "text": text, "unfurl_links": False, "unfurl_media": False}
     if blocks:
         message["blocks"] = blocks
     try:
@@ -123,7 +125,8 @@ def _slack_notify(text: str, blocks: list | None = None) -> bool:
     try:
         req = urllib.request.Request(
             SLACK_WEBHOOK_URL,
-            data=json.dumps({"text": text, **({"blocks": blocks} if blocks else {})}).encode(),
+            data=json.dumps({"text": text, "unfurl_links": False, "unfurl_media": False,
+                             **({"blocks": blocks} if blocks else {})}).encode(),
             headers={"Content-Type": "application/json"},
             method="POST",
         )

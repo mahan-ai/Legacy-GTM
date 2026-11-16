@@ -347,7 +347,7 @@ describe("postSlack", () => {
     expect(calls[0].init?.method).toBe("POST");
     expect(headerOf(calls[0].init, "Authorization")).toBe(`Bearer ${TEST_BOT_TOKEN}`);
     expect(headerOf(calls[0].init, "Content-Type")).toContain("application/json");
-    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "hello world" });
+    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "hello world", unfurl_links: false, unfurl_media: false });
     // The token rides in the header only, never in the body.
     expect(String(calls[0].init?.body)).not.toContain(TEST_BOT_TOKEN);
   });
@@ -1438,8 +1438,8 @@ describe("postSlack with blocks", () => {
     const { fn, calls } = fetchStub([SLACK_OK, SLACK_OK]);
     await postSlack(TEST_SLACK, "plain", fn);
     await postSlack(TEST_SLACK, "fallback", fn, [{ type: "divider" }]);
-    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "plain" });
-    expect(JSON.parse(String(calls[1].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "fallback", blocks: [{ type: "divider" }] });
+    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "plain", unfurl_links: false, unfurl_media: false });
+    expect(JSON.parse(String(calls[1].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "fallback", unfurl_links: false, unfurl_media: false, blocks: [{ type: "divider" }] });
   });
 });
 

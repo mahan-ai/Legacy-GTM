@@ -456,7 +456,7 @@ export async function postSlack(
   fetchImpl: typeof fetch = globalThis.fetch,
   // Block Kit, for the prospect pings (2026-10-08). `text` stays the
   // notification fallback; the body carries `blocks` only when given, so
-  // every older alert posts exactly the `{channel, text}` it always did.
+  // every older alert posts the `{channel, text}` it always did (plus the no-preview flags).
   blocks?: readonly unknown[],
 ): Promise<SlackPostResult> {
   if (config.token === "" || config.channel === "") {
@@ -470,7 +470,14 @@ export async function postSlack(
         "Content-Type": "application/json; charset=utf-8",
         Authorization: `Bearer ${config.token}`,
       },
-      body: JSON.stringify(blocks === undefined ? { channel: config.channel, text } : { channel: config.channel, text, blocks }),
+      // No link or media previews under a card (Luka 2026-11-16: "is there anyway that we can avoid these previews completely?").
+      body: JSON.stringify({
+        channel: config.channel,
+        text,
+        unfurl_links: false,
+        unfurl_media: false,
+        ...(blocks === undefined ? {} : { blocks }),
+      }),
       signal: AbortSignal.timeout(8000),
     });
   } catch {
