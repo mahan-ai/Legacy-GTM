@@ -103,6 +103,11 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 
 ## Gotchas
 
+- **The #alerts reply card reads the Riverwell sheets** (2026-11-16, prod bb5b6794): `events.riverwell_contact`
+  looks the lead up by email in the Contacts tab (Buy-side for `riverwell/buyers`, Sell-side for seller campaigns)
+  and shows Title (`role`), the sheet's company name and Level (the company's `group`, `type`, `priority`; sellers:
+  `industry`). Keep `role`, `company id`, and the Companies `group` filled so cards say who replied. A person not in
+  the sheet (a colleague on cc) shows the lead's row plus a "replied from" line.
 - **Luka answers replies from luka@riverwelldata.com** (Luka 2026-11-16: "i need to reply from that email moving
   forward"). All 55 Riverwell sending mailboxes (5 naironpartners.com + 50 on the 10 seller domains, all Google)
   forward to luka@riverwelldata.com through InboxKit `manage_mailbox_forwarding`; Smartlead still receives every reply,
