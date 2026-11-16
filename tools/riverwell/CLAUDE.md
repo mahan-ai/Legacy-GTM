@@ -103,6 +103,12 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 
 ## Gotchas
 
+- **Luka answers replies from luka@riverwelldata.com** (Luka 2026-11-16: "i need to reply from that email moving
+  forward"). All 55 Riverwell sending mailboxes (5 naironpartners.com + 50 on the 10 seller domains, all Google)
+  forward to luka@riverwelldata.com through InboxKit `manage_mailbox_forwarding`; Smartlead still receives every reply,
+  so the sequence stops and #alerts pings. The #alerts card says so. A Microsoft mailbox cannot forward this way: keep
+  Riverwell on Google mailboxes. A forward does not cover mail that arrived before it was switched on.
+
 - `network` goes through the engine (`convex/network.ts`): 30 lookups per seat per day, 60 s apart
   (the command waits out a short gap by itself), seat-local 08:00-21:00, repeats within 7 days free.
   It runs live with no `--apply` (read-only on LinkedIn). Results land in `runs/*-network.csv`,
