@@ -1015,6 +1015,12 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-11-14, on the loop's result) the seller pool stays at 48 mailboxes: "Keep 48" (the 10 it had plus 38 moved from Nairon; the brief's "about 40" was the moved ones). The test follow-up "queued is enough"; it is read back when it sends on 16 Nov. The dev test batch of 11 test recipients is accepted. Asked whether the goal's wording or the setup should change, Luka chose "Change the wording": `loops/riverwell-sellers-v1/LOOP.md` items 1 and 6 are amended to 48 mailboxes and an 11-recipient test batch.
 - Open for Luka: 800 a day needs more mailboxes (the 48 do 960 sends a day; 800 openers plus 800 follow-ups is 1,600); the moved mailboxes are still attached to Nairon's paused campaigns; every mailbox still BCCs crm@naironai.com.
 
+## 2026-11-16 · PM outreach stopped: reply agent drafts cleared, chase off
+
+- **Ruling:** Luka: "can you please clear these drafts and morning follow ups. we stopped PM outreach only focusing on riverwell right now".
+- Done: the 10 threads with a waiting draft were killed (`reply_agent kill --env prod --lead ... --apply`: drafts greyed with buttons off, nothing sent or deleted, chase Stopped, Attio lists follow): Ficeli, Abramson, Robertson, Cisneros, Olivieri, Thomas, Paielli, Ensbury, Sisson, Salwasser. EventBridge rule `gtm-reply-agent-followups` (the weekday chase) DISABLED. The morning digest stays on and posts nothing while nothing waits. All Nairon Smartlead campaigns were already paused.
+- To resume PM: `aws events enable-rule --name gtm-reply-agent-followups`. A killed thread reopens when that lead writes again.
+
 ## 2026-11-12 · Grok's warm-path lookup through the LinkedIn engine
 
 - **Ruling:** Grok may look up warm paths through the engine, never Unipile directly (Luka: "can you see how we can allow grokbot to use our linkedin engine safely to find warm connections"); cap "30 per seat" a day.
