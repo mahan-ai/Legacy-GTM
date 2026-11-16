@@ -77,6 +77,15 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 - Only rows with `approved = yes` send. No em dashes, no `{` left in any text, LinkedIn
   note at most 280 characters.
 
+## State (2026-11-16, evening)
+
+- **95 mailboxes cancelled at InboxKit** after the deliverability report (decisions.md 2026-11-16): 14 domains
+  whole (`POOL_EXCLUDED_DOMAINS`) and 20 single Microsoft mailboxes. 4 weak Microsoft admin mailboxes are kept
+  only so their domains survive and never send (`NOT_SENDING`). Pool: 44 mailboxes on 14 domains, about 630 a
+  day: Google 25, Microsoft 10, tier 3 (`LIGHT_VOLUME`, incl. all of naironpartners) 5.
+- All 10 kept Microsoft tenants are Asia-region (`tenant_region_scope: AS`); Luka: "no india data centers".
+  New mailboxes (target about 1,400 a day, Riverwell-branded domains) wait on his go for every purchase.
+
 ## State (2026-11-16)
 
 - **Every mailbox is Riverwell's** (Luka: "ALL emails will be used for riverwell. no more nairon pm outreach",

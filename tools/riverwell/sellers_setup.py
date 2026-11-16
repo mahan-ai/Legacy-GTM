@@ -53,7 +53,17 @@ MIN_REPUTATION = 90
 # Since 2026-11-16 every mailbox serves Riverwell, buyers and sellers alike (Luka: "ALL emails will be used
 # for riverwell. no more nairon pm outreach", "100% capacity for riverwell", "all mailboxes can be for
 # sellers and buyers"). getnairon.com stays out: pulled for spam in October.
-POOL_EXCLUDED_DOMAINS = ("getnairon.com",)
+POOL_EXCLUDED_DOMAINS = ("getnairon.com",
+                         # Cancelled at InboxKit 2026-11-16 (deliverability report: 7 on the Spamhaus DBL, 7 Microsoft
+                         # domains with only weak mailboxes left): never back in the pool.
+                         'naironapp.com', 'naironco.com', 'naironconnect.com', 'naironedge.com', 'naironflow.com', 'naironglobal.com', 'naironhub.com', 'naironinc.com', 'naironnetwork.com', 'naironpoint.com', 'naironscale.com', 'naironsquad.com', 'naironstudio.com', 'naironwave.com')
+# Single mailboxes cancelled 2026-11-16 (Microsoft, spam saves over 4% or reputation under 93%), and the four
+# Microsoft admin mailboxes kept only so their domain's good mailboxes survive (cancelling an admin deletes the
+# domain): none of them sends.
+NOT_SENDING = {'l.eric@nairondesk.com', 'l.eric@naironops.com', 'l.eric@naironpath.com', 'l.eric@naironteams.com', 'luka.e@nairondesk.com', 'luka.e@naironhouse.com', 'luka.eric@naironbridge.com', 'luka.eric@naironcrew.com', 'luka.eric@naironhouse.com', 'luka.eric@naironhq.com', 'luka.eric@naironops.com', 'luka.eric@naironpath.com', 'luka.eric@naironworks.com', 'lukaeric@naironbridge.com', 'lukaeric@naironcrew.com', 'lukaeric@nairondesk.com', 'lukaeric@naironhouse.com', 'lukaeric@naironops.com', 'lukaeric@naironpath.com', 'lukaeric@naironworks.com', 'luka@naironbridge.com', 'luka@nairondesk.com', 'luka@naironhq.com', 'luka@naironpath.com'}
+# Tier 3 (2026-11-16 report, Luka: "#3 at light volume"): 5 a day.
+LIGHT_VOLUME = {'l.eric@naironhouse.com', 'l.eric@naironpartners.com', 'l.eric@naironworks.com', 'luka.e@naironbridge.com', 'luka.e@naironcrew.com', 'luka.e@naironops.com', 'luka.e@naironpartners.com', 'luka.e@naironworks.com', 'luka.eric@naironpartners.com', 'luka.eric@naironteams.com', 'luka@naironcrew.com', 'luka@naironpartners.com', 'luka@naironteams.com', 'luka@naironworks.com', 'lukaeric@naironpartners.com', 'lukaeric@naironteams.com'}
+LIGHT_DAILY_LIMIT = 5
 # Per mailbox type (Luka: "MS 15, Google 25"). Microsoft steps up from 5: 10 now, 15 once three days of
 # sending at 10 show no bounce trouble (set OUTLOOK_DAILY_LIMIT to 15 and re-run --apply).
 GOOGLE_DAILY_LIMIT = 25
@@ -62,8 +72,10 @@ BUYERS_CAMPAIGN = ("4439088", "riverwell/buyers")
 
 
 def daily_limit(raw: dict) -> int:
+    if str(raw.get("from_email") or "").lower() in LIGHT_VOLUME:
+        return LIGHT_DAILY_LIMIT
     return OUTLOOK_DAILY_LIMIT if str(raw.get("type") or "").upper() == "OUTLOOK" else GOOGLE_DAILY_LIMIT
-DEV_SENDERS = ("luka@naironapp.com", "luka@naironbase.com")
+DEV_SENDERS = ("luka@naironsystems.com", "luka@naironbase.com")   # naironapp.com cancelled 2026-11-16
 
 EVERY_DAY = [0, 1, 2, 3, 4, 5, 6]            # Smartlead: 0 = Sunday
 EMAIL_GAP_MIN = 12
@@ -110,7 +122,7 @@ def pick_pool(accounts: dict[str, dict]) -> tuple[list[str], dict[str, str]]:
     pool, left_out = [], {}
     for email in sorted(accounts):
         raw = accounts[email]
-        if email.split("@")[-1] in POOL_EXCLUDED_DOMAINS:
+        if email.split("@")[-1] in POOL_EXCLUDED_DOMAINS or email in NOT_SENDING:
             continue
         if email in HELD_BACK:
             left_out[email] = HELD_BACK[email]

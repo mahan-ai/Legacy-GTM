@@ -24,27 +24,37 @@ def run() -> int:
     failures: list[str] = []
     print("sellers_setup: the pool")
     accounts = {
-        "luka@naironapp.com": _mailbox(),
+        "luka@naironsystems.com": _mailbox(),
         "luka@nairongroup.com": _mailbox("99%"),
-        "luka@naironnetwork.com": _mailbox(),              # held back by name
-        "luka.e@naironnetwork.com": _mailbox(),
         "luka@naironbase.com": _mailbox("89%"),            # under the reputation line
-        "luka@naironco.com": _mailbox(ok=False),           # connection failing
+        "luka.e@naironbase.com": _mailbox(ok=False),       # connection failing
         "luka@getnairon.com": _mailbox(),                  # pulled for spam: never in the pool
+        "luka@naironapp.com": _mailbox(),                  # cancelled 2026-11-16 (Spamhaus DBL)
+        "luka@naironflow.com": _mailbox(kind="OUTLOOK"),   # cancelled 2026-11-16 (weak Microsoft domain)
+        "luka.eric@naironcrew.com": _mailbox(kind="OUTLOOK"),   # single Microsoft mailbox cancelled
+        "luka@naironhq.com": _mailbox(kind="OUTLOOK"),     # admin kept so its domain survives: never sends
         "luka@naironpartners.com": _mailbox(),             # buyers' domain: in the pool since 2026-11-16
         "luka@naironteam.com": _mailbox(),
-        "luka@naironhq.com": _mailbox("95%", kind="OUTLOOK"),   # Microsoft: in the pool since 2026-11-16
+        "l.eric@naironhq.com": _mailbox("95%", kind="OUTLOOK"),   # Microsoft: in the pool since 2026-11-16
     }
     pool, left_out = s.pick_pool(accounts)
-    _check("every mailbox that passes the rules, any domain but getnairon.com (2026-11-16)",
-           pool == ["luka.e@naironnetwork.com", "luka@naironapp.com", "luka@nairongroup.com", "luka@naironhq.com",
-                    "luka@naironpartners.com", "luka@naironteam.com"], failures)
+    _check("every mailbox that passes the rules, none cancelled or kept only as a domain admin (2026-11-16)",
+           pool == ["l.eric@naironhq.com", "luka@nairongroup.com", "luka@naironpartners.com",
+                    "luka@naironsystems.com", "luka@naironteam.com"], failures)
     _check("each left-out mailbox carries its reason",
-           set(left_out) == {"luka@naironnetwork.com", "luka@naironbase.com", "luka@naironco.com"}
-           and "bounce" in left_out["luka@naironnetwork.com"] and "89%" in left_out["luka@naironbase.com"]
-           and "connection" in left_out["luka@naironco.com"], failures)
-    _check("getnairon.com never enters the pool",
-           not any(e.endswith("@getnairon.com") for e in pool + list(left_out)), failures)
+           set(left_out) == {"luka@naironbase.com", "luka.e@naironbase.com"}
+           and "89%" in left_out["luka@naironbase.com"] and "connection" in left_out["luka.e@naironbase.com"], failures)
+    _check("getnairon.com and the cancelled mailboxes never enter the pool",
+           not any(e in pool + list(left_out) for e in ("luka@getnairon.com", "luka@naironapp.com",
+                                                         "luka@naironflow.com", "luka.eric@naironcrew.com",
+                                                         "luka@naironhq.com")), failures)
+    _check("14 domains cancelled whole, 20 single mailboxes plus 4 quiet admins never send",
+           len(s.POOL_EXCLUDED_DOMAINS) == 15 and len(s.NOT_SENDING) == 24
+           and all(e.split("@")[1] not in s.POOL_EXCLUDED_DOMAINS for e in s.NOT_SENDING), failures)
+    _check("tier 3 sends light: 5 a day, Google or Microsoft",
+           s.daily_limit({"from_email": "luka@naironpartners.com", "type": "SMTP"}) == 5
+           and s.daily_limit({"from_email": "luka@naironcrew.com", "type": "OUTLOOK"}) == 5
+           and not (s.LIGHT_VOLUME & s.NOT_SENDING), failures)
     _check("daily limit by type: Google 25, Microsoft 10 (15 after three clean days)",
            s.daily_limit(_mailbox()) == 25 and s.daily_limit(_mailbox(kind="OUTLOOK")) == 10, failures)
     _check("eight moved domains plus the two already on sellers",
