@@ -734,7 +734,7 @@ def foreign_reply_alert(campaign: str, payload: dict, emails: list[str]) -> tupl
         {"type": "section", "text": {"type": "mrkdwn", "text": words}},
         {"type": "context", "elements": [{"type": "mrkdwn", "text":
             "Riverwell, not Nairon: not written to Attio, no reply agent · "
-            "Answer from Smartlead's master inbox, same thread"}]},
+            "Answer from luka@riverwelldata.com: the reply is forwarded there (reply all)"}]},
     ]
     return text, blocks
 
