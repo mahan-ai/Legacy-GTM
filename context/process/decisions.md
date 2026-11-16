@@ -1020,6 +1020,8 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - **Ruling:** Luka: "can you please clear these drafts and morning follow ups. we stopped PM outreach only focusing on riverwell right now".
 - Done: the 10 threads with a waiting draft were killed (`reply_agent kill --env prod --lead ... --apply`: drafts greyed with buttons off, nothing sent or deleted, chase Stopped, Attio lists follow): Ficeli, Abramson, Robertson, Cisneros, Olivieri, Thomas, Paielli, Ensbury, Sisson, Salwasser. EventBridge rule `gtm-reply-agent-followups` (the weekday chase) DISABLED. The morning digest stays on and posts nothing while nothing waits. All Nairon Smartlead campaigns were already paused.
 - To resume PM: `aws events enable-rule --name gtm-reply-agent-followups`. A killed thread reopens when that lead writes again.
+- `deploy.sh` used to force that rule ENABLED on every prod deploy (it did on 219ded67); since 2026-11-16 it keeps the rule's current state.
+- Slack cards post with no link or media previews (ingest notifier + LinkedIn engine; prod 219ded67), Luka: "is there anyway that we can avoid these previews completely?"
 
 ## 2026-11-12 · Grok's warm-path lookup through the LinkedIn engine
 

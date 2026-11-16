@@ -423,7 +423,14 @@ json.dump({"Variables": env}, sys.stdout)
   # Since 2026-10-09 that run is the chase (touches 1-4, drafts only).
   # Idempotent: put-rule / put-targets replace, add-permission once.
   FOLLOWUP_RULE="gtm-reply-agent-followups"
-  aws events put-rule --name "$FOLLOWUP_RULE" --region "$REGION" --state ENABLED \
+  # A rule switched off by hand stays off across deploys (2026-11-16, PM
+  # outreach stopped: "clear these drafts and morning follow ups"). A new or
+  # enabled rule stays enabled. Turn it back on with
+  # `aws events enable-rule --name gtm-reply-agent-followups`.
+  FOLLOWUP_STATE=$(aws events describe-rule --name "$FOLLOWUP_RULE" --region "$REGION" \
+    --query State --output text 2>/dev/null || true)
+  [ "$FOLLOWUP_STATE" = DISABLED ] || FOLLOWUP_STATE=ENABLED
+  aws events put-rule --name "$FOLLOWUP_RULE" --region "$REGION" --state "$FOLLOWUP_STATE" \
     --schedule-expression "cron(0 13 ? * MON-FRI *)" >/dev/null
   RULE_ARN=$(aws events describe-rule --name "$FOLLOWUP_RULE" --region "$REGION" --query Arn --output text)
   AGENT_ARN=$(aws lambda get-function --function-name "$REPLY_FUNCTION" --region "$REGION" \
@@ -465,7 +472,7 @@ json.dump([{"Id": "reply-agent", "Arn": os.environ["AGENT_ARN"],
     --targets "file://$DIGEST_TARGETS" >/dev/null
   rm -f "$DIGEST_TARGETS"
   echo "fast reply: $REPLY_FUNCTION ready (autosend $REPLY_AUTOSEND), gtm-ingest hands replies to it"
-  echo "follow-ups: $FOLLOWUP_RULE weekdays 13:00 UTC"
+  echo "follow-ups: $FOLLOWUP_RULE weekdays 13:00 UTC ($FOLLOWUP_STATE)"
   echo "digest: $DIGEST_RULE daily 07:00 UTC ($DIGEST)"
 else
   echo "fast reply: OFF (FAST_REPLY=off), gtm-ingest alerts as before"
