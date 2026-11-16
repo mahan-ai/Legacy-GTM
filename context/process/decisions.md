@@ -1015,6 +1015,11 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - (Luka, 2026-11-14, on the loop's result) the seller pool stays at 48 mailboxes: "Keep 48" (the 10 it had plus 38 moved from Nairon; the brief's "about 40" was the moved ones). The test follow-up "queued is enough"; it is read back when it sends on 16 Nov. The dev test batch of 11 test recipients is accepted. Asked whether the goal's wording or the setup should change, Luka chose "Change the wording": `loops/riverwell-sellers-v1/LOOP.md` items 1 and 6 are amended to 48 mailboxes and an 11-recipient test batch.
 - Open for Luka: 800 a day needs more mailboxes (the 48 do 960 sends a day; 800 openers plus 800 follow-ups is 1,600); the moved mailboxes are still attached to Nairon's paused campaigns; every mailbox still BCCs crm@naironai.com.
 
+## 2026-11-16 · Every mailbox sends for Riverwell
+
+- **Ruling:** Luka: "ALL emails will be used for riverwell. no more nairon pm outreach", "100% capacity for riverwell", "all mailboxes can be for sellers and buyers. doesnt have to differentiate". Limits "MS 15, Google 25" (Microsoft stepped: 10 now, 15 after three clean days); getnairon.com left out.
+- Done: one pool of 134 mailboxes on `riverwell/buyers`, `riverwell/sellers`, `riverwell/sellers-me` (2,180 a day); all 28 mailbox domains redirect to riverwelldata.com; Google mailboxes forward replies to luka@riverwelldata.com. Open: Microsoft mailboxes cannot forward through InboxKit.
+
 ## 2026-11-16 · PM outreach stopped: reply agent drafts cleared, chase off
 
 - **Ruling:** Luka: "can you please clear these drafts and morning follow ups. we stopped PM outreach only focusing on riverwell right now".

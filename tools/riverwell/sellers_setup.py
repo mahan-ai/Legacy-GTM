@@ -50,7 +50,19 @@ MOVED_DOMAINS = ("naironapp.com", "naironbase.com", "naironco.com", "naironhub.c
 HELD_BACK = {"luka@naironnetwork.com": "InboxKit bounce rate 7.7%",
              "luka.eric@naironstudio.com": "InboxKit bounce rate 7.1%"}
 MIN_REPUTATION = 90
-DAILY_LIMIT = 20
+# Since 2026-11-16 every mailbox serves Riverwell, buyers and sellers alike (Luka: "ALL emails will be used
+# for riverwell. no more nairon pm outreach", "100% capacity for riverwell", "all mailboxes can be for
+# sellers and buyers"). getnairon.com stays out: pulled for spam in October.
+POOL_EXCLUDED_DOMAINS = ("getnairon.com",)
+# Per mailbox type (Luka: "MS 15, Google 25"). Microsoft steps up from 5: 10 now, 15 once three days of
+# sending at 10 show no bounce trouble (set OUTLOOK_DAILY_LIMIT to 15 and re-run --apply).
+GOOGLE_DAILY_LIMIT = 25
+OUTLOOK_DAILY_LIMIT = 10
+BUYERS_CAMPAIGN = ("4439088", "riverwell/buyers")
+
+
+def daily_limit(raw: dict) -> int:
+    return OUTLOOK_DAILY_LIMIT if str(raw.get("type") or "").upper() == "OUTLOOK" else GOOGLE_DAILY_LIMIT
 DEV_SENDERS = ("luka@naironapp.com", "luka@naironbase.com")
 
 EVERY_DAY = [0, 1, 2, 3, 4, 5, 6]            # Smartlead: 0 = Sunday
@@ -98,7 +110,7 @@ def pick_pool(accounts: dict[str, dict]) -> tuple[list[str], dict[str, str]]:
     pool, left_out = [], {}
     for email in sorted(accounts):
         raw = accounts[email]
-        if email.split("@")[-1] not in SELLER_DOMAINS + MOVED_DOMAINS:
+        if email.split("@")[-1] in POOL_EXCLUDED_DOMAINS:
             continue
         if email in HELD_BACK:
             left_out[email] = HELD_BACK[email]
@@ -178,12 +190,31 @@ class Setup:
 
     def set_limits(self, pool: list[str], accounts: dict[str, dict]) -> None:
         for email in pool:
-            now = accounts[email].get("message_per_day")
-            if now == DAILY_LIMIT:
+            now, want = accounts[email].get("message_per_day"), daily_limit(accounts[email])
+            if now == want:
                 continue
-            self.note(f"daily limit {email}: {now} -> {DAILY_LIMIT}")
+            self.note(f"daily limit {email}: {now} -> {want}")
             if self.apply:
-                self.sl.set_daily_limit(email, DAILY_LIMIT)
+                self.sl.set_daily_limit(email, want)
+
+    def attach_buyers(self, pool: list[str]) -> None:
+        """riverwell/buyers is ACTIVE and keeps its own copy, sequence and
+        schedule: the pool is only added to its senders (adding a sender
+        never pauses a Smartlead campaign)."""
+        cid, name = BUYERS_CAMPAIGN
+        camp = self.sl._request("GET", f"/campaigns/{cid}") or {}
+        if camp.get("name") != name:
+            raise SystemExit(f"REFUSED: campaign {cid} is named {camp.get('name')!r}, expected {name!r}")
+        attached = {str(a.get("from_email") or "").lower()
+                    for a in self.sl._request("GET", f"/campaigns/{cid}/email-accounts") or []}
+        missing = [e for e in pool if e not in attached]
+        if missing:
+            self.note(f"{name} ({cid}): attach {len(missing)} mailboxes ({len(attached)} already on it)")
+            if self.apply:
+                self.sl.assign_accounts(cid, missing)
+                after = str((self.sl._request("GET", f"/campaigns/{cid}") or {}).get("status") or "").upper()
+                if after != str(camp.get("status") or "").upper():
+                    raise SystemExit(f"FAILED: {name} went {camp.get('status')} -> {after} after the attach")
 
     def find(self, name: str) -> str | None:
         self.sl.invalidate()
@@ -251,6 +282,7 @@ class Setup:
         self.set_limits(pool, accounts)
         for spec in CAMPAIGNS:
             self.ensure_campaign(spec, pool if spec["senders"] == "pool" else list(DEV_SENDERS))
+        self.attach_buyers(pool)
 
 
 def start_refusal(name: str, status: str, leads: int, go_by: str) -> str | None:

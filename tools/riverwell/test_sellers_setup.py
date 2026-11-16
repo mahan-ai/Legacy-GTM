@@ -15,9 +15,9 @@ def _check(name: str, ok: bool, failures: list[str]) -> None:
         failures.append(name)
 
 
-def _mailbox(rep: str = "100%", ok: bool = True, per_day: int = 10) -> dict:
+def _mailbox(rep: str = "100%", ok: bool = True, per_day: int = 10, kind: str = "SMTP") -> dict:
     return {"warmup_details": {"warmup_reputation": rep}, "is_smtp_success": ok, "is_imap_success": ok,
-            "message_per_day": per_day}
+            "message_per_day": per_day, "type": kind}
 
 
 def run() -> int:
@@ -30,21 +30,23 @@ def run() -> int:
         "luka.e@naironnetwork.com": _mailbox(),
         "luka@naironbase.com": _mailbox("89%"),            # under the reputation line
         "luka@naironco.com": _mailbox(ok=False),           # connection failing
-        "luka@getnairon.com": _mailbox(),                  # not a pool domain
-        "luka@naironpartners.com": _mailbox(),             # buyers
-        "luka@naironteam.com": _mailbox(),                 # not a whole domain
-        "luka@naironhq.com": _mailbox(),                   # Microsoft
+        "luka@getnairon.com": _mailbox(),                  # pulled for spam: never in the pool
+        "luka@naironpartners.com": _mailbox(),             # buyers' domain: in the pool since 2026-11-16
+        "luka@naironteam.com": _mailbox(),
+        "luka@naironhq.com": _mailbox("95%", kind="OUTLOOK"),   # Microsoft: in the pool since 2026-11-16
     }
     pool, left_out = s.pick_pool(accounts)
-    _check("only pool-domain mailboxes that pass every rule",
-           pool == ["luka.e@naironnetwork.com", "luka@naironapp.com", "luka@nairongroup.com"], failures)
-    _check("each left-out mailbox on a pool domain carries its reason",
+    _check("every mailbox that passes the rules, any domain but getnairon.com (2026-11-16)",
+           pool == ["luka.e@naironnetwork.com", "luka@naironapp.com", "luka@nairongroup.com", "luka@naironhq.com",
+                    "luka@naironpartners.com", "luka@naironteam.com"], failures)
+    _check("each left-out mailbox carries its reason",
            set(left_out) == {"luka@naironnetwork.com", "luka@naironbase.com", "luka@naironco.com"}
            and "bounce" in left_out["luka@naironnetwork.com"] and "89%" in left_out["luka@naironbase.com"]
            and "connection" in left_out["luka@naironco.com"], failures)
-    _check("buyers, getnairon, naironteam and Microsoft domains never enter the pool",
-           not any(e.split("@")[1] in ("naironpartners.com", "getnairon.com", "naironteam.com", "naironhq.com")
-                   for e in pool + list(left_out)), failures)
+    _check("getnairon.com never enters the pool",
+           not any(e.endswith("@getnairon.com") for e in pool + list(left_out)), failures)
+    _check("daily limit by type: Google 25, Microsoft 10 (15 after three clean days)",
+           s.daily_limit(_mailbox()) == 25 and s.daily_limit(_mailbox(kind="OUTLOOK")) == 10, failures)
     _check("eight moved domains plus the two already on sellers",
            len(s.MOVED_DOMAINS) == 8 and len(set(s.MOVED_DOMAINS + s.SELLER_DOMAINS)) == 10, failures)
     _check("a missing reputation reads as failing, never as healthy", s.reputation({}) == -1, failures)

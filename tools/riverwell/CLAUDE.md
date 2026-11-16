@@ -53,8 +53,8 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 | Buy-side sheet | `11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk` (Companies, Contacts, Messages, Calls) |
 | Sell-side sheet | `1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4`: `Contacts` (the real working tab), `Templates` (one row per project, Mahan owns the copy, `draft` or `approved`), `Dev` (test rows only) |
 | Mahan's lists | `1p1tCFwqojjm65iXwfYavt4dthLxMkjrm045JZ45uT3s`, 5 project tabs, READ-ONLY. Projects doc `1mLF6RDqZtONJy3zpkN6N2H_SCsYRWxi3POd_CshdQYk` |
-| Seller campaigns | `riverwell/sellers` 4439097 (Chicago hours), `riverwell/sellers-me` 4538171 (Dubai hours), `riverwell/dev-sellers` 4538174: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, days 0/3, every day, 48 Google mailboxes at 20 a day |
-| Buyer campaign | `riverwell/buyers` 4439088 on naironpartners.com (5 mailboxes). Every email per contact: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, `{{email_3}}`, days 0/3/8, Dubai 09:00-18:00 Mon-Fri. `outreach.py send` still adds a `seller` row to `riverwell/sellers`, which now has 2 steps: its `email 3` is never sent |
+| Seller campaigns | `riverwell/sellers` 4439097 (Chicago hours), `riverwell/sellers-me` 4538171 (Dubai hours), `riverwell/dev-sellers` 4538174: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, days 0/3, every day. All three Riverwell campaigns share one pool since 2026-11-16 (below) |
+| Buyer campaign | `riverwell/buyers` 4439088, on the shared pool since 2026-11-16. Every email per contact: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, `{{email_3}}`, days 0/3/8, Dubai 09:00-18:00 Mon-Fri. `outreach.py send` still adds a `seller` row to `riverwell/sellers`, which now has 2 steps: its `email 3` is never sent |
 | LinkedIn engine | `li-riverwell-luka` (luka-main), `li-riverwell-mahan` (mahan-main), note on every invite, recipient-local 09:00-17:00 Mon-Fri |
 
 ## Hard rules
@@ -76,6 +76,17 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   LinkedIn order; `--why replied-linkedin` pauses the Smartlead lead).
 - Only rows with `approved = yes` send. No em dashes, no `{` left in any text, LinkedIn
   note at most 280 characters.
+
+## State (2026-11-16)
+
+- **Every mailbox is Riverwell's** (Luka: "ALL emails will be used for riverwell. no more nairon pm outreach",
+  "100% capacity for riverwell", "all mailboxes can be for sellers and buyers"). `sellers_setup --apply` puts one
+  pool of 134 mailboxes on 28 domains on `riverwell/buyers`, `riverwell/sellers` and `riverwell/sellers-me`:
+  every mailbox except getnairon.com (pulled for spam) and 4 that fail the health rules (2 on InboxKit's
+  high-bounce list, 2 under 90% warm-up reputation). Limits by type: Google 25 a day, Microsoft 10 (raise
+  `OUTLOOK_DAILY_LIMIT` to 15 after three clean days, Luka's "MS 15"). 2,180 emails a day shared by all three.
+- All 28 domains forward their web root to riverwelldata.com (`redirects.py`, 84 of 84 hosts 301).
+- `riverwell/dev-sellers` PAUSED (testing done, 11 test leads).
 
 ## State (2026-11-13)
 
@@ -111,8 +122,8 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 - **Luka answers replies from luka@riverwelldata.com** (Luka 2026-11-16: "i need to reply from that email moving
   forward"). All 55 Riverwell sending mailboxes (5 naironpartners.com + 50 on the 10 seller domains, all Google)
   forward to luka@riverwelldata.com through InboxKit `manage_mailbox_forwarding`; Smartlead still receives every reply,
-  so the sequence stops and #alerts pings. The #alerts card says so. A Microsoft mailbox cannot forward this way: keep
-  Riverwell on Google mailboxes. A forward does not cover mail that arrived before it was switched on.
+  so the sequence stops and #alerts pings. The #alerts card says so. naironteam.com's 3 joined 2026-11-16. The 78
+  Microsoft mailboxes cannot forward through InboxKit (Google only): their replies reach Smartlead and #alerts, not riverwelldata. A forward does not cover mail that arrived before it was switched on.
 
 - `network` goes through the engine (`convex/network.ts`): 30 lookups per seat per day, 60 s apart
   (the command waits out a short gap by itself), seat-local 08:00-21:00, repeats within 7 days free.

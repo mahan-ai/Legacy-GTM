@@ -28,7 +28,13 @@ TARGET = "https://riverwelldata.com"
 # whose mailboxes moved to the seller campaigns on 2026-11-13 (sellers_setup.py).
 DOMAINS = ("naironpartners.com", "nairongroup.com", "naironglobal.com",
            "naironapp.com", "naironbase.com", "naironco.com", "naironhub.com",
-           "naironinc.com", "naironnetwork.com", "naironstudio.com", "naironsystems.com")
+           "naironinc.com", "naironnetwork.com", "naironstudio.com", "naironsystems.com",
+           # Every other mailbox domain, 2026-11-16 (Luka: "ALL emails will be used for riverwell. no more
+           # nairon pm outreach"); getnairon.com stays out (pulled for spam, not a Riverwell sender).
+           "naironbridge.com", "naironconnect.com", "naironcrew.com", "nairondesk.com", "naironedge.com",
+           "naironflow.com", "naironhouse.com", "naironhq.com", "naironops.com", "naironpath.com",
+           "naironpoint.com", "naironscale.com", "naironsquad.com", "naironteam.com", "naironteams.com",
+           "naironwave.com", "naironworks.com")
 # What a rule may carry on a write; Cloudflare's own fields (version, last_updated) are refused.
 RULE_KEYS = ("id", "ref", "description", "expression", "action", "action_parameters", "enabled")
 
@@ -143,8 +149,9 @@ def selftest() -> int:
     ok("Cloudflare's own fields are never sent back", not any("version" in r or "last_updated" in r for r in new))
     ok("the input rules are not mutated", rule_target(rules[0]) == "https://naironai.com")
     ok("a second run changes nothing", retarget(new)[1] == 0)
-    ok("eleven domains: buyers, the two seller domains, the eight moved",
-       len(DOMAINS) == 11 and len(set(DOMAINS)) == 11 and "naironpartners.com" in DOMAINS)
+    ok("28 domains: every mailbox domain but getnairon.com (2026-11-16)",
+       len(DOMAINS) == 28 and len(set(DOMAINS)) == 28 and "naironpartners.com" in DOMAINS
+       and "getnairon.com" not in DOMAINS)
     from tools.riverwell import sellers_setup
     ok("every seller-pool domain is on the list",
        set(sellers_setup.SELLER_DOMAINS + sellers_setup.MOVED_DOMAINS) <= set(DOMAINS))
@@ -173,9 +180,9 @@ def selftest() -> int:
     ok("dry run writes nothing and names every change",
        not cf.puts and all(r["result"] == "dry:would_change_2_rules" for r in dry))
     done = run(cf, apply=True)
-    ok("apply changes all eleven, each read back",
-       len(cf.puts) == 11 and all(r["result"] == "changed_2_rules" and TARGET in r["after"][0] for r in done))
-    ok("a second apply is a no-op", all(r["result"] == "already" for r in run(cf, apply=True)) and len(cf.puts) == 11)
+    ok("apply changes every domain, each read back",
+       len(cf.puts) == len(DOMAINS) and all(r["result"] == "changed_2_rules" and TARGET in r["after"][0] for r in done))
+    ok("a second apply is a no-op", all(r["result"] == "already" for r in run(cf, apply=True)) and len(cf.puts) == len(DOMAINS))
     print(f"\n{'FAILED: ' + str(len(failures)) if failures else 'all redirects checks passed'}")
     return 1 if failures else 0
 
