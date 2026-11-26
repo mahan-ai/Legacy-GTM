@@ -2245,40 +2245,49 @@ def foreign_campaign(campaign_name: str | None) -> bool:
     return any(name.startswith(prefix) for prefix in FOREIGN_CAMPAIGN_PREFIXES)
 
 
-# Riverwell's own Slack (Mahan, 2026-11-26: an alerts channel in the Riverwell
-# workspace "for when a reply comes through on email"). The same card also
-# posts to #alerts-sellers there, through that channel's incoming webhook.
-# `RIVERWELL_NOTIFIER` is a callable `(text, blocks) -> bool` the Lambda
-# installs when RIVERWELL_SLACK_WEBHOOK_URL is set; None (the default, and
-# dev) changes nothing. Strictly additive: the #alerts card, its flag and its
-# follow_up are the same whatever this returns, and a failure here is one log
-# line. Seller campaigns only (the name contains "sellers"), so a new
-# riverwell/sellers-* campaign is covered with no change; buyer replies stay
-# Luka's. Why not Smartlead's own Slack webhook: Smartlead keeps one webhook
-# per event at account level, so it would have replaced gtm-hub's for replies.
-RIVERWELL_NOTIFIER = None
-RIVERWELL_SLACK_CAMPAIGN_WORD = "sellers"
-RIVERWELL_SLACK_NOTE = ("Seller reply: answer in Smartlead, from the mailbox that contacted them, "
-                        "until a call is booked")
+# Riverwell's own Slack (Mahan, 2026-11-26: alerts channels in the Riverwell
+# workspace "for when a reply comes through on email", one for sellers, one
+# for buyers). The same card also posts to #alerts-sellers or #alerts-buyers
+# there, through that channel's incoming webhook. `RIVERWELL_NOTIFIERS` maps a
+# side ("sellers" / "buyers") to a callable `(text, blocks) -> bool`; the
+# Lambda installs one per RIVERWELL_SLACK_SELLERS_URL / _BUYERS_URL that is
+# set. Empty (the default, and dev) changes nothing. Strictly additive: the
+# #alerts card, its flag and its follow_up are the same whatever this
+# returns, and a failure here is one log line. The side is read from the
+# campaign name exactly like `riverwell_sheet`: "buyer" in it = buyers,
+# every other Riverwell campaign = sellers, so a new campaign needs no change.
+# Why not Smartlead's own Slack webhook: Smartlead keeps one webhook per event
+# at account level, so it would have replaced gtm-hub's for replies.
+RIVERWELL_NOTIFIERS: dict = {}
+RIVERWELL_SLACK_NOTES = {
+    "sellers": "Seller reply: answer in Smartlead, from the mailbox that contacted them, until a call is booked",
+    "buyers": "Buyer reply: Luka answers it",
+}
 
 
-def riverwell_slack_wanted(campaign_name: str | None) -> bool:
+def riverwell_side(campaign_name: str | None) -> str | None:
+    """"buyers" or "sellers" for a Riverwell campaign, None for any other."""
     name = str(campaign_name or "").strip().lower()
-    return foreign_campaign(name) and RIVERWELL_SLACK_CAMPAIGN_WORD in name
+    if not foreign_campaign(name):
+        return None
+    return "buyers" if "buyer" in name else "sellers"
 
 
 def notify_riverwell(campaign_name: str | None, text: str, blocks: list | None) -> bool | None:
-    """The Riverwell reply card, posted to Riverwell's own Slack with its own
-    footer. None when the campaign is not a seller one or no notifier is
-    installed; otherwise whether Slack took it. Never raises."""
-    if RIVERWELL_NOTIFIER is None or not riverwell_slack_wanted(campaign_name):
+    """The Riverwell reply card, posted to that side's channel in Riverwell's
+    own Slack with its own footer. None when no notifier is installed for the
+    side (or it is not a Riverwell campaign); otherwise whether Slack took it.
+    Never raises."""
+    side = riverwell_side(campaign_name)
+    post = RIVERWELL_NOTIFIERS.get(side) if side else None
+    if post is None:
         return None
     own = [b for b in (blocks or []) if b.get("type") != "context"]
-    own.append({"type": "context", "elements": [{"type": "mrkdwn", "text": RIVERWELL_SLACK_NOTE}]})
+    own.append({"type": "context", "elements": [{"type": "mrkdwn", "text": RIVERWELL_SLACK_NOTES[side]}]})
     try:
-        return bool(RIVERWELL_NOTIFIER(text, own))
+        return bool(post(text, own))
     except Exception as e:
-        print(f"events: riverwell slack post failed: {type(e).__name__}")
+        print(f"events: riverwell slack ({side}) post failed: {type(e).__name__}")
         return False
 
 
@@ -2891,7 +2900,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     `report=True`, persists the run's ledger to
     `tools/ingest/runs/<today>-<label>.json`.
     """
-    global SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF, SHEET_READER, RIVERWELL_NOTIFIER
+    global SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF, SHEET_READER, RIVERWELL_NOTIFIERS
     failures: list[str] = []
 
     person_a = {"id": {"record_id": "person-a"}, "values": {
@@ -5064,49 +5073,63 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                len(rv_alerts) == n + 5 and r_rv_dev.get("foreign_reply") == "alerted"
                and r_rv_nw.get("foreign_reply") == "alerted", failures)
 
-        print("smartlead: Riverwell seller replies also post to Riverwell's own Slack (2026-11-26)")
-        prior_rw = RIVERWELL_NOTIFIER
-        rw_posts: list = []
+        print("smartlead: Riverwell replies also post to Riverwell's own Slack, sellers and buyers (2026-11-26)")
+        prior_rw = RIVERWELL_NOTIFIERS
+        rw_sell: list = []
+        rw_buy: list = []
         try:
-            RIVERWELL_NOTIFIER = None
+            RIVERWELL_NOTIFIERS = {}
             n0 = len(rv_alerts)
             r_rw_off = rv("riverwell/sellers", "req-20rw-off")
             _check("no Riverwell notifier: #alerts card as before, no riverwell_slack_sent key",
                    len(rv_alerts) == n0 + 1 and r_rw_off.get("slack_sent") is True
                    and "riverwell_slack_sent" not in r_rw_off, failures)
 
-            RIVERWELL_NOTIFIER = lambda text, blocks=None: rw_posts.append((text, blocks)) is None
+            RIVERWELL_NOTIFIERS = {"sellers": lambda text, blocks=None: rw_sell.append((text, blocks)) is None,
+                                   "buyers": lambda text, blocks=None: rw_buy.append((text, blocks)) is None}
             r_rw = rv("riverwell/sellers", "req-20rw-human")
-            _check("seller reply: one #alerts card AND one Riverwell card, both sent",
-                   len(rv_alerts) == n0 + 2 and len(rw_posts) == 1 and r_rw.get("slack_sent") is True
-                   and r_rw.get("riverwell_slack_sent") is True and "follow_up" not in r_rw
-                   and flags_of("req-20rw-human") == [], failures)
-            rw_text, rw_blocks = rw_posts[0] if rw_posts else ("", [])
+            _check("seller reply: one #alerts card AND one card in the sellers channel, both sent",
+                   len(rv_alerts) == n0 + 2 and len(rw_sell) == 1 and rw_buy == []
+                   and r_rw.get("slack_sent") is True and r_rw.get("riverwell_slack_sent") is True
+                   and "follow_up" not in r_rw and flags_of("req-20rw-human") == [], failures)
+            rw_text, rw_blocks = rw_sell[0] if rw_sell else ("", [])
             rw_dump, nairon_dump = json.dumps(rw_blocks), json.dumps(rv_alerts[-1][1])
             _check("Riverwell card: same header, person, email, words and link as the #alerts one",
                    bool(rw_blocks) and rw_blocks[0]["text"]["text"] == "Riverwell reply"
                    and all(s in rw_dump and s in rw_text for s in
                            ("Dana Lee", "dana@examplepm.com", "riverwell/sellers", "happy to grab 15 minutes")),
                    failures)
-            _check("Riverwell card footer says answer in Smartlead; the #alerts card keeps its own footer",
+            _check("sellers card footer says answer in Smartlead; the #alerts card keeps its own footer",
                    "answer in Smartlead" in rw_dump and "luka@riverwelldata.com" not in rw_dump
                    and "luka@riverwelldata.com" in nairon_dump
                    and sum(b.get("type") == "context" for b in rw_blocks) == 1, failures)
 
             r_rw_buy = rv("riverwell/buyers", "req-20rw-buyers")
+            _check("buyer reply: #alerts card AND one card in the buyers channel, none in sellers",
+                   len(rw_buy) == 1 and len(rw_sell) == 1 and r_rw_buy.get("slack_sent") is True
+                   and r_rw_buy.get("riverwell_slack_sent") is True
+                   and "Buyer reply: Luka answers it" in json.dumps(rw_buy[0][1])
+                   and "answer in Smartlead" not in json.dumps(rw_buy[0][1]), failures)
             r_rw_new = rv("Riverwell/Sellers-UAE", "req-20rw-new")
-            _check("buyers: #alerts only; a new riverwell/sellers-* campaign: covered with no change",
-                   len(rw_posts) == 2 and "riverwell_slack_sent" not in r_rw_buy
-                   and r_rw_buy.get("slack_sent") is True and r_rw_new.get("riverwell_slack_sent") is True,
-                   failures)
+            r_rw_newb = rv("riverwell/buyers-labs", "req-20rw-newb")
+            _check("new campaigns need no change: sellers-* to sellers, buyers-* to buyers",
+                   len(rw_sell) == 2 and len(rw_buy) == 2 and r_rw_new.get("riverwell_slack_sent") is True
+                   and r_rw_newb.get("riverwell_slack_sent") is True, failures)
             r_rw_ooo = rv("riverwell/sellers", "req-20rw-ooo", lead_category="Out Of Office")
-            _check("out-of-office: neither Slack", len(rw_posts) == 2 and len(rv_alerts) == n0 + 4
-                   and "riverwell_slack_sent" not in r_rw_ooo, failures)
-            _check("a Nairon campaign is never wanted",
-                   not riverwell_slack_wanted("sales/sellers/L4") and not riverwell_slack_wanted(None)
-                   and riverwell_slack_wanted("riverwell/dev-sellers"), failures)
+            _check("out-of-office: no Slack at all", len(rw_sell) == 2 and len(rw_buy) == 2
+                   and len(rv_alerts) == n0 + 5 and "riverwell_slack_sent" not in r_rw_ooo, failures)
+            _check("sides: buyer names to buyers, every other Riverwell name to sellers, Nairon to none",
+                   riverwell_side("riverwell/buyers") == "buyers" and riverwell_side("riverwell/dev-sellers") == "sellers"
+                   and riverwell_side("riverwell/sellers-me") == "sellers"
+                   and riverwell_side("sales/buyers/L4") is None and riverwell_side(None) is None, failures)
 
-            RIVERWELL_NOTIFIER = lambda text, blocks=None: False
+            RIVERWELL_NOTIFIERS = {"sellers": lambda text, blocks=None: rw_sell.append((text, blocks)) is None}
+            r_rw_only = rv("riverwell/buyers", "req-20rw-onlysell")
+            _check("only the sellers link set: a buyer reply posts #alerts only, no key",
+                   "riverwell_slack_sent" not in r_rw_only and r_rw_only.get("slack_sent") is True
+                   and len(rw_sell) == 2, failures)
+
+            RIVERWELL_NOTIFIERS = {"sellers": lambda text, blocks=None: False}
             r_rw_down = rv("riverwell/sellers", "req-20rw-down")
             _check("Riverwell Slack down: ok, #alerts still sent, no flag, no follow_up",
                    r_rw_down.get("ok") is True and r_rw_down.get("slack_sent") is True
@@ -5114,13 +5137,13 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    and flags_of("req-20rw-down") == [], failures)
             def _rw_boom(text, blocks=None):
                 raise OSError("slack down")
-            RIVERWELL_NOTIFIER = _rw_boom
+            RIVERWELL_NOTIFIERS = {"sellers": _rw_boom}
             r_rw_raise = rv("riverwell/sellers", "req-20rw-raise")
             _check("Riverwell notifier raising: ok, #alerts still sent, riverwell_slack_sent False",
                    r_rw_raise.get("ok") is True and r_rw_raise.get("slack_sent") is True
                    and r_rw_raise.get("riverwell_slack_sent") is False, failures)
         finally:
-            RIVERWELL_NOTIFIER = prior_rw
+            RIVERWELL_NOTIFIERS = prior_rw
 
         SLACK_NOTIFIER = lambda text, blocks=None: False
         r_rv_down = rv("riverwell/sellers", "req-20rv-down")
