@@ -178,38 +178,45 @@ elif SLACK_WEBHOOK_URL:
     events_mod.SLACK_NOTIFIER = _slack_notify
 
 # Riverwell's own Slack (Mahan, 2026-11-26): Riverwell reply cards also post
-# to #alerts-sellers / #alerts-buyers in the Riverwell workspace, each through
-# that channel's incoming webhook (events.RIVERWELL_NOTIFIERS). A link that is
-# unset (dev, or before it is in .env) = that side off, and the #alerts card
-# above is unchanged either way. The links are bearer credentials: never
-# logged or printed.
-RIVERWELL_SLACK_URLS = {"sellers": os.environ.get("RIVERWELL_SLACK_SELLERS_URL", ""),
-                        "buyers": os.environ.get("RIVERWELL_SLACK_BUYERS_URL", "")}
+# to #alerts-sellers / #alerts-buyers in the Riverwell workspace as the
+# Riverwell Alerts Slack app (events.RIVERWELL_NOTIFIERS). An app, never an
+# incoming-webhook URL (Luka, 2026-11-26: "Don't integrate with slack URLs,
+# integrate with a slack app"; same rule as the Nairon app, WPU16). The bot
+# token is a secret: only ever in the Authorization header, never logged. A
+# side whose channel id is unset (dev, or before it is in .env) = off, and the
+# #alerts card above is unchanged either way.
+RIVERWELL_SLACK_BOT_TOKEN = os.environ.get("RIVERWELL_SLACK_BOT_TOKEN", "")
+RIVERWELL_SLACK_CHANNELS = {"sellers": os.environ.get("RIVERWELL_SLACK_SELLERS_CHANNEL", ""),
+                            "buyers": os.environ.get("RIVERWELL_SLACK_BUYERS_CHANNEL", "")}
 
 
-def _incoming_webhook(url: str):
-    """A `(text, blocks) -> bool` that POSTs the card to one Slack incoming
-    webhook. Slack answers a delivered post with the literal body `ok`.
+def _riverwell_post(channel: str, base: str = "https://slack.com/api/"):
+    """A `(text, blocks) -> bool` that posts the card to one channel with
+    chat.postMessage as the Riverwell app. Sent = Slack's own `ok: true`.
     Never raises."""
     def post(text: str, blocks: list | None = None) -> bool:
+        message = {"channel": channel, "text": text, "unfurl_links": False, "unfurl_media": False}
+        if blocks:
+            message["blocks"] = blocks
         try:
             req = urllib.request.Request(
-                url,
-                data=json.dumps({"text": text, "unfurl_links": False, "unfurl_media": False,
-                                 **({"blocks": blocks} if blocks else {})}).encode(),
-                headers={"Content-Type": "application/json"},
+                base + "chat.postMessage",
+                data=json.dumps(message).encode(),
+                headers={"Content-Type": "application/json; charset=utf-8",
+                         "Authorization": f"Bearer {RIVERWELL_SLACK_BOT_TOKEN}"},
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=5) as resp:
-                return resp.read().strip() == b"ok"
+                return json.loads(resp.read() or b"{}").get("ok") is True
         except Exception:
             return False
     return post
 
 
-for _side, _url in RIVERWELL_SLACK_URLS.items():
-    if _url.startswith("https://hooks.slack.com/"):
-        events_mod.RIVERWELL_NOTIFIERS[_side] = _incoming_webhook(_url)
+if RIVERWELL_SLACK_BOT_TOKEN.startswith("xoxb-"):
+    for _side, _channel in RIVERWELL_SLACK_CHANNELS.items():
+        if _channel:
+            events_mod.RIVERWELL_NOTIFIERS[_side] = _riverwell_post(_channel)
 
 # Reply triage (Luka, 2026-10-07): install Jev as the reply classifier only
 # when TYPESAFE_API_KEY is configured, exactly like the Slack notifier

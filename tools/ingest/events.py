@@ -2248,10 +2248,11 @@ def foreign_campaign(campaign_name: str | None) -> bool:
 # Riverwell's own Slack (Mahan, 2026-11-26: alerts channels in the Riverwell
 # workspace "for when a reply comes through on email", one for sellers, one
 # for buyers). The same card also posts to #alerts-sellers or #alerts-buyers
-# there, through that channel's incoming webhook. `RIVERWELL_NOTIFIERS` maps a
-# side ("sellers" / "buyers") to a callable `(text, blocks) -> bool`; the
-# Lambda installs one per RIVERWELL_SLACK_SELLERS_URL / _BUYERS_URL that is
-# set. Empty (the default, and dev) changes nothing. Strictly additive: the
+# there, as the Riverwell Alerts Slack app (never an incoming-webhook URL,
+# Luka 2026-11-26). `RIVERWELL_NOTIFIERS` maps a side ("sellers" / "buyers")
+# to a callable `(text, blocks) -> bool`; the Lambda installs one per channel
+# id that is set (RIVERWELL_SLACK_SELLERS_CHANNEL / _BUYERS_CHANNEL, with
+# RIVERWELL_SLACK_BOT_TOKEN). Empty (the default, and dev) changes nothing. Strictly additive: the
 # #alerts card, its flag and its follow_up are the same whatever this
 # returns, and a failure here is one log line. The side is read from the
 # campaign name exactly like `riverwell_sheet`: "buyer" in it = buyers,

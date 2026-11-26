@@ -151,11 +151,14 @@ Kathleen Tandy: 2 of the first 8 replies, never in Attio, Jev or Slack).
   `foreign_reply` (`alerted` / `auto_reply` / `empty`), `slack_sent`.
   Selftest #20rv.
 - Riverwell's own Slack (Mahan, 2026-11-26): the same card also posts to
-  #alerts-sellers or #alerts-buyers in the Riverwell workspace, through that
-  channel's incoming webhook (`RIVERWELL_SLACK_SELLERS_URL` /
-  `RIVERWELL_SLACK_BUYERS_URL` in `.env`, shipped by `deploy.sh`; the Lambda
-  installs `events.RIVERWELL_NOTIFIERS[side]` only for a `hooks.slack.com`
-  URL). The side comes from the campaign name like `riverwell_sheet`:
+  #alerts-sellers or #alerts-buyers in the Riverwell workspace, as the
+  Riverwell Alerts Slack app (chat.postMessage; never an incoming-webhook
+  URL, Luka 2026-11-26). `.env`, shipped by `deploy.sh`:
+  `RIVERWELL_SLACK_BOT_TOKEN` (xoxb-, secret) plus
+  `RIVERWELL_SLACK_SELLERS_CHANNEL` / `RIVERWELL_SLACK_BUYERS_CHANNEL`
+  (channel ids); the Lambda installs `events.RIVERWELL_NOTIFIERS[side]` for
+  each side with a channel, only when the token is an `xoxb-` one. The app's
+  bot scopes: `chat:write`, `chat:write.public`, `channels:read`. The side comes from the campaign name like `riverwell_sheet`:
   "buyer" in it = buyers, every other `riverwell/` campaign = sellers, so a
   new campaign needs no change. Seller cards say to answer in Smartlead from
   the mailbox that contacted them; buyer cards say Luka answers. Strictly
