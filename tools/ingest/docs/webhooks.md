@@ -150,6 +150,20 @@ Kathleen Tandy: 2 of the first 8 replies, never in Attio, Jev or Slack).
   Slack: `events:slack_unreachable` + `follow_up`. Result keys:
   `foreign_reply` (`alerted` / `auto_reply` / `empty`), `slack_sent`.
   Selftest #20rv.
+- Riverwell's own Slack (Mahan, 2026-11-26): on a seller campaign (a
+  `riverwell/` name containing `sellers`, so new `riverwell/sellers-*`
+  campaigns need no change) the same card also posts to #alerts-sellers in
+  the Riverwell workspace, through that channel's incoming webhook
+  (`RIVERWELL_SLACK_WEBHOOK_URL` in `.env`, shipped by `deploy.sh`; the
+  Lambda installs `events.RIVERWELL_NOTIFIER` only for a `hooks.slack.com`
+  URL). Its footer says to answer in Smartlead from the mailbox that
+  contacted them. Strictly additive: the #alerts card, `slack_sent`, the
+  flag and the `follow_up` are unchanged whatever it returns; a failure is
+  one log line and `riverwell_slack_sent: false`. Buyer replies, auto-replies
+  and empty replies never post there. Unset (dev, or no URL) = off. Not done
+  with Smartlead's own Slack webhook: Smartlead keeps one webhook per event at
+  account level, so an account-level Slack webhook replaces this ingress for
+  `EMAIL_REPLY` (its "Webhook Conflict Detected" dialog, 2026-11-26).
 - Enrollment keys (finding #10): `smartlead_lead_id` from `sl_email_lead_id`;
   on sends and replies also `sending_inbox` (`sl_senders_mailbox`, else
   `from_email`) and `step_reached` (`sequence_number` as text, forward

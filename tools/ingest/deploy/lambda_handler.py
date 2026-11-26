@@ -177,6 +177,34 @@ if SLACK_BOT_TOKEN and SLACK_ALERTS_CHANNEL:
 elif SLACK_WEBHOOK_URL:
     events_mod.SLACK_NOTIFIER = _slack_notify
 
+# Riverwell's own Slack (Mahan, 2026-11-26): seller reply cards also post to
+# #alerts-sellers in the Riverwell workspace through that channel's incoming
+# webhook (events.RIVERWELL_NOTIFIER). Unset (dev, or before the URL is in
+# .env) = off, and the #alerts card above is unchanged either way. The URL is
+# a bearer credential: never logged or printed.
+RIVERWELL_SLACK_WEBHOOK_URL = os.environ.get("RIVERWELL_SLACK_WEBHOOK_URL", "")
+
+
+def _riverwell_slack(text: str, blocks: list | None = None) -> bool:
+    """POSTs the card to Riverwell's incoming webhook. Slack answers a
+    delivered post with the literal body `ok`. Never raises."""
+    try:
+        req = urllib.request.Request(
+            RIVERWELL_SLACK_WEBHOOK_URL,
+            data=json.dumps({"text": text, "unfurl_links": False, "unfurl_media": False,
+                             **({"blocks": blocks} if blocks else {})}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return resp.read().strip() == b"ok"
+    except Exception:
+        return False
+
+
+if RIVERWELL_SLACK_WEBHOOK_URL.startswith("https://hooks.slack.com/"):
+    events_mod.RIVERWELL_NOTIFIER = _riverwell_slack
+
 # Reply triage (Luka, 2026-10-07): install Jev as the reply classifier only
 # when TYPESAFE_API_KEY is configured, exactly like the Slack notifier
 # above. Unset leaves `events.REPLY_CLASSIFIER` at its own None default, and
