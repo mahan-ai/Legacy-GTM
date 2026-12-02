@@ -167,7 +167,7 @@ Full text: `docs/smartlead.md`. **Its own CLI has no `--apply` flag:** its only 
 - **The delay inversion lives in exactly one place:** inside `SmartleadProvider` (`to_smartlead_delays([3,5,0]) ==
   [0,3,5]` and its inverse), never in `copy_doc.py` or anywhere else. A second site is the `[0,3,5]` bug again.
 - **A campaign's BCC is the INTERSECTION of its senders' `bcc`, not the union.** BCC lives on the mailbox: one
-  sender without `crm@naironai.com` breaks the whole campaign's BCC.
+  sender without `luka+crm@riverwelldata.com` (`REQUIRED_BCC`; `crm@naironai.com` until 2026-12-02) breaks the whole campaign's BCC.
 - **The schedule's READ and WRITE endpoints use different field names for the same data** (read: nested
   `scheduler_cron_value` `tz`/`days`/`startHour`/`endHour`; write: flat `timezone`/`days_of_the_week`/`start_hour`/
   `end_hour`/...). `_current_schedule_for_write` is the one translation point; comparing write names to the raw GET

@@ -64,7 +64,7 @@ SECRET_COLUMNS = ("smtp_password", "imap_password", "password")
 # Same literal `dispatch.REQUIRED_BCC` already uses, kept as its own
 # constant here rather than imported — `dispatch.py` pulls in Attio and the
 # whole preflight stack, and this module has nothing to do with either.
-REQUIRED_BCC = "crm@naironai.com"
+REQUIRED_BCC = "luka+crm@riverwelldata.com"
 
 # Design §4.2's proposal, "a proposal, not fixed in code" — `load_config`
 # layers whatever `fleet_config.json` overrides on top of these. The four
@@ -323,7 +323,7 @@ def credentials_body(row: dict, *, warmup: dict | None = None, bcc: list[str] | 
     Smartlead's dedicated `POST /email-accounts/{id}` update route, never
     `/save`), and `fleet bcc` still needs `set_account_bcc` on its own for
     every mailbox that predates this column or was connected by hand
-    (OAuth). `bcc` defaults to `fleet.REQUIRED_BCC` (`crm@naironai.com`)
+    (OAuth). `bcc` defaults to `fleet.REQUIRED_BCC` (`luka+crm@riverwelldata.com`)
     when the caller passes none, comma-joined for a multi-address list —
     same format `set_account_bcc` already sends."""
     smtp_host = row.get("smtp_host", "")

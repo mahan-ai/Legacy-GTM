@@ -1037,6 +1037,15 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - `deploy.sh` used to force that rule ENABLED on every prod deploy (it did on 219ded67); since 2026-11-16 it keeps the rule's current state.
 - Slack cards post with no link or media previews (ingest notifier + LinkedIn engine; prod 219ded67), Luka: "is there anyway that we can avoid these previews completely?"
 
+## 2026-12-02 · CRM BCC moves to luka+crm@riverwelldata.com; Attio syncs the Riverwell mailbox
+
+- **Ruling:** Luka: "i think we should change the emails to luka@riverwelldata.com and crm@riverwelldata.com (getting rid of crm@naironai.com and moving to riverwelldata", then "please forget about luka@naironai.com", "no more old crm@naironai.com please", and for this repo "go ahead repo. push to main".
+- Done: all 143 Smartlead mailboxes BCC `luka+crm@riverwelldata.com` (143 of 143 read back). Attio syncs luka@riverwelldata.com only; luka@naironai.com and crm@naironai.com were removed there, so the copies that came in through crm@ before this date are no longer in Attio (still in that Gmail and in Smartlead). `REQUIRED_BCC` (`dispatch.py`, `fleet.py`), `fleet_config.json`, the fixtures and the two campaign copy docs carry the new address.
+- Why a plus-address and not crm@riverwelldata.com: that address exists as an alias of luka@, but Gmail treats an alias as the account (`deliveredto:` the alias matched every message in a test), so no filter can keep the copies out of the inbox. `deliveredto:luka+crm@riverwelldata.com` matched exactly the one BCC test; the filter on it skips the inbox and labels "Attio copies".
+- Attio's forwarding address cannot replace a synced mailbox: it only takes mail sent from the member's login address.
+- Riverwell's CRM is Attio since 2026-11-24 (Luka: "what i know for sure is that i want to run the entire process over attio CRM"); `tools/riverwell` still writes nothing there.
+- Open: a real campaign send through the new BCC had not been seen when this was written. crm@naironai.com stays as the Google login for `~/bin/gsheets` and the reply Lambda.
+
 ## 2026-11-12 · Grok's warm-path lookup through the LinkedIn engine
 
 - **Ruling:** Grok may look up warm paths through the engine, never Unipile directly (Luka: "can you see how we can allow grokbot to use our linkedin engine safely to find warm connections"); cap "30 per seat" a day.

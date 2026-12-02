@@ -123,7 +123,7 @@ pool and staggered schedules (`context/process/10-smartlead-migration.md`
 - **`fleet connect` only ever writes the BCC on a mailbox it JUST
   created via `save_smtp_account`.** An OAuth mailbox or an already-connected
   SMTP mailbox never goes through that path and stays without
-  `crm@naironai.com` forever unless something else backfills it — that's
+  `luka+crm@riverwelldata.com` (`REQUIRED_BCC`; `crm@naironai.com` until 2026-12-02) forever unless something else backfills it — that's
   `fleet bcc`: it walks every mailbox `provider.accounts()` already knows
   about and writes the BCC onto whichever ones don't have it yet
   (`fleet:bcc_already_set` flags the ones that already do). Run it after any
@@ -131,7 +131,7 @@ pool and staggered schedules (`context/process/10-smartlead-migration.md`
 - **The pool readiness rule lives in exactly one function**,
   `fleet.smartlead_pool()`; `instantly_setup.active_pool()` delegates to it
   on the Smartlead path. Admission needs `days_in_warmup >= 14` AND a good
-  reputation AND a sender name AND `crm@naironai.com` on the mailbox — BCC
+  reputation AND a sender name AND `REQUIRED_BCC` on the mailbox — BCC
   lives on the mailbox, and a campaign's BCC is the INTERSECTION of its
   senders', so one mailbox without it breaks every campaign it joins.
 - **A campaign's BCC is set once per mailbox, never per campaign** (design

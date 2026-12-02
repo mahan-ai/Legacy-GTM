@@ -104,7 +104,7 @@ RECORDED_CAMPAIGN = {
         ],
     }],
     "email_list": ["Alice@Nairon.com", "bob@nairon.com"],
-    "bcc_list": ["crm@naironai.com"],
+    "bcc_list": ["luka+crm@riverwelldata.com"],
     "bcc": None,   # legacy key, always null, must never leak into Campaign.bcc
     "text_only": True,
     "insert_unsubscribe_header": True,
@@ -370,7 +370,7 @@ def test_to_campaign_from_recorded_dict():
     check("last step delay is 0 (our after-semantics)", c.steps[2].delay_after_days, 0)
 
     check("Campaign.senders lowercased", c.senders, ("alice@nairon.com", "bob@nairon.com"))
-    check("Campaign.bcc from bcc_list, verbatim", c.bcc, ("crm@naironai.com",))
+    check("Campaign.bcc from bcc_list, verbatim", c.bcc, ("luka+crm@riverwelldata.com",))
     check("Campaign.text_only", c.text_only, True)
     check("Campaign.unsubscribe_header", c.unsubscribe_header, True)
     check("Campaign.link_tracking", c.link_tracking, False)
@@ -732,7 +732,7 @@ CAMP_1 = {
     "id": "cid-a",
     "name": "Podcast/l4/owner/11-250/podcast-invite",
     "status": 1,
-    "bcc_list": ["crm@naironai.com"],
+    "bcc_list": ["luka+crm@riverwelldata.com"],
     "email_list": ["a@send.com", "b@send.com"],
     "sequences": [{
         "steps": [
@@ -759,7 +759,7 @@ def test_camp1_recorded_campaign():
     check("CAMP-1 status", c.status, "active")
     check("CAMP-1 delays", [s.delay_after_days for s in c.steps], [3, 5, 0])
     check("CAMP-1 senders", c.senders, ("a@send.com", "b@send.com"))
-    check("CAMP-1 bcc", c.bcc, ("crm@naironai.com",))
+    check("CAMP-1 bcc", c.bcc, ("luka+crm@riverwelldata.com",))
     check("CAMP-1 step[0] variant count (disabled kept)", len(c.steps[0].variants), 2)
     check("CAMP-1 step[0].variants[1].disabled", c.steps[0].variants[1].disabled, True)
     check("CAMP-1 step[0].variants[0].subject byte-identical",
@@ -781,7 +781,7 @@ CAMP_2 = {
     "insert_unsubscribe_header": True,
     "link_tracking": False,
     "open_tracking": False,
-    "bcc_list": ["crm@naironai.com"],
+    "bcc_list": ["luka+crm@riverwelldata.com"],
     "sequences": [{
         "steps": [
             {"delay": 3, "variants": [{"subject": "s1", "body": "b1"}]},

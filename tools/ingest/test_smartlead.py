@@ -685,7 +685,7 @@ def test_campaign_bcc_is_an_intersection_not_a_union():
     both = fx("campaign_email_accounts.json")
     c = assemble_campaign(camp, seqs, both)
     check("bcc is the intersection when every assigned account carries it",
-          c.bcc, ("crm@naironai.com",))
+          c.bcc, ("luka+crm@riverwelldata.com",))
 
     mixed = fx("campaign_email_accounts_mixed_bcc.json")
     c2 = assemble_campaign(camp, seqs, mixed)
@@ -707,7 +707,7 @@ def test_account_remap():
     check("account 11 healthy", a11.healthy, True)
     check("account 11 daily_limit", a11.daily_limit, 15)
     check("account 11 warmed", a11.warmed, True)
-    check("account 11 bcc", a11.bcc, ("crm@naironai.com",))
+    check("account 11 bcc", a11.bcc, ("luka+crm@riverwelldata.com",))
 
     a12 = to_account(by_id[12])
     check("account 12 from_name (bare single-name shape)", a12.from_name, "Jay")
@@ -720,7 +720,7 @@ def test_account_remap():
     a14 = to_account(by_id[14])
     check("account 14 healthy False (is_suspended)", a14.healthy, False)
     check("account 14 LIST-shaped bcc parses the same as the comma-string one",
-          a14.bcc, ("crm@naironai.com",))
+          a14.bcc, ("luka+crm@riverwelldata.com",))
 
     # `fleet.credentials_body` (verified 2026-09-17 against Smartlead's own
     # docs) sends a single `from_name` string, never `first_name`/
@@ -753,13 +753,13 @@ def test_account_remap():
     # fixture in this repo happened to use `bcc` for both read and write,
     # which is why this only surfaced against the real API.
     bcc_email_shape = {"id": 97, "from_email": "live-shape@nairon-pm.com",
-                       "bcc_email": "crm@naironai.com"}
+                       "bcc_email": "luka+crm@riverwelldata.com"}
     a_bcc_email = to_account(bcc_email_shape)
     check("to_account reads the live bcc_email field when bcc is absent",
-          a_bcc_email.bcc, ("crm@naironai.com",))
+          a_bcc_email.bcc, ("luka+crm@riverwelldata.com",))
 
     both_bcc_keys = {"id": 96, "from_email": "both-bcc@nairon-pm.com",
-                     "bcc": "old@nairon-pm.com", "bcc_email": "crm@naironai.com"}
+                     "bcc": "old@nairon-pm.com", "bcc_email": "luka+crm@riverwelldata.com"}
     a_both_bcc = to_account(both_bcc_keys)
     check("bcc wins over bcc_email when both are present (every existing fixture's shape)",
           a_both_bcc.bcc, ("old@nairon-pm.com",))
@@ -1596,7 +1596,7 @@ def test_set_account_bcc_uses_the_dedicated_update_route_not_save():
 
     def _accounts(**k):
         reads["n"] += 1
-        bcc = ("crm@naironai.com",) if reads["n"] > 1 else ()
+        bcc = ("luka+crm@riverwelldata.com",) if reads["n"] > 1 else ()
         return {"a@x.com": Account(email="a@x.com", bcc=bcc, raw={"id": 42, "bcc": ",".join(bcc)})}
 
     def _request(method, path, body=None, params=None):
@@ -1607,7 +1607,7 @@ def test_set_account_bcc_uses_the_dedicated_update_route_not_save():
     p.accounts = _accounts
     p._request = _request
 
-    p.set_account_bcc("a@x.com", ["crm@naironai.com"])
+    p.set_account_bcc("a@x.com", ["luka+crm@riverwelldata.com"])
 
     check("exactly one write call", len(calls), 1)
     method, path, body = calls[0]
@@ -1615,7 +1615,7 @@ def test_set_account_bcc_uses_the_dedicated_update_route_not_save():
     check("the write hits the dedicated update route, by id, never /save",
           path, "/email-accounts/42")
     check("the write body carries ONLY bcc — no from_name, no password, no id",
-          body, {"bcc": "crm@naironai.com"})
+          body, {"bcc": "luka+crm@riverwelldata.com"})
 
 
 def test_set_account_bcc_still_raises_when_the_value_does_not_land():
@@ -1627,7 +1627,7 @@ def test_set_account_bcc_still_raises_when_the_value_does_not_land():
     p._request = lambda *a, **k: {"ok": True}
 
     try:
-        p.set_account_bcc("a@x.com", ["crm@naironai.com"])
+        p.set_account_bcc("a@x.com", ["luka+crm@riverwelldata.com"])
         FAILURES.append("set_account_bcc should raise when the read-back bcc never changed")
     except SmartleadError:
         pass

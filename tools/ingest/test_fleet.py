@@ -901,7 +901,7 @@ def test_load_config_passes_pool_and_schedule_through_verbatim():
         with open(path, "w") as f:
             json.dump({
                 "warmup": {"total_warmup_per_day": 40},
-                "bcc": ["crm@naironai.com"],
+                "bcc": ["luka+crm@riverwelldata.com"],
                 "pool": {"min_days_in_warmup": 21, "min_reputation_percent": 95},
                 "schedule": {"base_start": "10:00", "slots": 12, "offset_minutes": 10},
             }, f)
@@ -1038,7 +1038,7 @@ def test_pool_admission_uses_platform_specific_threshold():
     platforms = {"google": {"min_days_in_warmup": 14},
                 "microsoft": {"min_days_in_warmup": 21}}
     common = {"is_suspended": False, "first_name": "A", "last_name": "B",
-             "bcc": "crm@naironai.com", "signature": "sig"}
+             "bcc": "luka+crm@riverwelldata.com", "signature": "sig"}
     accounts_raw = [
         {**common, "id": 1, "from_email": "g-young@nairon-pm.com", "smtp_host": "smtp.gmail.com"},
         {**common, "id": 2, "from_email": "g-ready@nairon-pm.com", "smtp_host": "smtp.gmail.com"},
@@ -1081,7 +1081,7 @@ def _two_admitted_platforms():
     rule (30 days warm, good reputation, a name, a signature, the BCC) —
     so the platform allow-list is the ONLY thing that can tell them apart."""
     common = {"is_suspended": False, "first_name": "Luka", "last_name": "Eric",
-             "bcc": "crm@naironai.com", "signature": "Luka"}
+             "bcc": "luka+crm@riverwelldata.com", "signature": "Luka"}
     accounts_raw = [
         {**common, "id": 1, "from_email": "g-ok@nairon-pm.com", "type": "GMAIL",
          "smtp_host": "smtp.gmail.com"},
@@ -1336,7 +1336,7 @@ def _limits_config(**overrides) -> dict:
 
 def _limits_accounts_raw() -> list[dict]:
     common = {"is_suspended": False, "first_name": "A", "last_name": "B",
-             "bcc": "crm@naironai.com"}
+             "bcc": "luka+crm@riverwelldata.com"}
     return [
         # google, 17 days in warmup -> ramp_limit(17, google_cfg) = 7,
         # current is 5 -> a real write is due.

@@ -348,7 +348,7 @@ def _dispatch_stdout_with_campaign_problem(n=0) -> str:
         'ok': False,
         'campaigns': {
             'c-pod': {'name': 'podcast-campaign', 'ok': False,
-                     'failures': ['bcc_list lacks crm@naironai.com']},
+                     'failures': ['bcc_list lacks luka+crm@riverwelldata.com']},
         },
         'leads': {'failures': []},
     }
@@ -380,7 +380,7 @@ def test_balanced_dispatch_report_with_campaign_problem_is_not_a_stop() -> None:
         check('the campaign problem lands in warnings',
               [w['name'] for w in row['warnings']], ['podcast-campaign'])
         check('the failure text rides along',
-              row['warnings'][0]['failures'], ['bcc_list lacks crm@naironai.com'])
+              row['warnings'][0]['failures'], ['bcc_list lacks luka+crm@riverwelldata.com'])
         check_true('the printed line notes the warning, not a stop',
                    any('campaign problem(s) routed around' in p for p in printed), printed)
         check_true('never prints STOPPED for this batch',

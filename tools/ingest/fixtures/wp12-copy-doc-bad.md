@@ -34,7 +34,7 @@ Tab row 3 · target_level `L4` · persona `Owner` · use-case `fx-bad-delay-mism
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |

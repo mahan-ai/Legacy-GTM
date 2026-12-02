@@ -1456,7 +1456,7 @@ def test_placeholder_copy_fails_the_campaign() -> None:
     from .preflight import judge_campaign
     campaign = {
         "id": "c-placeholder", "name": "content/Ops/L2/Manager/11-250/content", "status": 0,
-        "text_only": True, "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.com"],
+        "text_only": True, "bcc_list": ["luka+crm@riverwelldata.com"], "email_list": ["a@x.com"],
         "sequences": [{"steps": [{"type": "email", "delay": 0, "variants": [
             {"subject": "COPY PENDING", "body": "<div>COPY PENDING — see the draft</div>"}]}]}],
     }
@@ -1474,7 +1474,7 @@ def test_per_lead_copy_flag() -> None:
 
     def camp(cid, name, subject, body):
         return {"id": cid, "name": name, "status": 1, "text_only": True,
-                "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.com"],
+                "bcc_list": ["luka+crm@riverwelldata.com"], "email_list": ["a@x.com"],
                 "sequences": [{"steps": [{"type": "email", "delay": 3, "variants": [
                     {"subject": subject, "body": body}]}]}]}
     out = judge_campaign("c-mag", camp("c-mag", "sales/Leasing/L4/C-suite/11-250/magnet",
@@ -1496,7 +1496,7 @@ def test_draft_campaign_flagged_not_failed() -> None:
     from .preflight import judge_campaign
     draft = {
         "id": "c-draft", "name": "Ops/l2/manager/11-250/owner-reporting", "status": 0,
-        "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.example"],
+        "bcc_list": ["luka+crm@riverwelldata.com"], "email_list": ["a@x.example"],
         "sequences": [{"steps": [{"delay": 0, "variants": [
             {"subject": "quick one", "body": "hello there"}]}]}],
     }
@@ -1517,7 +1517,7 @@ def test_completed_campaign_still_fails() -> None:
     from .preflight import judge_campaign
     completed = {
         "id": "c-done", "name": "Ops/l2/manager/11-250/owner-reporting", "status": 3,
-        "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.example"],
+        "bcc_list": ["luka+crm@riverwelldata.com"], "email_list": ["a@x.example"],
         "sequences": [{"steps": [{"delay": 0, "variants": [
             {"subject": "quick one", "body": "hello there"}]}]}],
     }
@@ -1591,7 +1591,7 @@ def test_dispatch_needs_activation() -> None:
     person = _person("p-na", company="co-na")
     draft_campaign = {
         "id": "cid-draft", "name": "Ops/l3/owner/11-250/triage-escalation", "status": 0,
-        "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.example"],
+        "bcc_list": ["luka+crm@riverwelldata.com"], "email_list": ["a@x.example"],
         "sequences": [{"steps": [{"delay": 0, "variants": [
             {"subject": "quick question", "body": "hello there"}]}]}],
     }

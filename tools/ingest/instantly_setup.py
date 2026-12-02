@@ -124,7 +124,7 @@ VOCABULARY: dict[str, frozenset] = {
     "pool": frozenset({
         "pool:connection_error", "pool:paused", "pool:warmup_incomplete",
         "pool:setup_pending", "pool:no_sender_name",
-        # Smartlead-only (WP13): a mailbox without crm@naironai.com. A
+        # Smartlead-only (WP13): a mailbox without luka+crm@riverwelldata.com. A
         # campaign's BCC is the INTERSECTION of its senders', so one such
         # mailbox breaks every campaign it joins.
         "pool:no_bcc",
@@ -1011,7 +1011,7 @@ def selftest() -> bool:
     # never clobbered when it's already in the list too (no-op, not just
     # "not overwritten")
     empty_bcc_patch, _ = build_patch(dict(good, bcc_list=[]), ["f@x.com"])
-    check("bcc_list [] -> ['crm@naironai.com']",
+    check("bcc_list [] -> ['luka+crm@riverwelldata.com']",
           empty_bcc_patch.get("bcc_list"), [REQUIRED_BCC])
     two_bcc_patch, _ = build_patch(
         dict(good, bcc_list=[REQUIRED_BCC, "ops@x.com"]), ["f@x.com"])
@@ -1512,7 +1512,7 @@ def selftest() -> bool:
         print("\nWP13: empty-pool hard guard (Smartlead)")
         empty_accounts = {"a@x.com": _to_account({
             "id": 1, "from_email": "a@x.com", "is_suspended": True,
-            "max_email_per_day": 12, "bcc": "crm@naironai.com"})}
+            "max_email_per_day": 12, "bcc": "luka+crm@riverwelldata.com"})}
         empty_provider = _FakeSmartlead(empty_accounts, {"4001": {}, "4002": {}, "4003": {}})
         empty_ledger = Ledger("selftest-smartlead-empty-pool", vocabulary=VOCABULARY)
         empty_result = smartlead_run(empty_provider, empty_ledger, wp13_grid,
@@ -1530,10 +1530,10 @@ def selftest() -> bool:
         happy_raw = [
             {"id": 201, "from_email": "one@nairon-pm.com", "first_name": "One", "last_name": "Sender",
              "is_suspended": False, "max_email_per_day": 12, "warmup_status": "ACTIVE",
-             "bcc": "crm@naironai.com", "signature": "One Sender"},
+             "bcc": "luka+crm@riverwelldata.com", "signature": "One Sender"},
             {"id": 202, "from_email": "two@nairon-pm.com", "first_name": "Two", "last_name": "Sender",
              "is_suspended": False, "max_email_per_day": 12, "warmup_status": "ACTIVE",
-             "bcc": "crm@naironai.com", "signature": "Two Sender"},
+             "bcc": "luka+crm@riverwelldata.com", "signature": "Two Sender"},
         ]
         happy_warmup = {"one@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 30},
                         "two@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 30}}

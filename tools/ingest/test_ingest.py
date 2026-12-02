@@ -750,7 +750,7 @@ _ICP = {"niche": "Property Management", "size_bands": ["11-50", "51-250"],
 def _campaign(**overrides) -> dict:
     """A clean Instantly campaign object, fresh each call so a case can mutate it."""
     c = {"id": "cid-a", "name": "Podcast/l4/owner/11-250/podcast-invite", "status": 1,
-         "bcc_list": ["crm@naironai.com"], "email_list": ["a@send.com", "b@send.com"],
+         "bcc_list": ["luka+crm@riverwelldata.com"], "email_list": ["a@send.com", "b@send.com"],
          "sequences": [{"steps": [
              {"type": "email", "delay": 3, "delay_unit": "days",
               "variants": [{"subject": "hi {{firstName}}", "body": "{{outreach_hook}} ..."}]},

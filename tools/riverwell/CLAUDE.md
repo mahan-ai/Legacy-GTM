@@ -77,6 +77,23 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 - Only rows with `approved = yes` send. No em dashes, no `{` left in any text, LinkedIn
   note at most 280 characters.
 
+## State (2026-12-02)
+
+- **The CRM BCC is `luka+crm@riverwelldata.com`** on all 143 Smartlead mailboxes (was `crm@naironai.com`; Luka:
+  "no more old crm@naironai.com please"). It is a plus-address of Luka's mailbox: a Gmail filter there
+  (`deliveredto:luka+crm@riverwelldata.com`) skips the inbox, marks read and labels "Attio copies".
+  `REQUIRED_BCC` and `tools/ingest/fleet_config.json` carry the same address.
+- **Attio syncs one mailbox, luka@riverwelldata.com** (both naironai.com mailboxes were removed there). Sends
+  (through the BCC), forwarded replies and Luka's answers show on a person's Attio record once that person
+  exists in Attio; Attio's automatic record creation is off.
+- **Riverwell's CRM is Attio** (Luka 2026-11-24: "i want to run the entire process over attio CRM"): Buyers and
+  Sellers lists and Deals, in the workspace now named Riverwell. This tool still writes nothing to Attio and the
+  sheets stay the outreach record: the "No Attio" rule above is about this tool's writes.
+- crm@naironai.com is still the Google login behind `~/bin/gsheets` and the reply Lambda's sheet reads. Only its
+  use as the BCC and as a synced Attio mailbox ended.
+- Not seen when this was written: a real campaign send arriving through the new BCC (proven by a manual BCC
+  test only).
+
 ## State (2026-11-16, evening)
 
 - **95 mailboxes cancelled at InboxKit** after the deliverability report (decisions.md 2026-11-16): 14 domains
@@ -163,8 +180,10 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
   11 Riverwell domains now show `deliv:redirect_broken` there. Expected.
 - Cloudflare's redirect entry point takes the rules alone; `fleet_order`'s own PUT body (`kind`,
   `phase`) is refused with 400. `redirects.py` sends only `rules`.
-- Every mailbox carries BCC crm@naironai.com (a mailbox setting, left as it was): Riverwell emails
-  land in crm@ too.
+- Every mailbox carries BCC luka+crm@riverwelldata.com (a mailbox setting; crm@naironai.com until 2026-12-02).
+  Never BCC an alias such as crm@riverwelldata.com: Gmail treats an alias as the account, so `to:` and
+  `deliveredto:` the alias match every message and the copies cannot be kept out of Luka's inbox. A
+  plus-address can.
 - **Reply speed:** with the webhook healthy, a reply reached the Lambda 55 seconds after it was sent
   (2026-11-14, one measurement). On 2026-11-13, while the webhook was marked failing and just after it
   was repointed, replies arrived 3 to 41 minutes late in one burst. If pings come late, read

@@ -195,7 +195,7 @@ load-bearing facts for anyone editing this module:
   the round trip ever fails again, do not assume it's this — check the
   actual exception first.
 - **A campaign's BCC is the INTERSECTION of its assigned accounts' `bcc`
-  fields, not the union.** Smartlead has no per-campaign BCC; `crm@naironai.com`
+  fields, not the union.** Smartlead has no per-campaign BCC; `REQUIRED_BCC` (`luka+crm@riverwelldata.com` since 2026-12-02)
   lives on the mailbox. A campaign "has BCC" iff EVERY assigned sender
   carries it, and an empty pool reads `()` so the check fails rather than
   vacuously passes. `judge_campaign` is untouched because the provider fills

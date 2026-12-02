@@ -133,7 +133,7 @@ def enrollment_id_slug(provider_name: str) -> str | None:
 # email sync (the counters still move via webhooks, so the gap is invisible).
 # Field is `bcc_list` — the legacy `bcc` key is always null. Dispatch refuses
 # to push into a campaign missing this; the segment stays queued instead.
-REQUIRED_BCC = "crm@naironai.com"
+REQUIRED_BCC = "luka+crm@riverwelldata.com"
 
 
 # ─────────────────────────────────────────────────────────────────── instantly

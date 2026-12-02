@@ -15,7 +15,7 @@ Tab row 2 · target_level `L4` · persona `Owner` · use-case `owner-reporting` 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -74,7 +74,7 @@ Tab row 3 · target_level `L4` · persona `Owner` · use-case `triage-escalation
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -133,7 +133,7 @@ Tab row 4 · target_level `L4` · persona `Owner` · use-case `owner-report` · 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -194,7 +194,7 @@ Tab row 5 · target_level `L4` · persona `Owner` · use-case `speed-to-lead` ·
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -253,7 +253,7 @@ Tab row 6 · target_level `L4` · persona `Owner` · use-case `applicant-screeni
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -316,7 +316,7 @@ Tab row 7 · target_level `L4` · persona `Owner` · use-case `omnichannel-triag
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -383,7 +383,7 @@ Tab row 8 · target_level `L4` · persona `Owner` · use-case `vendor-follow-up`
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -448,7 +448,7 @@ Tab row 9 · target_level `L4` · persona `Owner` · use-case `invoice-intake` �
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -509,7 +509,7 @@ Tab row 10 · target_level `L3` · persona `Head` · use-case `owner-reporting` 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -568,7 +568,7 @@ Tab row 11 · target_level `L3` · persona `Head` · use-case `triage-escalation
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -627,7 +627,7 @@ Tab row 12 · target_level `L3` · persona `Head` · use-case `owner-report` · 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -688,7 +688,7 @@ Tab row 13 · target_level `L3` · persona `Head` · use-case `speed-to-lead` ·
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -747,7 +747,7 @@ Tab row 14 · target_level `L3` · persona `Head` · use-case `applicant-screeni
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -810,7 +810,7 @@ Tab row 15 · target_level `L3` · persona `Head` · use-case `omnichannel-triag
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -877,7 +877,7 @@ Tab row 16 · target_level `L3` · persona `Head` · use-case `vendor-follow-up`
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -942,7 +942,7 @@ Tab row 17 · target_level `L3` · persona `Head` · use-case `invoice-intake` �
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1003,7 +1003,7 @@ Tab row 18 · target_level `L2` · persona `Manager` · use-case `owner-reportin
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1062,7 +1062,7 @@ Tab row 19 · target_level `L2` · persona `Manager` · use-case `triage-escalat
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1121,7 +1121,7 @@ Tab row 20 · target_level `L2` · persona `Manager` · use-case `owner-report` 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1182,7 +1182,7 @@ Tab row 21 · target_level `L2` · persona `Manager` · use-case `speed-to-lead`
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1241,7 +1241,7 @@ Tab row 22 · target_level `L2` · persona `Manager` · use-case `applicant-scre
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1304,7 +1304,7 @@ Tab row 23 · target_level `L2` · persona `Coordinator` · use-case `omnichanne
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1371,7 +1371,7 @@ Tab row 24 · target_level `L2` · persona `Coordinator` · use-case `vendor-fol
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1436,7 +1436,7 @@ Tab row 25 · target_level `L2` · persona `Coordinator` · use-case `invoice-in
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1499,7 +1499,7 @@ Tab row 27 · target_level `L4` · persona `Owner` · use-case `podcast` · live
 |---|---|
 | status | Active (1) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1599,7 +1599,7 @@ Tab row 28 · target_level `L3` · persona `Head` · use-case `podcast` · live 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1699,7 +1699,7 @@ Tab row 29 · target_level `L3` · persona `Head` · use-case `podcast` · live 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1799,7 +1799,7 @@ Tab row 30 · target_level `L3` · persona `Head` · use-case `podcast` · live 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -1901,7 +1901,7 @@ Tab row 32 · target_level `L4` · persona `Owner` · use-case `mentorship` · l
 |---|---|
 | status | Paused (2) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -2011,7 +2011,7 @@ Tab row 33 · target_level `L3` · persona `Head` · use-case `mentorship` · li
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -2121,7 +2121,7 @@ Tab row 34 · target_level `L3` · persona `Head` · use-case `mentorship` · li
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -2231,7 +2231,7 @@ Tab row 35 · target_level `L3` · persona `Head` · use-case `mentorship` · li
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -2343,7 +2343,7 @@ Tab row 37 · target_level `L2` · persona `Manager` · use-case `content` · li
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -2425,7 +2425,7 @@ Tab row 38 · target_level `L2` · persona `Manager` · use-case `content` · li
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -2507,7 +2507,7 @@ Tab row 39 · target_level `L2` · persona `Coordinator` · use-case `content` �
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |

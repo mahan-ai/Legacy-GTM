@@ -223,7 +223,7 @@ def test_fixture_basic_rename_section():
     check("instantly_id", spec.instantly_id, "11111111-1111-1111-1111-111111111111")
     check("tab_row", spec.tab_row, 2)
     check("sender_count", spec.sender_count, 57)
-    check("bcc_list", spec.bcc_list, ("crm@naironai.com",))
+    check("bcc_list", spec.bcc_list, ("luka+crm@riverwelldata.com",))
     check("text_only", spec.text_only, True)
     check("daily_limit", spec.daily_limit, 10000)
     check("email_gap", spec.email_gap, 12)
@@ -300,7 +300,7 @@ def test_fixture_unknown_status_and_unmapped_token():
     check("Bounced (9) is not in the closed map -> unknown", spec.status, "unknown")
     check("unmapped token reported", spec.unmapped_tokens, ("weirdToken",))
     check("two-address bcc_list parses as a tuple of two",
-          spec.bcc_list, ("crm@naironai.com", "ops@naironai.com"))
+          spec.bcc_list, ("luka+crm@riverwelldata.com", "ops@naironai.com"))
 
 
 def test_fixture_whitespace_tolerant_rename_and_lastname_email():
@@ -344,7 +344,7 @@ def test_zero_step_blocks_raises():
         "Instantly id: `aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa`  \n"
         "Tab row 2 · target_level `L4` · persona `Owner` · use-case `fx-zero-steps` · live column `TRUE`\n\n"
         "| field | value |\n|---|---|\n| status | Draft (0) |\n| senders | 57 |\n"
-        "| bcc_list | crm@naironai.com |\n| text_only | True |\n| daily_limit | 10000 |\n"
+        "| bcc_list | luka+crm@riverwelldata.com |\n| text_only | True |\n| daily_limit | 10000 |\n"
         "| email_gap | 12 |\n| delays per step | [0] |\n"
         "| schedule window / timezone | 09:00–18:00 / America/Detroit |\n"
         "| required vars (tab) | firstName |\n| variables copy actually uses | firstName |\n"
@@ -360,7 +360,7 @@ def test_zero_variant_step_raises():
         "Instantly id: `bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb`  \n"
         "Tab row 2 · target_level `L4` · persona `Owner` · use-case `fx-zero-variants` · live column `TRUE`\n\n"
         "| field | value |\n|---|---|\n| status | Draft (0) |\n| senders | 57 |\n"
-        "| bcc_list | crm@naironai.com |\n| text_only | True |\n| daily_limit | 10000 |\n"
+        "| bcc_list | luka+crm@riverwelldata.com |\n| text_only | True |\n| daily_limit | 10000 |\n"
         "| email_gap | 12 |\n| delays per step | [0] |\n"
         "| schedule window / timezone | 09:00–18:00 / America/Detroit |\n"
         "| required vars (tab) | firstName |\n| variables copy actually uses | firstName |\n"
@@ -1198,7 +1198,7 @@ def test_per_lead_tokens_are_known_and_match_sales_send():
 
 _MAGNET_SPEC = CampaignSpec(
     name="sales/Leasing/L4/C-suite/11-250/magnet", instantly_id=None, tab_row=None,
-    status="draft", sender_count=138, bcc_list=("crm@naironai.com",), text_only=True,
+    status="draft", sender_count=138, bcc_list=("luka+crm@riverwelldata.com",), text_only=True,
     daily_limit=10000, email_gap=12, delays=(3, 5, 0),
     schedule_start="10:00", schedule_end="18:00", timezone="America/Detroit",
     required_vars=("subject_1", "email_1", "email_2", "email_3"),
@@ -1244,7 +1244,7 @@ def test_real_doc_four_magnet_sections_parse_as_per_lead_copy():
         check(f"{name}: uses_per_lead_copy", cd.uses_per_lead_copy(specs[name]), True)
         check(f"{name}: delays [3, 5, 0]", specs[name].delays, (3, 5, 0))
         check(f"{name}: no unmapped tokens", specs[name].unmapped_tokens, ())
-        check(f"{name}: bcc crm@naironai.com", specs[name].bcc_list, ("crm@naironai.com",))
+        check(f"{name}: bcc luka+crm@riverwelldata.com", specs[name].bcc_list, ("luka+crm@riverwelldata.com",))
         check(f"{name}: plain text", specs[name].text_only, True)
     legacy_sales = [n for n in specs if n.startswith("sales/") and not n.endswith("/magnet")]
     check("the 5 legacy sales rows are still in the doc", len(legacy_sales), 5)

@@ -16,7 +16,7 @@ Tab row 2 · target_level `L4` · persona `Owner` · use-case `fx-basic-rename` 
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -63,7 +63,7 @@ Tab row 28 · target_level `L3` · persona `Head` · use-case `fx-uneven-variant
 |---|---|
 | status | Active (1) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -143,7 +143,7 @@ Tab row 31 · target_level `L4` · persona `Owner` · use-case `fx-paused-status
 |---|---|
 | status | Paused (2) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -202,7 +202,7 @@ Tab row 37 · target_level `L2` · persona `Manager` · use-case `fx-copy-pendin
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -234,7 +234,7 @@ Tab row 4 · target_level `L4` · persona `Owner` · use-case `fx-personalizatio
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -268,7 +268,7 @@ Tab row 18 · target_level `L2` · persona `Manager` · use-case `fx-unknown-sta
 |---|---|
 | status | Bounced (9) |
 | senders | 57 |
-| bcc_list | crm@naironai.com, ops@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com, ops@naironai.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |
@@ -302,7 +302,7 @@ Tab row 15 · target_level `L3` · persona `Head` · use-case `fx-whitespace-tol
 |---|---|
 | status | Draft (0) |
 | senders | 57 |
-| bcc_list | crm@naironai.com |
+| bcc_list | luka+crm@riverwelldata.com |
 | text_only | True |
 | daily_limit | 10000 |
 | email_gap | 12 |

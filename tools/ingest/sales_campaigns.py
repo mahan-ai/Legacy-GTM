@@ -360,7 +360,7 @@ def view_from_campaign(c) -> InspectView:
 def format_inspect_line(view: InspectView, *, baseline_senders: tuple[str, ...] | None = None) -> str:
     """CONTEXT.md §3.14's exact phrasing: `… · status DRAFTED · delays
     [3, 5, 0] · subjects [...] · bodies [...] · senders 138 (diff vs
-    4086413: 0) · bcc crm@naironai.com · plain_text True · tracking off ·
+    4086413: 0) · bcc luka+crm@riverwelldata.com · plain_text True · tracking off ·
     window <days> <hours> <tz> …`."""
     diff = "n/a" if baseline_senders is None else len(set(view.senders) ^ set(baseline_senders))
     subjects = json.dumps(list(view.subjects))
@@ -4017,14 +4017,14 @@ class _FakeProvider:
         self._campaigns = {
             "4086413": Campaign(id="4086413", name="sales/Leasing/L4/C-suite/11-250/slow-listing",
                                status="active", steps=(), senders=tuple(f"s{i}@x.com" for i in range(138)),
-                               bcc=("crm@naironai.com",), text_only=True,
+                               bcc=("luka+crm@riverwelldata.com",), text_only=True,
                                schedule=Schedule(timezone="America/Detroit", start="09:00", end="18:00")),
             "9000001": Campaign(
                 id="9000001", name="sales/Leasing/L4/C-suite/11-250/magnet", status="draft",
                 steps=(Step(delay_after_days=3, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
                       Step(delay_after_days=5, variants=(Variant("", "{{email_2}}"),)),
                       Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))),
-                senders=tuple(f"s{i}@x.com" for i in range(138)), bcc=("crm@naironai.com",),
+                senders=tuple(f"s{i}@x.com" for i in range(138)), bcc=("luka+crm@riverwelldata.com",),
                 text_only=True, schedule=Schedule(timezone="America/Detroit", start="10:00", end="18:00"),
                 # No `lead_count` key here on purpose: the real Smartlead
                 # `GET /campaigns/{id}` response never has one either
@@ -4419,7 +4419,7 @@ def _selftest_checks() -> list[str]:
                 steps=(Step(delay_after_days=3, variants=(Variant("{{subject_1}}", "{{email_1}}"),)),
                       Step(delay_after_days=5, variants=(Variant("", "{{email_2}}"),)),
                       Step(delay_after_days=0, variants=(Variant("", "{{email_3}}"),))),
-                senders=("a@x.com", "b@x.com"), bcc=("crm@naironai.com",), text_only=True,
+                senders=("a@x.com", "b@x.com"), bcc=("luka+crm@riverwelldata.com",), text_only=True,
                 link_tracking=False, open_tracking=False,
                 schedule=Schedule(timezone="America/Detroit", start="10:00", end="18:00"))
     view = view_from_campaign(c)
@@ -4434,7 +4434,7 @@ def _selftest_checks() -> list[str]:
     check("format_inspect_line: senders count and diff vs baseline (b and c differ: 2)",
           "senders 2 (diff vs 4086413: 2)" in line, True)
     check("format_inspect_line: bcc/plain_text/tracking/window all present",
-          all(s in line for s in ("bcc crm@naironai.com", "plain_text True", "tracking off",
+          all(s in line for s in ("bcc luka+crm@riverwelldata.com", "plain_text True", "tracking off",
                                  "window 10:00-18:00 America/Detroit")),
           True)
 

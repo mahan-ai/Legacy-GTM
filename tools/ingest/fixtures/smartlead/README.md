@@ -19,7 +19,7 @@ not the `data` list itself).
 | `campaign.json` | `GET /campaigns/{id}` | VERIFIED (documented sample) |
 | `campaign_sequences.json` | `GET /campaigns/{id}/sequences` — 3 steps, deliberately out of order (seq_number 2, 1, 3), before-semantics delays `[0, 3, 5]` that must read back as our after-semantics `[3, 5, 0]` | VERIFIED (documented sample); delay-inversion arithmetic is ours, checked by the sibling round-trip test |
 | `campaign_sequences_one_step.json` | same endpoint, 1-step sales campaign, delay `[0]` reads back as `[0]` | VERIFIED (documented sample) |
-| `campaign_email_accounts.json` | `GET /campaigns/{id}/email-accounts` — accounts 11+12, both `bcc: crm@naironai.com` — the BCC-check PASS case | VERIFIED (documented sample) |
+| `campaign_email_accounts.json` | `GET /campaigns/{id}/email-accounts` — accounts 11+12, both `bcc: luka+crm@riverwelldata.com` — the BCC-check PASS case | VERIFIED (documented sample) |
 | `campaign_email_accounts_mixed_bcc.json` | same endpoint — accounts 11+13, 13 has `bcc: ""` — the BCC-check FAIL case (invariant is the intersection across assigned accounts, not the union) | VERIFIED (documented sample) |
 | `campaigns_list.json` | `GET /campaigns` — 3 campaigns, ids 4001/4002/4003, real tab-convention names, statuses DRAFTED/ACTIVE/PAUSED | VERIFIED (documented sample) |
 | `email_accounts.json` | `GET /email-accounts/` — the 4 fixed accounts (11 full name, 12 bare first name only, 13 blank name + blank bcc, 14 suspended + list-shaped bcc) the sibling tests assert on by id | VERIFIED (documented sample) |

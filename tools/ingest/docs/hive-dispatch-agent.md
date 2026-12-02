@@ -124,7 +124,7 @@ Rules the plumbing enforces (the agent does not need to):
   removal. Half-finished runs self-heal on the next execute.
 - Omitted segments simply stay queued — "no campaign yet" is a state.
 - **Pre-flight, per target.** Every execute first judges each campaign
-  (exists, Active or Paused, step delays sane, `crm@naironai.com` in
+  (exists, Active or Paused, step delays sane, `REQUIRED_BCC` (`luka+crm@riverwelldata.com`) in
   `bcc_list`, every sender has a first and last name, no empty step-1
   subject, no em dash in copy) and each routed lead (verified email, a single
   first name, one person per company in the batch, in the ICP, an

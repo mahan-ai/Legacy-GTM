@@ -2723,7 +2723,7 @@ def _copy_doc_section(name: str, *, tab_row: int, vars_: str, steps: list[list[t
         "|---|---|",
         "| status | Draft (0) |",
         "| senders | 5 |",
-        "| bcc_list | crm@naironai.com |",
+        "| bcc_list | luka+crm@riverwelldata.com |",
         "| text_only | true |",
         "| daily_limit | 100 |",
         "| email_gap | 12 |",
@@ -3256,7 +3256,7 @@ def selftest() -> bool:
         "Tab row 14\n\n"
         "| field | value |\n|---|---|\n"
         "| status | Draft (0) |\n| senders | 5 |\n"
-        "| bcc_list | crm@naironai.com |\n| text_only | true |\n"
+        "| bcc_list | luka+crm@riverwelldata.com |\n| text_only | true |\n"
         "| daily_limit | 100 |\n| email_gap | 12 |\n"
         "| delays per step | [0, 3] |\n"  # 2 delays, 1 **Step** block -> CopyDocError
         "| schedule window / timezone | 09:00–18:00 / America/Detroit |\n"

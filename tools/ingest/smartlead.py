@@ -366,7 +366,7 @@ def assemble_campaign(camp: dict, sequences: list[dict], assigned: list[dict]) -
 
     # BCC is the INTERSECTION of every assigned sender's bcc list, NOT the
     # union (design §1.3 row 14): a campaign "has BCC" iff EVERY assigned
-    # sender carries crm@naironai.com. Empty `assigned` -> () — never
+    # sender carries luka+crm@riverwelldata.com. Empty `assigned` -> () — never
     # "everything" — so a pool-less campaign correctly fails the check.
     # Values are carried VERBATIM (never lowercased/stripped) because
     # `preflight`'s BCC check is an exact membership test.
