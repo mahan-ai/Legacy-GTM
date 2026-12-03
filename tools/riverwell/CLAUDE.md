@@ -57,6 +57,14 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 | Buyer campaign | `riverwell/buyers` 4439088, on the shared pool since 2026-11-16. Every email per contact: `{{subject_1}}`, `{{email_1}}`, `{{email_2}}`, `{{email_3}}`, days 0/3/8, Dubai 09:00-18:00 Mon-Fri. `outreach.py send` still adds a `seller` row to `riverwell/sellers`, which now has 2 steps: its `email 3` is never sent |
 | LinkedIn engine | `li-riverwell-luka` (luka-main), `li-riverwell-mahan` (mahan-main), note on every invite, recipient-local 09:00-17:00 Mon-Fri |
 
+## The Grok bots and their SOPs
+
+15 bots run in Luka's Grok account. What each is for: `docs/bots/`. What each does step by step, with the
+exact instruction saved in Grok: `docs/sops/`. Both were read from Grok on 2026-12-03. The readable copies are
+the Bots and SOPs databases in the Riverwell Data Wiki (Notion). Review and recommended changes:
+`docs/sop-review-2026-12-03.md`. The bots' own copy of this repo (`/home/box/src/gtm-hub` on their shared
+computer) still used the pre-rename names (`tools.northwell`, `northwell/buyers`, `li-northwell-luka`) on that date.
+
 ## Hard rules
 
 - **No Attio** (Luka 2026-11-10). Engine orders carry `attioRecordId: ""`; the engine's
