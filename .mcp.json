@@ -1,0 +1,90 @@
+{
+  "mcpServers": {
+    "anymailfinder-nairon": {
+      "type": "http",
+      "url": "https://api.anymailfinder.com/mcp"
+    },
+    "apify-nairon": {
+      "type": "http",
+      "url": "https://mcp.apify.com/"
+    },
+    "attio-nairon": {
+      "type": "http",
+      "url": "https://mcp.attio.com/mcp"
+    },
+    "cal-nairon": {
+      "type": "http",
+      "url": "https://mcp.cal.com/mcp"
+    },
+    "enrow-nairon": {
+      "type": "http",
+      "url": "https://mcp.enrow.io/mcp"
+    },
+    "findymail-nairon": {
+      "type": "http",
+      "url": "https://mcp.findymail.com/mcp"
+    },
+    "getprospect-nairon": {
+      "type": "http",
+      "url": "https://api.getprospect.com/mcp"
+    },
+    "gmail-luka-riverwell": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "workspace-mcp==2.3.0",
+        "workspace-mcp",
+        "--single-user",
+        "--permissions",
+        "gmail:drafts"
+      ],
+      "env": {
+        "GOOGLE_CLIENT_SECRET_PATH": "${HOME}/.config/riverwell/gmail/client_secret.json",
+        "WORKSPACE_MCP_CREDENTIALS_DIR": "${HOME}/.config/riverwell/gmail/credentials",
+        "USER_GOOGLE_EMAIL": "luka@riverwelldata.com",
+        "WORKSPACE_MCP_PORT": "8768"
+      }
+    },
+    "hunter-nairon": {
+      "type": "http",
+      "url": "https://mcp.hunter.io/mcp"
+    },
+    "icypeas-nairon": {
+      "type": "http",
+      "url": "https://mcp.icypeas.com/mcp"
+    },
+    "inboxkit-nairon": {
+      "type": "http",
+      "url": "https://mcp.inboxkit.com/mcp"
+    },
+    "meta-ads-nairon": {
+      "type": "http",
+      "url": "https://mcp.facebook.com/ads"
+    },
+    "prospeo-nairon": {
+      "type": "http",
+      "url": "https://mcp.prospeo.io"
+    },
+    "quo-nairon": {
+      "type": "http",
+      "url": "https://mcp.quo.com/mcp"
+    },
+    "resend-nairon": {
+      "type": "http",
+      "url": "https://mcp.resend.com/mcp"
+    },
+    "smartlead-nairon": {
+      "type": "http",
+      "url": "https://mcp.smartlead.ai/mcp"
+    },
+    "stripe-nairon": {
+      "type": "http",
+      "url": "https://mcp.stripe.com/"
+    },
+    "treg-nairon": {
+      "type": "http",
+      "url": "https://treg.to/mcp/"
+    }
+  }
+}
