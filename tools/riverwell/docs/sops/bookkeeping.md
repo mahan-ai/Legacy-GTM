@@ -1,5 +1,5 @@
 ---
-name: Nairon bookkeeping (not Riverwell)
+name: Bookkeeping
 area: Company
 run_by: [Grok bot, Human]
 bots: [head-of-finance]
@@ -9,13 +9,13 @@ state_in_grok: Live
 status: Draft
 read_from_grok: 2026-12-03
 ---
-# Nairon bookkeeping (not Riverwell)
+# Bookkeeping
 
-Nairon's books stay current every day. Riverwell has no books of its own yet, so this is listed only so the roster is complete.
+Our books stay current every day, so cash, payables and spend can be read at any time.
 
 ## When it runs
 - Weekdays. Saved as 9:16; the runs land at about 13:20 Dubai time.
-- Run by Head of Finance.
+- Run by Head of Finance, in Zoho Books, for our two companies (both still registered under the Nairon name).
 - Two older routines from the QuickBooks setup are paused: a token keepalive and a Mercury sweep.
 
 ## Steps
@@ -31,7 +31,11 @@ Nairon's books stay current every day. Riverwell has no books of its own yet, so
 - Move money or change a plan.
 
 ## Result
-- The booking rules themselves stay in Grok. They are Nairon's finance detail and are not copied here.
+- The books match the bank, and Luka sees only the lines that need a decision.
 
 ## Run by
 - [Head of Finance](../bots/head-of-finance.md)
+
+## Where the exact text is
+
+In Grok only: the routine named "Zoho daily bank-feed booking". Its booking rules hold salary and bank detail, so they are not copied into this repo.

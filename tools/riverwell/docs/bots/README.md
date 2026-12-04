@@ -20,7 +20,7 @@ Why it is here: Grok has no settings page for a bot's rules. They sit in each bo
 | [X bot](x-bot.md) | Reply radar on X: flags posts worth a reply from about 32 watched accounts and drafts two reply angles. | Marketing | [x-reply-radar](../sops/x-reply-radar.md) |
 | [Head of Legal](head-of-legal.md) | Legal desk: research and coordination across Riverwell and Nairon, briefs Luka, flags when a licensed lawyer is needed. | Company | [seller-replies](../sops/seller-replies.md) |
 | [UAE Counsel](uae-counsel.md) | UAE law and tax research desk under Head of Legal. Research and briefing only. | Company |  |
-| [Head of Finance](head-of-finance.md) | Bookkeeping for Nairon's two companies in Zoho Books. Riverwell is outside its scope. | Company | [nairon-bookkeeping](../sops/nairon-bookkeeping.md) |
+| [Head of Finance](head-of-finance.md) | Keeps our books in Zoho Books: daily bank lines, invoices, forecasts and spend. | Company | [bookkeeping](../sops/bookkeeping.md) |
 
 ## How the bots fit together
 
