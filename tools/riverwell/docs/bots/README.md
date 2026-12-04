@@ -1,8 +1,8 @@
 # Riverwell's Grok bots
 
-14 bots are documented here, as read from Luka's Grok account (team "Riverwell Data") on 2026-12-03.
+13 bots are documented here, as read from Luka's Grok account (team "Riverwell Data") on 2026-12-03.
 
-Head of Seller Relations is not one of them: it is merged into Head of Sellers and is to be deleted (Luka, 2026-12-04). Its bot still existed in Grok on 2026-12-04.
+Two bots were dropped on Luka's word on 2026-12-04: Head of Seller Relations (merged into Head of Sellers) and UAE Counsel (Head of Legal is the only legal bot). Both still existed in Grok on 2026-12-04.
 
 Why it is here: Grok has no settings page for a bot's rules. They sit in each bot's memory, in routines and in skills. This folder is the copy a person or Claude Code can read, review and diff.
 
@@ -20,14 +20,13 @@ Why it is here: Grok has no settings page for a bot's rules. They sit in each bo
 | [UAE L10 Stakeholders Networker](uae-l10-stakeholders-networker.md) | Buyer networker for UAE L10 stakeholders: regulators, data lawyers, advisors and ecosystem bodies. | Buyers | [buyer-networking](../sops/buyer-networking.md) |
 | [X bot](x-bot.md) | Reply radar on X: flags posts worth a reply from about 32 watched accounts and drafts two reply angles. | Marketing | [x-reply-radar](../sops/x-reply-radar.md) |
 | [Head of Legal](head-of-legal.md) | Legal desk: research and coordination across Riverwell and Nairon, briefs Luka, flags when a licensed lawyer is needed. | Company | [seller-replies](../sops/seller-replies.md) |
-| [UAE Counsel](uae-counsel.md) | UAE law and tax research desk under Head of Legal. Research and briefing only. | Company |  |
 | [Head of Finance](head-of-finance.md) | Keeps our books in Zoho Books: daily bank lines, invoices, forecasts and spend. | Company | [bookkeeping](../sops/bookkeeping.md) |
 
 ## How the bots fit together
 
 1. Chief of Staff watches the inbox and routes each reply.
 2. Head of Sellers handles the seller side. Head of Buyer Relations handles the buyer side and manages the seven networkers.
-3. Head of Legal and UAE Counsel answer legal questions from the others.
+3. Head of Legal answers legal questions from the others.
 4. X bot and Head of Finance work alone.
 5. Every bot drafts. Luka approves and sends.
 

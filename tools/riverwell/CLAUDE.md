@@ -59,7 +59,7 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 
 ## The Grok bots and their SOPs
 
-14 bots are documented from Luka's Grok account (Head of Seller Relations is merged into Head of Sellers and is to be deleted; Luka, 2026-12-04). What each is for: `docs/bots/`. What each does step by step, with the
+13 bots are documented from Luka's Grok account (dropped on Luka's word, 2026-12-04: Head of Seller Relations, merged into Head of Sellers, and UAE Counsel, since Head of Legal is the only legal bot). What each is for: `docs/bots/`. What each does step by step, with the
 exact instruction saved in Grok: `docs/sops/`. Both were read from Grok on 2026-12-03. The readable copies are
 the Bots and SOPs databases in the Riverwell Data Wiki (Notion). Review and recommended changes:
 `docs/sop-review-2026-12-03.md`. The bots' own copy of this repo (`/home/box/src/gtm-hub` on their shared
