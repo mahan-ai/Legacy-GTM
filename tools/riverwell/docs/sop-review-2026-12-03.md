@@ -6,6 +6,8 @@ Nothing in Grok was changed. Everything below is a recommendation.
 
 **Decided by Luka on 4 Dec 2026:** the nightly buyer inbox sweep is a step of Buyer replies, not its own SOP. Seller outreach at volume is not an SOP, because it runs in Claude Code; its instructions are `sellers.md`. The other ten SOPs are approved as written. The changes below still wait for a go, and the tables are left as written on 3 Dec.
 
+**Also decided by Luka on 4 Dec 2026:** Head of Seller Relations is merged into Head of Sellers and deleted, not hidden as this review suggested. It is removed from `bots/` and from Notion. The bot itself still existed in Grok on 4 Dec; deleting it there erases its memory, so check its handoff file first.
+
 ## The five changes that matter most
 
 ### 1. Put the rules in one place the bots must load, and enforce the hard ones

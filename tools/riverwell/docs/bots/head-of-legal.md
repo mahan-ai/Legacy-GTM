@@ -27,7 +27,7 @@ Runs the legal desk. It researches, coordinates UAE Counsel and US Counsel, and 
 - Anything treated as a filing or a binding position.
 
 ## Hands off
-- Gets work from: Luka, Chief of Staff, Head of Sellers, Head of Seller Relations.
+- Gets work from: Luka, Chief of Staff, Head of Sellers.
 - Passes work to: UAE Counsel and US Counsel; results go back to whoever asked.
 
 ## Voice

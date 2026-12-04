@@ -1,6 +1,8 @@
 # Riverwell's Grok bots
 
-15 bots run in Luka's Grok account (team "Riverwell Data"). This folder is what each one is for, as read from Grok on 2026-12-03.
+14 bots are documented here, as read from Luka's Grok account (team "Riverwell Data") on 2026-12-03.
+
+Head of Seller Relations is not one of them: it is merged into Head of Sellers and is to be deleted (Luka, 2026-12-04). Its bot still existed in Grok on 2026-12-04.
 
 Why it is here: Grok has no settings page for a bot's rules. They sit in each bot's memory, in routines and in skills. This folder is the copy a person or Claude Code can read, review and diff.
 
@@ -8,7 +10,6 @@ Why it is here: Grok has no settings page for a bot's rules. They sit in each bo
 |---|---|---|---|
 | [Chief of Staff](chief-of-staff.md) | Front door for the Riverwell inbox and calls: sorts every email, preps calls, logs call notes in Attio. | Company | [inbox-triage](../sops/inbox-triage.md), [granola-notes-to-attio](../sops/granola-notes-to-attio.md) |
 | [Head of Sellers](head-of-sellers.md) | Runs the seller side: outreach numbers, seller replies, live deals, call briefs, NDA and LOI with Legal. | Sellers | [seller-outreach-daily-report](../sops/seller-outreach-daily-report.md), [seller-replies](../sops/seller-replies.md) |
-| [Head of Seller Relations](head-of-seller-relations.md) | Moves interested sellers from first interest to signed deal. Being merged into Head of Sellers (2 Dec 2026). | Sellers | [seller-replies](../sops/seller-replies.md) |
 | [Head of Buyer Relations](head-of-buyer-relations.md) | Runs the buyer side: scouts buyers and UAE stakeholders, drafts outreach and replies, books and briefs calls. Manages the seven networker bots. | Buyers | [daily-buyer-contacts](../sops/daily-buyer-contacts.md), [buyer-replies](../sops/buyer-replies.md), [buyer-networking](../sops/buyer-networking.md) |
 | [L3 Peers Networker](l3-peers-networker.md) | Buyer networker for L3 peers: other US data brokers and connectors. | Buyers | [buyer-networking](../sops/buyer-networking.md) |
 | [L4 Principal Merchants Networker](l4-principal-merchants-networker.md) | Buyer networker for L4 principal merchants: US firms that buy company data and resell it to AI labs. | Buyers | [buyer-networking](../sops/buyer-networking.md) |

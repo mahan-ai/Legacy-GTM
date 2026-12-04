@@ -2,7 +2,7 @@
 name: Seller replies
 area: Sellers
 run_by: [Grok bot, Human]
-bots: [head-of-sellers, head-of-seller-relations, head-of-legal]
+bots: [head-of-sellers, head-of-legal]
 needs_a_human_go: yes
 saved_in_grok_as: "Riverwell seller replies triage"
 state_in_grok: Paused (2 Dec 2026)
@@ -38,12 +38,13 @@ A seller who replies gets a fast, true answer in Luka's voice, and an interested
 
 ## Run by
 - [Head of Sellers](../bots/head-of-sellers.md)
-- [Head of Seller Relations](../bots/head-of-seller-relations.md)
 - [Head of Legal](../bots/head-of-legal.md)
 
 ## The instruction as saved in Grok (2026-12-03)
 
 Copied word for word, except that seller names are removed (this repo keeps them out of git).
+
+Step 4 below still hands interested sellers to Head of Seller Relations. That bot is merged into Head of Sellers and is to be deleted (Luka, 2026-12-04). The routine is paused; change step 4 in Grok before it is turned back on.
 
 ````text
 New mail just arrived in luka@riverwelldata.com, Luka Eric's Riverwell Data inbox. Riverwell Data was formerly Northwell, and internal tool and sheet names still say northwell. I own replies from sellers to Riverwell's cold seller campaign, Smartlead riverwell/sellers, campaign 4439097. Sellers are CEOs and owners of 100+ staff companies in the US and UAE.

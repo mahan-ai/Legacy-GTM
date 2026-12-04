@@ -2,7 +2,7 @@
 name: Writing as Luka
 area: Company
 run_by: [Grok bot]
-bots: [chief-of-staff, head-of-sellers, head-of-seller-relations, head-of-buyer-relations]
+bots: [chief-of-staff, head-of-sellers, head-of-buyer-relations]
 needs_a_human_go: yes
 saved_in_grok_as: "File: luka-email-voice.md (on the bots' shared computer)"
 state_in_grok: Live (a shared file, not a routine)
@@ -39,7 +39,6 @@ Drafts sound like Luka wrote them, so he can press Send without rewriting.
 ## Run by
 - [Chief of Staff](../bots/chief-of-staff.md)
 - [Head of Sellers](../bots/head-of-sellers.md)
-- [Head of Seller Relations](../bots/head-of-seller-relations.md)
 - [Head of Buyer Relations](../bots/head-of-buyer-relations.md)
 
 ## Where the full guide is

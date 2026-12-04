@@ -7,7 +7,7 @@ What the bots do, step by step, as read from Grok on 2026-12-03, grouped by depa
 | SOP | Why | Run by | State in Grok | Needs a human go |
 |---|---|---|---|---|
 | [Seller outreach daily report](seller-outreach-daily-report.md) | Luka, Mahan and Obaid see yesterday's seller outreach numbers without opening Smartlead. | Head of Sellers | Live | no |
-| [Seller replies](seller-replies.md) | A seller who replies gets a fast, true answer in Luka's voice, and an interested one gets a call. | Head of Sellers, Head of Seller Relations and others | Paused (2 Dec 2026) | yes |
+| [Seller replies](seller-replies.md) | A seller who replies gets a fast, true answer in Luka's voice, and an interested one gets a call. | Head of Sellers, Head of Legal | Paused (2 Dec 2026) | yes |
 
 ### Buyers
 
