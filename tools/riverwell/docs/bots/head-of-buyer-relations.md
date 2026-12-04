@@ -6,7 +6,7 @@ status: Live
 runs_on: Grok
 works_for: Luka
 routines: [Daily 15 buyer contacts for Luka, Nightly Riverwell buyer inbox sweep, Riverwell buyer reply handler (paused)]
-sops: [daily-buyer-contacts, nightly-buyer-inbox-sweep, buyer-replies, buyer-networking]
+sops: [daily-buyer-contacts, buyer-replies, buyer-networking]
 read_from_grok: 2026-12-03
 ---
 # Head of Buyer Relations
@@ -50,6 +50,5 @@ i-have-adhd, northwell-networker, google-sheets-as-crm, routines, meetings, sche
 
 ## SOPs
 - [Daily buyer contacts](../sops/daily-buyer-contacts.md)
-- [Nightly buyer inbox sweep](../sops/nightly-buyer-inbox-sweep.md)
 - [Buyer replies](../sops/buyer-replies.md)
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)

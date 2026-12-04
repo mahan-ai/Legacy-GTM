@@ -6,7 +6,8 @@ bots: [chief-of-staff]
 needs_a_human_go: no
 saved_in_grok_as: "Granola Riverwell notes to Attio"
 state_in_grok: Live
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # Call notes to Attio

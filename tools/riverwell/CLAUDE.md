@@ -65,6 +65,9 @@ the Bots and SOPs databases in the Riverwell Data Wiki (Notion). Review and reco
 `docs/sop-review-2026-12-03.md`. The bots' own copy of this repo (`/home/box/src/gtm-hub` on their shared
 computer) still used the pre-rename names (`tools.northwell`, `northwell/buyers`, `li-northwell-luka`) on that date.
 
+An SOP is something a Grok bot runs. Work that runs in Claude Code, such as sellers at volume, is not an SOP:
+its instructions are this file and `docs/sellers.md` (Luka, 2026-12-04).
+
 ## Hard rules
 
 - **No Attio** (Luka 2026-11-10). Engine orders carry `attioRecordId: ""`; the engine's

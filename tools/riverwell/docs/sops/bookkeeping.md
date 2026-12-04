@@ -6,7 +6,8 @@ bots: [head-of-finance]
 needs_a_human_go: yes
 saved_in_grok_as: "Zoho daily bank-feed booking (plus two paused QuickBooks routines)"
 state_in_grok: Live
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # Bookkeeping

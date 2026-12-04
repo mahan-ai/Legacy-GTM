@@ -6,7 +6,8 @@ bots: [head-of-buyer-relations, l3-peers-networker, l4-principal-merchants-netwo
 needs_a_human_go: yes
 saved_in_grok_as: "Skill: northwell-networker"
 state_in_grok: Live (a skill, not a routine)
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # Buyer networking, one contact at a time

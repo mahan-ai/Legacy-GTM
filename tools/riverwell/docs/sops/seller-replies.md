@@ -6,7 +6,8 @@ bots: [head-of-sellers, head-of-seller-relations, head-of-legal]
 needs_a_human_go: yes
 saved_in_grok_as: "Riverwell seller replies triage"
 state_in_grok: Paused (2 Dec 2026)
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # Seller replies

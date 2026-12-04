@@ -6,7 +6,8 @@ bots: [x-bot]
 needs_a_human_go: yes
 saved_in_grok_as: "X reply radar"
 state_in_grok: Live
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # X reply radar

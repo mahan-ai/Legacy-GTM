@@ -4,6 +4,8 @@ What was checked: all 15 bots in Luka's Grok account, the 11 saved routines, the
 
 Nothing in Grok was changed. Everything below is a recommendation.
 
+**Decided by Luka on 4 Dec 2026:** the nightly buyer inbox sweep is a step of Buyer replies, not its own SOP. Seller outreach at volume is not an SOP, because it runs in Claude Code; its instructions are `sellers.md`. The other ten SOPs are approved as written. The changes below still wait for a go, and the tables are left as written on 3 Dec.
+
 ## The five changes that matter most
 
 ### 1. Put the rules in one place the bots must load, and enforce the hard ones

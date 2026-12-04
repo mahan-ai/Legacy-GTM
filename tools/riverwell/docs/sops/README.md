@@ -8,15 +8,13 @@ What the bots do, step by step, as read from Grok on 2026-12-03, grouped by depa
 |---|---|---|---|---|
 | [Seller outreach daily report](seller-outreach-daily-report.md) | Luka, Mahan and Obaid see yesterday's seller outreach numbers without opening Smartlead. | Head of Sellers | Live | no |
 | [Seller replies](seller-replies.md) | A seller who replies gets a fast, true answer in Luka's voice, and an interested one gets a call. | Head of Sellers, Head of Seller Relations and others | Paused (2 Dec 2026) | yes |
-| [Seller outreach at volume](../sellers.md) | About 300 new sellers a day get a checked first email, and Mahan has the say over the copy. | Claude Code, Mahan | Not in Grok | yes |
 
 ### Buyers
 
 | SOP | Why | Run by | State in Grok | Needs a human go |
 |---|---|---|---|---|
 | [Daily buyer contacts](daily-buyer-contacts.md) | Luka gets a steady batch of new buyer contacts to approve, each with its draft already written. | Head of Buyer Relations | Live (first run due 4 Dec 2026) | yes |
-| [Nightly buyer inbox sweep](nightly-buyer-inbox-sweep.md) | So we never contact someone at a company we are already talking to. | Head of Buyer Relations | Live | no |
-| [Buyer replies](buyer-replies.md) | A buyer who replies gets one good answer, and nobody else at that company gets cold outreach meanwhile. | Head of Buyer Relations | Paused (2 Dec 2026) | yes |
+| [Buyer replies](buyer-replies.md) | A buyer who replies gets one good answer, and nobody else at that company gets cold outreach meanwhile. | Head of Buyer Relations | Reply handler paused (2 Dec 2026); nightly check live | yes |
 | [Buyer networking, one contact at a time](buyer-networking.md) | Every buyer contact gets real research and a personal first message, and nothing goes out without Luka's yes. | Head of Buyer Relations, L3 Peers Networker and others | Live (a skill, not a routine) | yes |
 
 ### Marketing
@@ -37,7 +35,8 @@ What the bots do, step by step, as read from Grok on 2026-12-03, grouped by depa
 ## Rules for this folder
 
 1. One file per SOP. The top part is for people; the saved instruction at the bottom is what the bot actually runs.
-2. Every SOP here is `status: Draft` until Luka or Mahan has read it.
-3. When a routine changes in Grok, paste the new instruction here in the same sitting and update `read_from_grok`.
-4. Seller names stay out of this repo.
-5. The review of these SOPs against best practice, with the changes recommended: `../sop-review-2026-12-03.md`.
+2. An SOP is something a Grok bot runs. Work that runs in Claude Code is not an SOP: its instructions live in this repo. Sellers at volume is `../sellers.md` and `../../CLAUDE.md`.
+3. Luka approved these ten on 2026-12-04. A new or changed SOP is `status: Draft` until Luka or Mahan has read it.
+4. When a routine changes in Grok, paste the new instruction here in the same sitting and update `read_from_grok`.
+5. Seller names stay out of this repo.
+6. The review of these SOPs against best practice, with the changes recommended: `../sop-review-2026-12-03.md`.

@@ -6,7 +6,8 @@ bots: [head-of-buyer-relations]
 needs_a_human_go: yes
 saved_in_grok_as: "Daily 15 buyer contacts for Luka"
 state_in_grok: Live (first run due 4 Dec 2026)
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # Daily buyer contacts

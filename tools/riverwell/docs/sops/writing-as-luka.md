@@ -6,7 +6,8 @@ bots: [chief-of-staff, head-of-sellers, head-of-seller-relations, head-of-buyer-
 needs_a_human_go: yes
 saved_in_grok_as: "File: luka-email-voice.md (on the bots' shared computer)"
 state_in_grok: Live (a shared file, not a routine)
-status: Draft
+status: Approved
+approved: 2026-12-04
 read_from_grok: 2026-12-03
 ---
 # Writing as Luka
