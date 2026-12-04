@@ -39,6 +39,22 @@ python3 -m tools.riverwell.redirects [check] [--apply]                         #
 python3 -m tools.riverwell.test_sellers && python3 -m tools.riverwell.test_sellers_setup
 ```
 
+Sellers from a lead CSV (2026-11-24, `sellers_csv.py`; the lead builds in ~/Projects/riverwell-gtm/leads):
+
+```bash
+python3 -m tools.riverwell.sellers_csv build CSV --label A24 [--apply]        # dry: no sheet write
+python3 -m tools.riverwell.sellers_csv rebuild IDS.txt [--apply]   # unsent Contacts rows -> today's templates, in place
+python3 -m tools.riverwell.sellers check BUILD.json --verdicts DIR [--apply]  # same check as above
+python3 -m tools.riverwell.sellers_csv sample CHECK.json --n 10
+python3 -m tools.riverwell.sellers_csv send CHECK.json --go-by NAME [--limit N] [--hold FILE] [--apply]   # riverwell/sellers
+python3 -m tools.riverwell.test_sellers_csv
+```
+
+It rotates the Templates tab's three subjects (`A: ...` / `B: ...` / `C: ...`) per project, stores
+`subject_variant` on the lead and the Contacts row, signs with the short text signature the 855
+loaded 17-21 Nov carry, and skips any address already in the Contacts tab or any Smartlead campaign.
+The loader lived only in an uncommitted worktree from 24 Nov until it was committed on 2026-12-04.
+
 ROWS.csv = the Contacts tab of the Buy-side or Sell-side validation sheet, exported by
 Grok. Results: `runs/<date-time>-send-<dry|apply>.{csv,json}`; Grok copies the CSV's
 email result, campaign and linkedin order key back to the sheet (`stop` needs the key).
@@ -140,6 +156,10 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 
 ## Gotchas
 
+- **A CSV `send --apply` that dies mid-run** (2026-12-04, F04P: a Smartlead read timeout in `add_lead`)
+  leaves the leads it already added in the campaign, but their Contacts rows are never written back, because
+  the write-back runs after the loop. Rerunning is safe: those leads come back as `skipped:in_smartlead`.
+  Then mark their rows `added` by hand (match the campaign's leads against the batch's passed rows).
 - **The #alerts reply card reads the Riverwell sheets** (2026-11-16, prod bb5b6794): `events.riverwell_contact`
   looks the lead up by email in the Contacts tab (Buy-side for `riverwell/buyers`, Sell-side for seller campaigns)
   and shows Title (`role`), the sheet's company name and Level (the company's `group`, `type`, `priority`; sellers:

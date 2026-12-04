@@ -53,6 +53,7 @@ CHECK = frozenset({
 SEND = frozenset({
     "not_passed",         # the row's check result is not pass
     "over_limit",         # past this run's cap (10 in dev mode, or --limit)
+    "held_by_owner",      # Mahan held the row after the check (sellers_csv send --hold FILE)
     "in_smartlead",       # the recipient is already in a Smartlead campaign
     "add_refused",        # Smartlead did not accept the lead
     "flagged_since_build",  # Mahan filled "Check before sending" after the batch was built
