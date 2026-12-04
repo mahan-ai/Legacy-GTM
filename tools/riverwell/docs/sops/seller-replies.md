@@ -40,11 +40,11 @@ A seller who replies gets a fast, true answer in Luka's voice, and an interested
 - [Head of Sellers](../bots/head-of-sellers.md)
 - [Head of Legal](../bots/head-of-legal.md)
 
-## The instruction as saved in Grok (2026-12-03)
+## The instruction as saved in Grok (2026-12-04)
 
 Copied word for word, except that seller names are removed (this repo keeps them out of git).
 
-Step 4 below still hands interested sellers to Head of Seller Relations. That bot is merged into Head of Sellers and is to be deleted (Luka, 2026-12-04). The routine is paused; change step 4 in Grok before it is turned back on.
+Step 4 and the last line were changed in Grok on 2026-12-04, when Head of Seller Relations was deleted: Head of Sellers now keeps interested sellers itself. The rest is as read on 2026-12-03. The routine is still paused.
 
 ````text
 New mail just arrived in luka@riverwelldata.com, Luka Eric's Riverwell Data inbox. Riverwell Data was formerly Northwell, and internal tool and sheet names still say northwell. I own replies from sellers to Riverwell's cold seller campaign, Smartlead riverwell/sellers, campaign 4439097. Sellers are CEOs and owners of 100+ staff companies in the US and UAE.
@@ -52,8 +52,8 @@ New mail just arrived in luka@riverwelldata.com, Luka Eric's Riverwell Data inbo
 1. Read the new message with the riverwell Gmail connector (the luka@riverwelldata.com account). Decide whether it is a human seller replying to our seller outreach. You can check the thread, and you can check the Contacts tab of the Sell-side sheet 1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4 with read-only access. If it is a buyer or stakeholder reply, which Head of Buyer Relations owns, or non-human mail such as notifications, bounces, newsletters or system mail, do nothing and end silently.
 2. Classify the seller reply as interested, question, not now, no, or OOO.
 3. For anything except OOO, draft Luka's answer on a DraftExternalMessage card as a reply in the same thread from luka@riverwelldata.com. Never send it yourself. Write it in Luka's voice, short and plain, signed Luka, with no em dashes and no { or } characters. Say Riverwell Data, never Northwell. Never mention Nairon, OpenHour or property management. Make only true claims: we have closed no deals, made no introductions and have no named clients. Never promise a price, a buyer or a deal. Never ask for, accept or hold a seller's data or samples. For interested sellers who want to talk, offer the booking link https://cal.com/team/nairon-ai/northwell-intro. A 'no' or 'not now' gets a short, gracious reply.
-4. If the seller is interested, also hand them to Head of Seller Relations (agent id 523f1670-7961-4232-92a1-873dbe394a2b) the same day with SendToAgent. Include the seller's name, company, email, thread subject, the reply in full and any sheet context. Note that sequencing should stop for that contact. Never contact [seller name removed] or [seller company removed]. Make no Attio writes, never edit Smartlead campaigns, and never run start or campaigns.
+4. If the seller is interested, keep them yourself and hand them off to no one. Note the seller's name, company, email, thread subject, the reply in full and any sheet context, and note that sequencing should stop for that contact. Never contact [seller name removed] or [seller company removed]. Make no Attio writes, never edit Smartlead campaigns, and never run start or campaigns.
 5. Tell Luka in this Grok Bot chat in at most 6 short lines (under 80 words): who replied, the class, and that a draft card is ready. An OOO only needs a one-line mention.
 
-Results go to Luka in this Grok Bot chat, plus the handoff to Head of Seller Relations for interested sellers. When the mail is not a human seller reply, send nothing.
+Results go to Luka in this Grok Bot chat. When the mail is not a human seller reply, send nothing.
 ````

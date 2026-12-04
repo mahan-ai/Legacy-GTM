@@ -2,7 +2,7 @@
 
 13 bots are documented here, as read from Luka's Grok account (team "Riverwell Data") on 2026-12-03.
 
-Two bots were dropped on Luka's word on 2026-12-04: Head of Seller Relations (merged into Head of Sellers) and UAE Counsel (Head of Legal is the only legal bot). Both still existed in Grok on 2026-12-04.
+Two bots were dropped on Luka's word on 2026-12-04: Head of Seller Relations (merged into Head of Sellers) and UAE Counsel (Head of Legal is the only legal bot). Both were deleted in Grok on 2026-12-04. Their hand-over notes are on the bots' shared computer, in `/home/box/agent-data/riverwell-briefs/`: `seller-relations-handoff.md`, `uae-counsel-handoff.md` and `uae-legal-map-2026-11-09.md`.
 
 Why it is here: Grok has no settings page for a bot's rules. They sit in each bot's memory, in routines and in skills. This folder is the copy a person or Claude Code can read, review and diff.
 

@@ -6,7 +6,7 @@ Nothing in Grok was changed. Everything below is a recommendation.
 
 **Decided by Luka on 4 Dec 2026:** the nightly buyer inbox sweep is a step of Buyer replies, not its own SOP. Seller outreach at volume is not an SOP, because it runs in Claude Code; its instructions are `sellers.md`. The other ten SOPs are approved as written. The changes below still wait for a go, and the tables are left as written on 3 Dec.
 
-**Also decided by Luka on 4 Dec 2026:** Head of Seller Relations is merged into Head of Sellers and deleted, not hidden as this review suggested. It is removed from `bots/` and from Notion. The bot itself still existed in Grok on 4 Dec; deleting it there erases its memory, so check its handoff file first. UAE Counsel is dropped too: Head of Legal is the only legal bot. Its memory holds the UAE company and tax facts, so move those to Head of Legal before the bot is deleted in Grok.
+**Also decided by Luka on 4 Dec 2026:** Head of Seller Relations is merged into Head of Sellers and deleted, not hidden as this review suggested. UAE Counsel is deleted too: Head of Legal is the only legal bot. Both were deleted in Grok on 4 Dec, after each wrote a hand-over file (see `bots/README.md`) and the bot taking over confirmed it had read it.
 
 ## The five changes that matter most
 
