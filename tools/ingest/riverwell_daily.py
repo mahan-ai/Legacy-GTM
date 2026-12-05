@@ -7,7 +7,7 @@ sending window closes (08:00 to 18:00 America/Chicago). In prod EventBridge
 summer, 04:30 Dubai.
 
 Sections: SELLERS (riverwell/sellers), BUYERS (riverwell/buyers email, plus
-LinkedIn, which is buyers only for now), NEEDS ATTENTION (every ⚠️ and ❌
+LinkedIn, which is buyers only for now), NEEDS ATTENTION (every 🟡 and 🔴
 again, with its owner). Calls, pipeline and the Saturday items belong to the
 weekly report, never here.
 
@@ -54,12 +54,12 @@ DEFAULTS: dict[str, tuple[str, str]] = {
     "seller_campaign_id": ("4439097", "Smartlead riverwell/sellers"),
     "buyer_campaign_id": ("4439088", "Smartlead riverwell/buyers"),
     "seller_capacity": ("auto", "Sends a day. auto = the daily limits of the campaign's connected mailboxes"),
-    "sending_ok_pct": ("98", "Sellers sent at least this % of capacity = ✅"),
-    "sending_warn_pct": ("90", "Below this % = ❌ (between the two = ⚠️)"),
+    "sending_ok_pct": ("98", "Sellers sent at least this % of capacity = 🟢"),
+    "sending_warn_pct": ("90", "Below this % = 🔴 (between the two = 🟡)"),
     "seller_first_emails_per_day": ("290", "Average first emails a day, used for days of leads left"),
-    "seller_min_days_queued": ("3", "Fewer days of seller leads queued than this = ⚠️"),
-    "seller_followup_max_day": ("7", "A follow-up still waiting past this day after the first email = ❌"),
-    "bounce_limit_pct": ("2", "Bounces above this % of the day's sends = ⚠️"),
+    "seller_min_days_queued": ("3", "Fewer days of seller leads queued than this = 🟡"),
+    "seller_followup_max_day": ("7", "A follow-up still waiting past this day after the first email = 🔴"),
+    "bounce_limit_pct": ("2", "Bounces above this % of the day's sends = 🟡"),
     "buyer_min_new_per_day": ("15", "New buyers emailed a day, at least"),
     "owner_seller_sending": ("Claude Code", "Owner: seller sending and Smartlead"),
     "owner_seller_leads": ("Claude Code", "Owner: seller lead pulls and loads"),
@@ -341,60 +341,60 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
     out = [f"*Riverwell GTM daily: {day.strftime('%a')} {day.day} {day.strftime('%b')} (US day)*", "", "*SELLERS*"]
 
     if isinstance(sellers, Exception):
-        out.append(f"❌ Smartlead could not be read: {sellers}")
+        out.append(f"🔴 Smartlead could not be read: {sellers}")
         todo.append(f"Seller numbers missing: Smartlead could not be read ({s['owner_seller_sending']})")
     else:
         c = sellers
         cap = int(s["seller_capacity"]) if s["seller_capacity"].isdigit() else c["capacity"]
         p = pct(c["sent"], cap)
-        icon = "✅" if p >= num(s, "sending_ok_pct") else ("⚠️" if p >= num(s, "sending_warn_pct") else "❌")
+        icon = "🟢" if p >= num(s, "sending_ok_pct") else ("🟡" if p >= num(s, "sending_warn_pct") else "🔴")
         out.append(f"{icon} Sending: {c['sent']} of {cap} ({p:.0f}%), {c['first']} first emails, "
                    f"{c['followups']} follow-ups")
-        if icon != "✅":
+        if icon != "🟢":
             todo.append(f"Sellers sent {c['sent']} of {cap}: find out why ({s['owner_seller_sending']})")
 
         w = c["waiting"]
         limit = int(num(s, "seller_followup_max_day"))
         if not w:
-            out.append("✅ Follow-ups: every due one sent")
+            out.append("🟢 Follow-ups: every due one sent")
         else:
             late = [x for x in w if (x["day_since_first"] or 0) > limit]
             oldest = max((x["day_since_first"] or 0) for x in w)
             if late:
-                out.append(f"❌ Follow-ups: {len(w)} due but not sent: {len(w) - len(late)} within day {limit}, "
+                out.append(f"🔴 Follow-ups: {len(w)} due but not sent: {len(w) - len(late)} within day {limit}, "
                            f"{len(late)} past it (oldest day {oldest})")
                 todo.append(f"{len(late)} seller follow-ups past day {limit} (oldest day {oldest}): "
                             f"their first email's mailbox may be off the campaign ({s['owner_seller_sending']})")
             else:
-                out.append(f"⚠️ Follow-ups: {plural(len(w), 'follow-up')} rolled to tomorrow, "
+                out.append(f"🟡 Follow-ups: {plural(len(w), 'follow-up')} rolled to tomorrow, "
                            f"oldest day {oldest} (limit day {limit})")
 
         out.append(mailbox_line(c, "Seller", s, todo))
 
         days = c["queued"] / max(num(s, "seller_first_emails_per_day"), 1)
         need = num(s, "seller_min_days_queued")
-        icon = "✅" if days >= need else ("⚠️" if days >= 1 else "❌")
+        icon = "🟢" if days >= need else ("🟡" if days >= 1 else "🔴")
         out.append(f"{icon} Leads: {c['queued']:,} queued = {days:.1f} days at "
                    f"~{num(s, 'seller_first_emails_per_day'):.0f} a day, {c['loaded']:,} loaded today")
-        if icon != "✅":
+        if icon != "🟢":
             todo.append(f"Load seller leads before 18:00 Dubai: {days:.1f} days left ({s['owner_seller_leads']})")
 
         out.append(replies_line(c))
 
     out += ["", "*BUYERS*"]
     if isinstance(buyers, Exception):
-        out.append(f"❌ Smartlead could not be read: {buyers}")
+        out.append(f"🔴 Smartlead could not be read: {buyers}")
         todo.append(f"Buyer numbers missing: Smartlead could not be read ({s['owner_buyer_leads']})")
     else:
         b = buyers
         target = int(num(s, "buyer_min_new_per_day"))
-        icon = "✅" if b["first"] >= target else ("⚠️" if b["queued"] else "❌")
+        icon = "🟢" if b["first"] >= target else ("🟡" if b["queued"] else "🔴")
         out.append(f"{icon} New buyers: {b['first']} of {target} emailed, {b['queued']:,} queued, "
                    f"{b['loaded']:,} loaded today")
-        if icon != "✅":
+        if icon != "🟢":
             todo.append(f"Load buyers: {b['first']} of {target} emailed, {b['queued']} queued "
                         f"({s['owner_buyer_leads']})")
-        icon = "⚠️" if b["waiting"] else "✅"
+        icon = "🟡" if b["waiting"] else "🟢"
         extra = f", {plural(len(b['waiting']), 'follow-up')} due but not sent yet" if b["waiting"] else ""
         out.append(f"{icon} Email: {b['sent']} sent ({b['first']} first, {b['followups']} follow-ups){extra}")
     out.append(linkedin_line(linkedin, s, todo))
@@ -403,7 +403,7 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
         out.append(mailbox_line(buyers, "Buyer", s, todo))
 
     out += ["", "*NEEDS ATTENTION*"]
-    out += [f"{i}. {t}" for i, t in enumerate(todo, 1)] or ["Nothing. ✅"]
+    out += [f"{i}. {t}" for i, t in enumerate(todo, 1)] or ["🟢 Nothing."]
     out += ["", f"_Targets and owners from {settings_source}. Replies are shown for information until "
                 f"we know whether Grok Bot sets the category in Smartlead._"]
     return "\n".join(out)
@@ -428,7 +428,7 @@ def mailbox_line(c: dict, side: str, s: dict[str, str], todo: list[str]) -> str:
     bounce = pct(c["bounced"], c["sent"])
     limit = num(s, "bounce_limit_pct")
     over = bounce > limit and c["bounced"] >= 2      # one bounce on a tiny day is not a trend
-    icon = "❌" if c["down"] else ("⚠️" if over else "✅")
+    icon = "🔴" if c["down"] else ("🟡" if over else "🟢")
     kinds = ", ".join(f"{n} {k}" for k, n in (c.get("kinds") or {}).items())
     line = (f"{icon} Mailboxes: {c['connected']} of {c['mailboxes']} connected"
             + (f" ({kinds})" if kinds else "") + f", bounces {bounce:.1f}%")
@@ -443,15 +443,15 @@ def mailbox_line(c: dict, side: str, s: dict[str, str], todo: list[str]) -> str:
 def replies_line(c: dict) -> str:
     pos = f" ({c['positive']} interested)" if c["positive"] else ""
     unc = f", {c['uncategorised']} without a category" if c["uncategorised"] else ""
-    return f"ℹ️ Replies: {c['replies']} new{pos}{unc}"
+    return f"🟢 Replies: {c['replies']} new{pos}{unc}"
 
 
 def linkedin_line(li: dict | Exception | None, s: dict[str, str], todo: list[str]) -> str:
     if li is None:
-        return "ℹ️ LinkedIn: not connected to this report yet"
+        return "🟡 LinkedIn: not connected to this report yet"
     if isinstance(li, Exception):
         todo.append(f"LinkedIn numbers missing: {li} ({s['owner_linkedin']})")
-        return f"❌ LinkedIn: could not be read ({li})"
+        return f"🔴 LinkedIn: could not be read ({li})"
     line = (f"LinkedIn: {li['invitations']} connection requests, {li['messages']} messages sent, "
             f"{li['running']} of {li['seats']} seats running")
     problems = []
@@ -463,8 +463,8 @@ def linkedin_line(li: dict | Exception | None, s: dict[str, str], todo: list[str
         problems.append("nothing sent")
     if problems:
         todo.append(f"LinkedIn: {'; '.join(problems)} ({s['owner_linkedin']})")
-        return f"⚠️ {line} ({'; '.join(problems)})"
-    return f"✅ {line}"
+        return f"🟡 {line} ({'; '.join(problems)})"
+    return f"🟢 {line}"
 
 
 # ── run ──────────────────────────────────────────────────────────────────────
@@ -592,7 +592,7 @@ def main(argv: list[str] | None = None) -> int:
         print(write_settings_tab(a.apply))
         return 0
     result = run(date.fromisoformat(a.date) if a.date else None, apply=a.apply,
-                 note="🧪 Test post: real numbers, not scheduled yet" if a.test else None)
+                 note="Test post: real numbers, not scheduled yet" if a.test else None)
     print(result["text"])
     print()
     print(f"report: {write_run(result)}")
