@@ -267,6 +267,9 @@ SLACK_ALERTS_CHANNEL="${SLACK_ALERTS_CHANNEL:-}" \
 RIVERWELL_SLACK_BOT_TOKEN="${RIVERWELL_SLACK_BOT_TOKEN:-}" \
 RIVERWELL_SLACK_SELLERS_CHANNEL="${RIVERWELL_SLACK_SELLERS_CHANNEL:-}" \
 RIVERWELL_SLACK_BUYERS_CHANNEL="${RIVERWELL_SLACK_BUYERS_CHANNEL:-}" \
+RIVERWELL_SLACK_REPORT_CHANNEL="${RIVERWELL_SLACK_REPORT_CHANNEL:-}" \
+ENGINE_URL="${ENGINE_URL:-}" \
+ENGINE_FACADE_KEY="${ENGINE_FACADE_KEY:-}" \
 TYPESAFE_API_KEY="${TYPESAFE_API_KEY:-}" \
 SENDING_PROVIDER="${SENDING_PROVIDER:-instantly}" \
 REPLY_AGENT_FUNCTION="$([ "$FAST_REPLY" = on ] && echo "$REPLY_FUNCTION" || true)" \
@@ -286,6 +289,7 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", 
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "RIVERWELL_SLACK_BOT_TOKEN",
         "RIVERWELL_SLACK_SELLERS_CHANNEL", "RIVERWELL_SLACK_BUYERS_CHANNEL",
+        "RIVERWELL_SLACK_REPORT_CHANNEL", "ENGINE_URL", "ENGINE_FACADE_KEY",
         "TYPESAFE_API_KEY", "SENDING_PROVIDER",
         "REPLY_AGENT_FUNCTION", "REFERRAL_CAMPAIGNS_JSON", "INBOXKIT_API_KEY",
         "INBOX_CHECK_PREFIX", "APIFY_TOKEN", "TREG_TOKEN", "TREG_ORG", "EXA_API_KEY",
@@ -552,6 +556,33 @@ aws events put-targets --rule "$INBOX_RULE" --region "$REGION" \
   --targets "file://$INBOX_TARGETS" >/dev/null
 rm -f "$INBOX_TARGETS"
 echo "inbox check: $INBOX_RULE every 2 minutes ($INBOX_CHECK)"
+
+# The Riverwell daily GTM report (riverwell_daily.py, Mahan 2026-12-05): every
+# day 00:30 UTC EventBridge invokes gtm-ingest {"kind": "riverwell_daily",
+# "apply": true}: one checklist in #daily-gtm-report after the seller window
+# closes (18:30 Chicago in winter, 19:30 in summer, 04:30 Dubai). Prod only:
+# deploy-dev.sh makes no rules. RIVERWELL_DAILY=off disables the rule (it
+# stays, idle). Idempotent: put-rule / put-targets replace, permission once.
+RIVERWELL_DAILY="${RIVERWELL_DAILY:-on}"
+[ -n "${RIVERWELL_SLACK_REPORT_CHANNEL:-}" ] || RIVERWELL_DAILY=off
+DAILY_RULE="gtm-ingest-riverwell-daily"
+aws events put-rule --name "$DAILY_RULE" --region "$REGION" \
+  --state "$([ "$RIVERWELL_DAILY" = on ] && echo ENABLED || echo DISABLED)" \
+  --schedule-expression "cron(30 0 * * ? *)" >/dev/null
+DAILY_RULE_ARN=$(aws events describe-rule --name "$DAILY_RULE" --region "$REGION" --query Arn --output text)
+aws lambda add-permission --function-name "$FUNCTION" --region "$REGION" \
+  --statement-id riverwell-daily-schedule --action lambda:InvokeFunction \
+  --principal events.amazonaws.com --source-arn "$DAILY_RULE_ARN" >/dev/null 2>&1 || true
+DAILY_TARGETS=$(mktemp -t gtm-riverwell-daily-targets)
+INGEST_ARN="$INGEST_ARN" python3 -c '
+import json, os, sys
+json.dump([{"Id": "gtm-ingest", "Arn": os.environ["INGEST_ARN"],
+            "Input": json.dumps({"kind": "riverwell_daily", "apply": True})}], sys.stdout)
+' > "$DAILY_TARGETS"
+aws events put-targets --rule "$DAILY_RULE" --region "$REGION" \
+  --targets "file://$DAILY_TARGETS" >/dev/null
+rm -f "$DAILY_TARGETS"
+echo "riverwell daily report: $DAILY_RULE daily 00:30 UTC ($RIVERWELL_DAILY)"
 
 rm -rf "$BUILD"
 echo
