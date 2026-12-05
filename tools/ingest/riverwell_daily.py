@@ -406,7 +406,17 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
     out += [f"{i}. {t}" for i, t in enumerate(todo, 1)] or ["🟢 Nothing."]
     out += ["", f"_Targets and owners from {settings_source}. Replies are shown for information until "
                 f"we know whether Grok Bot sets the category in Smartlead._"]
-    return "\n".join(out)
+    return "\n".join(circle_last(line) for line in out)
+
+
+CIRCLES = ("🟢", "🟡", "🔴")
+
+
+def circle_last(line: str) -> str:
+    """Lines are built as '🟢 text'; Mahan wants the circle at the end (2026-12-05)."""
+    if line[:1] in CIRCLES and line[1:2] == " ":
+        return f"{line[2:]} {line[0]}"
+    return line
 
 
 def plural(n: int, word: str) -> str:

@@ -28,6 +28,11 @@ def settings() -> dict:
     return R.parse_settings([])
 
 
+def has(text: str, circle: str, start: str) -> bool:
+    """A line that starts with `start` and ends with the `circle`."""
+    return any(l.startswith(start) and l.endswith(" " + circle) for l in text.splitlines())
+
+
 # ── time ─────────────────────────────────────────────────────────────────────
 def test_chicago_offset_winter_summer_and_the_switch():
     assert R.chicago_offset(datetime(2026, 12, 5, 12, tzinfo=UTC)) == timedelta(hours=-6)
@@ -171,12 +176,12 @@ def test_a_good_day_needs_nothing():
     li = {"seats": 3, "running": 3, "invitations": 40, "messages": 8, "late": 0, "not_running": []}
     text = R.build_message(DAY, campaign(), buyers, li, settings(), "defaults")
     assert "bounces 5.0%" in text      # over 2%, but a single bounce is not flagged
-    assert "🟢 Sending: 475 of 475 (100%)" in text
-    assert "🟢 Follow-ups: every due one sent" in text
-    assert "🟢 Leads: 1,200 queued = 4.1 days" in text
-    assert "🟢 New buyers: 15 of 15 emailed" in text
-    assert "🟢 LinkedIn: 40 connection requests" in text
-    assert "*NEEDS ATTENTION*\n🟢 Nothing." in text
+    assert has(text, "🟢", "Sending: 475 of 475 (100%)")
+    assert has(text, "🟢", "Follow-ups: every due one sent")
+    assert has(text, "🟢", "Leads: 1,200 queued = 4.1 days")
+    assert has(text, "🟢", "New buyers: 15 of 15 emailed")
+    assert has(text, "🟢", "LinkedIn: 40 connection requests")
+    assert "*NEEDS ATTENTION*\nNothing. 🟢" in text
     assert "🔴" not in text and "🟡" not in text
 
 
@@ -186,12 +191,12 @@ def test_a_bad_day_lists_every_problem_with_its_owner():
     sellers = campaign(sent=300, waiting=waiting, queued=500, down=["m@x.com"], connected=22)
     buyers = campaign(sent=0, first=0, followups=0, queued=0, loaded=0)
     text = R.build_message(DAY, sellers, buyers, R.SourceError("LinkedIn engine: HTTP 500"), settings(), "d")
-    assert "🔴 Sending: 300 of 475 (63%)" in text
-    assert "🔴 Follow-ups: 2 due but not sent: 1 within day 7, 1 past it (oldest day 11)" in text
-    assert "🟡 Leads: 500 queued = 1.7 days" in text
-    assert "🔴 Mailboxes: 22 of 23 connected (23 Google)" in text and "down: m@x.com" in text
-    assert "🔴 New buyers: 0 of 15 emailed, 0 queued" in text
-    assert "🔴 LinkedIn: could not be read" in text
+    assert has(text, "🔴", "Sending: 300 of 475 (63%)")
+    assert has(text, "🔴", "Follow-ups: 2 due but not sent: 1 within day 7, 1 past it (oldest day 11)")
+    assert has(text, "🟡", "Leads: 500 queued = 1.7 days")
+    assert has(text, "🔴", "Mailboxes: 22 of 23 connected (23 Google)") and "down: m@x.com" in text
+    assert has(text, "🔴", "New buyers: 0 of 15 emailed, 0 queued")
+    assert has(text, "🔴", "LinkedIn: could not be read")
     attention = text.split("*NEEDS ATTENTION*")[1]
     for owner_line in ("(Claude Code)", "(Grok Bot)"):
         assert owner_line in attention
@@ -201,20 +206,27 @@ def test_a_bad_day_lists_every_problem_with_its_owner():
 def test_a_rollover_inside_the_limit_is_a_warning_not_a_todo():
     waiting = [{"lead": "x", "next_step": 2, "due": DAY, "day_since_first": 3}]
     text = R.build_message(DAY, campaign(waiting=waiting), campaign(first=15), None, settings(), "d")
-    assert "🟡 Follow-ups: 1 follow-up rolled to tomorrow, oldest day 3 (limit day 7)" in text
-    assert "🟡 LinkedIn: not connected" in text
+    assert has(text, "🟡", "Follow-ups: 1 follow-up rolled to tomorrow, oldest day 3 (limit day 7)")
+    assert has(text, "🟡", "LinkedIn: not connected")
 
 
 def test_two_or_more_bounces_over_the_limit_warn():
     text = R.build_message(DAY, campaign(bounced=12), campaign(first=15), None, settings(), "d")
-    assert "🟡 Mailboxes: 23 of 23 connected (23 Google), bounces 2.5%" in text
+    assert has(text, "🟡", "Mailboxes: 23 of 23 connected (23 Google), bounces 2.5%")
     assert "Seller bounces at 2.5%, over 2% (Claude Code)" in text
+
+
+def test_circles_sit_at_the_end_of_each_line():
+    text = R.build_message(DAY, campaign(), campaign(first=15), None, settings(), "d")
+    assert not any(l[:1] in R.CIRCLES for l in text.splitlines()), text
+    assert "Sending: 475 of 475 (100%), 290 first emails, 185 follow-ups 🟢" in text
 
 
 def test_smartlead_down_still_posts_a_report():
     err = R.SourceError("Smartlead /campaigns/1/analytics: unreachable (URLError)")
     text = R.build_message(DAY, err, err, None, settings(), "d")
-    assert text.count("🔴 Smartlead could not be read") == 2 and "NEEDS ATTENTION" in text
+    down = [l for l in text.splitlines() if l.startswith("Smartlead could not be read") and l.endswith(" 🔴")]
+    assert len(down) == 2 and "NEEDS ATTENTION" in text
 
 
 # ── settings and posting ─────────────────────────────────────────────────────
