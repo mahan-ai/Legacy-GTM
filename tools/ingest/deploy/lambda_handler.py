@@ -802,6 +802,17 @@ def run_inbox_check(apply: bool) -> dict:
 
 
 def handler(event: dict, context) -> dict | None:
+    if event.get("kind") == "riverwell_daily" and "requestContext" not in event:
+        # The Riverwell daily GTM report (riverwell_daily.py, Mahan 2026-12-05):
+        # EventBridge 00:30 UTC daily, {"kind": "riverwell_daily", "apply": true},
+        # one checklist in #daily-gtm-report. Read-only apart from that post.
+        from ingest import riverwell_daily
+        try:
+            result = riverwell_daily.run_from_env(apply=bool(event.get("apply")), day=event.get("date"))
+            return {k: v for k, v in result.items() if k != "text"}
+        except Exception as e:
+            observe.report(e, tool="gtm-ingest.riverwell_daily")
+            raise
     if event.get("kind") == "inbox_check" and "requestContext" not in event:
         try:
             return run_inbox_check(bool(event.get("apply", True)))
