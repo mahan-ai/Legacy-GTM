@@ -135,11 +135,12 @@ def test_campaign_day_trims_smartleads_loose_end_and_counts():
         row("next@a.com", 1, DAY + timedelta(days=1), 9)]          # next day: the API returns it, we drop it
     replied = [{"lead_email": "r@a.com", "reply_time": ts(DAY, 12), "lead_category": "Interested"},
                {"lead_email": "s@a.com", "reply_time": ts(DAY, 13), "lead_category": None},
-               {"lead_email": "t@a.com", "reply_time": ts(DAY - timedelta(days=2), 13), "lead_category": None}]
+               {"lead_email": "t@a.com", "reply_time": ts(DAY - timedelta(days=2), 13), "lead_category": None},
+               {"lead_email": "o@a.com", "reply_time": ts(DAY, 14), "lead_category": "Out Of Office"}]
     fake = FakeSmartlead(rows, replied)
     c = R.campaign_day(R.Smartlead("KEY123", fake), "1", DAY)
     assert (c["sent"], c["first"], c["followups"], c["bounced"]) == (6, 5, 1, 1), c
-    assert (c["replies"], c["positive"], c["uncategorised"]) == (2, 1, 1)
+    assert (c["replies"], c["positive"], c["uncategorised"], c["auto_replies"]) == (2, 1, 1, 1)
     assert (c["connected"], c["mailboxes"], c["capacity"], c["down"]) == (1, 2, 25, ["down@x.com"])
     assert c["kinds"] == {"Google": 1, "Microsoft": 1}
     assert (c["queued"], c["loaded"]) == (900, 40)
@@ -232,6 +233,19 @@ def test_circles_sit_at_the_end_of_each_line():
     assert "- *Sending:* 475 of 475 (100%), 290 first emails, 185 follow-ups 🟢" in text
     attention = text.split("*NEEDS ATTENTION*")[1].strip().splitlines()
     assert attention[0] == "- Nothing. 🟢"
+
+
+def test_replies_are_real_and_auto_replies_are_named_apart():
+    text = R.build_message(DAY, campaign(replies=1, positive=1, uncategorised=0, auto_replies=3),
+                           campaign(first=15, replies=0, positive=0, auto_replies=1), None, settings(), "d")
+    assert "- *Replies:* 1 real (1 interested); 3 out-of-office auto-replies not counted 🟢" in text
+    assert "- *Replies:* 0 real; 1 out-of-office auto-reply not counted 🟢" in text
+    text = R.build_message(DAY, campaign(replies=2, positive=0, uncategorised=1), campaign(first=15),
+                           None, settings(), "d")
+    assert "- *Replies:* 2 real (1 not categorised yet) 🟢" in text and "out-of-office" not in text
+    text = R.build_message(DAY, campaign(replies=3, positive=1, uncategorised=2, auto_replies=1),
+                           campaign(first=15), None, settings(), "d")
+    assert "- *Replies:* 3 real (1 interested, 2 not categorised yet); 1 out-of-office auto-reply not counted 🟢" in text
 
 
 def test_smartlead_down_still_posts_a_report():
