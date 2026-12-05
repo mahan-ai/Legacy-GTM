@@ -48,6 +48,9 @@ GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 SETTINGS_SHEET = "1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4"   # Riverwell sell-side sheet
 SETTINGS_TAB = "Report settings"
 POSITIVE = {"Interested", "Meeting Request", "Information Request"}
+# Not a person answering (Mahan 2026-12-06: "replies have to be real"): counted
+# apart and never in the reply number.
+AUTO_REPLY = {"Out Of Office", "Sender Originated Bounce"}
 
 # setting -> (default, what it means). The settings tab is written from this.
 DEFAULTS: dict[str, tuple[str, str]] = {
@@ -241,9 +244,10 @@ def campaign_day(sl: Smartlead, cid: str, day: date) -> dict:
         "followups": sum(1 for r in today if int(r.get("sequence_number") or 0) > 1),
         "bounced": sum(1 for r in today if r.get("is_bounced")),
         "waiting": followups_waiting(recent, replied, step_delays(sl.sequences(cid)), day),
-        "replies": len(replies_today),
+        "replies": sum(1 for c in replies_today if c not in AUTO_REPLY),
         "positive": sum(1 for c in replies_today if c in POSITIVE),
         "uncategorised": sum(1 for c in replies_today if not c),
+        "auto_replies": sum(1 for c in replies_today if c in AUTO_REPLY),
         "mailboxes": len(accounts),
         "kinds": dict(sorted(_kinds(accounts).items())),
         "connected": len(connected),
@@ -455,9 +459,13 @@ def mailbox_line(c: dict, side: str, s: dict[str, str], todo: list[str]) -> str:
 
 
 def replies_line(c: dict) -> str:
-    pos = f" ({c['positive']} interested)" if c["positive"] else ""
-    unc = f", {c['uncategorised']} without a category" if c["uncategorised"] else ""
-    return f"🟢 Replies: {c['replies']} new{pos}{unc}"
+    """Real replies only; out-of-office and other auto-replies are named apart."""
+    parts = ([f"{c['positive']} interested"] if c["positive"] else []) + \
+            ([f"{c['uncategorised']} not categorised yet"] if c["uncategorised"] else [])
+    detail = f" ({', '.join(parts)})" if parts else ""
+    auto = c.get("auto_replies") or 0
+    away = f"; {auto} out-of-office auto-repl{'y' if auto == 1 else 'ies'} not counted" if auto else ""
+    return f"🟢 Replies: {c['replies']} real{detail}{away}"
 
 
 def linkedin_line(li: dict | Exception | None, s: dict[str, str], todo: list[str]) -> str:
