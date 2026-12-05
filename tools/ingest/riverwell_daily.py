@@ -338,7 +338,7 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
                   linkedin: dict | Exception | None, settings: dict[str, str], settings_source: str) -> str:
     s = settings
     todo: list[str] = []
-    out = [f"*Riverwell GTM daily: {day.strftime('%a')} {day.day} {day.strftime('%b')} (US day)*", "", "*SELLERS*"]
+    out = [f"*Riverwell GTM daily: {day.strftime('%a')} {day.day} {day.strftime('%b')} (US day)*", "", "*SELLERS*", ""]
 
     if isinstance(sellers, Exception):
         out.append(f"🔴 Smartlead could not be read: {sellers}")
@@ -381,7 +381,7 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
 
         out.append(replies_line(c))
 
-    out += ["", "*BUYERS*"]
+    out += ["", "*BUYERS*", ""]
     if isinstance(buyers, Exception):
         out.append(f"🔴 Smartlead could not be read: {buyers}")
         todo.append(f"Buyer numbers missing: Smartlead could not be read ({s['owner_buyer_leads']})")
@@ -402,7 +402,7 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
         out.append(replies_line(buyers))
         out.append(mailbox_line(buyers, "Buyer", s, todo))
 
-    out += ["", "*NEEDS ATTENTION*"]
+    out += ["", "*NEEDS ATTENTION*", ""]   # a blank line under each heading (Mahan)
     out += [f"- {t}" for t in todo] or ["🟢 Nothing."]
     out += ["", f"_Targets and owners from {settings_source}. Replies are shown for information until "
                 f"we know whether Grok Bot sets the category in Smartlead._"]

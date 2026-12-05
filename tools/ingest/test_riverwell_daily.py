@@ -187,7 +187,7 @@ def test_a_good_day_needs_nothing():
     assert has(text, "🟢", "Leads: 1,200 queued = 4.1 days")
     assert has(text, "🟢", "New buyers: 15 of 15 emailed")
     assert has(text, "🟢", "LinkedIn: 40 connection requests")
-    assert "*NEEDS ATTENTION*\n- Nothing. 🟢" in text
+    assert "*NEEDS ATTENTION*\n\n- Nothing. 🟢" in text
     assert "🔴" not in text and "🟡" not in text
 
 
@@ -204,7 +204,7 @@ def test_a_bad_day_lists_every_problem_with_its_owner():
     assert has(text, "🔴", "New buyers: 0 of 15 emailed, 0 queued")
     assert has(text, "🔴", "LinkedIn: could not be read")
     attention = text.split("*NEEDS ATTENTION*")[1]
-    items = attention.split("\n\n")[0].strip().splitlines()
+    items = attention.strip().split("\n\n")[0].splitlines()
     assert items and all(i.startswith("- ") for i in items), items
     for owner_line in ("(Claude Code)", "(Grok Bot)"):
         assert owner_line in attention
@@ -226,6 +226,8 @@ def test_two_or_more_bounces_over_the_limit_warn():
 
 def test_circles_sit_at_the_end_of_each_line():
     text = R.build_message(DAY, campaign(), campaign(first=15), None, settings(), "d")
+    for heading in ("*SELLERS*", "*BUYERS*", "*NEEDS ATTENTION*"):
+        assert f"{heading}\n\n- " in text, heading          # a blank line under each heading
     assert not any(l[:1] in R.CIRCLES for l in text.splitlines()), text
     assert "- *Sending:* 475 of 475 (100%), 290 first emails, 185 follow-ups 🟢" in text
     attention = text.split("*NEEDS ATTENTION*")[1].strip().splitlines()
