@@ -403,20 +403,24 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
         out.append(mailbox_line(buyers, "Buyer", s, todo))
 
     out += ["", "*NEEDS ATTENTION*"]
-    out += [f"{i}. {t}" for i, t in enumerate(todo, 1)] or ["🟢 Nothing."]
+    out += [f"- {t}" for t in todo] or ["🟢 Nothing."]
     out += ["", f"_Targets and owners from {settings_source}. Replies are shown for information until "
                 f"we know whether Grok Bot sets the category in Smartlead._"]
-    return "\n".join(circle_last(line) for line in out)
+    return "\n".join(tidy(line) for line in out)
 
 
 CIRCLES = ("🟢", "🟡", "🔴")
 
 
-def circle_last(line: str) -> str:
-    """Lines are built as '🟢 text'; Mahan wants the circle at the end (2026-12-05)."""
-    if line[:1] in CIRCLES and line[1:2] == " ":
-        return f"{line[2:]} {line[0]}"
-    return line
+def tidy(line: str) -> str:
+    """Lines are built as '🟢 Label: text'. Mahan (2026-12-05): a dash list,
+    the label in bold, the circle at the end: '- *Label:* text 🟢'."""
+    if line[:1] not in CIRCLES or line[1:2] != " ":
+        return line
+    circle, text = line[0], line[2:]
+    label, sep, rest = text.partition(": ")
+    body = f"*{label}:* {rest}" if sep else text
+    return f"- {body} {circle}"
 
 
 def plural(n: int, word: str) -> str:

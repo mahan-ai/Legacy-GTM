@@ -28,9 +28,15 @@ def settings() -> dict:
     return R.parse_settings([])
 
 
+def plain(line: str) -> str:
+    """'- *Label:* text 🟢' -> 'Label: text 🟢'."""
+    return line[2:].replace("*", "", 2) if line.startswith("- *") else line
+
+
 def has(text: str, circle: str, start: str) -> bool:
-    """A line that starts with `start` and ends with the `circle`."""
-    return any(l.startswith(start) and l.endswith(" " + circle) for l in text.splitlines())
+    """A dash item that reads `start`... and ends with the `circle`."""
+    return any(l.startswith("- ") and plain(l).startswith(start) and l.endswith(" " + circle)
+               for l in text.splitlines())
 
 
 # ── time ─────────────────────────────────────────────────────────────────────
@@ -181,7 +187,7 @@ def test_a_good_day_needs_nothing():
     assert has(text, "🟢", "Leads: 1,200 queued = 4.1 days")
     assert has(text, "🟢", "New buyers: 15 of 15 emailed")
     assert has(text, "🟢", "LinkedIn: 40 connection requests")
-    assert "*NEEDS ATTENTION*\nNothing. 🟢" in text
+    assert "*NEEDS ATTENTION*\n- Nothing. 🟢" in text
     assert "🔴" not in text and "🟡" not in text
 
 
@@ -198,6 +204,8 @@ def test_a_bad_day_lists_every_problem_with_its_owner():
     assert has(text, "🔴", "New buyers: 0 of 15 emailed, 0 queued")
     assert has(text, "🔴", "LinkedIn: could not be read")
     attention = text.split("*NEEDS ATTENTION*")[1]
+    items = attention.split("\n\n")[0].strip().splitlines()
+    assert items and all(i.startswith("- ") for i in items), items
     for owner_line in ("(Claude Code)", "(Grok Bot)"):
         assert owner_line in attention
     assert attention.count("\n") >= 6
@@ -219,13 +227,15 @@ def test_two_or_more_bounces_over_the_limit_warn():
 def test_circles_sit_at_the_end_of_each_line():
     text = R.build_message(DAY, campaign(), campaign(first=15), None, settings(), "d")
     assert not any(l[:1] in R.CIRCLES for l in text.splitlines()), text
-    assert "Sending: 475 of 475 (100%), 290 first emails, 185 follow-ups 🟢" in text
+    assert "- *Sending:* 475 of 475 (100%), 290 first emails, 185 follow-ups 🟢" in text
+    attention = text.split("*NEEDS ATTENTION*")[1].strip().splitlines()
+    assert attention[0] == "- Nothing. 🟢"
 
 
 def test_smartlead_down_still_posts_a_report():
     err = R.SourceError("Smartlead /campaigns/1/analytics: unreachable (URLError)")
     text = R.build_message(DAY, err, err, None, settings(), "d")
-    down = [l for l in text.splitlines() if l.startswith("Smartlead could not be read") and l.endswith(" 🔴")]
+    down = [l for l in text.splitlines() if l.startswith("- *Smartlead could not be read:*") and l.endswith(" 🔴")]
     assert len(down) == 2 and "NEEDS ATTENTION" in text
 
 
@@ -242,7 +252,7 @@ def test_settings_tab_overrides_known_keys_only():
 def test_a_fixed_capacity_in_the_sheet_wins():
     s = R.parse_settings([["seller_capacity", "700"]])
     text = R.build_message(DAY, campaign(), campaign(first=15), None, s, "tab")
-    assert "Sending: 475 of 700 (68%)" in text
+    assert has(text, "🔴", "Sending: 475 of 700 (68%)")
 
 
 def test_apply_without_a_channel_refuses():
