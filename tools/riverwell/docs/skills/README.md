@@ -2,7 +2,7 @@
 
 A skill is a saved playbook a bot loads when a task needs it. Eight were written for us. They live on the bots' shared computer, in `/home/box/agent-data/workflows/`, one folder each. This folder is the copy a person or Claude Code can read and diff.
 
-Read from Grok on 2026-12-03. "Loaded by" is what each bot said it loads.
+Read from Grok on 2026-12-03, the last three on 2026-12-06. "Loaded by" is what each bot said it loads.
 
 | Skill | What it is for | Loaded by | Copy |
 |---|---|---|---|
@@ -11,15 +11,16 @@ Read from Grok on 2026-12-03. "Loaded by" is what each bot said it loads.
 | Google Sheets as crm@ | Reading and writing Google Sheets cells. | Every bot except Head of Legal and X bot | [google-sheets-as-crm.md](google-sheets-as-crm.md) |
 | Startup growth OS | The growth compass for decisions and weekly plans. | Chief of Staff and the four heads | [startup-growth-os.md](startup-growth-os.md) |
 | Outreach crew ops | Running an outreach crew split by angle. | Head of Sellers, Head of Buyer Relations | [outreach-crew-ops.md](outreach-crew-ops.md) |
-| google-tasks-gtasks-helper | Luka's personal to-dos in Google Tasks. | Chief of Staff, Head of Buyer Relations | Not read yet |
-| WhatsApp access | Reading or sending WhatsApp on Luka's linked device. | Head of Buyer Relations, Head of Finance | Not read yet |
-| Mercury bank feed sweep | A step from the old QuickBooks setup. | Head of Finance | Not read yet |
+| google-tasks-gtasks-helper | Luka's personal to-dos in Google Tasks. | Chief of Staff, Head of Buyer Relations | Read 6 Dec. Not copied |
+| WhatsApp access | Reading WhatsApp on Luka's linked device. A send needs his yes on the exact text. | Head of Buyer Relations, Head of Finance | Read 6 Dec. Not copied |
+| Mercury bank feed sweep | A step from the old QuickBooks setup. | Head of Finance | Read 6 Dec. Not copied |
 
 ## Still open
 
-1. Three skills are not copied. Their text has never been read.
-2. `northwell-networker` still carries the old name.
+1. Three skills are read but not copied. None is about Riverwell, and they hold a phone number, bank detail and a personal account.
+2. `northwell-networker` still carries the old name and the old booking link.
 3. "Startup growth OS" and "Outreach crew ops" do not mention Riverwell anywhere in their text.
+4. The Google Tasks skill gives two different ways to sign in again. Chief of Staff flagged it.
 
 ## Rules for this folder
 

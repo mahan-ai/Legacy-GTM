@@ -60,8 +60,8 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 ## The Grok bots and their SOPs
 
 13 bots are documented from Luka's Grok account (deleted in Grok on Luka's word, 2026-12-04: Head of Seller Relations, merged into Head of Sellers, and UAE Counsel, since Head of Legal is the only legal bot). What each is for: `docs/bots/`. What each does step by step, with the
-exact instruction saved in Grok: `docs/sops/`. What each bot said its own rules are: `docs/bots/rules/`. The skills
-written for the bots: `docs/skills/`. All were read from Grok on 2026-12-03. The readable copies are
+exact instruction saved in Grok: `docs/sops/`. The rules every bot shares: `docs/bots/house-rules.md`. The skills
+written for the bots: `docs/skills/`. Read from Grok on 2026-12-03 and, for three bots, 2026-12-06. The readable copies are
 the Bots and SOPs databases in the Riverwell Data Wiki (Notion). Review and recommended changes:
 `docs/sop-review-2026-12-03.md`. The bots' own copy of this repo (`/home/box/src/gtm-hub` on their shared
 computer) still used the pre-rename names (`tools.northwell`, `northwell/buyers`, `li-northwell-luka`) on that date.
