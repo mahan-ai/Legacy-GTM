@@ -26,3 +26,6 @@ Leads with the UAE and offers a coffee in Dubai or Abu Dhabi.
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/uae-l3-l9-buyers-networker.md)

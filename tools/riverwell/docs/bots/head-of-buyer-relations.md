@@ -52,3 +52,6 @@ i-have-adhd, northwell-networker, google-sheets-as-crm, routines, meetings, sche
 - [Daily buyer contacts](../sops/daily-buyer-contacts.md)
 - [Buyer replies](../sops/buyer-replies.md)
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/head-of-buyer-relations.md)

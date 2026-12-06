@@ -8,7 +8,7 @@ saved_in_grok_as: "Riverwell seller replies triage"
 state_in_grok: Paused (2 Dec 2026)
 status: Approved
 approved: 2026-12-04
-read_from_grok: 2026-12-03
+read_from_grok: 2026-12-04
 ---
 # Seller replies
 

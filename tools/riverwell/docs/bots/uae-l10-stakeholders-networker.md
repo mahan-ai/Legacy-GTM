@@ -29,3 +29,6 @@ When a call is booked: add Mahan to the invite, add a Calls row, tell Head of Bu
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/uae-l10-stakeholders-networker.md)

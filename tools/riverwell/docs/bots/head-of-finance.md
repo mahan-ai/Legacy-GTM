@@ -46,3 +46,6 @@ i-have-adhd, startup-growth-os, google-sheets-as-crm
 
 ## SOPs
 - [Bookkeeping](../sops/bookkeeping.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/head-of-finance.md)

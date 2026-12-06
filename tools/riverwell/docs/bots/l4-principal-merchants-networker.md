@@ -26,3 +26,6 @@ Open and curious but credible, one specific hook from the contact's own post or 
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/l4-principal-merchants-networker.md)

@@ -8,6 +8,7 @@ works_for: Luka
 routines: [Riverwell seller campaigns daily email report, Riverwell seller replies triage (paused)]
 sops: [seller-outreach-daily-report, seller-replies]
 read_from_grok: 2026-12-03
+changed_in_grok: 2026-12-04
 ---
 # Head of Sellers
 
@@ -51,3 +52,6 @@ i-have-adhd, google-sheets-as-crm, outreach-crew-ops, meetings, send-on-behalf, 
 ## SOPs
 - [Seller outreach daily report](../sops/seller-outreach-daily-report.md)
 - [Seller replies](../sops/seller-replies.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/head-of-sellers.md)

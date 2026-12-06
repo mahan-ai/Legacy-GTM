@@ -29,3 +29,6 @@ Every hook names the exact data type the buyer buys.
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/l5-specialist-buyers-networker.md)

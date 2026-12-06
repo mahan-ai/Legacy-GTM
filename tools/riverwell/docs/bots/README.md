@@ -33,11 +33,25 @@ Why it is here: Grok has no settings page for a bot's rules. They sit in each bo
 ## Where the live setup is
 
 - Routines: grok.com, Settings, Automations. The saved text of each is in `../sops/`.
-- Skills written for us: `/home/box/agent-data/workflows/` on the bots' shared computer (8 skills).
+- Skills written for us: `/home/box/agent-data/workflows/` on the bots' shared computer (8 skills). Five are copied in [`../skills/`](../skills/README.md).
+- Approval rules and connected apps, shared by every bot: [account-wide.md](account-wide.md).
 - Shared files: `/home/box/agent-data/riverwell-briefs/` (voice guide, call briefs, handoff notes).
 - Memory: per bot. The only way to read it is to ask the bot.
 - The readable version of this roster: the Bots database in the Riverwell Data Wiki (Notion).
 
+## Full rules
+
+`rules/` holds one file per bot: what the bot itself said its rules are, when asked on 2026-12-03, plus its profile description. The files in this folder are the short version. Those are the long one.
+
+Removed from them, with a marker left where it matters:
+
+1. Seller names. This repo keeps them out of git.
+2. Names of people outside the team. Company names stay. This was Claude Code's choice, not a rule Luka gave.
+3. Anything about personal money, tax or another company's matters, and the Head of Finance rules that hold salary, bank or client detail. They stay in Grok.
+4. Status notes of 2026-12-03 about named contacts. They are pipeline state, not rules.
+
+Three bots were given new rules on 2026-12-04 and have not been re-read: Chief of Staff, Head of Sellers, Head of Legal. Each of their files says what changed.
+
 ## Keeping this current
 
-After changing a bot in Grok, update its file here and its Notion row in the same sitting. `read_from_grok` in each file is the date it was last checked against Grok.
+After changing a bot in Grok, update its file here, its file in `rules/` and its Notion row in the same sitting. `read_from_grok` in each file is the date it was last checked against Grok.

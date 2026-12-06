@@ -46,3 +46,6 @@ x-api-mcp-guide, routines
 
 ## SOPs
 - [X reply radar](../sops/x-reply-radar.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/x-bot.md)

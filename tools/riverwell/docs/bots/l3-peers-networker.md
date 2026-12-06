@@ -26,3 +26,6 @@ Humble and keen to learn, broker to broker, comparing notes on buyer demand. End
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/l3-peers-networker.md)

@@ -29,3 +29,6 @@ Official intake forms are logged for Luka and never submitted without his yes.
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/l9-frontier-labs-networker.md)

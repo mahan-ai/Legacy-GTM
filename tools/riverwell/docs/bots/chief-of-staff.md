@@ -8,6 +8,7 @@ works_for: Luka
 routines: [Riverwell inbox triage, Granola Riverwell notes to Attio]
 sops: [inbox-triage, granola-notes-to-attio]
 read_from_grok: 2026-12-03
+changed_in_grok: 2026-12-04
 ---
 # Chief of Staff
 
@@ -50,3 +51,6 @@ routines, i-have-adhd, google-sheets-as-crm, scheduling, send-on-behalf, canvas
 ## SOPs
 - [Riverwell inbox triage](../sops/inbox-triage.md)
 - [Call notes to Attio](../sops/granola-notes-to-attio.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/chief-of-staff.md)

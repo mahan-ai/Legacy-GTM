@@ -26,3 +26,6 @@ Relaxed and honest, says plainly that it is a cold email, asks what they are loo
 
 ## SOPs
 - [Buyer networking, one contact at a time](../sops/buyer-networking.md)
+
+## Full rules
+- [What the bot itself said on 2026-12-03](rules/l4-l8-data-labs-networker.md)
