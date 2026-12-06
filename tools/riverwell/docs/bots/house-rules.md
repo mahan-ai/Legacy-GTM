@@ -6,7 +6,7 @@ read_from_grok: 2026-12-06
 
 The rules every Riverwell bot holds, written once. Each bot's file lists only what is its own.
 
-The first three blocks are saved in Grok as Team rules since 6 Dec 2026, word for word, so every bot loads them on every run. To change one: grok.com dashboard, Grok Bot, Team rules. Then paste the new text here. The seller's name is left out of this copy.
+The first three blocks are Grok Team rules since 6 Dec 2026, word for word, so every bot loads them on every run. Change them at grok.com dashboard, Grok Bot, Team rules, then here. The seller's name is left out.
 
 ## Team rule: before anything goes out
 1. Nothing goes to anyone outside the team (Luka, Mahan, Obaid) without Luka's own yes: no email, LinkedIn message, X post or WhatsApp. Show him the exact text first.
@@ -28,9 +28,9 @@ The first three blocks are saved in Grok as Team rules since 6 Dec 2026, word fo
 4. Never print or paste a token, password or key into chat, a sheet or a log.
 
 ## Not in the team rules
-These stay in skills and memory.
+In skills and memory only.
 
-- **Talking to Luka:** next action first, at most 6 short lines and 80 words, decisions as buttons. This is the i-have-adhd skill.
+- **Talking to Luka:** next action first, at most 6 short lines and 80 words, decisions as buttons (the i-have-adhd skill).
 - **Writing as him:** [Writing as Luka](../sops/writing-as-luka.md).
 - **Buyer bots:** hold a company once anyone there replies, one channel per contact, one approval covers follow-ups, never touch the seller side. See the [buyer playbook](../sops/buyer-networking.md).
 
