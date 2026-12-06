@@ -1046,6 +1046,13 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
 - Riverwell's CRM is Attio since 2026-11-24 (Luka: "what i know for sure is that i want to run the entire process over attio CRM"); `tools/riverwell` still writes nothing there.
 - Open: a real campaign send through the new BCC had not been seen when this was written. crm@naironai.com stays as the Google login for `~/bin/gsheets` and the reply Lambda.
 
+## 2026-12-06 · Riverwell's files live in one Google shared drive
+
+- **Ruling:** Luka, on where to store agreements, templates and everything else ("some buyers/sellers might ahve agreements of their own"): Google Drive is the one home. "i dont want anything in here that isnt nicely organized", "company needs to be 1", then "wrap this in a Shard Riverwell Drive that i can share with everyone" and "make sure that this drive is known to the repo moving forward".
+- Done: shared drive "Riverwell" with seven numbered folders (Company, Sellers, Buyers, Templates, Brand, Research, Archive); 217 files moved in and checked one by one. Attio and Notion link to files there and hold no copies. Layout and rules: `tools/riverwell/docs/company-drive.md`.
+- Access from Claude Code: MCP `drive-luka-riverwell` (reads, creates, moves, renames; its sharing tools are switched off). Adding members to the drive is Luka's step.
+- Open: Attio's seller records still point at local folders, not at the Drive. The Grok bots have no Drive sign-in.
+
 ## 2026-11-12 · Grok's warm-path lookup through the LinkedIn engine
 
 - **Ruling:** Grok may look up warm paths through the engine, never Unipile directly (Luka: "can you see how we can allow grokbot to use our linkedin engine safely to find warm connections"); cap "30 per seat" a day.

@@ -50,6 +50,7 @@ email result, campaign and linkedin order key back to the sheet (`stop` needs th
 
 | Thing | Where |
 |---|---|
+| Company files (agreements, templates, brand, research) | Google shared drive **Riverwell** (`0AG4D9YfuePCXUk9PVA`), through the `drive-luka-riverwell` MCP. Layout and rules: `docs/company-drive.md` |
 | Buy-side sheet | `11wM-9Tu-rFjPixw6h-ilehTwGjaeIdszoPVomlDG3dk` (Companies, Contacts, Messages, Calls) |
 | Sell-side sheet | `1YV4A6QoPDkMNDP6qeIdMiZg1OFOAi1cMIlIQOn1srg4`: `Contacts` (the real working tab), `Templates` (one row per project, Mahan owns the copy, `draft` or `approved`), `Dev` (test rows only) |
 | Mahan's lists | `1p1tCFwqojjm65iXwfYavt4dthLxMkjrm045JZ45uT3s`, 5 project tabs, READ-ONLY. Projects doc `1mLF6RDqZtONJy3zpkN6N2H_SCsYRWxi3POd_CshdQYk` |

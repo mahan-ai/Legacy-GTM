@@ -34,6 +34,7 @@ directories are those jobs:
 | Strategy, ICP, Luka's rulings | `context/process/decisions.md` | `context/strategy/`, `context/system.md` |
 | Hunt bugs | latest `context/history/bug-sweep-*.md` and `audit-*.md` | the tool's `runs/` reports |
 | Design something new | `context/system.md` + `context/flowcharts.html` (skill `flowchart`) | |
+| Find or file a Riverwell document (agreement, template, brand) | `tools/riverwell/docs/company-drive.md` | MCP `drive-luka-riverwell` |
 
 After a gap: `context/history/status.md`, then `context/system.md`, then
 `context/history/timeline.md`. Full shelf map: `context/README.md`.

@@ -16,6 +16,27 @@
       "type": "http",
       "url": "https://mcp.cal.com/mcp"
     },
+    "drive-luka-riverwell": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "workspace-mcp==2.3.0",
+        "workspace-mcp",
+        "--single-user",
+        "--permissions",
+        "drive:full",
+        "--disabled-tools",
+        "manage_drive_access",
+        "set_drive_file_permissions"
+      ],
+      "env": {
+        "GOOGLE_CLIENT_SECRET_PATH": "${HOME}/.config/riverwell/gmail/client_secret.json",
+        "WORKSPACE_MCP_CREDENTIALS_DIR": "${HOME}/.config/riverwell/drive/credentials",
+        "USER_GOOGLE_EMAIL": "luka@riverwelldata.com",
+        "WORKSPACE_MCP_PORT": "8770"
+      }
+    },
     "enrow-nairon": {
       "type": "http",
       "url": "https://mcp.enrow.io/mcp"
