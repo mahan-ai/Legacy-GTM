@@ -72,6 +72,12 @@ DEFAULTS: dict[str, tuple[str, str]] = {
     "seller_parked_before": ("2026-11-25T19:00:00Z", "Follow-ups whose first email went out before this time "
                              "wait for the Microsoft mailboxes (off since 25 Nov): shown as parked, not 🔴. "
                              "none = off"),
+    # The send check (riverwell_send_check.py, Mahan 2026-12-06: 40/40/20).
+    "main_share_pct": ("40", "Send check: main contacts' share of capacity, % (follow-ups go first, "
+                       "second contacts fill the rest)"),
+    "main_share_max_pct": ("50", "Send check: main contacts never above this % of capacity"),
+    "second_wait_days": ("4", "Send check: a second contact waits this many days after the main's follow-up"),
+    "extra_contact_gap_days": ("7", "Send check: days between two extra contacts at one company"),
     "bounce_limit_pct": ("2", "Bounces above this % of the day's sends = 🟡"),
     "buyer_min_new_per_day": ("15", "New buyers emailed a day, at least"),
     "owner_seller_sending": ("Claude Code", "Owner: seller sending and Smartlead"),
