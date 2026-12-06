@@ -37,7 +37,7 @@ Why it is here: Grok has no settings page for a bot's rules. They sit in each bo
 - Approval rules and connected apps, shared by every bot: [account-wide.md](account-wide.md).
 - Shared files: `/home/box/agent-data/riverwell-briefs/` (voice guide, call briefs, handoff notes).
 - Memory: per bot. The only way to read it is to ask the bot.
-- Shared rules: none are set in Grok. The master copy is [house-rules.md](house-rules.md).
+- Shared rules: three Team rules, set on 2026-12-06 (grok.com dashboard, Grok Bot). The master copy is [house-rules.md](house-rules.md).
 - The readable version of this roster: the Bots database in the Riverwell Data Wiki (Notion).
 
 ## How these files are written

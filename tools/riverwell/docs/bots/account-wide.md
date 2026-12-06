@@ -10,7 +10,7 @@ All bots sit in one Grok team, "Riverwell Data". They share its rules, approvals
 
 | Setting | State on 6 Dec 2026 | Where |
 |---|---|---|
-| Team rules | None. "No rules yet" | grok.com dashboard, Grok Bot |
+| Team rules | 3, set on 6 Dec 2026. Text in [house-rules.md](house-rules.md) | grok.com dashboard, Grok Bot |
 | Guardrails | None | grok.com dashboard, Grok, Guardrails |
 | Bots on the team | 13, all made by Luka | grok.com dashboard, Grok Bot, Manage Bots |
 | Shared with the team | Head of Sellers, Head of Buyer Relations. The other 11 are owner only. | same page |
@@ -35,4 +35,4 @@ So no bot can read the Riverwell Data Wiki, and no bot can use Slack or Drive th
 - 5 let a bot act outside: reply to refund threads in Gmail, file card disputes at the bank, share Drive files, post and edit Slack messages with a stored token.
 - 5 are small: open unsubscribe links, edit one Google Doc, write to and format one Google Sheet, send "reflection updates" to the heads.
 
-None of them is one of Riverwell's never-break rules. Those sit in each bot's memory only: see [house-rules.md](house-rules.md).
+None of them is one of Riverwell's never-break rules. Those are Team rules since 6 Dec 2026: see [house-rules.md](house-rules.md).
