@@ -584,6 +584,32 @@ aws events put-targets --rule "$DAILY_RULE" --region "$REGION" \
 rm -f "$DAILY_TARGETS"
 echo "riverwell daily report: $DAILY_RULE daily 00:30 UTC ($RIVERWELL_DAILY)"
 
+# The Riverwell seller send check (riverwell_send_check.py, Mahan 2026-12-06,
+# the 40/40/20 rule): 12:30 and 13:30 UTC daily (16:30 and 17:30 Dubai, before
+# the seller window opens) EventBridge invokes gtm-ingest {"kind":
+# "riverwell_send_check", "apply": true}. It writes Smartlead: both seller
+# campaigns' daily caps, and pause/resume of second contacts. Prod only.
+# RIVERWELL_SEND_CHECK=off disables the rule (it stays, idle).
+RIVERWELL_SEND_CHECK="${RIVERWELL_SEND_CHECK:-on}"
+CHECK_RULE="gtm-ingest-riverwell-send-check"
+aws events put-rule --name "$CHECK_RULE" --region "$REGION" \
+  --state "$([ "$RIVERWELL_SEND_CHECK" = on ] && echo ENABLED || echo DISABLED)" \
+  --schedule-expression "cron(30 12,13 * * ? *)" >/dev/null
+CHECK_RULE_ARN=$(aws events describe-rule --name "$CHECK_RULE" --region "$REGION" --query Arn --output text)
+aws lambda add-permission --function-name "$FUNCTION" --region "$REGION" \
+  --statement-id riverwell-send-check-schedule --action lambda:InvokeFunction \
+  --principal events.amazonaws.com --source-arn "$CHECK_RULE_ARN" >/dev/null 2>&1 || true
+CHECK_TARGETS=$(mktemp -t gtm-riverwell-send-check-targets)
+INGEST_ARN="$INGEST_ARN" python3 -c '
+import json, os, sys
+json.dump([{"Id": "gtm-ingest", "Arn": os.environ["INGEST_ARN"],
+            "Input": json.dumps({"kind": "riverwell_send_check", "apply": True})}], sys.stdout)
+' > "$CHECK_TARGETS"
+aws events put-targets --rule "$CHECK_RULE" --region "$REGION" \
+  --targets "file://$CHECK_TARGETS" >/dev/null
+rm -f "$CHECK_TARGETS"
+echo "riverwell send check: $CHECK_RULE daily 12:30 + 13:30 UTC ($RIVERWELL_SEND_CHECK)"
+
 rm -rf "$BUILD"
 echo
 echo "deployed: $URL"
