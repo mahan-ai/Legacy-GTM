@@ -6,7 +6,9 @@ sending window closes (08:00 to 18:00 America/Chicago). In prod EventBridge
 {"kind": "riverwell_daily", "apply": true}: 18:30 Chicago in winter, 19:30 in
 summer, 04:30 Dubai.
 
-Sections: SELLERS (riverwell/sellers), BUYERS (riverwell/buyers email, plus
+Sections: SELLERS (riverwell/sellers plus riverwell/sellers-second, the
+second contacts; paused leads never count as waiting, and follow-ups parked on
+the Microsoft mailboxes are shown apart), BUYERS (riverwell/buyers email, plus
 LinkedIn, which is buyers only for now), NEEDS ATTENTION (every 🟡 and 🔴
 again, with its owner). Calls, pipeline and the Saturday items belong to the
 weekly report, never here.
@@ -55,6 +57,8 @@ AUTO_REPLY = {"Out Of Office", "Sender Originated Bounce"}
 # setting -> (default, what it means). The settings tab is written from this.
 DEFAULTS: dict[str, tuple[str, str]] = {
     "seller_campaign_id": ("4439097", "Smartlead riverwell/sellers"),
+    "seller_second_campaign_id": ("4771450", "Smartlead riverwell/sellers-second (second contacts), counted "
+                                  "with sellers. none = no second campaign"),
     "buyer_campaign_id": ("4439088", "Smartlead riverwell/buyers"),
     "seller_capacity": ("auto", "Sends a day. auto = the daily limits of the campaign's connected mailboxes"),
     "sending_ok_pct": ("98", "Sellers sent at least this % of capacity = 🟢"),
@@ -62,6 +66,18 @@ DEFAULTS: dict[str, tuple[str, str]] = {
     "seller_first_emails_per_day": ("290", "Average first emails a day, used for days of leads left"),
     "seller_min_days_queued": ("3", "Fewer days of seller leads queued than this = 🟡"),
     "seller_followup_max_day": ("7", "A follow-up still waiting past this day after the first email = 🔴"),
+    # Mahan 2026-12-06: the follow-ups whose first email came from the Microsoft
+    # mailboxes taken off riverwell/sellers on 25 Nov (18:55 UTC) wait until those
+    # mailboxes are back. Every waiting lead first emailed before this time is one.
+    "seller_parked_before": ("2026-11-25T19:00:00Z", "Follow-ups whose first email went out before this time "
+                             "wait for the Microsoft mailboxes (off since 25 Nov): shown as parked, not 🔴. "
+                             "none = off"),
+    # The send check (riverwell_send_check.py, Mahan 2026-12-06: 40/40/20).
+    "main_share_pct": ("40", "Send check: main contacts' share of capacity, % (follow-ups go first, "
+                       "second contacts fill the rest)"),
+    "main_share_max_pct": ("50", "Send check: main contacts never above this % of capacity"),
+    "second_wait_days": ("4", "Send check: a second contact waits this many days after the main's follow-up"),
+    "extra_contact_gap_days": ("7", "Send check: days between two extra contacts at one company"),
     "bounce_limit_pct": ("2", "Bounces above this % of the day's sends = 🟡"),
     "buyer_min_new_per_day": ("15", "New buyers emailed a day, at least"),
     "owner_seller_sending": ("Claude Code", "Owner: seller sending and Smartlead"),
@@ -175,6 +191,17 @@ class Smartlead:
     def sequences(self, cid: str) -> list[dict]:
         return self._get(f"/campaigns/{cid}/sequences") or []
 
+    def lead_emails(self, cid: str, status: str) -> set[str]:
+        """Every lead in the campaign with this status (PAUSED, ...). 100 a page is Smartlead's limit."""
+        out, offset = set(), 0
+        while True:
+            d = self._get(f"/campaigns/{cid}/leads", status=status, limit=100, offset=offset) or {}
+            page = d.get("data") or []
+            out |= {((r.get("lead") or {}).get("email") or "").lower() for r in page} - {""}
+            offset += 100
+            if not page or offset >= int(d.get("total_leads") or 0):
+                return out
+
     def leads_created_after(self, cid: str, t: datetime) -> int:
         d = self._get(f"/campaigns/{cid}/leads", limit=1, offset=0, created_at_gt=iso(t)) or {}
         return int(d.get("total_leads") or 0)
@@ -186,11 +213,12 @@ def step_delays(sequences: list[dict]) -> dict[int, int]:
             for s in sequences}
 
 
-def followups_waiting(recent: list[dict], replied: set[str], delays: dict[int, int],
+def followups_waiting(recent: list[dict], stopped: set[str], delays: dict[int, int],
                       day: date) -> list[dict]:
     """Leads whose next step was due on or before `day` but has not gone out.
-    `recent`: statistics rows for the last few weeks. A lead that replied,
-    bounced or unsubscribed stops, so it never waits."""
+    `recent`: statistics rows for the last few weeks. `stopped`: leads that
+    replied or are paused. A lead that replied, bounced, unsubscribed or is
+    paused does not send, so it never waits."""
     by_lead: dict[str, list[dict]] = {}
     for r in recent:
         if r.get("sent_time"):
@@ -198,7 +226,7 @@ def followups_waiting(recent: list[dict], replied: set[str], delays: dict[int, i
     last_step = max(delays) if delays else 1
     waiting = []
     for lead, rows in by_lead.items():
-        if not lead or lead in replied or any(r.get("is_bounced") or r.get("is_unsubscribed") for r in rows):
+        if not lead or lead in stopped or any(r.get("is_bounced") or r.get("is_unsubscribed") for r in rows):
             continue
         rows.sort(key=lambda r: int(r.get("sequence_number") or 0))
         last = rows[-1]
@@ -211,21 +239,40 @@ def followups_waiting(recent: list[dict], replied: set[str], delays: dict[int, i
         if due <= day:
             first_t = parse_ts(first["sent_time"]) if first else None
             first_day = (first_t + chicago_offset(first_t)).date() if first_t else None
-            waiting.append({"lead": lead, "next_step": n + 1, "due": due,
+            waiting.append({"lead": lead, "next_step": n + 1, "due": due, "first_sent": first_t,
                             "day_since_first": (day - first_day).days if first_day else None})
     return waiting
 
 
-def campaign_day(sl: Smartlead, cid: str, day: date) -> dict:
+def parse_cutoff(value: str) -> datetime | None:
+    """A settings time ("2026-11-25T19:00:00Z"); none, blank or junk = no cutoff."""
+    return parse_ts(value) if value and value.strip().lower() not in ("none", "off", "-") else None
+
+
+def mailbox_stats(accounts: list[dict]) -> dict:
+    """Counts only: never keeps a mailbox object (they carry passwords)."""
+    connected = [a for a in accounts if a.get("is_smtp_success") and a.get("is_imap_success")]
+    return {
+        "mailboxes": len(accounts),
+        "kinds": dict(sorted(_kinds(accounts).items())),
+        "connected": len(connected),
+        "down": sorted(a.get("from_email") or "?" for a in accounts if a not in connected),
+        "capacity": sum(int(a.get("message_per_day") or 0) for a in connected),
+    }
+
+
+def campaign_day(sl: Smartlead, cid: str, day: date, parked_before: datetime | None = None) -> dict:
     start, end = day_window(day)
+    since = start - timedelta(days=21)
+    if parked_before and parked_before - timedelta(days=1) < since:
+        since = parked_before - timedelta(days=1)    # keep the parked ones in sight
     # Smartlead's sent_time filter is loose at the end (it reaches into the next
     # day), so every row is checked against the exact window here.
     def within(r: dict) -> bool:
         t = parse_ts(r.get("sent_time"))
         return bool(t) and start <= t < end
     today = [r for r in sl.stats(cid, sent_time_start_date=iso(start), sent_time_end_date=iso(end)) if within(r)]
-    recent = [r for r in sl.stats(cid, sent_time_start_date=iso(start - timedelta(days=21)),
-                                  sent_time_end_date=iso(end))
+    recent = [r for r in sl.stats(cid, sent_time_start_date=iso(since), sent_time_end_date=iso(end))
               if (parse_ts(r.get("sent_time")) or end) < end]
     replied_rows = sl.stats(cid, email_status="replied")
     replied = {(r.get("lead_email") or "").lower() for r in replied_rows}
@@ -234,8 +281,10 @@ def campaign_day(sl: Smartlead, cid: str, day: date) -> dict:
         t = parse_ts(r.get("reply_time"))
         if t and start <= t < end:
             replies_today.append(r.get("lead_category") or "")
-    accounts = sl.accounts(cid)
-    connected = [a for a in accounts if a.get("is_smtp_success") and a.get("is_imap_success")]
+    waiting = followups_waiting(recent, replied | sl.lead_emails(cid, "PAUSED"),
+                                step_delays(sl.sequences(cid)), day)
+    def is_parked(w: dict) -> bool:
+        return bool(parked_before and w["first_sent"] and w["first_sent"] < parked_before)
     analytics = sl.analytics(cid)
     loaded = sl.leads_created_after(cid, start) - sl.leads_created_after(cid, end)
     return {
@@ -243,16 +292,13 @@ def campaign_day(sl: Smartlead, cid: str, day: date) -> dict:
         "first": sum(1 for r in today if int(r.get("sequence_number") or 0) == 1),
         "followups": sum(1 for r in today if int(r.get("sequence_number") or 0) > 1),
         "bounced": sum(1 for r in today if r.get("is_bounced")),
-        "waiting": followups_waiting(recent, replied, step_delays(sl.sequences(cid)), day),
+        "waiting": [w for w in waiting if not is_parked(w)],
+        "parked": [w for w in waiting if is_parked(w)],
         "replies": sum(1 for c in replies_today if c not in AUTO_REPLY),
         "positive": sum(1 for c in replies_today if c in POSITIVE),
         "uncategorised": sum(1 for c in replies_today if not c),
         "auto_replies": sum(1 for c in replies_today if c in AUTO_REPLY),
-        "mailboxes": len(accounts),
-        "kinds": dict(sorted(_kinds(accounts).items())),
-        "connected": len(connected),
-        "down": sorted(a.get("from_email") or "?" for a in accounts if a not in connected),
-        "capacity": sum(int(a.get("message_per_day") or 0) for a in connected),
+        **mailbox_stats(sl.accounts(cid)),
         "queued": int((analytics.get("campaign_lead_stats") or {}).get("notStarted") or 0),
         "loaded": max(loaded, 0),
     }
@@ -338,6 +384,31 @@ def pct(a: int, b: int) -> float:
     return 100.0 * a / b if b else 0.0
 
 
+SUMMED = ("sent", "followups", "bounced", "replies", "positive", "uncategorised", "auto_replies")
+
+
+def seller_day(sl: Smartlead, settings: dict[str, str], day: date) -> dict:
+    """riverwell/sellers plus the second-contacts campaign, as one seller picture.
+    Both draw on the same mailboxes, so mailboxes and capacity count each once.
+    `first` and `queued` stay the main campaign's (new companies); the second
+    campaign's are `second_first`, `second_queued`, `second_loaded`."""
+    parked_before = parse_cutoff(settings.get("seller_parked_before", ""))
+    main = campaign_day(sl, settings["seller_campaign_id"], day, parked_before)
+    second_id = (settings.get("seller_second_campaign_id") or "").strip()
+    if not second_id or second_id.lower() in ("none", "off", "-") or second_id == settings["seller_campaign_id"]:
+        return main
+    sec = campaign_day(sl, second_id, day, parked_before)
+    out = {**main, **{k: main[k] + sec[k] for k in SUMMED},
+           "waiting": main["waiting"] + sec["waiting"], "parked": main["parked"] + sec["parked"],
+           "second_first": sec["first"], "second_queued": sec["queued"], "second_loaded": sec["loaded"]}
+    by_id: dict[str, dict] = {}
+    for cid in (settings["seller_campaign_id"], second_id):
+        for a in sl.accounts(cid):
+            by_id.setdefault(str(a.get("id") or a.get("from_email") or len(by_id)), a)
+    out.update(mailbox_stats(list(by_id.values())))
+    return out
+
+
 def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception,
                   linkedin: dict | Exception | None, settings: dict[str, str], settings_source: str) -> str:
     s = settings
@@ -352,8 +423,9 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
         cap = int(s["seller_capacity"]) if s["seller_capacity"].isdigit() else c["capacity"]
         p = pct(c["sent"], cap)
         icon = "🟢" if p >= num(s, "sending_ok_pct") else ("🟡" if p >= num(s, "sending_warn_pct") else "🔴")
+        second = f", {c['second_first']} second contacts" if "second_first" in c else ""
         out.append(f"{icon} Sending: {c['sent']} of {cap} ({p:.0f}%), {c['first']} first emails, "
-                   f"{c['followups']} follow-ups")
+                   f"{c['followups']} follow-ups{second}")
         if icon != "🟢":
             todo.append(f"Sellers sent {c['sent']} of {cap}: find out why ({s['owner_seller_sending']})")
 
@@ -373,13 +445,21 @@ def build_message(day: date, sellers: dict | Exception, buyers: dict | Exception
                 out.append(f"🟡 Follow-ups: {plural(len(w), 'follow-up')} rolled to tomorrow, "
                            f"oldest day {oldest} (limit day {limit})")
 
+        if c.get("parked"):
+            since = parse_cutoff(s.get("seller_parked_before", ""))
+            when = f" (off since {since.day} {since.strftime('%b')})" if since else ""
+            out.append(f"🟡 Parked: {plural(len(c['parked']), 'follow-up')} wait for the Microsoft mailboxes"
+                       f"{when}, and go out when those are back on")
+
         out.append(mailbox_line(c, "Seller", s, todo))
 
         days = c["queued"] / max(num(s, "seller_first_emails_per_day"), 1)
         need = num(s, "seller_min_days_queued")
         icon = "🟢" if days >= need else ("🟡" if days >= 1 else "🔴")
+        second = (f"; second contacts: {c['second_queued']:,} queued, {c['second_loaded']:,} loaded today"
+                  if "second_queued" in c else "")
         out.append(f"{icon} Leads: {c['queued']:,} queued = {days:.1f} days at "
-                   f"~{num(s, 'seller_first_emails_per_day'):.0f} a day, {c['loaded']:,} loaded today")
+                   f"~{num(s, 'seller_first_emails_per_day'):.0f} a day, {c['loaded']:,} loaded today{second}")
         if icon != "🟢":
             todo.append(f"Load seller leads before 18:00 Dubai: {days:.1f} days left ({s['owner_seller_leads']})")
 
@@ -493,9 +573,9 @@ def linkedin_line(li: dict | Exception | None, s: dict[str, str], todo: list[str
 def collect(day: date, settings: dict[str, str], env: dict, get: Getter = http_get_json) -> tuple:
     sl = Smartlead(env.get("SMARTLEAD_API_KEY", ""), get)
     out = []
-    for key in ("seller_campaign_id", "buyer_campaign_id"):
+    for read in (lambda: seller_day(sl, settings, day), lambda: campaign_day(sl, settings["buyer_campaign_id"], day)):
         try:
-            out.append(campaign_day(sl, settings[key], day))
+            out.append(read())
         except SourceError as e:
             out.append(e)
     li = None
@@ -525,10 +605,12 @@ def summary(sellers, buyers, li) -> dict:
     def part(x):
         if x is None or isinstance(x, Exception):
             return {"error": str(x)} if x is not None else None
-        out = {k: v for k, v in x.items() if k not in ("waiting", "down", "not_running")}
+        out = {k: v for k, v in x.items() if k not in ("waiting", "parked", "down", "not_running")}
         if "waiting" in x:
             out["followups_waiting"] = len(x["waiting"])
             out["oldest_waiting_day"] = max((w["day_since_first"] or 0) for w in x["waiting"]) if x["waiting"] else 0
+        if "parked" in x:
+            out["followups_parked"] = len(x["parked"])
         if "down" in x:
             out["down"] = len(x["down"])
         if "not_running" in x:

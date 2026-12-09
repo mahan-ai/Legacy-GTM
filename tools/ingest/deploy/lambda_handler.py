@@ -813,6 +813,17 @@ def handler(event: dict, context) -> dict | None:
         except Exception as e:
             observe.report(e, tool="gtm-ingest.riverwell_daily")
             raise
+    if event.get("kind") == "riverwell_send_check" and "requestContext" not in event:
+        # The Riverwell seller send check (riverwell_send_check.py, Mahan
+        # 2026-12-06, the 40/40/20 rule): EventBridge 12:30 and 13:30 UTC daily,
+        # {"kind": "riverwell_send_check", "apply": true}. Sets both seller
+        # campaigns' daily caps and pauses/resumes second contacts.
+        from ingest import riverwell_send_check
+        try:
+            return riverwell_send_check.run_from_env(apply=bool(event.get("apply")), day=event.get("date"))
+        except Exception as e:
+            observe.report(e, tool="gtm-ingest.riverwell_send_check")
+            raise
     if event.get("kind") == "inbox_check" and "requestContext" not in event:
         try:
             return run_inbox_check(bool(event.get("apply", True)))

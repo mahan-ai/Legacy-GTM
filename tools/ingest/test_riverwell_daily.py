@@ -98,14 +98,14 @@ def test_followups_waiting_three_step_sequence_uses_each_steps_delay():
 class FakeSmartlead:
     """A Getter: answers by path, records every URL."""
 
-    def __init__(self, stats_rows, replied_rows=(), accounts=None, queued=900, created=(40, 0)):
+    def __init__(self, stats_rows, replied_rows=(), accounts=None, queued=900, created=(40, 0), paused=()):
         self.stats_rows, self.replied_rows = list(stats_rows), list(replied_rows)
         self.accounts = accounts if accounts is not None else [
-            {"type": "SMTP", "is_smtp_success": True, "is_imap_success": True, "message_per_day": 25,
+            {"id": 1, "type": "SMTP", "is_smtp_success": True, "is_imap_success": True, "message_per_day": 25,
              "from_email": "a@x.com", "password": "SECRET"},
-            {"type": "OUTLOOK", "is_smtp_success": False, "is_imap_success": True, "message_per_day": 10,
+            {"id": 2, "type": "OUTLOOK", "is_smtp_success": False, "is_imap_success": True, "message_per_day": 10,
              "from_email": "down@x.com", "password": "SECRET"}]
-        self.queued, self.created, self.urls = queued, created, []
+        self.queued, self.created, self.urls, self.paused = queued, created, [], list(paused)
 
     def __call__(self, url, headers):
         self.urls.append(url)
@@ -123,6 +123,11 @@ class FakeSmartlead:
         if path.endswith("/sequences"):
             return [{"seq_number": 1, "seq_delay_details": {"delay_in_days": 0}},
                     {"seq_number": 2, "seq_delay_details": {"delay_in_days": 3}}]
+        if path.endswith("/leads") and "status" in q:
+            assert q["status"] == "PAUSED" and int(q["limit"]) <= 100
+            off = int(q.get("offset") or 0)
+            return {"total_leads": str(len(self.paused)),
+                    "data": [{"status": "PAUSED", "lead": {"email": e}} for e in self.paused[off:off + 100]]}
         if path.endswith("/leads"):
             t = R.parse_ts(q["created_at_gt"])
             return {"total_leads": str(self.created[0] if t == R.day_window(DAY)[0] else self.created[1])}
@@ -145,6 +150,58 @@ def test_campaign_day_trims_smartleads_loose_end_and_counts():
     assert c["kinds"] == {"Google": 1, "Microsoft": 1}
     assert (c["queued"], c["loaded"]) == (900, 40)
     assert "SECRET" not in repr(c)
+
+
+def test_paused_leads_never_wait_and_microsoft_followups_are_parked():
+    cutoff = datetime.combine(DAY - timedelta(days=10), datetime.min.time(), UTC)
+    paused = [f"paused{i}@a.com" for i in range(150)]          # two pages of paused leads
+    rows = [row("paused7@a.com", 1, DAY - timedelta(days=3)),    # due, but paused: not waiting
+            row("due@a.com", 1, DAY - timedelta(days=3)),        # due today: waiting
+            row("ms@a.com", 1, DAY - timedelta(days=11)),        # first email before the cutoff: parked
+            row("late@a.com", 1, DAY - timedelta(days=9))]       # after the cutoff and late: still 🔴 material
+    fake = FakeSmartlead(rows, paused=paused)
+    c = R.campaign_day(R.Smartlead("KEY123", fake), "1", DAY, parked_before=cutoff)
+    assert {w["lead"]: w["day_since_first"] for w in c["waiting"]} == {"due@a.com": 3, "late@a.com": 9}, c["waiting"]
+    assert [w["lead"] for w in c["parked"]] == ["ms@a.com"]
+    assert sum(1 for u in fake.urls if "status=PAUSED" in u) == 2
+    c = R.campaign_day(R.Smartlead("KEY123", FakeSmartlead(rows)), "1", DAY)   # no cutoff: nothing parked
+    assert c["parked"] == [] and len(c["waiting"]) == 4
+
+
+def test_parked_ones_stay_in_sight_past_three_weeks():
+    old = datetime.combine(DAY - timedelta(days=30), datetime.min.time(), UTC)
+    fake = FakeSmartlead([])
+    R.campaign_day(R.Smartlead("KEY123", fake), "1", DAY, parked_before=old)
+    start = urllib.parse.quote(R.iso(old - timedelta(days=1)), safe="")
+    assert any(f"sent_time_start_date={start}" in u for u in fake.urls), fake.urls
+
+
+class TwoCampaigns:
+    """Answers for campaign 1 (main) and campaign 2 (second contacts)."""
+
+    def __init__(self, main: FakeSmartlead, second: FakeSmartlead):
+        self.by_cid = {"1": main, "2": second}
+
+    def __call__(self, url, headers):
+        cid = urllib.parse.urlparse(url).path.split("/campaigns/")[1].split("/")[0]
+        return self.by_cid[cid](url, headers)
+
+
+def test_seller_day_adds_the_second_campaign_and_counts_shared_mailboxes_once():
+    main = FakeSmartlead([row(f"m{i}@a.com", 1, DAY) for i in range(4)] + [
+        row("f@a.com", 1, DAY - timedelta(days=3)), row("f@a.com", 2, DAY)], queued=1322, created=(10, 0))
+    second = FakeSmartlead([row("s1@a.com", 1, DAY), row("s2@a.com", 1, DAY, is_bounced=True)],
+                           queued=320, created=(5, 0))
+    s = {**settings(), "seller_campaign_id": "1", "seller_second_campaign_id": "2"}
+    c = R.seller_day(R.Smartlead("KEY123", TwoCampaigns(main, second)), s, DAY)
+    assert (c["sent"], c["first"], c["followups"], c["bounced"]) == (7, 4, 1, 1), c
+    assert (c["second_first"], c["second_queued"], c["second_loaded"]) == (2, 320, 5)
+    assert (c["queued"], c["loaded"]) == (1322, 10)
+    assert (c["mailboxes"], c["connected"], c["capacity"]) == (2, 1, 25)     # same two mailboxes, once
+    assert "SECRET" not in repr(c)
+    s["seller_second_campaign_id"] = "none"
+    c = R.seller_day(R.Smartlead("KEY123", TwoCampaigns(main, second)), s, DAY)
+    assert c["sent"] == 5 and "second_first" not in c
 
 
 def test_a_failed_read_never_carries_the_key():
@@ -248,6 +305,26 @@ def test_replies_are_real_and_auto_replies_are_named_apart():
     assert "- *Replies:* 3 real (1 interested, 2 not categorised yet); 1 out-of-office auto-reply not counted 🟢" in text
 
 
+def test_parked_followups_are_shown_apart_and_not_a_todo():
+    parked = [{"lead": f"p{i}", "next_step": 2, "due": DAY, "day_since_first": 11} for i in range(276)]
+    rolled = [{"lead": "x", "next_step": 2, "due": DAY, "day_since_first": 3}]
+    text = R.build_message(DAY, campaign(waiting=rolled, parked=parked), campaign(first=15), None, settings(), "d")
+    assert has(text, "🟡", "Follow-ups: 1 follow-up rolled to tomorrow, oldest day 3")
+    assert has(text, "🟡", "Parked: 276 follow-ups wait for the Microsoft mailboxes (off since 25 Nov), "
+                          "and go out when those are back on")
+    assert "Parked" not in text.split("*NEEDS ATTENTION*")[1] and "🔴" not in text
+    text = R.build_message(DAY, campaign(), campaign(first=15), None, settings(), "d")
+    assert "Parked" not in text
+
+
+def test_second_contacts_show_on_the_sending_and_leads_lines():
+    c = campaign(second_first=20, second_queued=320, second_loaded=0)
+    text = R.build_message(DAY, c, campaign(first=15), None, settings(), "d")
+    assert "- *Sending:* 475 of 475 (100%), 290 first emails, 185 follow-ups, 20 second contacts 🟢" in text
+    assert has(text, "🟢", "Leads: 1,200 queued = 4.1 days at ~290 a day, 700 loaded today; "
+                          "second contacts: 320 queued, 0 loaded today")
+
+
 def test_smartlead_down_still_posts_a_report():
     err = R.SourceError("Smartlead /campaigns/1/analytics: unreachable (URLError)")
     text = R.build_message(DAY, err, err, None, settings(), "d")
@@ -278,6 +355,9 @@ def test_apply_without_a_channel_refuses():
     assert r["ok"] is False and r["posted"] is False and "REPORT_CHANNEL" in r["error"]
     r = R.run(DAY, apply=False, env={})
     assert r["ok"] and not r["posted"] and r["numbers"]["sellers"]["sent"] == 475
+    R.collect = lambda day, settings, env, get=None: (campaign(parked=[{"lead": "p"}] * 3), campaign(first=15), None)
+    n = R.run(DAY, apply=False, env={})["numbers"]["sellers"]
+    assert n["followups_parked"] == 3 and "parked" not in n and n["followups_waiting"] == 0
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
